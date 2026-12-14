@@ -60,13 +60,10 @@ theorem divisor_term (B : Box) (hp : ∀ q ∈ B.P, Nat.Prime q)
   rw [one_mul,testedMain,if_pos ht,he]
   linear_combination 2 * alpha B.J.D n * (b:ℝ) * alpha_square B m
 
-theorem coefficient_formula (J : Instance) (P : Finset ℕ) (hp : ∀ q ∈ P, Nat.Prime q)
-    {n : ℕ} (hn : ∀ q ∈ P, ¬q ∣ n) :
-    let B := box J P θ
-    coefficient J P 1 n = alpha J.D n * Detection.detector B.p B.X (marks B n) / B.normalizer := by
-  intro B
-  change shiftedLinear B 1 n (testedMain B.J.D B.P) / (2*B.normalizer) =
-    alpha B.J.D n * _ / B.normalizer
+theorem box_coefficient (B : Box) (hp : ∀ q ∈ B.P, Nat.Prime q)
+    {n : ℕ} (hn : ∀ q ∈ B.P, ¬q ∣ n) :
+    shiftedLinear B 1 n (testedMain B.J.D B.P) / (2*B.normalizer) =
+    alpha B.J.D n * Detection.detector B.p B.X (marks B n) / B.normalizer := by
   suffices h : shiftedLinear B 1 n (testedMain B.J.D B.P) =
       2 * (alpha B.J.D n * Detection.detector B.p B.X (marks B n)) by
     rw [h,mul_div_mul_left _ _ (by norm_num : (2:ℝ) ≠ 0)]
@@ -86,6 +83,12 @@ theorem coefficient_formula (J : Instance) (P : Finset ℕ) (hp : ∀ q ∈ P, N
     cases e : m j <;> simp [e]
   rw [hd]
   ring
+
+theorem coefficient_formula (J : Instance) (P : Finset ℕ) (hp : ∀ q ∈ P, Nat.Prime q)
+    {n : ℕ} (hn : ∀ q ∈ P, ¬q ∣ n) :
+    let B := box J P θ
+    coefficient J P 1 n = alpha J.D n * Detection.detector B.p B.X (marks B n) / B.normalizer := by
+  exact box_coefficient (box J P θ) hp hn
 
 theorem harmonic_shift (B : Box) (hx : 1 < B.X) {E : ℝ}
     (h : PrimeSum.Harmonic B E) {p : ℕ} (hp : 0 < p) :

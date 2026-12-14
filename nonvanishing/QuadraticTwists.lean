@@ -109,6 +109,8 @@ import QuadraticTwists.LargeValues
 import QuadraticTwists.Lattice
 import QuadraticTwists.LeadingSums
 import QuadraticTwists.Linear
+import QuadraticTwists.LinearGaussian
+import QuadraticTwists.LinearWick
 import QuadraticTwists.Lists
 import QuadraticTwists.LocalConditions
 import QuadraticTwists.LocalDensity
@@ -236,6 +238,7 @@ import QuadraticTwists.SharpRegroup
 import QuadraticTwists.SharpSecond
 import QuadraticTwists.ShortArc
 import QuadraticTwists.ShortGaussian
+import QuadraticTwists.SignedWindow
 import QuadraticTwists.SingleDensity
 import QuadraticTwists.SmallDelta
 import QuadraticTwists.SmoothMellin

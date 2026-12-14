@@ -180,3 +180,23 @@ short_inputs = walks + [prime_moment + name for name in (
 check(prime_moment + "wick_limit", walks[:-1])
 check(short + "polynomial", short_inputs)
 check(short + "rectangles", short_inputs + ["Gaussian.Mixed.positive"])
+
+linear_gauss = joint + "LinearGaussian."
+linear_steps = [linear_gauss + name for name in (
+    "peel", "band", "marked_bound", "marked_card", "detector_bound", "principal_bound",
+    "Reach.up", "Reach.down", "weighted_step", "raise_power", "expansion",
+    "normalizer_control", "base_approx", "short_lengths", "error_decay",
+)] + [
+    "Detection.remove", "Detection.transform", joint + "box_coefficient",
+    sieve + "moving_uniform", "Gaussian.boundary_decay", short + "rows",
+    prime_moment + "wick_limit",
+]
+check(linear_gauss + "linear_test", linear_steps)
+linear_tests = linear_steps + [
+    linear_gauss + "linear_test", linear_gauss + "linear_moments",
+    joint + "test_continuous", sieve + "continuous_moments", joint + "product_bounded",
+]
+check(linear_gauss + "linear_polynomial", linear_tests)
+check(linear_gauss + "linear_rectangles", linear_tests + [
+    linear_gauss + "square_continuous", short + "moments", "Gaussian.Mixed.signed",
+])
