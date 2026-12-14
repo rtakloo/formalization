@@ -255,3 +255,18 @@ check(offset + "square_iff_log", sharp_boundary + [
     offset + "scalar_split", offset + "stable_iff", sieve + "constant_limit",
     sieve + "normalizers", prime_moment + "wick_limit",
 ])
+
+log_route = [offset + name for name in (
+    "derivative_block", "derivative_size", "derivative_first", "log_update", "num_at",
+    "initial_log", "log_hit", "log_tensor", "fold_row", "fold_band", "patch_error",
+    "edge_sum", "touched_bound", "untouched_bound", "log_compare", "log_step",
+    "log_estimate", "loss_decay", "log_scalar_bound", "log_error", "log_zero_limit",
+    "log_comparison", "square_iff_log", "constant_comparison", "square_stable",
+)] + [prime_moment + "wick_limit", sieve + "normalizers", "Squarefree.local_D"]
+check(offset + "comparisons_iff_mixed", log_route + [quad + "mixed_stable_iff_unit"])
+square_route = log_route + same + [quad + "square_remainder", quad + "square_tests",
+                                  linear_gauss + "square_continuous"]
+check(offset + "square_polynomial", square_route + [offset + "square_basis"])
+check(offset + "square_windows", square_route + [quad + "square_rectangles"])
+check(offset + "signed_windows", square_route + [offset + "square_basis",
+    linear_gauss + "linear_rectangles", linear_gauss + "linear_test"])

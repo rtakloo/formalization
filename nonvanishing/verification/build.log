@@ -688,3 +688,24 @@ Build completed successfully.
 5444 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+✔ [3118/3118] Built QuadraticTwists.LogRows
+Build completed successfully.
+✔ [3119/3119] Built QuadraticTwists.LogBand
+Build completed successfully.
+✔ [3120/3120] Built QuadraticTwists.LogMass
+Build completed successfully.
+✔ [3121/3121] Built QuadraticTwists.LogWalk
+Build completed successfully.
+✔ [3122/3122] Built QuadraticTwists.LogScale
+Build completed successfully.
+✔ [3123/3123] Built QuadraticTwists.LogLimit
+Build completed successfully.
+✔ [3124/3124] Built QuadraticTwists.SquareGaussian
+Build completed successfully.
+308 modules, 3179 public theorem declarations
+✔ [3139/3140] Built QuadraticTwists
+Build completed successfully.
+3179 indexed public theorems present in the kernel environment.
+5528 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

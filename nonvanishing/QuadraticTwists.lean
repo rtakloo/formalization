@@ -126,8 +126,14 @@ import QuadraticTwists.LocalProduct
 import QuadraticTwists.LocalSquare
 import QuadraticTwists.LocalTilt
 import QuadraticTwists.Localization
+import QuadraticTwists.LogBand
 import QuadraticTwists.LogCoordinates
 import QuadraticTwists.LogForm
+import QuadraticTwists.LogLimit
+import QuadraticTwists.LogMass
+import QuadraticTwists.LogRows
+import QuadraticTwists.LogScale
+import QuadraticTwists.LogWalk
 import QuadraticTwists.MainTerm
 import QuadraticTwists.MellinBounds
 import QuadraticTwists.MixedBudget
@@ -250,6 +256,7 @@ import QuadraticTwists.SlopeWalk
 import QuadraticTwists.SmallDelta
 import QuadraticTwists.SmoothMellin
 import QuadraticTwists.Span
+import QuadraticTwists.SquareGaussian
 import QuadraticTwists.SquareShift
 import QuadraticTwists.SquareTrace
 import QuadraticTwists.Squarefree

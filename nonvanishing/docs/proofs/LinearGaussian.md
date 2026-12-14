@@ -41,6 +41,6 @@ The unit contribution has the same Wick limit as in the unweighted calculation. 
 
 ## Signed windows and the next step
 
-[SignedWindow.lean](../../QuadraticTwists/SignedWindow.lean) gives a **conditional** bounded open rectangle theorem. Its outstanding arithmetic premise SquareTests asks for all monomial limits with $V^2$ on the local Hecke basis, with coefficient $1+1/a$ at the unit and zero otherwise. It suffices to check those limits on the basis. The square_continuous proof bounds absolute moments using the same premise at degree zero and twice the test degree. For a nonnegative continuous test, polarization and the existing method-of-moments assumption then give the signed rectangle limit, including zero limiting local mass.
+[SignedWindow.lean](../../QuadraticTwists/SignedWindow.lean) reduces signed open rectangles to SquareTests, the monomial limits with $V^2$ on the local Hecke basis. [SquareGaussian](SquareGaussian.md) now proves SquareTests. Positivity, polarization and the standard moment criterion then give the signed limit for nonnegative continuous local tests, including zero limiting mass.
 
-[QuadraticWick](QuadraticWick.md) reduces SquareTests to the explicit square main-term comparison Stable. The distinct-twist quadratic insertion and the general intervals of Lemma 16.1 remain open, as do the subsequent comparisons with the actual central logarithms in Theorem 1.2.
+The distinct-twist quadratic insertion and general intervals of Lemma 16.1 remain open, as do the subsequent comparisons with the actual central logarithms in Theorem 1.2.

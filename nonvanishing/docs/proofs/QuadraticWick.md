@@ -1,6 +1,6 @@
 # Quadratic insertions in Lemma 16.1
 
-This covers the trace error in the argument of §16 (TeX lines 2940–3020) for fixed twists, fixed degrees $i,j$, and $0<a<1/3$. The Gaussian comparison of the main terms remains open. See the [Lean statements and axiom reports](../../verification/quadratic-wick.log).
+This covers the trace error in the argument of §16 (TeX lines 2940–3020) for fixed twists, fixed degrees $i,j$, and $0<a<1/3$. The [square comparison](SquareGaussian.md) is proved. The mixed unit-index comparison remains open. See the [Lean statements and axiom reports](../../verification/quadratic-wick.log).
 
 ## Moving the short sums onto the trace
 
@@ -23,7 +23,7 @@ For fixed $L\ge1$ take $R=LK^{2a}$. For every $t>0$ with $a+t<1/3$, eventually $
 
 [QuadraticWick](../../QuadraticTwists/QuadraticWick.lean) proves `square_remainder` and `mixed_remainder`. Under the stated trace and Fourier inputs, the actual harmonic moment differs by $o(1)$ from the explicit normalized sum `mainTerm` with the corresponding trace main function.
 
-## The missing comparison
+## The arithmetic comparison
 
 Write $M_{ij}(s)$ for that sum with singleton support and coefficient one. For each fixed local index $s$ and degrees $i,j$, `Stable` asks for
 
@@ -32,7 +32,7 @@ $$
  \qquad N\sim\mathcal N(0,1).
 $$
 
-No harmonic average occurs in this premise. The next step is to control the marked primes and sharp cutoff boundaries in the square sum, including its logarithmic term. The signed mixed sum requires a separate comparison.
+No harmonic average occurs in this premise. The square argument below and in [SquareGaussian](SquareGaussian.md) controls the marked primes and sharp cutoff boundaries in the square sum, including its logarithmic term. The signed mixed sum requires a separate comparison.
 
 The proved lemma `stable_sum` extends this premise to bounded varying coefficients on fixed finite support. The previously established degree-zero limits then give the conditional monomial limits. [QuadraticWindow](../../QuadraticTwists/QuadraticWindow.lean) uses a single square comparison for the corresponding square window. Both squares and the mixed comparison together give the continuous mixed moments and, by polarization with the moment criterion, bounded open rectangle limits for nonnegative continuous local tests. General intervals and comparison with the central logarithms remain outside this deduction.
 
@@ -67,7 +67,7 @@ The two twists defining the short sums may coincide. For fixed conductor and fin
 3. [SlopeRows](../../QuadraticTwists/SlopeRows.lean) uses the exact diagonal mass at untouched primes. On a first visit the new row at zero equals $2\alpha_D(p)$. The local bound costs at most $768/\sqrt p$ on this visit and grows by at most $3\sqrt p$ on each later visit.
 4. [SlopeWalk](../../QuadraticTwists/SlopeWalk.lean) includes the short coefficient of absolute value at most $1/\sqrt p$. A new prime costs at most $768/p$, and a previously visited prime costs at most three. At most $d$ distinct primes have been visited. Summing over all ordered choices and dividing by $4H_A^2$ yields the displayed bound since $0\le c_q\le1$.
 
-The resulting theorem `Offset.comparisons_iff` needs only the two square unit comparisons and the mixed unit comparison. Their asymptotics are open. In particular, decay of the offset alone cannot control a term multiplied by $C_q$, which grows with the weight. The next argument supplies the required cancellation for the $C_q$ term.
+The resulting theorem `Offset.comparisons_iff` needs only the two square unit comparisons and the mixed unit comparison. In particular, decay of the offset alone cannot control a term multiplied by $C_q$, which grows with the weight. The next argument supplies the required cancellation for the $C_q$ term.
 
 ## The full constant contribution
 
@@ -106,4 +106,4 @@ $$
 
 The right side tends to zero since $\log Y/\log K=\exp(-(\log\log K)^{1/4})$. The joint return limit then gives the stated Gaussian factor.
 
-**Remaining comparison.** The trace splits as $C_q f(n)-f(n)\log(n)/2$ with $f(n)=4c_q\alpha_D(n)\tau(n)$. The theorem `square_iff_log` proves that the full square stability statement is equivalent to `LogComparison` for the second summand alone. Controlling it requires accounting for a logarithm at a prime that may also occur in the short walk. The signed mixed unit comparison is separate. See the [exact hypotheses and axiom audit](../../verification/wick-constant.log).
+**Index logarithm.** The trace splits as $C_q f(n)-f(n)\log(n)/2$ with $f(n)=4c_q\alpha_D(n)\tau(n)$. The theorem `square_iff_log` proves that the full square stability statement is equivalent to `LogComparison` for the second summand alone. [LogLimit](../../QuadraticTwists/LogLimit.lean) proves this comparison by handling visited and unvisited primes separately. The signed mixed unit comparison is separate. See the [exact hypotheses and axiom audit](../../verification/wick-constant.log).
