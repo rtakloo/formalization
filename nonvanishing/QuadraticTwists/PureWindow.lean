@@ -9,6 +9,9 @@ open Transfer hiding c
 
 variable (R : ℕ → Pair) (P : Finset ℕ)
   {x y ρ : Vector (fun k => (R k).F.d)} {m : ℝ}
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 structure RemainingRows (x y ρ : Vector (fun k => (R k).F.d)) (m : ℝ) : Prop where
   xu : WickRows x y (prod ρ (prod (LeftV R P) (LeftU R))) (c*m)
   xv : WickRows x y (prod ρ (prod (LeftV R P) (RightU R))) 0
@@ -61,6 +64,8 @@ theorem pure_window (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondStar
     rw [show prod (RightU R) (RightU R) = square (RightU R) by funext k i; exact (pow_two _).symm]
     exact r.square_limit M h.vv
   · exact r.product_limit M (b := 0) (by rw [zero_mul]; exact h.uv) h.uu h.vv
+
+end
 
 variable (U : ℕ → Pair) (P : Finset ℕ)
     (E : PrimeEstimates) (H : SquareTrace.External) (F : Active.Fourier)

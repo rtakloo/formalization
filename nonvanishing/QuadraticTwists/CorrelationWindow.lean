@@ -9,6 +9,9 @@ open Transfer hiding c
 
 variable (R : ℕ → Pair) (P : Finset ℕ)
   {x y ρ : Vector (fun k => (R k).F.d)} {m : ℝ}
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 structure CorrelationRows (x y ρ : Vector (fun k => (R k).F.d)) (m : ℝ) : Prop where
   xu : WickRows x y (prod ρ (prod (LeftV R P) (LeftU R))) (c*m)
   xv : WickRows x y (prod ρ (prod (LeftV R P) (RightU R))) 0
@@ -78,7 +81,7 @@ theorem four_window
     exact fun p hm => h ▸ mem_union_right P hm
   have e := pure_rows U P E H.first.petersson H.hecke d hp hw h₁ h₂
     (hs _ (hf 0)) (hs _ (hg 0)) hω D G hc
-  have h := lemma_16_1 U P E H F d hp (a := θ) (by norm_num [θ]) (by norm_num [θ])
+  have h := lemma_16_1 U P E H F d hp (a := dl.a) (by linarith only [dl.pos,dl.lt]) (by norm_num; linarith only [dl.pos,dl.lt])
     hw h₁ h₂ hf hg hω D G hc hG M
   have t := four_rows U P E H F d hp hw h₁ h₂ hf hg hω D G hc
   let r : WindowData (n := fun k => (U k).F.d) x y ρ (localMass P G) :=
@@ -88,6 +91,21 @@ theorem four_window
     r.product_limit M (b := 0) (by rw [zero_mul]; exact t.xv) h.firstSquare.rows e.vv,
     r.product_limit M (b := 0) (by rw [zero_mul]; exact t.yu) h.secondSquare.rows e.uu,
     r.product_limit M t.yv h.secondSquare.rows e.vv⟩
+
+end
+
+variable (U : ℕ → Pair) (P : Finset ℕ)
+    (E : PrimeEstimates) (H : SquareTrace.External) (F : Active.Fourier)
+    (d : MixedInput.AdditiveDavenport)
+    (hp : ∀ p ∈ P, Nat.Prime p)
+    (hw : Tendsto (fun k => K (first (U k))) atTop atTop)
+    (h₁ : ∀ k, (U k).D₁ = (U 0).D₁) (h₂ : ∀ k, (U k).D₂ = (U 0).D₂)
+    (hf : ∀ k, forbidden (first (U k)) P = P) (hg : ∀ k, forbidden (second (U k)) P = P)
+    (hω : ∀ k t, 0 < weight (U k).F t) (D : Ramanujan)
+    (G : Cube P → ℝ) (hc : Continuous G) (hG : ∀ v, 0 ≤ G v) (M : MethodOfMoments)
+
+include E H F d hp hw h₁ h₂ hf hg hω D hc
+include hG M
 
 /-- The remaining arithmetic input is independent of the choice of rectangle. -/
 theorem window_of_components

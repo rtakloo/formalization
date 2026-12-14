@@ -23,13 +23,13 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 11.1](#item-11-1) | 30 | Relative | [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md). |
 | [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
-| [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. [Joint.cubic_normalized](proofs/Conditional.md) proves (14.4) at this exponent for continuous nonnegative tests of mass one. The full exponent range remains open. |
+| [Lemma 14.1](#item-14-1) | 35 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
 | [Lemma 16.1](#item-16-1) | 40 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
-| [Lemma 16.2](#item-16-2) | 42 | Partial | [Intervals.pure_window](proofs/DetectorFive.md) proves the conditional means and Gram matrix at θ = 3333/10000. [Intervals.four_window](proofs/CorrelationWindow.md) proves the four conditional correlations at this length. [Intervals.lemma_16_2_fixed](proofs/JointCutoff.md) proves all projection conclusions, including the higher moments, at this exponent. The general exponent range remains open. |
+| [Lemma 16.2](#item-16-2) | 42 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
 | [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
 | [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
 | [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
-| [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The analytic estimates are open. |
+| [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace reduction](proofs/ProductPeriod.md) leaves the explicit IntegralBound and arithmetic list inputs open. |
 | [Corollary 20.2](#item-20-2) | 53 | Conditional | Lists.polylog_density_one gives the limiting implication from the list inputs, which remain arithmetic obligations. |
 | [Theorem 20.3](#item-20-3) | 53 | Open | Subpower conductors are allowed in the scalar normalizers. The full moving-pair estimates are open. |
 | [Theorem 20.4](#item-20-4) | 55 | Partial | LargeValues gives the finite surplus and count inequalities. The required uniform analytic estimates and passage to the stated bound are open. |
@@ -391,7 +391,7 @@ If $0<\theta^{-1}-c<2$, then
 
 ## Item 14.1
 
-Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. [Joint.cubic_normalized](proofs/Conditional.md) proves (14.4) at this exponent for continuous nonnegative tests of mass one. The full exponent range remains open.
+Lemma 14.1, page 35, TeX lines 2563–2581. **Relative.** [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third.
 
 ```tex
 \begin{lemma}\label{lem:projection}
@@ -442,7 +442,7 @@ allowing infinite endpoints, we also have
 
 ## Item 16.2
 
-Lemma 16.2, page 42, TeX lines 3117–3122. **Partial.** [Intervals.pure_window](proofs/DetectorFive.md) proves the conditional means and Gram matrix at θ = 3333/10000. [Intervals.four_window](proofs/CorrelationWindow.md) proves the four conditional correlations at this length. [Intervals.lemma_16_2_fixed](proofs/JointCutoff.md) proves all projection conclusions, including the higher moments, at this exponent. The general exponent range remains open.
+Lemma 16.2, page 42, TeX lines 3117–3122. **Relative.** [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third.
 
 ```tex
 \begin{lemma}\label{lem:cond}
@@ -523,7 +523,7 @@ gives the stronger count of order $K$ by exhausting the plane.
 
 ## Item 20.1
 
-Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The analytic estimates are open.
+Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace reduction](proofs/ProductPeriod.md) leaves the explicit IntegralBound and arithmetic list inputs open.
 
 ```tex
 \begin{theorem}\label{thm:lists}

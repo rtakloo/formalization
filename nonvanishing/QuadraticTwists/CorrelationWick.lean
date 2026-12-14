@@ -6,6 +6,7 @@ namespace QuadraticTwists.Arithmetic.Joint.LinearGaussian
 open Sieve Finset Real Filter Topology TraceError PrimeMoment ShortGaussian Projection Gaussian
 open Transfer hiding c
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
 variable (J : ℕ → Instance) (P : Finset ℕ) (R : Pair)
     (E : PrimeEstimates) (d : MixedInput.AdditiveDavenport)
     (hp : ∀ p ∈ P, Nat.Prime p) (hP : ∀ k, forbidden (J k) P = P)
@@ -18,6 +19,7 @@ variable (J : ℕ → Instance) (P : Finset ℕ) (R : Pair)
       atTop (𝓝 (if s = 1 then v else 0)))
 
 include E d hp hP hw hd hsig h₁ h₂ hv
+
 
 theorem shifted_test (H : FirstMoment.External) (hh : SecondStart.Hecke)
     (i j s : ℕ) (hs : LocalIndex P s) :
@@ -63,8 +65,8 @@ theorem correlation_rows (H : SquareTrace.External) (F : Active.Fourier)
       (v * Intervals.localMass P G) := by
   intro i j
   have hs : LocalIndex P 1 := ⟨one_pos,fun p hp hd => (hp.not_dvd_one hd).elim⟩
-  have hsq := Offset.square_basis J P R E d hp hP hw (a := θ) (by norm_num [θ])
-    (by norm_num [θ]) hd hsig h₁ h₂ H F (i*2) (j*2) 1 hs
+  have hsq := Offset.square_basis J P R E d hp hP hw (a := dl.a) (by linarith only [dl.pos,dl.lt])
+    (by norm_num; linarith only [dl.pos,dl.lt]) hd hsig h₁ h₂ H F (i*2) (j*2) 1 hs
   simp only [eigen_one,one_mul,if_true,pow_mul,← mul_pow] at hsq
   let W := fun k t => V (J k) P t * (Z J P R.D₁ k t ^ i * Z J P R.D₂ k t ^ j)
   have hw' := square_bounded J W hsq

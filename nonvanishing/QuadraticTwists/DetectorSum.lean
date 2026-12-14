@@ -5,18 +5,21 @@ noncomputable section
 namespace QuadraticTwists.Arithmetic.Joint.LinearGaussian
 open Sieve Finset Real Filter Topology TraceError PrimeMoment ShortGaussian DetectorIndex Projection
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem sum_shift (J : Instance) (P : Finset ℕ) (D : Twist)
     (hh : SecondStart.Hecke) (s n : ℕ) (hn : 0 < n)
-    (hsmall : (n:ℝ) < (K J^θ)^(1/100:ℝ))
-    (hm : (∑ a ∈ active (K J^θ), 1/(idx a:ℝ)) ≤ 90300)
+    (hsmall : (n:ℝ) < (K J^dl.a)^(1/100:ℝ))
+    (hm : (∑ a ∈ active (K J^dl.a), 1/(idx a:ℝ)) ≤ 90300)
     {e : ℝ} (he : 0 ≤ e)
-    (ht : ∀ a ∈ active (K J^θ),
+    (ht : ∀ a ∈ active (K J^dl.a),
       |mean J.F (fun t => eigen J.F t s * (V J P t * eigen J.F t (n*idx a)))| ≤
         e / √((n*idx a:ℕ):ℝ)) :
     |mean J.F (fun t => (eigen J.F t s * (V J P t * UAt J D t)) * eigen J.F t n)| ≤
       90300 * e / √(n:ℝ) := by
-  let X := K J^θ
-  have hx : 1 < X := one_lt_rpow (weight_gt _) (by norm_num [θ])
+  let X := K J^dl.a
+  have hx : 1 < X := one_lt_rpow (weight_gt _) (by linarith only [dl.pos,dl.lt])
   have h : mean J.F (fun t => (eigen J.F t s * (V J P t * UAt J D t)) * eigen J.F t n) =
       ∑ a ∈ active X, factorAt X D a *
         mean J.F (fun t => eigen J.F t s * (V J P t * eigen J.F t (n*idx a))) := by
@@ -38,6 +41,8 @@ theorem sum_shift (J : Instance) (P : Finset ℕ) (D : Twist)
   field_simp
   ring_nf
   all_goals simp [Real.sq_sqrt hp.le,mul_comm]
+
+end
 
 theorem trace_cost {k t M : ℝ} (hk : 1 < k) (ht : t ≤ 1) (hm : 0 < M)
     (hr : 1 ≤ k * rate k) {n : ℕ} (hn : 0 < n) (hlen : (n:ℝ) ≤ (k^t)^2) :

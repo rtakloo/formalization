@@ -35,6 +35,8 @@ theorem Upper.strict {d : ℕ} (h : Upper x y ρ m (fun k i => |U k i|^d) A)
 
 variable (J : ℕ → Instance)
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- The only interface needed by the finite majorant construction. -/
 structure TransferRows (x y ρ : Vector (fun k => (J k).F.d)) (m : ℝ) : Prop where
   plain : WickRows x y ρ m

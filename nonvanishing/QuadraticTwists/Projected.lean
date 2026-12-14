@@ -24,21 +24,34 @@ theorem support {t u : ℝ} (h : Region t u) :
     constructor <;> try linarith
   all_goals exact ⟨by linarith,by linarith,by linarith⟩
 
+/-- Any fixed length exponent in the projection argument.
+The numerical application in §15 specializes this to Projection.θ. -/
+class DetectorLength where
+  a : ℝ
+  pos : 0 < a
+  lt : a < 1/3
+
+instance (priority := low) fixedLength : DetectorLength :=
+  ⟨θ, by norm_num [θ], by norm_num [θ]⟩
+
+section
+variable [dl : DetectorLength]
+
 def primesPart (J : Instance) (i : Fin J.F.d) :=
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   ∑ p ∈ primes (X^2), if 1/100 ≤ time X p ∧ time X p ≤ 3/2
     then alpha J.D p * b₁ (time X p) * eigen J.F i p else 0
 
 open scoped Classical in
 def semi (J : Instance) (i : Fin J.F.d) :=
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   ∑ p ∈ primes (X^2), ∑ r ∈ primes (X^2),
     if Region (time X p) (time X r)
     then alpha J.D (p*r) * b₂ (time X p) (time X r) * eigen J.F i (p*r) else 0
 
 def U (J : Instance) (i : Fin J.F.d) := primesPart J i + semi J i
 
-def V (J : Instance) (P : Finset ℕ) := (box J P θ).value
+def V (J : Instance) (P : Finset ℕ) := (box J P dl.a).value
 
 def row (R : Pair) (μ : Law R.F.d) (P : Finset ℕ) : Row :=
   ⟨R.F.d,μ,V (first R) P,V (second R) P,
@@ -46,6 +59,7 @@ def row (R : Pair) (μ : Law R.F.d) (P : Finset ℕ) : Row :=
 
 variable {n : ℕ} (ν : Law n) (v w x y : Fin n → ℝ)
 
+omit dl in
 theorem cross_expand :
     ν.avg (fun i => (2+x i+y i)*(v i+w i)) =
     2*(ν.avg v + ν.avg w) +
@@ -55,6 +69,7 @@ theorem cross_expand :
   simp_rw [mul_add (2:ℝ),mul_sum,← sum_add_distrib]
   exact sum_congr rfl fun _ _ => by ring
 
+omit dl in
 theorem square_expand :
     ν.avg (fun i => (2+x i+y i)^2) =
     4 + 4*(ν.avg x + ν.avg y) +
@@ -114,12 +129,12 @@ theorem projected_square (h : ProjectedEstimates R μ P) :
   exact g.congr fun k => by rw [square_expand]; simp only [sq]
 
 theorem projected_cross (h : ProjectedEstimates R μ P)
-    (a : RawEstimates (left R) μ P θ) (b : RawEstimates (right R) μ P θ) :
+    (a : RawEstimates (left R) μ P dl.a) (b : RawEstimates (right R) μ P dl.a) :
     Tendsto (fun k => (row (R k) (μ k) P).inner) atTop (𝓝 (4+2*c)) := by
   have ha : Tendsto (fun k => (μ k).avg (LeftV R P k)) atTop (𝓝 1) :=
-    mean_limit (left R) μ P (by norm_num [θ]) a
+    mean_limit (left R) μ P (by linarith only [dl.pos,dl.lt]) a
   have hb : Tendsto (fun k => (μ k).avg (RightV R P k)) atTop (𝓝 1) :=
-    mean_limit (right R) μ P (by norm_num [θ]) b
+    mean_limit (right R) μ P (by linarith only [dl.pos,dl.lt]) b
   have h1 := h.xu
   have h2 := h.xv
   have h3 := h.yu
@@ -129,6 +144,10 @@ theorem projected_cross (h : ProjectedEstimates R μ P)
   rw [show (2:ℝ)*(1+1)+c+0+0+c=4+2*c by ring] at g
   exact g.congr fun k => (cross_expand (μ k) (LeftV R P k) (RightV R P k)
     (LeftU R k) (RightU R k)).symm
+
+end
+
+variable (R : ℕ → Pair) (μ : Pair.Weights R) (P : Finset ℕ)
 
 /-- Diagonal traces, the single mixed moment of §12, and estimates
 (14.1)–(14.3) with the strict bounds from the end of §14. -/

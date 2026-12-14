@@ -80,10 +80,12 @@ theorem pair_part (X : ℝ) (D E : Twist) :
 
 end DetectorSplit
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- The scalar is the sum of the two prime windows, the ordered triangle
 and the two rectangular semiprime regions, with fixed endpoint choices. -/
 theorem scalar_split (J : Instance) (D E : Twist) :
-    let X := K J ^ θ
+    let X := K J ^ dl.a
     scalar J D E = wm X D E (I01 X) 2 + wm X D E (I2 X) 0 +
       triSum X D E + rectLeft X D E (I0 X) (I2 X) + rectSum X D E (I3 X) (I4 X) := by
   intro X

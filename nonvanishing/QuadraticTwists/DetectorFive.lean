@@ -9,6 +9,8 @@ open Transfer hiding c
 
 variable (R : ℕ → Pair) (P : Finset ℕ)
   {x y ρ : Vector (fun k => (R k).F.d)} {m : ℝ}
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 structure PureRows (x y ρ : Vector (fun k => (R k).F.d)) (m : ℝ) : Prop where
   u : WickRows x y (prod ρ (LeftU R)) 0
   v : WickRows x y (prod ρ (RightU R)) 0

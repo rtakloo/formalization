@@ -103,6 +103,8 @@ theorem split_region (t u c : ℝ) :
     · rfl
 
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 def z (I : Instance) (i : Fin I.F.d) (p : ℕ) := alpha I.D p * eigen I.F i p
 
 def lin (I : Instance) (S : Finset ℕ) (a b : ℝ) (i : Fin I.F.d) :=
@@ -127,7 +129,7 @@ theorem triangle (I : Instance) (i : Fin I.F.d) :
       Set.mem_Ioi.mpr (Nat.cast_pos.mpr (I1_bounds hn).1.pos)
     exact Nat.cast_injective (R := ℝ) (Real.log_injOn_pos (hpos p hp) (hpos r hr)
       ((div_left_inj' (log_pos (show 1 < X I from one_lt_rpow (weight_gt I)
-        (by norm_num [θ]))).ne').mp he))
+        (by linarith only [dl.pos,dl.lt]))).ne').mp he))
   rw [ordered_half S t hi (fun p r => z I i p * z I i r * (t p+t r-1)) (by intros; ring)]
   let g := fun p r => z I i p * (t p-1/2) * z I i r
   have hr : (∑ p ∈ S, ∑ r ∈ S, z I i p * z I i r * (t p+t r-1)) =
@@ -209,7 +211,7 @@ theorem diag_bound (E : PrimeEstimates) (D : Ramanujan)
   have h₁ := hm.one (1/2) 1 (by norm_num) (by norm_num) (by norm_num) false
   have h₂ := hm.zero (1/2) 1 (by norm_num) (by norm_num) (by norm_num) false
   have ht := ((h₁.sub (h₂.div_const 2)).const_mul 4).comp
-    ((tendsto_rpow_atTop (by norm_num [θ] : 0 < θ)).comp hw)
+    ((tendsto_rpow_atTop (by linarith only [dl.pos,dl.lt] : 0 < dl.a)).comp hw)
   have hl := ht.eventually (gt_mem_nhds
     (show (4:ℝ)*(1*(1-1/2)-1*log (1/(1/2))/2) < 0.62 by
       rw [show (1:ℝ)/(1/2)=2 by norm_num]; linarith [log_two_bounds.1]))
@@ -234,7 +236,7 @@ include E H hh hw hω hd
 theorem triangle_left (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I1 (X (J k))) 1 (-1/2) i|^6) (15 * 0.0483^3) := by
   have h := affine_high E H hh hw hω hd P 3 (1/2) 1 1 (-1/2) 0.0483 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(1/2) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -243,7 +245,7 @@ theorem triangle_left (P : Finset ℕ) :
 theorem triangle_right (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I1 (X (J k))) 0 1 i|^6) (15 * 0.6932^3) := by
   have h := affine_high E H hh hw hω hd P 3 (1/2) 1 0 1 0.6932 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(1/2) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -252,7 +254,7 @@ theorem triangle_right (P : Finset ℕ) :
 theorem separated_left (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I0 (X (J k))) 1 0 i|^12) (10395 * 0.125^6) := by
   have h := affine_high E H hh hw hω hd P 6 (1/100) (1/2) 1 0 0.125 true
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by norm_num [integral])
   rw [constants.2.2] at h
@@ -261,7 +263,7 @@ theorem separated_left (P : Finset ℕ) :
 theorem separated_right (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I2 (X (J k))) 0 1 i|^4) (3 * 0.4055^2) := by
   have h := affine_high E H hh hw hω hd P 2 1 (3/2) 0 1 0.4055 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show ((3/2):ℝ)/1 = 3/2 by norm_num]; linarith [log_three_halves_bounds.2])
   rw [constants.1] at h
@@ -270,7 +272,7 @@ theorem separated_right (P : Finset ℕ) :
 theorem lower_shift (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I3 (X (J k))) 1 (-1/4) i|^6) (15 * 0.0121^3) := by
   have h := affine_high E H hh hw hω hd P 3 (1/4) (1/2) 1 (-1/4) 0.0121 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show ((1/2):ℝ)/(1/4) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -279,7 +281,7 @@ theorem lower_shift (P : Finset ℕ) :
 theorem upper_mass (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I4 (X (J k))) 0 1 i|^6) (15 * 0.2877^3) := by
   have h := affine_high E H hh hw hω hd P 3 (3/4) 1 0 1 0.2877 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(3/4) = 4/3 by norm_num]; linarith [log_four_thirds_bounds.2])
   rw [constants.2.1] at h
@@ -288,7 +290,7 @@ theorem upper_mass (P : Finset ℕ) :
 theorem lower_mass (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I3 (X (J k))) 0 1 i|^6) (15 * 0.6932^3) := by
   have h := affine_high E H hh hw hω hd P 3 (1/4) (1/2) 0 1 0.6932 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show ((1/2):ℝ)/(1/4) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -297,7 +299,7 @@ theorem lower_mass (P : Finset ℕ) :
 theorem upper_shift (P : Finset ℕ) :
     HighOn J P (fun k i => |lin (J k) (I4 (X (J k))) 1 (-3/4) i|^6) (15 * 0.0056^3) := by
   have h := affine_high E H hh hw hω hd P 3 (3/4) 1 1 (-3/4) 0.0056 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(3/4) = 4/3 by norm_num]; linarith [log_four_thirds_bounds.2])
   rw [constants.2.1] at h
@@ -329,6 +331,9 @@ theorem combined (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondStart.H
 
 end Third
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem semiprime_third (J : ℕ → Instance) (E : PrimeEstimates)
     (H : Petersson.Inputs) (hh : SecondStart.Hecke) (D : Ramanujan)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -336,8 +341,11 @@ theorem semiprime_third (J : ℕ → Instance) (E : PrimeEstimates)
     (P : Finset ℕ) : SemiThird J P :=
   ⟨2.04^3,by norm_num,by norm_num,Third.combined E H hh D hw hω hd P⟩
 
+end
+
 /-- Theorem 1.1 in both measures, with the same lower bound for the
 simultaneous strict size event. All detector estimates are derived. -/
+
 theorem pair_of_transfer (R : ℕ → Pair) (E : PrimeEstimates)
     (H : SquareTrace.External) (F : Active.Fourier)
     (T : Inputs (fun k => (R k).F)) (D : Ramanujan)

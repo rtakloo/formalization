@@ -84,11 +84,16 @@ theorem box_coefficient (B : Box) (hp : ∀ q ∈ B.P, Nat.Prime q)
   rw [hd]
   ring
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem coefficient_formula (J : Instance) (P : Finset ℕ) (hp : ∀ q ∈ P, Nat.Prime q)
     {n : ℕ} (hn : ∀ q ∈ P, ¬q ∣ n) :
-    let B := box J P θ
+    let B := box J P dl.a
     coefficient J P 1 n = alpha J.D n * Detection.detector B.p B.X (marks B n) / B.normalizer := by
-  exact box_coefficient (box J P θ) hp hn
+  exact box_coefficient (box J P dl.a) hp hn
+
+end
 
 theorem harmonic_shift (B : Box) (hx : 1 < B.X) {E : ℝ}
     (h : PrimeSum.Harmonic B E) {p : ℕ} (hp : 0 < p) :
@@ -236,8 +241,11 @@ theorem two_detector (B : Box) (hx : 1 < B.X) {E e : ℝ}
     linarith [abs_nonneg (Detection.detector B.p B.X (marks B p) - B.normalizer * b₁ (time B.X p))]
 
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem scale_profile (B : Box) (hx : 1 < B.X) (hp : ∀ q ∈ B.P, Nat.Prime q)
-    (hbox : B.X = K B.J ^ θ) {n : ℕ} (hn : 0 < n) (hc : ∀ q ∈ B.P, ¬q ∣ n)
+    (hbox : B.X = K B.J ^ dl.a) {n : ℕ} (hn : 0 < n) (hc : ∀ q ∈ B.P, ¬q ∣ n)
     {ε b : ℝ}
     (hd : |Detection.detector B.p B.X (marks B n) - B.normalizer*b| ≤ ε*B.normalizer) :
     |coefficient B.J B.P 1 n - alpha B.J.D n * b| ≤ ε / √(n:ℝ) := by
@@ -246,7 +254,7 @@ theorem scale_profile (B : Box) (hx : 1 < B.X) (hp : ∀ q ∈ B.P, Nat.Prime q)
     rw [alpha,abs_div,abs_of_nonneg (sqrt_nonneg _)]
     exact div_le_div_of_nonneg_right
       ((Complex.abs_re_le_norm _).trans (B.J.D.χ.norm_le_one _)) (sqrt_nonneg _)
-  have hB : box B.J B.P θ = B := by cases B; simp_all [box]
+  have hB : box B.J B.P dl.a = B := by cases B; simp_all [box]
   rw [coefficient_formula B.J B.P hp hc]
   rw [hB]
   generalize Detection.detector B.p B.X (marks B n) = v at *
@@ -257,7 +265,7 @@ theorem scale_profile (B : Box) (hx : 1 < B.X) (hp : ∀ q ∈ B.P, Nat.Prime q)
     (by ring)
 
 theorem profile_at (B : Box) (hx : 1 < B.X) (hp : ∀ q ∈ B.P, Nat.Prime q)
-    (hbox : B.X = K B.J ^ θ) {ε E : ℝ} (he : 0 < ε)
+    (hbox : B.X = K B.J ^ dl.a) {ε E : ℝ} (he : 0 < ε)
     (h : PrimeSum.Harmonic B E) (hh : 2*E ≤ ε/8*B.normalizer)
     (hlarge : ∀ q ∈ forbidden B.J B.P, (q:ℝ) < B.X^(1/100:ℝ))
     (hs : 1+8/ε ≤ B.X^(1/100:ℝ)) :
@@ -295,7 +303,7 @@ theorem finite_profile (J : ℕ → Instance) (P : Finset ℕ) (hp : ∀ q ∈ P
     (E : PrimeEstimates) (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (hd : ∀ k, (J k).D = (J 0).D) : FiniteProfile J P := by
   intro ε he
-  have ht : 0 < θ := by norm_num [θ]
+  have ht : 0 < dl.a := by linarith only [dl.pos,dl.lt]
   have hq : (0:ℝ) < (J 0).D.q := by exact_mod_cast (J 0).D.positive
   have hg := lower_normalizer_excluding J P E hp ht (le_refl (0:ℝ)) hq
     (by norm_num : (0:ℝ)<1/2) hw (Eventually.of_forall fun k => by
@@ -306,9 +314,9 @@ theorem finite_profile (J : ℕ → Instance) (P : Finset ℕ) (hp : ∀ q ∈ P
     (1+log (log (3*(∏ q ∈ A, (q:ℝ)))))^2
   have hA (k : ℕ) : forbidden (J k) P = A := by
     simp only [A,forbidden,hd k]
-  have hh (k : ℕ) : PrimeSum.Harmonic (box (J k) P θ) C := by
-    have hv := (estimate_exact (box (J k) P θ) hp hm hprod).1
-    have hv' : Q (box (J k) P θ) = ∏ q ∈ A, (q:ℝ) := by
+  have hh (k : ℕ) : PrimeSum.Harmonic (box (J k) P dl.a) C := by
+    have hv := (estimate_exact (box (J k) P dl.a) hp hm hprod).1
+    have hv' : Q (box (J k) P dl.a) = ∏ q ∈ A, (q:ℝ) := by
       unfold Q
       change (∏ q ∈ forbidden (J k) P, (q:ℝ)) = _
       rw [hA]
@@ -316,7 +324,7 @@ theorem finite_profile (J : ℕ → Instance) (P : Finset ℕ) (hp : ∀ q ∈ P
     exact hv
   have hl := (tendsto_rpow_atTop (show (0:ℝ)<1/100 by norm_num)).comp
     ((tendsto_rpow_atTop ht).comp hw)
-  have hf : ∀ᶠ k in atTop, ∀ q ∈ A, (q:ℝ) < (K (J k)^θ)^(1/100:ℝ) := by
+  have hf : ∀ᶠ k in atTop, ∀ q ∈ A, (q:ℝ) < (K (J k)^dl.a)^(1/100:ℝ) := by
     apply (eventually_all_finset A).mpr
     exact fun q _ => hl.eventually (eventually_gt_atTop (q:ℝ))
   have hn := (tendsto_rpow_atTop (show (0:ℝ)<1-1/2 by norm_num)).comp
@@ -324,7 +332,7 @@ theorem finite_profile (J : ℕ → Instance) (P : Finset ℕ) (hp : ∀ q ∈ P
   filter_upwards [hg,hf,hl.eventually (eventually_ge_atTop (1+8/ε)),
     hn.eventually (eventually_ge_atTop (2*C/(ε/8)))] with k hk hf' hs hc
   have hb := (div_le_iff₀ (by positivity : 0 < ε/8)).mp (le_trans hc hk)
-  refine profile_at (box (J k) P θ) (one_lt_rpow (weight_gt _) ht) hp rfl he (hh k) ?_ ?_ hs
+  refine profile_at (box (J k) P dl.a) (one_lt_rpow (weight_gt _) ht) hp rfl he (hh k) ?_ ?_ hs
   · simpa only [mul_comm] using hb
   · rw [← hA k] at hf'
     exact hf'
@@ -341,6 +349,8 @@ theorem detector_correlations (R : ℕ → Pair) (E : PrimeEstimates)
     (finite_to_energy (right R) P hp E H hh hw h₂ (fun k => (R k).admissible₂)
       (finite_profile (right R) P hp E hw h₂))
 
+
+end
 open Transfer TraceError
 
 theorem pair_of_powers (R : ℕ → Pair) (E : PrimeEstimates)
@@ -359,7 +369,9 @@ theorem pair_of_powers (R : ℕ → Pair) (E : PrimeEstimates)
 
 open MeasureTheory
 
-/-- The four limits of (14.3) at θ = 3333/10000 for every continuous local test.
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
+/-- The four limits of (14.3) for any fixed exponent in (0, 1/3) for every continuous local test.
 The second moments suffice for passage from the Hecke basis. -/
 theorem correlation_limits (R : ℕ → Pair) (E : PrimeEstimates)
     (H : SquareTrace.External) (F : Active.Fourier) (d : MixedInput.AdditiveDavenport)

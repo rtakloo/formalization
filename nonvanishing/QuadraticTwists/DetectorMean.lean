@@ -12,9 +12,12 @@ namespace QuadraticTwists.Arithmetic.Joint
 open Filter Topology Real Finset Sieve Projection TraceError
 open scoped Classical
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- Apply the two parts of the detector to an arbitrary sequence. -/
 def detectorSum (J : Instance) (f : ℕ → ℝ) :=
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   (∑ p ∈ primes (X^2), (if 1/100 ≤ time X p ∧ time X p ≤ 3/2
     then alpha J.D p * b₁ (time X p) else 0) * f p) +
   ∑ p ∈ primes (X^2), ∑ r ∈ primes (X^2),
@@ -36,6 +39,8 @@ theorem detector_interchange (J : Instance) (G : Fin J.F.d → ℝ) :
     refine sum_congr rfl fun _ _ => ?_
     rw [sum_comm]
     exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+
+end
 
 theorem region_b₂_bound {t u : ℝ} (h : Region t u) : |b₂ t u| ≤ 1 := by
   rcases h with ⟨ht,hu,hv⟩|⟨ht,hu,hv,hw⟩|⟨ht,hu,hv,hw⟩
@@ -72,19 +77,21 @@ private theorem cap (S : Finset ℕ) (f : ℕ → ℝ) {E : ℝ} (hf : ∀ n ∈
   exact (abs_sum_le_sum_abs _ _).trans (by
     simpa only [nsmul_eq_mul] using sum_le_card_nsmul S (fun n => |f n|) E hf)
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- A bound for a sequence on the actual support suffices. -/
 theorem detector_bound (J : Instance) (f : ℕ → ℝ) {E : ℝ} (hE : 0 ≤ E)
-    (hf : ∀ n : ℕ, 0 < n → (K J ^ θ) ^ (1/100:ℝ) ≤ (n:ℝ) →
-      (n:ℝ) ≤ (K J ^ θ)^2 → |f n| ≤ E) :
+    (hf : ∀ n : ℕ, 0 < n → (K J ^ dl.a) ^ (1/100:ℝ) ≤ (n:ℝ) →
+      (n:ℝ) ≤ (K J ^ dl.a)^2 → |f n| ≤ E) :
     |detectorSum J f| ≤ 6 * K J ^ 2 * E := by
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   let P := primes (X^2)
   have hk := weight_gt J
-  have hX : 1 < X := one_lt_rpow hk (by norm_num [θ])
+  have hX : 1 < X := one_lt_rpow hk (by linarith only [dl.pos,dl.lt])
   have hx : X^2 ≤ K J := by
     unfold X
     rw [← Real.rpow_mul_natCast (zero_lt_one.trans hk).le]
-    exact Real.rpow_le_self_of_one_le hk.le (by norm_num [θ])
+    exact Real.rpow_le_self_of_one_le hk.le (by norm_num; linarith only [dl.pos,dl.lt])
   have hc : (P.card:ℝ) ≤ 2 * K J := by
     refine (Nat.cast_le.mpr (card_filter_le _ _)).trans ?_
     rw [card_range,Nat.cast_add,Nat.cast_one]
@@ -125,7 +132,7 @@ theorem detector_bound (J : Instance) (f : ℕ → ℝ) {E : ℝ} (hE : 0 ≤ E)
 the first possible prime. No Hecke relation or twist sign enters. -/
 theorem detector_mean_uniform (H : Petersson.Inputs) :
     ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → ∀ s : ℕ, 0 < s →
-      (s:ℝ) < (K J ^ θ) ^ (1/100:ℝ) →
+      (s:ℝ) < (K J ^ dl.a) ^ (1/100:ℝ) →
         |mean J.F (fun i => eigen J.F i s * U J i)| ≤ C * K J ^ (-(3:ℝ)) := by
   obtain ⟨C,K₀,hC,ht⟩ := Petersson.estimates 2 1 (by norm_num) (by norm_num) H
   have hc := zero_lt_one.trans_le hC
@@ -134,8 +141,8 @@ theorem detector_mean_uniform (H : Petersson.Inputs) :
   have hK := weight_gt J
   have hk := zero_lt_one.trans hK
   rw [detector_interchange]
-  have hh (n : ℕ) (hn : 0 < n) (hl : (K J ^ θ) ^ (1/100:ℝ) ≤ (n:ℝ))
-      (hu : (n:ℝ) ≤ (K J ^ θ)^2) :
+  have hh (n : ℕ) (hn : 0 < n) (hl : (K J ^ dl.a) ^ (1/100:ℝ) ≤ (n:ℝ))
+      (hu : (n:ℝ) ≤ (K J ^ dl.a)^2) :
       |trace J s n| ≤ C * K J ^ (-(1:ℝ)-4) := by
     have hne : n ≠ s := by
       intro he
@@ -143,7 +150,7 @@ theorem detector_mean_uniform (H : Petersson.Inputs) :
     have hp : (s:ℝ)*n ≤ K J ^ ((2:ℝ)-2/2) := by
       apply (mul_le_mul hsmall.le hu (Nat.cast_nonneg _) (by positivity)).trans
       rw [← Real.rpow_mul hk.le,← Real.rpow_mul_natCast hk.le,← Real.rpow_add hk]
-      exact Real.rpow_le_rpow_of_exponent_le hK.le (by norm_num [θ])
+      exact Real.rpow_le_rpow_of_exponent_le hK.le (by norm_num; linarith only [dl.pos,dl.lt])
     have hg := (ht J hj).2 s n (by exact_mod_cast hs) hn hp
     rwa [off,if_neg hne,sub_zero] at hg
   refine (detector_bound J (trace J s) (by positivity) hh).trans_eq ?_
@@ -155,7 +162,7 @@ theorem detector_mean (J : ℕ → Instance) (H : Petersson.Inputs)
     Tendsto (fun k => mean (J k).F fun i => eigen (J k).F i s * U (J k) i)
       atTop (𝓝 0) := by
   obtain ⟨C,K₀,_,hh⟩ := detector_mean_uniform H
-  have hX := (tendsto_rpow_atTop (show 0 < θ by norm_num [θ])).comp hw
+  have hX := (tendsto_rpow_atTop (show 0 < dl.a by linarith only [dl.pos,dl.lt])).comp hw
   have hx := (tendsto_rpow_atTop (show (0:ℝ) < 1/100 by norm_num)).comp hX
   have hu := ((tendsto_rpow_neg_atTop (show (0:ℝ) < 3 by norm_num)).comp hw).const_mul C
   rw [mul_zero] at hu

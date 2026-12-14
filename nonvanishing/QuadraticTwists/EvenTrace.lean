@@ -11,16 +11,18 @@ def corrected (J : ℕ → Instance) (T : ℕ → Finset ℕ) (w : ℕ → ℕ �
     (d : ℕ) (C : ℝ) (k : ℕ) (i : Fin (J k).F.d) :=
   poly (T k) (w k) (J k).F i ^ d + (C - walk (T k) (w k) d 1)
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem corrected_trace (H : Petersson.Inputs) (hh : SecondStart.Hecke)
     (hw : Tendsto (fun k => K (J k)) atTop atTop) (h : Short J T w d)
-    (hlen : ∃ b : ℝ, 0 < b ∧ b*d ≤ 1.9998 ∧
+    (hlen : ∃ b : ℝ, 0 < b ∧ b*d ≤ 2-2*dl.pad ∧
       ∀ᶠ k in atTop, ∀ p ∈ T k, (p:ℝ) ≤ K (J k)^b)
-    (hmin : ∀ᶠ k in atTop, ∀ p ∈ T k, K (J k)^(1/10000:ℝ) ≤ p)
+    (hmin : ∀ᶠ k in atTop, ∀ p ∈ T k, K (J k)^(dl.pad:ℝ) ≤ p)
     {C : ℝ} (hc : ∀ᶠ k in atTop, |walk (T k) (w k) d 1| ≤ C) :
     TinyTrace J (corrected J T w d C) (fun _ => C) := by
   obtain ⟨b,hb,hd,ht⟩ := hlen
   let A : ℝ := 2*d+3
-  obtain ⟨K₀,hg⟩ := detector_gram_range H hh (1/10000) A (by norm_num) (by unfold A; positivity)
+  obtain ⟨K₀,hg⟩ := detector_gram_range H hh dl.pad A dl.pad_pos (by unfold A; positivity)
   filter_upwards [h.cost,ht,hmin,hc,hw.eventually (eventually_ge_atTop K₀),
     hw.eventually (eventually_ge_atTop (1+2*C))] with k hcost ht' hmin' hc' hk hbig
   intro s hs hs'
@@ -35,10 +37,10 @@ theorem corrected_trace (H : Petersson.Inputs) (hh : SecondStart.Hecke)
       |mean I.F (fun i => eigen I.F i s * eigen I.F i m) -
         (if m = 1 then (if s = 1 then 1 else 0) else 0)| ≤ K I ^ (-A) := by
     rw [one_mul] at hr
-    have hx : (s:ℝ)*1*m ≤ K I ^ (2-1/10000:ℝ) := by
+    have hx : (s:ℝ)*1*m ≤ K I ^ (2-dl.pad:ℝ) := by
       rw [mul_one]
       refine (mul_le_mul hs'.le hr (by positivity) (by positivity)).trans ?_
-      change K I ^ (1/10000:ℝ) * (K I^b)^d ≤ _
+      change K I ^ (dl.pad:ℝ) * (K I^b)^d ≤ _
       rw [← rpow_mul_natCast hp.le,← rpow_add hp]
       exact rpow_le_rpow_of_exponent_le hl.le (by linarith)
     have hg' := hg I hk s 1 m hs one_pos hm (by simpa using hx) (Nat.coprime_one_right _) hcm

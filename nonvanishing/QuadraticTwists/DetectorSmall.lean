@@ -10,6 +10,8 @@ variable (J : ℕ → Instance) (H : Petersson.Inputs) (hh : SecondStart.Hecke)
 
 include H hw
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem small_first : SmallTrace J (fun k => U (J k)) (fun _ => 0) := by
   obtain ⟨C,K₀,_,he⟩ := detector_mean_uniform H
   filter_upwards [hw.eventually (eventually_ge_atTop K₀),hw.eventually (eventually_ge_atTop C)]
@@ -32,8 +34,8 @@ theorem small_second (D E : ℕ → Twist) :
   let I := J k
   have hK := weight_gt I
   have hp := zero_lt_one.trans hK
-  have hX := one_lt_rpow hK (show 0 < θ by norm_num [θ])
-  have hle : K I ^ θ ≤ K I := rpow_le_self_of_one_le hK.le (by norm_num [θ])
+  have hX := one_lt_rpow hK (show 0 < dl.a by linarith only [dl.pos,dl.lt])
+  have hle : K I ^ dl.a ≤ K I := rpow_le_self_of_one_le hK.le (by linarith only [dl.pos,dl.lt])
   simp_rw [detector_expansion,scalar_expansion]
   apply (sum_error _ hX (D k) (E k) s I.F (ε := K I ^ (-(12:ℝ))) (by positivity) ?_).trans
   · calc
@@ -47,11 +49,11 @@ theorem small_second (D E : ℕ → Twist) :
     obtain ⟨hmb,hlb⟩ := range_bound hX hb
     refine hg I hk _ _ _ hs hma hmb ?_ (DetectorIndex.coprime hX hs hsx ha)
       (DetectorIndex.coprime hX hs hsx hb)
-    have hx : (s:ℝ) ≤ (K I ^ θ) ^ (1/100:ℝ) := hsx.le
+    have hx : (s:ℝ) ≤ (K I ^ dl.a) ^ (1/100:ℝ) := hsx.le
     refine (mul_le_mul (mul_le_mul hx hla (by positivity) (by positivity)) hlb
       (by positivity) (by positivity)).trans ?_
     rw [← Real.rpow_mul hp.le,← Real.rpow_mul_natCast hp.le,← Real.rpow_add hp,
       ← Real.rpow_add hp]
-    exact rpow_le_rpow_of_exponent_le hK.le (by norm_num [θ])
+    exact rpow_le_rpow_of_exponent_le hK.le (by norm_num; linarith only [dl.pos,dl.lt])
 
 end QuadraticTwists.Arithmetic.Joint.ShortGaussian

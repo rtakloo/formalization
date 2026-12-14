@@ -13,6 +13,8 @@ def Tested (R : ℕ → Pair) (P : Finset ℕ) (Y Z : Pair.Stat R) (t : ℝ) : P
   ∀ s : ℕ, LocalIndex P s → Tendsto (fun k => mean (R k).F
     (fun i => eigen (R k).F i s * (Y k i * Z k i))) atTop (𝓝 (if s=1 then t else 0))
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 structure DetectorProducts (R : ℕ → Pair) (P : Finset ℕ) : Prop where
   uu : Tested R P (LeftU R) (LeftU R) c
   vv : Tested R P (RightU R) (RightU R) c
@@ -30,6 +32,7 @@ structure DetectorPowers (J : ℕ → Instance) (P : Finset ℕ) : Prop where
   third : ∃ B : ℝ, 0 ≤ B ∧ B < 2.29^3 ∧
     HighOn J P (fun k i => |semi (J k) i| ^ 3) B
 
+omit dl in
 theorem detected_square (R : ℕ → Pair) (P : Finset ℕ) (Y : Pair.Stat R)
     (h : Tested R P Y Y c) :
     BoundedRow (left R) (fun k i => Y k i ^ 2) := by

@@ -300,21 +300,23 @@ theorem even_high (H : Petersson.Inputs) (hh : SecondStart.Hecke)
   simp only [Even.pow_abs (even_two_mul r)]
   linarith only [h',he]
 
-def X (I : Instance) := K I ^ θ
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
+def X (I : Instance) := K I ^ dl.a
 
 theorem short_window (hw : Tendsto (fun k => K (J k)) atTop atTop)
     {l u : ℝ} (hl : 1/100 ≤ l) (hu : 0 < u) (hu' : u ≤ 2)
-    (hd : θ*u*d < 2) (closed : Bool)
+    (hd : dl.a*u*d < 2) (closed : Bool)
     (ha : ∀ k p, p ∈ window (X (J k)) l u closed → |w k p| ≤ 1) :
     Short J (fun k => window (X (J k)) l u closed) w d := by
-  have hx (k : ℕ) : 1 < X (J k) := one_lt_rpow (weight_gt _) (by norm_num [θ])
+  have hx (k : ℕ) : 1 < X (J k) := one_lt_rpow (weight_gt _) (by linarith only [dl.pos,dl.lt])
   have hp (k p : ℕ) (h : p ∈ window (X (J k)) l u closed) : p.Prime :=
     (mem_filter.mp (mem_filter.mp h).1).2
   constructor
   · exact hp
   · intro s hs
     have ht := (tendsto_rpow_atTop (show (0:ℝ)<1/100 by norm_num)).comp
-      ((tendsto_rpow_atTop (show 0 < θ by norm_num [θ])).comp hw)
+      ((tendsto_rpow_atTop (show 0 < dl.a by linarith only [dl.pos,dl.lt])).comp hw)
     filter_upwards [ht.eventually (eventually_gt_atTop (s:ℝ))] with k hk
     intro p h
     have ht' := (mem_filter.mp h).2
@@ -337,14 +339,14 @@ theorem short_window (hw : Tendsto (fun k => K (J k)) atTop atTop)
     have hh : X (J k)^2 ≤ K (J k) := by
       unfold X
       rw [← Real.rpow_mul_natCast (zero_lt_one.trans (weight_gt _)).le]
-      exact Real.rpow_le_self_of_one_le (weight_gt _).le (by norm_num [θ])
+      exact Real.rpow_le_self_of_one_le (weight_gt _).le (by norm_num; linarith only [dl.pos,dl.lt])
     change 2 * (∑ p ∈ U, |w k p|) ≤ _
     nlinarith
-  · refine ⟨θ*u,mul_pos (by norm_num [θ]) hu,hd,Eventually.of_forall fun k p h => ?_⟩
+  · refine ⟨dl.a*u,mul_pos (by linarith only [dl.pos,dl.lt]) hu,hd,Eventually.of_forall fun k p h => ?_⟩
     have hpos := zero_lt_one.trans (weight_gt (J k))
     have ht := (div_le_iff₀ (log_pos (hx k))).mp (mem_filter.mp h).2.2
     rw [← log_le_log_iff (Nat.cast_pos.mpr (hp k p h).pos) (by positivity),
-      log_rpow hpos,mul_comm θ,mul_assoc]
+      log_rpow hpos,mul_comm dl.a,mul_assoc]
     unfold X at ht
     rwa [log_rpow hpos] at ht
 
@@ -368,7 +370,7 @@ theorem prime_fourth (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondSta
     (P : Finset ℕ) :
     HighOn J P (fun k i => |primesPart (J k) i| ^ 4) (3 * (0.91:ℝ)^2) := by
   have h : Short J (fun k => full (J k)) (fun k => coeffs (J k)) (2*2) := by
-    apply short_window hw (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    apply short_window hw (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt])
     intro k p hp
     have hl : 1/100 ≤ time (X (J k)) p := by simpa using (mem_filter.mp hp).2.1
     rw [coeffs,abs_mul]
@@ -379,7 +381,7 @@ theorem prime_fourth (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondSta
     have hm := self_windows (J 0).D E
     have h₁ := hm.two (1/100) 1 (by norm_num) (by norm_num) (by norm_num) true
     have h₂ := hm.zero 1 (3/2) (by norm_num) (by norm_num) (by norm_num) false
-    have ht := (h₁.add h₂).comp ((tendsto_rpow_atTop (by norm_num [θ] : 0 < θ)).comp hw)
+    have ht := (h₁.add h₂).comp ((tendsto_rpow_atTop (by linarith only [dl.pos,dl.lt] : 0 < dl.a)).comp hw)
     have hl := ht.eventually (gt_mem_nhds (show 1 * (((1:ℝ)^2-(1/100)^2)/2) + 1 * log (3/2/1) < 0.91 by
       rw [div_one]; linarith [log_three_halves_bounds.2]))
     filter_upwards [hl] with k hk
@@ -390,6 +392,7 @@ theorem prime_fourth (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondSta
   norm_num
   exact ht
 
+omit dl in
 theorem constants : gaussian 2 = 3 ∧ gaussian 3 = 15 ∧ gaussian 6 = 10395 := by
   norm_num [gaussian]
 
@@ -411,7 +414,7 @@ theorem affine_high (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondStar
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (hω : ∀ k i, 0 < weight (J k).F i) (hd : ∀ k, (J k).D = (J 0).D)
     (P : Finset ℕ) (r : ℕ) (l u a b V : ℝ) (closed : Bool)
-    (hl : 1/100 ≤ l) (hu : l < u) (hu' : u ≤ 2) (hlen : θ*u*(2*r:ℕ) < 2)
+    (hl : 1/100 ≤ l) (hu : l < u) (hu' : u ≤ 2) (hlen : dl.a*u*(2*r:ℕ) < 2)
     (ha : ∀ t : ℝ, l ≤ t → t ≤ u → |a*t+b| ≤ 1)
     (hv : integral l u a b < V) :
     HighOn J P (fun k i => |poly (window (X (J k)) l u closed)
@@ -430,7 +433,7 @@ theorem affine_high (E : PrimeEstimates) (H : Petersson.Inputs) (hh : SecondStar
   have h₁ := (hm.two l u hl' hu hu' closed).const_mul (a^2)
   have h₂ := (hm.one l u hl' hu hu' closed).const_mul (2*a*b)
   have h₃ := (hm.zero l u hl' hu hu' closed).const_mul (b^2)
-  have ht := ((h₁.add h₂).add h₃).comp ((tendsto_rpow_atTop (by norm_num [θ] : 0 < θ)).comp hw)
+  have ht := ((h₁.add h₂).add h₃).comp ((tendsto_rpow_atTop (by linarith only [dl.pos,dl.lt] : 0 < dl.a)).comp hw)
   simp only [one_mul] at ht
   filter_upwards [ht.eventually (gt_mem_nhds hv)] with k hk
   rw [affine_variance,hd k]
@@ -442,6 +445,9 @@ end QuadraticTwists.Arithmetic.Joint.PrimeMoment
 namespace QuadraticTwists.Arithmetic.Joint
 open Sieve Transfer TraceError Projection Filter Topology Finset
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 def SemiThird (J : ℕ → Instance) (P : Finset ℕ) : Prop :=
   ∃ B : ℝ, 0 ≤ B ∧ B < 2.29^3 ∧ HighOn J P (fun k i => |semi (J k) i| ^ 3) B
 
@@ -451,6 +457,8 @@ theorem powers_of_third (J : ℕ → Instance) (E : PrimeEstimates)
     (hω : ∀ k i, 0 < weight (J k).F i) (hd : ∀ k, (J k).D = (J 0).D)
     (P : Finset ℕ) (h : SemiThird J P) : DetectorPowers J P :=
   ⟨⟨3 * 0.91^2, by norm_num, by norm_num, PrimeMoment.prime_fourth E H hh hw hω hd P⟩, h⟩
+
+end
 
 theorem pair_of_third (R : ℕ → Pair) (E : PrimeEstimates)
     (H : SquareTrace.External) (F : Active.Fourier)

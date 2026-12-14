@@ -71,6 +71,9 @@ open Gaussian Projection Filter Topology Finset
 variable (R : ℕ → Pair) (P : Finset ℕ)
   {x y ρ : Vector (fun k => (R k).F.d)} {m : ℝ}
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 structure DetectorRows (x y ρ : Vector (fun k => (R k).F.d)) (m : ℝ) : Prop where
   u : WickRows x y (prod ρ (LeftU R)) 0
   v : WickRows x y (prod ρ (RightU R)) 0
@@ -87,7 +90,7 @@ structure DetectorRows (x y ρ : Vector (fun k => (R k).F.d)) (m : ℝ) : Prop w
   rs : MajorizedRows x y ρ (fun k => semi (second (R k))) m 3 (2.29^3)
 
 variable (r : WindowData x y ρ m) (M : MethodOfMoments)
-  (h : SixLimits x y ρ (LeftV R P) (RightV R P) m ((1+1/θ)*m))
+  (h : SixLimits x y ρ (LeftV R P) (RightV R P) m ((1+1/dl.a)*m))
   (d : DetectorRows R P x y ρ m)
 include M h d
 
@@ -104,6 +107,13 @@ theorem projection : ProjectedEstimates R r.law P := by
   · exact r.product_limit M (b := 0) (by rw [zero_mul]; exact d.yu) h.secondSquare.rows d.uu
   · exact (r.high_limit M d.lp).and ((r.high_limit M d.rp).and
       ((r.high_limit M d.ls).and (r.high_limit M d.rs)))
+
+end
+
+variable (r : WindowData x y ρ m) (M : MethodOfMoments)
+  (h : SixLimits x y ρ (LeftV R P) (RightV R P) m ((1+1/θ)*m))
+  (d : DetectorRows R P x y ρ m)
+include M h d
 
 theorem window_pair : PairData (fun k => row (R k) (r.law k) P) := by
   have e := projection R P r M h d

@@ -1,3 +1,4 @@
+import QuadraticTwists.DetectorLength
 import QuadraticTwists.Mono
 import QuadraticTwists.Petersson
 
@@ -75,13 +76,15 @@ theorem detector_gram_fixed (H : Petersson.Inputs) (hh : SecondStart.Hecke)
       push_cast
       ring
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem detector_gram (H : Petersson.Inputs) (hh : SecondStart.Hecke)
     (s : ℕ) (hs : 0 < s) :
     ∃ K₀ : ℝ, ∀ J : Instance, K₀ ≤ K J → ∀ m n : ℕ,
-      0 < m → 0 < n → (m:ℝ) ≤ (K J ^ Projection.θ)^2 → (n:ℝ) ≤ (K J ^ Projection.θ)^2 →
+      0 < m → 0 < n → (m:ℝ) ≤ (K J ^ dl.a)^2 → (n:ℝ) ≤ (K J ^ dl.a)^2 →
       s.Coprime m → s.Coprime n →
       |mean J.F (fun i => eigen J.F i s * (eigen J.F i m * eigen J.F i n)) -
         (if s = 1 ∧ m = n then 1 else 0)| ≤ K J ^ (-(12:ℝ)) :=
-  detector_gram_fixed H hh s hs Projection.θ 12 (by norm_num [Projection.θ]) (by norm_num)
+  detector_gram_fixed H hh s hs dl.a 12 (by norm_num; linarith only [dl.pos,dl.lt]) (by norm_num)
 
 end QuadraticTwists.Arithmetic.Joint

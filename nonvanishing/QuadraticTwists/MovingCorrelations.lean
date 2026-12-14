@@ -142,8 +142,10 @@ end QuadraticTwists.Arithmetic.Sieve
 namespace QuadraticTwists.Arithmetic.Joint
 open Filter Topology Real Finset Sieve Projection TraceError DetectorIndex
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 def coefficient (J : Instance) (P : Finset ℕ) (s n : ℕ) :=
-  let B := box J P θ
+  let B := box J P dl.a
   shiftedLinear B s n (testedMain J.D P) / (2*B.normalizer)
 
 theorem coefficient_zero (J : Instance) (P : Finset ℕ)
@@ -158,8 +160,8 @@ theorem coefficient_zero (J : Instance) (P : Finset ℕ)
 /-- Only the coefficient at the unit local index needs a calculation.
 There are no averages over cusp forms in this premise. -/
 def FiniteProfile (J : ℕ → Instance) (P : Finset ℕ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ θ),
-    |coefficient (J k) P 1 (idx a) - factorAt (K (J k) ^ θ) (J k).D a| ≤
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ dl.a),
+    |coefficient (J k) P 1 (idx a) - factorAt (K (J k) ^ dl.a) (J k).D a| ≤
       ε / √(idx a:ℝ)
 
 theorem trace_profile (J : ℕ → Instance) (P : Finset ℕ)
@@ -167,13 +169,13 @@ theorem trace_profile (J : ℕ → Instance) (P : Finset ℕ)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (hd : ∀ k, (J k).D = (J 0).D) (hsig : ∀ k, sign (J k).F (J k).D = 1)
     {s : ℕ} (hs : LocalIndex P s) (ε : ℝ) (he : 0 < ε) :
-    ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ θ),
+    ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ dl.a),
       |mean (J k).F (fun i => eigen (J k).F i s * (V (J k) P i * eigen (J k).F i (idx a))) -
         coefficient (J k) P s (idx a)| ≤ ε / √(idx a:ℝ) := by
-  have ht : 0 < θ := by norm_num [θ]
+  have ht : 0 < dl.a := by linarith only [dl.pos,dl.lt]
   have hq : 0 < ((J 0).D.q:ℝ) := Nat.cast_pos.mpr (J 0).D.positive
   obtain ⟨C,K₀,hC,h⟩ := moving_uniform H hh P hp hs hq ht
-    (by norm_num [θ] : (0:ℝ)+3*θ<1) (by norm_num : (0:ℝ)<2)
+    (by norm_num; linarith only [dl.pos,dl.lt] : (0:ℝ)+3*dl.a<1) (by norm_num : (0:ℝ)<2)
   have hl := (tendsto_rpow_atTop (show (0:ℝ)<1/100 by norm_num)).comp
     ((tendsto_rpow_atTop ht).comp hw)
   filter_upwards [hw.eventually (eventually_ge_atTop K₀),
@@ -189,7 +191,7 @@ theorem trace_profile (J : ℕ → Instance) (P : Finset ℕ)
     rw [hd k,rpow_zero,mul_one]
   refine (h _ hk (hsig k) hq' _ hn hn' hc).trans ?_
   have hb : √(idx a:ℝ) ≤ K (J k) := (sqrt_le_iff.mpr
-    ⟨(by linarith : 0 ≤ K (J k)^θ),hn'⟩).trans (rpow_le_self_of_one_le hx.le (by norm_num [θ]))
+    ⟨(by linarith : 0 ≤ K (J k)^dl.a),hn'⟩).trans (rpow_le_self_of_one_le hx.le (by linarith only [dl.pos,dl.lt]))
   rw [rpow_neg hk'.le,rpow_two,← div_eq_mul_inv]
   refine (div_le_div_iff₀ (by positivity) (sqrt_pos_of_pos (Nat.cast_pos.mpr hn))).mpr ?_
   rw [sq,← mul_assoc]
@@ -254,27 +256,29 @@ theorem active_mass (E : PrimeEstimates) :
   simpa only [S, sum_mul,mul_sum, one_div,mul_inv_rev,mul_comm,
     show (300:ℝ)+300*300=90300 by norm_num] using h
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 def gap (J : Instance) (P : Finset ℕ) (s : ℕ) (a : Ix) :=
   mean J.F (fun i => eigen J.F i s * (V J P i * eigen J.F i (idx a))) -
-    if s = 1 then factorAt (K J ^ θ) J.D a else 0
+    if s = 1 then factorAt (K J ^ dl.a) J.D a else 0
 
 def energy (J : Instance) (P : Finset ℕ) (s : ℕ) :=
-  ∑ a ∈ active (K J ^ θ), gap J P s a ^ 2
+  ∑ a ∈ active (K J ^ dl.a), gap J P s a ^ 2
 
 def SmallEnergy (J : ℕ → Instance) (P : Finset ℕ) : Prop :=
   ∀ s : ℕ, LocalIndex P s → Tendsto (fun k => energy (J k) P s) atTop (𝓝 0)
 
 def UniformProfile (J : ℕ → Instance) (P : Finset ℕ) : Prop :=
   ∀ s : ℕ, LocalIndex P s → ∀ ε : ℝ, 0 < ε →
-    ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ θ),
+    ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ dl.a),
       |gap (J k) P s a| ≤ ε / √(idx a:ℝ)
 
 theorem energy_at (J : ℕ → Instance) (P : Finset ℕ)
     (E : PrimeEstimates) (hw : Tendsto (fun k => K (J k)) atTop atTop)
-    (s : ℕ) (h : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ θ),
+    (s : ℕ) (h : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ a ∈ active (K (J k) ^ dl.a),
       |gap (J k) P s a| ≤ ε / √(idx a:ℝ)) :
     Tendsto (fun k => energy (J k) P s) atTop (𝓝 0) := by
-  have ht := (tendsto_rpow_atTop (show 0 < θ by norm_num [θ])).comp hw
+  have ht := (tendsto_rpow_atTop (show 0 < dl.a by linarith only [dl.pos,dl.lt])).comp hw
   apply Metric.tendsto_nhds.mpr
   intro δ hd
   let ε := √(δ / 100000)
@@ -300,7 +304,7 @@ theorem energy_of_uniform (J : ℕ → Instance) (P : Finset ℕ)
 theorem compare_square (J : Instance) (P : Finset ℕ) (D : Twist) (s : ℕ) :
     (mean J.F (fun i => eigen J.F i s * (V J P i * UAt J D i)) -
       (if s = 1 then scalar J J.D D else 0))^2 ≤ energy J P s * scalar J D D := by
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   have h : mean J.F (fun i => eigen J.F i s * (V J P i * UAt J D i)) -
       (if s = 1 then scalar J J.D D else 0) =
       ∑ a ∈ active X, gap J P s a * factorAt X D a := by
@@ -383,6 +387,8 @@ end QuadraticTwists.Arithmetic.Joint
 namespace QuadraticTwists.Arithmetic.Joint
 open Filter Topology Real Finset Sieve Projection TraceError DetectorIndex
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- All nonconstant local Hecke components in (14.3) vanish.
 This holds for any fixed twist Y in the detector. -/
 theorem nonconstant_correlation (J : ℕ → Instance) (P : Finset ℕ)
@@ -412,6 +418,9 @@ end QuadraticTwists.Arithmetic.Joint
 namespace QuadraticTwists.Arithmetic.Joint
 open Filter Topology Real Finset Sieve Projection TraceError DetectorIndex Transfer
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem finite_to_energy (J : ℕ → Instance) (P : Finset ℕ)
     (hp : ∀ p ∈ P, Nat.Prime p) (E : PrimeEstimates)
     (H : FirstMoment.External) (hh : SecondStart.Hecke)
@@ -433,8 +442,11 @@ theorem finite_to_energy (J : ℕ → Instance) (P : Finset ℕ)
     rw [if_neg h1]
     exact hh'.trans (div_le_div_of_nonneg_right (by linarith) (sqrt_nonneg _))
 
+end
+
 /-- For the specified pair, only the unit-index finite profile and the
 higher moment bounds remain beyond the general analytic inputs. -/
+
 theorem pair_of_finite_profiles (R : ℕ → Pair) (E : PrimeEstimates)
     (H : SquareTrace.External) (F : Active.Fourier)
     (T : Inputs (fun k => (R k).F)) (D : Ramanujan)

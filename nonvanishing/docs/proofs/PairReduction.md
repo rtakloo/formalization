@@ -47,4 +47,4 @@ For nonnegative $x,y$ and $t>0$ the product estimates use $x^3y^3\le x^6/(2t)+ty
 
 For each fixed positive truncation take primes up to that truncation and all prime divisors of both conductors. The moment estimates hold for each twist and each such prime set. The starting weights may depend on the truncation. [Proposition 12.1](MixedLimit.md), [the pure detector moments](DetectorLimits.md), [the four correlations](UnitProfile.md) and the component bounds enter the same clipped law via [signed transfer](DetectorTransfer.md) and [positive upper approximation](DetectorHigh.md). The [joint deduction](../../QuadraticTwists/ProjectedPair.lean) and [normalization](../../QuadraticTwists/PairReduction.lean) finish the proof.
 
-The argument uses $\theta=3333/10000$. Lemma 14.1 over its full range and the later varying-conductor statements are separate tasks.
+The argument uses $\theta=3333/10000$. The [full projection range](VariableLength.md) is proved separately.

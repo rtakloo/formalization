@@ -64,6 +64,8 @@ end DetectorIndex
 
 open DetectorIndex
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- A single threshold works for all twists at a given fixed test.
 The cost of summing the uniform Gram error is at most X⁴. -/
 theorem detector_second_bound (H : Petersson.Inputs) (hh : SecondStart.Hecke)
@@ -72,7 +74,7 @@ theorem detector_second_bound (H : Petersson.Inputs) (hh : SecondStart.Hecke)
       |mean J.F (fun i => eigen J.F i s * (UAt J D i * UAt J E i)) -
         (if s = 1 then scalar J D E else 0)| ≤ K J ^ (-(8:ℝ)) := by
   obtain ⟨K₁,h₁⟩ := detector_gram H hh s hs
-  have hθ : 0 < θ := by norm_num [θ]
+  have hθ : 0 < dl.a := by linarith only [dl.pos,dl.lt]
   have ht := (tendsto_rpow_atTop (show (0:ℝ) < 1/100 by norm_num)).comp
     (tendsto_rpow_atTop hθ)
   obtain ⟨K₂,h₂⟩ := eventually_atTop.mp (ht.eventually (eventually_gt_atTop (s:ℝ)))
@@ -82,10 +84,10 @@ theorem detector_second_bound (H : Petersson.Inputs) (hh : SecondStart.Hecke)
   have hK := weight_gt J
   have hp := zero_lt_one.trans hK
   have hX := one_lt_rpow hK hθ
-  have hsx : (s:ℝ) < (K J ^ θ) ^ (1/100:ℝ) := h₂ _ hs'
-  have hle : K J ^ θ ≤ K J := by
+  have hsx : (s:ℝ) < (K J ^ dl.a) ^ (1/100:ℝ) := h₂ _ hs'
+  have hle : K J ^ dl.a ≤ K J := by
     simpa only [rpow_one] using
-      rpow_le_rpow_of_exponent_le hK.le (show θ ≤ 1 by norm_num [θ])
+      rpow_le_rpow_of_exponent_le hK.le (show dl.a ≤ 1 by linarith only [dl.pos,dl.lt])
   simp_rw [detector_expansion,scalar_expansion]
   apply (sum_error _ hX D E s J.F (ε := K J ^ (-(12:ℝ))) (by positivity) ?_).trans
   · calc

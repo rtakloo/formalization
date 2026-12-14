@@ -24,6 +24,8 @@ theorem pair_windows (R : Pair) (d : MixedInput.AdditiveDavenport) :
   unfold logPrefix
   exact (abs_sub _ _ |>.trans h) |>.trans' (by rw [sub_sub_cancel])
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- The three entries of the detector Gram matrix for arbitrary
 fixed local Hecke indices. No condition on the support is necessary. -/
 theorem detector_products (R : ℕ → Pair) (E : PrimeEstimates)
@@ -54,7 +56,7 @@ theorem detector_products (R : ℕ → Pair) (E : PrimeEstimates)
       rw [← h₁ k,← h₂ k]
       rfl
 
-/-- Equations (14.1) and (14.2) at θ = 3333/10000, extended to each
+/-- Equations (14.1) and (14.2) for any fixed exponent in (0, 1/3), extended to each
 continuous test. The harmonic weights are unnormalized. -/
 theorem detector_limits (R : ℕ → Pair) (E : PrimeEstimates)
     (H : Petersson.Inputs) (hh : SecondStart.Hecke) (d : MixedInput.AdditiveDavenport)

@@ -6,6 +6,8 @@ noncomputable section
 namespace QuadraticTwists.Arithmetic.Joint
 open Sieve Transfer TraceError Filter Topology Finset Projection PrimeMoment
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem combined_cubic (R : ℕ → Pair) (E : PrimeEstimates)
     (H : Petersson.Inputs) (hh : SecondStart.Hecke) (D : Ramanujan)
     (hw : Tendsto (fun k => K (left R k)) atTop atTop)

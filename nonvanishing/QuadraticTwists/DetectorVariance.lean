@@ -39,11 +39,13 @@ theorem rect_limit (D E : Twist) {z : ℝ} (h : WindowMoments D E z)
   unfold bilinearValue
   ring
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem scalar_limit (J : ℕ → Instance) (D E : Twist)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     {z : ℝ} (hz : z^2 = z) (h : WindowMoments D E z) :
     Tendsto (fun k => scalar (J k) D E) atTop (𝓝 (z * c)) := by
-  have hX := (tendsto_rpow_atTop (show 0 < θ by norm_num [θ])).comp hw
+  have hX := (tendsto_rpow_atTop (show 0 < dl.a by linarith only [dl.pos,dl.lt])).comp hw
   have h1 := h.two (1/100) 1 (by norm_num) (by norm_num) (by norm_num) true
   have h2 := h.zero 1 (3/2) (by norm_num) (by norm_num) (by norm_num) false
   have h3 := h.two (1/100) (1/2) (by norm_num) (by norm_num) (by norm_num) true

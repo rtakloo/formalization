@@ -47,6 +47,8 @@ theorem first_bounded (U : ∀ k, Fin (J k).F.d → ℝ)
       fixed_trace J H hw 1 1 one_pos one_pos
   simpa only [mul_one] using product_bounded J U (fun _ _ => 1) hω hU h₁
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- At the projection length, the constant test in the single-twist
 second moment gives a uniform harmonic square bound. -/
 theorem v_bounded (P : Finset ℕ) (E : PrimeEstimates) (H : SquareTrace.External)
@@ -55,8 +57,8 @@ theorem v_bounded (P : Finset ℕ) (E : PrimeEstimates) (H : SquareTrace.Externa
     (hs : ∀ᶠ k in atTop, sign (J k).F (J k).D = 1)
     (hq : Tendsto (fun k => log ((J k).D.q:ℝ) / log (K (J k))) atTop (𝓝 0)) :
     BoundedRow J (fun k i => (V (J k) P i)^2) := by
-  have ht := (continuous_moments J (a := Projection.θ) P hp D hω E H F
-    (by norm_num [Projection.θ]) (by norm_num [Projection.θ]) hw hs hq
+  have ht := (continuous_moments J (a := dl.a) P hp D hω E H F
+    (by linarith only [dl.pos,dl.lt]) (by norm_num; linarith only [dl.pos,dl.lt]) hw hs hq
     (fun _ => 1) continuous_const).2
   simp only [one_mul] at ht
   exact square_bounded J (fun k => V (J k) P) ht

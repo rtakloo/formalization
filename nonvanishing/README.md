@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 401 Lean modules contain 3,523 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 18 have relative proofs, 6 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 419 Lean modules contain 3,589 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 20 have relative proofs, 6 have conditional deductions, 5 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Corollary 1.3.** [Plus eigenlines](docs/proofs/PlusSpace.md) transfers Theorem 1.1 to both half-integral weight spaces using the Kohnen correspondence, the coefficient formulas and the action at index zero.
 
@@ -16,7 +16,7 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Lemma 16.1.** [Intervals.lemma_16_1](QuadraticTwists/AllIntervals.lean) proves both limits for all six insertions when the twists are fixed and $0<a<1/3$. The [proof guide](docs/proofs/AllIntervals.md) explains how the bounded open rectangle criterion gives arbitrary intervals, including infinite endpoints, and lists the external inputs.
 
-**Lemmas 14.1 and 16.2.** [The combined cubic bound](QuadraticTwists/CombinedDetector.lean) holds for continuous nonnegative local tests of mass one at the exponent used in §15. [The two detector means and three products](docs/proofs/DetectorFive.md) have the required limits on each rectangle of positive limiting mass. [All four mollifier–detector correlations](docs/proofs/CorrelationWindow.md) are proved on these rectangles. [The conditional higher moments and the iterated cutoff bound](docs/proofs/JointCutoff.md) are also proved at this exponent. The full detector exponent range remains open.
+**Lemmas 14.1 and 16.2.** [The projection estimates](docs/proofs/VariableLength.md) hold for all fixed exponents strictly between zero and one third, including the cubic bounds and the conditional version on positive-mass rectangles. The [two-period mixed trace](docs/proofs/ProductPeriod.md) in §20.1 remains conditional.
 
 **Theorem 1.2.** [The counting bound](docs/proofs/CountingWindows.md) holds for fixed distinct admissible twists, every open rectangle and every nonnegative continuous test on any fixed finite set of primes. The proof uses the [two logarithmic comparisons](docs/proofs/CentralWindows.md), including the central-value sign input. Both local laws and bounds within local interval boxes are available in `Intervals.window_laws`.
 

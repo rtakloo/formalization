@@ -7,6 +7,8 @@ open Sieve TraceError Transfer PrimeMoment Finset Filter Topology Real Gaussian 
 
 variable (J : ℕ → Instance) (R : Pair) (P : Finset ℕ)
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 def TraceLimit (g : ∀ k, Fin (J k).F.d → ℝ) (v : ℝ) :=
   ∃ z : ℕ → ℝ, SmallTrace J g z ∧ Tendsto z atTop (𝓝 v)
 

@@ -1,0 +1,236 @@
+class QuadraticTwists.Arithmetic.Joint.DetectorLength : Type
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.Joint.DetectorLength.a : ℝ
+  QuadraticTwists.Arithmetic.Joint.DetectorLength.pos : 0 < DetectorLength.a
+  QuadraticTwists.Arithmetic.Joint.DetectorLength.lt : DetectorLength.a < 1 / 3
+constructor:
+  QuadraticTwists.Arithmetic.Joint.DetectorLength.mk (a : ℝ) (pos : 0 < a) (lt : a < 1 / 3) : DetectorLength
+def QuadraticTwists.Arithmetic.Joint.DetectorLength.pad : DetectorLength → ℝ :=
+fun l => min (DetectorLength.a / 1000) ((1 - 3 * DetectorLength.a) / 100)
+@lemma_14_1 : ∀ [dl : DetectorLength] (R : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => Sieve.K (left R k)) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+              (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                ∀ (D : Transfer.Ramanujan),
+                  (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < TraceError.weight (R k).F i) →
+                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) (G : Transfer.Cube P → ℝ),
+                      Continuous G →
+                        let M :=
+                          ∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                            G z ∂MeasureTheory.Measure.pi fun x => Transfer.satoTate;
+                        let f := fun k i => G (Transfer.coords P hp D (R k).F i);
+                        let x := LeftV R P;
+                        let y := RightV R P;
+                        let u := LeftU R;
+                        let v := RightU R;
+                        1.025 < QuadraticTwists.Projection.c ∧
+                          (Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * u k i) Filter.atTop
+                                (nhds 0) ∧
+                              Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * v k i) Filter.atTop
+                                  (nhds 0) ∧
+                                Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (u k i * u k i))
+                                    Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                                  Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (v k i * v k i))
+                                      Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                                    Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (u k i * v k i))
+                                      Filter.atTop (nhds 0)) ∧
+                            (Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (x k i * u k i))
+                                  Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                                Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (x k i * v k i))
+                                    Filter.atTop (nhds 0) ∧
+                                  Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (y k i * u k i))
+                                      Filter.atTop (nhds 0) ∧
+                                    Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (y k i * v k i))
+                                      Filter.atTop (nhds (QuadraticTwists.Projection.c * M))) ∧
+                              ((∀ (z : Transfer.Cube P), 0 ≤ G z) →
+                                M = 1 →
+                                  ∀ᶠ (k : ℕ) in Filter.atTop,
+                                    (TraceError.mean (R k).F fun i => f k i * |2 + u k i + v k i| ^ 3) ≤ 10 ^ 3)
+Intervals.lemma_16_2 : ∀ (U : ℕ → Pair) (P : Finset ℕ),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            Filter.Tendsto (fun k => Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                  (∀ (k : ℕ), Sieve.forbidden (first (U k)) P = P) →
+                    (∀ (k : ℕ), Sieve.forbidden (second (U k)) P = P) →
+                      ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < TraceError.weight (U k).F t) (D : Transfer.Ramanujan)
+                        (G : Transfer.Cube P → ℝ),
+                        Continuous G →
+                          ∀ (hG : ∀ (v : Transfer.Cube P), 0 ≤ G v),
+                            QuadraticTwists.Gaussian.MethodOfMoments →
+                              ∀ [dl : DetectorLength] (I J : Set ℝ),
+                                I.OrdConnected →
+                                  J.OrdConnected →
+                                    0 <
+                                        Intervals.localMass P G *
+                                          (QuadraticTwists.Gaussian.normalMass I *
+                                            QuadraticTwists.Gaussian.normalMass J) →
+                                      let x := ShortGaussian.Z (left U) P (U 0).D₁;
+                                      let y := ShortGaussian.Z (left U) P (U 0).D₂;
+                                      let ρ := Intervals.density P hp D G (left U);
+                                      let μ :=
+                                        QuadraticTwists.Gaussian.restrictLaw (fun k => Transfer.uniform (U k).F) ρ ⋯
+                                          (QuadraticTwists.Gaussian.window x y I J);
+                                      (∀ᶠ (k : ℕ) in Filter.atTop, 0 < QuadraticTwists.Gaussian.inside x y ρ I J k) ∧
+                                        ProjectedEstimates U μ P ∧
+                                          ∀ᶠ (k : ℕ) in Filter.atTop, (μ k).moment 3 (row (U k) (μ k) P).t ≤ 10 ^ 3
+'QuadraticTwists.Arithmetic.Joint.lemma_14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.Intervals.lemma_16_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QuadraticTwists.Arithmetic.MixedTrace.Retained : {ι : Type} →
+  QuadraticTwists.DoublePoisson.Partition ι → Pair → ℕ → ℕ → ℝ → Prop :=
+fun {ι} T P u v B =>
+  let Z := P.D₁.q * P.D₂.q * v;
+  ∃ I,
+    (∀ t ∈ QuadraticTwists.SaddleSum.candidates Z,
+        ‖I t‖ ≤ ↑t.1 * √(↑P.D₁.q * ↑P.D₂.q) * B / QuadraticTwists.SaddleSum.factor Z t) ∧
+      ‖MixedTrace.separate P T u v -
+            ∑ t ∈ QuadraticTwists.SaddleSum.candidates Z,
+              QuadraticTwists.Poisson.ProductPeriod.entry (Gauss.data P.D₁) (Gauss.data P.D₂) v t * I t‖ ≤
+        B
+@MixedTrace.from_retained : ∀ {ι : Type} (T : QuadraticTwists.DoublePoisson.Partition ι) [inst : Countable ι],
+  QuadraticTwists.DoublePoisson.Formula →
+    FirstMoment.External →
+      SecondStart.Hecke →
+        Cost.DivisorBound →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∀ {M : ℝ},
+                0 < M →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ (P : Pair),
+                        8 ≤ Sieve.K (TraceError.left P) →
+                          P.D₂.q < P.D₁.q →
+                            ∀ (r : ℕ),
+                              0 < r →
+                                ↑P.D₁.q * ↑P.D₂.q * ↑r ≤ Sieve.K (TraceError.left P) →
+                                  (∀ u ∈ r.divisors,
+                                      MixedTrace.Retained T P u (r / u)
+                                        (M * Sieve.K (TraceError.left P) ^ (-1 / 2 + ε / 3))) →
+                                    |TraceError.mixedError P r| ≤
+                                      C * Sieve.K (TraceError.left P) ^ (-1 / 2 + ε) * √(↑P.D₁.q * ↑P.D₂.q * ↑r)
+'QuadraticTwists.Arithmetic.MixedTrace.from_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.ProductTail.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.ProductTail.mode_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+lemma_14_1 : ∀ (R : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => Sieve.K (left R k)) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+              (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                ∀ (D : Transfer.Ramanujan),
+                  (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < TraceError.weight (R k).F i) →
+                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) (G : Transfer.Cube P → ℝ),
+                      Continuous G →
+                        let M :=
+                          ∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                            G z ∂MeasureTheory.Measure.pi fun x => Transfer.satoTate;
+                        let f := fun k i => G (Transfer.coords P hp D (R k).F i);
+                        let x := LeftV R P;
+                        let y := RightV R P;
+                        let u := LeftU R;
+                        let v := RightU R;
+                        1.025 < QuadraticTwists.Projection.c ∧
+                          (Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * u k i) Filter.atTop
+                                (nhds 0) ∧
+                              Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * v k i) Filter.atTop
+                                  (nhds 0) ∧
+                                Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (u k i * u k i))
+                                    Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                                  Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (v k i * v k i))
+                                      Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                                    Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (u k i * v k i))
+                                      Filter.atTop (nhds 0)) ∧
+                            (Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (x k i * u k i))
+                                  Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                                Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (x k i * v k i))
+                                    Filter.atTop (nhds 0) ∧
+                                  Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (y k i * u k i))
+                                      Filter.atTop (nhds 0) ∧
+                                    Filter.Tendsto (fun k => TraceError.mean (R k).F fun i => f k i * (y k i * v k i))
+                                      Filter.atTop (nhds (QuadraticTwists.Projection.c * M))) ∧
+                              ((∀ (z : Transfer.Cube P), 0 ≤ G z) →
+                                M = 1 →
+                                  ∀ᶠ (k : ℕ) in Filter.atTop,
+                                    (TraceError.mean (R k).F fun i => f k i * |2 + u k i + v k i| ^ 3) ≤ 10 ^ 3)
+fun U P E H F d hp hw h₁ h₂ hf hg hω D G hc hG M =>
+  Intervals.lemma_16_2 U P E H F d hp hw h₁ h₂ hf hg hω D G hc hG
+    M : ∀ (U : ℕ → Pair) (P : Finset ℕ),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            Filter.Tendsto (fun k => Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                  (∀ (k : ℕ), Sieve.forbidden (first (U k)) P = P) →
+                    (∀ (k : ℕ), Sieve.forbidden (second (U k)) P = P) →
+                      ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < TraceError.weight (U k).F t) (D : Transfer.Ramanujan)
+                        (G : Transfer.Cube P → ℝ),
+                        Continuous G →
+                          ∀ (hG : ∀ (v : Transfer.Cube P), 0 ≤ G v),
+                            QuadraticTwists.Gaussian.MethodOfMoments →
+                              ∀ (I J : Set ℝ),
+                                I.OrdConnected →
+                                  J.OrdConnected →
+                                    0 <
+                                        Intervals.localMass P G *
+                                          (QuadraticTwists.Gaussian.normalMass I *
+                                            QuadraticTwists.Gaussian.normalMass J) →
+                                      let x := ShortGaussian.Z (left U) P (U 0).D₁;
+                                      let y := ShortGaussian.Z (left U) P (U 0).D₂;
+                                      let ρ := Intervals.density P hp D G (left U);
+                                      let μ :=
+                                        QuadraticTwists.Gaussian.restrictLaw (fun k => Transfer.uniform (U k).F) ρ ⋯
+                                          (QuadraticTwists.Gaussian.window x y I J);
+                                      (∀ᶠ (k : ℕ) in Filter.atTop, 0 < QuadraticTwists.Gaussian.inside x y ρ I J k) ∧
+                                        ProjectedEstimates U μ P ∧
+                                          ∀ᶠ (k : ℕ) in Filter.atTop, (μ k).moment 3 (row (U k) (μ k) P).t ≤ 10 ^ 3
+def QuadraticTwists.Arithmetic.ProductTail.IntegralBound : ℝ → ℝ → ℝ → Prop :=
+fun η ξ ε =>
+  ∃ B k₀,
+    0 < B ∧
+      ∀ (P : Pair),
+        k₀ ≤ Sieve.K (TraceError.left P) →
+          P.D₂.q < P.D₁.q →
+            ∀ (u v : ℕ),
+              0 < u →
+                0 < v →
+                  ↑P.D₁.q * ↑P.D₂.q * ↑v ≤ Sieve.K (TraceError.left P) ^ (1 - η) →
+                    ∀ t ∈ QuadraticTwists.SaddleSum.candidates (P.D₁.q * P.D₂.q * v),
+                      ‖ProductTail.totalIntegral P u v ξ t‖ ≤
+                        ↑t.1 * √(↑P.D₁.q * ↑P.D₂.q) * (B * Sieve.K (TraceError.left P) ^ (-1 / 2 + ε)) /
+                          QuadraticTwists.SaddleSum.factor (P.D₁.q * P.D₂.q * v) t
+ProductTail.pointwise : QuadraticTwists.DoublePoisson.Formula →
+  FirstMoment.External →
+    SecondStart.Hecke →
+      Cost.DivisorBound →
+        ∀ {η ξ ε : ℝ},
+          0 < ε →
+            0 < ξ →
+              ξ ≤ 1 / 20 →
+                2 * ξ < η →
+                  ProductTail.IntegralBound η ξ (ε / 3) →
+                    ∃ C k₀,
+                      0 < C ∧
+                        ∀ (P : Pair),
+                          k₀ ≤ Sieve.K (TraceError.left P) →
+                            P.D₂.q < P.D₁.q →
+                              ∀ (r : ℕ),
+                                0 < r →
+                                  ↑P.D₁.q * ↑P.D₂.q * ↑r ≤ Sieve.K (TraceError.left P) ^ (1 - η) →
+                                    |TraceError.mixedError P r| ≤
+                                      C * Sieve.K (TraceError.left P) ^ (-1 / 2 + ε) * √(↑P.D₁.q * ↑P.D₂.q * ↑r)
+'QuadraticTwists.Arithmetic.ProductTail.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,6 +19,9 @@ variable (U : ℕ → Pair) (P : Finset ℕ)
 
 include E d hp hw h₁ h₂ hf hg hω D hc
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem component_rows (T : Petersson.Inputs) (hh : SecondStart.Hecke) :
     ComponentRows U (ShortGaussian.Z (Joint.left U) P (U 0).D₁)
       (ShortGaussian.Z (Joint.left U) P (U 0).D₂) (density P hp D G (Joint.left U)) (localMass P G) := by
@@ -36,7 +39,44 @@ theorem component_rows (T : Petersson.Inputs) (hh : SecondStart.Hecke) :
     Majorant.Upper.strict (Majorant.combined E T hh D hw a h₁) h3,
     Majorant.Upper.strict (Majorant.combined (J := Joint.right U) E T hh D hw b h₂) h3⟩
 
+end
+
 include H F hG M
+
+section
+variable [dl : DetectorLength]
+
+/-- Lemma 16.2 for every fixed exponent strictly between zero and one third.
+The positive rectangle mass makes the conditional probability well-defined eventually. -/
+theorem lemma_16_2
+    (I J : Set ℝ) (hi : I.OrdConnected) (hj : J.OrdConnected)
+    (hz : 0 < localMass P G * (normalMass I * normalMass J)) :
+    let x := ShortGaussian.Z (Joint.left U) P (U 0).D₁
+    let y := ShortGaussian.Z (Joint.left U) P (U 0).D₂
+    let ρ := density P hp D G (Joint.left U)
+    let μ := restrictLaw (n := fun k => (U k).F.d) (fun k => uniform (U k).F)
+      ρ (fun k i => mul_nonneg (hω k i).le (hG _)) (Gaussian.window x y I J)
+    (∀ᶠ k in atTop, 0 < Gaussian.inside x y ρ I J k) ∧
+    ProjectedEstimates U μ P ∧
+    (∀ᶠ k in atTop, (μ k).moment 3 (Joint.row (U k) (μ k) P).t ≤ 10^3) := by
+  intro x y ρ μ
+  have hd := component_rows U P E d hp hw h₁ h₂ hf hg hω D G hc H.first.petersson H.hecke
+  have h := lemma_16_1 U P E H F d hp (a := dl.a) (by linarith only [dl.pos,dl.lt]) (by linarith only [dl.pos,dl.lt])
+    hw h₁ h₂ hf hg hω D G hc hG M
+  let r : WindowData (n := fun k => (U k).F.d) x y ρ (localMass P G) :=
+    ⟨fun k => uniform (U k).F,fun k i => mul_nonneg (hω k i).le (hG _),
+      I,J,hi,hj,hz,h.plain.intervals⟩
+  have hs (A : Instance) (h : forbidden A P = P) : A.D.q.primeFactors ⊆ P := by
+    rw [forbidden_eq] at h
+    exact fun p hm => h ▸ mem_union_right P hm
+  have hpure := pure_rows U P E H.first.petersson H.hecke d hp hw h₁ h₂
+    (hs _ (hf 0)) (hs _ (hg 0)) hω D G hc
+  have t := four_rows U P E H F d hp hw h₁ h₂ hf hg hω D G hc
+  have hn := assemble U P hpure ⟨t.xu,t.xv,t.yu,t.yv,hd.lp,hd.rp,hd.ls,hd.rs⟩
+  have e := projection U P r M h hn
+  exact ⟨r.mass_pos,e,(components U μ P e).mono fun _ hk => hk.cubic⟩
+
+end
 
 /-- All projection conclusions and a fixed positive simultaneous threshold. -/
 theorem lemma_16_2_fixed

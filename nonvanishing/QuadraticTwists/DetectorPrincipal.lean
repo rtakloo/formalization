@@ -50,13 +50,15 @@ theorem shifted_marks (A : Box) {E Y X : ℝ} (hh : PrimeSum.Harmonic A E)
   exact hb.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) hs)
     (add_nonneg (mul_nonneg hc (log_nonneg hy)) (by positivity)))
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem shifted_coefficient (J : Instance) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p)
-    {s : ℕ} (hs : LocalIndex P s) {E Y : ℝ} (hh : PrimeSum.Harmonic (box J P θ) E)
-    (hc : 0 ≤ (box J P θ).c) (he : 0 ≤ E) (hy : 1 ≤ Y) (hY : Y ≤ (box J P θ).X)
-    {T : Finset ℕ} (ht : T ⊆ (box J P θ).support) (hq : ∀ p ∈ T, (p:ℝ) ≤ Y)
+    {s : ℕ} (hs : LocalIndex P s) {E Y : ℝ} (hh : PrimeSum.Harmonic (box J P dl.a) E)
+    (hc : 0 ≤ (box J P dl.a).c) (he : 0 ≤ E) (hy : 1 ≤ Y) (hY : Y ≤ (box J P dl.a).X)
+    {T : Finset ℕ} (ht : T ⊆ (box J P dl.a).support) (hq : ∀ p ∈ T, (p:ℝ) ≤ Y)
     {d n : ℕ} (hn : Reach T Y d 0 n) (hne : n ≠ 1)
-    {a : Ix} (ha : a ∈ active (K J^θ)) (hsmall : ∀ p ∈ P, (p:ℝ) < (K J^θ)^(1/100:ℝ)) :
-    let A := box J P θ
+    {a : Ix} (ha : a ∈ active (K J^dl.a)) (hsmall : ∀ p ∈ P, (p:ℝ) < (K J^dl.a)^(1/100:ℝ)) :
+    let A := box J P dl.a
     |coefficient J P s (n*idx a)| ≤
       (2^(d+2) * (A.c * log Y + 2*E) / A.normalizer) / √((n*idx a:ℕ):ℝ) := by
   intro A
@@ -70,7 +72,7 @@ theorem shifted_coefficient (J : Instance) (P : Finset ℕ) (hp : ∀ p ∈ P, N
       rcases (hp p h).dvd_mul.mp hd with h₁|h₂
       · exact (mem_sdiff.mp (ht (hn.smooth p (hp p h) h₁))).2 (mem_union_left _ h)
       · exact ((hp p h).coprime_iff_not_dvd.mp (DetectorIndex.coprime
-          (one_lt_rpow (weight_gt _) (by norm_num [θ])) (hp p h).pos (hsmall p h) ha)) h₂
+          (one_lt_rpow (weight_gt _) (by linarith only [dl.pos,dl.lt])) (hp p h).pos (hsmall p h) ha)) h₂
     rw [coefficient_formula J P hp hf]
     change |alpha J.D _ * detector A.p A.X _ / A.normalizer| ≤ _
     rw [abs_div,abs_mul,abs_of_pos hz]

@@ -55,6 +55,8 @@ theorem neg_bound (hu : Bound x y ρ m U A) : Bound x y ρ m (fun k i => -U k i)
 
 variable {J : ℕ → Instance} {x y ρ : Vector (fun k => (J k).F.d)}
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem diag_bound (E : PrimeEstimates) (D : Ramanujan)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (h : TransferRows J x y ρ m) (hd : ∀ k, (J k).D = (J 0).D)
@@ -63,7 +65,7 @@ theorem diag_bound (E : PrimeEstimates) (D : Ramanujan)
   have h₁ := hm.one (1/2) 1 (by norm_num) (by norm_num) (by norm_num) false
   have h₂ := hm.zero (1/2) 1 (by norm_num) (by norm_num) (by norm_num) false
   have ht := ((h₁.sub (h₂.div_const 2)).const_mul 4).comp
-    ((tendsto_rpow_atTop (by norm_num [θ] : 0 < θ)).comp hw)
+    ((tendsto_rpow_atTop (by linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos] : 0 < dl.a)).comp hw)
   have hl := ht.eventually (gt_mem_nhds
     (show (4:ℝ)*(1*(1-1/2)-1*log (1/(1/2))/2) < 0.62 by
       rw [show (1:ℝ)/(1/2)=2 by norm_num]; linarith [log_two_bounds.1]))
@@ -87,7 +89,7 @@ include E H hh hw h hd
 theorem triangle_left :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I1 (X (J k))) 1 (-1/2) i|^6) (15 * 0.0483^3) := by
   have h := affine_high E H hh hw h hd 3 (1/2) 1 1 (-1/2) 0.0483 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(1/2) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -96,7 +98,7 @@ theorem triangle_left :
 theorem triangle_right :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I1 (X (J k))) 0 1 i|^6) (15 * 0.6932^3) := by
   have h := affine_high E H hh hw h hd 3 (1/2) 1 0 1 0.6932 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(1/2) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -105,7 +107,7 @@ theorem triangle_right :
 theorem separated_left :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I0 (X (J k))) 1 0 i|^12) (10395 * 0.125^6) := by
   have h := affine_high E H hh hw h hd 6 (1/100) (1/2) 1 0 0.125 true
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by norm_num [integral])
   rw [constants.2.2] at h
@@ -114,7 +116,7 @@ theorem separated_left :
 theorem separated_right :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I2 (X (J k))) 0 1 i|^4) (3 * 0.4055^2) := by
   have h := affine_high E H hh hw h hd 2 1 (3/2) 0 1 0.4055 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show ((3/2):ℝ)/1 = 3/2 by norm_num]; linarith [log_three_halves_bounds.2])
   rw [constants.1] at h
@@ -123,7 +125,7 @@ theorem separated_right :
 theorem lower_shift :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I3 (X (J k))) 1 (-1/4) i|^6) (15 * 0.0121^3) := by
   have h := affine_high E H hh hw h hd 3 (1/4) (1/2) 1 (-1/4) 0.0121 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show ((1/2):ℝ)/(1/4) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -132,7 +134,7 @@ theorem lower_shift :
 theorem upper_mass :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I4 (X (J k))) 0 1 i|^6) (15 * 0.2877^3) := by
   have h := affine_high E H hh hw h hd 3 (3/4) 1 0 1 0.2877 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(3/4) = 4/3 by norm_num]; linarith [log_four_thirds_bounds.2])
   rw [constants.2.1] at h
@@ -141,7 +143,7 @@ theorem upper_mass :
 theorem lower_mass :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I3 (X (J k))) 0 1 i|^6) (15 * 0.6932^3) := by
   have h := affine_high E H hh hw h hd 3 (1/4) (1/2) 0 1 0.6932 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show ((1/2):ℝ)/(1/4) = 2 by norm_num]; linarith [log_two_bounds.2])
   rw [constants.2.1] at h
@@ -150,7 +152,7 @@ theorem lower_mass :
 theorem upper_shift :
     Upper x y ρ m (fun k i => |Third.lin (J k) (I4 (X (J k))) 1 (-3/4) i|^6) (15 * 0.0056^3) := by
   have h := affine_high E H hh hw h hd 3 (3/4) 1 1 (-3/4) 0.0056 false
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num [θ])
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num; linarith only [dl.pos,dl.lt,dl.low,dl.high,dl.pad_pos])
     (by intro t hl hu; rw [abs_le]; constructor <;> linarith)
     (by rw [integral,show (1:ℝ)/(3/4) = 4/3 by norm_num]; linarith [log_four_thirds_bounds.2])
   rw [constants.2.1] at h

@@ -6,9 +6,12 @@ namespace QuadraticTwists.Arithmetic.Joint
 open Filter Topology Real Finset Sieve Projection TraceError
 open scoped Classical
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 /-- The detector may vary the twist independently of the common family. -/
 def UAt (J : Instance) (D : Twist) (i : Fin J.F.d) :=
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   (∑ p ∈ primes (X^2), if 1/100 ≤ time X p ∧ time X p ≤ 3/2
     then alpha D p * b₁ (time X p) * eigen J.F i p else 0) +
   ∑ p ∈ primes (X^2), ∑ r ∈ primes (X^2),
@@ -19,12 +22,14 @@ theorem UAt_self (J : Instance) : UAt J J.D = U J := rfl
 
 /-- The two scalar sums remaining after the Petersson diagonal. -/
 def scalar (J : Instance) (D E : Twist) :=
-  let X := K J ^ θ
+  let X := K J ^ dl.a
   (∑ p ∈ primes (X^2), if 1/100 ≤ time X p ∧ time X p ≤ 3/2
     then alpha D p * alpha E p * b₁ (time X p)^2 else 0) +
   ∑ p ∈ primes (X^2), ∑ r ∈ primes (X^2),
     if Region (time X p) (time X r)
     then alpha D (p*r) * alpha E (p*r) * b₂ (time X p) (time X r)^2 else 0
+
+end
 
 namespace DetectorIndex
 
@@ -43,19 +48,24 @@ def factorAt (X : ℝ) (D : Twist) : Ix → ℝ
   | .inl p => alpha D p * b₁ (time X p)
   | .inr (p,r) => alpha D (p*r) * b₂ (time X p) (time X r)
 
+section
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 theorem detector_expansion (J : Instance) (D : Twist) (i : Fin J.F.d) :
-    UAt J D i = ∑ a ∈ active (K J ^ θ), factorAt (K J ^ θ) D a * eigen J.F i (idx a) := by
+    UAt J D i = ∑ a ∈ active (K J ^ dl.a), factorAt (K J ^ dl.a) D a * eigen J.F i (idx a) := by
   simp only [UAt,active,sum_disj_sum,sum_filter,sum_product,factorAt,idx]
 
 theorem scalar_expansion (J : Instance) (D E : Twist) :
     scalar J D E =
-      ∑ a ∈ active (K J ^ θ), factorAt (K J ^ θ) D a * factorAt (K J ^ θ) E a := by
+      ∑ a ∈ active (K J ^ dl.a), factorAt (K J ^ dl.a) D a * factorAt (K J ^ dl.a) E a := by
   simp only [scalar,active,sum_disj_sum,sum_filter,sum_product,factorAt]
   congr 1
   · refine sum_congr rfl fun p _ => ?_
     split <;> ring
   · refine sum_congr rfl fun p _ => sum_congr rfl fun r _ => ?_
     split <;> ring
+
+end
 
 variable {X : ℝ} {p r : ℕ}
 

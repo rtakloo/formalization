@@ -429,3 +429,21 @@ check(plus_space + "corollary_1_3", [plus_space + "System." + name for name in (
     "totals", "encode_injective", "outside", "gap", "separated", "scale_sq", "cusp_success",
 )] + ["Plus.coefficient", "Plus.unique_line", "Plus.full_space", joint + "theorem_1_1",
       transfer + "dimension", plus_space + "dimension_top"], smoothing=True)
+check(joint + "lemma_14_1", [joint + name for name in (
+    "detector_limits", "correlation_limits", "cubic_normalized",
+)] + ["Projection.c_bounds"])
+check(intervals + "lemma_16_2", [intervals + name for name in (
+    "component_rows", "pure_rows", "four_rows", "projection", "lemma_16_1",
+)] + ["Components.cubic", joint + "DetectorLength.pad_pos", joint + "DetectorLength.high"])
+product = "Poisson.ProductPeriod."
+check("Arithmetic.MixedTrace.from_retained", [product + x for x in (
+    "wave_sum", "transform_stretch", "coeff_stretch", "charge_sum", "bound",
+    "charge_covers", "uniform_sum",
+)] + ["Arithmetic.MixedDiagonal.product_diagonal", "Arithmetic.MixedTrace.separate_split"])
+check("Arithmetic.ProductTail.truncate", ["Arithmetic.ProductTail." + x for x in (
+    "two_uniform", "guard", "mixed_envelope", "criterion", "empty_outside", "reduction",
+)])
+check("Arithmetic.ProductTail.pointwise", ["Arithmetic.ProductTail." + name for name in (
+    "approximate", "truncate", "eliminate_modes", "mode_data", "inner_error",
+    "exterior_mode", "regroup", "as_packet", "must_keep",
+)] + ["Frequency.balanced", "Arithmetic.MixedTrace.from_retained"])

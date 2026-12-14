@@ -31,4 +31,4 @@ Joint.detector_correlations combines the resulting profiles with the square-sum 
 
 ## Application
 
-Joint.pair_of_powers uses the four proved correlations in the fixed-pair deduction of Theorem 1.1. The [component moment proofs](PairReduction.md) supply its DetectorPowers hypothesis for both twists at every positive truncation. The full interval $0<\theta<1/3$ in Lemma 14.1 also remains open in Lean.
+Joint.pair_of_powers uses the four proved correlations in the fixed-pair deduction of Theorem 1.1. The [component moment proofs](PairReduction.md) supply its DetectorPowers hypothesis for both twists at every positive truncation. See [VariableLength](VariableLength.md) for the complete interval.

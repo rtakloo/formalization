@@ -1,3 +1,4 @@
+import QuadraticTwists.DetectorLength
 import QuadraticTwists.ConditionalWindow
 
 /-! # Propagation of uniform detector traces through both short sums (§16) -/
@@ -29,15 +30,17 @@ theorem small_power (d : ℕ) : ∀ᶠ k in atTop, Y k ^ d ≤ k ^ (1/1000:ℝ) 
 
 variable (J : ℕ → Instance) (R : Pair) (P : Finset ℕ)
 
+variable [dl : QuadraticTwists.Arithmetic.Joint.DetectorLength]
+
 def SmallTrace (g : ∀ k, Fin (J k).F.d → ℝ) (z : ℕ → ℝ) :=
-  ∀ᶠ k in atTop, ∀ s : ℕ, 0 < s → (s:ℝ) < (K (J k) ^ θ) ^ (1/100:ℝ) →
+  ∀ᶠ k in atTop, ∀ s : ℕ, 0 < s → (s:ℝ) < (K (J k) ^ dl.a) ^ (1/100:ℝ) →
     |mean (J k).F (fun i => eigen (J k).F i s * g k i) -
       (if s = 1 then z k else 0)| ≤ K (J k) ^ (-(2:ℝ))
 
 def powers (a b : ℕ) := monomial J (sets J P) (row J R.D₁) (row J R.D₂) a b
 
 def TinyTrace (g : ∀ k, Fin (J k).F.d → ℝ) (z : ℕ → ℝ) :=
-  ∀ᶠ k in atTop, ∀ s : ℕ, 0 < s → (s:ℝ) < K (J k) ^ (1/10000:ℝ) →
+  ∀ᶠ k in atTop, ∀ s : ℕ, 0 < s → (s:ℝ) < K (J k) ^ (dl.pad:ℝ) →
     |mean (J k).F (fun i => eigen (J k).F i s * g k i) -
       (if s = 1 then z k else 0)| ≤ K (J k) ^ (-(2:ℝ))
 
@@ -60,17 +63,17 @@ theorem propagate_tiny (hh : SecondStart.Hecke)
       (if s = 1 then z k else 0) * mixed (sets J P k) (row J R.D₁ k) (row J R.D₂ k) a b 1)
       atTop (𝓝 0) by simpa only [sub_add_cancel,zero_add] using he.add hm
   apply squeeze_zero_norm' _ ((tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp hw)
-  have tiny : ∀ᶠ k in atTop, Y k ^ (a+b) ≤ k ^ (1/100000:ℝ) := by
+  have tiny : ∀ᶠ k in atTop, Y k ^ (a+b) ≤ k ^ (dl.pad/4:ℝ) := by
     have hrate := rate_zero.mul_const ((a+b:ℕ):ℝ)
     rw [zero_mul] at hrate
-    filter_upwards [hrate.eventually_lt_const (by norm_num : (0:ℝ) < 1/100000),
+    filter_upwards [hrate.eventually_lt_const (by linarith [dl.pad_pos] : (0:ℝ) < dl.pad/4),
       eventually_ge_atTop (1:ℝ)] with k hk hl
     rw [Y,← Real.rpow_mul_natCast (zero_le_one.trans hl)]
     exact rpow_le_rpow_of_exponent_le hl hk.le
   filter_upwards [hw.eventually tiny,hg,h.outside s hs,hw.eventually (small_power (a+b)),
     hw.eventually (Y_top.eventually (eventually_ge_atTop 4)),
     hw.eventually (B_top.eventually (eventually_ge_atTop 1)),
-    ((tendsto_rpow_atTop (show (0:ℝ)<1/100000 by norm_num)).comp hw).eventually
+    ((tendsto_rpow_atTop (show (0:ℝ)<dl.pad/4 by linarith [dl.pad_pos])).comp hw).eventually
       (eventually_ge_atTop (s:ℝ))] with k htiny hk hc hd hy hb hsmall
   let I := J k
   have hl := weight_gt I
@@ -86,13 +89,13 @@ theorem propagate_tiny (hh : SecondStart.Hecke)
       |mean I.F (fun i => eigen I.F i s * g k i * eigen I.F i m) -
         (if m = 1 then (if s = 1 then z k else 0) else 0)| ≤ K I ^ (-(2:ℝ)) := by
     rw [one_mul] at hsize
-    have hsm : ((s*m:ℕ):ℝ) < K I ^ (1/10000:ℝ) := by
+    have hsm : ((s*m:ℕ):ℝ) < K I ^ (dl.pad:ℝ) := by
       rw [Nat.cast_mul]
       refine (mul_le_mul hsmall (hsize.trans htiny) (Nat.cast_nonneg _) (by positivity :
-        0 ≤ K I ^ (1/100000:ℝ))).trans_lt ?_
-      change K I ^ (1/100000:ℝ) * K I ^ (1/100000:ℝ) < _
+        0 ≤ K I ^ (dl.pad/4:ℝ))).trans_lt ?_
+      change K I ^ (dl.pad/4:ℝ) * K I ^ (dl.pad/4:ℝ) < _
       rw [← Real.rpow_add hp]
-      exact rpow_lt_rpow_of_exponent_lt hl (by norm_num)
+      exact rpow_lt_rpow_of_exponent_lt hl (by linarith [dl.pad_pos])
     have hh' := hk (s*m) (Nat.mul_pos hs.1 hn) hsm
     have e : (if s*m = 1 then z k else 0) = (if m = 1 then (if s = 1 then z k else 0) else 0) := by
       by_cases h1 : m = 1
@@ -128,6 +131,6 @@ theorem propagate_detector (hh : SecondStart.Hecke)
   apply hk n hn
   have hK := weight_gt (J k)
   rw [← Real.rpow_mul (zero_lt_one.trans hK).le]
-  exact hsmall.trans (rpow_lt_rpow_of_exponent_lt hK (by norm_num [θ]))
+  exact hsmall.trans (rpow_lt_rpow_of_exponent_lt hK (by norm_num; linarith only [dl.pos,dl.low]))
 
 end QuadraticTwists.Arithmetic.Joint.ShortGaussian
