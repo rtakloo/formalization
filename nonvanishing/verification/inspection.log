@@ -588,3 +588,520 @@ Sieve.harmonic_nonzero : ∀ (J : ℕ → Instance) (P : Finset ℕ),
                             Filter.liminf (fun k => (Transfer.tilted (J k).F 1 ⋯).mass {i | (J k).X.central i ≠ 0})
                               Filter.atTop
 'QuadraticTwists.Arithmetic.Sieve.harmonic_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure QuadraticTwists.Arithmetic.SquareTrace.External : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.SquareTrace.External.first : FirstMoment.External
+  QuadraticTwists.Arithmetic.SquareTrace.External.hecke : SecondStart.Hecke
+  QuadraticTwists.Arithmetic.SquareTrace.External.bessel : Complement.DLMF
+  QuadraticTwists.Arithmetic.SquareTrace.External.poisson : DoublePoisson.Formula
+  QuadraticTwists.Arithmetic.SquareTrace.External.progression : EulerZero.EulerMaclaurin
+  QuadraticTwists.Arithmetic.SquareTrace.External.mellin : DiagonalMellin.Inputs
+constructor:
+  QuadraticTwists.Arithmetic.SquareTrace.External.mk (first : FirstMoment.External) (hecke : SecondStart.Hecke)
+    (bessel : Complement.DLMF) (poisson : DoublePoisson.Formula) (progression : EulerZero.EulerMaclaurin)
+    (mellin : DiagonalMellin.Inputs) : SquareTrace.External
+def QuadraticTwists.DoublePoisson.Formula : Prop :=
+∀ (F : ℝ × ℝ → ℂ),
+  ContDiff ℝ (↑⊤) F →
+    HasCompactSupport F →
+      ∀ (N : ℕ),
+        0 < N →
+          ∀ (r s : ℤ),
+            (Summable fun p => F (↑(r + ↑N * p.1), ↑(s + ↑N * p.2))) ∧
+              HasSum (fun z => Poisson.phase N z.1 r * Poisson.phase N z.2 s / ↑N ^ 2 * DoublePoisson.transform N F z)
+                (∑' (p : ℤ × ℤ), F (↑(r + ↑N * p.1), ↑(s + ↑N * p.2)))
+def QuadraticTwists.Arithmetic.EulerZero.EulerMaclaurin : Prop :=
+∀ (j : ℕ),
+  2 ≤ j →
+    ∃ D,
+      0 < D ∧
+        ∀ (f : ℝ → ℝ),
+          f 0 = 0 →
+            (∀ (n : ℕ) (x : ℝ), 0 < x → HasDerivAt (deriv^[n] f) (deriv^[n + 1] f x) x) →
+              (∀ n < j, EulerZero.Vanish (deriv^[n] f)) →
+                MeasureTheory.IntegrableOn f (Set.Ioi 0) MeasureTheory.volume →
+                  MeasureTheory.IntegrableOn (deriv^[j] f) (Set.Ioi 0) MeasureTheory.volume →
+                    ∀ (q : ℕ),
+                      0 < q →
+                        ∀ (b : ZMod q),
+                          |(∑' (m : ℕ), if ↑m = b then f ↑m else 0) - (∫ (x : ℝ) in Set.Ioi 0, f x) / ↑q| ≤
+                            D * ↑q ^ (j - 1) * ∫ (x : ℝ) in Set.Ioi 0, |deriv^[j] f x|
+structure QuadraticTwists.Arithmetic.DiagonalMellin.Inputs : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.DiagonalMellin.Inputs.zeta : Nonempty DiagonalMellin.Zeta
+  QuadraticTwists.Arithmetic.DiagonalMellin.Inputs.shift : DiagonalMellin.Shift
+constructor:
+  QuadraticTwists.Arithmetic.DiagonalMellin.Inputs.mk (zeta : Nonempty DiagonalMellin.Zeta)
+    (shift : DiagonalMellin.Shift) : DiagonalMellin.Inputs
+Gauss.data : Twist → Poisson.Primitive
+@SquareTrace.uniform : ∀ {η A : ℝ},
+  0 < η →
+    0 < A →
+      SquareTrace.External →
+        ∃ C K₀,
+          0 < C ∧
+            ∀ (J : Instance),
+              K₀ ≤ Sieve.K J →
+                sign J.F J.D = 1 →
+                  ∀ (r : ℕ),
+                    0 < r →
+                      ↑r ≤ Sieve.K J ^ (1 - η) →
+                        ‖SquareTrace.moment J r - SquareTrace.main J r - SquareTrace.nonzero J r‖ ≤ C * Sieve.K J ^ (-A)
+'QuadraticTwists.Arithmetic.SquareTrace.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DoublePoisson.Window.moment : ∀ {ξ η : ℝ},
+  SquareTrace.External →
+    ∀ {R : ℝ},
+      0 < ξ →
+        ξ ≤ 1 / 20 →
+          0 < R →
+            0 < η →
+              ∃ C K₀,
+                0 < C ∧
+                  ∀ (J : Instance),
+                    K₀ ≤ Sieve.K J →
+                      sign J.F J.D = 1 →
+                        ∀ (r : ℕ),
+                          0 < r →
+                            ↑J.D.q ^ 2 * ↑r ≤ Sieve.K J ^ (1 - η) →
+                              ‖SquareTrace.moment J r - SquareTrace.main J r -
+                                    DoublePoisson.Window.exterior J (fun u v => DoublePoisson.Window.square J u v ξ)
+                                      r‖ ≤
+                                C * Sieve.K J ^ (-R)
+'QuadraticTwists.DoublePoisson.Window.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exterior.support : ∀ (J : Instance) {u v k : ℕ} {b z : Exterior.Grid},
+  Exterior.exterior J u v k b z ≠ 0 → z ≠ 0 ∧ (z.1 * z.2 ≤ 0 ∨ ↑(J.D.q ^ 2 * v) ≤ z.1 * z.2)
+structure QuadraticTwists.SaddleSum.FourierData (B K ν C U d σ : ℝ) (I W₀ : ℂ) : Type
+number of parameters: 9
+fields:
+  QuadraticTwists.SaddleSum.FourierData.κ : ℝ → ℝ
+  QuadraticTwists.SaddleSum.FourierData.W : ℝ → ℂ
+  QuadraticTwists.SaddleSum.FourierData.W₁ : ℝ → ℂ
+  QuadraticTwists.SaddleSum.FourierData.F : ℝ → ℂ
+  QuadraticTwists.SaddleSum.FourierData.R : ℝ
+  QuadraticTwists.SaddleSum.FourierData.short : 6 * C * self.R ≤ d ^ 2
+  QuadraticTwists.SaddleSum.FourierData.inv : Saddle.InversePair self.W self.W₁
+  QuadraticTwists.SaddleSum.FourierData.support : self.W₁ (ν / d) = 0 ∨ self.κ (d / ν) = 1
+  QuadraticTwists.SaddleSum.FourierData.bounded : ∀ (z : ℝ), |self.κ z| ≤ 1
+  QuadraticTwists.SaddleSum.FourierData.lip : ∀ (z w : ℝ), |self.κ z - self.κ w| ≤ B * |z - w|
+  QuadraticTwists.SaddleSum.FourierData.int : MeasureTheory.IntegrableOn (fun s => (|s| + s ^ 2) * ‖self.W s‖)
+      (Set.Icc (-self.R) self.R) MeasureTheory.volume
+  QuadraticTwists.SaddleSum.FourierData.moment : ∫ (s : ℝ) in Set.Icc (-self.R) self.R, (|s| + s ^ 2) * ‖self.W s‖ ≤
+      B * SaddleSum.radial d U ν
+  QuadraticTwists.SaddleSum.FourierData.int₁ : MeasureTheory.IntegrableOn
+      (fun s => Saddle.integrand self.κ ν C (2 * σ * U) s * self.W s) (Set.Icc (-self.R) self.R) MeasureTheory.volume
+  QuadraticTwists.SaddleSum.FourierData.int₂ : MeasureTheory.IntegrableOn
+      (fun s => Saddle.linearized self.κ ν C (2 * σ * U) d s * self.W s) (Set.Icc (-self.R) self.R) MeasureTheory.volume
+  QuadraticTwists.SaddleSum.FourierData.tail : ‖(∫ (s : ℝ) in Set.Icc (-self.R) self.R,
+            Saddle.linearized self.κ ν C (2 * σ * U) d s * self.W s) -
+          ∫ (s : ℝ), Saddle.linearized self.κ ν C (2 * σ * U) d s * self.W s‖ ≤
+      B * C / (d * K ^ 2) * SaddleSum.radial d U ν
+  QuadraticTwists.SaddleSum.FourierData.omitted : ‖I - SaddleSum.shortAngle self.κ ν C σ U self.R self.W‖ ≤
+      B * C / (d * K ^ 2) * SaddleSum.radial d U ν
+  QuadraticTwists.SaddleSum.FourierData.gaussian : self.W₁ (ν / d) =
+      Saddle.wave (-σ * Real.pi / 4) * ↑(SaddleSum.radial d U ν) *
+        ∫ (s : ℝ), self.F s * Saddle.wave (σ * s ^ 2 / (4 * U * (ν / d)))
+  QuadraticTwists.SaddleSum.FourierData.inversion : ∫ (s : ℝ), self.F s = W₀
+  QuadraticTwists.SaddleSum.FourierData.fourier : MeasureTheory.Integrable self.F MeasureTheory.volume
+  QuadraticTwists.SaddleSum.FourierData.second : MeasureTheory.Integrable (fun s => ‖self.F s‖ * s ^ 2)
+      MeasureTheory.volume
+  QuadraticTwists.SaddleSum.FourierData.fourier_moment : ∫ (s : ℝ), ‖self.F s‖ * s ^ 2 ≤ 4 * (ν / d) * B
+constructor:
+  QuadraticTwists.SaddleSum.FourierData.mk {B K ν C U d σ : ℝ} {I W₀ : ℂ} (κ : ℝ → ℝ) (W W₁ F : ℝ → ℂ) (R : ℝ)
+    (short : 6 * C * R ≤ d ^ 2) (inv : Saddle.InversePair W W₁) (support : W₁ (ν / d) = 0 ∨ κ (d / ν) = 1)
+    (bounded : ∀ (z : ℝ), |κ z| ≤ 1) (lip : ∀ (z w : ℝ), |κ z - κ w| ≤ B * |z - w|)
+    (int : MeasureTheory.IntegrableOn (fun s => (|s| + s ^ 2) * ‖W s‖) (Set.Icc (-R) R) MeasureTheory.volume)
+    (moment : ∫ (s : ℝ) in Set.Icc (-R) R, (|s| + s ^ 2) * ‖W s‖ ≤ B * SaddleSum.radial d U ν)
+    (int₁ :
+      MeasureTheory.IntegrableOn (fun s => Saddle.integrand κ ν C (2 * σ * U) s * W s) (Set.Icc (-R) R)
+        MeasureTheory.volume)
+    (int₂ :
+      MeasureTheory.IntegrableOn (fun s => Saddle.linearized κ ν C (2 * σ * U) d s * W s) (Set.Icc (-R) R)
+        MeasureTheory.volume)
+    (tail :
+      ‖(∫ (s : ℝ) in Set.Icc (-R) R, Saddle.linearized κ ν C (2 * σ * U) d s * W s) -
+            ∫ (s : ℝ), Saddle.linearized κ ν C (2 * σ * U) d s * W s‖ ≤
+        B * C / (d * K ^ 2) * SaddleSum.radial d U ν)
+    (omitted : ‖I - SaddleSum.shortAngle κ ν C σ U R W‖ ≤ B * C / (d * K ^ 2) * SaddleSum.radial d U ν)
+    (gaussian :
+      W₁ (ν / d) =
+        Saddle.wave (-σ * Real.pi / 4) * ↑(SaddleSum.radial d U ν) *
+          ∫ (s : ℝ), F s * Saddle.wave (σ * s ^ 2 / (4 * U * (ν / d))))
+    (inversion : ∫ (s : ℝ), F s = W₀) (fourier : MeasureTheory.Integrable F MeasureTheory.volume)
+    (second : MeasureTheory.Integrable (fun s => ‖F s‖ * s ^ 2) MeasureTheory.volume)
+    (fourier_moment : ∫ (s : ℝ), ‖F s‖ * s ^ 2 ≤ 4 * (ν / d) * B) : SaddleSum.FourierData B K ν C U d σ I W₀
+structure QuadraticTwists.SaddleSum.Boxes (B H K ν : ℝ) (Q Z : ℕ) (t : SaddleSum.Triple) (I W₀ : ℂ) : Type
+number of parameters: 9
+fields:
+  QuadraticTwists.SaddleSum.Boxes.n : ℕ
+  QuadraticTwists.SaddleSum.Boxes.b : Fin self.n → SaddleSum.Piece B K ν Q Z t
+  QuadraticTwists.SaddleSum.Boxes.count : ↑self.n ≤ H * (1 + Real.log K) ^ 2
+  QuadraticTwists.SaddleSum.Boxes.outside : ‖I - ∑ l, (self.b l).value‖ ≤
+      SaddleSum.allowance K (SaddleSum.unitCost B) Q Z t
+  QuadraticTwists.SaddleSum.Boxes.partition : ‖SaddleSum.principalTerm ν Q Z t (W₀ - ∑ l, (self.b l).w)‖ ≤
+      SaddleSum.allowance K (SaddleSum.unitCost B) Q Z t
+constructor:
+  QuadraticTwists.SaddleSum.Boxes.mk {B H K ν : ℝ} {Q Z : ℕ} {t : SaddleSum.Triple} {I W₀ : ℂ} (n : ℕ)
+    (b : Fin n → SaddleSum.Piece B K ν Q Z t) (count : ↑n ≤ H * (1 + Real.log K) ^ 2)
+    (outside : ‖I - ∑ l, (b l).value‖ ≤ SaddleSum.allowance K (SaddleSum.unitCost B) Q Z t)
+    (partition :
+      ‖SaddleSum.principalTerm ν Q Z t (W₀ - ∑ l, (b l).w)‖ ≤ SaddleSum.allowance K (SaddleSum.unitCost B) Q Z t) :
+    SaddleSum.Boxes B H K ν Q Z t I W₀
+structure QuadraticTwists.SaddleSum.Expansion {Q : ℕ} {D E : Poisson.Primitive} (J J' : Instance) (B H K : ℝ)
+  (i : Poisson.Period Q D) (j : Poisson.Period Q E) (u v : ℕ) (integral : SaddleSum.Triple → ℂ) (value : ℂ) : Prop
+number of parameters: 14
+fields:
+  QuadraticTwists.SaddleSum.Expansion.omitted : ‖value -
+          SaddleSum.sum i j v (SaddleSum.candidates (Q ^ 2 * v)) integral‖ ≤
+      H * K ^ (-2)
+  QuadraticTwists.SaddleSum.Expansion.retained : ∀ (t : SaddleSum.Triple),
+      SaddleSum.Candidate (Q ^ 2 * v) t →
+        SaddleSum.coefficient i j v t ≠ 0 →
+          Nonempty
+            (SaddleSum.Boxes B H K (K - 1) Q (Q ^ 2 * v) t (integral t)
+              (SaddleSum.weights J J' (K - 1) u Q (Q ^ 2 * v) t))
+constructor:
+  QuadraticTwists.SaddleSum.Expansion.mk {Q : ℕ} {D E : Poisson.Primitive} {J J' : Instance} {B H K : ℝ}
+    {i : Poisson.Period Q D} {j : Poisson.Period Q E} {u v : ℕ} {integral : SaddleSum.Triple → ℂ} {value : ℂ}
+    (omitted : ‖value - SaddleSum.sum i j v (SaddleSum.candidates (Q ^ 2 * v)) integral‖ ≤ H * K ^ (-2))
+    (retained :
+      ∀ (t : SaddleSum.Triple),
+        SaddleSum.Candidate (Q ^ 2 * v) t →
+          SaddleSum.coefficient i j v t ≠ 0 →
+            Nonempty
+              (SaddleSum.Boxes B H K (K - 1) Q (Q ^ 2 * v) t (integral t)
+                (SaddleSum.weights J J' (K - 1) u Q (Q ^ 2 * v) t))) :
+    SaddleSum.Expansion J J' B H K i j u v integral value
+structure QuadraticTwists.Arithmetic.Localization.Local (J : Instance) (u v : ℕ) (ξ B F : ℝ) : Prop
+number of parameters: 6
+fields:
+  QuadraticTwists.Arithmetic.Localization.Local.nonstationary : ‖Localization.far J u v ξ‖ ≤ F * Sieve.K J ^ (-2)
+  QuadraticTwists.Arithmetic.Localization.Local.extension : Localization.tails J u v ξ ≤ F * Sieve.K J ^ (-2)
+  QuadraticTwists.Arithmetic.Localization.Local.saddle : ∀ t ∈ Exterior.candidatesAt J v,
+      SaddleSum.coefficient (Exterior.period J) (Exterior.period J) v t ≠ 0 →
+        Nonempty
+          (SaddleSum.Boxes B F (Sieve.K J) (Sieve.K J - 1) J.D.q (J.D.q ^ 2 * v) t (Reduction.integral J u v t)
+            (SaddleSum.weights J J (Sieve.K J - 1) u J.D.q (J.D.q ^ 2 * v) t))
+constructor:
+  QuadraticTwists.Arithmetic.Localization.Local.mk {J : Instance} {u v : ℕ} {ξ B F : ℝ}
+    (nonstationary : ‖Localization.far J u v ξ‖ ≤ F * Sieve.K J ^ (-2))
+    (extension : Localization.tails J u v ξ ≤ F * Sieve.K J ^ (-2))
+    (saddle :
+      ∀ t ∈ Exterior.candidatesAt J v,
+        SaddleSum.coefficient (Exterior.period J) (Exterior.period J) v t ≠ 0 →
+          Nonempty
+            (SaddleSum.Boxes B F (Sieve.K J) (Sieve.K J - 1) J.D.q (J.D.q ^ 2 * v) t (Reduction.integral J u v t)
+              (SaddleSum.weights J J (Sieve.K J - 1) u J.D.q (J.D.q ^ 2 * v) t))) :
+    Localization.Local J u v ξ B F
+Localization.stationary : ∀ (ξ : ℝ) {η : ℝ},
+  0 < η → 0 < ξ → ξ ≤ 1 / 20 → SquareTrace.External → Localization.Bounds ξ η → Reduction.Stationary η
+def QuadraticTwists.Arithmetic.Reduction.Stationary : ℝ → Prop :=
+fun η =>
+  ∃ B H K₀,
+    0 < B ∧
+      0 ≤ H ∧
+        ∀ (J : Instance),
+          K₀ ≤ Sieve.K J →
+            sign J.F J.D = 1 →
+              ∀ (u v : ℕ),
+                0 < u →
+                  0 < v →
+                    ↑J.D.q ^ 2 * (↑u * ↑v) ≤ Sieve.K J ^ (1 - η) →
+                      SaddleSum.Expansion J J B H (Sieve.K J) (Poisson.individual (Transform.datum J))
+                        (Poisson.individual (Transform.datum J)) u v (Reduction.integral J u v) (Hyperbola.raw J u v)
+structure QuadraticTwists.Arithmetic.Reduction.Packets (J : Instance) (R B : ℝ) (D : Aggregate.Expansion) : Prop
+number of parameters: 4
+fields:
+  QuadraticTwists.Arithmetic.Reduction.Packets.identity : ∀ (β : ℕ → ℝ),
+      (∀ (r : ℕ), |β r| ≤ 1) →
+        Hyperbola.pairSum R β (Hyperbola.entry J (Hyperbola.model J)) = Aggregate.leading D (Sieve.K J) R β
+  QuadraticTwists.Arithmetic.Reduction.Packets.count : ↑D.divisors.card ≤ B
+  QuadraticTwists.Arithmetic.Reduction.Packets.moduli : ∀ g ∈ D.divisors, 0 < D.Q g ∧ D.Q g ≤ ↑J.D.q ^ 2
+  QuadraticTwists.Arithmetic.Reduction.Packets.boxes : ∀ g ∈ D.divisors,
+      ∀ u ∈ Aggregate.indices R,
+        ∀ e ∈ Aggregate.indices R, Aggregate.BoxEstimates (D.packets g u e) (Sieve.K J) (D.Q g) R B u e
+constructor:
+  QuadraticTwists.Arithmetic.Reduction.Packets.mk {J : Instance} {R B : ℝ} {D : Aggregate.Expansion}
+    (identity :
+      ∀ (β : ℕ → ℝ),
+        (∀ (r : ℕ), |β r| ≤ 1) →
+          Hyperbola.pairSum R β (Hyperbola.entry J (Hyperbola.model J)) = Aggregate.leading D (Sieve.K J) R β)
+    (count : ↑D.divisors.card ≤ B) (moduli : ∀ g ∈ D.divisors, 0 < D.Q g ∧ D.Q g ≤ ↑J.D.q ^ 2)
+    (boxes :
+      ∀ g ∈ D.divisors,
+        ∀ u ∈ Aggregate.indices R,
+          ∀ e ∈ Aggregate.indices R, Aggregate.BoxEstimates (D.packets g u e) (Sieve.K J) (D.Q g) R B u e) :
+    Reduction.Packets J R B D
+def QuadraticTwists.Arithmetic.Reduction.Separated : ℝ → ℝ → Prop :=
+fun η δ =>
+  ∃ C K₀,
+    1 ≤ C ∧
+      ∀ (J : Instance),
+        K₀ ≤ Sieve.K J → ∀ (R : ℝ), TraceError.InRange J η R → ∃ D, Reduction.Packets J R (C * Sieve.K J ^ δ) D
+@Pointwise.equation_2_3 : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      SquareTrace.External →
+        Cost.DivisorBound →
+          Reduction.Stationary η →
+            ∃ C K₀,
+              0 < C ∧
+                ∀ (J : Instance),
+                  K₀ ≤ Sieve.K J →
+                    sign J.F J.D = 1 →
+                      ∀ (r : ℕ),
+                        0 < r →
+                          ↑J.D.q ^ 2 * ↑r ≤ Sieve.K J ^ (1 - η) →
+                            |TraceError.squareError J r| ≤ C * Sieve.K J ^ (-(1 / 2) + ε) * ↑J.D.q * √↑r
+'QuadraticTwists.Arithmetic.Pointwise.equation_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Reduction.equation_2_1 : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      SquareTrace.External →
+        Cost.DivisorBound → Reduction.Stationary η → Reduction.Separated η (ε / 2) → TraceError.SquareConclusion η ε
+'QuadraticTwists.Arithmetic.Reduction.equation_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTrace.equality : ∀ (P : Pair) {ι : Type} [inst : Countable ι] (T : DoublePoisson.Partition ι),
+  DoublePoisson.Formula →
+    FirstMoment.External →
+      SecondStart.Hecke →
+        6 ≤ Sieve.K (TraceError.left P) →
+          P.D₂.q < P.D₁.q →
+            ∀ (r : ℕ),
+              0 < r →
+                MixedTrace.complexMoment P r =
+                  MixedTrace.complexMain P r + MixedTrace.oscillation P T r + ↑(MixedTrace.error P r)
+def QuadraticTwists.Arithmetic.MixedTrace.Classification : Prop :=
+∀ (X Y : Twist), X.q = Y.q → X.χ (-1) = Y.χ (-1) → X.value = Y.value
+MixedTrace.order_free : ∀ (P : Pair) {ι : Type} [inst : Countable ι] (T : DoublePoisson.Partition ι),
+  DoublePoisson.Formula →
+    FirstMoment.External →
+      SecondStart.Hecke →
+        6 ≤ Sieve.K (TraceError.left P) →
+          MixedTrace.Classification →
+            ∀ (r : ℕ),
+              0 < r →
+                ∃ R,
+                  (R = P ∨ R = MixedTrace.swap P) ∧
+                    R.D₂.q < R.D₁.q ∧
+                      MixedTrace.complexMoment P r =
+                        MixedTrace.complexMain P r + MixedTrace.oscillation R T r + ↑(MixedTrace.error R r)
+MixedCharacter.prefix_bound : ∀ (P : Pair), MixedDiagonal.Prefix P (TraceError.period P)
+MixedDiagonal.weighted : MellinBounds.Inputs →
+  Cost.DivisorBound →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ C,
+          0 < C ∧
+            ∀ (P : Pair),
+              8 ≤ Sieve.K (TraceError.left P) →
+                ∀ (B : ℝ),
+                  0 ≤ B →
+                    MixedDiagonal.Prefix P B →
+                      ∀ (X : ℝ),
+                        1 ≤ X →
+                          Aggregate.weighted X (MixedTrace.error P) ≤ C * B * X ^ (1 + ε) / Sieve.K (TraceError.left P)
+structure QuadraticTwists.Arithmetic.MixedReduction.External : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.MixedReduction.External.first : FirstMoment.External
+  QuadraticTwists.Arithmetic.MixedReduction.External.hecke : SecondStart.Hecke
+  QuadraticTwists.Arithmetic.MixedReduction.External.poisson : DoublePoisson.Formula
+constructor:
+  QuadraticTwists.Arithmetic.MixedReduction.External.mk (first : FirstMoment.External) (hecke : SecondStart.Hecke)
+    (poisson : DoublePoisson.Formula) : MixedReduction.External
+def QuadraticTwists.Arithmetic.MixedReduction.Stationary : Twist → Twist → Prop :=
+fun X Y =>
+  ∃ B H K₀,
+    0 < B ∧
+      0 ≤ H ∧
+        ∀ (P : Pair),
+          P.D₁ = X →
+            P.D₂ = Y →
+              K₀ ≤ Sieve.K (TraceError.left P) →
+                ∀ (u v : ℕ),
+                  0 < u →
+                    0 < v →
+                      TraceError.period P ^ 2 * (↑u * ↑v) ≤ Sieve.K (TraceError.left P) ^ (3 / 4) →
+                        SaddleSum.Expansion (TraceError.left P) (Joint.second P) B H (Sieve.K (TraceError.left P))
+                          (MixedTrace.firstPeriod P) (MixedTrace.secondPeriod P) u v (MixedReduction.integral P u v)
+                          (MixedReduction.raw P u v)
+structure QuadraticTwists.Arithmetic.MixedReduction.Packets (P : Pair) (R B : ℝ) (D : Aggregate.Expansion) : Prop
+number of parameters: 4
+fields:
+  QuadraticTwists.Arithmetic.MixedReduction.Packets.identity : ∀ (β : ℕ → ℝ),
+      (∀ (r : ℕ), |β r| ≤ 1) →
+        Hyperbola.pairSum R β (MixedReduction.entry P (MixedReduction.model P)) =
+          Aggregate.leading D (Sieve.K (TraceError.left P)) R β
+  QuadraticTwists.Arithmetic.MixedReduction.Packets.count : ↑D.divisors.card ≤ B
+  QuadraticTwists.Arithmetic.MixedReduction.Packets.moduli : ∀ g ∈ D.divisors,
+      0 < D.Q g ∧ D.Q g ≤ TraceError.period P ^ 2
+  QuadraticTwists.Arithmetic.MixedReduction.Packets.boxes : ∀ g ∈ D.divisors,
+      ∀ u ∈ Aggregate.indices R,
+        ∀ e ∈ Aggregate.indices R,
+          Aggregate.BoxEstimates (D.packets g u e) (Sieve.K (TraceError.left P)) (D.Q g) R B u e
+constructor:
+  QuadraticTwists.Arithmetic.MixedReduction.Packets.mk {P : Pair} {R B : ℝ} {D : Aggregate.Expansion}
+    (identity :
+      ∀ (β : ℕ → ℝ),
+        (∀ (r : ℕ), |β r| ≤ 1) →
+          Hyperbola.pairSum R β (MixedReduction.entry P (MixedReduction.model P)) =
+            Aggregate.leading D (Sieve.K (TraceError.left P)) R β)
+    (count : ↑D.divisors.card ≤ B) (moduli : ∀ g ∈ D.divisors, 0 < D.Q g ∧ D.Q g ≤ TraceError.period P ^ 2)
+    (boxes :
+      ∀ g ∈ D.divisors,
+        ∀ u ∈ Aggregate.indices R,
+          ∀ e ∈ Aggregate.indices R,
+            Aggregate.BoxEstimates (D.packets g u e) (Sieve.K (TraceError.left P)) (D.Q g) R B u e) :
+    MixedReduction.Packets P R B D
+def QuadraticTwists.Arithmetic.MixedReduction.Separated : Twist → Twist → ℝ → Prop :=
+fun X Y δ =>
+  ∃ C K₀,
+    1 ≤ C ∧
+      ∀ (P : Pair),
+        P.D₁ = X →
+          P.D₂ = Y →
+            K₀ ≤ Sieve.K (TraceError.left P) →
+              ∀ (R : ℝ),
+                1 ≤ R →
+                  R ≤ TraceError.period P ^ (-(4 / 3)) * Sieve.K (TraceError.left P) ^ (2 / 3) →
+                    ∃ D, MixedReduction.Packets P R (C * Sieve.K (TraceError.left P) ^ δ) D
+@MixedReduction.equation_2_4 : ∀ {ε : ℝ},
+  0 < ε →
+    MixedReduction.External →
+      Cost.DivisorBound →
+        ∀ {X Y : Twist},
+          Y.q < X.q →
+            MixedReduction.Stationary X Y → MixedReduction.Separated X Y (ε / 2) → TraceError.MixedConclusion X Y ε
+MixedReduction.both_orders : ∀ (P : Pair) {ε : ℝ},
+  0 < ε →
+    MixedReduction.External →
+      Cost.DivisorBound →
+        MixedTrace.Classification →
+          (∀ (X Y : Twist), Y.q < X.q → MixedReduction.Stationary X Y) →
+            (∀ (X Y : Twist), Y.q < X.q → MixedReduction.Separated X Y (ε / 2)) → TraceError.MixedConclusion P.D₁ P.D₂ ε
+'QuadraticTwists.Arithmetic.MixedReduction.both_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QuadraticTwists.Frequency.Nonstationary : Prop :=
+∀ (D : ℕ → ℝ) (s : ℝ),
+  0 < s →
+    ∃ L,
+      0 < L ∧
+        ∀ (W : ℝ × ℝ → ℂ),
+          Frequency.amplitude W D →
+            ∀ (d : ℝ × ℝ),
+              Frequency.vector d →
+                ∀ (g : ℕ → ℝ × ℝ → ℝ),
+                  Frequency.Jet d g →
+                    ∀ (R : ℝ),
+                      1 ≤ R →
+                        (∀ (p : ℝ × ℝ), Frequency.band p → R / 4 ≤ |g 1 p| ∧ ∀ (n : ℕ), |g (n + 1) p| ≤ 6 * R) →
+                          ‖Frequency.oscillate W (g 0)‖ ≤ L * R ^ (-s)
+Frequency.log_form : ∀ (J L : Instance) {u v c Q : ℕ},
+  0 < u → 0 < v → 0 < c → 0 < Q → ∀ (b : ℤ × ℤ), Frequency.LogForm J L u v c Q b
+Frequency.amplitudes : MellinBounds.Inputs →
+  ∃ D₀,
+    ∀ (J L : Instance),
+      4 ≤ Sieve.K J →
+        Sieve.K J = Sieve.K L → ∀ (u : ℕ), 0 < u → ∀ (b : ℤ × ℤ), Frequency.amplitude (Frequency.window J L u b) D₀
+@FiniteTrace.square_uniform : ∀ {η ξ A : ℝ},
+  SquareTrace.External →
+    Frequency.Nonstationary →
+      0 < ξ →
+        ξ ≤ 1 / 20 →
+          2 * ξ < η →
+            0 < A →
+              ∃ C K₀,
+                0 < C ∧
+                  ∀ (J : Instance),
+                    K₀ ≤ Sieve.K J →
+                      sign J.F J.D = 1 →
+                        ∀ (r : ℕ),
+                          0 < r →
+                            ↑J.D.q ^ 2 * ↑r ≤ Sieve.K J ^ (1 - η) →
+                              ‖SquareTrace.moment J r - SquareTrace.main J r - FiniteTrace.square J r ξ‖ ≤
+                                C * Sieve.K J ^ (-A)
+'QuadraticTwists.Arithmetic.FiniteTrace.square_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteTrace.mixed_uniform : ∀ {η ξ A : ℝ},
+  MixedReduction.External →
+    Frequency.Nonstationary →
+      0 < ξ →
+        ξ ≤ 1 / 20 →
+          2 * ξ < η →
+            0 < A →
+              ∃ C K₀,
+                0 < C ∧
+                  ∀ (P : Pair),
+                    K₀ ≤ Sieve.K (TraceError.left P) →
+                      P.D₂.q < P.D₁.q →
+                        ∀ (r : ℕ),
+                          0 < r →
+                            ↑(MixedTrace.Q P) ^ 2 * ↑r ≤ Sieve.K (TraceError.left P) ^ (1 - η) →
+                              ‖↑(TraceError.mixedError P r) - ↑(MixedTrace.error P r) - FiniteTrace.mixed P r ξ‖ ≤
+                                C * Sieve.K (TraceError.left P) ^ (-A)
+'QuadraticTwists.Arithmetic.FiniteTrace.mixed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteTrace.dichotomy : ∀ {J L : Instance} {D E : Poisson.Primitive} {Q u v j : ℕ} {b z : ℤ × ℤ}
+  (i : Poisson.Period Q D) (e : Poisson.Period Q E),
+  z ∈ Frequency.kept J Q v j b →
+    DoublePoisson.packet DoublePoisson.Dyadic.partition J L i e u v (j + 1) b z ≠ 0 →
+      (j + 1, z) ∈ SaddleSum.candidates (Q ^ 2 * v) ∨ ↑(Q ^ 2 * v) ≤ z.1 * z.2 ∧ z.1 * z.2 < 256 * ↑Q ^ 2 * ↑v
+@SaddleMellin.square_transfer : ∀ {χ ψ : Poisson.Primitive} (J : Instance) {η R : ℝ},
+  0 < η →
+    TraceError.InRange J η R →
+      1 < Real.log (Sieve.K J) →
+        MellinBounds.Inputs →
+          ∀ (i : Poisson.Period J.D.q χ) (j : Poisson.Period J.D.q ψ) {β : ℕ → ℝ} {κ : ℕ → ℂ} {ω : ℂ},
+            (∀ (n : ℕ), |β n| ≤ 1) →
+              (∀ (n : ℕ), ‖κ n‖ ≤ 1) →
+                ‖ω‖ = 1 →
+                  ∀ {X : ℝ},
+                    0 ≤ X →
+                      (∀ (f g γ : ℕ → ℕ → ℂ),
+                          (∀ (a b : ℕ), ‖f a b‖ ≤ 1) →
+                            (∀ (c d : ℕ), ‖g c d‖ ≤ 1) →
+                              (∀ u ∈ Aggregate.indices R,
+                                  ∀ v ∈ Aggregate.indices (R / ↑u), ‖γ u v‖ ≤ 8 * Real.pi / (↑u * √↑v)) →
+                                ‖∑ u ∈ Aggregate.indices R,
+                                      ∑ v ∈ Aggregate.indices (R / ↑u),
+                                        γ u v * SaddleMellin.contract (Sieve.K J) i j v f g‖ ≤
+                                  X) →
+                        |∑ u ∈ Aggregate.indices R,
+                              ∑ v ∈ Aggregate.indices (R / ↑u),
+                                β (u * v) * SaddleSum.entry u v (κ u) ω (SaddleSum.main J J (Sieve.K J) i j u v)| ≤
+                          SaddleMellin.constant * (1 + Real.log (Real.log (Sieve.K J))) ^ 2 * X
+@MobiusBox.equation_8_1 : ∀ {g : ℕ} (M : ℝ) (q N : ℕ) (A B : MobiusBox.Pair → ℂ) (L : ℕ → ℂ),
+  0 < g →
+    (∑ r ∈ MobiusBox.domain q N,
+        if MobiusBox.free q r ∧ MobiusBox.primitive r then MobiusBox.original M g A B L r else 0) =
+      ∑ e ∈ Finset.Icc 1 N,
+        MobiusBox.mu e * ↑(1 / (↑g * ↑e)) *
+          ∑ p ∈ MobiusBox.grid q (N / e),
+            MobiusBox.entry M q (MobiusBox.pairSum (MobiusBox.left e A)) (MobiusBox.pairSum (MobiusBox.right q e B))
+              (fun w => L (e * w)) p
+@MobiusBox.dual_bound : ∀ {q g : ℕ} {K M T C l R : ℝ},
+  2 ≤ K →
+    1 ≤ C →
+      0 < R →
+        0 < l →
+          0 < q →
+            ↑q ≤ l →
+              l ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+                l ^ 2 * R ≤ K →
+                  0 < g →
+                    Lattice.Differencing →
+                      Lattice.FirstDerivative C →
+                        M = K ∨ M = 2 - K →
+                          0 < T →
+                            (∀ (n : ℕ), ↑n ≤ 2 * K → TraceError.tau n ≤ T) →
+                              ∀ {F G : ℕ → MobiusBox.Pair → ℂ} {J : ℕ → ℕ → ℂ} {χ : ℕ → ℂ},
+                                (∀ (u : ℕ), MobiusBox.Small (F u)) →
+                                  (∀ (u : ℕ), MobiusBox.Small (G u)) →
+                                    (∀ (u n : ℕ), ‖J u n‖ ≤ 1) →
+                                      (∀ (u : ℕ), ‖χ u‖ ≤ 1) →
+                                        ‖∑ u ∈ Aggregate.indices R,
+                                              χ u / ↑u *
+                                                ∑ r ∈ MobiusBox.domain q ⌊R / ↑u⌋₊,
+                                                  if MobiusBox.free q r ∧ MobiusBox.primitive r then
+                                                    MobiusBox.original M g (F u) (G u) (J u) r
+                                                  else 0‖ ≤
+                                          MobiusBox.boxCount K * MobiusBox.price K C T l R 1 1 / ↑g * Aggregate.Z ^ 2
+'QuadraticTwists.MobiusBox.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -24,7 +24,7 @@ The Mellin estimates use integer shifts and the Gamma recurrence. [SmoothMellin]
 
 ## Second moment boundary
 
-[SecondStart](../../QuadraticTwists/SecondStart.lean) additionally takes the classical Hecke multiplication formula. It truncates both original indices below N. After writing m′ = um it retains um < N. The limit in (5.2) and the finite diagonal split are proved with that convention. The separate limiting evaluations, double Poisson transformation and the uniform estimates for the nonzero frequencies are further obligations. See [Complement](Complement.md) for the independent Bessel transform calculation.
+[SecondStart](../../QuadraticTwists/SecondStart.lean) additionally takes the classical Hecke multiplication formula. It truncates both original indices below N. After writing m′ = um it retains um < N. The limit in (5.2) and the finite diagonal split are proved with that convention. The [square trace](SquareTrace.md) and [mixed trace](MixedTrace.md) now prove the separate limiting evaluations and the double Poisson step. The [stationary phase estimates](Reduction.md) are still required. See [Complement](Complement.md) for the independent Bessel transform calculation.
 
 ## Correction to the older interface
 

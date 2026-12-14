@@ -4,7 +4,9 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Scope.** Several arguments are complete relative to standard theorems. The main arithmetic results still have manuscript-specific hypotheses. The project does not yet derive the density bounds from the paper's initial data and external results alone.
 
-The current source comprises 58 Lean modules. The [uniform first moment](docs/proofs/FirstMoment.md), [lattice estimate](docs/proofs/Lattice.md), [mollifier normalization](docs/proofs/Mollifier.md) and [tested first moment](docs/proofs/Linear.md) are useful entry points. The [two-measure deductions](QuadraticTwists/BothMeasures.lean) make the residual assumptions of the nonvanishing assertions explicit.
+The 95 Lean modules include 1,711 indexed public theorems and lemmas. The [finite trace formulas](docs/proofs/FiniteTrace.md) reduce the second moments to finite sums of explicit integrals. The [square](docs/proofs/Reduction.md) and [mixed](docs/proofs/MixedReduction.md) reductions locate the two remaining steps for (2.1) and (2.4). These are the uniform estimates for the oscillatory integrals and the application of the separated lattice bounds to the finite leading sum.
+
+The [uniform first moment](docs/proofs/FirstMoment.md), [lattice estimate](docs/proofs/Lattice.md), [mollifier normalization](docs/proofs/Mollifier.md) and [tested first moment](docs/proofs/Linear.md) are useful entry points. The [two-measure deductions](QuadraticTwists/BothMeasures.lean) make the residual assumptions of the nonvanishing assertions explicit.
 
 - [Status and remaining work](docs/Status.md)
 - [All 38 manuscript statements and their coverage](docs/Claims.md)

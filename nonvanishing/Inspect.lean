@@ -49,3 +49,53 @@ open QuadraticTwists QuadraticTwists.Arithmetic
 #print axioms Sieve.polynomial_limit
 #check @Sieve.harmonic_nonzero
 #print axioms Sieve.harmonic_nonzero
+
+-- §§5–9. Inspect the external results and the two remaining internal steps.
+#print SquareTrace.External
+#print DoublePoisson.Formula
+#print EulerZero.EulerMaclaurin
+#print DiagonalMellin.Inputs
+#check @Gauss.data
+#check @SquareTrace.uniform
+#print axioms SquareTrace.uniform
+#check @DoublePoisson.Window.moment
+#print axioms DoublePoisson.Window.moment
+#check @Exterior.support
+#print SaddleSum.FourierData
+#print SaddleSum.Boxes
+#print SaddleSum.Expansion
+#print Localization.Local
+#check @Localization.stationary
+#print Reduction.Stationary
+#print Reduction.Packets
+#print Reduction.Separated
+#check @Pointwise.equation_2_3
+#print axioms Pointwise.equation_2_3
+#check @Reduction.equation_2_1
+#print axioms Reduction.equation_2_1
+#check @MixedTrace.equality
+#print MixedTrace.Classification
+#check @MixedTrace.order_free
+#check @MixedCharacter.prefix_bound
+#check @MixedDiagonal.weighted
+#print MixedReduction.External
+#print MixedReduction.Stationary
+#print MixedReduction.Packets
+#print MixedReduction.Separated
+#check @MixedReduction.equation_2_4
+#check @MixedReduction.both_orders
+#print axioms MixedReduction.both_orders
+
+-- Finite truncation including the two Fourier variables
+#print Frequency.Nonstationary
+#check @Frequency.log_form
+#check @Frequency.amplitudes
+#check @FiniteTrace.square_uniform
+#print axioms FiniteTrace.square_uniform
+#check @FiniteTrace.mixed_uniform
+#print axioms FiniteTrace.mixed_uniform
+#check @FiniteTrace.dichotomy
+#check @SaddleMellin.square_transfer
+#check @MobiusBox.equation_8_1
+#check @MobiusBox.dual_bound
+#print axioms MobiusBox.dual_bound
