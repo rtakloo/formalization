@@ -1,0 +1,2420 @@
+@QuadraticTwists.Aggregate.pos_index : ∀ {R : ℝ} {u : ℕ}, u ∈ QuadraticTwists.Aggregate.indices R → 0 < ↑u
+@QuadraticTwists.Aggregate.le_index : ∀ {R : ℝ} {u : ℕ}, u ∈ QuadraticTwists.Aggregate.indices R → 0 ≤ R → ↑u ≤ R
+@QuadraticTwists.Aggregate.card_indices : ∀ {R : ℝ}, 0 ≤ R → ↑(QuadraticTwists.Aggregate.indices R).card ≤ R
+QuadraticTwists.Aggregate.decay_nonneg : ∀ (u : ℕ), 0 ≤ QuadraticTwists.Aggregate.decay u
+QuadraticTwists.Aggregate.decay_summable : Summable QuadraticTwists.Aggregate.decay
+QuadraticTwists.Aggregate.Z_nonneg : 0 ≤ QuadraticTwists.Aggregate.Z
+QuadraticTwists.Aggregate.decay_sum : ∀ (s : Finset ℕ),
+  ∑ u ∈ s, QuadraticTwists.Aggregate.decay u ≤ QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Aggregate.saddle_sum : ∀ {R : ℝ},
+  0 < R →
+    ∑ u ∈ QuadraticTwists.Aggregate.indices R, ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u), √↑v / ↑u ≤
+      R * √R * QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Aggregate.rescale : ∀ {A B C D q₀ v e : ℕ},
+  0 < e → e.Coprime q₀ → A * (e * B) + e * C * D = q₀ ^ 2 * v → ∃ w, v = e * w ∧ A * B + C * D = q₀ ^ 2 * w
+@QuadraticTwists.Aggregate.phase_rescale : ∀ {x y t : ℝ},
+  0 < t → 0 ≤ x → 0 ≤ y → QuadraticTwists.Projection.phase (t * x) (t * y) = QuadraticTwists.Projection.phase x y
+@QuadraticTwists.Aggregate.modulus : ∀ {q Q : ℝ},
+  0 < Q → 0 < q → Q ≤ q ^ 2 → Q ^ (2 / 3) ≤ q ^ (4 / 3) ∧ Q ^ (1 / 3) ≤ q ^ (2 / 3)
+@QuadraticTwists.Aggregate.lattice_range : ∀ {K q R V Q : ℝ},
+  0 < q →
+    0 ≤ R →
+      q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+        0 < Q →
+          Q ≤ q ^ 2 →
+            ∀ {u e : ℕ},
+              u ∈ QuadraticTwists.Aggregate.indices R →
+                e ∈ QuadraticTwists.Aggregate.indices R → V ≤ Q * R / (↑u * ↑e) → V ≤ K ^ (2 / 3) * Q ^ (1 / 3)
+@QuadraticTwists.Aggregate.box_bound : ∀ {q R U V Q : ℝ},
+  0 < q →
+    0 < R →
+      0 < Q →
+        Q ≤ q ^ 2 →
+          ∀ {u e : ℕ},
+            u ∈ QuadraticTwists.Aggregate.indices R →
+              e ∈ QuadraticTwists.Aggregate.indices R →
+                0 < V →
+                  U ≤ V → V ≤ Q * R / (↑u * ↑e) → √(Q / V) * Q ^ (-(2 / 3)) * √(U * V) ≤ q ^ (2 / 3) * √R / (√↑u * √↑e)
+@QuadraticTwists.Aggregate.weight_rescale : ∀ {x y g e w : ℝ},
+  0 < g →
+    0 < e →
+      0 < x →
+        0 < y →
+          1 / (√(e * w) * (g ^ 2 * e * x * (g ^ 2 * e * y)) ^ (1 / 4)) = 1 / (g * e) * (1 / (√w * (x * y) ^ (1 / 4)))
+@QuadraticTwists.Aggregate.scale_pos : ∀ {K q R : ℝ}, 0 < K → 0 < q → 0 < R → 0 < QuadraticTwists.Aggregate.scale K q R
+@QuadraticTwists.Aggregate.saddle_scale : ∀ {K q R : ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+          K ^ (-(3 / 2)) * q ^ 2 * (R * √R) ≤ QuadraticTwists.Aggregate.scale K q R * K ^ (-(1 / 2))
+@QuadraticTwists.Aggregate.diagonal_scale : ∀ {K q R : ℝ},
+  1 ≤ K → 1 ≤ q → 1 ≤ R → q ^ (4 / 3) * R ≤ K ^ (2 / 3) → R / K ≤ QuadraticTwists.Aggregate.scale K q R
+@QuadraticTwists.Aggregate.integrate_box : ∀ {K U V Q : ℝ} {f : QuadraticTwists.Aggregate.IntegralBox}
+  {C mass value : ℝ},
+  QuadraticTwists.Aggregate.Realizes f K Q U V C mass value →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        1 ≤ C →
+          V ≤ K ^ (2 / 3) * Q ^ (1 / 3) → |value| ≤ mass * (K ^ (1 / 6) * QuadraticTwists.Aggregate.envelope Q U V)
+@QuadraticTwists.Aggregate.BoxEstimates.oscillation : ∀ {K R Q : ℝ} {p : QuadraticTwists.Aggregate.Packet} {B : ℝ}
+  {u e : ℕ},
+  QuadraticTwists.Aggregate.BoxEstimates p K Q R B u e →
+    ∀ b ∈ p.boxes,
+      p.V b ≤ K ^ (2 / 3) * Q ^ (1 / 3) →
+        ∀ (β : ℕ → ℝ),
+          (∀ (r : ℕ), |β r| ≤ 1) →
+            |QuadraticTwists.Aggregate.test R β (p.coeff b)| ≤
+              p.mass b * (K ^ (1 / 6) * QuadraticTwists.Aggregate.envelope Q (p.U b) (p.V b))
+@QuadraticTwists.Aggregate.packet_bound : ∀ {K q R Q B : ℝ} {β : ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+          0 < Q →
+            Q ≤ q ^ 2 →
+              ∀ {u e : ℕ},
+                u ∈ QuadraticTwists.Aggregate.indices R →
+                  e ∈ QuadraticTwists.Aggregate.indices R →
+                    ∀ {p : QuadraticTwists.Aggregate.Packet},
+                      QuadraticTwists.Aggregate.BoxEstimates p K Q R B u e →
+                        (∀ (r : ℕ), |β r| ≤ 1) →
+                          |K ^ (-(1 / 2)) / (↑u * ↑e) * QuadraticTwists.Aggregate.packetValue p R β| ≤
+                            B * QuadraticTwists.Aggregate.scale K q R * QuadraticTwists.Aggregate.decay u *
+                              QuadraticTwists.Aggregate.decay e
+@QuadraticTwists.Aggregate.sum_decay : ∀ {B : ℝ} (s : Finset ℕ) (f : ℕ → ℝ),
+  0 ≤ B → (∀ i ∈ s, |f i| ≤ B * QuadraticTwists.Aggregate.decay i) → |∑ i ∈ s, f i| ≤ B * QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Aggregate.leading_bound : ∀ {K q R B : ℝ} {β : ℕ → ℝ} {D : QuadraticTwists.Aggregate.Expansion}
+  {E : ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            QuadraticTwists.Aggregate.Estimates D E K q R B →
+              (∀ (r : ℕ), |β r| ≤ 1) →
+                |QuadraticTwists.Aggregate.leading D K R β| ≤
+                  B ^ 2 * QuadraticTwists.Aggregate.scale K q R * QuadraticTwists.Aggregate.Z ^ 2
+@QuadraticTwists.Aggregate.bounded_factor : ∀ {a b : ℝ}, |a| ≤ 1 → |a * b| ≤ |b|
+@QuadraticTwists.Aggregate.remainder_bound : ∀ {K q R B : ℝ} {β : ℕ → ℝ} {D : QuadraticTwists.Aggregate.Expansion}
+  {E : ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            QuadraticTwists.Aggregate.Estimates D E K q R B →
+              (∀ (r : ℕ), |β r| ≤ 1) →
+                |QuadraticTwists.Aggregate.remainder D R β| ≤
+                  B * QuadraticTwists.Aggregate.scale K q R * QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Aggregate.diagonal_bound : ∀ {K q R B : ℝ} {β : ℕ → ℝ} {D : QuadraticTwists.Aggregate.Expansion}
+  {E : ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            QuadraticTwists.Aggregate.Estimates D E K q R B →
+              (∀ (r : ℕ), |β r| ≤ 1) →
+                |QuadraticTwists.Aggregate.test R β D.diag| ≤ B * QuadraticTwists.Aggregate.scale K q R
+@QuadraticTwists.Aggregate.duality : ∀ {R : ℝ} {E : ℕ → ℝ} {T : ℝ},
+  (∀ (β : ℕ → ℝ), (∀ (r : ℕ), |β r| ≤ 1) → QuadraticTwists.Aggregate.dual R β E ≤ T) →
+    QuadraticTwists.Aggregate.weighted R E ≤ T
+@QuadraticTwists.Aggregate.finite_bound : ∀ {K q R B : ℝ} {D : QuadraticTwists.Aggregate.Expansion} {E : ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            QuadraticTwists.Aggregate.Estimates D E K q R B →
+              QuadraticTwists.Aggregate.weighted R E ≤
+                B ^ 2 * (1 + QuadraticTwists.Aggregate.Z + QuadraticTwists.Aggregate.Z ^ 2) *
+                  QuadraticTwists.Aggregate.scale K q R
+@QuadraticTwists.Aggregate.constant_pos : ∀ {C : ℝ}, 1 ≤ C → 0 < QuadraticTwists.Aggregate.constant C
+@QuadraticTwists.Aggregate.weighted_bound : ∀ {K q R : ℝ} {D : QuadraticTwists.Aggregate.Expansion} {E : ℕ → ℝ}
+  {ε C : ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ C →
+          0 < ε →
+            q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+              QuadraticTwists.Aggregate.Estimates D E K q R (C * K ^ (ε / 2)) →
+                QuadraticTwists.Aggregate.weighted R E ≤
+                  QuadraticTwists.Aggregate.constant C * K ^ (-(1 / 3) + ε) * q ^ (2 / 3) * √R
+@QuadraticTwists.Aggregate.mixed_bound : ∀ {K q R : ℝ} {D : QuadraticTwists.Aggregate.Expansion} {E : ℕ → ℝ} {ε C : ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ C →
+          0 < ε →
+            R ≤ q ^ (-(4 / 3)) * K ^ (2 / 3) →
+              QuadraticTwists.Aggregate.Estimates D E K q R (C * K ^ (ε / 2)) →
+                QuadraticTwists.Aggregate.weighted R E ≤
+                  QuadraticTwists.Aggregate.constant C * q ^ (2 / 3) * K ^ (-(1 / 3) + ε) * √R
+@QuadraticTwists.Aggregate.insertion : ∀ {R : ℝ} {E a : ℕ → ℝ} {W : ℝ},
+  (∀ r ∈ QuadraticTwists.Aggregate.indices R, |a r| ≤ W / √↑r) →
+    |∑ r ∈ QuadraticTwists.Aggregate.indices R, a r * E r| ≤ W * QuadraticTwists.Aggregate.weighted R E
+QuadraticTwists.Arithmetic.Instance.completed_zero : ∀ (J : QuadraticTwists.Arithmetic.Instance) (i : Fin J.F.d),
+  J.completed i 0 = J.X.central i
+QuadraticTwists.Arithmetic.Instance.vanishes : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  J.FE → QuadraticTwists.Arithmetic.sign J.F J.D = -1 → ∀ (i : Fin J.F.d), J.X.central i = 0
+QuadraticTwists.Arithmetic.Instance.total_one : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (J k).F.d) (k : ℕ), (QuadraticTwists.Arithmetic.Instance.family J μ).total k = 1
+QuadraticTwists.Arithmetic.Instance.central_lower : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (J k).F.d) (h : ℕ → ℝ) {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 / 2 →
+      (QuadraticTwists.Arithmetic.Instance.family J μ).Profile (QuadraticTwists.Arithmetic.Instance.centralEvent J μ h)
+          1 1 (1 + δ) ((1 - 2 * δ) / 3) →
+        (1 - 2 * δ) / (4 + δ) ≤
+          Filter.liminf
+            ((QuadraticTwists.Arithmetic.Instance.family J μ).mass
+              (QuadraticTwists.Arithmetic.Instance.centralEvent J μ h))
+            Filter.atTop
+QuadraticTwists.Arithmetic.Instance.simple_lower : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (J k).F.d) (b : ℕ → ℝ),
+  (∀ᶠ (k : ℕ) in Filter.atTop, 0 < b k) →
+    (∀ (k : ℕ), (J k).FE) →
+      (∀ (k : ℕ), QuadraticTwists.Arithmetic.sign (J k).F (J k).D = -1) →
+        ((QuadraticTwists.Arithmetic.Instance.family J μ).RankProfiles
+            (QuadraticTwists.Arithmetic.Instance.derivativeEvent J μ b) (1 / 3) fun a => (1 + a) ^ 3 - 1) →
+          37 / 64 ≤
+            Filter.liminf
+              ((QuadraticTwists.Arithmetic.Instance.family J μ).mass
+                (QuadraticTwists.Arithmetic.Instance.simpleEvent J μ))
+              Filter.atTop
+@QuadraticTwists.Arithmetic.Continued.unique : ∀ {F : QuadraticTwists.Arithmetic.Population}
+  {D : QuadraticTwists.Arithmetic.Twist} (X Y : QuadraticTwists.Arithmetic.Continued F D) (i : Fin F.d), X.L i = Y.L i
+@QuadraticTwists.Arithmetic.Continued.forced_zero : ∀ {F : QuadraticTwists.Arithmetic.Population}
+  {D : QuadraticTwists.Arithmetic.Twist} (X : QuadraticTwists.Arithmetic.Continued F D),
+  QuadraticTwists.Arithmetic.sign F D = -1 →
+    (∀ (i : Fin F.d), X.central i = QuadraticTwists.Arithmetic.sign F D * X.central i) →
+      ∀ (i : Fin F.d), X.central i = 0
+@QuadraticTwists.Arithmetic.Pair.weighted : ∀ {P : ℕ → QuadraticTwists.Arithmetic.Pair}
+  {μ : QuadraticTwists.Arithmetic.Pair.Weights P},
+  QuadraticTwists.Arithmetic.Pair.HasMoments P μ →
+    1 / 10 ^ 16 ≤ Filter.liminf (fun k => (μ k).mass (P k).simultaneous) Filter.atTop
+@QuadraticTwists.Arithmetic.Pair.ordinary : ∀ {P : ℕ → QuadraticTwists.Arithmetic.Pair}
+  {μ : ℕ → QuadraticTwists.Arithmetic.Pair.Weights P} {e : ℕ → ℝ},
+  (∀ (j : ℕ), QuadraticTwists.Arithmetic.Pair.HasMoments P (μ j)) →
+    Filter.Tendsto e Filter.atTop (nhds 0) →
+      (∀ (j : ℕ),
+          ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (s : Finset (Fin (P k).F.d)), (μ j k).mass s ≤ ↑s.card / ↑(P k).F.d + e j) →
+        1 / 10 ^ 16 ≤ Filter.liminf (fun k => ↑(P k).simultaneous.card / ↑(P k).F.d) Filter.atTop
+QuadraticTwists.Arithmetic.Sieve.mean_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    QuadraticTwists.Arithmetic.Sieve.RawEstimates J μ P a →
+      Filter.Tendsto
+        ((QuadraticTwists.Arithmetic.Instance.family J μ).mean (QuadraticTwists.Arithmetic.Sieve.stat J μ P a))
+        Filter.atTop (nhds 1)
+QuadraticTwists.Arithmetic.Sieve.fixed_square : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    QuadraticTwists.Arithmetic.Sieve.RawEstimates J μ P a →
+      Filter.Tendsto (fun k => Real.log ↑(J k).D.q / Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k))) Filter.atTop
+          (nhds 0) →
+        Filter.Tendsto
+          ((QuadraticTwists.Arithmetic.Instance.family J μ).second (QuadraticTwists.Arithmetic.Sieve.stat J μ P a))
+          Filter.atTop (nhds (1 + 1 / a))
+QuadraticTwists.Arithmetic.Sieve.conductor : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) {δ M : ℝ},
+  0 < M →
+    Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+      (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+        ∃ U,
+          Filter.Tendsto U Filter.atTop (nhds (1 + δ)) ∧
+            ∀ᶠ (k : ℕ) in Filter.atTop,
+              Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k) * ↑(J k).D.q) /
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k)) ≤
+                U k
+QuadraticTwists.Arithmetic.Sieve.upper_square : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) {a δ : ℝ},
+  0 < a →
+    QuadraticTwists.Arithmetic.Sieve.RawEstimates J μ P a →
+      ∀ {U : ℕ → ℝ},
+        Filter.Tendsto U Filter.atTop (nhds (1 + δ)) →
+          (∀ᶠ (k : ℕ) in Filter.atTop,
+              Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k) * ↑(J k).D.q) /
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k)) ≤
+                U k) →
+            ∃ Q,
+              Filter.Tendsto Q Filter.atTop (nhds (1 + (1 + δ) / a)) ∧
+                ∀ᶠ (k : ℕ) in Filter.atTop,
+                  (QuadraticTwists.Arithmetic.Instance.family J μ).second
+                      (QuadraticTwists.Arithmetic.Sieve.stat J μ P a) k ≤
+                    Q k
+QuadraticTwists.Arithmetic.Sieve.nonvanishing : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) {δ M : ℝ},
+  0 ≤ δ →
+    δ < 1 / 2 →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            (∀ (a : ℝ), 0 < a → a < (1 - 2 * δ) / 3 → QuadraticTwists.Arithmetic.Sieve.RawEstimates J μ P a) →
+              (1 - 2 * δ) / (4 + δ) ≤
+                Filter.liminf
+                  ((QuadraticTwists.Arithmetic.Instance.family J μ).mass (QuadraticTwists.Arithmetic.Sieve.nonzero J μ))
+                  Filter.atTop
+QuadraticTwists.Derivative.smooth : ∀ (a b : ℝ), ContDiff ℝ (↑⊤) (QuadraticTwists.Derivative.profile a b)
+@QuadraticTwists.Derivative.right : ∀ {a b x : ℝ},
+  b < a → (a + b) / 2 ≤ x → QuadraticTwists.Derivative.profile a b x = 0
+@QuadraticTwists.Derivative.left : ∀ {a b x : ℝ}, b < a → x ≤ b → QuadraticTwists.Derivative.profile a b x = 3 * (1 + x)
+QuadraticTwists.Derivative.cubic : ∀ (b : ℝ), ∫ (x : ℝ) in 0 ..b, (1 + x) * (3 * (1 + x)) = (1 + b) ^ 3 - 1
+@QuadraticTwists.Derivative.estimates : ∀ {a b : ℝ},
+  0 < b →
+    b < a →
+      (1 + b) ^ 3 - 1 ≤ QuadraticTwists.Derivative.first a (QuadraticTwists.Derivative.profile a b) ∧
+        0 ≤ QuadraticTwists.Derivative.excess a (QuadraticTwists.Derivative.profile a b) ∧
+          QuadraticTwists.Derivative.excess a (QuadraticTwists.Derivative.profile a b) ≤
+            QuadraticTwists.Derivative.first a (QuadraticTwists.Derivative.profile a b)
+@QuadraticTwists.Derivative.optimize : ∀ {F : QuadraticTwists.Moments.Family} {E : F.Event} {A : ℝ},
+  0 < A → QuadraticTwists.Derivative.Inputs F E A → QuadraticTwists.Moments.Lower (F.mass E) (1 - 1 / (1 + A) ^ 3)
+@QuadraticTwists.Derivative.proportion : ∀ {F : QuadraticTwists.Moments.Family} {E : F.Event} {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 / 2 →
+      QuadraticTwists.Derivative.Inputs F E ((1 - 2 * δ) / (3 + 3 * δ)) →
+        QuadraticTwists.Moments.Lower (F.mass E) (1 - ((3 + 3 * δ) / (4 + δ)) ^ 3)
+QuadraticTwists.Derivative.first_eq : ∀ (a : ℝ) {g : ℝ → ℝ},
+  Continuous g →
+    QuadraticTwists.Derivative.first a g = (∫ (x : ℝ) in 0 ..a, g x) + ∫ (x : ℝ) in 0 ..a, ∫ (t : ℝ) in x..a, g t
+QuadraticTwists.Derivative.excess_eq : ∀ (a : ℝ) (g : ℝ → ℝ),
+  QuadraticTwists.Derivative.excess a g = ∫ (x : ℝ) in 0 ..a, ∫ (y : ℝ) in 0 ..1, (g x * y) ^ 2
+QuadraticTwists.Arithmetic.Instance.completed_deriv : ∀ (J : QuadraticTwists.Arithmetic.Instance) (i : Fin J.F.d),
+  J.X.central i = 0 → deriv (J.completed i) 0 = deriv (J.X.L i) ↑J.F.halfWeight
+QuadraticTwists.Arithmetic.Instance.simple_lower_smooth : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (J k).F.d) (b : ℕ → ℝ),
+  (∀ᶠ (k : ℕ) in Filter.atTop, 0 < b k) →
+    (∀ (k : ℕ), (J k).FE) →
+      (∀ (k : ℕ), QuadraticTwists.Arithmetic.sign (J k).F (J k).D = -1) →
+        QuadraticTwists.Derivative.Inputs (QuadraticTwists.Arithmetic.Instance.family J μ)
+            (QuadraticTwists.Arithmetic.Instance.derivativeEvent J μ b) (1 / 3) →
+          37 / 64 ≤
+            Filter.liminf
+              ((QuadraticTwists.Arithmetic.Instance.family J μ).mass
+                (QuadraticTwists.Arithmetic.Instance.simpleEvent J μ))
+              Filter.atTop
+@QuadraticTwists.Derivative.sharp : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      Continuous g →
+        QuadraticTwists.Derivative.first a g ^ 2 ≤ ((1 + a) ^ 3 - 1) * QuadraticTwists.Derivative.excess a g
+QuadraticTwists.Residue.local_matrix : ∀ (p b d u v x y : ℝ),
+  1 < p →
+    let s := -p / (p - 1);
+    let U := u - 2 / p * (s * v);
+    let X := x - 2 / p * (s * y);
+    U * X + (b + d) / p * (U * (s * y) + X * (s * v)) + (p + b ^ 2 + b * d + d ^ 2) / p ^ 2 * (s * v) * (s * y) =
+      u * x + (2 - b - d) / (p - 1) * (u * y + x * v) +
+        (p + b ^ 2 + b * d + d ^ 2 - 4 * (b + d) + 4) / (p - 1) ^ 2 * v * y
+QuadraticTwists.Residue.diagonal_remainder : ∀ (p b d : ℝ),
+  1 < p →
+    (p + b ^ 2 + b * d + d ^ 2 - 4 * (b + d) + 4) / (p - 1) ^ 2 =
+      1 / (p - 1) + (1 - b + (1 - d) + (1 - b) ^ 2 + (1 - b) * (1 - d) + (1 - d) ^ 2) / (p - 1) ^ 2
+QuadraticTwists.Residue.local_first : ∀ (p b u v : ℝ),
+  1 < p → u - 2 / p * (-p / (p - 1) * v) + b / p * (-p / (p - 1) * v) = u + (1 / (p - 1) + (1 - b) / (p - 1)) * v
+@QuadraticTwists.Residue.C1.continuous : ∀ {f g : ℝ → ℝ}, QuadraticTwists.Residue.C1 f g → Continuous f
+@QuadraticTwists.Residue.dxD : ∀ {f f' g : ℝ → ℝ},
+  QuadraticTwists.Residue.Leibniz →
+    QuadraticTwists.Residue.C1 f f' →
+      Continuous g →
+        QuadraticTwists.Residue.dx (QuadraticTwists.Residue.D f g) = fun u v =>
+          f 0 * g (u - v) + QuadraticTwists.Residue.D f' g u v
+@QuadraticTwists.Residue.dyD : ∀ {f g g' : ℝ → ℝ},
+  QuadraticTwists.Residue.Leibniz →
+    Continuous f →
+      QuadraticTwists.Residue.C1 g g' →
+        QuadraticTwists.Residue.dy (QuadraticTwists.Residue.D f g) = QuadraticTwists.Residue.D f g'
+QuadraticTwists.Residue.at_zero : ∀ (f g : ℝ → ℝ), QuadraticTwists.Residue.D f g 0 0 = QuadraticTwists.Residue.dot f g
+@QuadraticTwists.Residue.dxxD : ∀ {f f' g g' : ℝ → ℝ},
+  QuadraticTwists.Residue.Leibniz →
+    ∀ {f'' : ℝ → ℝ},
+      QuadraticTwists.Residue.C1 f f' →
+        QuadraticTwists.Residue.C1 f' f'' →
+          QuadraticTwists.Residue.C1 g g' →
+            QuadraticTwists.Residue.dx (QuadraticTwists.Residue.dx (QuadraticTwists.Residue.D f g)) 0 0 =
+              f' 0 * g 0 - f 0 * g' 0 + QuadraticTwists.Residue.dot f'' g
+@QuadraticTwists.Residue.ibp : ∀ {f f' g g' : ℝ → ℝ},
+  QuadraticTwists.Residue.C1 f f' →
+    QuadraticTwists.Residue.C1 g g' →
+      QuadraticTwists.Residue.dot f' g + QuadraticTwists.Residue.dot f g' = f 1 * g 1 - f 0 * g 0
+QuadraticTwists.Residue.match_eq : ∀ (R S : QuadraticTwists.Residue.Jet),
+  QuadraticTwists.Residue.Leibniz →
+    QuadraticTwists.Residue.Same R S →
+      ∀ (u h j v l k : ℝ),
+        QuadraticTwists.Residue.matchTerms (QuadraticTwists.Residue.D R.v S.v) u h j v l k =
+          QuadraticTwists.Residue.dot R.v S.v * (u * v) + R.v 1 * S.v 1 * (u * l + h * v) +
+                  QuadraticTwists.Residue.dot R.d S.d * (u * k + j * v) +
+                (R.d 1 * S.v 1 + R.v 1 * S.d 1) * (h * l) +
+              R.d 1 * S.d 1 * (h * k + j * l) +
+            QuadraticTwists.Residue.dot R.e S.e * (j * k)
+QuadraticTwists.Residue.expand : ∀ (R S : QuadraticTwists.Residue.Jet) (u j v k : ℝ),
+  ∫ (y : ℝ) in 0 ..1, (u * R.v y - j * R.e y) * (v * S.v y - k * S.e y) =
+    u * v * QuadraticTwists.Residue.dot R.v S.v - j * v * QuadraticTwists.Residue.dot R.e S.v -
+        u * k * QuadraticTwists.Residue.dot R.v S.e +
+      j * k * QuadraticTwists.Residue.dot R.e S.e
+@QuadraticTwists.Residue.w_deriv : ∀ {f : ℝ → ℝ} (R : QuadraticTwists.Residue.Jet) {a : ℝ},
+  ContDiff ℝ (↑⊤) f →
+    ∀ (x : ℝ), HasDerivAt (QuadraticTwists.Residue.weight R a f) (-QuadraticTwists.Residue.source R a f x) x
+@QuadraticTwists.Residue.w_cont : ∀ {f : ℝ → ℝ} (R : QuadraticTwists.Residue.Jet) (a : ℝ),
+  ContDiff ℝ (↑⊤) f → Continuous (QuadraticTwists.Residue.weight R a f)
+@QuadraticTwists.Residue.src_cont : ∀ {f : ℝ → ℝ} (R : QuadraticTwists.Residue.Jet) (a : ℝ),
+  ContDiff ℝ (↑⊤) f → Continuous (QuadraticTwists.Residue.source R a f)
+@QuadraticTwists.Residue.prof_cont : ∀ {f : ℝ → ℝ} (R : QuadraticTwists.Residue.Jet) (a : ℝ),
+  ContDiff ℝ (↑⊤) f → Continuous (Function.uncurry (QuadraticTwists.Residue.profile R a f))
+@QuadraticTwists.Residue.first : ∀ {f : ℝ → ℝ} (R : QuadraticTwists.Residue.Jet) (a : ℝ),
+  ContDiff ℝ (↑⊤) f →
+    ∫ (x : ℝ) in 0 ..a, QuadraticTwists.Residue.source R a f x = QuadraticTwists.Residue.weight R a f 0
+QuadraticTwists.Residue.match_pointwise : ∀ (R S : QuadraticTwists.Residue.Jet),
+  QuadraticTwists.Residue.Leibniz →
+    QuadraticTwists.Residue.Same R S →
+      ∀ (a : ℝ) (f g : ℝ → ℝ) (x : ℝ),
+        QuadraticTwists.Residue.matchTerms (QuadraticTwists.Residue.D R.v S.v) (f x) (QuadraticTwists.Rank.J a f x)
+            (QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a f) x) (g x) (QuadraticTwists.Rank.J a g x)
+            (QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) x) =
+          QuadraticTwists.Residue.boundary R S a f g x +
+            ∫ (y : ℝ) in 0 ..1, QuadraticTwists.Residue.profile R a f x y * QuadraticTwists.Residue.profile S a g x y
+@QuadraticTwists.Residue.mixed : ∀ {f g : ℝ → ℝ} (R S : QuadraticTwists.Residue.Jet),
+  QuadraticTwists.Residue.Leibniz →
+    QuadraticTwists.Residue.Same R S →
+      ∀ (a : ℝ),
+        ContDiff ℝ (↑⊤) f →
+          ContDiff ℝ (↑⊤) g →
+            ∫ (x : ℝ) in 0 ..a,
+                QuadraticTwists.Residue.matchTerms (QuadraticTwists.Residue.D R.v S.v) (f x)
+                  (QuadraticTwists.Rank.J a f x) (QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a f) x) (g x)
+                  (QuadraticTwists.Rank.J a g x) (QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) x) =
+              QuadraticTwists.Residue.weight R a f 0 * QuadraticTwists.Residue.weight S a g 0 +
+                QuadraticTwists.Rank.inner a (QuadraticTwists.Residue.profile R a f)
+                  (QuadraticTwists.Residue.profile S a g)
+QuadraticTwists.Residue.polynomial : ∀ (u h j v l k s t : ℝ),
+  (QuadraticTwists.Residue.product u h j v l k).eval s t = (u + (s + t) * h + s * t * j) * (v + (s + t) * l + s * t * k)
+QuadraticTwists.Residue.pairing : ∀ (u h j v l k : ℝ) (H : ℝ → ℝ → ℝ),
+  (QuadraticTwists.Residue.product u h j v l k).pair H = QuadraticTwists.Residue.matchTerms H u h j v l k
+QuadraticTwists.Residue.powerC : ∀ (j : ℕ) (c : ℝ),
+  QuadraticTwists.Residue.C1 (fun x => c * x ^ j) fun x => c * ↑j * x ^ (j - 1)
+@QuadraticTwists.Residue.parity : ∀ {n i j : ℕ},
+  i ∈ QuadraticTwists.Rank.indices n →
+    j ∈ QuadraticTwists.Rank.indices n →
+      QuadraticTwists.Residue.Same (QuadraticTwists.Residue.mono i) (QuadraticTwists.Residue.mono j)
+QuadraticTwists.Residue.identify : QuadraticTwists.Residue.Leibniz →
+  ∀ {n i j : ℕ},
+    i ∈ QuadraticTwists.Rank.indices n →
+      j ∈ QuadraticTwists.Rank.indices n →
+        ∀ {f g : ℝ → ℝ},
+          ContDiff ℝ (↑⊤) f →
+            ContDiff ℝ (↑⊤) g →
+              ∀ (a : ℝ),
+                QuadraticTwists.Residue.action a i j f g =
+                  (QuadraticTwists.Rank.J a f 0 + ↑i * QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a f) 0) *
+                      (QuadraticTwists.Rank.J a g 0 + ↑j * QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) 0) +
+                    QuadraticTwists.Rank.inner a (QuadraticTwists.Rank.Form a f i) (QuadraticTwists.Rank.Form a g j)
+QuadraticTwists.Residue.estimates : ∀ (X : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (X k).F.d),
+  QuadraticTwists.Residue.Leibniz →
+    ∀ {n : ℕ} {a : ℝ} {b : ℕ → ℝ} {M : (ℝ → ℝ) → (QuadraticTwists.Arithmetic.Instance.family X μ).Stat},
+      QuadraticTwists.Residue.CoefficientLimits X μ n a b M → QuadraticTwists.Rank.Twists.Estimates X μ n a b M
+QuadraticTwists.Residue.conditional_rank : ∀ (X : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (X k).F.d) (L : QuadraticTwists.Rank.Legendre),
+  QuadraticTwists.Residue.Leibniz →
+    ∀ (n : ℕ) (b : ℕ → ℝ) {δ : ℝ},
+      0 ≤ δ →
+        δ < 1 / 2 →
+          (∀ (a : ℝ),
+              0 < a →
+                a < QuadraticTwists.Residue.length δ →
+                  ∃ M, QuadraticTwists.Residue.CoefficientLimits X μ n a (fun k => (X k).scale (b k)) M) →
+            L.S n (QuadraticTwists.Residue.length δ) / (1 + L.S n (QuadraticTwists.Residue.length δ)) ≤
+                Filter.liminf
+                  ((QuadraticTwists.Arithmetic.Instance.family X μ).mass
+                    (QuadraticTwists.Rank.Twists.event X μ n fun k => (X k).scale (b k)))
+                  Filter.atTop ∧
+              Filter.limsup
+                  ((QuadraticTwists.Arithmetic.Instance.family X μ).mass (QuadraticTwists.Rank.Twists.tail X μ n))
+                  Filter.atTop ≤
+                1 / (1 + L.S n (QuadraticTwists.Residue.length δ))
+@QuadraticTwists.Law.mass_nonneg : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)), 0 ≤ μ.mass s
+@QuadraticTwists.Law.mass_mono : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {s t : Finset (Fin n)},
+  s ⊆ t → μ.mass s ≤ μ.mass t
+@QuadraticTwists.Law.mass_le_one : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)), μ.mass s ≤ 1
+@QuadraticTwists.Law.sq_nonneg' : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  0 ≤ μ.sq s f
+@QuadraticTwists.Law.norm_nonneg : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  0 ≤ μ.norm s f
+@QuadraticTwists.Law.norm_sq : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  μ.norm s f ^ 2 = μ.sq s f
+@QuadraticTwists.Law.norm_le_full : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  μ.norm s f ≤ μ.norm Finset.univ f
+@QuadraticTwists.Law.moment_nonneg : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (f : Fin n → ℝ) (k : ℕ), 0 ≤ μ.moment k f
+@QuadraticTwists.Law.restricted_moment_le : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ)
+  (k : ℕ), ∑ i ∈ s, μ.w i * |f i| ^ k ≤ μ.moment k f
+@QuadraticTwists.Law.cross_sq : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f g : Fin n → ℝ),
+  (∑ i ∈ s, μ.w i * (f i * g i)) ^ 2 ≤ μ.sq s f * μ.sq s g
+@QuadraticTwists.Law.norm_triangle : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f g : Fin n → ℝ),
+  (μ.norm s fun i => f i + g i) ≤ μ.norm s f + μ.norm s g
+@QuadraticTwists.Law.norm_const_two : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)),
+  (μ.norm s fun x => 2) = 2 * √(μ.mass s)
+@QuadraticTwists.Law.abs_avg_sq : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  (∑ i ∈ s, μ.w i * |f i|) ^ 2 ≤ μ.mass s * μ.sq s f
+@QuadraticTwists.Law.abs_avg_le : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (f : Fin n → ℝ),
+  ∑ i, μ.w i * |f i| ≤ μ.norm Finset.univ f
+@QuadraticTwists.Law.cube_sq : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  μ.sq s f ^ 3 ≤ μ.mass s * μ.moment 3 f ^ 2
+@QuadraticTwists.Law.square_sq : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ),
+  μ.sq s f ^ 2 ≤ μ.mass s * μ.moment 4 f
+@QuadraticTwists.Law.norm_le_third : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ) {B : ℝ},
+  0 ≤ B → μ.moment 3 f ≤ B ^ 3 → μ.norm s f ≤ B * μ.mass s ^ (1 / 6)
+@QuadraticTwists.Law.norm_le_fourth : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (f : Fin n → ℝ)
+  {B : ℝ}, 0 ≤ B → μ.moment 4 f ≤ B ^ 4 → μ.norm s f ≤ B * μ.mass s ^ (1 / 4)
+@QuadraticTwists.Gaussian.tilt_avg : ∀ {d : ℕ} (p : QuadraticTwists.Law d) (f g : Fin d → ℝ)
+  (hf : ∀ (i : Fin d), 0 ≤ f i),
+  0 < p.avg f → (QuadraticTwists.Gaussian.tilt p f hf).avg g = (p.avg fun i => f i * g i) / p.avg f
+@QuadraticTwists.Gaussian.tilt_mass : ∀ {d : ℕ} (p : QuadraticTwists.Law d) (f : Fin d → ℝ)
+  (hf : ∀ (i : Fin d), 0 ≤ f i),
+  0 < p.avg f →
+    ∀ (D : Finset (Fin d)),
+      p.avg f * (QuadraticTwists.Gaussian.tilt p f hf).mass D = QuadraticTwists.Gaussian.restricted p D f
+@QuadraticTwists.Gaussian.Mixed.total : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f : QuadraticTwists.Gaussian.Vector n} {m : ℝ},
+  QuadraticTwists.Gaussian.Mixed μ x y f m → Filter.Tendsto (fun k => (μ k).avg (f k)) Filter.atTop (nhds m)
+@QuadraticTwists.Gaussian.Mixed.positive : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f : QuadraticTwists.Gaussian.Vector n} {m : ℝ},
+  QuadraticTwists.Gaussian.Mixed μ x y f m →
+    QuadraticTwists.Gaussian.MethodOfMoments →
+      (∀ (k : ℕ) (i : Fin (n k)), 0 ≤ f k i) → QuadraticTwists.Gaussian.Rectangles μ x y f m
+@QuadraticTwists.Gaussian.Mixed.sum_square : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f g : QuadraticTwists.Gaussian.Vector n} {m s c₀ : ℝ},
+  QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square f) m →
+    QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square g) s →
+      QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.prod f g) c₀ →
+        QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square (QuadraticTwists.Gaussian.plus f g))
+          (m + s + 2 * c₀)
+@QuadraticTwists.Gaussian.Mixed.signed : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f g : QuadraticTwists.Gaussian.Vector n} {m s c₀ : ℝ},
+  QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square f) m →
+    QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square g) s →
+      QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.prod f g) c₀ →
+        QuadraticTwists.Gaussian.MethodOfMoments →
+          QuadraticTwists.Gaussian.Rectangles μ x y (QuadraticTwists.Gaussian.prod f g) c₀
+@QuadraticTwists.Gaussian.Mixed.square_limit : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f : QuadraticTwists.Gaussian.Vector n} {m : ℝ},
+  QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square f) m →
+    QuadraticTwists.Gaussian.MethodOfMoments →
+      ∀ {I : QuadraticTwists.Gaussian.Box} {ξ : ℝ},
+        QuadraticTwists.Gaussian.Valid I ξ →
+          Filter.Tendsto (fun k => (μ k).sq (QuadraticTwists.Gaussian.region x y I ξ k) (f k)) Filter.atTop
+            (nhds (QuadraticTwists.Gaussian.limitMass I ξ * m))
+@QuadraticTwists.Gaussian.region_limit : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y : QuadraticTwists.Gaussian.Vector n},
+  QuadraticTwists.Gaussian.Mixed μ x y (fun x x => 1) 1 →
+    QuadraticTwists.Gaussian.MethodOfMoments →
+      ∀ {I : QuadraticTwists.Gaussian.Box} {ξ : ℝ},
+        QuadraticTwists.Gaussian.Valid I ξ →
+          Filter.Tendsto (fun k => (μ k).mass (QuadraticTwists.Gaussian.region x y I ξ k)) Filter.atTop
+            (nhds (QuadraticTwists.Gaussian.limitMass I ξ))
+@QuadraticTwists.Gaussian.joint : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X Y : QuadraticTwists.Gaussian.Coordinate n} {v w t : QuadraticTwists.Gaussian.Vector n},
+  QuadraticTwists.Gaussian.MethodOfMoments →
+    ∀ (I : QuadraticTwists.Gaussian.Box),
+      X.Upper μ →
+        Y.Upper μ →
+          X.Smooth μ v →
+            Y.Smooth μ w →
+              QuadraticTwists.Gaussian.Projected μ X.Z Y.Z v w t →
+                ∀ {e : ℕ → ℝ},
+                  (∀ (j : ℕ), 0 < e j) →
+                    Filter.Tendsto e Filter.atTop (nhds 0) →
+                      (∀ (j : ℕ), QuadraticTwists.Gaussian.Valid I (e j)) →
+                        (∀ (j : ℕ),
+                            0 < QuadraticTwists.Gaussian.limitMass I (e j) →
+                              ∃ A B,
+                                Filter.Tendsto A Filter.atTop (nhds 1.26) ∧
+                                  Filter.Tendsto B Filter.atTop (nhds 2.29) ∧
+                                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                                      QuadraticTwists.Gaussian.Parts (μ k) (I.core X Y (e j) k) (t k) (A k) (B k)) →
+                          (QuadraticTwists.Gaussian.Φ I.u - QuadraticTwists.Gaussian.Φ I.l) *
+                                (QuadraticTwists.Gaussian.Φ I.s - QuadraticTwists.Gaussian.Φ I.r) *
+                              (1 / 10 ^ 16) ≤
+                            Filter.liminf (fun k => (μ k).mass (I.target X Y k)) Filter.atTop
+@QuadraticTwists.Gaussian.density_product : ∀ {ι : Type u_1} [inst : DecidableEq ι] {A P : Finset ι},
+  A ⊆ P →
+    ∀ (a b r s : ι → ℝ),
+      (∀ i ∈ P, a i ^ 2 < 1) →
+        (∀ i ∈ P, b i ^ 2 < 1) →
+          ∀ {C : ℝ},
+            ∏ i ∈ P, (1 - a i * b i) / √((1 - a i ^ 2) * (1 - b i ^ 2)) ≤ C →
+              (∏ i ∈ A, (1 - a i * b i) * r i * s i) ^ 2 ≤
+                (C ^ 2 * ∏ i ∈ A, (1 - a i ^ 2) * r i ^ 2) * ∏ i ∈ A, (1 - b i ^ 2) * s i ^ 2
+@QuadraticTwists.Gaussian.density_point : ∀ {C d u v x y α β : ℝ},
+  0 ≤ C →
+    0 ≤ u → 0 ≤ v → d ^ 2 ≤ C ^ 2 * u * v → 2 * α * β * |d * x * y| ≤ C * (β ^ 2 * (u * x ^ 2) + α ^ 2 * (v * y ^ 2))
+@QuadraticTwists.Gaussian.density_integral : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {ν : MeasureTheory.Measure Ω}
+  {C α β : ℝ},
+  0 ≤ C →
+    0 < α →
+      0 < β →
+        ∀ (d u v f g : Ω → ℝ),
+          (∀ (i : Ω), 0 ≤ u i) →
+            (∀ (i : Ω), 0 ≤ v i) →
+              (∀ (i : Ω), d i ^ 2 ≤ C ^ 2 * u i * v i) →
+                MeasureTheory.Integrable (fun i => d i * f i * g i) ν →
+                  MeasureTheory.Integrable (fun i => u i * f i ^ 2) ν →
+                    MeasureTheory.Integrable (fun i => v i * g i ^ 2) ν →
+                      ∫ (i : Ω), u i * f i ^ 2 ∂ν ≤ α ^ 2 →
+                        ∫ (i : Ω), v i * g i ^ 2 ∂ν ≤ β ^ 2 → |∫ (i : Ω), d i * f i * g i ∂ν| ≤ C * α * β
+@QuadraticTwists.Gaussian.replace_cutoffs : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {ν : MeasureTheory.Measure Ω}
+  {C α β : ℝ},
+  0 ≤ C →
+    0 < α →
+      0 < β →
+        ∀ (d u v f g F G : Ω → ℝ),
+          (∀ (i : Ω), 0 ≤ u i) →
+            (∀ (i : Ω), 0 ≤ v i) →
+              (∀ (i : Ω), d i ^ 2 ≤ C ^ 2 * u i * v i) →
+                MeasureTheory.Integrable (fun i => d i * f i * g i) ν →
+                  MeasureTheory.Integrable (fun i => d i * F i * g i) ν →
+                    MeasureTheory.Integrable (fun i => d i * F i * G i) ν →
+                      MeasureTheory.Integrable (fun i => u i * (f i - F i) ^ 2) ν →
+                        MeasureTheory.Integrable (fun i => v i * (g i - G i) ^ 2) ν →
+                          MeasureTheory.Integrable (fun i => u i * F i ^ 2) ν →
+                            MeasureTheory.Integrable (fun i => v i * g i ^ 2) ν →
+                              ∫ (i : Ω), u i * (f i - F i) ^ 2 ∂ν ≤ α ^ 2 →
+                                ∫ (i : Ω), v i * (g i - G i) ^ 2 ∂ν ≤ α ^ 2 →
+                                  ∫ (i : Ω), u i * F i ^ 2 ∂ν ≤ β ^ 2 →
+                                    ∫ (i : Ω), v i * g i ^ 2 ∂ν ≤ β ^ 2 →
+                                      |∫ (i : Ω), d i * f i * g i ∂ν - ∫ (i : Ω), d i * F i * G i ∂ν| ≤ 2 * C * α * β
+@QuadraticTwists.Gaussian.boundary_decay : ∀ {t : ℕ → ℝ},
+  Filter.Tendsto t Filter.atTop Filter.atTop →
+    ∀ (j : ℕ) {b : ℝ}, 0 < b → Filter.Tendsto (fun k => (1 + t k ^ 4) ^ j * Real.exp (-b * t k)) Filter.atTop (nhds 0)
+@QuadraticTwists.Gaussian.monomial_errors : ∀ {ι : Type u_1} (s : ℕ → Finset ι) (u e : ℕ → ι → ℝ) {t : ℕ → ℝ},
+  Filter.Tendsto t Filter.atTop Filter.atTop →
+    ∀ (j : ℕ) {b C : ℝ},
+      0 < b →
+        (∀ᶠ (k : ℕ) in Filter.atTop, ∑ i ∈ s k, u k i ≤ C * (1 + t k ^ 4) ^ j) →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ∀ i ∈ s k, |e k i| ≤ u k i * Real.exp (-b * t k)) →
+            Filter.Tendsto (fun k => ∑ i ∈ s k, e k i) Filter.atTop (nhds 0)
+@QuadraticTwists.Gaussian.insertion : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f : QuadraticTwists.Gaussian.Vector n} {m : ℝ} {ι : Type u_1} (u e : ℕ → ι → ℝ) (S : ℕ → Finset ι) {a b : ℕ}
+  {U V W t L : ℕ → ℝ} {c₁ C : ℝ},
+  Filter.Tendsto t Filter.atTop Filter.atTop →
+    ∀ (j : ℕ),
+      0 < c₁ →
+        (∀ᶠ (k : ℕ) in Filter.atTop, ∑ i ∈ S k, u k i ≤ C * (1 + t k ^ 4) ^ j) →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ∀ i ∈ S k, |e k i| ≤ u k i * Real.exp (-c₁ * t k)) →
+            Filter.Tendsto U Filter.atTop (nhds m) →
+              Filter.Tendsto V Filter.atTop (nhds (QuadraticTwists.Gaussian.wick a * QuadraticTwists.Gaussian.wick b)) →
+                Filter.Tendsto W Filter.atTop (nhds 0) →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, 1 ≤ L k) →
+                    (∀ᶠ (k : ℕ) in Filter.atTop,
+                        ((μ k).avg fun i => f k i * QuadraticTwists.Gaussian.mon x y a b k i) =
+                          U k * V k + W k + (∑ i ∈ S k, e k i) / L k) →
+                      Filter.Tendsto (fun k => (μ k).avg fun i => f k i * QuadraticTwists.Gaussian.mon x y a b k i)
+                        Filter.atTop (nhds (m * (QuadraticTwists.Gaussian.wick a * QuadraticTwists.Gaussian.wick b)))
+@QuadraticTwists.Gaussian.Mixed.add : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y f g : QuadraticTwists.Gaussian.Vector n} {m s : ℝ},
+  QuadraticTwists.Gaussian.Mixed μ x y f m →
+    QuadraticTwists.Gaussian.Mixed μ x y g s →
+      QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.plus f g) (m + s)
+@QuadraticTwists.Gaussian.of_products : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {x y v w t : QuadraticTwists.Gaussian.Vector n},
+  QuadraticTwists.Gaussian.Mixed μ x y (fun x x => 1) 1 →
+    QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square v) (1 + 1 / QuadraticTwists.Projection.θ) →
+      QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square w) (1 + 1 / QuadraticTwists.Projection.θ) →
+        QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.prod v w) 1 →
+          QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.square t)
+              (4 + 2 * QuadraticTwists.Projection.c) →
+            QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.prod t v)
+                (2 + QuadraticTwists.Projection.c) →
+              QuadraticTwists.Gaussian.Mixed μ x y (QuadraticTwists.Gaussian.prod t w)
+                  (2 + QuadraticTwists.Projection.c) →
+                QuadraticTwists.Gaussian.Projected μ x y v w t
+QuadraticTwists.Gaussian.exp_double : ∀ (x : ℝ), Real.exp (2 * x) = Real.exp x ^ 2
+@QuadraticTwists.Gaussian.F_nonneg : ∀ {j : ℕ}, Even j → ∀ (s : ℝ), 0 ≤ QuadraticTwists.Gaussian.F j s
+@QuadraticTwists.Gaussian.F_upper : ∀ {j : ℕ},
+  0 < j →
+    ∀ (s : ℝ),
+      QuadraticTwists.Gaussian.F j s ≤ Real.exp s + Real.exp (-2 * ↑j - s) ∧
+        QuadraticTwists.Gaussian.F j s ^ 2 ≤ Real.exp (2 * s) + Real.exp (-4 * ↑j - 2 * s)
+@QuadraticTwists.Gaussian.F_lower : ∀ {j : ℕ},
+  0 < j → ∀ {s : ℝ}, 4 * s ^ 2 ≤ ↑j → Real.exp (s - 1) ≤ QuadraticTwists.Gaussian.F j s
+@QuadraticTwists.Gaussian.union_le : ∀ {m : ℕ} (μ : QuadraticTwists.Law m) (A B : Finset (Fin m)),
+  μ.mass (A ∪ B) ≤ μ.mass A + μ.mass B
+@QuadraticTwists.Gaussian.Rare.union : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {A B : QuadraticTwists.Gaussian.Event n},
+  QuadraticTwists.Gaussian.Rare μ A →
+    QuadraticTwists.Gaussian.Rare μ B → QuadraticTwists.Gaussian.Rare μ fun k => A k ∪ B k
+@QuadraticTwists.Gaussian.Rare.sub : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {A B : QuadraticTwists.Gaussian.Event n},
+  QuadraticTwists.Gaussian.Rare μ B → (∀ᶠ (k : ℕ) in Filter.atTop, A k ⊆ B k) → QuadraticTwists.Gaussian.Rare μ A
+@QuadraticTwists.Gaussian.markov : ∀ {m : ℕ} (p : QuadraticTwists.Law m) (s : Finset (Fin m)) (f : Fin m → ℝ),
+  (∀ (i : Fin m), 0 ≤ f i) → ∀ {b : ℝ}, 0 < b → (∀ i ∈ s, b ≤ f i) → p.mass s ≤ p.avg f / b
+@QuadraticTwists.Gaussian.exp_ratio : ∀ {σ d a : ℕ → ℝ},
+  Filter.Tendsto σ Filter.atTop Filter.atTop →
+    (∀ (ε : ℝ), 0 < ε → ∀ᶠ (k : ℕ) in Filter.atTop, a k ≤ Real.exp (d k + ε * σ k)) →
+      ∀ {ξ C : ℝ},
+        0 < ξ →
+          0 < C →
+            ∀ {b : ℕ → ℝ},
+              (∀ (k : ℕ), 0 ≤ b k) →
+                (∀ᶠ (k : ℕ) in Filter.atTop, b k ≤ a k / (C * Real.exp (d k + ξ * σ k))) →
+                  Filter.Tendsto b Filter.atTop (nhds 0)
+@QuadraticTwists.Gaussian.Coordinate.atypical_rare : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n}, X.Upper μ → QuadraticTwists.Gaussian.Rare μ X.atypical
+@QuadraticTwists.Gaussian.Coordinate.high_rare : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n}, X.Upper μ → ∀ {ξ : ℝ}, 0 < ξ → QuadraticTwists.Gaussian.Rare μ (X.high ξ)
+@QuadraticTwists.Gaussian.Coordinate.low_smooth : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ {ξ a : ℝ},
+      0 < ξ →
+        0 < a →
+          ∀ (M : QuadraticTwists.Gaussian.Vector n),
+            (∀ (ε : ℝ),
+                0 < ε →
+                  ∀ᶠ (k : ℕ) in Filter.atTop,
+                    (μ k).sq Finset.univ (X.weightedM M k) ≤ Real.exp (2 * X.d k + ε * X.σ k)) →
+              QuadraticTwists.Gaussian.Rare μ fun k => X.low ξ k ∩ {i | a ≤ |X.L k i * M k i|}
+@QuadraticTwists.Gaussian.Coordinate.low_rare : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ {V : QuadraticTwists.Gaussian.Vector n},
+      X.Smooth μ V → ∀ {ξ a : ℝ}, 0 < ξ → 0 < a → QuadraticTwists.Gaussian.Rare μ fun k => X.low ξ k ∩ {i | a ≤ |V k i|}
+@QuadraticTwists.Gaussian.Coordinate.missed : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ {V : QuadraticTwists.Gaussian.Vector n},
+      X.Smooth μ V →
+        ∀ {l u ξ a : ℝ},
+          0 < ξ →
+            0 < a → QuadraticTwists.Gaussian.Rare μ fun k => (X.inner l u ξ k ∩ {i | a ≤ |V k i|}) \ X.window l u k
+@QuadraticTwists.Gaussian.conditional_eq : ∀ {m : ℕ} (p : QuadraticTwists.Law m) (D A : Finset (Fin m)),
+  p.mass (D ∩ A) = p.mass D * (QuadraticTwists.Gaussian.conditional p D).mass A
+@QuadraticTwists.Gaussian.rectangle_inner : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X Y : QuadraticTwists.Gaussian.Coordinate n} {v w t : QuadraticTwists.Gaussian.Vector n}
+  (I : QuadraticTwists.Gaussian.Box),
+  X.Upper μ →
+    Y.Upper μ →
+      X.Smooth μ v →
+        Y.Smooth μ w →
+          ∀ {ξ z : ℝ},
+            0 < ξ →
+              Filter.Tendsto (fun k => (μ k).mass (I.core X Y ξ k)) Filter.atTop (nhds z) →
+                QuadraticTwists.PairData (QuadraticTwists.Gaussian.conditioned μ (I.core X Y ξ) v w t) →
+                  z * (1 / 10 ^ 16) ≤ Filter.liminf (fun k => (μ k).mass (I.target X Y k)) Filter.atTop
+@QuadraticTwists.Gaussian.rectangle : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X Y : QuadraticTwists.Gaussian.Coordinate n} {v w : QuadraticTwists.Gaussian.Vector n}
+  (I : QuadraticTwists.Gaussian.Box),
+  X.Upper μ →
+    Y.Upper μ →
+      X.Smooth μ v →
+        Y.Smooth μ w →
+          ∀ {z : ℕ → ℝ} {target : ℝ},
+            Filter.Tendsto z Filter.atTop (nhds target) →
+              (∀ (j : ℕ),
+                  ∃ ξ,
+                    0 < ξ ∧
+                      Filter.Tendsto (fun k => (μ k).mass (I.core X Y ξ k)) Filter.atTop (nhds (z j)) ∧
+                        ∃ t, QuadraticTwists.PairData (QuadraticTwists.Gaussian.conditioned μ (I.core X Y ξ) v w t)) →
+                target * (1 / 10 ^ 16) ≤ Filter.liminf (fun k => (μ k).mass (I.target X Y k)) Filter.atTop
+@QuadraticTwists.Gaussian.size_of_boxes : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X Y : QuadraticTwists.Gaussian.Coordinate n} {h : ℕ → ℝ},
+  Filter.Tendsto h Filter.atTop Filter.atTop →
+    Filter.Tendsto X.σ Filter.atTop Filter.atTop →
+      Filter.Tendsto Y.σ Filter.atTop Filter.atTop →
+        ∀ {z : ℕ → ℝ},
+          Filter.Tendsto z Filter.atTop (nhds 1) →
+            (∀ (j : ℕ),
+                z j * (1 / 10 ^ 16) ≤
+                  Filter.liminf
+                    (fun k => (μ k).mass ({ l := -(↑j + 1), u := ↑j + 1, r := -(↑j + 1), s := ↑j + 1 }.target X Y k))
+                    Filter.atTop) →
+              1 / 10 ^ 16 ≤
+                Filter.liminf
+                  (fun k =>
+                    (μ k).mass
+                      {i | Real.exp (-X.d k - h k * X.σ k) < |X.L k i| ∧ Real.exp (-Y.d k - h k * Y.σ k) < |Y.L k i|})
+                  Filter.atTop
+@QuadraticTwists.Gaussian.interval_finite : ∀ {m : ℕ} (p : QuadraticTwists.Law m) (D E : Finset (Fin m)) (V : Fin m → ℝ)
+  {a r : ℝ},
+  0 < a →
+    0 ≤ r →
+      2 * r * QuadraticTwists.Gaussian.restricted p D V - r ^ 2 * p.sq D V ≤
+        p.mass E + p.mass ((D ∩ {i | a ≤ |V i|}) \ E) + 2 * r * a
+@QuadraticTwists.Gaussian.interval_inner : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n} {v : QuadraticTwists.Gaussian.Vector n},
+  X.Upper μ →
+    X.Smooth μ v →
+      ∀ {l u ξ m s r : ℝ},
+        0 < ξ →
+          0 ≤ r →
+            Filter.Tendsto (fun k => QuadraticTwists.Gaussian.restricted (μ k) (X.inner l u ξ k) (v k)) Filter.atTop
+                (nhds m) →
+              ∀ {Q : ℕ → ℝ},
+                Filter.Tendsto Q Filter.atTop (nhds s) →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, (μ k).sq (X.inner l u ξ k) (v k) ≤ Q k) →
+                    QuadraticTwists.Moments.Lower (fun k => (μ k).mass (X.window l u k)) (2 * r * m - r ^ 2 * s)
+@QuadraticTwists.Gaussian.interval : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ {l u δ z : ℝ},
+      0 ≤ δ →
+        δ < 1 / 2 →
+          (∀ (θ : ℝ),
+              0 < θ →
+                θ < (1 - 2 * δ) / 3 →
+                  ∃ v b,
+                    X.Smooth μ v ∧
+                      Filter.Tendsto b Filter.atTop (nhds z) ∧
+                        ∀ (j : ℕ),
+                          ∃ ξ Q,
+                            0 < ξ ∧
+                              Filter.Tendsto
+                                  (fun k => QuadraticTwists.Gaussian.restricted (μ k) (X.inner l u ξ k) (v k))
+                                  Filter.atTop (nhds (b j)) ∧
+                                Filter.Tendsto Q Filter.atTop (nhds (b j * (1 + (1 + δ) / θ))) ∧
+                                  ∀ᶠ (k : ℕ) in Filter.atTop, (μ k).sq (X.inner l u ξ k) (v k) ≤ Q k) →
+            z * ((1 - 2 * δ) / (4 + δ)) ≤ Filter.liminf (fun k => (μ k).mass (X.window l u k)) Filter.atTop
+@QuadraticTwists.Gaussian.tail_upper : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ (a z : ℝ),
+      (∀ (y : ℝ),
+          z < y →
+            ∃ ξ m, 0 < ξ ∧ m < y ∧ Filter.Tendsto (fun k => (μ k).mass {i | a - ξ ≤ X.Z k i}) Filter.atTop (nhds m)) →
+        Filter.limsup (fun k => (μ k).mass (QuadraticTwists.Gaussian.tail X a k)) Filter.atTop ≤ z
+@QuadraticTwists.Gaussian.size_of_intervals : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n} {h : ℕ → ℝ},
+  Filter.Tendsto h Filter.atTop Filter.atTop →
+    Filter.Tendsto X.σ Filter.atTop Filter.atTop →
+      ∀ {z : ℕ → ℝ} {r : ℝ},
+        Filter.Tendsto z Filter.atTop (nhds r) →
+          (∀ (j : ℕ), z j ≤ Filter.liminf (fun k => (μ k).mass (X.window (-(↑j + 1)) (↑j + 1) k)) Filter.atTop) →
+            r ≤ Filter.liminf (fun k => (μ k).mass {i | Real.exp (-X.d k - h k * X.σ k) < |X.L k i|}) Filter.atTop
+@QuadraticTwists.Gaussian.normalized : ∀ {m : ℕ} (p : QuadraticTwists.Law m) (D : Finset (Fin m)) (f : Fin m → ℝ),
+  0 < p.mass D → (QuadraticTwists.Gaussian.conditional p D).avg f = QuadraticTwists.Gaussian.restricted p D f / p.mass D
+@QuadraticTwists.Gaussian.polarize : ∀ {m : ℕ} (p : QuadraticTwists.Law m) (f g : Fin m → ℝ),
+  (p.avg fun i => f i * g i) = ((p.sq Finset.univ fun i => f i + g i) - p.sq Finset.univ f - p.sq Finset.univ g) / 2
+@QuadraticTwists.Gaussian.normalize_square : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {v : QuadraticTwists.Gaussian.Vector n} {D : QuadraticTwists.Gaussian.Event n} {z a : ℝ},
+  0 < z →
+    Filter.Tendsto (fun k => (μ k).mass (D k)) Filter.atTop (nhds z) →
+      Filter.Tendsto (fun k => (μ k).sq (D k) (v k)) Filter.atTop (nhds (z * a)) →
+        Filter.Tendsto (fun k => (QuadraticTwists.Gaussian.conditional (μ k) (D k)).sq Finset.univ (v k)) Filter.atTop
+          (nhds a)
+@QuadraticTwists.Gaussian.conditioned_pair : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {v w t : QuadraticTwists.Gaussian.Vector n} {D : QuadraticTwists.Gaussian.Event n} {z : ℝ},
+  0 < z →
+    Filter.Tendsto (fun k => (μ k).mass (D k)) Filter.atTop (nhds z) →
+      Filter.Tendsto (fun k => (μ k).sq (D k) (v k)) Filter.atTop (nhds (z * (1 + 1 / QuadraticTwists.Projection.θ))) →
+        Filter.Tendsto (fun k => (μ k).sq (D k) (w k)) Filter.atTop
+            (nhds (z * (1 + 1 / QuadraticTwists.Projection.θ))) →
+          Filter.Tendsto (fun k => (μ k).sq (D k) fun i => v k i + w k i) Filter.atTop
+              (nhds (z * (4 + 2 / QuadraticTwists.Projection.θ))) →
+            Filter.Tendsto (fun k => (μ k).sq (D k) (t k)) Filter.atTop
+                (nhds (z * (4 + 2 * QuadraticTwists.Projection.c))) →
+              Filter.Tendsto (fun k => (μ k).sq (D k) fun i => t k i + (v k i + w k i)) Filter.atTop
+                  (nhds (z * (4 + 2 / QuadraticTwists.Projection.θ + 3 * (4 + 2 * QuadraticTwists.Projection.c)))) →
+                ∀ {A B : ℕ → ℝ},
+                  Filter.Tendsto A Filter.atTop (nhds 1.26) →
+                    Filter.Tendsto B Filter.atTop (nhds 2.29) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, QuadraticTwists.Gaussian.Parts (μ k) (D k) (t k) (A k) (B k)) →
+                        QuadraticTwists.PairData (QuadraticTwists.Gaussian.conditioned μ D v w t)
+QuadraticTwists.Gaussian.continuous_Φ : Continuous QuadraticTwists.Gaussian.Φ
+@QuadraticTwists.Gaussian.normal_limit : ∀ {e : ℕ → ℝ},
+  Filter.Tendsto e Filter.atTop (nhds 0) →
+    ∀ (l u : ℝ),
+      Filter.Tendsto (fun j => QuadraticTwists.Gaussian.γ l u (e j)) Filter.atTop
+        (nhds (QuadraticTwists.Gaussian.Φ u - QuadraticTwists.Gaussian.Φ l))
+@QuadraticTwists.Gaussian.normal_rectangle : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X Y : QuadraticTwists.Gaussian.Coordinate n} {v w : QuadraticTwists.Gaussian.Vector n}
+  (I : QuadraticTwists.Gaussian.Box),
+  X.Upper μ →
+    Y.Upper μ →
+      X.Smooth μ v →
+        Y.Smooth μ w →
+          ∀ {e : ℕ → ℝ},
+            (∀ (j : ℕ), 0 < e j) →
+              Filter.Tendsto e Filter.atTop (nhds 0) →
+                (∀ (j : ℕ),
+                    Filter.Tendsto (fun k => (μ k).mass (I.core X Y (e j) k)) Filter.atTop
+                        (nhds (QuadraticTwists.Gaussian.γ I.l I.u (e j) * QuadraticTwists.Gaussian.γ I.r I.s (e j))) ∧
+                      ∃ t, QuadraticTwists.PairData (QuadraticTwists.Gaussian.conditioned μ (I.core X Y (e j)) v w t)) →
+                  (QuadraticTwists.Gaussian.Φ I.u - QuadraticTwists.Gaussian.Φ I.l) *
+                        (QuadraticTwists.Gaussian.Φ I.s - QuadraticTwists.Gaussian.Φ I.r) *
+                      (1 / 10 ^ 16) ≤
+                    Filter.liminf (fun k => (μ k).mass (I.target X Y k)) Filter.atTop
+@QuadraticTwists.Gaussian.normal_interval : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ {l u δ : ℝ},
+      0 ≤ δ →
+        δ < 1 / 2 →
+          ∀ {e : ℕ → ℝ},
+            (∀ (j : ℕ), 0 < e j) →
+              Filter.Tendsto e Filter.atTop (nhds 0) →
+                (∀ (θ : ℝ),
+                    0 < θ →
+                      θ < (1 - 2 * δ) / 3 →
+                        ∃ v,
+                          X.Smooth μ v ∧
+                            ∀ (j : ℕ),
+                              ∃ Q,
+                                Filter.Tendsto
+                                    (fun k => QuadraticTwists.Gaussian.restricted (μ k) (X.inner l u (e j) k) (v k))
+                                    Filter.atTop (nhds (QuadraticTwists.Gaussian.γ l u (e j))) ∧
+                                  Filter.Tendsto Q Filter.atTop
+                                      (nhds (QuadraticTwists.Gaussian.γ l u (e j) * (1 + (1 + δ) / θ))) ∧
+                                    ∀ᶠ (k : ℕ) in Filter.atTop, (μ k).sq (X.inner l u (e j) k) (v k) ≤ Q k) →
+                  (QuadraticTwists.Gaussian.Φ u - QuadraticTwists.Gaussian.Φ l) * ((1 - 2 * δ) / (4 + δ)) ≤
+                    Filter.liminf (fun k => (μ k).mass (X.window l u k)) Filter.atTop
+@QuadraticTwists.Gaussian.normal_tail : ∀ {n : ℕ → ℕ} {μ : QuadraticTwists.Gaussian.Laws n}
+  {X : QuadraticTwists.Gaussian.Coordinate n},
+  X.Upper μ →
+    ∀ (a : ℝ) {e : ℕ → ℝ},
+      (∀ (j : ℕ), 0 < e j) →
+        Filter.Tendsto e Filter.atTop (nhds 0) →
+          (∀ (j : ℕ),
+              Filter.Tendsto (fun k => (μ k).mass {i | a - e j ≤ X.Z k i}) Filter.atTop
+                (nhds (1 - QuadraticTwists.Gaussian.Φ (a - e j)))) →
+            Filter.limsup (fun k => (μ k).mass (QuadraticTwists.Gaussian.tail X a k)) Filter.atTop ≤
+              1 - QuadraticTwists.Gaussian.Φ a
+QuadraticTwists.General.Experiment.mass_anti : ∀ (r : QuadraticTwists.General.Experiment), Antitone r.mass
+QuadraticTwists.General.Experiment.mass_nonneg : ∀ (r : QuadraticTwists.General.Experiment) (a : ℝ), 0 ≤ r.mass a
+QuadraticTwists.General.Experiment.mass_le : ∀ (r : QuadraticTwists.General.Experiment) (a : ℝ), r.mass a ≤ 1
+QuadraticTwists.General.Experiment.estimate : ∀ (r : QuadraticTwists.General.Experiment) {a z u : ℝ},
+  0 ≤ a →
+    0 < z →
+      0 < u →
+        4 * r.mixed ≤
+          4 * a * r.size + (1 + z) * r.residual + (1 + 1 / z) * (2 / (3 * u) * r.cube + u ^ 2 / 3 * r.mass a)
+@QuadraticTwists.General.threshold : ∀ {R : ℕ → QuadraticTwists.General.Experiment} {C d : ℝ},
+  QuadraticTwists.General.Estimates R d C →
+    0 < d → 0 < C → ∀ {q : ℝ}, 0 < q → √d + C * q < 2 → ∃ a, 0 < a ∧ ∀ᶠ (k : ℕ) in Filter.atTop, q ^ 6 < (R k).mass a
+@QuadraticTwists.General.intersection_limit : ∀ {R : ℕ → QuadraticTwists.General.Experiment} {C d : ℝ},
+  QuadraticTwists.General.Estimates R d C →
+    0 < d →
+      d < 4 →
+        0 < C →
+          ∃ L,
+            Filter.Tendsto (QuadraticTwists.General.lower R) (nhdsWithin 0 (Set.Ioi 0)) (nhds L) ∧
+              ((2 - √d) / C) ^ 6 ≤ L
+@QuadraticTwists.Hilbert.allocate : ∀ {ι : Type u_1} (s : Finset ι) (l u : ι → ℝ),
+  (∀ i ∈ s, 0 < l i) →
+    (∀ i ∈ s, l i ≤ u i) →
+      ∀ (t : ℝ), ∏ i ∈ s, l i ≤ t → t ≤ ∏ i ∈ s, u i → ∃ w, (∀ i ∈ s, l i ≤ w i ∧ w i ≤ u i) ∧ ∏ i ∈ s, w i = t
+@QuadraticTwists.Hilbert.choose_lengths : ∀ {ι : Type u_1} (s : Finset ι) (r H J : ι → ℝ),
+  (∀ i ∈ s, 0 < H i) →
+    (∀ i ∈ s, 0 < J i) →
+      ∀ {L h j : ℝ},
+        1 ≤ L →
+          L ≤ QuadraticTwists.Hilbert.bandwidth s r H J →
+            0 < h →
+              0 < j →
+                h ≤ ∏ i ∈ s, H i →
+                  j ≤ ∏ i ∈ s, J i →
+                    h * j ≤ ((∏ i ∈ s, H i) * ∏ i ∈ s, J i) * (L / QuadraticTwists.Hilbert.bandwidth s r H J) →
+                      ∃ A B,
+                        (∀ i ∈ s, 0 < A i ∧ A i ≤ H i ∧ 0 < B i ∧ B i ≤ J i) ∧
+                          h ≤ ∏ i ∈ s, A i ∧ j ≤ ∏ i ∈ s, B i ∧ QuadraticTwists.Hilbert.bandwidth s r A B = L
+@QuadraticTwists.Hilbert.capped_lengths : ∀ {ι : Type u_1} (s : Finset ι) (r H J : ι → ℝ),
+  (∀ i ∈ s, 0 < H i) →
+    (∀ i ∈ s, 0 < J i) →
+      ∀ {G E V : ℝ},
+        1 ≤ E →
+          E ≤ G →
+            G ^ 2 / E ≤ ∏ i ∈ s, H i →
+              G ^ 4 / E ≤ ∏ i ∈ s, J i →
+                G ^ 4 ≤ V →
+                  G ^ 4 / E ≤ QuadraticTwists.Hilbert.bandwidth s r H J →
+                    G ^ 6 * QuadraticTwists.Hilbert.bandwidth s r H J ≤ ((∏ i ∈ s, H i) * ∏ i ∈ s, J i) * V * E →
+                      ∃ A B,
+                        (∀ i ∈ s, 0 < A i ∧ A i ≤ H i ∧ 0 < B i ∧ B i ≤ J i) ∧
+                          G ^ 2 / E ≤ ∏ i ∈ s, A i ∧
+                            G ^ 4 / E ≤ ∏ i ∈ s, B i ∧
+                              G ^ 4 / E ≤ QuadraticTwists.Hilbert.bandwidth s r A B ∧
+                                QuadraticTwists.Hilbert.bandwidth s r A B ≤ V / E
+@QuadraticTwists.Hilbert.bandwidth_cell : ∀ {ι : Type u_1} (s : Finset ι) (r H J u v a b : ι → ℝ),
+  (∀ i ∈ s, 0 < u i ∧ u i ≤ 1) →
+    (∀ i ∈ s, 0 < v i ∧ v i ≤ 1) →
+      (∀ i ∈ s, u i / 2 ≤ a i) →
+        (∀ i ∈ s, v i / 2 ≤ b i) →
+          QuadraticTwists.Hilbert.bandwidth s r H J * ∏ i ∈ s, u i * v i / 4 ≤
+            QuadraticTwists.Hilbert.bandwidth s r (fun i => H i * a i) fun i => J i * b i
+@QuadraticTwists.Hilbert.dyadic_average : ∀ {α : Type u_1} {β : Type u_2} (cells : Finset α) (box : α → Finset β)
+  (D : α → ℝ) (freq : β → ℝ) {L N : ℝ},
+  0 < L →
+    (∀ c ∈ cells, 0 < D c) →
+      (∀ c ∈ cells, ↑(box c).card ≤ N * D c) →
+        (∀ c ∈ cells, ∀ i ∈ box c, L * D c ≤ freq i) → ∑ c ∈ cells, ∑ i ∈ box c, (freq i)⁻¹ ≤ ↑cells.card * (N / L)
+@QuadraticTwists.Hilbert.no_dual : ∀ {ι : Type u_1} (s : Finset ι) (x B : ι → ℝ) {δ : ℝ},
+  δ ≤ ∏ i ∈ s, |x i| → ∏ i ∈ s, B i < δ → ∃ i ∈ s, B i < |x i|
+@QuadraticTwists.Hilbert.fourth_power_saving : ∀ {S H J L G E C tail logcost : ℝ},
+  0 < G →
+    1 ≤ E →
+      0 ≤ C →
+        0 ≤ logcost →
+          logcost ≤ E ^ 3 →
+            G ^ 2 / E ≤ H →
+              G ^ 4 / E ≤ J →
+                G ^ 4 / E ≤ L →
+                  tail ≤ 1 / G ^ 4 → S ^ 4 ≤ C * (H⁻¹ ^ 2 + J⁻¹ + logcost / L + tail) → (S * G) ^ 4 ≤ 4 * C * E ^ 4
+@QuadraticTwists.Hilbert.amplifier : ∀ {ι : Type u_1} (s : Finset ι) (t : ι → ℝ) {w C : ℝ},
+  0 < s.card →
+    0 ≤ w →
+      w * (∑ i ∈ s, (t i ^ 2 + (t i ^ 2 - 1) ^ 2)) ^ 2 ≤ C * ∑ i ∈ s, (t i ^ 2 + (t i ^ 2 - 1) ^ 2) →
+        w ≤ 4 * C / (3 * ↑s.card)
+@QuadraticTwists.Hilbert.norm_cancel : ∀ {ι : Type u_1} (s : Finset ι) (k g : ι → ℝ) {D Z ζ q R W c : ℝ},
+  (∀ i ∈ s, 1 < k i) →
+    (∀ i ∈ s, 0 < g i) →
+      0 < D →
+        0 < Z →
+          0 < ζ →
+            0 < q →
+              0 < c →
+                (c * R * ∏ i ∈ s, g i) * (ζ / Z) * W = 1 →
+                  R / (D * Z * ∏ i ∈ s, (k i - 1) / q / g i) * W = q ^ s.card / (c * D * ζ) / ∏ i ∈ s, (k i - 1)
+@QuadraticTwists.Hilbert.change_places : ∀ {d d' W W' P a : ℝ},
+  d * W = a → d' * W' = a → W = P * W' → 0 < W' → d' = d * P
+@QuadraticTwists.Hilbert.adjoint_error : ∀ {ι : Type u_1} [inst : DecidableEq ι] (s : Finset ι) (d W P X : ι → ℝ)
+  (bad : Finset ι) {a ε C Q M : ℝ},
+  (∀ i ∈ s, 0 ≤ d i) →
+    0 ≤ a →
+      (∀ i ∈ s, d i * W i = a) →
+        (∀ i ∈ s, i ∈ bad → d i * |P i| ≤ M) →
+          (∀ i ∈ s, i ∉ bad → |W i - P i - X i| ≤ ε) →
+            0 ≤ ε →
+              ∑ i ∈ s, d i ≤ C →
+                ∑ i ∈ s, d i * X i ^ 2 ≤ Q → ∑ i ∈ s, d i * |W i - P i| ≤ ↑(s ∩ bad).card * (a + M) + (C * ε + √(C * Q))
+@QuadraticTwists.Hilbert.subset_error : ∀ {ι : Type u_1} (s t : Finset ι) (d W P : ι → ℝ) {a : ℝ},
+  t ⊆ s →
+    (∀ i ∈ s, 0 ≤ d i) → (∀ i ∈ s, d i * W i = a) → |a * ↑t.card - ∑ i ∈ t, d i * P i| ≤ ∑ i ∈ s, d i * |W i - P i|
+@QuadraticTwists.Hilbert.limit_transfer : ∀ {f : ℕ → ℝ} {g : ℕ → ℕ → ℝ} {e : ℕ → ℝ} {b : ℝ},
+  Filter.Tendsto e Filter.atTop (nhds 0) →
+    (∀ (R : ℕ), Filter.Tendsto (g R) Filter.atTop (nhds b)) →
+      (∀ (R : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, |f k - g R k| ≤ e R) → Filter.Tendsto f Filter.atTop (nhds b)
+@QuadraticTwists.Hilbert.Comparison.uniform : ∀ {ι : Type u_1} [inst : DecidableEq ι] {s : ℕ → Finset ι} {d : ℕ → ι → ℝ}
+  {P : ℕ → ℕ → ι → ℝ} {a : ℕ → ℝ},
+  QuadraticTwists.Hilbert.Comparison s d P a →
+    ∃ e,
+      Filter.Tendsto e Filter.atTop (nhds 0) ∧
+        ∀ (R : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, ∀ t ⊆ s k, |a k * ↑t.card - ∑ i ∈ t, d k i * P R k i| ≤ e R
+@QuadraticTwists.Hilbert.Comparison.quarter : ∀ {ι : Type u_1} [inst : DecidableEq ι] {s : ℕ → Finset ι} {d : ℕ → ι → ℝ}
+  {P : ℕ → ℕ → ι → ℝ} {a : ℕ → ℝ},
+  QuadraticTwists.Hilbert.Comparison s d P a →
+    ∀ (t : ℕ → Finset ι),
+      (∀ (k : ℕ), t k ⊆ s k) →
+        ∀ {b : ℝ},
+          0 < b →
+            (∀ (R : ℕ), Filter.Tendsto (fun k => ∑ i ∈ s k, d k i * P R k i) Filter.atTop (nhds b)) →
+              (∀ (R : ℕ), QuadraticTwists.Moments.Lower (fun k => ∑ i ∈ t k, d k i * P R k i) (b / 4)) →
+                Filter.Tendsto (fun k => a k * ↑(s k).card) Filter.atTop (nhds b) ∧
+                  1 / 4 ≤ Filter.liminf (fun k => ↑(t k).card / ↑(s k).card) Filter.atTop
+@QuadraticTwists.Hilbert.sign_split : ∀ {α : Type u_1} [inst : Fintype α] (b : α → ℝ) (flip : Equiv.Perm α),
+  (∀ (i : α), b (flip i) = b i) →
+    ∀ (pos : α → Prop) [inst_1 : DecidablePred pos],
+      (∀ (i : α), pos (flip i) ↔ ¬pos i) → (∑ i, if pos i then b i else 0) = (∑ i, b i) / 2
+@QuadraticTwists.Hilbert.all_patterns : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : Nonempty α] (b : α → ℝ)
+  (flip : Equiv.Perm α),
+  (∀ (i : α), b (flip i) = b i) →
+    ∀ (pos : ℕ → α → Prop),
+      (∀ (k : ℕ) (i : α), pos k (flip i) ↔ ¬pos k i) →
+        ∀ (n hits : ℕ → α → ℕ) (scale : ℕ → ℝ),
+          (∀ (i : α), 0 < b i) →
+            (∀ (k : ℕ), 0 < scale k) →
+              (∀ (i : α), Filter.Tendsto (fun k => scale k * ↑(n k i)) Filter.atTop (nhds (b i))) →
+                (∀ (i : α), ∀ p < 1 / 4, ∀ᶠ (k : ℕ) in Filter.atTop, pos k i → p < ↑(hits k i) / ↑(n k i)) →
+                  QuadraticTwists.Moments.Lower (fun k => ↑(∑ i, hits k i) / ↑(∑ i, n k i)) (1 / 8)
+@QuadraticTwists.Hilbert.gain_powers : ∀ {k t u : ℝ},
+  1 ≤ k →
+    0 < t →
+      t ≤ k ^ 2 →
+        0 < u →
+          u ≤ 1 →
+            (t * u ^ 3 / k) ^ 4 ≤ t ^ 2 * u ^ 4 ∧
+              (t * u ^ 3 / k) ^ 4 ≤ k ^ 5 * u ^ 2 ∧ (t * u ^ 3 / k) ^ 6 * k ^ 6 ≤ (t ^ 2 * u ^ 4) ^ 2 * t ^ 2
+@QuadraticTwists.Hilbert.box_cost : ∀ {k t u S E : ℝ},
+  0 < k →
+    0 < t → 0 < u → S ≤ 1 → (E < t * u ^ 3 / k → S ≤ E / (t * u ^ 3 / k)) → t ^ 2 * u ^ 3 / k ^ 3 * S ≤ E * t / k ^ 2
+@QuadraticTwists.Law.part_nn : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) {f : Fin n → ℝ},
+  (∀ (i : Fin n), 0 ≤ f i) → 0 ≤ μ.part s f
+@QuadraticTwists.Law.part_mono : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) {f : Fin n → ℝ},
+  (∀ (i : Fin n), 0 ≤ f i) → μ.part s f ≤ μ.avg f
+@QuadraticTwists.Law.cs : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) {r f g : Fin n → ℝ},
+  (∀ (i : Fin n), 0 ≤ f i) →
+    (∀ (i : Fin n), 0 ≤ g i) → (∀ (i : Fin n), r i ^ 2 = f i * g i) → μ.part s r ^ 2 ≤ μ.part s f * μ.part s g
+@QuadraticTwists.Law.holder3 : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) {x y z : Fin n → ℝ},
+  (∀ (i : Fin n), 0 ≤ x i) →
+    (∀ (i : Fin n), 0 ≤ y i) →
+      (∀ (i : Fin n), 0 ≤ z i) →
+        (μ.part s fun i => x i * y i * z i) ^ 3 ≤
+          ((μ.part s fun i => x i ^ 3) * μ.part s fun i => y i ^ 3) * μ.part s fun i => z i ^ 3
+@QuadraticTwists.Law.sixth_eighth : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) (r : Fin n → ℝ),
+  (μ.part s fun i => (r i ^ 2) ^ 3) ^ 4 ≤ μ.mass s * (μ.avg fun i => r i ^ 8) ^ 3
+@QuadraticTwists.Law.mass_card : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) (s : Finset (Fin n)) {ω : ℝ},
+  (∀ (i : Fin n), μ.w i ≤ ω) → μ.mass s ≤ ↑s.card * ω
+@QuadraticTwists.Law.detected : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {x y : Fin n → ℝ},
+  (∀ (i : Fin n), 0 ≤ x i) →
+    (∀ (i : Fin n), 0 ≤ y i) →
+      ∀ (z : Fin n → ℝ),
+        (∀ (i : Fin n), 0 ≤ z i) →
+          ∀ {u v : ℝ},
+            0 ≤ u →
+              0 ≤ v →
+                (((μ.avg fun i => x i * y i * z i) - u * μ.avg fun i => y i * z i) - v * μ.avg fun i => x i * z i) ≤
+                  μ.part (QuadraticTwists.Law.hits x y u v) fun i => x i * y i * z i
+@QuadraticTwists.Law.count_large : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {x y : Fin n → ℝ} {u v b ω : ℝ},
+  (∀ (i : Fin n), 0 ≤ x i) →
+    (∀ (i : Fin n), 0 ≤ y i) →
+      0 ≤ u →
+        0 ≤ v →
+          0 ≤ b →
+            (∀ (i : Fin n), μ.w i ≤ ω) →
+              b ≤ (μ.avg fun i => x i * y i) - u * μ.avg y - v * μ.avg x →
+                b ^ 3 ≤
+                  ((μ.avg fun i => x i ^ 3) * μ.avg fun i => y i ^ 3) * (↑(QuadraticTwists.Law.hits x y u v).card * ω)
+@QuadraticTwists.Law.count_resonance : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {x y : Fin n → ℝ} (r : Fin n → ℝ)
+  {u v b ω : ℝ},
+  (∀ (i : Fin n), 0 ≤ x i) →
+    (∀ (i : Fin n), 0 ≤ y i) →
+      0 ≤ u →
+        0 ≤ v →
+          0 ≤ b →
+            (∀ (i : Fin n), μ.w i ≤ ω) →
+              (b ≤
+                  ((μ.avg fun i => x i * y i * r i ^ 2) - u * μ.avg fun i => y i * r i ^ 2) -
+                    v * μ.avg fun i => x i * r i ^ 2) →
+                b ^ 12 ≤
+                  ((μ.avg fun i => x i ^ 3) * μ.avg fun i => y i ^ 3) ^ 4 *
+                    (↑(QuadraticTwists.Law.hits x y u v).card * ω * (μ.avg fun i => r i ^ 8) ^ 3)
+@QuadraticTwists.Law.surplus : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {x y : Fin n → ℝ} {L u v κ η : ℝ},
+  0 ≤ u →
+    0 ≤ v →
+      0 ≤ η →
+        3 * η ≤ κ →
+          0 ≤ L →
+            u + v ≤ (2 - κ) * L →
+              μ.avg x ≤ 2 + η →
+                μ.avg y ≤ 2 + η →
+                  ((4 - η) * L ≤ μ.avg fun i => x i * y i) →
+                    κ * L ≤ (μ.avg fun i => x i * y i) - u * μ.avg y - v * μ.avg x
+@QuadraticTwists.Law.product_count : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {K ε q₁ q₂ u v : ℝ},
+  0 < K →
+    0 < q₁ →
+      0 < q₂ →
+        0 ≤ u →
+          0 ≤ v →
+            ∀ {x y : Fin n → ℝ},
+              (∀ (i : Fin n), 0 ≤ x i) →
+                (∀ (i : Fin n), 0 ≤ y i) →
+                  (∀ (i : Fin n), μ.w i ≤ K ^ (ε / 6) / K) →
+                    (μ.avg fun i => x i ^ 3) ≤ q₁ * K ^ (ε / 6) →
+                      (μ.avg fun i => y i ^ 3) ≤ q₂ * K ^ (ε / 6) →
+                        1 / K ^ (ε / 6) ≤ (μ.avg fun i => x i * y i) - u * μ.avg y - v * μ.avg x →
+                          K ^ (1 - ε) / (q₁ * q₂) ≤ ↑(QuadraticTwists.Law.hits x y u v).card
+@QuadraticTwists.Law.exponential_count : ∀ {n : ℕ} (μ : QuadraticTwists.Law n) {K ε H : ℝ},
+  0 < K →
+    0 ≤ H →
+      ∀ {x y : Fin n → ℝ},
+        (∀ (i : Fin n), 0 ≤ x i) →
+          (∀ (i : Fin n), 0 ≤ y i) →
+            ∀ (r : Fin n → ℝ),
+              (∀ (i : Fin n), μ.w i ≤ K ^ (ε / 24) / K) →
+                (μ.avg fun i => x i ^ 3) ≤ K ^ (ε / 24) →
+                  (μ.avg fun i => y i ^ 3) ≤ K ^ (ε / 24) →
+                    (μ.avg fun i => r i ^ 8) ≤ K ^ (ε / 24) →
+                      (1 / K ^ (ε / 24) ≤
+                          ((μ.avg fun i => x i * y i * r i ^ 2) - H * μ.avg fun i => y i * r i ^ 2) -
+                            H * μ.avg fun i => x i * r i ^ 2) →
+                        K ^ (1 - ε) ≤ ↑(QuadraticTwists.Law.hits x y H H).card
+QuadraticTwists.Lattice.e_diff : ∀ (r s : ℝ),
+  QuadraticTwists.Lattice.e r * (starRingEnd ℂ) (QuadraticTwists.Lattice.e s) = QuadraticTwists.Lattice.e (r - s)
+QuadraticTwists.Lattice.e_norm : ∀ (r : ℝ), ‖QuadraticTwists.Lattice.e r‖ = 1
+QuadraticTwists.Lattice.mem_section : ∀ (s : Finset QuadraticTwists.Lattice.Pt) (x m : ℤ),
+  m ∈ QuadraticTwists.Lattice.sectionAt s x ↔ (x, m) ∈ s
+@QuadraticTwists.Lattice.mem_subbox : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    ∀ (h k : ℕ) (x m : ℤ),
+      (x, m) ∈ QuadraticTwists.Lattice.subbox s Q h k ↔
+        U ≤ ↑x ∧ ↑x + ↑Q * ↑k + ↑h < 2 * U ∧ V ≤ ↑Q * ↑m - ↑x - ↑h ∧ ↑Q * ↑m - ↑x < 2 * V
+@QuadraticTwists.Lattice.progression : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.FirstDerivative C →
+      ∀ {h k : ℕ},
+        0 < ↑h →
+          0 < ↑k →
+            ↑h * ↑k ≤ D →
+              ∀ (x : ℤ),
+                ‖∑ m ∈ QuadraticTwists.Lattice.sectionAt (QuadraticTwists.Lattice.subbox s Q h k) x,
+                      QuadraticTwists.Lattice.e (QuadraticTwists.Projection.shifted (K - 1) ↑x ↑Q ↑h ↑k ↑m)‖ ≤
+                  C / (↑h * ↑k / (128 * D))
+@QuadraticTwists.Lattice.corr_one : ∀ {Q : ℤ} {K : ℝ} (A B : ℤ → ℂ) (h : ℕ),
+  QuadraticTwists.Lattice.corr (QuadraticTwists.Lattice.plain A B Q K) QuadraticTwists.Lattice.d₁ h = fun p =>
+    QuadraticTwists.Lattice.Bw B Q h p * QuadraticTwists.Lattice.after A Q K h p
+@QuadraticTwists.Lattice.corr_two : ∀ {Q : ℤ} {K : ℝ} (A : ℤ → ℂ) (h k : ℕ) (p : QuadraticTwists.Lattice.Pt),
+  QuadraticTwists.Lattice.corr (QuadraticTwists.Lattice.after A Q K h) (QuadraticTwists.Lattice.d₂ Q) k p =
+    QuadraticTwists.Lattice.rowWeight A Q h k p.1 *
+      QuadraticTwists.Lattice.e (QuadraticTwists.Projection.shifted (K - 1) ↑p.1 ↑Q ↑h ↑k ↑p.2)
+@QuadraticTwists.Lattice.card_x : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    ∀ {t : Finset QuadraticTwists.Lattice.Pt}, t ⊆ s → ↑(Finset.image Prod.fst t).card ≤ 3 * U
+QuadraticTwists.Lattice.fibre_sum : ∀ (t : Finset QuadraticTwists.Lattice.Pt) (x : ℤ)
+  (f : QuadraticTwists.Lattice.Pt → ℂ),
+  ∑ p ∈ {p ∈ t | p.1 = x}, f p = ∑ m ∈ QuadraticTwists.Lattice.sectionAt t x, f (x, m)
+@QuadraticTwists.Lattice.xd_le : ∀ {A : ℤ → ℂ},
+  QuadraticTwists.Lattice.bounded A → ∀ (h : ℕ) (x : ℤ), ‖QuadraticTwists.Lattice.xdiff A h x‖ ≤ 1
+@QuadraticTwists.Lattice.twice : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.FirstDerivative C →
+      0 < C →
+        ∀ {A : ℤ → ℂ},
+          QuadraticTwists.Lattice.bounded A →
+            ∀ {h k : ℕ},
+              0 < ↑h →
+                0 < ↑k →
+                  ↑h * ↑k ≤ D →
+                    ‖∑ p ∈ QuadraticTwists.Lattice.subbox s Q h k,
+                          QuadraticTwists.Lattice.corr (QuadraticTwists.Lattice.after A Q K h)
+                            (QuadraticTwists.Lattice.d₂ Q) k p‖ ≤
+                      3 * U * (C / (↑h * ↑k / (128 * D)))
+@QuadraticTwists.Lattice.support : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    ↑Q ≤ 4 * V → (2 * U + 1) * (4 * V / ↑Q + 1) ≤ QuadraticTwists.Lattice.N Q U V
+@QuadraticTwists.Lattice.mlim : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    ∀ {p : QuadraticTwists.Lattice.Pt}, p ∈ s → U ≤ ↑p.1 ∧ ↑p.1 ≤ 2 * U ∧ U ≤ ↑Q * ↑p.2 ∧ ↑p.2 ≤ 4 * V / ↑Q
+@QuadraticTwists.Lattice.first : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      ↑Q ≤ 4 * V →
+        ∀ {A B L : ℤ → ℂ},
+          QuadraticTwists.Lattice.bounded A →
+            QuadraticTwists.Lattice.bounded B →
+              QuadraticTwists.Lattice.bounded L →
+                ∀ {H : ℕ},
+                  1 ≤ H →
+                    ↑H ≤ U →
+                      (‖QuadraticTwists.Lattice.S s Q K A B L‖ / QuadraticTwists.Lattice.N Q U V) ^ 2 ≤
+                        2 / ↑H * (1 + ∑ h ∈ Finset.Ico 1 H, QuadraticTwists.Lattice.r s Q K U V A B h)
+@QuadraticTwists.Lattice.second : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        0 < C →
+          QuadraticTwists.Lattice.Harmonic →
+            ↑Q ≤ 4 * V →
+              ∀ {A B : ℤ → ℂ},
+                QuadraticTwists.Lattice.bounded A →
+                  QuadraticTwists.Lattice.bounded B →
+                    ∀ {h J : ℕ},
+                      0 < ↑h →
+                        1 ≤ J →
+                          ↑Q * ↑J ≤ U →
+                            ↑h * ↑J ≤ D →
+                              QuadraticTwists.Lattice.r s Q K U V A B h ^ 2 ≤
+                                2 / ↑J * (1 + 16 * C * ↑Q * D / V * (1 / ↑h) * (1 + Real.log ↑J))
+@QuadraticTwists.Lattice.combine : ∀ {H J : ℕ} {z b : ℝ} (f : ℕ → ℝ),
+  0 ≤ b →
+    1 ≤ H →
+      1 ≤ J →
+        QuadraticTwists.Lattice.Harmonic →
+          z ^ 2 ≤ 2 / ↑H * (1 + ∑ h ∈ Finset.Ico 1 H, f h) →
+            (∀ h ∈ Finset.Ico 1 H, f h ^ 2 ≤ 2 / ↑J * (1 + b * (1 / ↑h) * (1 + Real.log ↑J))) →
+              z ^ 4 ≤ 8 / ↑H ^ 2 + 16 / ↑J + 16 * b / (↑H * ↑J) * (1 + Real.log ↑H) * (1 + Real.log ↑J)
+@QuadraticTwists.Lattice.scale_eq : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D → QuadraticTwists.Lattice.scale K (↑Q) U V ^ 3 = D
+@QuadraticTwists.Lattice.scale_le : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) → ↑Q * QuadraticTwists.Lattice.scale K (↑Q) U V ^ 2 ≤ U
+@QuadraticTwists.Lattice.log_bound : ∀ {U X : ℝ}, 1 ≤ X → X ≤ U → 1 + Real.log X ≤ 2 * Real.log (2 * U)
+@QuadraticTwists.Lattice.optimize : ∀ {U V D C : ℝ} {H J : ℕ} {z q Z : ℝ},
+  1 ≤ C →
+    1 ≤ U →
+      U ≤ V →
+        1 ≤ q →
+          1 ≤ Z →
+            D = Z ^ 3 →
+              q * Z ^ 2 ≤ U →
+                H = ⌊Z⌋₊ →
+                  J = ⌊Z ^ 2⌋₊ →
+                    z ^ 4 ≤
+                        8 / ↑H ^ 2 + 16 / ↑J +
+                          16 * (16 * C * q * D / V) / (↑H * ↑J) * (1 + Real.log ↑H) * (1 + Real.log ↑J) →
+                      z ^ 4 ≤ (10 * C) ^ 4 * Real.log (2 * U) ^ 2 / Z ^ 2
+@QuadraticTwists.Lattice.fourth : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        1 ≤ C →
+          QuadraticTwists.Lattice.Harmonic →
+            ↑Q ≤ 4 * V →
+              V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) →
+                ∀ {A B L : ℤ → ℂ},
+                  QuadraticTwists.Lattice.bounded A →
+                    QuadraticTwists.Lattice.bounded B →
+                      QuadraticTwists.Lattice.bounded L →
+                        (‖QuadraticTwists.Lattice.S s Q K A B L‖ / QuadraticTwists.Lattice.N Q U V) ^ 4 ≤
+                          (10 * C) ^ 4 * Real.log (2 * U) ^ 2 / QuadraticTwists.Lattice.scale K (↑Q) U V ^ 2
+QuadraticTwists.Lattice.harmonic_bound : QuadraticTwists.Lattice.Harmonic
+@QuadraticTwists.Lattice.normalized : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        1 ≤ C →
+          V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) →
+            ∀ {A B L : ℤ → ℂ},
+              QuadraticTwists.Lattice.bounded A →
+                QuadraticTwists.Lattice.bounded B →
+                  QuadraticTwists.Lattice.bounded L →
+                    ‖QuadraticTwists.Lattice.S s Q K A B L‖ ≤
+                      10 * C * √(Real.log (2 * U)) / √(QuadraticTwists.Lattice.scale K (↑Q) U V) *
+                        QuadraticTwists.Lattice.N Q U V
+@QuadraticTwists.Lattice.explicit_scale : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    10 * C * √(Real.log (2 * U)) / √(QuadraticTwists.Lattice.scale K (↑Q) U V) * QuadraticTwists.Lattice.N Q U V =
+      240 * C * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (3 / 4) * √(Real.log (2 * U))
+@QuadraticTwists.Lattice.unweighted : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        1 ≤ C →
+          V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) →
+            ∀ {A B L : ℤ → ℂ},
+              QuadraticTwists.Lattice.bounded A →
+                QuadraticTwists.Lattice.bounded B →
+                  QuadraticTwists.Lattice.bounded L →
+                    ‖QuadraticTwists.Lattice.S s Q K A B L‖ ≤
+                      240 * C * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (3 / 4) * √(Real.log (2 * U))
+@QuadraticTwists.Lattice.bounded_damp : ∀ {X : ℝ},
+  0 < X →
+    ∀ {A : ℤ → ℂ},
+      QuadraticTwists.Lattice.bounded A → QuadraticTwists.Lattice.bounded (QuadraticTwists.Lattice.damp X A)
+@QuadraticTwists.Lattice.weighted : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        1 ≤ C →
+          V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) →
+            ∀ {A B L : ℤ → ℂ},
+              QuadraticTwists.Lattice.bounded A →
+                QuadraticTwists.Lattice.bounded B →
+                  QuadraticTwists.Lattice.bounded L →
+                    ‖QuadraticTwists.Lattice.W s Q K A B L‖ ≤
+                      240 * C * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (1 / 2) * √(Real.log (2 * U))
+QuadraticTwists.Lattice.negative_phase : ∀ (Q : ℤ) (K : ℝ) (p : QuadraticTwists.Lattice.Pt),
+  QuadraticTwists.Lattice.e (QuadraticTwists.Lattice.phaseAt Q (2 - K) p) =
+    (starRingEnd ℂ) (QuadraticTwists.Lattice.e (QuadraticTwists.Lattice.phaseAt Q K p))
+@QuadraticTwists.Lattice.bound_conj : ∀ {A : ℤ → ℂ},
+  QuadraticTwists.Lattice.bounded A → QuadraticTwists.Lattice.bounded fun x => (starRingEnd ℂ) (A x)
+@QuadraticTwists.Lattice.trilinear : ∀ {s : Finset QuadraticTwists.Lattice.Pt} {Q : ℤ} {K U V D C : ℝ},
+  QuadraticTwists.Lattice.Data s Q K U V D →
+    QuadraticTwists.Lattice.Differencing →
+      QuadraticTwists.Lattice.FirstDerivative C →
+        1 ≤ C →
+          V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) →
+            ∀ {A B L : ℤ → ℂ},
+              QuadraticTwists.Lattice.bounded A →
+                QuadraticTwists.Lattice.bounded B →
+                  QuadraticTwists.Lattice.bounded L →
+                    ∀ {M : ℝ},
+                      M = K ∨ M = 2 - K →
+                        ‖QuadraticTwists.Lattice.S s Q M A B L‖ ≤
+                            240 * C * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (3 / 4) * √(Real.log (2 * U)) ∧
+                          ‖QuadraticTwists.Lattice.W s Q M A B L‖ ≤
+                            240 * C * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (1 / 2) * √(Real.log (2 * U))
+@QuadraticTwists.Lattice.unique_coordinate : ∀ {Q x y : ℤ},
+  1 ≤ ↑Q → Q ∣ x + y → ∃! m, QuadraticTwists.Lattice.Y Q (x, m) = y
+@QuadraticTwists.Lattice.box_exists : ∀ {Q : ℤ} {K U V : ℝ},
+  1 ≤ ↑Q → 2 ≤ K → 1 ≤ U → U ≤ V → ∃ t, QuadraticTwists.Lattice.Data t Q K U V ((U * V) ^ (3 / 2) / (K * ↑Q ^ 2))
+@QuadraticTwists.Lists.pointwise : ∀ {t : ℕ},
+  0 < t →
+    ∀ (v : Fin t → ℝ) (s : Finset (Fin t)) {a : ℝ},
+      0 < a →
+        a < 1 →
+          (if ↑s.card ≤ a * ↑t then 1 - a else 0) ≤
+            a * QuadraticTwists.Lists.spread v + 2 * (1 - a) * |QuadraticTwists.Lists.center v - 1| +
+              2 * QuadraticTwists.Lists.failed v s
+QuadraticTwists.Lists.Row.finite_bound : ∀ (r : QuadraticTwists.Lists.Row) (v : r.Values) {a : ℝ},
+  0 < a → a < 1 → (1 - a) * r.prob a ≤ a * r.energy v + 2 * (1 - a) * √(r.concentration v) + 2 * r.error v
+@QuadraticTwists.Lists.few_eventually : ∀ {r : ℕ → QuadraticTwists.Lists.Row} {δ a : ℝ},
+  δ < 1 / 2 →
+    QuadraticTwists.Lists.Inputs r δ →
+      0 < a →
+        a < 1 → ∀ (p : ℝ), min 1 (QuadraticTwists.Lists.bound δ a) < p → ∀ᶠ (k : ℕ) in Filter.atTop, (r k).prob a < p
+@QuadraticTwists.Lists.few_limsup : ∀ {r : ℕ → QuadraticTwists.Lists.Row} {δ a : ℝ},
+  δ < 1 / 2 →
+    QuadraticTwists.Lists.Inputs r δ →
+      0 < a → a < 1 → Filter.limsup (fun k => (r k).prob a) Filter.atTop ≤ min 1 (QuadraticTwists.Lists.bound δ a)
+@QuadraticTwists.Lists.density_one : ∀ {r : ℕ → QuadraticTwists.Lists.Row} {δ : ℝ},
+  δ < 1 / 2 →
+    QuadraticTwists.Lists.Inputs r δ →
+      ∀ {s : ℕ → ℕ},
+        Filter.Tendsto (fun k => ↑(s k) / ↑(r k).t) Filter.atTop (nhds 0) →
+          Filter.Tendsto (fun k => (r k).enough (s k)) Filter.atTop (nhds 1)
+@QuadraticTwists.Lists.polylog_density_one : ∀ {r : ℕ → QuadraticTwists.Lists.Row} {A : ℝ} {K : ℕ → ℝ}
+  (q : (k : ℕ) → Fin (r k).t → ℝ),
+  Filter.Tendsto K Filter.atTop Filter.atTop →
+    (∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i : Fin (r k).t), q k i ≤ Real.log (K k) ^ A) →
+      ((∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i : Fin (r k).t), q k i ≤ K k ^ (1 / 4)) →
+          QuadraticTwists.Lists.Inputs r (1 / 4)) →
+        ∀ {s : ℕ → ℕ},
+          Filter.Tendsto (fun k => ↑(s k) / ↑(r k).t) Filter.atTop (nhds 0) →
+            Filter.Tendsto (fun k => (r k).enough (s k)) Filter.atTop (nhds 1)
+QuadraticTwists.Lists.Row.pair_eq : ∀ (r : QuadraticTwists.Lists.Row) (v : r.Values) (i j : Fin r.t),
+  r.pair v i j = (((r.μ.avg fun x => v x i * v x j) - r.μ.avg fun x => v x i) - r.μ.avg fun x => v x j) + 1
+QuadraticTwists.Lists.Row.concentration_eq : ∀ (r : QuadraticTwists.Lists.Row) (v : r.Values),
+  r.concentration v = (∑ i, ∑ j, r.pair v i j) / ↑r.t ^ 2
+QuadraticTwists.Lists.Row.concentration_le : ∀ (r : QuadraticTwists.Lists.Row) (v : r.Values)
+  (bad : Fin r.t → Finset (Fin r.t)) {ε C : ℝ},
+  0 ≤ ε →
+    (∀ (i j : Fin r.t), j ∈ bad i → r.pair v i j ≤ C) →
+      (∀ (i j : Fin r.t), j ∉ bad i → r.pair v i j ≤ ε) → r.concentration v ≤ ε + C * ((∑ i, ↑(bad i).card) / ↑r.t ^ 2)
+@QuadraticTwists.Lists.concentration_of_pairs : ∀ {r : ℕ → QuadraticTwists.Lists.Row} (v : (k : ℕ) → (r k).Values)
+  (bad : (k : ℕ) → Fin (r k).t → Finset (Fin (r k).t)) {ε : ℕ → ℝ} {C : ℝ},
+  Filter.Tendsto ε Filter.atTop (nhds 0) →
+    Filter.Tendsto (fun k => (∑ i, ↑(bad k i).card) / ↑(r k).t ^ 2) Filter.atTop (nhds 0) →
+      (∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i j : Fin (r k).t), j ∈ bad k i → (r k).pair (v k) i j ≤ C) →
+        (∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i j : Fin (r k).t), j ∉ bad k i → (r k).pair (v k) i j ≤ ε k) →
+          Filter.Tendsto (fun k => (r k).concentration (v k)) Filter.atTop (nhds 0)
+@QuadraticTwists.Lists.inputs_of_pairs : ∀ {r : ℕ → QuadraticTwists.Lists.Row} {δ : ℝ},
+  QuadraticTwists.Lists.PairInputs r δ → QuadraticTwists.Lists.Inputs r δ
+@QuadraticTwists.Lists.growing_lists : ∀ {r : ℕ → QuadraticTwists.Lists.Row} {δ : ℝ},
+  δ < 1 / 2 →
+    QuadraticTwists.Lists.PairInputs r δ →
+      (∀ (a : ℝ),
+          0 < a →
+            a < 1 →
+              Filter.limsup (fun k => (r k).prob a) Filter.atTop ≤ min 1 (4 * (1 + δ) / (1 - 2 * δ) * (a / (1 - a)))) ∧
+        ∀ (s : ℕ → ℕ),
+          Filter.Tendsto (fun k => ↑(s k) / ↑(r k).t) Filter.atTop (nhds 0) →
+            Filter.Tendsto (fun k => (r k).enough (s k)) Filter.atTop (nhds 1)
+@QuadraticTwists.Squarefree.flip_twice : ∀ {ι : Type} [inst : DecidableEq ι] (j : ι)
+  (m : QuadraticTwists.Squarefree.Divisor ι),
+  QuadraticTwists.Squarefree.flipAt j (QuadraticTwists.Squarefree.flipAt j m) = m
+@QuadraticTwists.Squarefree.flip_ne : ∀ {ι : Type} [inst : DecidableEq ι] (j : ι)
+  (m : QuadraticTwists.Squarefree.Divisor ι), QuadraticTwists.Squarefree.flipAt j m ≠ m
+@QuadraticTwists.Squarefree.sparse : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ) (j : ι)
+  (m n : QuadraticTwists.Squarefree.Divisor ι),
+  (∀ (i : ι), i ≠ j → m i = n i) →
+    QuadraticTwists.Squarefree.tensor (QuadraticTwists.Squarefree.atPlace p j) m n =
+      QuadraticTwists.Squarefree.rest p j m * QuadraticTwists.Squarefree.logBlock (p j) (m j) (n j)
+@QuadraticTwists.Squarefree.other_zero : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ) (j : ι)
+  (m n : QuadraticTwists.Squarefree.Divisor ι),
+  n ≠ m →
+    n ≠ QuadraticTwists.Squarefree.flipAt j m →
+      QuadraticTwists.Squarefree.tensor (QuadraticTwists.Squarefree.atPlace p j) m n = 0
+@QuadraticTwists.Squarefree.pair_sum : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (j : ι)
+  (F : QuadraticTwists.Squarefree.Divisor ι → QuadraticTwists.Squarefree.Divisor ι → ℝ),
+  (∀ (m n : QuadraticTwists.Squarefree.Divisor ι), n ≠ m → n ≠ QuadraticTwists.Squarefree.flipAt j m → F m n = 0) →
+    ∑ m, ∑ n, F m n = ∑ m, (F m m + F m (QuadraticTwists.Squarefree.flipAt j m))
+@QuadraticTwists.Squarefree.cut_smaller : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (j : ι) (m : QuadraticTwists.Squarefree.Divisor ι),
+      m j = true →
+        ∀ (X : ℝ),
+          QuadraticTwists.Squarefree.index p m ≤ X →
+            QuadraticTwists.Squarefree.cut p X (QuadraticTwists.Squarefree.flipAt j m) = 1
+@QuadraticTwists.Squarefree.flip_sum : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (j : ι)
+  (f : QuadraticTwists.Squarefree.Divisor ι → ℝ), ∑ m, f (QuadraticTwists.Squarefree.flipAt j m) = ∑ m, f m
+@QuadraticTwists.Squarefree.signed_slice : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (j : ι) (X : ℝ),
+      -QuadraticTwists.Squarefree.form
+            (fun i => if i = j then QuadraticTwists.Squarefree.D (p i) else QuadraticTwists.Squarefree.A (p i))
+            (QuadraticTwists.Squarefree.coeff p (QuadraticTwists.Squarefree.cut p X))
+            (QuadraticTwists.Squarefree.coeff p (QuadraticTwists.Squarefree.cut p X)) =
+        (2 / (p j - 1) + 1 / (p j - 1) ^ 2) * QuadraticTwists.Squarefree.slice p j X
+QuadraticTwists.Arithmetic.Sieve.weight_gt : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 < QuadraticTwists.Arithmetic.Sieve.K J
+QuadraticTwists.Arithmetic.Sieve.Box.prime_gt : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (j : B.Place), 1 < B.p j
+QuadraticTwists.Arithmetic.Sieve.Box.normalizer_pos : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box),
+  1 ≤ B.X → 0 < B.normalizer
+QuadraticTwists.Arithmetic.Sieve.Box.expansion : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (i : Fin B.J.F.d),
+  B.moll i =
+    QuadraticTwists.Arithmetic.Sieve.test B.J B.P i *
+      ∑ d,
+        QuadraticTwists.Squarefree.cut B.p B.X d *
+          ∏ j,
+            if d j = true then
+              (2 -
+                  B.p j *
+                    (QuadraticTwists.Arithmetic.Sieve.alpha B.J.D ↑j *
+                      QuadraticTwists.Arithmetic.Sieve.eigen B.J.F i ↑j)) /
+                (B.p j - 1)
+            else 1
+QuadraticTwists.Arithmetic.Sieve.Box.raw : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (i : Fin B.J.F.d),
+  B.value i = QuadraticTwists.Squarefree.mix (QuadraticTwists.Squarefree.sharp B.p B.X) B.atom i / (2 * B.normalizer)
+QuadraticTwists.Arithmetic.Sieve.Box.first_identity : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (μ : QuadraticTwists.Law B.J.F.d), 1 ≤ B.X → μ.avg B.value = 1 + B.errorOne μ
+QuadraticTwists.Arithmetic.Sieve.Box.second_identity : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (μ : QuadraticTwists.Law B.J.F.d),
+  1 ≤ B.X →
+    (μ.avg fun i => B.value i ^ 2) =
+      B.sizeRatio * (B.C / Real.log (QuadraticTwists.Arithmetic.Sieve.K B.J)) + B.logRatio + B.errorTwo μ
+QuadraticTwists.Arithmetic.Sieve.Box.zero : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (i : Fin B.J.F.d),
+  B.J.X.central i = 0 → B.value i = 0
+QuadraticTwists.Arithmetic.Sieve.valid : ∀ (J : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a → 1 ≤ (QuadraticTwists.Arithmetic.Sieve.box J P a).X
+@QuadraticTwists.Moments.lower_of_limit : ∀ {α : Type u_1} {l : Filter α} [inst : l.NeBot] {g : α → ℝ} {f : ℕ → ℝ}
+  {b : ℝ},
+  Filter.Tendsto g l (nhds b) →
+    (∀ᶠ (x : α) in l, QuadraticTwists.Moments.Lower f (g x)) → QuadraticTwists.Moments.Lower f b
+@QuadraticTwists.Moments.lower_transfer : ∀ {f : ℕ → ℝ} {g : ℕ → ℕ → ℝ} {b e : ℕ → ℝ} {c : ℝ},
+  Filter.Tendsto b Filter.atTop (nhds c) →
+    Filter.Tendsto e Filter.atTop (nhds 0) →
+      (∀ (j : ℕ), QuadraticTwists.Moments.Lower (g j) (b j)) →
+        (∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, g j k ≤ f k + e j) → QuadraticTwists.Moments.Lower f c
+@QuadraticTwists.Moments.lower_ratio : ∀ {f d : ℕ → ℝ} {b c : ℝ},
+  QuadraticTwists.Moments.Lower f (c * b) →
+    Filter.Tendsto d Filter.atTop (nhds c) → 0 < c → QuadraticTwists.Moments.Lower (fun k => f k / d k) b
+QuadraticTwists.Moments.Family.mass_nonneg : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (k : ℕ),
+  0 ≤ F.mass E k
+QuadraticTwists.Moments.Family.mass_le_total : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (k : ℕ),
+  F.mass E k ≤ F.total k
+QuadraticTwists.Moments.Family.liminf_of_lower : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {b C : ℝ},
+  QuadraticTwists.Moments.Lower (F.mass E) b →
+    (∀ᶠ (k : ℕ) in Filter.atTop, F.total k ≤ C) → b ≤ Filter.liminf (F.mass E) Filter.atTop
+QuadraticTwists.Moments.Family.tangent : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V : F.Stat) (k : ℕ)
+  (r : ℝ), 2 * r * (F.mean V k - F.leakage E V k) - r ^ 2 * F.second V k ≤ F.mass E k
+QuadraticTwists.Moments.Family.cauchy : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V : F.Stat) (k : ℕ),
+  (F.mean V k - F.leakage E V k) ^ 2 ≤ F.mass E k * F.second V k
+QuadraticTwists.Moments.Family.from_moments : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {m s : ℝ},
+  F.Bounds E m s → ∀ (r : ℝ), QuadraticTwists.Moments.Lower (F.mass E) (2 * r * m - r ^ 2 * s)
+QuadraticTwists.Moments.Family.from_positive_second : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {m s : ℝ},
+  F.Bounds E m s → 0 < s → QuadraticTwists.Moments.Lower (F.mass E) (m ^ 2 / s)
+QuadraticTwists.Moments.Family.profile_bound : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {m b d A : ℝ},
+  0 ≤ b → 0 < d → 0 < A → F.Profile E m b d A → QuadraticTwists.Moments.Lower (F.mass E) (m * A / (b * A + d))
+QuadraticTwists.Moments.Family.single_twist : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {δ B : ℝ},
+  0 ≤ δ →
+    δ < 1 / 2 →
+      F.Profile E B 1 (1 + δ) ((1 - 2 * δ) / 3) → QuadraticTwists.Moments.Lower (F.mass E) (B * ((1 - 2 * δ) / (4 + δ)))
+QuadraticTwists.Moments.Family.fixed_quarter : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event),
+  F.Profile E 1 1 1 (1 / 3) → QuadraticTwists.Moments.Lower (F.mass E) (1 / 4)
+QuadraticTwists.Moments.Family.fixed_list : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (t : ℕ),
+  F.Profile E (↑t) (↑t) 1 (1 / 3) → QuadraticTwists.Moments.Lower (F.mass E) (↑t / (↑t + 3))
+QuadraticTwists.Moments.Family.hilbert_local : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {Bplus : ℝ},
+  F.Profile E Bplus 2 2 (1 / 3) → QuadraticTwists.Moments.Lower (F.mass E) (Bplus / 8)
+QuadraticTwists.Moments.Family.hilbert_quarter : ∀ (G : ℕ → QuadraticTwists.Moments.Family) (E : (j : ℕ) → (G j).Event)
+  {B e f totalMass : ℕ → ℝ} {C : ℝ},
+  0 < C →
+    Filter.Tendsto B Filter.atTop (nhds (2 * C)) →
+      Filter.Tendsto e Filter.atTop (nhds 0) →
+        (∀ (j : ℕ), (G j).Profile (E j) (B j) 2 2 (1 / 3)) →
+          (∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, (G j).mass (E j) k ≤ f k + e j) →
+            Filter.Tendsto totalMass Filter.atTop (nhds C) →
+              QuadraticTwists.Moments.Lower (fun k => f k / totalMass k) (1 / 4)
+QuadraticTwists.Moments.Family.rank_fraction : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {A : ℝ} {S : ℝ → ℝ},
+  0 < A → ContinuousAt S A → 0 ≤ S A → F.RankProfiles E A S → QuadraticTwists.Moments.Lower (F.mass E) (S A / (1 + S A))
+QuadraticTwists.Moments.Family.first_derivative : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 / 2 →
+      (F.RankProfiles E ((1 - 2 * δ) / (3 + 3 * δ)) fun a => (1 + a) ^ 3 - 1) →
+        QuadraticTwists.Moments.Lower (F.mass E) (1 - ((3 + 3 * δ) / (4 + δ)) ^ 3)
+QuadraticTwists.Moments.Family.simple_zero_constant : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event),
+  (F.RankProfiles E (1 / 3) fun a => (1 + a) ^ 3 - 1) → QuadraticTwists.Moments.Lower (F.mass E) (37 / 64)
+QuadraticTwists.Moments.Family.rank_tail : ∀ (F : QuadraticTwists.Moments.Family) (E R : F.Event) {A : ℝ} {S : ℝ → ℝ},
+  0 < A →
+    ContinuousAt S A →
+      0 ≤ S A →
+        F.RankProfiles E A S →
+          Filter.Tendsto F.total Filter.atTop (nhds 1) →
+            (∀ (k : ℕ), ∀ i ∈ R k, i ∉ E k) → ∀ (p : ℝ), 1 / (1 + S A) < p → ∀ᶠ (k : ℕ) in Filter.atTop, F.mass R k < p
+QuadraticTwists.Moments.Family.leakage_tendsto_zero : ∀ (F : QuadraticTwists.Moments.Family) (E bad : F.Event)
+  (V : F.Stat) {Q d : ℕ → ℝ} {s C : ℝ},
+  Filter.Tendsto Q Filter.atTop (nhds s) →
+    (∀ᶠ (k : ℕ) in Filter.atTop, F.second V k ≤ Q k) →
+      Filter.Tendsto F.total Filter.atTop (nhds C) →
+        Filter.Tendsto (F.mass bad) Filter.atTop (nhds 0) →
+          Filter.Tendsto d Filter.atTop (nhds 0) →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ∀ i ∉ E k, i ∉ bad k → |V k i| ≤ d k) →
+              Filter.Tendsto (F.leakage E V) Filter.atTop (nhds 0)
+QuadraticTwists.Moments.Family.fixed_list_of_pairs : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (t : ℕ),
+  (∀ (θ : ℝ),
+      0 < θ →
+        θ < 1 / 3 →
+          ∃ V,
+            (∀ (i : Fin t), Filter.Tendsto (F.mean (V i)) Filter.atTop (nhds 1)) ∧
+              (∀ (i : Fin t), Filter.Tendsto (F.leakage E (V i)) Filter.atTop (nhds 0)) ∧
+                ∀ (i j : Fin t),
+                  Filter.Tendsto (F.mean fun k x => V i k x * V j k x) Filter.atTop
+                    (nhds (1 + if i = j then 1 / θ else 0))) →
+    QuadraticTwists.Moments.Lower (F.mass E) (↑t / (↑t + 3))
+QuadraticTwists.Moments.Family.failed_blocks : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) {s : ℕ}
+  (G : Fin s → F.Event) (k : ℕ),
+  (∀ (x : Fin (F.size k)), (∀ (i : Fin s), x ∈ G i k) → x ∈ E k) →
+    F.total k - F.mass E k ≤ ∑ i, (F.total k - F.mass (G i) k)
+QuadraticTwists.Moments.Family.growing_prefix : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (s : ℕ),
+  (∀ (k : ℕ), F.total k = 1) →
+    (∀ (J : ℕ),
+        0 < J →
+          ∃ G,
+            (∀ (i : Fin s), QuadraticTwists.Moments.Lower (F.mass (G i)) (↑J / (↑J + 3))) ∧
+              ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (x : Fin (F.size k)), (∀ (i : Fin s), x ∈ G i k) → x ∈ E k) →
+      Filter.Tendsto (F.mass E) Filter.atTop (nhds 1)
+QuadraticTwists.Moments.Family.tested_constant : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V : F.Stat)
+  (k : ℕ) {c : ℝ}, (∀ (i : Fin (F.size k)), F.w k i * V k i = c) → F.tested E V k = c * ↑(F.count E k)
+QuadraticTwists.Moments.Family.tested_sub : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V W : F.Stat) (k : ℕ),
+  F.tested E V k - F.tested E W k = F.tested E (fun n i => V n i - W n i) k
+QuadraticTwists.Moments.Family.local_to_global : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (W : F.Stat)
+  (P : ℕ → F.Stat) {C b : ℝ} {e : ℕ → ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, F.total k ≤ C) →
+    Filter.Tendsto e Filter.atTop (nhds 0) →
+      (∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, F.second (fun n i => P j n i - W n i) k ≤ e j) →
+        (∀ (j : ℕ), QuadraticTwists.Moments.Lower (F.tested E (P j)) b) → QuadraticTwists.Moments.Lower (F.tested E W) b
+QuadraticTwists.Moments.Family.ordinary_counting : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (W : F.Stat)
+  (P : ℕ → F.Stat) {C b D : ℝ} {e c : ℕ → ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, F.total k ≤ C) →
+    Filter.Tendsto e Filter.atTop (nhds 0) →
+      (∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, F.second (fun n i => P j n i - W n i) k ≤ e j) →
+        (∀ (j : ℕ), QuadraticTwists.Moments.Lower (F.tested E (P j)) (D * b)) →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ∀ (i : Fin (F.size k)), F.w k i * W k i = c k) →
+            (∀ᶠ (k : ℕ) in Filter.atTop, 0 < c k) →
+              Filter.Tendsto (fun k => c k * ↑(F.size k)) Filter.atTop (nhds D) →
+                0 < D → QuadraticTwists.Moments.Lower (fun k => ↑(F.count E k) / ↑(F.size k)) b
+QuadraticTwists.Row.prob_anti : ∀ (r : QuadraticTwists.Row), Antitone r.prob
+QuadraticTwists.Row.prob_nonneg : ∀ (r : QuadraticTwists.Row) (a : ℝ), 0 ≤ r.prob a
+QuadraticTwists.Row.prob_le : ∀ (r : QuadraticTwists.Row) (a : ℝ), r.prob a ≤ 1
+QuadraticTwists.Row.loss : ∀ (r : QuadraticTwists.Row) {a : ℝ},
+  0 ≤ a → ∑ i ∈ (r.good a)ᶜ, r.law.w i * (r.v i * r.w i) ≤ a * r.sizeBound
+QuadraticTwists.Row.intersection : ∀ (r : QuadraticTwists.Row) {a : ℝ},
+  0 ≤ a → √(4 * (r.mixed - a * r.sizeBound)) ≤ √r.residual + r.law.norm (r.good a) r.t
+@QuadraticTwists.OverlapData.force : ∀ {R : ℕ → QuadraticTwists.Row} {d : ℝ},
+  QuadraticTwists.OverlapData R d →
+    ∀ {p m : ℝ} {M : ℕ → ℝ},
+      Filter.Tendsto M Filter.atTop (nhds m) →
+        √d + m < 2 →
+          (∀ᶠ (k : ℕ) in Filter.atTop,
+              ∀ (s : Finset (Fin (R k).n)), (R k).law.mass s ≤ p → (R k).law.norm s (R k).t ≤ M k) →
+            ∃ a, 0 < a ∧ ∀ᶠ (k : ℕ) in Filter.atTop, p < (R k).prob a
+@QuadraticTwists.mass_liminf : ∀ {x : ℕ → ℝ},
+  (∀ (k : ℕ), 0 ≤ x k) →
+    (∀ (k : ℕ), x k ≤ 1) → ∀ {p : ℝ}, (∀ᶠ (k : ℕ) in Filter.atTop, p ≤ x k) → p ≤ Filter.liminf x Filter.atTop
+QuadraticTwists.lowerMass_mono : ∀ (R : ℕ → QuadraticTwists.Row), Antitone (QuadraticTwists.lowerMass R)
+QuadraticTwists.lowerMass_bdd : ∀ (R : ℕ → QuadraticTwists.Row), BddAbove (QuadraticTwists.lowerMass R '' Set.Ioi 0)
+@QuadraticTwists.lemma13_1 : ∀ {R : ℕ → QuadraticTwists.Row} {d : ℝ},
+  QuadraticTwists.OverlapData R d →
+    0 < d →
+      d < 4 →
+        (∃ C,
+            Filter.Tendsto C Filter.atTop (nhds 10) ∧
+              ∀ᶠ (k : ℕ) in Filter.atTop, (R k).law.moment 3 (R k).t ≤ C k ^ 3) →
+          ∃ L,
+            Filter.Tendsto (QuadraticTwists.lowerMass R) (nhdsWithin 0 (Set.Ioi 0)) (nhds L) ∧ ((2 - √d) / 10) ^ 6 ≤ L
+@QuadraticTwists.components_bound : ∀ {r : QuadraticTwists.Row} {A B p : ℝ},
+  QuadraticTwists.Components r A B →
+    ∀ (s : Finset (Fin r.n)), r.law.mass s ≤ p → r.law.norm s r.t ≤ QuadraticTwists.envelope p A B
+QuadraticTwists.Row.expand : ∀ (r : QuadraticTwists.Row),
+  r.residual =
+    r.law.sq Finset.univ r.v + r.law.sq Finset.univ r.w + 2 * r.mixed - 2 * r.inner + r.law.sq Finset.univ r.t
+@QuadraticTwists.PairData.overlap : ∀ {R : ℕ → QuadraticTwists.Row},
+  QuadraticTwists.PairData R →
+    QuadraticTwists.OverlapData R (2 / QuadraticTwists.Projection.θ - 2 * QuadraticTwists.Projection.c)
+@QuadraticTwists.PairData.positive_threshold : ∀ {R : ℕ → QuadraticTwists.Row},
+  QuadraticTwists.PairData R → ∃ a, 0 < a ∧ ∀ᶠ (k : ℕ) in Filter.atTop, 1 / 10 ^ 16 < (R k).prob a
+@QuadraticTwists.PairData.joint_nonzero : ∀ {R : ℕ → QuadraticTwists.Row},
+  QuadraticTwists.PairData R →
+    ∀ (X Y : (k : ℕ) → Fin (R k).n → ℂ),
+      (∀ (k : ℕ) (i : Fin (R k).n), X k i = 0 → (R k).v i = 0) →
+        (∀ (k : ℕ) (i : Fin (R k).n), Y k i = 0 → (R k).w i = 0) →
+          1 / 10 ^ 16 ≤ Filter.liminf (fun k => (R k).law.mass {i | X k i * Y k i ≠ 0}) Filter.atTop
+@QuadraticTwists.PairData.uncondition : ∀ {R : ℕ → QuadraticTwists.Row},
+  QuadraticTwists.PairData R →
+    ∀ (μ : (k : ℕ) → QuadraticTwists.Law (R k).n) (D E : (k : ℕ) → Finset (Fin (R k).n)) {z : ℝ},
+      Filter.Tendsto (fun k => (μ k).mass (D k)) Filter.atTop (nhds z) →
+        (∀ᶠ (k : ℕ) in Filter.atTop,
+            ∀ (S : Finset (Fin (R k).n)), (μ k).mass (D k ∩ S) = (μ k).mass (D k) * (R k).law.mass S) →
+          (∀ (a : ℝ), 0 < a → Filter.Tendsto (fun k => (μ k).mass ((D k ∩ (R k).good a) \ E k)) Filter.atTop (nhds 0)) →
+            z * (1 / 10 ^ 16) ≤ Filter.liminf (fun k => (μ k).mass (E k)) Filter.atTop
+@QuadraticTwists.Arithmetic.Joint.support : ∀ {t u : ℝ},
+  QuadraticTwists.Arithmetic.Joint.Region t u → 1 / 100 ≤ t ∧ t < u ∧ u ≤ 3 / 2 ∧ t + u ≤ 2
+@QuadraticTwists.Arithmetic.Joint.cross_expand : ∀ {n : ℕ} (ν : QuadraticTwists.Law n) (v w x y : Fin n → ℝ),
+  (ν.avg fun i => (2 + x i + y i) * (v i + w i)) =
+    (((2 * (ν.avg v + ν.avg w) + ν.avg fun i => v i * x i) + ν.avg fun i => v i * y i) + ν.avg fun i => w i * x i) +
+      ν.avg fun i => w i * y i
+@QuadraticTwists.Arithmetic.Joint.square_expand : ∀ {n : ℕ} (ν : QuadraticTwists.Law n) (x y : Fin n → ℝ),
+  (ν.avg fun i => (2 + x i + y i) ^ 2) =
+    ((4 + 4 * (ν.avg x + ν.avg y) + ν.avg fun i => x i ^ 2) + ν.avg fun i => y i ^ 2) + 2 * ν.avg fun i => x i * y i
+QuadraticTwists.Arithmetic.Joint.components : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (μ : QuadraticTwists.Arithmetic.Pair.Weights R) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates R μ P →
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      QuadraticTwists.Components (QuadraticTwists.Arithmetic.Joint.row (R k) (μ k) P) 1.26 2.29
+QuadraticTwists.Arithmetic.Joint.projected_square : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (μ : QuadraticTwists.Arithmetic.Pair.Weights R) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates R μ P →
+    Filter.Tendsto
+      (fun k =>
+        (μ k).avg fun i =>
+          (2 + QuadraticTwists.Arithmetic.Joint.LeftU R k i + QuadraticTwists.Arithmetic.Joint.RightU R k i) ^ 2)
+      Filter.atTop (nhds (4 + 2 * QuadraticTwists.Projection.c))
+QuadraticTwists.Arithmetic.Joint.projected_cross : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (μ : QuadraticTwists.Arithmetic.Pair.Weights R) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates R μ P →
+    QuadraticTwists.Arithmetic.Sieve.RawEstimates (QuadraticTwists.Arithmetic.Joint.left R) μ P
+        QuadraticTwists.Projection.θ →
+      QuadraticTwists.Arithmetic.Sieve.RawEstimates (QuadraticTwists.Arithmetic.Joint.right R) μ P
+          QuadraticTwists.Projection.θ →
+        Filter.Tendsto (fun k => (QuadraticTwists.Arithmetic.Joint.row (R k) (μ k) P).inner) Filter.atTop
+          (nhds (4 + 2 * QuadraticTwists.Projection.c))
+QuadraticTwists.Arithmetic.Joint.pair_data : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (μ : QuadraticTwists.Arithmetic.Pair.Weights R) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Joint.Obligations R μ P →
+    QuadraticTwists.PairData fun k => QuadraticTwists.Arithmetic.Joint.row (R k) (μ k) P
+QuadraticTwists.Arithmetic.Joint.hasMoments : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (μ : QuadraticTwists.Arithmetic.Pair.Weights R) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Joint.Obligations R μ P → QuadraticTwists.Arithmetic.Pair.HasMoments R μ
+QuadraticTwists.Arithmetic.Joint.simultaneous : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (μ : QuadraticTwists.Arithmetic.Pair.Weights R) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Joint.Obligations R μ P →
+    1 / 10 ^ 16 ≤ Filter.liminf (fun k => (μ k).mass (R k).simultaneous) Filter.atTop
+QuadraticTwists.Projection.length_margins : 1 / 3 - QuadraticTwists.Projection.θ = 1 / 30000 ∧
+  1 - 3 * QuadraticTwists.Projection.θ = 1 / 10000 ∧ 2 - 6 * QuadraticTwists.Projection.θ = 1 / 5000
+QuadraticTwists.Projection.log_two_bounds : 0.69314 < Real.log 2 ∧ Real.log 2 < 0.69315
+QuadraticTwists.Projection.log_three_halves_bounds : 0.40546 < Real.log (3 / 2) ∧ Real.log (3 / 2) < 0.40547
+QuadraticTwists.Projection.log_four_thirds_bounds : 0.28767 < Real.log (4 / 3) ∧ Real.log (4 / 3) < 0.28769
+QuadraticTwists.Projection.c₃_bounds : 125e-4 < QuadraticTwists.Projection.c₃ ∧ QuadraticTwists.Projection.c₃ < 127e-4
+QuadraticTwists.Projection.c_bounds : 1.025 < QuadraticTwists.Projection.c ∧ QuadraticTwists.Projection.c < 1.027
+QuadraticTwists.Projection.residual_sq : 0 < 2 / QuadraticTwists.Projection.θ - 2 * QuadraticTwists.Projection.c ∧
+  2 / QuadraticTwists.Projection.θ - 2 * QuadraticTwists.Projection.c < (2 - 12e-3) ^ 2
+QuadraticTwists.Projection.residual_gap : 12e-3 <
+  2 - √(2 / QuadraticTwists.Projection.θ - 2 * QuadraticTwists.Projection.c)
+@QuadraticTwists.Projection.fourth_root_bound : ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 / 10 ^ 16 → p ^ (1 / 4) ≤ 1e-4
+@QuadraticTwists.Projection.sixth_root_bound : ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 / 10 ^ 16 → p ^ (1 / 6) ≤ 216e-5
+@QuadraticTwists.Projection.small_lt : ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 / 10 ^ 16 → QuadraticTwists.Projection.small p < 11e-3
+@QuadraticTwists.Projection.projection_separation : ∀ {p : ℝ},
+  0 ≤ p →
+    2 - √(2 / QuadraticTwists.Projection.θ - 2 * QuadraticTwists.Projection.c) ≤
+        QuadraticTwists.Projection.small p + 1e-3 →
+      1 / 10 ^ 16 < p
+QuadraticTwists.Projection.primeCost_lt : QuadraticTwists.Projection.primeCost < 1.26
+QuadraticTwists.Projection.firstCost_lt : QuadraticTwists.Projection.firstCost < 0.46
+QuadraticTwists.Projection.diagonalCost_lt : QuadraticTwists.Projection.diagonalCost < 0.62
+QuadraticTwists.Projection.secondCost_lt : QuadraticTwists.Projection.secondCost < 0.65
+QuadraticTwists.Projection.thirdCost_lt : QuadraticTwists.Projection.thirdCost < 0.56
+QuadraticTwists.Projection.semiprimeCost_lt : QuadraticTwists.Projection.firstCost +
+        QuadraticTwists.Projection.diagonalCost +
+      QuadraticTwists.Projection.secondCost +
+    QuadraticTwists.Projection.thirdCost <
+  2.29
+QuadraticTwists.Projection.totalCost_lt : 2 +
+    2 *
+      (QuadraticTwists.Projection.primeCost + QuadraticTwists.Projection.firstCost +
+            QuadraticTwists.Projection.diagonalCost +
+          QuadraticTwists.Projection.secondCost +
+        QuadraticTwists.Projection.thirdCost) <
+  10
+@QuadraticTwists.Projection.b₂_overlap : ∀ {t u : ℝ},
+  t ≤ 1 → u ≤ 1 → 1 ≤ t + u → QuadraticTwists.Projection.b₂ t u = t + u - 1
+@QuadraticTwists.Projection.b₂_separated : ∀ {t u : ℝ}, 0 ≤ t → t ≤ 1 → 1 ≤ u → QuadraticTwists.Projection.b₂ t u = t
+QuadraticTwists.Projection.third_region : ∫ (t : ℝ) in 1 / 4 ..1 / 2,
+    ∫ (u : ℝ) in 3 / 4 ..1, QuadraticTwists.Projection.b₂ t u ^ 2 / (t * u) =
+  QuadraticTwists.Projection.c₃
+QuadraticTwists.Projection.second_region : ∫ (t : ℝ) in 1 / 100 ..1 / 2,
+    ∫ (u : ℝ) in 1 ..3 / 2, QuadraticTwists.Projection.b₂ t u ^ 2 / (t * u) =
+  (1 / 4 - 1 / 10000) / 2 * Real.log (3 / 2)
+QuadraticTwists.Projection.prime_region : ∫ (t : ℝ) in 1 / 100 ..3 / 2, QuadraticTwists.Projection.b₁ t ^ 2 / t =
+  (1 - 1 / 10000) / 2 + Real.log (3 / 2)
+QuadraticTwists.Projection.first_region : ∫ (t : ℝ) in 1 / 2 ..1,
+    ∫ (u : ℝ) in t..1, QuadraticTwists.Projection.b₂ t u ^ 2 / (t * u) =
+  (Real.log 2 ^ 2 - 5 / 4 * Real.log 2 + 1 / 2) / 2
+QuadraticTwists.Projection.projection_integral : (((∫ (t : ℝ) in 1 / 100 ..3 / 2,
+          QuadraticTwists.Projection.b₁ t ^ 2 / t) +
+        ∫ (t : ℝ) in 1 / 2 ..1, ∫ (u : ℝ) in t..1, QuadraticTwists.Projection.b₂ t u ^ 2 / (t * u)) +
+      ∫ (t : ℝ) in 1 / 100 ..1 / 2, ∫ (u : ℝ) in 1 ..3 / 2, QuadraticTwists.Projection.b₂ t u ^ 2 / (t * u)) +
+    ∫ (t : ℝ) in 1 / 4 ..1 / 2, ∫ (u : ℝ) in 3 / 4 ..1, QuadraticTwists.Projection.b₂ t u ^ 2 / (t * u) =
+  QuadraticTwists.Projection.c
+QuadraticTwists.Projection.ordinary_change_basis : ∀ (p x y u v : ℝ),
+  1 < p →
+    (x - 2 / p * y) * (u - 2 / p * v) + 2 / p * ((x - 2 / p * y) * v + (u - 2 / p * v) * y) + (p + 3) / p ^ 2 * y * v =
+      x * u + (p - 1) / p ^ 2 * y * v
+QuadraticTwists.Projection.logarithmic_change_basis : ∀ (p x y u v : ℝ),
+  1 < p →
+    1 / p * ((x - 2 / p * y) * v + (u - 2 / p * v) * y) + 3 / p ^ 2 * y * v = 1 / p * (x * v + u * y) - y * v / p ^ 2
+QuadraticTwists.Projection.signed_log_contribution : ∀ (p z : ℝ),
+  1 < p → -(2 / p * z * (-p * z / (p - 1)) - (-p * z / (p - 1)) ^ 2 / p ^ 2) = (2 / (p - 1) + 1 / (p - 1) ^ 2) * z ^ 2
+QuadraticTwists.Projection.density_cancellation : ∀ (a t : ℝ),
+  a ^ 2 < 1 → 1 + (2 * a ^ 2 - a * t) / (1 - a ^ 2) = (1 - a ^ 2)⁻¹ * (1 - a * t + a ^ 2)
+QuadraticTwists.Projection.density_ratio_ge_one : ∀ (a b : ℝ),
+  a ^ 2 < 1 → b ^ 2 < 1 → 1 ≤ (1 - a * b) / √((1 - a ^ 2) * (1 - b ^ 2))
+QuadraticTwists.Projection.mixed_local_values : ∀ (a b p : ℝ),
+  p * a ^ 2 = 1 →
+    p * b ^ 2 = 1 →
+      (2 - a * p * (a + b)) / (p - 1) = (1 - a * b * p) / (p - 1) ∧
+        (2 - b * p * (a + b)) / (p - 1) = (1 - a * b * p) / (p - 1) ∧
+          (4 - 2 * p * (a + b) * (a + b) + a * b * p ^ 2 * (1 + a ^ 2 + a * b + b ^ 2)) / (p - 1) ^ 2 =
+            ((p - 2) * (a * b * p) + 1) / (p - 1) ^ 2
+QuadraticTwists.Projection.sum_local_values : ∀ (p e : ℝ),
+  1 < p → 1 + 2 * ((1 - e) / (p - 1)) + ((p - 2) * e + 1) / (p - 1) ^ 2 = (1 - e / p) / (1 - 1 / p) ^ 2
+@QuadraticTwists.Projection.phase_eq : ∀ {x y : ℝ}, 0 < x → QuadraticTwists.Projection.phase x y = Real.arctan √(x / y)
+@QuadraticTwists.Projection.phase_difference : ∀ {x y : ℝ},
+  0 < x → 0 < y → QuadraticTwists.Projection.phaseDifference x y = 1 / (2 * √(x * y))
+@QuadraticTwists.Projection.phase_mixed : ∀ {x y : ℝ},
+  0 < x →
+    0 < y →
+      deriv (fun w => deriv (fun z => QuadraticTwists.Projection.phaseDifference z w) x) y =
+        1 / (8 * x ^ (3 / 2) * y ^ (3 / 2))
+@QuadraticTwists.Projection.shifted_derivative : ∀ {x Q h k m : ℝ} (A : ℝ),
+  0 < x →
+    h < Q * m - x →
+      0 ≤ h →
+        0 ≤ Q * k →
+          HasDerivAt (QuadraticTwists.Projection.shifted A x Q h k)
+            (Q * A / 8 *
+              ∫ (s : ℝ) in 0 ..h, ∫ (t : ℝ) in 0 ..Q * k, 1 / ((x + s + t) ^ (3 / 2) * (Q * m - x - s) ^ (3 / 2)))
+            m
+@QuadraticTwists.Projection.shifted_deriv_anti : ∀ {x Q h k m n A : ℝ},
+  0 < x →
+    0 < Q →
+      0 ≤ A →
+        0 ≤ h →
+          0 ≤ k →
+            h < Q * m - x →
+              m ≤ n →
+                deriv (QuadraticTwists.Projection.shifted A x Q h k) n ≤
+                  deriv (QuadraticTwists.Projection.shifted A x Q h k) m
+@QuadraticTwists.Projection.shifted_deriv_bounds : ∀ {x Q h k m K U V : ℝ},
+  2 ≤ K →
+    0 < Q →
+      0 ≤ h →
+        0 ≤ k →
+          0 < U →
+            0 < V →
+              U ≤ x →
+                V ≤ Q * m - x - h →
+                  x + Q * k + h ≤ 2 * U →
+                    Q * m - x ≤ 2 * V →
+                      ∀ (D₀ : ℝ),
+                        D₀ = (U * V) ^ (3 / 2) / (K * Q ^ 2) →
+                          h * k ≤ D₀ →
+                            h * k / (128 * D₀) ≤ deriv (QuadraticTwists.Projection.shifted (K - 1) x Q h k) m ∧
+                              deriv (QuadraticTwists.Projection.shifted (K - 1) x Q h k) m ≤ h * k / (8 * D₀) ∧
+                                h * k / (8 * D₀) ≤ 1 / 8
+@QuadraticTwists.Rank.j_deriv : ∀ {g : ℝ → ℝ},
+  Continuous g → ∀ (a x : ℝ), HasDerivAt (QuadraticTwists.Rank.J a g) (-g x) x
+@QuadraticTwists.Rank.j_smooth : ∀ {g : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) g → ∀ (a : ℝ), ContDiff ℝ (↑⊤) (QuadraticTwists.Rank.J a g)
+@QuadraticTwists.Rank.j_zero : ∀ {a c : ℝ},
+  c ≤ a → ∀ {g : ℝ → ℝ}, (∀ (x : ℝ), c ≤ x → g x = 0) → ∀ (x : ℝ), c ≤ x → QuadraticTwists.Rank.J a g x = 0
+QuadraticTwists.Rank.boundary : ∀ (a : ℝ) {g : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) g →
+    ∀ (j : ℕ),
+      QuadraticTwists.Rank.Mean a (QuadraticTwists.Rank.Form a g j) =
+        QuadraticTwists.Rank.J a g 0 + ↑j * QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) 0
+@QuadraticTwists.Rank.triangular : ∀ {n j : ℕ} {a : ℝ},
+  j ∈ QuadraticTwists.Rank.indices n →
+    ∀ {g : ℝ → ℝ}, QuadraticTwists.Rank.Test a g → QuadraticTwists.Rank.Reach n a fun x y => g x * y ^ j
+@QuadraticTwists.Rank.reachable_sum : ∀ {n : ℕ} {a : ℝ} {I : Finset ℕ} {F : ℕ → QuadraticTwists.Rank.Kernel},
+  (∀ i ∈ I, QuadraticTwists.Rank.Reach n a (F i)) → QuadraticTwists.Rank.Reach n a fun x y => ∑ i ∈ I, F i x y
+QuadraticTwists.Rank.Legendre.D_cont : ∀ (L : QuadraticTwists.Rank.Legendre) (n : ℕ), Continuous (L.D n)
+QuadraticTwists.Rank.Legendre.D_nonneg : ∀ (L : QuadraticTwists.Rank.Legendre) (n : ℕ) (x : ℝ), 0 ≤ L.D n x
+QuadraticTwists.Rank.Legendre.S_cont : ∀ (L : QuadraticTwists.Rank.Legendre) (n : ℕ), Continuous (L.S n)
+@QuadraticTwists.Rank.Legendre.S_nonneg : ∀ {a : ℝ} (L : QuadraticTwists.Rank.Legendre) (n : ℕ), 0 ≤ a → 0 ≤ L.S n a
+QuadraticTwists.Rank.Legendre.diagonal : ∀ (L : QuadraticTwists.Rank.Legendre) (n : ℕ) (x : ℝ),
+  L.K n x (1 + x) = L.D n x
+QuadraticTwists.Rank.Legendre.K_cont : ∀ (L : QuadraticTwists.Rank.Legendre) (n : ℕ) (x : ℝ), Continuous (L.K n x)
+@QuadraticTwists.Rank.Legendre.reproduce : ∀ {n j : ℕ} (L : QuadraticTwists.Rank.Legendre),
+  j ∈ QuadraticTwists.Rank.indices n → ∀ (x : ℝ), ∫ (y : ℝ) in 0 ..1, L.K n x y * L.P j y = L.P j (1 + x)
+QuadraticTwists.Rank.Legendre.K_norm : ∀ (L : QuadraticTwists.Rank.Legendre) (n : ℕ) (x : ℝ),
+  ∫ (y : ℝ) in 0 ..1, L.K n x y * L.K n x y = L.D n x
+QuadraticTwists.Rank.Legendre.cut_smooth : ∀ (a b : ℝ), ContDiff ℝ (↑⊤) (QuadraticTwists.Rank.Legendre.cut a b)
+@QuadraticTwists.Rank.Legendre.cut_left : ∀ {a b : ℝ},
+  b < a → ∀ {x : ℝ}, x ≤ b → QuadraticTwists.Rank.Legendre.cut a b x = 1
+@QuadraticTwists.Rank.Legendre.cut_right : ∀ {a b : ℝ},
+  b < a → ∀ {x : ℝ}, (a + b) / 2 ≤ x → QuadraticTwists.Rank.Legendre.cut a b x = 0
+@QuadraticTwists.Rank.Legendre.realize : ∀ {a b : ℝ} (L : QuadraticTwists.Rank.Legendre) (n : ℕ),
+  b < a → QuadraticTwists.Rank.Reach n a fun x y => QuadraticTwists.Rank.Legendre.cut a b x * L.K n x y
+@QuadraticTwists.Rank.Legendre.optimized : ∀ {a b : ℝ} (L : QuadraticTwists.Rank.Legendre) (n : ℕ),
+  0 < b →
+    b < a →
+      ∃ F,
+        QuadraticTwists.Rank.Reach n a F ∧
+          L.S n b ≤ QuadraticTwists.Rank.Mean a F ∧ QuadraticTwists.Rank.inner a F F ≤ QuadraticTwists.Rank.Mean a F
+@QuadraticTwists.Rank.reach_cont : ∀ {n : ℕ} {a : ℝ} {F : QuadraticTwists.Rank.Kernel},
+  QuadraticTwists.Rank.Reach n a F → Continuous (Function.uncurry F)
+@QuadraticTwists.Rank.mean_add : ∀ {a : ℝ} {F G : QuadraticTwists.Rank.Kernel},
+  Continuous (Function.uncurry F) →
+    Continuous (Function.uncurry G) →
+      (QuadraticTwists.Rank.Mean a fun x y => F x y + G x y) =
+        QuadraticTwists.Rank.Mean a F + QuadraticTwists.Rank.Mean a G
+@QuadraticTwists.Rank.cross_cont : ∀ {F G : QuadraticTwists.Rank.Kernel},
+  Continuous (Function.uncurry F) →
+    Continuous (Function.uncurry G) → Continuous fun x => ∫ (y : ℝ) in 0 ..1, F x y * G x y
+@QuadraticTwists.Rank.cov_add : ∀ {a : ℝ} {F G H : QuadraticTwists.Rank.Kernel},
+  Continuous (Function.uncurry F) →
+    Continuous (Function.uncurry G) →
+      Continuous (Function.uncurry H) →
+        QuadraticTwists.Rank.Cov a (fun x y => F x y + G x y) H =
+          QuadraticTwists.Rank.Cov a F H + QuadraticTwists.Rank.Cov a G H
+@QuadraticTwists.Rank.make_sum : ∀ {n : ℕ} {a : ℝ} {F : QuadraticTwists.Rank.Kernel}
+  (T : QuadraticTwists.Moments.Family) (Y : ℕ → (ℝ → ℝ) → T.Stat),
+  QuadraticTwists.Rank.Reach n a F → ∃ V, QuadraticTwists.Rank.Sum n a T Y F V
+@QuadraticTwists.Rank.Sum.cont : ∀ {n : ℕ} {a : ℝ} {T : QuadraticTwists.Moments.Family} {Y : ℕ → (ℝ → ℝ) → T.Stat}
+  {F : QuadraticTwists.Rank.Kernel} {V : T.Stat}, QuadraticTwists.Rank.Sum n a T Y F V → Continuous (Function.uncurry F)
+@QuadraticTwists.Rank.Sum.first : ∀ {n : ℕ} {a : ℝ} {T : QuadraticTwists.Moments.Family} {E : T.Event}
+  {Y : ℕ → (ℝ → ℝ) → T.Stat} {F : QuadraticTwists.Rank.Kernel} {V : T.Stat},
+  QuadraticTwists.Rank.Data T E n a Y →
+    QuadraticTwists.Rank.Sum n a T Y F V →
+      Filter.Tendsto (T.mean V) Filter.atTop (nhds (QuadraticTwists.Rank.Mean a F)) ∧
+        Filter.Tendsto (T.leakage E V) Filter.atTop (nhds 0)
+@QuadraticTwists.Rank.Cross.symm : ∀ {a : ℝ} {T : QuadraticTwists.Moments.Family} {F G : QuadraticTwists.Rank.Kernel}
+  {V W : T.Stat}, QuadraticTwists.Rank.Cross T a F G V W → QuadraticTwists.Rank.Cross T a G F W V
+@QuadraticTwists.Rank.cross_zero : ∀ {a : ℝ} {T : QuadraticTwists.Moments.Family} (G : QuadraticTwists.Rank.Kernel)
+  (W : T.Stat), QuadraticTwists.Rank.Cross T a (fun x x => 0) G (fun x x => 0) W
+@QuadraticTwists.Rank.cross_add : ∀ {n : ℕ} {a : ℝ} {T : QuadraticTwists.Moments.Family} {Y : ℕ → (ℝ → ℝ) → T.Stat}
+  {F G : QuadraticTwists.Rank.Kernel} {V W : T.Stat} {H : QuadraticTwists.Rank.Kernel} {U : T.Stat},
+  QuadraticTwists.Rank.Sum n a T Y F V →
+    QuadraticTwists.Rank.Sum n a T Y G W →
+      QuadraticTwists.Rank.Sum n a T Y H U →
+        QuadraticTwists.Rank.Cross T a F H V U →
+          QuadraticTwists.Rank.Cross T a G H W U →
+            QuadraticTwists.Rank.Cross T a (fun x y => F x y + G x y) H (fun k i => V k i + W k i) U
+@QuadraticTwists.Rank.Sum.cross : ∀ {n : ℕ} {a : ℝ} {T : QuadraticTwists.Moments.Family} {E : T.Event}
+  {Y : ℕ → (ℝ → ℝ) → T.Stat} {F G : QuadraticTwists.Rank.Kernel} {V W : T.Stat},
+  QuadraticTwists.Rank.Data T E n a Y →
+    QuadraticTwists.Rank.Sum n a T Y F V → QuadraticTwists.Rank.Sum n a T Y G W → QuadraticTwists.Rank.Cross T a F G V W
+@QuadraticTwists.Rank.to_bounds : ∀ {n : ℕ} {a : ℝ} {T : QuadraticTwists.Moments.Family} {E : T.Event}
+  {Y : ℕ → (ℝ → ℝ) → T.Stat} {F : QuadraticTwists.Rank.Kernel},
+  QuadraticTwists.Rank.Data T E n a Y →
+    QuadraticTwists.Rank.Reach n a F →
+      T.Bounds E (QuadraticTwists.Rank.Mean a F) (QuadraticTwists.Rank.Mean a F ^ 2 + QuadraticTwists.Rank.inner a F F)
+@QuadraticTwists.Rank.proportion : ∀ {n : ℕ} {T : QuadraticTwists.Moments.Family} {E : T.Event}
+  (L : QuadraticTwists.Rank.Legendre) {A : ℝ},
+  0 < A →
+    (∀ (a : ℝ), 0 < a → a < A → ∃ Y, QuadraticTwists.Rank.Data T E n a Y) →
+      QuadraticTwists.Moments.Lower (T.mass E) (L.S n A / (1 + L.S n A))
+@QuadraticTwists.Rank.upper : ∀ {n : ℕ} {T : QuadraticTwists.Moments.Family} {E : T.Event} {A : ℝ}
+  (L : QuadraticTwists.Rank.Legendre),
+  0 < A →
+    (∀ (a : ℝ), 0 < a → a < A → ∃ Y, QuadraticTwists.Rank.Data T E n a Y) →
+      Filter.Tendsto T.total Filter.atTop (nhds 1) →
+        ∀ (R : T.Event),
+          (∀ᶠ (k : ℕ) in Filter.atTop, ∀ i ∈ R k, i ∉ E k) →
+            ∀ (p : ℝ), 1 / (1 + L.S n A) < p → ∀ᶠ (k : ℕ) in Filter.atTop, T.mass R k < p
+QuadraticTwists.Rank.Twists.total : ∀ (X : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (X k).F.d),
+  Filter.Tendsto (QuadraticTwists.Arithmetic.Instance.family X μ).total Filter.atTop (nhds 1)
+@QuadraticTwists.Rank.Twists.estimates_data : ∀ {n : ℕ} {a : ℝ} (X : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (X k).F.d) {b : ℕ → ℝ}
+  {M : (ℝ → ℝ) → (QuadraticTwists.Arithmetic.Instance.family X μ).Stat},
+  QuadraticTwists.Rank.Twists.Estimates X μ n a b M →
+    QuadraticTwists.Rank.Data (QuadraticTwists.Arithmetic.Instance.family X μ)
+      (QuadraticTwists.Rank.Twists.event X μ n b) n a (QuadraticTwists.Rank.Twists.statistic X μ M)
+@QuadraticTwists.Rank.Twists.density_tail : ∀ {n : ℕ} (X : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : (k : ℕ) → QuadraticTwists.Law (X k).F.d) (L : QuadraticTwists.Rank.Legendre) {A : ℝ},
+  0 < A →
+    ∀ (b : ℕ → ℝ),
+      (∀ᶠ (k : ℕ) in Filter.atTop, 0 < b k) →
+        (∀ (a : ℝ), 0 < a → a < A → ∃ M, QuadraticTwists.Rank.Twists.Estimates X μ n a b M) →
+          L.S n A / (1 + L.S n A) ≤
+              Filter.liminf
+                ((QuadraticTwists.Arithmetic.Instance.family X μ).mass (QuadraticTwists.Rank.Twists.event X μ n b))
+                Filter.atTop ∧
+            Filter.limsup
+                ((QuadraticTwists.Arithmetic.Instance.family X μ).mass (QuadraticTwists.Rank.Twists.tail X μ n))
+                Filter.atTop ≤
+              1 / (1 + L.S n A)
+QuadraticTwists.Rank.Legendre.reproduces : ∀ (L : QuadraticTwists.Rank.Legendre) {n : ℕ}
+  {F : QuadraticTwists.Rank.Kernel}, L.InSpan n F → ∀ (x : ℝ), ∫ (y : ℝ) in 0 ..1, L.K n x y * F x y = F x (1 + x)
+QuadraticTwists.Rank.Legendre.tangent : ∀ (L : QuadraticTwists.Rank.Legendre) {n : ℕ} {F : QuadraticTwists.Rank.Kernel},
+  L.InSpan n F →
+    ∀ (x : ℝ), Continuous (F x) → ∀ (z : ℝ), 2 * z * F x (1 + x) ≤ L.D n x + z ^ 2 * ∫ (y : ℝ) in 0 ..1, F x y * F x y
+QuadraticTwists.Rank.Legendre.sharp : ∀ (L : QuadraticTwists.Rank.Legendre) {a : ℝ} {n : ℕ}
+  {F : QuadraticTwists.Rank.Kernel},
+  L.InSpan n F →
+    Continuous (Function.uncurry F) →
+      0 ≤ a → QuadraticTwists.Rank.Mean a F ^ 2 ≤ L.S n a * QuadraticTwists.Rank.inner a F F
+@QuadraticTwists.Separation.unit_product : ∀ {a b : ℂ}, ‖a‖ ≤ 1 → ‖b‖ ≤ 1 → ‖a * b‖ ≤ 1
+@QuadraticTwists.Separation.atom : ∀ {X Y Z : Type} (u : X → ℂ) (w : Y → ℂ) (r : Z → ℂ),
+  (∀ (x : X), ‖u x‖ ≤ 1) →
+    (∀ (y : Y), ‖w y‖ ≤ 1) → (∀ (z : Z), ‖r z‖ ≤ 1) → QuadraticTwists.Separation.Split 1 fun x y z => u x * w y * r z
+@QuadraticTwists.Separation.Split.add : ∀ {X Y Z : Type} {n m : ℕ} {K L : X → Y → Z → ℂ},
+  QuadraticTwists.Separation.Split n K →
+    QuadraticTwists.Separation.Split m L → QuadraticTwists.Separation.Split (n + m) fun x y z => K x y z + L x y z
+@QuadraticTwists.Separation.Split.mul : ∀ {X Y Z : Type} {n m : ℕ} {K L : X → Y → Z → ℂ},
+  QuadraticTwists.Separation.Split n K →
+    QuadraticTwists.Separation.Split m L → QuadraticTwists.Separation.Split (n * m) fun x y z => K x y z * L x y z
+@QuadraticTwists.Separation.Split.pull : ∀ {X Y Z : Type} {n : ℕ} {K : X → Y → Z → ℂ} {A B C : Type},
+  QuadraticTwists.Separation.Split n K →
+    ∀ (f : A → X) (g : B → Y) (r : C → Z), QuadraticTwists.Separation.Split n fun x y z => K (f x) (g y) (r z)
+@QuadraticTwists.Separation.split_prod : ∀ {X Y Z I : Type} (s : Finset I) (R : I → X → Y → Z → ℂ) (N : I → ℕ),
+  (∀ i ∈ s, QuadraticTwists.Separation.Split (N i) (R i)) →
+    QuadraticTwists.Separation.Split (∏ i ∈ s, N i) fun x y z => ∏ i ∈ s, R i x y z
+@QuadraticTwists.Separation.split_reindex : ∀ {X Y Z I : Type} [inst : Fintype I] (f : X → Y → Z → I → ℂ)
+  (σ : X → Equiv.Perm I) (e : X → Bool) (u : I → X → ℂ) (w : Bool → I → Y → ℂ) (r : Bool → I → Z → ℂ),
+  (∀ (i : I) (x : X), ‖u i x‖ ≤ 1) →
+    (∀ (a : Bool) (i : I) (y : Y), ‖w a i y‖ ≤ 1) →
+      (∀ (a : Bool) (i : I) (z : Z), ‖r a i z‖ ≤ 1) →
+        (∀ (x : X) (y : Y) (z : Z) (i : I), f x y z ((σ x) i) = u i x * w (e x) i y * r (e x) i z) →
+          QuadraticTwists.Separation.Split (2 * Fintype.card I) fun x y z => ∑ i, f x y z i
+@QuadraticTwists.Separation.Quad.bound : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F]
+  (χ : QuadraticTwists.Separation.Quad F) (a : F), ‖χ.val a‖ ≤ 1
+@QuadraticTwists.Separation.scale_ne : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F] (a : F),
+  QuadraticTwists.Separation.scale a ≠ 0
+@QuadraticTwists.Separation.bit_eq : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F] (a : F),
+  QuadraticTwists.Separation.bit (QuadraticTwists.Separation.flag a) = a / QuadraticTwists.Separation.scale a
+@QuadraticTwists.Separation.plain_split : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F] [inst_2 : Fintype F]
+  (χ : QuadraticTwists.Separation.Quad F) (q : F),
+  QuadraticTwists.Separation.Split (2 * Fintype.card F) (QuadraticTwists.Separation.plain χ q)
+@QuadraticTwists.Separation.ramified_split : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F] [inst_2 : Fintype F]
+  (χ : QuadraticTwists.Separation.Quad F),
+  QuadraticTwists.Separation.Split (2 * Fintype.card F) (QuadraticTwists.Separation.ramified χ)
+@QuadraticTwists.Separation.odd_split : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F] [inst_2 : Fintype F]
+  (χ : QuadraticTwists.Separation.Quad F) (q : F),
+  QuadraticTwists.Separation.Split (4 * Fintype.card F) fun x y v =>
+    QuadraticTwists.Separation.plain χ q x y v + QuadraticTwists.Separation.ramified χ x y v
+@QuadraticTwists.Separation.plain_quotient : ∀ {F : Type} [inst : Field F] (χ : QuadraticTwists.Separation.Quad F)
+  {C s t a b : F}, C ≠ 0 → C * s = a → C * t = b → χ.val s * χ.val t = χ.val (a * b)
+@QuadraticTwists.Separation.ramified_quotient : ∀ {F : Type} [inst : Field F] (χ : QuadraticTwists.Separation.Quad F)
+  {A B C D s t : F}, C = 0 → B ≠ 0 → s * (C * t - B) = D + A * t → χ.val s * χ.val t = χ.val (-B * t * (D + A * t))
+@QuadraticTwists.Separation.outside : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F]
+  (χ : QuadraticTwists.Separation.Quad F), QuadraticTwists.Separation.Split 1 fun x x_1 x_2 => χ.val (x.1 * x.2)
+@QuadraticTwists.Separation.lift_permutation : ∀ {R : Type} [inst : CommRing R] (a b : R),
+  IsUnit b → Function.Bijective fun z => a + b * z
+@QuadraticTwists.Separation.dyadic : ∀ {X I J T : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype T],
+  Fintype.card I ≤ 8 →
+    Fintype.card J ≤ 64 →
+      Fintype.card T ≤ 8 →
+        ∀ (f : I → X → J → T → ℂ),
+          (∀ (i : I) (x : X) (j : J) (t : T), ‖f i x j t‖ ≤ 1) →
+            QuadraticTwists.Separation.Split 4096 fun x y z => ∑ i, f i x y z
+@QuadraticTwists.Separation.scaled : ∀ {g C q₀ a b d v h h' n s t : ℤ},
+  0 < g →
+    0 < C →
+      IsCoprime q₀ C →
+        0 < d →
+          h * h' = 1 + g * C * n →
+            g * C * s = g * q₀ * v * h + a →
+              g * C * t = g * q₀ * h' + b →
+                (g * q₀) ^ 2 * v - a * b = g * C * d →
+                  ∃ A B D,
+                    a = g * A ∧
+                      b = g * B ∧
+                        d = g * D ∧
+                          0 < D ∧ A * B + C * D = q₀ ^ 2 * v ∧ IsCoprime B C ∧ s * (C * t - B) ≡ D + A * t [ZMOD g]
+@QuadraticTwists.Separation.first_congruence : ∀ {C A B D q₀ v h h' n t : ℤ},
+  IsCoprime C q₀ → h * h' = 1 + C * n → C * t = q₀ * h' + B → A * B + C * D = q₀ ^ 2 * v → C ∣ q₀ * v * h + A
+@QuadraticTwists.Separation.odd_lifts : ∀ {F : Type} [inst : Field F] [inst_1 : DecidableEq F] [inst_2 : Fintype F]
+  {I : Type} [inst_3 : Fintype I] (χ : QuadraticTwists.Separation.Quad F) (q A B C D v : F) (s t : I → F),
+  (C ≠ 0 → ∃ e, ∀ (i : I), C * s i = q * v * ↑(e i) + A ∧ C * t i = q / ↑(e i) + B) →
+    (C = 0 → B ≠ 0 ∧ Function.Bijective t ∧ ∀ (i : I), s i * (C * t i - B) = D + A * t i) →
+      ∑ i, χ.val (s i) * χ.val (t i) =
+        QuadraticTwists.Separation.plain χ q (A, B) (C, D) v + QuadraticTwists.Separation.ramified χ (A, B) (C, D) v
+@QuadraticTwists.Separation.crt_expansion : ∀ {H I : Type} [inst : Fintype H] [inst_1 : Fintype I] {J : I → Type}
+  [inst_2 : (i : I) → Fintype (J i)] (e : H ≃ ((i : I) → J i)) (f : H → ℂ) (u : (i : I) → J i → ℂ),
+  (∀ (h : H), f h = ∏ i, u i (e h i)) → ∑ h, f h = ∏ i, ∑ j, u i j
+@QuadraticTwists.Separation.overhead : ∀ {ε : ℝ},
+  0 < ε → ∀ (N : ℕ), 4 ^ ε⁻¹ ≤ ↑N → ∀ (s : Finset ℕ), (∀ p ∈ s, 1 ≤ p) → 4 ^ s.card ≤ 4 ^ N * ↑(∏ p ∈ s, p) ^ ε
+@QuadraticTwists.Separation.assemble : ∀ {X Y Z : Type} {g q : ℕ} (s : Finset ℕ),
+  (∀ p ∈ s, 1 ≤ p) →
+    ∏ p ∈ s, p ≤ g →
+      g ≤ q →
+        ∀ (u : X → ℂ),
+          (∀ (x : X), ‖u x‖ ≤ 1) →
+            ∀ (D : X → Y → Z → ℂ),
+              QuadraticTwists.Separation.Split 4096 D →
+                ∀ (P : ℕ → X → Y → Z → ℂ),
+                  (∀ p ∈ s, QuadraticTwists.Separation.Split (4 * p) (P p)) →
+                    ∀ {ε : ℝ},
+                      0 < ε →
+                        ∃ n,
+                          (QuadraticTwists.Separation.Split n fun x y z => u x * D x y z * ∏ p ∈ s, P p x y z) ∧
+                            ↑n ≤ 4096 * 4 ^ ⌈4 ^ ε⁻¹⌉₊ * ↑g * ↑q ^ ε
+@QuadraticTwists.Separation.Chart.split : ∀ {X Y Z : Type} {p : ℕ} (r : QuadraticTwists.Separation.Chart p X Y Z),
+  QuadraticTwists.Separation.Split (4 * p) r.factor
+@QuadraticTwists.Separation.Chart.sum_piece : ∀ {X Y Z : Type} {p : ℕ} (r : QuadraticTwists.Separation.Chart p X Y Z)
+  {x : X} {y : Y} {z : Z} (l : r.Lifts x y z), ∑ i, r.piece l i = r.factor x y z
+@QuadraticTwists.Separation.from_coordinates : ∀ {X Y Z : Type} {g q : ℕ} (s : Finset ℕ),
+  (∀ p ∈ s, 1 ≤ p) →
+    ∏ p ∈ s, p ≤ g →
+      g ≤ q →
+        ∀ (R : (p : { x // x ∈ s }) → QuadraticTwists.Separation.Chart (↑p) X Y Z) (u : X → ℂ),
+          (∀ (x : X), ‖u x‖ ≤ 1) →
+            ∀ (c : Y → Fin 64) (b : Z → Fin 8) (d : Fin 8 → X → Fin 64 → Fin 8 → ℂ),
+              (∀ (i : Fin 8) (x : X) (j : Fin 64) (t : Fin 8), ‖d i x j t‖ ≤ 1) →
+                ∀ (dom : X → Y → Z → Prop) (K : X → Y → Z → ℂ),
+                  (∀ (x : X) (y : Y) (z : Z),
+                      dom x y z →
+                        ∃ l,
+                          K x y z =
+                            QuadraticTwists.Separation.coordinates s R x y z l (u x) fun i => d i x (c y) (b z)) →
+                    ∀ {ε : ℝ},
+                      0 < ε →
+                        ∃ n G,
+                          QuadraticTwists.Separation.Split n G ∧
+                            ↑n ≤ 4096 * 4 ^ ⌈4 ^ ε⁻¹⌉₊ * ↑g * ↑q ^ ε ∧
+                              ∀ (x : X) (y : Y) (z : Z), dom x y z → K x y z = G x y z
+@QuadraticTwists.Separation.quotient_independence : ∀ {P m d c r a h k s t : ℤ},
+  m ≠ 0 →
+    IsCoprime P c → P ∣ r * d → h ≡ k [ZMOD m * d] → m * c * s = r * h + a → m * c * t = r * k + a → s ≡ t [ZMOD P]
+@QuadraticTwists.Separation.quotient_shift : ∀ {m c r a h z s t : ℤ},
+  m ≠ 0 → m * c * s = r * h + a → m * c * t = r * (h + m * z) + a → c * t = c * s + r * z
+@QuadraticTwists.Separation.affine_quotient : ∀ {R : Type} [inst : CommRing R] (a c r : R),
+  IsUnit c → IsUnit r → ∀ (t : R → R), (∀ (z : R), c * t z = a + r * z) → Function.Bijective t
+@QuadraticTwists.Separation.dyadic_lift : ∀ {R : Type} [inst : CommRing R] (χ : R →* ℂ) {A B C D s t : R},
+  χ (C * t - B) * χ (C * t - B) = 1 → s * (C * t - B) = D + A * t → χ s * χ t = χ (t * (D + A * t) * (C * t - B))
+@QuadraticTwists.Span.inner_expansion : ∀ {R : ℕ} (x y : QuadraticTwists.Span.Vec R), inner x y = ∑ j, y j * x j
+@QuadraticTwists.Span.norm_expansion : ∀ {R : ℕ} (x : QuadraticTwists.Span.Vec R), ‖x‖ ^ 2 = ∑ i, x i ^ 2
+@QuadraticTwists.Span.bounded_norm : ∀ {R : ℕ} {v : QuadraticTwists.Span.Vec R},
+  (∀ (j : Fin R), |v j| ≤ 2) → ‖v‖ ^ 2 ≤ 4 * ↑R
+@QuadraticTwists.Span.bessel : ∀ {R h : ℕ} (b : Fin h → QuadraticTwists.Span.Vec R),
+  Orthonormal ℝ b → ∀ (v : QuadraticTwists.Span.Vec R), ∑ k, inner (b k) v ^ 2 ≤ ‖v‖ ^ 2
+@QuadraticTwists.Span.row_dot : ∀ {R : ℕ} (M : Fin R → Fin R → ℝ) (v : QuadraticTwists.Span.Vec R) (i : Fin R),
+  inner v (QuadraticTwists.Span.remRow M i) = v i - ∑ j, M i j * v j
+@QuadraticTwists.Span.quad_bound : ∀ {R : ℕ} (M : Fin R → Fin R → ℝ) (v : QuadraticTwists.Span.Vec R),
+  ‖v‖ = 1 → 1 ≤ 2 * QuadraticTwists.Span.quad M v + ∑ i, inner v (QuadraticTwists.Span.remRow M i) ^ 2
+@QuadraticTwists.Span.trace_bound : ∀ {R h : ℕ} (M : Fin R → Fin R → ℝ) (b : Fin h → QuadraticTwists.Span.Vec R),
+  Orthonormal ℝ b →
+    ∀ {e : ℝ},
+      (∀ (i j : Fin R), |M i j - if i = j then 1 else 0| ≤ e) →
+        ↑h ≤ 2 * ∑ k, QuadraticTwists.Span.quad M (b k) + ↑R ^ 2 * e ^ 2
+@QuadraticTwists.Span.quad_gram : ∀ {R n : ℕ} (w : Fin n → ℝ) (v : Fin n → QuadraticTwists.Span.Vec R)
+  (u : QuadraticTwists.Span.Vec R),
+  QuadraticTwists.Span.quad (QuadraticTwists.Span.gram w v) u = ∑ f, w f * inner u (v f) ^ 2
+QuadraticTwists.Span.Row.dimension_le_count : ∀ (r : QuadraticTwists.Span.Row), r.dimension ≤ r.good.card
+QuadraticTwists.Span.Row.orthogonal_basis : ∀ (r : QuadraticTwists.Span.Row),
+  ∃ j b, Orthonormal ℝ b ∧ r.dimension + j = r.R ∧ ∀ f ∈ r.good, ∀ (k : Fin j), inner (b k) (r.v f) = 0
+QuadraticTwists.Span.Row.first_sq : ∀ (r : QuadraticTwists.Span.Row) (x : Fin r.n → ℝ),
+  r.mass x ^ 2 ≤ r.size * r.mass fun f => x f ^ 2
+@QuadraticTwists.Span.Row.trace_loss : ∀ {h : ℕ} (r : QuadraticTwists.Span.Row)
+  (b : Fin h → QuadraticTwists.Span.Vec r.R),
+  Orthonormal ℝ b →
+    (∀ f ∈ r.good, ∀ (k : Fin h), inner (b k) (r.v f) = 0) →
+      ∑ k, QuadraticTwists.Span.quad r.matrix (b k) ≤ 4 * ↑r.R * r.cutoff * r.combined
+QuadraticTwists.Span.Row.dimension_bound : ∀ (r : QuadraticTwists.Span.Row) {e : ℝ},
+  (∀ (i j : Fin r.R), |r.matrix i j - if i = j then 1 else 0| ≤ e) →
+    ↑r.R * (1 - 8 * r.cutoff * r.combined - ↑r.R * e ^ 2) ≤ ↑r.dimension
+@QuadraticTwists.Span.four_divisors : ∀ {p q : ℕ}, Nat.Prime p → Nat.Prime q → (p * q).divisors.card ≤ 4
+@QuadraticTwists.Span.convolution_bound : ∀ {p q : ℕ},
+  Nat.Prime p →
+    Nat.Prime q →
+      ∀ {χ ψ : ℕ → ℝ},
+        (∀ (i : ℕ), |χ i| ≤ 1) → (∀ (i : ℕ), |ψ i| ≤ 1) → |QuadraticTwists.Span.convolution χ ψ (p * q)| ≤ 4
+@QuadraticTwists.Span.Row.Inputs.entries : ∀ {r : QuadraticTwists.Span.Row} {X δ : ℝ},
+  r.Inputs X δ → 1 ≤ X → 0 ≤ δ → ∀ (i j : Fin r.R), |r.matrix i j - if i = j then 1 else 0| ≤ 4 / X + 3 * δ * X
+@QuadraticTwists.Span.Row.Inputs.count : ∀ {r : QuadraticTwists.Span.Row} {X δ : ℝ}, r.Inputs X δ → 1 ≤ X → ↑r.R ≤ 2 * X
+@QuadraticTwists.Span.frobenius_loss : ∀ {R X δ : ℝ},
+  R ≤ 2 * X → 0 < X → R * (4 / X + 3 * δ * X) ^ 2 ≤ 64 / X + 36 * δ ^ 2 * X ^ 3
+@QuadraticTwists.Span.error_limit : ∀ {K : ℕ → ℝ},
+  Filter.Tendsto K Filter.atTop Filter.atTop →
+    ∀ {α ξ : ℝ},
+      0 < α →
+        2 * ξ < 1 - 3 * α →
+          ∀ (C : ℝ),
+            Filter.Tendsto (fun k => 64 / K k ^ α + 36 * (C * K k ^ (-1 / 2 + ξ)) ^ 2 * (K k ^ α) ^ 3) Filter.atTop
+              (nhds 0)
+@QuadraticTwists.Span.insertion_range : ∀ {K : ℕ → ℝ},
+  Filter.Tendsto K Filter.atTop Filter.atTop →
+    ∀ {α : ℝ}, α < 1 / 3 → ∀ (Q : ℝ), ∀ᶠ (k : ℕ) in Filter.atTop, 4 * Q * (K k ^ α) ^ 2 ≤ K k ^ (3 / 4)
+QuadraticTwists.Span.Row.failure : ∀ (r : QuadraticTwists.Span.Row) {C L : ℝ},
+  0 ≤ C →
+    0 ≤ L →
+      r.size ≤ C →
+        (r.mass fun f => r.x f ^ 2) ≤ C * L →
+          (r.mass fun f => r.y f ^ 2) ≤ C * L → 8 * r.cutoff * r.combined ≤ 16 * C * (r.cutoff * √L)
+QuadraticTwists.Span.span_asymptotic : ∀ (r : ℕ → QuadraticTwists.Span.Row) {K : ℕ → ℝ},
+  Filter.Tendsto K Filter.atTop Filter.atTop →
+    ∀ {α ξ C Q : ℝ},
+      0 < α →
+        α < 1 / 3 →
+          2 * ξ < 1 - 3 * α →
+            0 ≤ C →
+              (∀ᶠ (k : ℕ) in Filter.atTop,
+                  4 * Q * (K k ^ α) ^ 2 ≤ K k ^ (3 / 4) → Nonempty ((r k).Inputs (K k ^ α) (C * K k ^ (-1 / 2 + ξ)))) →
+                Filter.Tendsto (fun k => (r k).cutoff * √(Real.log (K k))) Filter.atTop (nhds 0) →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, (r k).size ≤ C) →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, ((r k).mass fun f => (r k).x f ^ 2) ≤ C * Real.log (K k)) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, ((r k).mass fun f => (r k).y f ^ 2) ≤ C * Real.log (K k)) →
+                        ∀ β < 1, ∀ᶠ (k : ℕ) in Filter.atTop, β * ↑(r k).R ≤ ↑(r k).dimension
+@QuadraticTwists.Span.cutoff_limit : ∀ {K h : ℕ → ℝ},
+  Filter.Tendsto K Filter.atTop Filter.atTop →
+    Filter.Tendsto h Filter.atTop Filter.atTop →
+      Filter.Tendsto
+        (fun k => Real.log (K k) ^ (-(1 / 2)) * Real.exp (-h k * √(Real.log (Real.log (K k)))) * √(Real.log (K k)))
+        Filter.atTop (nhds 0)
+@QuadraticTwists.Span.count_from_span : ∀ {r : ℕ → QuadraticTwists.Span.Row} {K : ℕ → ℝ},
+  Filter.Tendsto K Filter.atTop Filter.atTop →
+    ∀ {c α ε : ℝ},
+      0 < c →
+        1 / 3 - ε < α →
+          (∀ᶠ (k : ℕ) in Filter.atTop, c * K k ^ α / Real.log (K k) ≤ ↑(r k).R) →
+            (∀ β < 1, ∀ᶠ (k : ℕ) in Filter.atTop, β * ↑(r k).R ≤ ↑(r k).dimension) →
+              ∀ᶠ (k : ℕ) in Filter.atTop, K k ^ (1 / 3 - ε) ≤ ↑(r k).good.card
+@QuadraticTwists.Plus.coefficient : ∀ {c : ℂ} {A L : ℝ}, 0 < A → ‖c‖ ^ 2 = A * L → (c ≠ 0 ↔ L ≠ 0)
+@QuadraticTwists.Plus.separated : ∀ {t : ℝ}, 1 < t → 2 * t < 1 + t ^ 2
+@QuadraticTwists.Plus.unique_line : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E] (c : E →ₗ[ℂ] ℂ)
+  (T : E →ₗ[ℂ] E) (q : ℂ),
+  (∀ (x : E), c (T x) = q * c x) →
+    (∀ (x : E), c x = 0 → T x = q • x → x = 0) →
+      ∀ (v w : E), c v = 1 → c w = 1 → (∃ a, T v = a • v) → (∃ a, T w = a • w) → v = w
+@QuadraticTwists.Plus.full_space : ∀ {d D u U : ℕ → ℕ} {p : ℝ},
+  Filter.Tendsto (fun k => ↑(d k)) Filter.atTop Filter.atTop →
+    (∀ (k : ℕ), d k ≤ D k) →
+      (∀ (k : ℕ), D k ≤ d k + 1) →
+        (∀ (k : ℕ), u k ≤ U k) →
+          QuadraticTwists.Moments.Lower (fun k => ↑(u k) / ↑(d k)) p →
+            QuadraticTwists.Moments.Lower (fun k => ↑(U k) / ↑(D k)) p
+@QuadraticTwists.Plus.cusp_card : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (e : α ≃ β)
+  (x y : α → ℝ) (u v : β → ℂ),
+  (∀ (i : α), ∃ A, 0 < A ∧ ‖u (e i)‖ ^ 2 = A * x i) →
+    (∀ (i : α), ∃ A, 0 < A ∧ ‖v (e i)‖ ^ 2 = A * y i) → {i | x i * y i ≠ 0}.card = {j | u j * v j ≠ 0}.card
+@QuadraticTwists.Plus.full_card : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E] {α : Type u_2}
+  [inst_2 : Fintype α] (v : α → E),
+  Function.Injective v →
+    ∀ (c : E →ₗ[ℂ] ℂ) (T : E →ₗ[ℂ] E) (q : ℂ),
+      (∀ (x : E), c (T x) = q * c x) →
+        (∀ (x : E), c x = 0 → T x = q • x → x = 0) →
+          (∀ (i : α), ∃ a, T (v i) = a • v i) →
+            (∀ (i : α), c (v i) ≠ 0 → c (v i) = 1) → Fintype.card α ≤ {i | c (v i) = 0}.card + 1
+@QuadraticTwists.Squarefree.contract : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (A B : ι → QuadraticTwists.Squarefree.Block) (x y : QuadraticTwists.Squarefree.Divisor ι),
+  ∑ z, QuadraticTwists.Squarefree.tensor A x z * QuadraticTwists.Squarefree.tensor B z y =
+    QuadraticTwists.Squarefree.tensor (fun i => QuadraticTwists.Squarefree.join (A i) (B i)) x y
+@QuadraticTwists.Squarefree.compose : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (A B : ι → QuadraticTwists.Squarefree.Block) (w : QuadraticTwists.Squarefree.Divisor ι → ℝ),
+  QuadraticTwists.Squarefree.applyTo A (QuadraticTwists.Squarefree.applyTo B w) =
+    QuadraticTwists.Squarefree.applyTo (fun i => QuadraticTwists.Squarefree.join (A i) (B i)) w
+@QuadraticTwists.Squarefree.dual : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (B : ι → QuadraticTwists.Squarefree.Block) (w f : QuadraticTwists.Squarefree.Divisor ι → ℝ),
+  ∑ m, QuadraticTwists.Squarefree.applyTo B w m * f m =
+    ∑ d, w d * QuadraticTwists.Squarefree.applyTo (fun i => QuadraticTwists.Squarefree.transpose (B i)) f d
+@QuadraticTwists.Squarefree.separable : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (B : ι → QuadraticTwists.Squarefree.Block) (f : ι → Bool → ℝ) (d : QuadraticTwists.Squarefree.Divisor ι),
+  QuadraticTwists.Squarefree.applyTo B (fun m => ∏ i, f i (m i)) d = ∏ i, ∑ j, B i (d i) j * f i j
+@QuadraticTwists.Squarefree.congruence : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (A B : ι → QuadraticTwists.Squarefree.Block) (u v : QuadraticTwists.Squarefree.Divisor ι → ℝ),
+  QuadraticTwists.Squarefree.form A (QuadraticTwists.Squarefree.applyTo B u) (QuadraticTwists.Squarefree.applyTo B v) =
+    QuadraticTwists.Squarefree.form
+      (fun i =>
+        QuadraticTwists.Squarefree.join (QuadraticTwists.Squarefree.transpose (B i))
+          (QuadraticTwists.Squarefree.join (A i) (B i)))
+      u v
+@QuadraticTwists.Squarefree.diagonal : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (d : ι → Bool → ℝ)
+  (w : QuadraticTwists.Squarefree.Divisor ι → ℝ) (m : QuadraticTwists.Squarefree.Divisor ι),
+  QuadraticTwists.Squarefree.applyTo (fun i => QuadraticTwists.Squarefree.diag (d i)) w m = (∏ i, d i (m i)) * w m
+@QuadraticTwists.Squarefree.local_V : ∀ {p : ℝ},
+  1 < p →
+    QuadraticTwists.Squarefree.join (QuadraticTwists.Squarefree.V p) (QuadraticTwists.Squarefree.inv p) =
+      QuadraticTwists.Squarefree.diag (QuadraticTwists.Squarefree.zz p)
+@QuadraticTwists.Squarefree.local_A : ∀ {p : ℝ},
+  1 < p →
+    QuadraticTwists.Squarefree.join (QuadraticTwists.Squarefree.transpose (QuadraticTwists.Squarefree.inv p))
+        (QuadraticTwists.Squarefree.join (QuadraticTwists.Squarefree.A p) (QuadraticTwists.Squarefree.inv p)) =
+      QuadraticTwists.Squarefree.diag (QuadraticTwists.Squarefree.mass p)
+@QuadraticTwists.Squarefree.local_D : ∀ {p : ℝ},
+  1 < p →
+    QuadraticTwists.Squarefree.join (QuadraticTwists.Squarefree.transpose (QuadraticTwists.Squarefree.inv p))
+        (QuadraticTwists.Squarefree.join (QuadraticTwists.Squarefree.D p) (QuadraticTwists.Squarefree.inv p)) =
+      QuadraticTwists.Squarefree.logBlock p
+@QuadraticTwists.Squarefree.inversion : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (w : QuadraticTwists.Squarefree.Divisor ι → ℝ) (m : QuadraticTwists.Squarefree.Divisor ι),
+      QuadraticTwists.Squarefree.applyTo (fun i => QuadraticTwists.Squarefree.V (p i))
+          (QuadraticTwists.Squarefree.coeff p w) m =
+        (∏ i, QuadraticTwists.Squarefree.zz (p i) (m i)) * w m
+@QuadraticTwists.Squarefree.polynomial : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ)
+  (w : QuadraticTwists.Squarefree.Divisor ι → ℝ) (t : ι → ℝ),
+  (∑ m, QuadraticTwists.Squarefree.coeff p w m * ∏ i, if m i = true then t i else 1) =
+    ∑ d, w d * ∏ i, if d i = true then (2 - p i * t i) / (p i - 1) else 1
+@QuadraticTwists.Squarefree.first : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (w : QuadraticTwists.Squarefree.Divisor ι → ℝ),
+      ∑ m, QuadraticTwists.Squarefree.coeff p w m / QuadraticTwists.Squarefree.index p m =
+        QuadraticTwists.Squarefree.H p w
+@QuadraticTwists.Squarefree.ordinary : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (u v : QuadraticTwists.Squarefree.Divisor ι → ℝ),
+      QuadraticTwists.Squarefree.form (fun i => QuadraticTwists.Squarefree.A (p i))
+          (QuadraticTwists.Squarefree.coeff p u) (QuadraticTwists.Squarefree.coeff p v) =
+        ∑ d, QuadraticTwists.Squarefree.weight p d * u d * v d
+@QuadraticTwists.Squarefree.sharp_ordinary : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (X : ℝ),
+      QuadraticTwists.Squarefree.form (fun i => QuadraticTwists.Squarefree.A (p i))
+          (QuadraticTwists.Squarefree.coeff p (QuadraticTwists.Squarefree.cut p X))
+          (QuadraticTwists.Squarefree.coeff p (QuadraticTwists.Squarefree.cut p X)) =
+        QuadraticTwists.Squarefree.H p (QuadraticTwists.Squarefree.cut p X)
+@QuadraticTwists.Squarefree.logarithmic : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (u v : QuadraticTwists.Squarefree.Divisor ι → ℝ) (j : ι),
+      QuadraticTwists.Squarefree.form
+          (fun i => if i = j then QuadraticTwists.Squarefree.D (p i) else QuadraticTwists.Squarefree.A (p i))
+          (QuadraticTwists.Squarefree.coeff p u) (QuadraticTwists.Squarefree.coeff p v) =
+        QuadraticTwists.Squarefree.form
+          (fun i =>
+            if i = j then QuadraticTwists.Squarefree.logBlock (p i)
+            else QuadraticTwists.Squarefree.diag (QuadraticTwists.Squarefree.mass (p i)))
+          u v
+QuadraticTwists.Moments.Family.change_stat : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V W : F.Stat)
+  (k : ℕ), F.total k = 1 → |F.leakage E V k - F.leakage E W k| ≤ √(F.second (fun t i => V t i - W t i) k)
+QuadraticTwists.Moments.Family.sharp_leakage : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V : F.Stat)
+  (W : ℕ → F.Stat),
+  (∀ (k : ℕ), F.total k = 1) →
+    (∀ (j : ℕ), Filter.Tendsto (F.leakage E (W j)) Filter.atTop (nhds 0)) →
+      ∀ {e : ℕ → ℝ},
+        Filter.Tendsto e Filter.atTop (nhds 0) →
+          (∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, F.second (fun t i => V t i - W j t i) k ≤ e j) →
+            Filter.Tendsto (F.leakage E V) Filter.atTop (nhds 0)
+QuadraticTwists.Arithmetic.Sieve.taper_smooth : ∀ (j : ℕ), ContDiff ℝ (↑⊤) (QuadraticTwists.Arithmetic.Sieve.taper j)
+QuadraticTwists.Arithmetic.Sieve.taper_support : ∀ (j : ℕ) (t : ℝ),
+  t ≤ -1 ∨ 1 ≤ t → QuadraticTwists.Arithmetic.Sieve.taper j t = 0
+QuadraticTwists.Arithmetic.Sieve.taper_one : ∀ (j : ℕ) (t : ℝ),
+  0 ≤ t → t ≤ 1 - 1 / (↑j + 1) → QuadraticTwists.Arithmetic.Sieve.taper j t = 1
+QuadraticTwists.Arithmetic.Sieve.small_complement : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) (a : ℝ) (b : ℕ → ℝ) (j : ℕ) (T : ℕ → ℝ) (k : ℕ),
+  ∀ i ∉ QuadraticTwists.Arithmetic.Sieve.event J μ b k,
+    i ∉ QuadraticTwists.Arithmetic.Sieve.exceptional J μ P a j T k →
+      |QuadraticTwists.Arithmetic.Sieve.smoothV J μ P a j k i| ≤ b k * T k
+QuadraticTwists.Arithmetic.Sieve.leakage_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) {a s : ℝ} {b Q : ℕ → ℝ},
+  QuadraticTwists.Arithmetic.Sieve.Smoothing J μ P a b →
+    Filter.Tendsto Q Filter.atTop (nhds s) →
+      (∀ᶠ (k : ℕ) in Filter.atTop,
+          (QuadraticTwists.Arithmetic.Instance.family J μ).second (QuadraticTwists.Arithmetic.Sieve.stat J μ P a) k ≤
+            Q k) →
+        Filter.Tendsto
+          ((QuadraticTwists.Arithmetic.Instance.family J μ).leakage (QuadraticTwists.Arithmetic.Sieve.event J μ b)
+            (QuadraticTwists.Arithmetic.Sieve.stat J μ P a))
+          Filter.atTop (nhds 0)
+QuadraticTwists.Arithmetic.Sieve.threshold : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (μ : QuadraticTwists.Arithmetic.Sieve.Weights J) (P : Finset ℕ) {δ M : ℝ} (b : ℕ → ℝ),
+  0 ≤ δ →
+    δ < 1 / 2 →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            (∀ (a : ℝ),
+                0 < a →
+                  a < (1 - 2 * δ) / 3 →
+                    QuadraticTwists.Arithmetic.Sieve.RawEstimates J μ P a ∧
+                      QuadraticTwists.Arithmetic.Sieve.Smoothing J μ P a b) →
+              (1 - 2 * δ) / (4 + δ) ≤
+                Filter.liminf
+                  ((QuadraticTwists.Arithmetic.Instance.family J μ).mass (QuadraticTwists.Arithmetic.Sieve.event J μ b))
+                  Filter.atTop
+QuadraticTwists.Arithmetic.TraceError.log_symmetry : ∀ (r : ℕ),
+  ∑ d ∈ r.divisorsAntidiagonal, Real.log ↑d.1 = QuadraticTwists.Arithmetic.TraceError.tau r * Real.log ↑r / 2
+QuadraticTwists.Arithmetic.TraceError.square_residues : ∀ (J : QuadraticTwists.Arithmetic.Instance) (r : ℕ),
+  4 * (J.D.value r).re / √↑r *
+      ∑ d ∈ r.divisorsAntidiagonal,
+        QuadraticTwists.Arithmetic.TraceError.cq J.D * (QuadraticTwists.Arithmetic.TraceError.Cq J - Real.log ↑d.1) =
+    QuadraticTwists.Arithmetic.TraceError.squareMain J r
+QuadraticTwists.Arithmetic.TraceError.conductor_ge : ∀ (D : QuadraticTwists.Arithmetic.Twist), 1 ≤ ↑D.q
+QuadraticTwists.Arithmetic.TraceError.period_ge : ∀ (P : QuadraticTwists.Arithmetic.Pair),
+  1 ≤ QuadraticTwists.Arithmetic.TraceError.period P
+@QuadraticTwists.Arithmetic.TraceError.saddle_range : ∀ {J : QuadraticTwists.Arithmetic.Instance} {η R : ℝ},
+  QuadraticTwists.Arithmetic.TraceError.InRange J η R →
+    ∀ {u v : ℕ},
+      u ∈ QuadraticTwists.Aggregate.indices R →
+        v ∈ QuadraticTwists.Aggregate.indices (R / ↑u) →
+          ↑J.D.q ^ 2 * (↑u * ↑v) ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η)
+@QuadraticTwists.Arithmetic.TraceError.square_deduction : ∀ {η ε : ℝ},
+  0 < ε →
+    QuadraticTwists.Arithmetic.TraceError.SquareConstruction η (ε / 2) →
+      QuadraticTwists.Arithmetic.TraceError.SquareConclusion η ε
+@QuadraticTwists.Arithmetic.TraceError.mixed_deduction : ∀ {X Y : QuadraticTwists.Arithmetic.Twist} {ε : ℝ},
+  0 < ε →
+    QuadraticTwists.Arithmetic.TraceError.MixedConstruction X Y (ε / 2) →
+      QuadraticTwists.Arithmetic.TraceError.MixedConclusion X Y ε
+@QuadraticTwists.Arithmetic.TraceError.first_ranges : ∀ {J : QuadraticTwists.Arithmetic.Instance} {r : ℕ} {η : ℝ},
+  0 < η →
+    QuadraticTwists.Arithmetic.TraceError.FirstRange J η r →
+      1 ≤ ↑r ∧
+        ↑r ≤ QuadraticTwists.Arithmetic.Sieve.K J ∧
+          ↑J.D.q ≤ QuadraticTwists.Arithmetic.Sieve.K J ∧
+            ↑r / (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (-η / 2)
+@QuadraticTwists.Arithmetic.TraceError.cutoff : ∀ {J : QuadraticTwists.Arithmetic.Instance} {r n : ℕ} {η : ℝ},
+  0 < η →
+    QuadraticTwists.Arithmetic.TraceError.FirstRange J η r →
+      0 < n →
+        ¬QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q / ↑n ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (-η / 2) →
+          ↑r * ↑n ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (2 - η / 2) ∧ ↑n ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ 2
+@QuadraticTwists.Arithmetic.TraceError.pow_loss : ∀ {J : QuadraticTwists.Arithmetic.Instance} {η A M : ℝ},
+  0 < M →
+    A + 4 ≤ η / 2 * M →
+      ∀ {x : ℝ},
+        0 ≤ x →
+          x ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (-η / 2) → x ^ M ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (-A - 4)
+@QuadraticTwists.Arithmetic.TraceError.majorant : ∀ {J : QuadraticTwists.Arithmetic.Instance} {r : ℕ} {η A M C : ℝ}
+  {V : ℕ → ℝ},
+  0 < η →
+    0 < M →
+      A + 4 ≤ η / 2 * M →
+        1 ≤ C →
+          QuadraticTwists.Arithmetic.TraceError.FirstRange J η r →
+            QuadraticTwists.Arithmetic.TraceError.FirstData J V η A M C →
+              ∀ (n : ℕ),
+                |QuadraticTwists.Arithmetic.TraceError.coeffV J V n * QuadraticTwists.Arithmetic.TraceError.off J r n| ≤
+                  2 * C ^ 2 * QuadraticTwists.Arithmetic.Sieve.K J ^ (-A) * QuadraticTwists.Aggregate.decay n
+@QuadraticTwists.Arithmetic.TraceError.series_majorant : ∀ {f : ℕ → ℝ} {a c : ℝ},
+  HasSum f a → (∀ (n : ℕ), |f n| ≤ c * QuadraticTwists.Aggregate.decay n) → |a| ≤ c * QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Arithmetic.TraceError.first_series : ∀ {J : QuadraticTwists.Arithmetic.Instance} {η A M C : ℝ}
+  {V : ℕ → ℝ},
+  QuadraticTwists.Arithmetic.TraceError.FirstData J V η A M C →
+    ∀ (r : ℕ),
+      HasSum
+        (fun n =>
+          QuadraticTwists.Arithmetic.TraceError.coeffV J V n * QuadraticTwists.Arithmetic.TraceError.trace J r n)
+        (QuadraticTwists.Arithmetic.TraceError.mean J.F fun i =>
+          QuadraticTwists.Arithmetic.Sieve.eigen J.F i r * QuadraticTwists.Arithmetic.TraceError.central J i)
+@QuadraticTwists.Arithmetic.TraceError.twisted_tail : ∀ {J : QuadraticTwists.Arithmetic.Instance} {r : ℕ} {η A M C : ℝ}
+  {V : ℕ → ℝ},
+  0 < η →
+    0 < M →
+      A + 4 ≤ η / 2 * M →
+        1 ≤ C →
+          QuadraticTwists.Arithmetic.TraceError.FirstRange J η r →
+            QuadraticTwists.Arithmetic.TraceError.FirstData J V η A M C →
+              |(QuadraticTwists.Arithmetic.TraceError.mean J.F fun i =>
+                      QuadraticTwists.Arithmetic.Sieve.eigen J.F i r *
+                        QuadraticTwists.Arithmetic.TraceError.central J i) -
+                    QuadraticTwists.Arithmetic.TraceError.coeffV J V r| ≤
+                2 * C ^ 2 * QuadraticTwists.Arithmetic.Sieve.K J ^ (-A) * QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Arithmetic.TraceError.first_finite : ∀ {J : QuadraticTwists.Arithmetic.Instance} {r : ℕ} {η A M C : ℝ}
+  {V : ℕ → ℝ},
+  0 < η →
+    0 < M →
+      A + 4 ≤ η / 2 * M →
+        1 ≤ C →
+          QuadraticTwists.Arithmetic.TraceError.FirstRange J η r →
+            QuadraticTwists.Arithmetic.TraceError.FirstData J V η A M C →
+              |QuadraticTwists.Arithmetic.TraceError.firstError J r| ≤
+                (2 * C ^ 2 * QuadraticTwists.Aggregate.Z + 2 * C) * QuadraticTwists.Arithmetic.Sieve.K J ^ (-A)
+@QuadraticTwists.Arithmetic.TraceError.first_deduction : ∀ {η A : ℝ},
+  0 < η →
+    0 < A →
+      QuadraticTwists.Arithmetic.TraceError.FirstConstruction η A →
+        QuadraticTwists.Arithmetic.TraceError.FirstConclusion η A
+@QuadraticTwists.Squarefree.quadratic : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (X C : ℝ),
+      ∑ m,
+          ∑ l,
+            QuadraticTwists.Squarefree.sharp p X m * QuadraticTwists.Squarefree.sharp p X l *
+              QuadraticTwists.Squarefree.kernel p C m l =
+        C * QuadraticTwists.Squarefree.H p (QuadraticTwists.Squarefree.cut p X) + QuadraticTwists.Squarefree.logTerm p X
+@QuadraticTwists.Squarefree.trace_linear : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ}
+  (μ : QuadraticTwists.Law n) (x : QuadraticTwists.Squarefree.Divisor ι → ℝ)
+  (F : QuadraticTwists.Squarefree.Divisor ι → Fin n → ℝ),
+  μ.avg (QuadraticTwists.Squarefree.mix x F) = ∑ m, x m * μ.avg (F m)
+@QuadraticTwists.Squarefree.trace_bilinear : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ}
+  (μ : QuadraticTwists.Law n) (x y : QuadraticTwists.Squarefree.Divisor ι → ℝ)
+  (F G : QuadraticTwists.Squarefree.Divisor ι → Fin n → ℝ),
+  (μ.avg fun i => QuadraticTwists.Squarefree.mix x F i * QuadraticTwists.Squarefree.mix y G i) =
+    ∑ m, ∑ l, x m * y l * μ.avg fun i => F m i * G l i
+@QuadraticTwists.Squarefree.sharp_first : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ}
+  (μ : QuadraticTwists.Law n) (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (X : ℝ) (F : QuadraticTwists.Squarefree.Divisor ι → Fin n → ℝ),
+      μ.avg (QuadraticTwists.Squarefree.mix (QuadraticTwists.Squarefree.sharp p X) F) =
+        2 * QuadraticTwists.Squarefree.H p (QuadraticTwists.Squarefree.cut p X) +
+          QuadraticTwists.Squarefree.err₁ μ p X F
+@QuadraticTwists.Squarefree.sharp_second : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ}
+  (μ : QuadraticTwists.Law n) (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) →
+    ∀ (X c C : ℝ) (F : QuadraticTwists.Squarefree.Divisor ι → Fin n → ℝ),
+      (μ.avg fun i => QuadraticTwists.Squarefree.mix (QuadraticTwists.Squarefree.sharp p X) F i ^ 2) =
+        4 * c *
+            (C * QuadraticTwists.Squarefree.H p (QuadraticTwists.Squarefree.cut p X) +
+              QuadraticTwists.Squarefree.logTerm p X) +
+          QuadraticTwists.Squarefree.err₂ μ p X c C F
+@QuadraticTwists.Squarefree.h_positive : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ),
+  (∀ (i : ι), 1 < p i) → ∀ {X : ℝ}, 1 ≤ X → 0 < QuadraticTwists.Squarefree.H p (QuadraticTwists.Squarefree.cut p X)

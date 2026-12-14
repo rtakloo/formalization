@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
-# Run from a checkout with the pinned Lean toolchain and Mathlib.
 set -euo pipefail
 cd "$(dirname "$0")"
+python3 tools/index.py --check
 lake build
-report=$(mktemp)
-trap 'rm -f "$report"' EXIT
-lake env lean Audit.lean | tee "$report"
-python3 verify.py "$report"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+lake env lean Dependencies.lean >"$tmp/environment.tsv"
+lake env lean Statements.lean >"$tmp/statements.txt"
+python3 tools/report.py "$tmp/environment.tsv" "$tmp"
+if [ "${1:-}" = --record ]; then
+    cp "$tmp"/{statements.txt,audit.txt,dependencies.tsv} verification/
+fi
+if [ "${1:-}" = --individual ]; then
+    lake env lean Audit.lean >"$tmp/axioms.txt"
+    python3 verify.py "$tmp/axioms.txt"
+fi
