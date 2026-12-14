@@ -1,0 +1,113 @@
+theorem_1_2 : ∀ (U : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => Sieve.K (Joint.first (U k))) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                ∀ (D : Transfer.Ramanujan),
+                  MethodOfMoments →
+                    Joint.LogTilt.CentralNonnegative (Joint.left U) →
+                      Joint.LogTilt.CentralNonnegative (Joint.right U) →
+                        ∀ (I J : Set ℝ),
+                          I.OrdConnected →
+                            J.OrdConnected →
+                              IsOpen I →
+                                IsOpen J →
+                                  (∀ (k : ℕ) (i : Fin (U k).F.d), 0 < TraceError.weight (U k).F i) →
+                                    ∀ {L : (k : ℕ) → Fin (U k).F.d → ℝ} {A : ℤ → ℝ},
+                                      Transfer.EichlerSelberg (fun k => (U k).F) A →
+                                        Transfer.SymmetricSquare (fun k => (U k).F) L →
+                                          ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) (G : Transfer.Cube P → ℝ),
+                                            Continuous G →
+                                              (∀ (z : Transfer.Cube P), 0 ≤ G z) →
+                                                (∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                                                        G z *
+                                                          Transfer.cubeDensity P
+                                                            z ∂MeasureTheory.Measure.pi fun x => Transfer.satoTate) *
+                                                      (normalMass I * normalMass J) /
+                                                    10 ^ 16 ≤
+                                                  Filter.liminf
+                                                    (fun k =>
+                                                      ∑ i ∈ centralWindow (U k) I J,
+                                                        1 / ↑(U k).F.d * G (Transfer.coords P hp D (U k).F i))
+                                                    Filter.atTop
+'QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+window_laws : ∀ (U : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => Sieve.K (Joint.first (U k))) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                (Transfer.Inputs fun k => (U k).F) →
+                  ∀ (D : Transfer.Ramanujan),
+                    MethodOfMoments →
+                      Joint.LogTilt.CentralNonnegative (Joint.left U) →
+                        Joint.LogTilt.CentralNonnegative (Joint.right U) →
+                          ∀ (I J : Set ℝ),
+                            I.OrdConnected →
+                              J.OrdConnected →
+                                IsOpen I →
+                                  IsOpen J →
+                                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+                                      let x := fun k => Transfer.coords P hp D (U k).F;
+                                      let s := fun k => centralWindow (U k) I J;
+                                      Transfer.LocalResult Transfer.satoTate P (fun x => 1) x
+                                          (fun k => TraceError.weight (U k).F) s (rate I J) ∧
+                                        Transfer.LocalResult Transfer.satoTate P (Transfer.cubeDensity P) x
+                                          (fun k x => 1 / ↑(U k).F.d) s (rate I J)
+'QuadraticTwists.Arithmetic.Joint.Intervals.window_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure QuadraticTwists.Arithmetic.Transfer.LocalResult (μ : MeasureTheory.Measure Transfer.Segment)
+  [MeasureTheory.IsProbabilityMeasure μ] (P : Finset ℕ) (g : Transfer.Cube P → ℝ) {d : ℕ → ℕ}
+  (x : (k : ℕ) → Fin (d k) → Transfer.Cube P) (w : (k : ℕ) → Fin (d k) → ℝ) (s : (k : ℕ) → Finset (Fin (d k))) (ρ : ℝ) :
+  Prop
+number of parameters: 9
+fields:
+  QuadraticTwists.Arithmetic.Transfer.LocalResult.continuous_limit : ∀ (G : Transfer.Cube P → ℝ),
+      Continuous G →
+        Filter.Tendsto (fun k => ∑ i, w k i * G (x k i)) Filter.atTop
+          (nhds (∫ (z : { x // x ∈ P } → Transfer.Segment), G z * g z ∂MeasureTheory.Measure.pi fun x => μ))
+  QuadraticTwists.Arithmetic.Transfer.LocalResult.continuous_lower : ∀ (G : Transfer.Cube P → ℝ),
+      Continuous G →
+        (∀ (z : Transfer.Cube P), 0 ≤ G z) →
+          QuadraticTwists.Moments.Lower (fun k => ∑ i ∈ s k, w k i * G (x k i))
+            (ρ * ∫ (z : { x // x ∈ P } → Transfer.Segment), G z * g z ∂MeasureTheory.Measure.pi fun x => μ)
+  QuadraticTwists.Arithmetic.Transfer.LocalResult.box : ∀ (I : { x // x ∈ P } → Set Transfer.Segment),
+      (∀ (p : { x // x ∈ P }), (I p).OrdConnected) →
+        let B := Set.univ.pi I;
+        let m := ∫ (z : { x // x ∈ P } → Transfer.Segment) in B, g z ∂MeasureTheory.Measure.pi fun x => μ;
+        let F := fun k => ∑ i ∈ {i | x k i ∈ B}, w k i;
+        let R := fun k => ∑ i ∈ {i ∈ s k | x k i ∈ B}, w k i;
+        Filter.Tendsto F Filter.atTop (nhds m) ∧
+          QuadraticTwists.Moments.Lower R (ρ * m) ∧
+            ((∀ (p : { x // x ∈ P }), (interior (I p)).Nonempty) → QuadraticTwists.Moments.Lower (fun k => R k / F k) ρ)
+constructor:
+  QuadraticTwists.Arithmetic.Transfer.LocalResult.mk {μ : MeasureTheory.Measure Transfer.Segment}
+    [MeasureTheory.IsProbabilityMeasure μ] {P : Finset ℕ} {g : Transfer.Cube P → ℝ} {d : ℕ → ℕ}
+    {x : (k : ℕ) → Fin (d k) → Transfer.Cube P} {w : (k : ℕ) → Fin (d k) → ℝ} {s : (k : ℕ) → Finset (Fin (d k))} {ρ : ℝ}
+    (continuous_limit :
+      ∀ (G : Transfer.Cube P → ℝ),
+        Continuous G →
+          Filter.Tendsto (fun k => ∑ i, w k i * G (x k i)) Filter.atTop
+            (nhds (∫ (z : { x // x ∈ P } → Transfer.Segment), G z * g z ∂MeasureTheory.Measure.pi fun x => μ)))
+    (continuous_lower :
+      ∀ (G : Transfer.Cube P → ℝ),
+        Continuous G →
+          (∀ (z : Transfer.Cube P), 0 ≤ G z) →
+            QuadraticTwists.Moments.Lower (fun k => ∑ i ∈ s k, w k i * G (x k i))
+              (ρ * ∫ (z : { x // x ∈ P } → Transfer.Segment), G z * g z ∂MeasureTheory.Measure.pi fun x => μ))
+    (box :
+      ∀ (I : { x // x ∈ P } → Set Transfer.Segment),
+        (∀ (p : { x // x ∈ P }), (I p).OrdConnected) →
+          let B := Set.univ.pi I;
+          let m := ∫ (z : { x // x ∈ P } → Transfer.Segment) in B, g z ∂MeasureTheory.Measure.pi fun x => μ;
+          let F := fun k => ∑ i ∈ {i | x k i ∈ B}, w k i;
+          let R := fun k => ∑ i ∈ {i ∈ s k | x k i ∈ B}, w k i;
+          Filter.Tendsto F Filter.atTop (nhds m) ∧
+            QuadraticTwists.Moments.Lower R (ρ * m) ∧
+              ((∀ (p : { x // x ∈ P }), (interior (I p)).Nonempty) →
+                QuadraticTwists.Moments.Lower (fun k => R k / F k) ρ)) :
+    Transfer.LocalResult μ P g x w s ρ

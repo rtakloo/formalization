@@ -10,7 +10,7 @@ $$
 \ge 10^{-16}\langle g\rangle_{P}\,\gamma(I)\gamma(J).
 $$
 
-The weights are Petersson harmonic weights, the local integral is product Sato–Tate and $\gamma$ is standard Gaussian measure. Both central values must be nonzero even when the intervals are unbounded. [Theorem 1.2](../Claims.md#item-1-2) still requires counting measure and the corresponding local law for an arbitrary test prime set.
+The weights are Petersson harmonic weights, the local integral is product Sato–Tate and $\gamma$ is standard Gaussian measure. Both central values must be nonzero even when the intervals are unbounded. [The transfer to counting measure](CountingWindows.md) gives the corresponding local law on any fixed finite prime set.
 
 ## Upper comparison
 

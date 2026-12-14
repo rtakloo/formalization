@@ -397,6 +397,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Cost.hecke_membership
 #print axioms QuadraticTwists.Arithmetic.Cost.correction_eq
 #print axioms QuadraticTwists.Arithmetic.Cost.raw_vanishing
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.ordinary_surplus
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.window_laws
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.remove_comm
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.remove_pow
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.denom_pos
@@ -3392,3 +3395,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.scaled_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.prefix_primes
 #print axioms QuadraticTwists.Arithmetic.Joint.scaled_eq
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.rate_nonneg
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.surplus_of_liminf
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus

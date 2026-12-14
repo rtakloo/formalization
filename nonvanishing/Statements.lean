@@ -397,6 +397,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Cost.hecke_membership
 #check @QuadraticTwists.Arithmetic.Cost.correction_eq
 #check @QuadraticTwists.Arithmetic.Cost.raw_vanishing
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.ordinary_surplus
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.window_laws
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2
 #check @QuadraticTwists.Arithmetic.Joint.Cross.remove_comm
 #check @QuadraticTwists.Arithmetic.Joint.Cross.remove_pow
 #check @QuadraticTwists.Arithmetic.Joint.Cross.denom_pos
@@ -3392,3 +3395,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.scaled_uniform
 #check @QuadraticTwists.Arithmetic.Joint.prefix_primes
 #check @QuadraticTwists.Arithmetic.Joint.scaled_eq
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.rate_nonneg
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.surplus_of_liminf
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus

@@ -375,3 +375,10 @@ check(log_tilt + "loghi", [log_tilt + name for name in (
 )] + ["Gaussian.Coordinate.high_rare", "Arithmetic.FirstMoment.center_real", "Arithmetic.FirstMoment.uniform"])
 check(intervals + "harmonic_windows", [intervals + "joint_cutoff", intervals + "window_pass",
     log_tilt + "loghi", log_tilt + "loglo", "Gaussian.loss_liminf", "Gaussian.normal_inset"])
+check(intervals + "theorem_1_2", [intervals + name for name in (
+    "window_laws", "ordinary_surplus", "harmonic_surplus", "cubeObs_eval", "cubeObs_cont",
+    "harmonic_windows", "surplus_of_liminf",
+)] + [transfer + name for name in (
+    "basis_coords", "natural_test", "raw_test", "ordinary_vertical", "from_formulas",
+    "local_result", "harmonic_vertical",
+)])

@@ -48,6 +48,7 @@ import QuadraticTwists.ContinuitySet
 import QuadraticTwists.CorrelationWick
 import QuadraticTwists.CorrelationWindow
 import QuadraticTwists.Cost
+import QuadraticTwists.CountingWindows
 import QuadraticTwists.CrossCancel
 import QuadraticTwists.CrossEstimate
 import QuadraticTwists.CrossGaussian
@@ -359,3 +360,4 @@ import QuadraticTwists.WindowLimits
 import QuadraticTwists.WindowParts
 import QuadraticTwists.WindowProjection
 import QuadraticTwists.WindowScale
+import QuadraticTwists.WindowSurplus

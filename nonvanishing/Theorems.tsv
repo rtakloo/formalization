@@ -396,6 +396,9 @@ QuadraticTwists/Cost.lean	383	QuadraticTwists.Arithmetic.Cost.regroup
 QuadraticTwists/Cost.lean	418	QuadraticTwists.Arithmetic.Cost.hecke_membership
 QuadraticTwists/Cost.lean	455	QuadraticTwists.Arithmetic.Cost.correction_eq
 QuadraticTwists/Cost.lean	468	QuadraticTwists.Arithmetic.Cost.raw_vanishing
+QuadraticTwists/CountingWindows.lean	21	QuadraticTwists.Arithmetic.Joint.Intervals.ordinary_surplus
+QuadraticTwists/CountingWindows.lean	56	QuadraticTwists.Arithmetic.Joint.Intervals.window_laws
+QuadraticTwists/CountingWindows.lean	75	QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2
 QuadraticTwists/CrossCancel.lean	13	QuadraticTwists.Arithmetic.Joint.Cross.remove_comm
 QuadraticTwists/CrossCancel.lean	18	QuadraticTwists.Arithmetic.Joint.Cross.remove_pow
 QuadraticTwists/CrossCancel.lean	34	QuadraticTwists.Arithmetic.Joint.Cross.denom_pos
@@ -3391,3 +3394,8 @@ QuadraticTwists/WindowScale.lean	20	QuadraticTwists.Arithmetic.Joint.scaled_rati
 QuadraticTwists/WindowScale.lean	27	QuadraticTwists.Arithmetic.Joint.scaled_uniform
 QuadraticTwists/WindowScale.lean	45	QuadraticTwists.Arithmetic.Joint.prefix_primes
 QuadraticTwists/WindowScale.lean	61	QuadraticTwists.Arithmetic.Joint.scaled_eq
+QuadraticTwists/WindowSurplus.lean	14	QuadraticTwists.Arithmetic.Joint.Intervals.rate_nonneg
+QuadraticTwists/WindowSurplus.lean	19	QuadraticTwists.Arithmetic.Joint.Intervals.surplus_of_liminf
+QuadraticTwists/WindowSurplus.lean	37	QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont
+QuadraticTwists/WindowSurplus.lean	40	QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval
+QuadraticTwists/WindowSurplus.lean	60	QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus

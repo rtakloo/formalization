@@ -3359,6 +3359,121 @@ QuadraticTwists.Arithmetic.Cost.zeta_nonneg : ∀ (t : ℝ), 0 ≤ QuadraticTwis
                                   (fun j =>
                                     QuadraticTwists.Arithmetic.Cost.rawCorrection (S j) (γ j) (x j) (y j) (J j) F θ)
                                   Filter.atTop (nhds 0)
+QuadraticTwists.Arithmetic.Joint.Intervals.ordinary_surplus : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (U k).F) →
+                  ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                    QuadraticTwists.Gaussian.MethodOfMoments →
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                          (QuadraticTwists.Arithmetic.Joint.left U) →
+                        QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                            (QuadraticTwists.Arithmetic.Joint.right U) →
+                          ∀ (I J : Set ℝ),
+                            I.OrdConnected →
+                              J.OrdConnected →
+                                IsOpen I →
+                                  IsOpen J →
+                                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p)
+                                      (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                                      Continuous G →
+                                        (∀ (z : QuadraticTwists.Arithmetic.Transfer.Cube P), 0 ≤ G z) →
+                                          let x := fun k => QuadraticTwists.Arithmetic.Transfer.coords P hp D (U k).F;
+                                          QuadraticTwists.Moments.Lower
+                                            (fun k =>
+                                              ∑ i ∈ QuadraticTwists.Arithmetic.Joint.Intervals.centralWindow (U k) I J,
+                                                  1 / ↑(U k).F.d * G (x k i) -
+                                                QuadraticTwists.Arithmetic.Joint.Intervals.rate I J *
+                                                  ∑ i, 1 / ↑(U k).F.d * G (x k i))
+                                            0
+QuadraticTwists.Arithmetic.Joint.Intervals.window_laws : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (U k).F) →
+                  ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                    QuadraticTwists.Gaussian.MethodOfMoments →
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                          (QuadraticTwists.Arithmetic.Joint.left U) →
+                        QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                            (QuadraticTwists.Arithmetic.Joint.right U) →
+                          ∀ (I J : Set ℝ),
+                            I.OrdConnected →
+                              J.OrdConnected →
+                                IsOpen I →
+                                  IsOpen J →
+                                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+                                      let x := fun k => QuadraticTwists.Arithmetic.Transfer.coords P hp D (U k).F;
+                                      let s := fun k =>
+                                        QuadraticTwists.Arithmetic.Joint.Intervals.centralWindow (U k) I J;
+                                      QuadraticTwists.Arithmetic.Transfer.LocalResult
+                                          QuadraticTwists.Arithmetic.Transfer.satoTate P (fun x => 1) x
+                                          (fun k => QuadraticTwists.Arithmetic.TraceError.weight (U k).F) s
+                                          (QuadraticTwists.Arithmetic.Joint.Intervals.rate I J) ∧
+                                        QuadraticTwists.Arithmetic.Transfer.LocalResult
+                                          QuadraticTwists.Arithmetic.Transfer.satoTate P
+                                          (QuadraticTwists.Arithmetic.Transfer.cubeDensity P) x
+                                          (fun k x => 1 / ↑(U k).F.d) s
+                                          (QuadraticTwists.Arithmetic.Joint.Intervals.rate I J)
+QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2 : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                  QuadraticTwists.Gaussian.MethodOfMoments →
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                        (QuadraticTwists.Arithmetic.Joint.left U) →
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                          (QuadraticTwists.Arithmetic.Joint.right U) →
+                        ∀ (I J : Set ℝ),
+                          I.OrdConnected →
+                            J.OrdConnected →
+                              IsOpen I →
+                                IsOpen J →
+                                  (∀ (k : ℕ) (i : Fin (U k).F.d),
+                                      0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F i) →
+                                    ∀ {L : (k : ℕ) → Fin (U k).F.d → ℝ} {A : ℤ → ℝ},
+                                      QuadraticTwists.Arithmetic.Transfer.EichlerSelberg (fun k => (U k).F) A →
+                                        QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (fun k => (U k).F) L →
+                                          ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p)
+                                            (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                                            Continuous G →
+                                              (∀ (z : QuadraticTwists.Arithmetic.Transfer.Cube P), 0 ≤ G z) →
+                                                (∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                                                        G z *
+                                                          QuadraticTwists.Arithmetic.Transfer.cubeDensity P
+                                                            z ∂MeasureTheory.Measure.pi fun x =>
+                                                          QuadraticTwists.Arithmetic.Transfer.satoTate) *
+                                                      (QuadraticTwists.Gaussian.normalMass I *
+                                                        QuadraticTwists.Gaussian.normalMass J) /
+                                                    10 ^ 16 ≤
+                                                  Filter.liminf
+                                                    (fun k =>
+                                                      ∑
+                                                        i ∈
+                                                          QuadraticTwists.Arithmetic.Joint.Intervals.centralWindow (U k)
+                                                            I J,
+                                                        1 / ↑(U k).F.d *
+                                                          G
+                                                            (QuadraticTwists.Arithmetic.Transfer.coords P hp D (U k).F
+                                                              i))
+                                                    Filter.atTop
 QuadraticTwists.Arithmetic.Joint.Cross.remove_comm : ∀ (x : ℝ) (v : ℕ → ℝ),
   QuadraticTwists.Arithmetic.Joint.Cross.removeRow x (QuadraticTwists.Arithmetic.Joint.Offset.nextRow v) =
     QuadraticTwists.Arithmetic.Joint.Offset.nextRow (QuadraticTwists.Arithmetic.Joint.Cross.removeRow x v)
@@ -26067,3 +26182,56 @@ QuadraticTwists.Arithmetic.Joint.scaled_eq : ∀ (D E : QuadraticTwists.Arithmet
           if QuadraticTwists.Arithmetic.Joint.time X p ≤ t then
             QuadraticTwists.Arithmetic.Joint.wt D E p * QuadraticTwists.Arithmetic.Joint.time X p
           else 0
+QuadraticTwists.Arithmetic.Joint.Intervals.rate_nonneg : ∀ (I J : Set ℝ),
+  0 ≤ QuadraticTwists.Arithmetic.Joint.Intervals.rate I J
+@QuadraticTwists.Arithmetic.Joint.Intervals.surplus_of_liminf : ∀ {x y : ℕ → ℝ} {ρ m : ℝ},
+  (∀ (k : ℕ), 0 ≤ x k) →
+    (∀ (k : ℕ), x k ≤ y k) →
+      Filter.Tendsto y Filter.atTop (nhds m) →
+        ρ * m ≤ Filter.liminf x Filter.atTop → QuadraticTwists.Moments.Lower (fun k => x k - ρ * y k) 0
+QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont : ∀ (Q : Finset ℕ) (N : ℕ),
+  Continuous (QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs Q N)
+QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval : ∀ (Q : Finset ℕ) (hq : ∀ p ∈ Q, Nat.Prime p)
+  (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+  QuadraticTwists.Arithmetic.SecondStart.Hecke →
+    ∀ (N : ℕ),
+      QuadraticTwists.Arithmetic.Transfer.places N ⊆ Q →
+        ∀ (X : QuadraticTwists.Arithmetic.Population) (i : Fin X.d),
+          QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs Q N
+              (QuadraticTwists.Arithmetic.Transfer.coords Q hq D X i) =
+            QuadraticTwists.Arithmetic.Transfer.observable X N i
+QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (U k).F) →
+                  ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                    QuadraticTwists.Gaussian.MethodOfMoments →
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                          (QuadraticTwists.Arithmetic.Joint.left U) →
+                        QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                            (QuadraticTwists.Arithmetic.Joint.right U) →
+                          ∀ (I J : Set ℝ),
+                            I.OrdConnected →
+                              J.OrdConnected →
+                                IsOpen I →
+                                  IsOpen J →
+                                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p)
+                                      (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                                      Continuous G →
+                                        (∀ (z : QuadraticTwists.Arithmetic.Transfer.Cube P), 0 ≤ G z) →
+                                          QuadraticTwists.Moments.Lower
+                                            (fun k =>
+                                              ∑ i ∈ QuadraticTwists.Arithmetic.Joint.Intervals.centralWindow (U k) I J,
+                                                  QuadraticTwists.Arithmetic.Joint.Intervals.density P hp D G
+                                                    (QuadraticTwists.Arithmetic.Joint.left U) k i -
+                                                QuadraticTwists.Arithmetic.Joint.Intervals.rate I J *
+                                                  ∑ i,
+                                                    QuadraticTwists.Arithmetic.Joint.Intervals.density P hp D G
+                                                      (QuadraticTwists.Arithmetic.Joint.left U) k i)
+                                            0
