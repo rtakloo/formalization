@@ -35,4 +35,4 @@ It tends to zero for fixed degree by the uniform harmonic estimate and $\log Y/\
 
 ## Remaining scope
 
-The theorem `comparisons_iff_mixed` reduces the three arithmetic comparisons to `WalkTrace.mixedUnit` alone under the fixed-pair hypotheses. [CrossGaussian](CrossGaussian.md) proves that last arithmetic comparison. The passage to general intervals, including infinite endpoints, remains open. No comparison with actual central logarithms follows from this step alone.
+The theorem `comparisons_iff_mixed` reduces the three arithmetic comparisons to `WalkTrace.mixedUnit` alone under the fixed-pair hypotheses. [CrossGaussian](CrossGaussian.md) proves that last arithmetic comparison. [AllIntervals](AllIntervals.md) treats general intervals, including infinite endpoints. No comparison with actual central logarithms follows from this step alone.

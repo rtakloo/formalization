@@ -290,3 +290,16 @@ both_products = cross_route + log_route + same + different + [
 ]
 check(cross + "mixed_polynomial", both_products)
 check(cross + "mixed_windows", both_products + [quad + "mixed_rectangles", "Gaussian.Mixed.signed"])
+
+intervals = joint + "Intervals."
+interval_route = ["Gaussian." + name for name in (
+    "bell_integrable", "normal_univ", "normal_open", "bounded_interval", "normal_truncate",
+    "OpenLaw.open_pair", "OpenLaw.bounded", "tail_bound", "OpenLaw.positive",
+    "OpenLaw.signed", "Tested.openLaw", "Tested.positive", "Tested.signed", "six_limits",
+)]
+check(intervals + "lemma_16_1", interval_route + [
+    intervals + "plain", intervals + "linear", intervals + "squared", intervals + "mixed",
+    short + "polynomial", short + "rectangles", linear_gauss + "linear_polynomial",
+    offset + "signed_windows", offset + "square_polynomial", offset + "square_windows",
+    cross + "mixed_polynomial", cross + "mixed_windows",
+])

@@ -1,0 +1,106 @@
+def QuadraticTwists.Gaussian.MethodOfMoments : Prop :=
+∀ {N : ℕ → ℕ} (p : Laws N) (x y : QuadraticTwists.Gaussian.Vector N),
+  (∀ (a b : ℕ), Filter.Tendsto (fun k => (p k).avg (mon x y a b k)) Filter.atTop (nhds (wick a * wick b))) →
+    ∀ (I : Box) (ξ : ℝ),
+      Valid I ξ → Filter.Tendsto (fun k => (p k).mass (region x y I ξ k)) Filter.atTop (nhds (limitMass I ξ))
+def QuadraticTwists.Gaussian.normalMass : Set ℝ → ℝ :=
+fun s => (∫ (x : ℝ) in s, bell x) / √(2 * Real.pi)
+def QuadraticTwists.Gaussian.window : {n : ℕ → ℕ} →
+  QuadraticTwists.Gaussian.Vector n → QuadraticTwists.Gaussian.Vector n → Set ℝ → Set ℝ → Event n :=
+fun {n} x y I J k => {i | x k i ∈ I} ∩ {i | y k i ∈ J}
+def QuadraticTwists.Gaussian.IntervalLimit : {n : ℕ → ℕ} →
+  QuadraticTwists.Gaussian.Vector n →
+    QuadraticTwists.Gaussian.Vector n → QuadraticTwists.Gaussian.Vector n → ℝ → Set ℝ → Set ℝ → Prop :=
+fun {n} x y f m I J => Filter.Tendsto (inside x y f I J) Filter.atTop (nhds (m * (normalMass I * normalMass J)))
+def QuadraticTwists.Gaussian.AllIntervals : {n : ℕ → ℕ} →
+  QuadraticTwists.Gaussian.Vector n →
+    QuadraticTwists.Gaussian.Vector n → QuadraticTwists.Gaussian.Vector n → ℝ → Prop :=
+fun {n} x y f m => ∀ (I J : Set ℝ), I.OrdConnected → J.OrdConnected → IntervalLimit x y f m I J
+structure QuadraticTwists.Gaussian.LawLimit {n : ℕ → ℕ} (x y f : QuadraticTwists.Gaussian.Vector n) (m : ℝ) : Prop
+number of parameters: 5
+fields:
+  QuadraticTwists.Gaussian.LawLimit.polynomial : ∀ (S : Finset (ℕ × ℕ)) (c : ℕ × ℕ → ℝ),
+      Filter.Tendsto (fun k => ∑ t, f k t * ∑ r ∈ S, c r * mon x y r.1 r.2 k t) Filter.atTop
+        (nhds (m * ∑ r ∈ S, c r * (wick r.1 * wick r.2)))
+  QuadraticTwists.Gaussian.LawLimit.intervals : AllIntervals x y f m
+constructor:
+  QuadraticTwists.Gaussian.LawLimit.mk {n : ℕ → ℕ} {x y f : QuadraticTwists.Gaussian.Vector n} {m : ℝ}
+    (polynomial :
+      ∀ (S : Finset (ℕ × ℕ)) (c : ℕ × ℕ → ℝ),
+        Filter.Tendsto (fun k => ∑ t, f k t * ∑ r ∈ S, c r * mon x y r.1 r.2 k t) Filter.atTop
+          (nhds (m * ∑ r ∈ S, c r * (wick r.1 * wick r.2))))
+    (intervals : AllIntervals x y f m) : LawLimit x y f m
+structure QuadraticTwists.Gaussian.SixLimits {n : ℕ → ℕ} (x y ρ v w : QuadraticTwists.Gaussian.Vector n) (m b : ℝ) :
+  Prop
+number of parameters: 8
+fields:
+  QuadraticTwists.Gaussian.SixLimits.plain : LawLimit x y ρ m
+  QuadraticTwists.Gaussian.SixLimits.first : LawLimit x y (QuadraticTwists.Gaussian.prod ρ v) m
+  QuadraticTwists.Gaussian.SixLimits.second : LawLimit x y (QuadraticTwists.Gaussian.prod ρ w) m
+  QuadraticTwists.Gaussian.SixLimits.firstSquare : LawLimit x y (QuadraticTwists.Gaussian.prod ρ (square v)) b
+  QuadraticTwists.Gaussian.SixLimits.secondSquare : LawLimit x y (QuadraticTwists.Gaussian.prod ρ (square w)) b
+  QuadraticTwists.Gaussian.SixLimits.mixed : LawLimit x y
+      (QuadraticTwists.Gaussian.prod ρ (QuadraticTwists.Gaussian.prod v w)) m
+constructor:
+  QuadraticTwists.Gaussian.SixLimits.mk {n : ℕ → ℕ} {x y ρ v w : QuadraticTwists.Gaussian.Vector n} {m b : ℝ}
+    (plain : LawLimit x y ρ m) (first : LawLimit x y (QuadraticTwists.Gaussian.prod ρ v) m)
+    (second : LawLimit x y (QuadraticTwists.Gaussian.prod ρ w) m)
+    (firstSquare : LawLimit x y (QuadraticTwists.Gaussian.prod ρ (square v)) b)
+    (secondSquare : LawLimit x y (QuadraticTwists.Gaussian.prod ρ (square w)) b)
+    (mixed : LawLimit x y (QuadraticTwists.Gaussian.prod ρ (QuadraticTwists.Gaussian.prod v w)) m) :
+    SixLimits x y ρ v w m b
+def QuadraticTwists.Arithmetic.Joint.Intervals.density : (P : Finset ℕ) →
+  (∀ p ∈ P, Nat.Prime p) →
+    QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+      (QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ) →
+        (J : ℕ → QuadraticTwists.Arithmetic.Instance) → (k : ℕ) → Fin (J k).F.d → ℝ :=
+fun P hp D G J k t =>
+  QuadraticTwists.Arithmetic.TraceError.weight (J k).F t *
+    G (QuadraticTwists.Arithmetic.Transfer.coords P hp D (J k).F t)
+def QuadraticTwists.Arithmetic.Joint.Intervals.localMass : (P : Finset ℕ) →
+  (QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ) → ℝ :=
+fun P G =>
+  ∫ (z : { x // x ∈ P } → ↑(Icc (-2) 2)),
+    G z ∂MeasureTheory.Measure.pi fun x => QuadraticTwists.Arithmetic.Transfer.satoTate
+def QuadraticTwists.Arithmetic.Joint.Intervals.value : (J : ℕ → QuadraticTwists.Arithmetic.Instance) →
+  (P : Finset ℕ) → (a : ℝ) → (k : ℕ) → Fin (QuadraticTwists.Arithmetic.Sieve.box (J k) P a).J.F.d → ℝ :=
+fun J P a k => (QuadraticTwists.Arithmetic.Sieve.box (J k) P a).value
+lemma_16_1 : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ) {a : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            0 < a →
+              a < 1 / 3 →
+                Filter.Tendsto
+                    (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+                    Filter.atTop Filter.atTop →
+                  (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                    (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                      (∀ (k : ℕ),
+                          QuadraticTwists.Arithmetic.Sieve.forbidden (QuadraticTwists.Arithmetic.Joint.first (U k)) P =
+                            P) →
+                        (∀ (k : ℕ),
+                            QuadraticTwists.Arithmetic.Sieve.forbidden (QuadraticTwists.Arithmetic.Joint.second (U k))
+                                P =
+                              P) →
+                          (∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t) →
+                            ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan)
+                              (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                              Continuous G →
+                                (∀ (v : QuadraticTwists.Arithmetic.Transfer.Cube P), 0 ≤ G v) →
+                                  MethodOfMoments →
+                                    SixLimits
+                                      (QuadraticTwists.Arithmetic.Joint.ShortGaussian.Z
+                                        (QuadraticTwists.Arithmetic.Joint.left U) P (U 0).D₁)
+                                      (QuadraticTwists.Arithmetic.Joint.ShortGaussian.Z
+                                        (QuadraticTwists.Arithmetic.Joint.left U) P (U 0).D₂)
+                                      (density P hp D G (QuadraticTwists.Arithmetic.Joint.left U))
+                                      (value (QuadraticTwists.Arithmetic.Joint.left U) P a)
+                                      (value (QuadraticTwists.Arithmetic.Joint.right U) P a) (localMass P G)
+                                      ((1 + 1 / a) * localMass P G)
+'QuadraticTwists.Gaussian.normal_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Gaussian.OpenLaw.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Gaussian.OpenLaw.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.Intervals.lemma_16_1' depends on axioms: [propext, Classical.choice, Quot.sound]

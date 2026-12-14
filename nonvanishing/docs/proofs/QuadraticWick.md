@@ -34,7 +34,7 @@ $$
 
 No harmonic average occurs in this premise. The square argument below and in [SquareGaussian](SquareGaussian.md) controls the marked primes and sharp cutoff boundaries in the square sum, including its logarithmic term. The signed mixed sum uses [a separate comparison](CrossGaussian.md).
 
-The proved lemma `stable_sum` extends this premise to bounded varying coefficients on fixed finite support. The previously established degree-zero limits then give the conditional monomial limits. [QuadraticWindow](../../QuadraticTwists/QuadraticWindow.lean) uses a single square comparison for the corresponding square window. Both squares and the mixed comparison together give the continuous mixed moments and, by polarization with the moment criterion, bounded open rectangle limits for nonnegative continuous local tests. General intervals and comparison with the central logarithms remain outside this deduction.
+The proved lemma `stable_sum` extends this premise to bounded varying coefficients on fixed finite support. The previously established degree-zero limits then give the conditional monomial limits. [QuadraticWindow](../../QuadraticTwists/QuadraticWindow.lean) uses a single square comparison for the corresponding square window. Both squares and the mixed comparison together give the continuous mixed moments and, by polarization with the moment criterion, bounded open rectangle limits for nonnegative continuous local tests. [AllIntervals](AllIntervals.md) treats general intervals. Comparison with the central logarithms remains separate.
 
 ## Removing the local index
 

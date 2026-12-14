@@ -6,6 +6,7 @@ import QuadraticTwists.ActiveIntegral
 import QuadraticTwists.ActiveLocal
 import QuadraticTwists.ActiveScale
 import QuadraticTwists.Aggregate
+import QuadraticTwists.AllIntervals
 import QuadraticTwists.Amplitude
 import QuadraticTwists.AngleDecay
 import QuadraticTwists.Angular
@@ -112,6 +113,8 @@ import QuadraticTwists.Hilbert
 import QuadraticTwists.Hyperbola
 import QuadraticTwists.Interior
 import QuadraticTwists.InteriorTrace
+import QuadraticTwists.IntervalMoments
+import QuadraticTwists.IntervalTransfer
 import QuadraticTwists.Jets
 import QuadraticTwists.Kernel
 import QuadraticTwists.LargeDelta
@@ -186,6 +189,7 @@ import QuadraticTwists.MollifierNorm
 import QuadraticTwists.Moments
 import QuadraticTwists.Mono
 import QuadraticTwists.MovingCorrelations
+import QuadraticTwists.NormalInterval
 import QuadraticTwists.NormalizerGrowth
 import QuadraticTwists.ObservableBound
 import QuadraticTwists.OffSeries
