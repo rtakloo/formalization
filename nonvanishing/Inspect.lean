@@ -124,3 +124,51 @@ open QuadraticTwists QuadraticTwists.Arithmetic
 #print axioms StationaryPhase.equation_2_1
 #check @StationaryPhase.equation_2_4
 #print axioms StationaryPhase.equation_2_4
+
+-- Sections 3 and 7–9, proved finite estimates and actual trace bounds.
+#print TraceError.InRange
+#print TraceError.SquareConclusion
+#print TraceError.MixedConclusion
+#print SquareTrace.External
+#print MixedReduction.External
+#print Scaled.Factors
+#check @Lattice.lemma_3_1
+#check @Scaled.lemma_7_1
+#check @Scaled.reindex
+#check @Scaled.main_bound
+#check @DualFinal.square_main
+#check @DualFinal.mixed_main
+#check @TraceBounds.equation_2_1
+#check @TraceBounds.equation_2_2
+#check @TraceBounds.equation_2_3
+#check @TraceBounds.equation_2_4
+#check @TraceBounds.equation_2_4_square
+#print axioms Lattice.lemma_3_1
+#print axioms Scaled.lemma_7_1
+#print axioms TraceBounds.equation_2_1
+#print axioms TraceBounds.equation_2_4
+#print axioms TraceBounds.equation_2_4_square
+
+-- Sections 10–12. Distinguish the two thresholds.
+#print Transfer.Ramanujan
+#print Transfer.EichlerSelberg
+#print Transfer.SymmetricSquare
+#print Moments.Lower
+#check @Sieve.sharp_insertion
+#check @Sieve.harmonic_nonvanishing
+#check @Sieve.local_second
+#check @Sieve.polynomial_moments
+#check @Transfer.approximation
+#check @Sieve.clipped_moments
+#check @Sieve.harmonic_sharp
+#check @Sieve.sharp_density_from_formulas
+#check @Sieve.sharp_quarter
+#check @Sieve.both_nonzero
+#check @Sieve.density_of_harmonic_smoothing
+#check @Joint.pair_of_cross_estimates
+#print axioms Sieve.local_second
+#print axioms Sieve.sharp_density_from_formulas
+#print axioms Sieve.sharp_quarter
+#print axioms Sieve.both_nonzero
+#print axioms Sieve.density_of_harmonic_smoothing
+#print axioms Joint.pair_of_cross_estimates

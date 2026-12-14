@@ -23,6 +23,6 @@ The constant and starting weight may depend on the fixed parameters and precede 
 4. Set η = (1−δ−a)/2. `Cost.fit` absorbs M times the fixed index and local product into K^η, so qsm times the product of P is at most K^(1−η). Apply the first moment with exponent A+3a. The coefficient sum costs at most K^(3a). At s = 1 the exact squarefree identity supplies the unnormalized numerator 2H.
 5. `Sieve.linear` divides by the actual harmonic mass, which tends to one by the fixed Gram estimate. The mass is positive by the given positivity of the harmonic weights. The only analytic and arithmetic inputs of the unnormalized calculation are `FirstMoment.External` and the classical Hecke law `SecondStart.Hecke`.
 
-## What remains
+## Applications
 
-`Sieve.harmonic_nonzero` reduces the nonzero event in normalized harmonic measure to the quadratic discrepancy alone for every interior length, in addition to the external inputs. This is a reduction. The quadratic discrepancy includes the arithmetic second moment. To recover the size threshold one must also prove the smoothing estimates. Ordinary counting through the clipped square-index tests requires the arithmetic estimates for each fixed truncation. A possible route to the clipped linear estimate is uniform polynomial approximation on the local cube together with an untested second-moment bound and Cauchy–Schwarz. This passage has not been checked in Lean.
+[SharpLimits](../../QuadraticTwists/SharpLimits.lean) supplies the quadratic discrepancy required by `Sieve.harmonic_nonzero`. [SharpDensity](SharpDensity.md) now proves both centered estimates for the fixed clipped laws and transfers the density bound to ordinary counting. The stronger threshold still requires harmonic smoothing.

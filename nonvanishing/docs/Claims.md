@@ -8,20 +8,20 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
-| [Theorem 1.1](#item-1-1) | 2 | Conditional | Transfer.pair_density in BothMeasures proves the nonzero deduction in both measures. The two trace discrepancies per twist, mixed covariance and projection bounds are open. See Gaussian for the additional size conclusion. |
+| [Theorem 1.1](#item-1-1) | 2 | Conditional | Joint.pair_of_cross_estimates proves the nonzero deduction in both measures with the individual moment estimates supplied internally. The mixed covariance and projected estimates are open. See Gaussian for the additional size assertion. |
 | [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. Arithmetic input and the extension to all intervals and tests remain. |
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
-| [Theorem 1.4](#item-1-4) | 3 | Conditional | Transfer.density proves the deduction for both measures with the two discrepancies and smoothing supplied. The linear discrepancy is proved for normalized harmonic measure. The quadratic discrepancy, clipped tests and smoothing remain. |
-| [Corollary 1.5](#item-1-5) | 3 | Open | Finite local factors occur in Mollifier. The tested asymptotics and indicator approximation for local regions remain. |
-| [Theorem 2.1](#item-2-1) | 7 | Partial | FirstMoment.equation_2_2 and StationaryPhase.equation_2_3 prove the first moment and the following pointwise estimate. StationaryPhase.equation_2_1 still requires Reduction.Separated for the leading lattice sum. |
-| [Lemma 2.2](#item-2-2) | 8 | Conditional | StationaryPhase.equation_2_4 uses the proved mixed trace, diagonal and common-period saddle bounds. MixedReduction.Separated for the actual finite leading sum is open. |
-| [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.trilinear uses the general differencing and first derivative tests. See the lattice note for coordinates and both signs. |
+| [Theorem 1.4](#item-1-4) | 3 | Partial | [SharpDensity](proofs/SharpDensity.md) proves the density constant in both measures at the smaller threshold (log K)^(−3/2−ε), including 1/4 for subpower conductors. This covers the stated size bound for ε₀ > 1. For the full range, Sieve.density_of_harmonic_smoothing still needs the two smoothing estimates in harmonic probability. |
+| [Corollary 1.5](#item-1-5) | 3 | Partial | Sieve.local_second and Sieve.polynomial_limit cover fixed local Hecke tests in harmonic moments. Localization of the size event in local regions and the required indicator approximations remain. |
+| [Theorem 2.1](#item-2-1) | 7 | Relative | [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed. |
+| [Lemma 2.2](#item-2-2) | 8 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
+| [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
 | [Lemma 4.1](#item-4-1) | 10 | Open | The independent untwisted special-function proof of §4 is absent. |
 | [Lemma 6.1](#item-6-1) | 16 | Relative | StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md). |
-| [Lemma 7.1](#item-7-1) | 19 | Partial | Poisson.full_separation proves the finite tensor identity with CRT data. Gauss.data supplies the primitive record. The primary decomposition and matching of sign and gcd classes are open. |
+| [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
 | [Lemma 10.1](#item-10-1) | 28 | Open | The exceptional mass in Sieve.Smoothing.typical is an obligation. |
-| [Lemma 11.1](#item-11-1) | 30 | Conditional | Transfer.lemma11_1 needs the Euler expansion. An alternative finite-sum route proves event transfer from trace and norm limits. |
-| [Proposition 12.1](#item-12-1) | 33 | Conditional | Sieve.polynomial_limit proves the first moment for local Hecke expansions. Both scalar limits and the diagonal algebra are proved. The test identification, square and mixed trace calculations remain. |
+| [Lemma 11.1](#item-11-1) | 30 | Conditional | Transfer.lemma11_1 requires the Euler expansion. A separate finite square-index argument now transfers the sharp size and nonzero results to ordinary counting, under the stated trace and norm formulas. |
+| [Proposition 12.1](#item-12-1) | 33 | Partial | Sieve.polynomial_moments proves the linear and equal-twist limits for finite local Hecke expansions under subpower growth. Identification of the coefficient with the local integral and the mixed covariance remain. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
 | [Lemma 14.1](#item-14-1) | 35 | Partial | Projection computes the constant, Detection proves finite coefficient profiles and Projected constructs the statistics. ProjectedEstimates remains open. |
 | [Lemma 16.1](#item-16-1) | 40 | Partial | GaussTilt proves tilt and polynomial error deductions. The mixed arithmetic moment comparisons and model estimates are open. |
@@ -49,7 +49,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 ## Item 1.1
 
-Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** Transfer.pair_density in BothMeasures proves the nonzero deduction in both measures. The two trace discrepancies per twist, mixed covariance and projection bounds are open. See Gaussian for the additional size conclusion.
+Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** Joint.pair_of_cross_estimates proves the nonzero deduction in both measures with the individual moment estimates supplied internally. The mixed covariance and projected estimates are open. See Gaussian for the additional size assertion.
 
 ```tex
 \begin{theorem}\label{thm:pair}
@@ -98,7 +98,7 @@ holds in the full holomorphic plus space $M^+_{\ell+1/2}(4)$.
 
 ## Item 1.4
 
-Theorem 1.4, page 3, TeX lines 217–235. **Conditional.** Transfer.density proves the deduction for both measures with the two discrepancies and smoothing supplied. The linear discrepancy is proved for normalized harmonic measure. The quadratic discrepancy, clipped tests and smoothing remain.
+Theorem 1.4, page 3, TeX lines 217–235. **Partial.** [SharpDensity](proofs/SharpDensity.md) proves the density constant in both measures at the smaller threshold (log K)^(−3/2−ε), including 1/4 for subpower conductors. This covers the stated size bound for ε₀ > 1. For the full range, Sieve.density_of_harmonic_smoothing still needs the two smoothing estimates in harmonic probability.
 
 ```tex
 \begin{theorem}\label{thm:density}
@@ -124,7 +124,7 @@ limit at each fixed $\delta>0$ and then letting $\delta\downarrow0$.
 
 ## Item 1.5
 
-Corollary 1.5, page 3, TeX lines 244–257. **Open.** Finite local factors occur in Mollifier. The tested asymptotics and indicator approximation for local regions remain.
+Corollary 1.5, page 3, TeX lines 244–257. **Partial.** Sieve.local_second and Sieve.polynomial_limit cover fixed local Hecke tests in harmonic moments. Localization of the size event in local regions and the required indicator approximations remain.
 
 ```tex
 \begin{corollary}\label{cor:local}
@@ -145,7 +145,7 @@ least $\rho_\delta$ in each measure.
 
 ## Item 2.1
 
-Theorem 2.1, page 7, TeX lines 441–456. **Partial.** FirstMoment.equation_2_2 and StationaryPhase.equation_2_3 prove the first moment and the following pointwise estimate. StationaryPhase.equation_2_1 still requires Reduction.Separated for the leading lattice sum.
+Theorem 2.1, page 7, TeX lines 441–456. **Relative.** [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed.
 
 ```tex
 \begin{theorem}\label{thm:aggregate}
@@ -168,7 +168,7 @@ $qr\le K^{1-\eta}$ and every $A>0$, one also has
 
 ## Item 2.2
 
-Lemma 2.2, page 8, TeX lines 508–536. **Conditional.** StationaryPhase.equation_2_4 uses the proved mixed trace, diagonal and common-period saddle bounds. MixedReduction.Separated for the actual finite leading sum is open.
+Lemma 2.2, page 8, TeX lines 508–536. **Relative.** TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters.
 
 ```tex
 \begin{lemma}\label{lem:mixedA}
@@ -204,7 +204,7 @@ $\eta>0$ and all sufficiently large $K$.
 
 ## Item 3.1
 
-Lemma 3.1, page 8, TeX lines 559–581. **Relative.** Lattice.trilinear uses the general differencing and first derivative tests. See the lattice note for coordinates and both signs.
+Lemma 3.1, page 8, TeX lines 559–581. **Relative.** Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly.
 
 ```tex
 \begin{lemma}\label{lem:trilinear}
@@ -299,7 +299,7 @@ excludes all exterior factors, including $2\pi i^{-K}$.
 
 ## Item 7.1
 
-Lemma 7.1, page 19, TeX lines 1343–1361. **Partial.** Poisson.full_separation proves the finite tensor identity with CRT data. Gauss.data supplies the primitive record. The primary decomposition and matching of sign and gcd classes are open.
+Lemma 7.1, page 19, TeX lines 1343–1361. **Relative.** Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition.
 
 ```tex
 \begin{lemma}\label{lem:separation}
@@ -340,7 +340,7 @@ in the permitted twists,
 
 ## Item 11.1
 
-Lemma 11.1, page 30, TeX lines 2170–2176. **Conditional.** Transfer.lemma11_1 needs the Euler expansion. An alternative finite-sum route proves event transfer from trace and norm limits.
+Lemma 11.1, page 30, TeX lines 2170–2176. **Conditional.** Transfer.lemma11_1 requires the Euler expansion. A separate finite square-index argument now transfers the sharp size and nonzero results to ordinary counting, under the stated trace and norm formulas.
 
 ```tex
 \begin{lemma}\label{lem:Mlocalize}
@@ -354,7 +354,7 @@ For each fixed \(P\),
 
 ## Item 12.1
 
-Proposition 12.1, page 33, TeX lines 2340–2347. **Conditional.** Sieve.polynomial_limit proves the first moment for local Hecke expansions. Both scalar limits and the diagonal algebra are proved. The test identification, square and mixed trace calculations remain.
+Proposition 12.1, page 33, TeX lines 2340–2347. **Partial.** Sieve.polynomial_moments proves the linear and equal-twist limits for finite local Hecke expansions under subpower growth. Identification of the coefficient with the local integral and the mixed covariance remain.
 
 ```tex
 \begin{proposition}\label{prop:V}

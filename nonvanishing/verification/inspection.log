@@ -1251,3 +1251,438 @@ fun {Q} {D E} J L i j u v =>
           MixedTrace.Classification →
             (∀ (X Y : Twist), Y.q < X.q → MixedReduction.Separated X Y (ε / 2)) → TraceError.MixedConclusion P.D₁ P.D₂ ε
 'QuadraticTwists.Arithmetic.StationaryPhase.equation_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QuadraticTwists.Arithmetic.TraceError.InRange : Instance → ℝ → ℝ → Prop :=
+fun J η R =>
+  sign J.F J.D = 1 ∧ 1 ≤ R ∧ ↑J.D.q ^ 2 * R ≤ Sieve.K J ^ (1 - η) ∧ ↑J.D.q ^ (4 / 3) * R ≤ Sieve.K J ^ (2 / 3)
+def QuadraticTwists.Arithmetic.TraceError.SquareConclusion : ℝ → ℝ → Prop :=
+fun η ε =>
+  ∃ C K₀,
+    0 < C ∧
+      ∀ (J : Instance),
+        K₀ ≤ Sieve.K J →
+          ∀ (R : ℝ),
+            TraceError.InRange J η R →
+              Aggregate.weighted R (TraceError.squareError J) ≤ C * Sieve.K J ^ (-(1 / 3) + ε) * ↑J.D.q ^ (2 / 3) * √R
+def QuadraticTwists.Arithmetic.TraceError.MixedConclusion : Twist → Twist → ℝ → Prop :=
+fun X Y ε =>
+  ∃ C K₀,
+    0 < C ∧
+      ∀ (P : Pair),
+        P.D₁ = X →
+          P.D₂ = Y →
+            K₀ ≤ Sieve.K (TraceError.left P) →
+              ∀ (R : ℝ),
+                1 ≤ R →
+                  R ≤ TraceError.period P ^ (-(4 / 3)) * Sieve.K (TraceError.left P) ^ (2 / 3) →
+                    Aggregate.weighted R (TraceError.mixedError P) ≤
+                      C * Sieve.K (TraceError.left P) ^ (-(1 / 3) + ε) * √R
+structure QuadraticTwists.Arithmetic.SquareTrace.External : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.SquareTrace.External.first : FirstMoment.External
+  QuadraticTwists.Arithmetic.SquareTrace.External.hecke : SecondStart.Hecke
+  QuadraticTwists.Arithmetic.SquareTrace.External.bessel : Complement.DLMF
+  QuadraticTwists.Arithmetic.SquareTrace.External.poisson : DoublePoisson.Formula
+  QuadraticTwists.Arithmetic.SquareTrace.External.progression : EulerZero.EulerMaclaurin
+  QuadraticTwists.Arithmetic.SquareTrace.External.mellin : DiagonalMellin.Inputs
+constructor:
+  QuadraticTwists.Arithmetic.SquareTrace.External.mk (first : FirstMoment.External) (hecke : SecondStart.Hecke)
+    (bessel : Complement.DLMF) (poisson : DoublePoisson.Formula) (progression : EulerZero.EulerMaclaurin)
+    (mellin : DiagonalMellin.Inputs) : SquareTrace.External
+structure QuadraticTwists.Arithmetic.MixedReduction.External : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.MixedReduction.External.first : FirstMoment.External
+  QuadraticTwists.Arithmetic.MixedReduction.External.hecke : SecondStart.Hecke
+  QuadraticTwists.Arithmetic.MixedReduction.External.poisson : DoublePoisson.Formula
+constructor:
+  QuadraticTwists.Arithmetic.MixedReduction.External.mk (first : FirstMoment.External) (hecke : SecondStart.Hecke)
+    (poisson : DoublePoisson.Formula) : MixedReduction.External
+def QuadraticTwists.Scaled.Factors : {Q : ℕ} →
+  {D E : Poisson.Primitive} → Poisson.Period Q D → Poisson.Period Q E → ℝ → Prop :=
+fun {Q} {D E} i j B =>
+  ∀ g ∈ Q.divisors,
+    ∀ (s : Bool),
+      ∃ n w G,
+        Separation.Split n G ∧
+          ‖w‖ * ↑n ≤ B * ↑g ∧
+            ∀ (N : ℕ),
+              ∀ r ∈ MobiusBox.domain (Q / g) N,
+                MobiusBox.free (Q / g) r →
+                  MobiusBox.primitive r →
+                    ↑(g * r.2.1.1) * ↑Q * SaddleSum.coefficient i j r.2.2 (Scaled.triple g s r) = w * G r.1 r.2.1 r.2.2
+Lattice.lemma_3_1 : ∃ B,
+  0 < B ∧
+    ∀ {Q : ℤ} {K U V : ℝ},
+      1 ≤ ↑Q →
+        2 ≤ K →
+          1 ≤ U →
+            U ≤ V →
+              V ≤ K ^ (2 / 3) * ↑Q ^ (1 / 3) →
+                ∃ s,
+                  (∀ (p : Lattice.Pt), p ∈ s ↔ Lattice.InBox Q U V p) ∧
+                    ∀ {a b l : ℤ → ℂ},
+                      Lattice.bounded a →
+                        Lattice.bounded b →
+                          Lattice.bounded l →
+                            ∀ (M : ℝ),
+                              M = K ∨ M = 2 - K →
+                                ‖Lattice.S s Q M a b l‖ ≤
+                                    B * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (3 / 4) * √(Real.log (2 * U)) ∧
+                                  ‖Lattice.W s Q M a b l‖ ≤
+                                    B * K ^ (1 / 6) * ↑Q ^ (-(2 / 3)) * (U * V) ^ (1 / 2) * √(Real.log (2 * U))
+Scaled.lemma_7_1 : ∀ (D : Twist) {g : ℕ} [inst : NeZero g],
+  g ∈ D.q.divisors →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ n G,
+          Separation.Split n G ∧
+            ↑n ≤ 4096 * 4 ^ ⌈4 ^ ε⁻¹⌉₊ * ↑g * ↑D.q ^ ε ∧
+              ∀ (A B : ℤ) (C : ℕ) [inst_1 : NeZero C] (L v : ℤ),
+                IsCoprime ↑C ↑(D.q / g) →
+                  IsCoprime B ↑C →
+                    A * B + ↑C * L = ↑(D.q / g) ^ 2 * v →
+                      ↑(g * C) * ↑D.q *
+                          Poisson.P (g * C) (Poisson.individual (Gauss.data D)) (Poisson.individual (Gauss.data D)) v
+                            (↑g * A) (↑g * B) =
+                        G (A, B) (C, L) v
+@Scaled.reindex : ∀ {Q : ℕ} {D E : Poisson.Primitive} (i : Poisson.Period Q D) (j : Poisson.Period Q E) (N : ℕ)
+  (F : ℕ → SaddleSum.Triple → ℂ),
+  ∑ v ∈ Finset.Icc 1 N, ∑ t ∈ SaddleSum.candidates (Q ^ 2 * v), SaddleSum.coefficient i j v t * F v t =
+    ∑ g ∈ Q.divisors,
+      ∑ s,
+        ∑ r ∈ MobiusBox.domain (Q / g) N,
+          if MobiusBox.free (Q / g) r ∧ MobiusBox.primitive r then
+            SaddleSum.coefficient i j r.2.2 (Scaled.triple g s r) * F r.2.2 (Scaled.triple g s r)
+          else 0
+@Scaled.main_bound : ∀ {C A ε : ℝ},
+  1 ≤ C →
+    0 ≤ A →
+      0 < ε →
+        Lattice.Differencing →
+          Lattice.FirstDerivative C →
+            MellinBounds.Inputs →
+              Cost.DivisorBound →
+                ∃ W K₀,
+                  0 ≤ W ∧
+                    ∀ (J L : Instance),
+                      Sieve.K J = Sieve.K L →
+                        K₀ ≤ Sieve.K J →
+                          ∀ {q : ℕ} (a : Poisson.Period q (Gauss.data J.D)) (b : Poisson.Period q (Gauss.data L.D))
+                            (R : ℝ),
+                            1 ≤ R →
+                              ↑q ^ (4 / 3) * R ≤ Sieve.K J ^ (2 / 3) →
+                                ↑q ^ 2 * R ≤ Sieve.K J →
+                                  ∀ (B : ℝ),
+                                    0 ≤ B →
+                                      B ≤ A * Sieve.K J ^ (ε / 2) →
+                                        Scaled.Factors a b B →
+                                          ∀ (β : ℕ → ℝ),
+                                            (∀ (r : ℕ), |β r| ≤ 1) →
+                                              |Hyperbola.pairSum R β
+                                                    (Hyperbola.entry J (SaddleSum.main J L (Sieve.K J) a b))| ≤
+                                                W * Sieve.K J ^ (-(1 / 3) + ε) * ↑q ^ (2 / 3) * √R
+@DualFinal.square_main : ∀ {η ε : ℝ}, 0 < η → 0 < ε → MellinBounds.Inputs → DualFinal.SquareMain η ε
+@DualFinal.mixed_main : ∀ {ε : ℝ} (X Y : Twist), 0 < ε → MellinBounds.Inputs → DualFinal.MixedMain X Y ε
+@TraceBounds.equation_2_1 : ∀ {η ε : ℝ},
+  0 < η → 0 < ε → SquareTrace.External → Active.Fourier → TraceError.SquareConclusion η ε
+@TraceBounds.equation_2_2 : ∀ {η A : ℝ},
+  0 < η →
+    0 < A →
+      FirstMoment.External →
+        ∃ C K₀,
+          0 < C ∧
+            ∀ (J : Instance),
+              K₀ ≤ Sieve.K J →
+                sign J.F J.D = 1 →
+                  ∀ (r : ℕ),
+                    1 ≤ r →
+                      ↑J.D.q * ↑r ≤ Sieve.K J ^ (1 - η) →
+                        ‖∑ i, ↑(TraceError.weight J.F i) * ↑(Sieve.eigen J.F i r) * J.X.central i -
+                              2 * J.D.value r / ↑√↑r‖ ≤
+                          C * Sieve.K J ^ (-A)
+@TraceBounds.equation_2_3 : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      SquareTrace.External →
+        Active.Fourier →
+          ∃ C K₀,
+            0 < C ∧
+              ∀ (J : Instance),
+                K₀ ≤ Sieve.K J →
+                  sign J.F J.D = 1 →
+                    ∀ (r : ℕ),
+                      0 < r →
+                        ↑J.D.q ^ 2 * ↑r ≤ Sieve.K J ^ (1 - η) →
+                          |TraceError.squareError J r| ≤ C * Sieve.K J ^ (-(1 / 2) + ε) * ↑J.D.q * √↑r
+@TraceBounds.equation_2_4 : ∀ {ε : ℝ} (P : Pair),
+  0 < ε → MixedReduction.External → Active.Fourier → TraceError.MixedConclusion P.D₁ P.D₂ ε
+@TraceBounds.equation_2_4_square : ∀ {ε : ℝ} (D : Twist),
+  0 < ε →
+    SquareTrace.External →
+      Active.Fourier →
+        ∃ C K₀,
+          0 < C ∧
+            ∀ (J : Instance),
+              J.D = D →
+                K₀ ≤ Sieve.K J →
+                  sign J.F J.D = 1 →
+                    ∀ (Q R : ℝ),
+                      ↑D.q ≤ Q →
+                        1 ≤ R →
+                          R ≤ Q ^ (-(4 / 3)) * Sieve.K J ^ (2 / 3) →
+                            Aggregate.weighted R (TraceError.squareError J) ≤ C * Sieve.K J ^ (-(1 / 3) + ε) * √R
+'QuadraticTwists.Lattice.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Scaled.lemma_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.TraceBounds.equation_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.TraceBounds.equation_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.TraceBounds.equation_2_4_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QuadraticTwists.Arithmetic.Transfer.Ramanujan : Prop :=
+∀ (F : Population) (i : Fin F.d) (p : ℕ), Nat.Prime p → |Sieve.eigen F i p| ≤ 2
+def QuadraticTwists.Arithmetic.Transfer.EichlerSelberg : (ℕ → Population) → (ℤ → ℝ) → Prop :=
+fun X H =>
+  ∀ (m : ℕ),
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      2 * ∑ i, Transfer.index (X k) m i + ∑ d ∈ Transfer.divisorSum m, Transfer.ratio (X k) m d =
+        Transfer.height (X k) / 6 * Transfer.u m -
+            ∑ t ∈ Transfer.inside m, Transfer.elliptic H m t * Real.sin (Transfer.height (X k) * Transfer.angle m t) +
+          ∑ d ∈ Transfer.divisorSum m, Transfer.signDiv m d * Transfer.ratio (X k) m d
+structure QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (X : ℕ → Population) (L : (k : ℕ) → Fin (X k).d → ℝ) :
+  Prop
+number of parameters: 2
+fields:
+  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare.norm : ∀ (k : ℕ) (i : Fin (X k).d),
+      TraceError.weight (X k) i * L k i = Transfer.c (X k) * Transfer.Z
+  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare.moment : Filter.Tendsto
+      (fun k => TraceError.mean (X k) fun i => L k i ^ 2) Filter.atTop (nhds (Transfer.Z ^ 3))
+constructor:
+  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare.mk {X : ℕ → Population} {L : (k : ℕ) → Fin (X k).d → ℝ}
+    (norm : ∀ (k : ℕ) (i : Fin (X k).d), TraceError.weight (X k) i * L k i = Transfer.c (X k) * Transfer.Z)
+    (moment : Filter.Tendsto (fun k => TraceError.mean (X k) fun i => L k i ^ 2) Filter.atTop (nhds (Transfer.Z ^ 3))) :
+    Transfer.SymmetricSquare X L
+def QuadraticTwists.Moments.Lower : (ℕ → ℝ) → ℝ → Prop :=
+fun f r => ∀ p < r, ∀ᶠ (k : ℕ) in Filter.atTop, p < f k
+Sieve.sharp_insertion : ∀ (J : ℕ → Instance) {δ M a : ℝ} (P : Finset ℕ),
+  SquareTrace.External →
+    Active.Fourier →
+      0 ≤ δ →
+        0 < M →
+          0 < a →
+            a < (1 - 2 * δ) / 3 →
+              Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                    ∀ {L : ℝ},
+                      1 ≤ L →
+                        ∀ (S : ℕ → Finset ℕ) (γ : ℕ → ℕ → ℝ),
+                          (∃ G, 0 < G ∧ ∀ᶠ (k : ℕ) in Filter.atTop, ∑ s ∈ S k, |γ k s| * √↑s ≤ G) →
+                            Filter.Tendsto
+                              (fun k =>
+                                let x := Sieve.sharpSeq (Sieve.box (J k) P a);
+                                Cost.rawCorrection (S k) (γ k) x x (J k) L a)
+                              Filter.atTop (nhds 0)
+Sieve.harmonic_nonvanishing : ∀ (J : ℕ → Instance) {δ M : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        ∀ (hω : ∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i),
+          0 ≤ δ →
+            δ < 1 / 2 →
+              0 < M →
+                Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                      (1 - 2 * δ) / (4 + δ) ≤
+                        Filter.liminf (fun k => (Transfer.tilted (J k).F 1 ⋯).mass {i | (J k).X.central i ≠ 0})
+                          Filter.atTop
+Sieve.local_second : ∀ (J : ℕ → Instance) (P : Finset ℕ) {δ M a : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        (∀ p ∈ P, Nat.Prime p) →
+          0 ≤ δ →
+            0 < M →
+              0 < a →
+                a < (1 - 2 * δ) / 3 →
+                  Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                        ∀ (r : ℕ),
+                          Sieve.LocalIndex P r →
+                            Filter.Tendsto
+                              (fun k =>
+                                let B := Sieve.box (J k) P a;
+                                (TraceError.mean (J k).F fun i => Sieve.eigen (J k).F i r * B.value i ^ 2) -
+                                  if r = 1 then B.sizeRatio * (B.C / Real.log (Sieve.K (J k))) + B.logRatio else 0)
+                              Filter.atTop (nhds 0)
+Sieve.polynomial_moments : ∀ (J : ℕ → Instance) {a : ℝ} (P : Finset ℕ),
+  (∀ p ∈ P, Nat.Prime p) →
+    ∀ (S : Finset ℕ),
+      (∀ s ∈ S, Sieve.LocalIndex P s) →
+        ∀ (c : ℕ → ℝ),
+          Sieve.PrimeEstimates →
+            SquareTrace.External →
+              Active.Fourier →
+                0 < a →
+                  a < 1 / 3 →
+                    Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                        Filter.Tendsto (fun k => Real.log ↑(J k).D.q / Real.log (Sieve.K (J k))) Filter.atTop (nhds 0) →
+                          let f := fun k i => ∑ s ∈ S, c s * Sieve.eigen (J k).F i s;
+                          let m := if 1 ∈ S then c 1 else 0;
+                          Filter.Tendsto
+                              (fun k => TraceError.mean (J k).F fun i => f k i * (Sieve.box (J k) P a).value i)
+                              Filter.atTop (nhds m) ∧
+                            Filter.Tendsto
+                              (fun k => TraceError.mean (J k).F fun i => f k i * (Sieve.box (J k) P a).value i ^ 2)
+                              Filter.atTop (nhds (m * (1 + 1 / a)))
+Transfer.approximation : SecondStart.Hecke →
+  Transfer.Ramanujan →
+    ∀ (N : ℕ) {ε : ℝ},
+      0 < ε →
+        ∃ S c,
+          (∀ s ∈ S, Sieve.LocalIndex (Transfer.places N) s) ∧
+            ∀ (F : Population) (i : Fin F.d), |max (Transfer.observable F N i) 0 - ∑ s ∈ S, c s * Sieve.eigen F i s| ≤ ε
+Sieve.clipped_moments : ∀ (J : ℕ → Instance) {a δ M : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        ∀ (T : Transfer.Inputs fun k => (J k).F),
+          Transfer.Ramanujan →
+            ∀ {N : ℕ},
+              0 < N →
+                0 ≤ δ →
+                  0 < M →
+                    0 < a →
+                      a < (1 - 2 * δ) / 3 →
+                        Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                          (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                              Sieve.Remainder J (fun k => Transfer.tilted (J k).F N ⋯) (Transfer.places N) a
+Sieve.harmonic_sharp : ∀ (J : ℕ → Instance) {δ M ε : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        ∀ (hω : ∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i),
+          0 ≤ δ →
+            δ < 1 / 2 →
+              0 < M →
+                0 < ε →
+                  Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                        (1 - 2 * δ) / (4 + δ) ≤
+                          Filter.liminf
+                            (fun k =>
+                              (Transfer.tilted (J k).F 1 ⋯).mass
+                                (Transfer.thresholdSet (J k) (Real.log (Sieve.K (J k)) ^ (-(3 / 2) - ε))))
+                            Filter.atTop
+Sieve.sharp_density_from_formulas : ∀ (J : ℕ → Instance) {δ M ε : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        Transfer.Ramanujan →
+          (∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i) →
+            ∀ {L : (k : ℕ) → Fin (J k).F.d → ℝ} {A : ℤ → ℝ},
+              Transfer.EichlerSelberg (fun k => (J k).F) A →
+                Transfer.SymmetricSquare (fun k => (J k).F) L →
+                  0 ≤ δ →
+                    δ < 1 / 2 →
+                      0 < M →
+                        0 < ε →
+                          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                            (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                              (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                                Moments.Lower
+                                  (fun k =>
+                                    let s := Transfer.thresholdSet (J k) (Real.log (Sieve.K (J k)) ^ (-(3 / 2) - ε));
+                                    min (↑s.card / ↑(J k).F.d) (∑ i ∈ s, TraceError.weight (J k).F i))
+                                  ((1 - 2 * δ) / (4 + δ))
+Sieve.sharp_quarter : ∀ (J : ℕ → Instance) {ε : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        (Transfer.Inputs fun k => (J k).F) →
+          Transfer.Ramanujan →
+            0 < ε →
+              Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                  Filter.Tendsto (fun k => Real.log ↑(J k).D.q / Real.log (Sieve.K (J k))) Filter.atTop (nhds 0) →
+                    Moments.Lower
+                      (fun k =>
+                        let s := Transfer.thresholdSet (J k) (Real.log (Sieve.K (J k)) ^ (-(3 / 2) - ε));
+                        min (↑s.card / ↑(J k).F.d) (∑ i ∈ s, TraceError.weight (J k).F i))
+                      (1 / 4)
+Sieve.both_nonzero : ∀ (J : ℕ → Instance) {δ M : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        (Transfer.Inputs fun k => (J k).F) →
+          Transfer.Ramanujan →
+            0 ≤ δ →
+              δ < 1 / 2 →
+                0 < M →
+                  Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                        Moments.Lower
+                          (fun k =>
+                            let s := {i | (J k).X.central i ≠ 0};
+                            min (↑s.card / ↑(J k).F.d) (∑ i ∈ s, TraceError.weight (J k).F i))
+                          ((1 - 2 * δ) / (4 + δ))
+Sieve.density_of_harmonic_smoothing : ∀ (J : ℕ → Instance) {δ M ε : ℝ},
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        ∀ (T : Transfer.Inputs fun k => (J k).F),
+          Transfer.Ramanujan →
+            0 ≤ δ →
+              δ < 1 / 2 →
+                0 < M →
+                  0 < ε →
+                    Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                        (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                          (∀ (N : ℕ),
+                              0 < N →
+                                ∀ (a : ℝ),
+                                  0 < a →
+                                    a < (1 - 2 * δ) / 3 →
+                                      Sieve.Smoothing J (fun k => Transfer.tilted (J k).F 1 ⋯) (Transfer.places N) a
+                                        fun k => Real.log (Sieve.K (J k)) ^ (-(1 / 2) - ε)) →
+                            Moments.Lower
+                              (fun k =>
+                                let s := Transfer.thresholdSet (J k) (Real.log (Sieve.K (J k)) ^ (-(1 / 2) - ε));
+                                min (↑s.card / ↑(J k).F.d) (∑ i ∈ s, TraceError.weight (J k).F i))
+                              ((1 - 2 * δ) / (4 + δ))
+Joint.pair_of_cross_estimates : ∀ (R : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        ∀ (T : Transfer.Inputs fun k => (R k).F),
+          Transfer.Ramanujan →
+            Filter.Tendsto (fun k => Sieve.K (Joint.left R k)) Filter.atTop Filter.atTop →
+              Filter.Tendsto (fun k => Real.log ↑(R k).D₁.q / Real.log (Sieve.K (Joint.left R k))) Filter.atTop
+                  (nhds 0) →
+                Filter.Tendsto (fun k => Real.log ↑(R k).D₂.q / Real.log (Sieve.K (Joint.right R k))) Filter.atTop
+                    (nhds 0) →
+                  (∀ (j : ℕ),
+                      0 < j →
+                        let μ := fun k => Transfer.tilted (R k).F j ⋯;
+                        Joint.Cov R μ (Joint.LeftV R (Transfer.places j)) (Joint.RightV R (Transfer.places j)) 1 ∧
+                          Joint.ProjectedEstimates R μ (Transfer.places j)) →
+                    Moments.Lower
+                      (fun k =>
+                        min (↑(R k).simultaneous.card / ↑(R k).F.d)
+                          (∑ i ∈ (R k).simultaneous, TraceError.weight (R k).F i))
+                      (1 / 10 ^ 16)
+'QuadraticTwists.Arithmetic.Sieve.local_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.sharp_density_from_formulas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.sharp_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.both_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.density_of_harmonic_smoothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.pair_of_cross_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]

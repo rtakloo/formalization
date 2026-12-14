@@ -10,4 +10,4 @@ The constants $B,H$ and starting weight are still fixed before the varying insta
 - [Reduction.equation_2_1_of_expansion](../../QuadraticTwists/Reduction.lean) also uses the uniform finite leading-sum decomposition.
 - [MixedReduction.equation_2_4_of_expansion](../../QuadraticTwists/MixedReduction.lean) uses the corresponding fixed-pair assumptions for the larger conductor first. `both_orders_of_expansion` applies the classification and exchange argument.
 
-These intermediate deductions are conditional. [StationaryPhase](StationaryPhase.md) supplies both expansion hypotheses, leaving only the leading lattice sum in the two aggregate applications. Their conclusion, the exponent of each error, and the quantification of the arithmetic parameters agree with the original full-integral versions.
+These intermediate deductions are conditional. [StationaryPhase](StationaryPhase.md) supplies both expansion hypotheses, and [TraceBounds](TraceBounds.md) estimates the leading sums directly. Their conclusion, the exponent of each error, and the quantification of the arithmetic parameters agree with the original full-integral versions.

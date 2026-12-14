@@ -16,4 +16,4 @@ The estimates hold for 2 ≤ K, 0 < R, 1 ≤ q ≤ l, l^(4/3) R ≤ K^(2/3), l²
 
     boxCount(K) T² 240 C K^(1/6) √(log(2K)) l^(2/3) √R Z² / g,
 
-where Z = ∑_{n≥1} n^(−3/2) and C is the first derivative constant. This excludes the global exterior factor, phase, scalar coefficients of the tensor decomposition and Mellin integration. The identity and bound begin with the positive scaled tuples. The correspondence of all original sign and conductor classes with these tuples, their actual separated coefficients and the remaining integrals must still be supplied in the trace application.
+where Z = ∑_{n≥1} n^(−3/2) and C is the first derivative constant. This excludes the global exterior factor, phase, scalar coefficients of the tensor decomposition and Mellin integration. The identity and bound begin with the positive scaled tuples. [ScaledIndex](ScaledIndex.md), [ScaledCoeff](ScaledCoeff.md) and [ScaledAtom](ScaledAtom.md) supply the original signs, divisor classes, actual tensors and normalization in the [trace application](TraceBounds.md).

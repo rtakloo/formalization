@@ -31,4 +31,4 @@ Here $\sigma$ is the sign of a and $F=\arctan\sqrt{ab/(Z-ab)}$. `Window.full` is
 
 ## Consequences and limits
 
-`StationaryPhase.equation_2_3` proves $|E_q(r)|\le C K^{-1/2+\varepsilon}q\sqrt r$ for positive sign and $q^2r\le K^{1-\eta}$. This uses the actual harmonic moment and the main term of §2. A direct summation gives a cost proportional to R. The stronger square-root dependence in (2.1) still needs cancellation in the signed leading sum. `StationaryPhase.equation_2_1` and `equation_2_4` make the remaining square and mixed separation hypotheses explicit. The different-period calculation with $Z=q_1q_2v$ in §20 is a separate problem.
+`StationaryPhase.equation_2_3` proves $|E_q(r)|\le C K^{-1/2+\varepsilon}q\sqrt r$ for positive sign and $q^2r\le K^{1-\eta}$. This uses the actual harmonic moment and the main term of §2. A direct summation gives a cost proportional to R. The stronger square-root dependence in (2.1) uses cancellation in the signed leading sum. [TraceBounds](TraceBounds.md) proves (2.1) and (2.4) without the additional hypotheses of the older packet reductions. The different-period calculation of §20 is a separate problem.
