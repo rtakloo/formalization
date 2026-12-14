@@ -805,3 +805,89 @@ Build completed successfully.
 5940 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+369 modules, 3425 public theorem declarations
+✔ [3129/3201] Built QuadraticTwists.SharpSizeLaw
+✔ [3130/3201] Built QuadraticTwists.MovingComparison
+✔ [3131/3201] Built QuadraticTwists.SemiPowers
+✔ [3132/3201] Built QuadraticTwists.CombinedDetector
+✔ [3133/3201] Built QuadraticTwists.LinearGaussian
+✔ [3134/3201] Built QuadraticTwists.LinearWick
+✔ [3135/3201] Built QuadraticTwists.SignedWindow
+✔ [3136/3201] Built QuadraticTwists.WalkTrace
+✔ [3137/3201] Built QuadraticTwists.WalkRegroup
+✔ [3138/3201] Built QuadraticTwists.QuadraticWick
+✔ [3139/3201] Built QuadraticTwists.QuadraticWindow
+✔ [3140/3201] Built QuadraticTwists.SquareShift
+✔ [3141/3201] Built QuadraticTwists.SlopeTensor
+✔ [3142/3201] Built QuadraticTwists.SlopeMass
+✔ [3143/3201] Built QuadraticTwists.SlopeRows
+✔ [3144/3201] Built QuadraticTwists.SlopeWalk
+✔ [3145/3201] Built QuadraticTwists.SlopeDecay
+✔ [3146/3201] Built QuadraticTwists.WickCancel
+✔ [3147/3201] Built QuadraticTwists.WickBoundary
+✔ [3148/3201] Built QuadraticTwists.WickModel
+✔ [3149/3201] Built QuadraticTwists.WickTransfer
+✔ [3150/3201] Built QuadraticTwists.WickScale
+✔ [3151/3201] Built QuadraticTwists.WickConstant
+✔ [3152/3201] Built QuadraticTwists.LogRows
+✔ [3153/3201] Built QuadraticTwists.LogBand
+✔ [3154/3201] Built QuadraticTwists.LogMass
+✔ [3155/3201] Built QuadraticTwists.LogWalk
+✔ [3156/3201] Built QuadraticTwists.LogScale
+✔ [3157/3201] Built QuadraticTwists.LogLimit
+✔ [3158/3201] Built QuadraticTwists.SquareGaussian
+✔ [3159/3201] Built QuadraticTwists.CrossTensor
+✔ [3160/3201] Built QuadraticTwists.CrossCancel
+✔ [3161/3201] Built QuadraticTwists.CrossOmit
+✔ [3162/3201] Built QuadraticTwists.CrossPlane
+✔ [3163/3201] Built QuadraticTwists.CrossUniform
+✔ [3164/3201] Built QuadraticTwists.CrossRows
+✔ [3165/3201] Built QuadraticTwists.CrossEstimate
+✔ [3166/3201] Built QuadraticTwists.CrossWalk
+✔ [3167/3201] Built QuadraticTwists.CrossScale
+✔ [3168/3201] Built QuadraticTwists.CrossGaussian
+✔ [3169/3201] Built QuadraticTwists.NormalInterval
+✔ [3170/3201] Built QuadraticTwists.IntervalTransfer
+✔ [3171/3201] Built QuadraticTwists.IntervalMoments
+✔ [3172/3201] Built QuadraticTwists.AllIntervals
+✔ [3173/3201] Built QuadraticTwists.WindowLaw
+✔ [3174/3201] Built QuadraticTwists.WindowProjection
+✔ [3175/3201] Built QuadraticTwists.ConditionalWindow
+✔ [3176/3201] Built QuadraticTwists.DetectorWalk
+✔ [3177/3201] Built QuadraticTwists.DetectorSmall
+✔ [3178/3201] Built QuadraticTwists.EvenTrace
+✔ [3179/3201] Built QuadraticTwists.DetectorGaussian
+✔ [3180/3201] Built QuadraticTwists.DetectorFive
+✔ [3181/3201] Built QuadraticTwists.EvenWick
+✔ [3182/3201] Built QuadraticTwists.PureWindow
+✔ [3183/3201] Built QuadraticTwists.MarkedDetector
+✔ [3184/3201] Built QuadraticTwists.PrimeMajorant
+✔ [3185/3201] Built QuadraticTwists.DetectorRadius
+✔ [3186/3201] Built QuadraticTwists.SemiMajorant
+✔ [3187/3201] Built QuadraticTwists.DetectorPrincipal
+✔ [3188/3201] Built QuadraticTwists.DetectorSum
+✔ [3189/3201] Built QuadraticTwists.DetectorShift
+✔ [3190/3201] Built QuadraticTwists.CorrelationWick
+✔ [3191/3201] Built QuadraticTwists.CorrelationWindow
+✔ [3192/3201] Built QuadraticTwists.ConditionalProjection
+✔ [3193/3201] Built QuadraticTwists.JointCutoff
+✔ [3194/3201] Built QuadraticTwists.LogTransfer
+✔ [3195/3201] Built QuadraticTwists.LogWindow
+✔ [3196/3201] Built QuadraticTwists.CentralRays
+✔ [3197/3201] Built QuadraticTwists.CentralWindows
+✔ [3198/3201] Built QuadraticTwists.WindowSurplus
+✔ [3199/3201] Built QuadraticTwists.CountingWindows
+✔ [3200/3201] Built QuadraticTwists
+Build completed successfully.
+3425 indexed public theorems present in the kernel environment.
+5975 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.
+373 modules, 3437 public theorem declarations
+✔ [3203/3205] Built QuadraticTwists.TailLaw
+✔ [3204/3205] Built QuadraticTwists
+Build completed successfully.
+3437 indexed public theorems present in the kernel environment.
+5994 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

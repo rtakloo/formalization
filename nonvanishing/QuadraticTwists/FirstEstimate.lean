@@ -51,19 +51,18 @@ theorem prime_cost (E : PrimeEstimates) :
   have hr : 0 ≤ root k := rpow_nonneg hb _
   constructor <;> linarith
 
-theorem first_error (H : FirstMoment.External) (hh : SecondStart.Hecke) (D : Ramanujan)
+theorem first_error_range (H : FirstMoment.External) (hh : SecondStart.Hecke) (D : Ramanujan)
     (ha : 0 < a) (ha' : a < 1/3) (hw : Tendsto (fun k => K (J k)) atTop atTop)
-    (hd : ∀ k, (J k).D = (J 0).D) (hs : ∀ᶠ k in atTop, sign (J k).F (J k).D = 1) :
+    (hq : ∀ᶠ k in atTop, ((J k).D.q:ℝ) ≤ K (J k) ^ (1/2:ℝ)) (hs : ∀ᶠ k in atTop, sign (J k).F (J k).D = 1) :
     ∀ᶠ k in atTop, let I := J k
       let S := small (box I P a) (Y (K I))
       |mean I.F (fun i => Gaussian.F (degree (K I)) (-sumAt I P a i) * central I i) -
         2 * ∫ x, Gaussian.F (degree (K I)) (-short I.D S x) * tiltLaw I.D S x ∂baseLaw S| ≤ 1/K I := by
-  obtain ⟨C,K₀,hc,h⟩ := FirstMoment.uniform (by norm_num : (0:ℝ)<1/2)
+  obtain ⟨C,K₀,hc,h⟩ := FirstMoment.uniform (by norm_num : (0:ℝ)<1/4)
     (by norm_num : (0:ℝ)<5) H
   filter_upwards [hw.eventually (eventually_ge_atTop C),hw.eventually (eventually_ge_atTop K₀),
     hw.eventually (lengths ha ha'),hw.eventually degree_margin,hs,
-    ((tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/4)).comp hw).eventually
-      (eventually_ge_atTop ((J 0).D.q:ℝ))] with k hk hk' hl hm hsig hq
+    hq] with k hk hk' hl hm hsig hq
   intro I S
   have hy := hl.2.2.1
   have hj := (degree_bounds (K I) hl.2.1).1
@@ -76,11 +75,22 @@ theorem first_error (H : FirstMoment.External) (hh : SecondStart.Hecke) (D : Ram
     (Compare.count _ (by linarith)) hj hm (by positivity : 0 ≤ C * K I ^ (-(5:ℝ))) ?_)
     (saving hK hc.le hk hm)
   intro r hr hR
-  have hq' : (I.D.q:ℝ) ≤ K I ^ (1/4:ℝ) := by
-    unfold I; rw [hd]; exact hq
-  have he : (I.D.q:ℝ)*r ≤ K I ^ (1-1/2:ℝ) := by
-    refine (mul_le_mul hq' hR (by positivity) (by positivity)).trans_eq ?_
+  have he : (I.D.q:ℝ)*r ≤ K I ^ (1-1/4:ℝ) := by
+    refine (mul_le_mul hq hR (by positivity) (by positivity)).trans_eq ?_
     rw [← rpow_add hK']; norm_num
   simpa only [alpha,← mul_div_assoc] using h I hk' r ⟨hsig,hr,he⟩
+
+theorem first_error (H : FirstMoment.External) (hh : SecondStart.Hecke) (D : Ramanujan)
+    (ha : 0 < a) (ha' : a < 1/3) (hw : Tendsto (fun k => K (J k)) atTop atTop)
+    (hd : ∀ k, (J k).D = (J 0).D) (hs : ∀ᶠ k in atTop, sign (J k).F (J k).D = 1) :
+    ∀ᶠ k in atTop, let I := J k
+      let S := small (box I P a) (Y (K I))
+      |mean I.F (fun i => Gaussian.F (degree (K I)) (-sumAt I P a i) * central I i) -
+        2 * ∫ x, Gaussian.F (degree (K I)) (-short I.D S x) * tiltLaw I.D S x ∂baseLaw S| ≤ 1/K I := by
+  refine first_error_range J P H hh D ha ha' hw ?_ hs
+  filter_upwards [((tendsto_rpow_atTop (by norm_num : (0:ℝ)<1/2)).comp hw).eventually
+    (eventually_ge_atTop ((J 0).D.q:ℝ))] with k hk
+  rw [hd k]
+  exact hk
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt

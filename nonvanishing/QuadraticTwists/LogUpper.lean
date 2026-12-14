@@ -10,8 +10,8 @@ open scoped Classical
 def CentralNonnegative (J : ℕ → Instance) :=
   ∀ᶠ k in atTop, ∀ i, 0 ≤ central (J k) i
 
-theorem combine {k C s v ε : ℝ} (hk : 1 < k) (hB : 2 ≤ B k)
-    (hl : B k-root k-C ≤ s) (hu : s ≤ B k+C)
+theorem combine_range {k C s v ε : ℝ} (hc : -root k ≤ 2*C) (hk : 1 < k) (hB : 2 ≤ B k)
+    (hl : B k-2*root k-C ≤ s) (hu : s ≤ B k+C)
     (h : v ≤ 1/k + 2*(exp ((-1+1/2)*s + errorConst) +
       exp (-(2:ℝ)*degree k) * exp ((1+1/2)*s + errorConst)))
     (ha : (10*exp (2*C+|errorConst|)) * exp (B k + 2*root k) ≤ exp (B k + ε*√(B k))) :
@@ -35,6 +35,15 @@ theorem combine {k C s v ε : ℝ} (hk : 1 < k) (hB : 2 ≤ B k)
   rw [mul_assoc,← exp_add] at ha
   unfold t
   convert ha using 2 <;> ring_nf
+
+theorem combine {k C s v ε : ℝ} (hk : 1 < k) (hB : 2 ≤ B k)
+    (hl : B k-root k-C ≤ s) (hu : s ≤ B k+C)
+    (h : v ≤ 1/k + 2*(exp ((-1+1/2)*s + errorConst) +
+      exp (-(2:ℝ)*degree k) * exp ((1+1/2)*s + errorConst)))
+    (ha : (10*exp (2*C+|errorConst|)) * exp (B k + 2*root k) ≤ exp (B k + ε*√(B k))) :
+    2*v ≤ exp (-(B k/2) + ε*√(B k)) := by
+  have hr : 0 ≤ root k := rpow_nonneg (by linarith) _
+  exact combine_range (k := k) (C := C) (by linarith) hk hB (by linarith) hu h ha
 
 variable (J : ℕ → Instance) (P : Finset ℕ) {a : ℝ}
     (E : PrimeEstimates) (H : FirstMoment.External) (hh : SecondStart.Hecke)

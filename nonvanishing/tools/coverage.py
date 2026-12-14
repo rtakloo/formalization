@@ -382,3 +382,19 @@ check(intervals + "theorem_1_2", [intervals + name for name in (
     "basis_coords", "natural_test", "raw_test", "ordinary_vertical", "from_formulas",
     "local_result", "harmonic_vertical",
 )])
+check(log_tilt + "moving_comparison", [log_tilt + name for name in (
+    "log_budget", "moving_factor", "excluded_reciprocals", "moving_cost", "half_range",
+    "first_error_range", "combine_range", "moving_upper", "moving_loghi", "moving_mass",
+    "moving_weighted", "moving_smooth", "moving_loglo", "rare_both", "test_rare",
+)] + [transfer + "raw_test", transfer + "observable_bound", sieve + "taper_cost"])
+check(log_tilt + "sharper_size", [log_tilt + name for name in (
+    "moving_mass", "moving_weighted", "left_escape", "size_product", "size_smoothing",
+    "normalized_sum",
+)] + [sieve + name for name in ("test_tangent", "surplus_at", "approximable_at",
+    "missed_absolute", "taper_cost")] + local, smoothing=True)
+check(log_tilt + "upper_tail_from_formulas", [log_tilt + name for name in (
+    "balance", "moving_variance", "moving_rows", "short_coordinate", "short_intervals",
+    "moving_loghi", "normal_left", "below_surplus", "counting_below", "upper_tail",
+    "tail_from_below", "normalized_sum",
+)] + [joint + "PrimeMoment.continuous_wick", "Gaussian.OpenLaw.positive",
+      transfer + "natural_test", transfer + "from_formulas"])

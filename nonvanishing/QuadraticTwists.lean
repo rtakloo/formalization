@@ -223,7 +223,15 @@ import QuadraticTwists.Mollifier
 import QuadraticTwists.MollifierNorm
 import QuadraticTwists.Moments
 import QuadraticTwists.Mono
+import QuadraticTwists.MovingComparison
 import QuadraticTwists.MovingCorrelations
+import QuadraticTwists.MovingExclusions
+import QuadraticTwists.MovingGaussian
+import QuadraticTwists.MovingLower
+import QuadraticTwists.MovingSize
+import QuadraticTwists.MovingTail
+import QuadraticTwists.MovingUpper
+import QuadraticTwists.MovingWick
 import QuadraticTwists.NormalInterval
 import QuadraticTwists.NormalizerGrowth
 import QuadraticTwists.ObservableBound
@@ -296,6 +304,7 @@ import QuadraticTwists.SharpLimits
 import QuadraticTwists.SharpLog
 import QuadraticTwists.SharpRegroup
 import QuadraticTwists.SharpSecond
+import QuadraticTwists.SharpSizeLaw
 import QuadraticTwists.ShortArc
 import QuadraticTwists.ShortGaussian
 import QuadraticTwists.SignedWindow
@@ -314,6 +323,7 @@ import QuadraticTwists.SquareTrace
 import QuadraticTwists.Squarefree
 import QuadraticTwists.StationWeight
 import QuadraticTwists.StationaryPhase
+import QuadraticTwists.TailLaw
 import QuadraticTwists.TaperCost
 import QuadraticTwists.TaperFourier
 import QuadraticTwists.TaperInversion
