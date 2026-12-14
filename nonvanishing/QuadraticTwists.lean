@@ -25,6 +25,7 @@ import QuadraticTwists.CandidateSum
 import QuadraticTwists.CandidateTrace
 import QuadraticTwists.CenterTest
 import QuadraticTwists.CentralRays
+import QuadraticTwists.CentralWindows
 import QuadraticTwists.CharacterLog
 import QuadraticTwists.CharacterMangoldt
 import QuadraticTwists.CharacterPowers
@@ -113,8 +114,14 @@ import QuadraticTwists.Finite
 import QuadraticTwists.FiniteBounds
 import QuadraticTwists.FiniteTrace
 import QuadraticTwists.FiniteWindow
+import QuadraticTwists.FirstCompare
+import QuadraticTwists.FirstCube
 import QuadraticTwists.FirstDerivative
+import QuadraticTwists.FirstEstimate
+import QuadraticTwists.FirstLaw
+import QuadraticTwists.FirstLocal
 import QuadraticTwists.FirstMoment
+import QuadraticTwists.FirstWalk
 import QuadraticTwists.Frequency
 import QuadraticTwists.Fresnel
 import QuadraticTwists.Functional
@@ -170,7 +177,9 @@ import QuadraticTwists.LogTiltLength
 import QuadraticTwists.LogTiltMoment
 import QuadraticTwists.LogTiltSmooth
 import QuadraticTwists.LogTransfer
+import QuadraticTwists.LogUpper
 import QuadraticTwists.LogWalk
+import QuadraticTwists.LogWindow
 import QuadraticTwists.MainTerm
 import QuadraticTwists.MarkedDetector
 import QuadraticTwists.MellinBounds

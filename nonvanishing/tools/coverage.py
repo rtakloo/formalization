@@ -368,3 +368,10 @@ check(log_tilt + "loglo", [log_tilt + name for name in (
       "Typical.compare_prime", sieve + "taper_cost"])
 check(intervals + "harmonic_rays", [intervals + "joint_cutoff", intervals + "ray_pass",
     log_tilt + "loglo", "Gaussian.loss_liminf", "Gaussian.normal_ray"])
+check(log_tilt + "loghi", [log_tilt + name for name in (
+    "local_average", "local_exp", "tilt_basis", "tilt_exp", "tilt_polynomial",
+    "term_step", "walk_bound", "compare", "saving", "degree_margin", "first_error",
+    "prime_cost", "combine", "upper", "control", "coordinate_eq",
+)] + ["Gaussian.Coordinate.high_rare", "Arithmetic.FirstMoment.center_real", "Arithmetic.FirstMoment.uniform"])
+check(intervals + "harmonic_windows", [intervals + "joint_cutoff", intervals + "window_pass",
+    log_tilt + "loghi", log_tilt + "loglo", "Gaussian.loss_liminf", "Gaussian.normal_inset"])
