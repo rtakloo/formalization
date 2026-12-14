@@ -201,6 +201,8 @@ import QuadraticTwists.Projected
 import QuadraticTwists.ProjectedPair
 import QuadraticTwists.Projection
 import QuadraticTwists.QuadraticTilt
+import QuadraticTwists.QuadraticWick
+import QuadraticTwists.QuadraticWindow
 import QuadraticTwists.RadialDecay
 import QuadraticTwists.RadialDirect
 import QuadraticTwists.Rank
@@ -276,6 +278,8 @@ import QuadraticTwists.UnitProfile
 import QuadraticTwists.VerticalLaws
 import QuadraticTwists.VerticalLimit
 import QuadraticTwists.VerticalTrace
+import QuadraticTwists.WalkRegroup
+import QuadraticTwists.WalkTrace
 import QuadraticTwists.WickWalk
 import QuadraticTwists.WindowEdge
 import QuadraticTwists.WindowIntegral

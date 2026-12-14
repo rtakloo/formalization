@@ -200,3 +200,25 @@ check(linear_gauss + "linear_polynomial", linear_tests)
 check(linear_gauss + "linear_rectangles", linear_tests + [
     linear_gauss + "square_continuous", short + "moments", "Gaussian.Mixed.signed",
 ])
+
+quad = joint + "WalkTrace."
+inserted = [quad + name for name in (
+    "expand_up", "expand_down", "step_weight", "act_weight", "pair_weight",
+    "applied_bound", "radius_le", "insert_mean", "replace_trace", "regroup_form",
+    "vanish_form", "normalize_error",
+)] + [
+    "Arithmetic.Cost.grouped_bound", "Arithmetic.Cost.divisorBound", sieve + "sharp_growth",
+    sieve + "hecke_regroup", linear_gauss + "short_lengths",
+]
+same = inserted + [quad + "applied_square", quad + "square_identity", "Arithmetic.TraceBounds.equation_2_1"]
+different = inserted + [quad + "applied_mixed", quad + "mixed_identity", "Arithmetic.TraceBounds.equation_2_4"]
+check(quad + "square_remainder", same)
+check(quad + "mixed_remainder", different)
+check(quad + "square_rectangles", same + [
+    quad + "square_remainder", quad + "square_tests", quad + "stable_sum", sieve + "local_second",
+    linear_gauss + "square_continuous", "Gaussian.Mixed.positive",
+])
+check(quad + "mixed_rectangles", same + different + [
+    quad + "square_tests", quad + "mixed_tests", quad + "stable_sum",
+    quad + "mixed_continuous", sieve + "mixed_means", "Gaussian.Mixed.signed",
+])
