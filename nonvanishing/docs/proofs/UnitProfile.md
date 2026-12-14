@@ -29,6 +29,6 @@ For any $\epsilon>0$ set $e=\epsilon H/8$. Eventually $2E$ and all the terms $H/
 
 Joint.detector_correlations combines the resulting profiles with the square-sum comparison for the moving trace. The mollifier and detector second moments bound the absolute products, permitting continuous approximation. No fourth or third moment estimate enters this deduction.
 
-## Remaining hypothesis
+## Application
 
-Joint.pair_of_powers uses the four proved correlations in the fixed-pair deduction of Theorem 1.1. Beyond the external inputs it still needs [DetectorPowers](PairReduction.md) for both twists at every positive truncation. The full interval $0<\theta<1/3$ in Lemma 14.1 also remains open in Lean.
+Joint.pair_of_powers uses the four proved correlations in the fixed-pair deduction of Theorem 1.1. The [component moment proofs](PairReduction.md) supply its DetectorPowers hypothesis for both twists at every positive truncation. The full interval $0<\theta<1/3$ in Lemma 14.1 also remains open in Lean.

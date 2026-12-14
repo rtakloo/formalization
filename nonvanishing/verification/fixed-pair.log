@@ -1,0 +1,95 @@
+structure QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short (J : ℕ → Instance) (T : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ)
+  (d : ℕ) : Prop
+number of parameters: 4
+fields:
+  QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.prime : ∀ (k p : ℕ), p ∈ T k → Nat.Prime p
+  QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.escape : ∀ (s : ℕ),
+      0 < s → ∀ᶠ (k : ℕ) in Filter.atTop, ∀ p ∈ T k, s.Coprime p
+  QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.cost : ∀ᶠ (k : ℕ) in Filter.atTop,
+      2 * ∑ p ∈ T k, |w k p| ≤ Sieve.K (J k) ^ 2
+  QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.length : ∃ b,
+      0 < b ∧ b * ↑d < 2 ∧ ∀ᶠ (k : ℕ) in Filter.atTop, ∀ p ∈ T k, ↑p ≤ Sieve.K (J k) ^ b
+constructor:
+  QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.mk {J : ℕ → Instance} {T : ℕ → Finset ℕ} {w : ℕ → ℕ → ℝ} {d : ℕ}
+    (prime : ∀ (k p : ℕ), p ∈ T k → Nat.Prime p)
+    (escape : ∀ (s : ℕ), 0 < s → ∀ᶠ (k : ℕ) in Filter.atTop, ∀ p ∈ T k, s.Coprime p)
+    (cost : ∀ᶠ (k : ℕ) in Filter.atTop, 2 * ∑ p ∈ T k, |w k p| ≤ Sieve.K (J k) ^ 2)
+    (length : ∃ b, 0 < b ∧ b * ↑d < 2 ∧ ∀ᶠ (k : ℕ) in Filter.atTop, ∀ p ∈ T k, ↑p ≤ Sieve.K (J k) ^ b) :
+    PrimeMoment.Short J T w d
+@PrimeMoment.even_high : ∀ {J : ℕ → Instance} {T : ℕ → Finset ℕ} {w : ℕ → ℕ → ℝ},
+  Petersson.Inputs →
+    SecondStart.Hecke →
+      Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+        (∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i) →
+          ∀ (P : Finset ℕ) (r : ℕ),
+            PrimeMoment.Short J T w (2 * r) →
+              ∀ {V : ℝ},
+                (∀ᶠ (k : ℕ) in Filter.atTop, PrimeMoment.variance (T k) (w k) ≤ V) →
+                  HighOn J P (fun k i => |PrimeMoment.poly (T k) (w k) (J k).F i| ^ (2 * r))
+                    (PrimeMoment.gaussian r * V ^ r)
+@PrimeMoment.prime_fourth : ∀ {J : ℕ → Instance},
+  Sieve.PrimeEstimates →
+    Petersson.Inputs →
+      SecondStart.Hecke →
+        Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i) →
+            (∀ (k : ℕ), (J k).D = (J 0).D) →
+              ∀ (P : Finset ℕ), HighOn J P (fun k i => |primesPart (J k) i| ^ 4) (3 * 0.91 ^ 2)
+@Third.combined : ∀ {J : ℕ → Instance},
+  Sieve.PrimeEstimates →
+    Petersson.Inputs →
+      SecondStart.Hecke →
+        Transfer.Ramanujan →
+          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i) →
+              (∀ (k : ℕ), (J k).D = (J 0).D) → ∀ (P : Finset ℕ), Third.Bound J P (fun k => semi (J k)) 2.04
+def QuadraticTwists.Arithmetic.Joint.BothProbabilities : (R : ℕ → Pair) → ((k : ℕ) → Finset (Fin (R k).F.d)) → Prop :=
+fun R s =>
+  QuadraticTwists.Moments.Lower
+    (fun k =>
+      min (↑(s k).card / ↑(R k).F.d) ((∑ i ∈ s k, TraceError.weight (R k).F i) / ∑ i, TraceError.weight (R k).F i))
+    (1 / 10 ^ 16)
+def QuadraticTwists.Arithmetic.Joint.pairSize : (R : Pair) → ℝ → Finset (Fin R.F.d) :=
+fun R ε => largeValues (first R) ε ∩ largeValues (second R) ε
+def QuadraticTwists.Arithmetic.Joint.largeValues : (J : Instance) → ℝ → Finset (Fin J.F.d) :=
+fun J ε => {i | Real.log (Sieve.K J) ^ (-(1 / 2) - ε) < ‖J.X.central i‖}
+def QuadraticTwists.Arithmetic.Transfer.EichlerSelberg : (ℕ → Population) → (ℤ → ℝ) → Prop :=
+fun X H =>
+  ∀ (m : ℕ),
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      2 * ∑ i, Transfer.index (X k) m i + ∑ d ∈ Transfer.divisorSum m, Transfer.ratio (X k) m d =
+        Transfer.height (X k) / 6 * Transfer.u m -
+            ∑ t ∈ Transfer.inside m, Transfer.elliptic H m t * Real.sin (Transfer.height (X k) * Transfer.angle m t) +
+          ∑ d ∈ Transfer.divisorSum m, Transfer.signDiv m d * Transfer.ratio (X k) m d
+structure QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (X : ℕ → Population) (L : (k : ℕ) → Fin (X k).d → ℝ) :
+  Prop
+number of parameters: 2
+fields:
+  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare.norm : ∀ (k : ℕ) (i : Fin (X k).d),
+      TraceError.weight (X k) i * L k i = Transfer.c (X k) * Transfer.Z
+  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare.moment : Filter.Tendsto
+      (fun k => TraceError.mean (X k) fun i => L k i ^ 2) Filter.atTop (nhds (Transfer.Z ^ 3))
+constructor:
+  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare.mk {X : ℕ → Population} {L : (k : ℕ) → Fin (X k).d → ℝ}
+    (norm : ∀ (k : ℕ) (i : Fin (X k).d), TraceError.weight (X k) i * L k i = Transfer.c (X k) * Transfer.Z)
+    (moment : Filter.Tendsto (fun k => TraceError.mean (X k) fun i => L k i ^ 2) Filter.atTop (nhds (Transfer.Z ^ 3))) :
+    Transfer.SymmetricSquare X L
+theorem_1_1 : ∀ (R : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        Transfer.Ramanujan →
+          (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < TraceError.weight (R k).F i) →
+            ∀ {L : (k : ℕ) → Fin (R k).F.d → ℝ} {A : ℤ → ℝ},
+              Transfer.EichlerSelberg (fun k => (R k).F) A →
+                Transfer.SymmetricSquare (fun k => (R k).F) L →
+                  Filter.Tendsto (fun k => Sieve.K (left R k)) Filter.atTop Filter.atTop →
+                    (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+                      (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                        MixedInput.AdditiveDavenport →
+                          (BothProbabilities R fun k => (R k).simultaneous) ∧
+                            ∀ (ε : ℝ), 0 < ε → BothProbabilities R fun k => pairSize (R k) ε
+'QuadraticTwists.Arithmetic.Joint.PrimeMoment.even_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.PrimeMoment.prime_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.Third.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]

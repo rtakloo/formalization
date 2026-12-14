@@ -188,6 +188,7 @@ import QuadraticTwists.Pointwise
 import QuadraticTwists.Poisson
 import QuadraticTwists.PositiveAngle
 import QuadraticTwists.Primary
+import QuadraticTwists.PrimePowers
 import QuadraticTwists.PrimeSum
 import QuadraticTwists.Primitive
 import QuadraticTwists.Profile
@@ -222,6 +223,7 @@ import QuadraticTwists.ScaledIndex
 import QuadraticTwists.ScaledSupport
 import QuadraticTwists.ScaledTransfer
 import QuadraticTwists.SecondStart
+import QuadraticTwists.SemiPowers
 import QuadraticTwists.Separation
 import QuadraticTwists.SharpCost
 import QuadraticTwists.SharpDensity

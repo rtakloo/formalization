@@ -144,3 +144,21 @@ profiles = [
 ]
 check(joint + "correlation_limits", profiles + [joint + "test_continuous", joint + "v_bounded"])
 check(joint + "pair_of_powers", profiles + [joint + "pair_of_detector_bounds"], smoothing=True)
+
+prime_moment = joint + "PrimeMoment."
+third = joint + "Third."
+even_moments = [prime_moment + name for name in (
+    "insert_bound", "return_bound", "advance", "propagation", "tested", "span_limit",
+    "even_high", "short_window",
+)]
+semiprimes = [third + name for name in (
+    "mix_high", "product66", "product124", "add_bound", "triangle", "decompose",
+    "diag_le", "diag_bound", "separated_left", "separated_right", "triangle_left", "triangle_right",
+    "lower_mass", "upper_mass", "lower_shift", "upper_shift", "combined",
+)]
+check(prime_moment + "prime_fourth", even_moments + [joint + "self_windows"])
+check(joint + "semiprime_third", even_moments + semiprimes + [prime_moment + "affine_high"])
+check(joint + "theorem_1_1", mixed + smooth + profiles + even_moments + semiprimes + [
+    prime_moment + "prime_fourth", joint + "semiprime_third", joint + "pair_of_powers",
+    joint + "both_probabilities", transfer + "from_formulas", "PairData.joint_size",
+], smoothing=True)

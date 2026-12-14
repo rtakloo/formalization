@@ -25,4 +25,4 @@ $$
 
 This is Joint.FiniteProfile. It involves no family averages. A proof must control the truncated divisor sums uniformly, including primes above $X$ and the boundary of the box. [Detection.lean](../../QuadraticTwists/Detection.lean) supplies the finite coefficient transform. Alternatively Joint.correlations_of_energy needs only convergence of the summed squared discrepancy for the means.
 
-Joint.pair_of_finite_profiles gives both conclusions of Theorem 1.1 under one such profile per twist for each fixed positive truncation and the [component moment bounds](PairReduction.md), with the existing external inputs. The four correlations follow from the two profiles and the proved detector products.
+Joint.pair_of_finite_profiles gives both conclusions of Theorem 1.1 under one such profile per twist for each fixed positive truncation and the [component moment bounds](PairReduction.md), with the existing external inputs. The four correlations follow from the two profiles and the proved detector products. [Theorem 1.1](PairReduction.md) now includes both profiles and both component bounds.
