@@ -934,3 +934,10 @@ Build completed successfully.
 6319 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+
+## 2026-12-14 17:39:13 CST (DirichletRatio, §20.2)
+425 modules, 3639 public theorem declarations
+3639 indexed public theorems present in the kernel environment.
+6369 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

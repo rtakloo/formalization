@@ -1,0 +1,75 @@
+@ratio_uniform : ∀ {C : ℝ},
+  Hadamard C →
+    ∀ {θ : ℝ},
+      0 < θ →
+        ∀ {N : ℕ → ℕ} [inst : ∀ (k : ℕ), NeZero (N k)] (χ : (k : ℕ) → DirichletCharacter ℂ (N k)),
+          (∀ (k : ℕ), χ k ≠ 1) →
+            ∀ {K t : ℕ → ℝ},
+              Filter.Tendsto K Filter.atTop Filter.atTop →
+                Filter.Tendsto t Filter.atTop Filter.atTop →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, ↑(N k) ≤ K k) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop,
+                          ∀ (s : ℂ),
+                            ‖s - 1‖ ≤ QuadraticTwists.Exceptions.radius θ (K k) (t k) →
+                              DirichletCharacter.LFunction (χ k).primitiveCharacter s ≠ 0) →
+                        ∀ (M : ℝ) {ε : ℝ},
+                          0 < ε →
+                            ∀ᶠ (k : ℕ) in Filter.atTop,
+                              ∀ (z w : ℂ),
+                                0 ≤ z.re →
+                                  0 ≤ w.re →
+                                    ‖z‖ ≤ M →
+                                      ‖w‖ ≤ M →
+                                        ‖DirichletCharacter.LFunction (χ k) 1 *
+                                                  DirichletCharacter.LFunction (χ k)
+                                                    (1 + (z + w) / ↑(θ * Real.log (K k))) /
+                                                (DirichletCharacter.LFunction (χ k) (1 + z / ↑(θ * Real.log (K k))) *
+                                                  DirichletCharacter.LFunction (χ k) (1 + w / ↑(θ * Real.log (K k)))) -
+                                              1‖ ≤
+                                          ε
+@ratio_bound : ∀ {C : ℝ},
+  Hadamard C →
+    ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),
+      χ ≠ 1 →
+        ∀ {u K : ℝ},
+          0 < u →
+            u ≤ 1 →
+              ↑N ≤ K →
+                (∀ (s : ℂ), ‖s - 1‖ ≤ u → DirichletCharacter.LFunction χ.primitiveCharacter s ≠ 0) →
+                  ∀ {z w : ℂ},
+                    0 ≤ z.re →
+                      0 ≤ w.re →
+                        ‖z‖ + ‖w‖ ≤ u / 2 →
+                          4 * Real.log K * ‖z‖ * ‖w‖ ≤ 1 →
+                            ‖DirichletCharacter.LFunction χ 1 * DirichletCharacter.LFunction χ (1 + (z + w)) /
+                                    (DirichletCharacter.LFunction χ (1 + z) * DirichletCharacter.LFunction χ (1 + w)) -
+                                  1‖ ≤
+                              (Real.exp ((16 / u * (1 / u + 2 * C + Real.log K / 2) + C) * ‖z‖ * ‖w‖) - 1) *
+                                  (1 + 2 * (4 * Real.log K * ‖z‖ * ‖w‖)) +
+                                2 * (4 * Real.log K * ‖z‖ * ‖w‖)
+@primitive_second : ∀ {C : ℝ},
+  Hadamard C →
+    ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),
+      χ.IsPrimitive →
+        χ ≠ 1 →
+          ∀ {u K : ℝ},
+            0 < u →
+              u ≤ 1 →
+                ↑N ≤ K →
+                  (∀ (s : ℂ), ‖s - 1‖ ≤ u → DirichletCharacter.LFunction χ s ≠ 0) →
+                    ∀ {s : ℂ},
+                      ‖s - 1‖ ≤ u / 2 →
+                        ‖deriv (logDeriv (DirichletCharacter.LFunction χ)) s‖ ≤
+                          16 / u * (1 / u + 2 * C + Real.log K / 2) + C
+@ratio_gronwall : ∀ {L : ℂ → ℂ} {r D : ℝ},
+  (∀ x ∈ half r, DifferentiableAt ℂ L x) →
+    (∀ x ∈ half r, L x ≠ 0) →
+      (∀ x ∈ half r, DifferentiableAt ℂ (logDeriv L) x) →
+        (∀ x ∈ half r, ‖deriv (logDeriv L) x‖ ≤ D) →
+          ∀ {z w : ℂ},
+            0 ≤ z.re → 0 ≤ w.re → ‖z‖ + ‖w‖ ≤ r → ‖L 0 * L (z + w) / (L z * L w) - 1‖ ≤ Real.exp (D * ‖z‖ * ‖w‖) - 1
+Hadamard : ℝ → Prop
+'QuadraticTwists.Exceptions.Ratio.ratio_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.primitive_second' depends on axioms: [propext, Classical.choice, Quot.sound]

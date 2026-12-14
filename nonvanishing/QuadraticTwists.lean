@@ -100,6 +100,7 @@ import QuadraticTwists.DiagonalConstant
 import QuadraticTwists.DiagonalMellin
 import QuadraticTwists.Differencing
 import QuadraticTwists.Directions
+import QuadraticTwists.DirichletRatio
 import QuadraticTwists.DivisorGrowth
 import QuadraticTwists.DoubleBasic
 import QuadraticTwists.DoublePoisson

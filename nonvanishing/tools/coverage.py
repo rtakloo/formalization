@@ -452,3 +452,8 @@ check("Arithmetic.ProductTail.mixed_trace", ["Arithmetic.ProductTail." + name fo
     "lift_geometry", "lift_candidate", "lift_ratio", "period_scale", "negligible_bound",
 )] + ["Active.local_of_geometry", "Arithmetic.Cost.divisorBound", "Arithmetic.classification",
       "Arithmetic.MixedTrace.swap_error", "SaddleGeometry.large_delta", "SaddleGeometry.small_delta"])
+check("Exceptions.Ratio.ratio_uniform", ["Exceptions.Ratio." + name for name in (
+    "ratio_bound", "primitive_second", "ratio_gronwall", "eprod_logData", "factor_eq",
+    "sum_log_primeFactors", "lfac2_bound", "changeLevel_primitive", "primitive_ne_one",
+)] + ["Exceptions.zero_distance", "Exceptions.mixed_difference", "Exceptions.ratio",
+      "Exceptions.radius_bounds", "Exceptions.radius_limit", "Exceptions.R_limit"])
