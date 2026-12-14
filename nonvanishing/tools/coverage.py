@@ -357,3 +357,14 @@ check(intervals + "lemma_16_2_fixed", [intervals + "component_rows",
     intervals + "window_of_components", intervals + "window_pair", "Components.cubic"])
 check(intervals + "joint_cutoff", [intervals + "lemma_16_2_fixed", "Gaussian.restrict_mass",
     "Gaussian.cutoff_limit", "PairData.positive_threshold"])
+
+log_tilt = joint + "LogTilt."
+check(log_tilt + "loglo", [log_tilt + name for name in (
+    "degree_bounds", "degree_small", "lengths", "reciprocal_bounds", "prime_second",
+    "taper_second", "mass_limit", "control", "mass_factor", "absorb", "weighted_bound",
+    "smooth", "coordinate_eq", "raw_of_rare",
+)] + ["Gaussian.Coordinate.control_low_rare", "Gaussian.Coordinate.control_low_smooth",
+      "Gaussian.Coordinate.control_atypical", "Typical.model_moment", "Typical.compare_profile",
+      "Typical.compare_prime", sieve + "taper_cost"])
+check(intervals + "harmonic_rays", [intervals + "joint_cutoff", intervals + "ray_pass",
+    log_tilt + "loglo", "Gaussian.loss_liminf", "Gaussian.normal_ray"])

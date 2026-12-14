@@ -146,6 +146,12 @@ def low (ξ : ℝ) : Event n := fun k =>
 def weightedL (k : ℕ) (i : Fin (n k)) := |X.L k i| * F (X.j k) (-X.S k i)
 def weightedM (M : Vector n) (k : ℕ) (i : Fin (n k)) := M k i * F (X.j k) (X.S k i)
 
+/-- The lower-tail argument uses only the degree and second moment of the short sum. -/
+structure Control (μ : Laws n) : Prop where
+  growth : Tendsto X.σ atTop atTop
+  degree : ∀ᶠ k in atTop, 0 < X.j k ∧ Even (X.j k)
+  variance : Tendsto (fun k => (μ k).sq univ (X.S k) / (X.j k:ℝ)) atTop (𝓝 0)
+
 /-- Arithmetic estimates in §17.1, also used in §18. The use of |L| here
 requires positivity when identifying the sum with a signed trace. -/
 structure Upper (μ : Laws n) : Prop where
@@ -167,17 +173,22 @@ def Smooth (μ : Laws n) (V : Vector n) : Prop :=
 variable {X} (H : X.Upper μ)
 include H
 
-theorem atypical_rare : Rare μ X.atypical := by
-  have h := H.variance.const_mul 4
+omit H in
+theorem control_atypical (hC : X.Control μ) : Rare μ X.atypical := by
+  have h := hC.variance.const_mul 4
   rw [mul_zero] at h
   apply squeeze_zero' (Eventually.of_forall fun k => (μ k).mass_nonneg _) _ h
-  filter_upwards [H.degree] with k hdeg
+  filter_upwards [hC.degree] with k hdeg
   have hj : (0:ℝ) < X.j k := by exact_mod_cast hdeg.1
   have ht := markov (μ k) (X.atypical k) (fun i => (X.S k i)^2)
     (fun _ => sq_nonneg _) (by positivity : 0 < (X.j k:ℝ)/4)
     (fun i hi => by linarith [(mem_filter.mp hi).2])
   change (μ k).mass _ ≤ 4 * ((μ k).sq univ (X.S k) / (X.j k:ℝ))
   exact ht.trans_eq (by unfold Law.avg Law.sq; ring)
+
+theorem Upper.control : X.Control μ := ⟨H.growth,H.degree,H.variance⟩
+
+theorem atypical_rare : Rare μ X.atypical := control_atypical H.control
 
 theorem high_rare {ξ : ℝ} (hξ : 0 < ξ) : Rare μ (X.high ξ) := by
   let A : Event n := fun k => X.high ξ k \ X.atypical k
@@ -205,9 +216,10 @@ theorem high_rare {ξ : ℝ} (hξ : 0 < ξ) : Rare μ (X.high ξ) := by
     exact mem_union_right _ (mem_sdiff.mpr ⟨hi,h⟩))
 
 
+omit H
 /-- Low logarithms force a large tilted mollifier, unless even the
 smoothed statistic has dropped below the cutoff. -/
-theorem low_smooth {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a)
+theorem control_low_smooth (hC : X.Control μ) {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a)
     (M : Vector n)
     (hM : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
       (μ k).sq univ (X.weightedM M k) ≤ exp (2*X.d k + ε * X.σ k)) :
@@ -217,9 +229,9 @@ theorem low_smooth {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a)
   let B : Event n := fun k => A k \ X.atypical k
   have hB : Rare μ B := by
     apply exp_ratio (d := fun k => 2*X.d k) (a := fun k => (μ k).sq univ (X.weightedM M k))
-      H.growth hM (by positivity : 0 < 2*ξ)
+      hC.growth hM (by positivity : 0 < 2*ξ)
       (by positivity : 0 < (a*exp (-1))^2) (fun k => (μ k).mass_nonneg _)
-    filter_upwards [H.degree,H.growth.eventually (eventually_gt_atTop 0)] with k hd hp
+    filter_upwards [hC.degree,hC.growth.eventually (eventually_gt_atTop 0)] with k hd hp
     apply markov (μ k) (B k) (fun i => (X.weightedM M k i)^2)
       (fun _ => sq_nonneg _) (by positivity)
     intro i hi
@@ -247,7 +259,7 @@ theorem low_smooth {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a)
       exp_double,← mul_pow,mul_assoc,← Real.exp_add,
       show -1+(X.d k+ξ*X.σ k) = X.d k+ξ*X.σ k-1 by ring,← sq_abs (X.weightedM M k i)]
     exact pow_le_pow_left₀ (by positivity) h 2
-  exact ((atypical_rare H).union hB).sub (Eventually.of_forall fun k i hi => by
+  exact ((control_atypical hC).union hB).sub (Eventually.of_forall fun k i hi => by
     by_cases h : i ∈ X.atypical k
     · exact mem_union_left _ h
     exact mem_union_right _ (mem_sdiff.mpr ⟨hi,h⟩))
@@ -257,7 +269,7 @@ variable {V : Vector n}
 /-- Equation (17.2). The exceptional set is sent to zero only after
 fixing a smooth mollifier. Neither convergence in the smoothing parameter
 nor convergence in the cutoff is assumed uniform. -/
-theorem low_rare (hV : X.Smooth μ V) {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a) :
+theorem control_low_rare (hC : X.Control μ) (hV : X.Smooth μ V) {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a) :
     Rare μ (fun k => X.low ξ k ∩ univ.filter fun i => a ≤ |V k i|) := by
   refine tendsto_order.2 ⟨fun r hr => Eventually.of_forall fun k =>
     hr.trans_le ((μ k).mass_nonneg _),?_⟩
@@ -265,7 +277,7 @@ theorem low_rare (hV : X.Smooth μ V) {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a) :
   let b := a/2
   have hb : 0 < b := by unfold b; positivity
   obtain ⟨M, he, hM⟩ := hV (ε/2 * b^2) (by positivity)
-  have hr := low_smooth H hξ hb M hM
+  have hr := control_low_smooth hC hξ hb M hM
   unfold Rare at hr
   filter_upwards [hr.eventually_lt_const (by positivity : 0 < ε/2),he] with k hk hek
   let s := X.low ξ k ∩ univ.filter fun i => b ≤ |X.L k i * M k i|
@@ -291,6 +303,20 @@ theorem low_rare (hV : X.Smooth μ V) {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a) :
     linarith
   change (μ k).mass s < ε/2 at hk
   exact ((μ k).mass_mono hsub).trans_lt ((union_le (μ k) s t).trans_lt (by linarith))
+
+include H
+
+theorem low_smooth {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a)
+    (M : Vector n)
+    (hM : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
+      (μ k).sq univ (X.weightedM M k) ≤ exp (2*X.d k + ε * X.σ k)) :
+    Rare μ (fun k => (X.low ξ k) ∩
+      univ.filter fun i => a ≤ |X.L k i * M k i|) :=
+  control_low_smooth H.control hξ ha M hM
+
+theorem low_rare (hV : X.Smooth μ V) {ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a) :
+    Rare μ (fun k => X.low ξ k ∩ univ.filter fun i => a ≤ |V k i|) :=
+  control_low_rare H.control hV hξ ha
 
 theorem missed (hV : X.Smooth μ V) {l u ξ a : ℝ} (hξ : 0 < ξ) (ha : 0 < a) :
     Rare μ (fun k => (X.inner l u ξ k ∩ univ.filter fun i => a ≤ |V k i|) \

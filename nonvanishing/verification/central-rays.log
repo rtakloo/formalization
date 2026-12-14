@@ -1,0 +1,63 @@
+def QuadraticTwists.Arithmetic.Joint.LogTilt.centralLog : (I : QuadraticTwists.Arithmetic.Instance) → Fin I.F.d → ℝ :=
+fun I i =>
+  (Real.log ‖I.X.central i‖ + ShortGaussian.B (QuadraticTwists.Arithmetic.Sieve.K I) / 2) /
+    √(ShortGaussian.B (QuadraticTwists.Arithmetic.Sieve.K I))
+def QuadraticTwists.Arithmetic.Joint.LogTilt.lowerEvent : (J : ℕ → QuadraticTwists.Arithmetic.Instance) →
+  (P : Finset ℕ) → (a : ℝ) → ℝ → ℝ → (k : ℕ) → Finset (Fin (QuadraticTwists.Arithmetic.Sieve.box (J k) P a).J.F.d) :=
+fun J P a ξ b k =>
+  {i |
+    b ≤ |(QuadraticTwists.Arithmetic.Sieve.box (J k) P a).value i| ∧
+      ((J k).X.central i = 0 ∨ LogTilt.centralLog (J k) i < ShortGaussian.Z J P (J 0).D k i - ξ)}
+LogTilt.loglo : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        (∀ p ∈ P, Nat.Prime p) →
+          (∀ (k : ℕ), QuadraticTwists.Arithmetic.Sieve.forbidden (J k) P = P) →
+            0 < a →
+              a < 1 / 3 →
+                Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+                  (∀ (k : ℕ), (J k).D = (J 0).D) →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, QuadraticTwists.Arithmetic.sign (J k).F (J k).D = 1) →
+                      (∀ (k : ℕ) (i : Fin (J k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (J k).F i) →
+                        QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+                          ∀ {ξ b : ℝ},
+                            0 < ξ →
+                              0 < b →
+                                Filter.Tendsto
+                                  (fun k =>
+                                    ∑ i ∈ LogTilt.lowerEvent J P a ξ b k,
+                                      QuadraticTwists.Arithmetic.TraceError.weight (J k).F i)
+                                  Filter.atTop (nhds 0)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.loglo' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QuadraticTwists.Arithmetic.Joint.Intervals.centralRays : (R : QuadraticTwists.Arithmetic.Pair) →
+  ℝ → ℝ → Finset (Fin R.F.d) :=
+fun R l r =>
+  {i | R.X.central i ≠ 0 ∧ l < LogTilt.centralLog (first R) i ∧ R.Y.central i ≠ 0 ∧ r < LogTilt.centralLog (second R) i}
+Intervals.harmonic_rays : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                  (∀ (k : ℕ), QuadraticTwists.Arithmetic.Sieve.forbidden (first (U k)) P = P) →
+                    (∀ (k : ℕ), QuadraticTwists.Arithmetic.Sieve.forbidden (second (U k)) P = P) →
+                      (∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t) →
+                        ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan)
+                          (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                          Continuous G →
+                            (∀ (v : QuadraticTwists.Arithmetic.Transfer.Cube P), 0 ≤ G v) →
+                              QuadraticTwists.Gaussian.MethodOfMoments →
+                                ∀ (l r : ℝ),
+                                  Intervals.localMass P G *
+                                        (QuadraticTwists.Gaussian.normalMass (Set.Ioi l) *
+                                          QuadraticTwists.Gaussian.normalMass (Set.Ioi r)) /
+                                      10 ^ 16 ≤
+                                    Filter.liminf
+                                      (fun k =>
+                                        ∑ i ∈ Intervals.centralRays (U k) l r, Intervals.density P hp D G (left U) k i)
+                                      Filter.atTop
+'QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_rays' depends on axioms: [propext, Classical.choice, Quot.sound]

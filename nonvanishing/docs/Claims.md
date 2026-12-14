@@ -9,7 +9,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
 | [Theorem 1.1](#item-1-1) | 2 | Relative | [Joint.theorem_1_1](proofs/PairReduction.md) gives simultaneous nonvanishing and the strict size bound with lower limit at least $10^{-16}$ in both normalized measures. The detector estimates are derived at the required length. |
-| [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. [Lemma 16.1](proofs/AllIntervals.md) handles all intervals for the short sums. [Intervals.joint_cutoff](proofs/JointCutoff.md) proves the iterated cutoff bound for the short sums. Comparisons with actual central logarithms and the full measure transfer remain. |
+| [Theorem 1.2](#item-1-2) | 2 | Partial | GaussTilt and Gaussian give the probability argument in bounded windows. [Lemma 16.1](proofs/AllIntervals.md) handles all intervals for the short sums. [Intervals.joint_cutoff](proofs/JointCutoff.md) proves the iterated cutoff bound for the short sums. [Intervals.harmonic_rays](proofs/CentralRays.md) proves the harmonic version for two open upper rays using (17.2), with conductor primes in the local test set. The upper comparison (17.1), arbitrary rectangles and the full measure transfer remain. |
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
 | [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
 | [Corollary 1.5](#item-1-5) | 3 | Relative | [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved. |
@@ -64,7 +64,7 @@ $(\log K)^{-1/2-\varepsilon_0}$ for any fixed $\varepsilon_0>0$.
 
 ## Item 1.2
 
-Theorem 1.2, page 2, TeX lines 157–169. **Conditional.** GaussTilt and Gaussian give the probability argument in bounded windows. [Lemma 16.1](proofs/AllIntervals.md) handles all intervals for the short sums. [Intervals.joint_cutoff](proofs/JointCutoff.md) proves the iterated cutoff bound for the short sums. Comparisons with actual central logarithms and the full measure transfer remain.
+Theorem 1.2, page 2, TeX lines 157–169. **Partial.** GaussTilt and Gaussian give the probability argument in bounded windows. [Lemma 16.1](proofs/AllIntervals.md) handles all intervals for the short sums. [Intervals.joint_cutoff](proofs/JointCutoff.md) proves the iterated cutoff bound for the short sums. [Intervals.harmonic_rays](proofs/CentralRays.md) proves the harmonic version for two open upper rays using (17.2), with conductor primes in the local test set. The upper comparison (17.1), arbitrary rectangles and the full measure transfer remain.
 
 ```tex
 \begin{theorem}\label{thm:joint}

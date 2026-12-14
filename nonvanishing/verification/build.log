@@ -783,3 +783,10 @@ Build completed successfully.
 5837 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+352 modules, 3363 public theorem declarations
+✔ [3183/3184] Built QuadraticTwists
+Build completed successfully.
+3363 indexed public theorems present in the kernel environment.
+5874 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

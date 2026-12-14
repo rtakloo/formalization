@@ -16,7 +16,7 @@ $$
 \mathbf1_{\min(|V_1|,|V_2|)\ge a}]\ \ge\ z/10^{16}.
 $$
 
-This holds along every sequence in the hypotheses, including when $z=0$. The two $Z_i$ are the short sums. Comparison with central logarithms and the required measure transfer for Theorem 1.2 are still separate problems.
+This holds along every sequence in the hypotheses, including when $z=0$. The two $Z_i$ are the short sums. [The lower comparison](CentralRays.md) gives the harmonic conclusion for a product of upper rays. General rectangles and the required measure transfer for Theorem 1.2 remain open.
 
 ## Proof details
 

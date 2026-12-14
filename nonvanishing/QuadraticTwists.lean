@@ -24,6 +24,7 @@ import QuadraticTwists.CandidateBoxes
 import QuadraticTwists.CandidateSum
 import QuadraticTwists.CandidateTrace
 import QuadraticTwists.CenterTest
+import QuadraticTwists.CentralRays
 import QuadraticTwists.CharacterLog
 import QuadraticTwists.CharacterMangoldt
 import QuadraticTwists.CharacterPowers
@@ -160,9 +161,15 @@ import QuadraticTwists.LogBand
 import QuadraticTwists.LogCoordinates
 import QuadraticTwists.LogForm
 import QuadraticTwists.LogLimit
+import QuadraticTwists.LogLower
 import QuadraticTwists.LogMass
 import QuadraticTwists.LogRows
 import QuadraticTwists.LogScale
+import QuadraticTwists.LogTiltControl
+import QuadraticTwists.LogTiltLength
+import QuadraticTwists.LogTiltMoment
+import QuadraticTwists.LogTiltSmooth
+import QuadraticTwists.LogTransfer
 import QuadraticTwists.LogWalk
 import QuadraticTwists.MainTerm
 import QuadraticTwists.MarkedDetector
