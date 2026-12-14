@@ -66,6 +66,8 @@ import QuadraticTwists.DetectorBound
 import QuadraticTwists.DetectorCubic
 import QuadraticTwists.DetectorDiagonal
 import QuadraticTwists.DetectorFactor
+import QuadraticTwists.DetectorFive
+import QuadraticTwists.DetectorGaussian
 import QuadraticTwists.DetectorGram
 import QuadraticTwists.DetectorHigh
 import QuadraticTwists.DetectorIndex
@@ -73,10 +75,12 @@ import QuadraticTwists.DetectorLimits
 import QuadraticTwists.DetectorMean
 import QuadraticTwists.DetectorPass
 import QuadraticTwists.DetectorSecond
+import QuadraticTwists.DetectorSmall
 import QuadraticTwists.DetectorSplit
 import QuadraticTwists.DetectorSymmetry
 import QuadraticTwists.DetectorTransfer
 import QuadraticTwists.DetectorVariance
+import QuadraticTwists.DetectorWalk
 import QuadraticTwists.DetectorWindow
 import QuadraticTwists.Diagonal
 import QuadraticTwists.DiagonalConstant
@@ -223,6 +227,7 @@ import QuadraticTwists.ProfileSquare
 import QuadraticTwists.Projected
 import QuadraticTwists.ProjectedPair
 import QuadraticTwists.Projection
+import QuadraticTwists.PureWindow
 import QuadraticTwists.QuadraticTilt
 import QuadraticTwists.QuadraticWick
 import QuadraticTwists.QuadraticWindow

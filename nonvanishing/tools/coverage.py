@@ -314,3 +314,16 @@ check(intervals + "conditional_window", [
     "Gaussian.WindowData.high_limit", "Gaussian.WickRows.signed", "Gaussian.WickRows.positive",
     "PairData.positive_threshold", "Components.cubic",
 ])
+
+pure_route = [short + name for name in (
+    "short_cost", "small_power", "propagate_detector", "small_first", "small_second",
+    "square_with_powers", "tested_detector", "first_detector", "second_detector",
+)] + [joint + name for name in (
+    "detector_mean_uniform", "detector_gram_range", "DetectorIndex.sum_error", "scalar_limit",
+    "PrimeMoment.propagate_pair", "PrimeMoment.wick_limit", "test_continuous",
+)]
+check(intervals + "pure_rows", pure_route)
+check(intervals + "pure_window", [intervals + "pure_rows", "Gaussian.WindowData.first_limit",
+    "Gaussian.WindowData.square_limit", "Gaussian.WindowData.product_limit"])
+check(intervals + "reduced_window", [intervals + "conditional_window", intervals + "assemble",
+    intervals + "pure_rows"])

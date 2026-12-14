@@ -33,7 +33,7 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 ## From the fixed pair to Theorem 1.2
 
-[Lemma 16.1](proofs/AllIntervals.md) has a relative proof for all six insertions, polynomial tests and all interval rectangles. [The conditional argument](proofs/Conditional.md) now handles positive limiting mass, signed detector insertions and simultaneous nonvanishing. The next step is to calculate the raw Wick moments for the two detector means, then their three products and four correlations with the mollified values. Component majorants also need Wick moments. The short sums and the actual central logarithms are distinct random variables.
+[Lemma 16.1](proofs/AllIntervals.md) has a relative proof for all six insertions, polynomial tests and all interval rectangles. [The conditional argument](proofs/Conditional.md) now handles positive limiting mass, signed detector insertions and simultaneous nonvanishing. [The five pure detector moments](proofs/DetectorFive.md) are proved, including their conditional versions. The next step is to compute the four correlations with the mollified values after insertion of short-sum powers. Component majorants also need Wick moments. The short sums and the actual central logarithms are distinct random variables.
 
 [Joint.theorem_1_1](../QuadraticTwists/SemiPowers.lean) displays the external inputs. The harmonic estimates at the required length are proved. See the [inspection log](../verification/fixed-pair.log) for the precise quantifiers.
 

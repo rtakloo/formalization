@@ -552,6 +552,12 @@ QuadraticTwists/DetectorDiagonal.lean	9	QuadraticTwists.Arithmetic.Joint.prefix_
 QuadraticTwists/DetectorDiagonal.lean	26	QuadraticTwists.Arithmetic.Joint.self_windows
 QuadraticTwists/DetectorFactor.lean	10	QuadraticTwists.Arithmetic.Joint.rectSum_eq
 QuadraticTwists/DetectorFactor.lean	21	QuadraticTwists.Arithmetic.Joint.rectLeft_eq
+QuadraticTwists/DetectorFive.lean	19	QuadraticTwists.Arithmetic.Joint.Intervals.gram_trace
+QuadraticTwists/DetectorFive.lean	27	QuadraticTwists.Arithmetic.Joint.Intervals.pure_rows
+QuadraticTwists/DetectorGaussian.lean	22	QuadraticTwists.Arithmetic.Joint.ShortGaussian.square_with_powers
+QuadraticTwists/DetectorGaussian.lean	33	QuadraticTwists.Arithmetic.Joint.ShortGaussian.tested_detector
+QuadraticTwists/DetectorGaussian.lean	44	QuadraticTwists.Arithmetic.Joint.ShortGaussian.first_detector
+QuadraticTwists/DetectorGaussian.lean	51	QuadraticTwists.Arithmetic.Joint.ShortGaussian.second_detector
 QuadraticTwists/DetectorGram.lean	14	QuadraticTwists.Arithmetic.Joint.detector_diagonal
 QuadraticTwists/DetectorGram.lean	26	QuadraticTwists.Arithmetic.Joint.detector_gram_range
 QuadraticTwists/DetectorGram.lean	52	QuadraticTwists.Arithmetic.Joint.detector_gram_fixed
@@ -589,6 +595,8 @@ QuadraticTwists/DetectorSecond.lean	25	QuadraticTwists.Arithmetic.Joint.Detector
 QuadraticTwists/DetectorSecond.lean	38	QuadraticTwists.Arithmetic.Joint.DetectorIndex.sum_error
 QuadraticTwists/DetectorSecond.lean	69	QuadraticTwists.Arithmetic.Joint.detector_second_bound
 QuadraticTwists/DetectorSecond.lean	102	QuadraticTwists.Arithmetic.Joint.detector_second
+QuadraticTwists/DetectorSmall.lean	13	QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_first
+QuadraticTwists/DetectorSmall.lean	26	QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_second
 QuadraticTwists/DetectorSplit.lean	18	QuadraticTwists.Arithmetic.Joint.DetectorSplit.single
 QuadraticTwists/DetectorSplit.lean	26	QuadraticTwists.Arithmetic.Joint.DetectorSplit.double
 QuadraticTwists/DetectorSplit.lean	51	QuadraticTwists.Arithmetic.Joint.DetectorSplit.rectangle
@@ -608,6 +616,9 @@ QuadraticTwists/DetectorTransfer.lean	77	QuadraticTwists.Arithmetic.Joint.test_c
 QuadraticTwists/DetectorVariance.lean	24	QuadraticTwists.Arithmetic.Joint.rect_limit
 QuadraticTwists/DetectorVariance.lean	42	QuadraticTwists.Arithmetic.Joint.scalar_limit
 QuadraticTwists/DetectorVariance.lean	67	QuadraticTwists.Arithmetic.Joint.gram_of_windows
+QuadraticTwists/DetectorWalk.lean	8	QuadraticTwists.Arithmetic.Joint.ShortGaussian.short_cost
+QuadraticTwists/DetectorWalk.lean	22	QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_power
+QuadraticTwists/DetectorWalk.lean	39	QuadraticTwists.Arithmetic.Joint.ShortGaussian.propagate_detector
 QuadraticTwists/Diagonal.lean	27	QuadraticTwists.Arithmetic.Diagonal.mass_nonneg
 QuadraticTwists/Diagonal.lean	29	QuadraticTwists.Arithmetic.Diagonal.v_bound
 QuadraticTwists/Diagonal.lean	42	QuadraticTwists.Arithmetic.Diagonal.summable_plain
@@ -2203,6 +2214,9 @@ QuadraticTwists/Projection.lean	535	QuadraticTwists.Projection.phase_mixed
 QuadraticTwists/Projection.lean	663	QuadraticTwists.Projection.shifted_derivative
 QuadraticTwists/Projection.lean	731	QuadraticTwists.Projection.shifted_deriv_anti
 QuadraticTwists/Projection.lean	795	QuadraticTwists.Projection.shifted_deriv_bounds
+QuadraticTwists/PureWindow.lean	22	QuadraticTwists.Arithmetic.Joint.Intervals.assemble
+QuadraticTwists/PureWindow.lean	27	QuadraticTwists.Arithmetic.Joint.Intervals.pure_window
+QuadraticTwists/PureWindow.lean	78	QuadraticTwists.Arithmetic.Joint.Intervals.reduced_window
 QuadraticTwists/QuadraticTilt.lean	13	QuadraticTwists.Arithmetic.Sieve.quadratic_main_vanish
 QuadraticTwists/QuadraticTilt.lean	42	QuadraticTwists.Arithmetic.Sieve.quadratic_limit
 QuadraticTwists/QuadraticWick.lean	13	QuadraticTwists.Arithmetic.Joint.WalkTrace.cover

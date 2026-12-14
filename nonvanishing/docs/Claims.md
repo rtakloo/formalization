@@ -25,7 +25,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
 | [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. [Joint.cubic_normalized](proofs/Conditional.md) proves (14.4) at this exponent for continuous nonnegative tests of mass one. The full exponent range remains open. |
 | [Lemma 16.1](#item-16-1) | 40 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
-| [Lemma 16.2](#item-16-2) | 42 | Conditional | [Intervals.conditional_window](proofs/Conditional.md) deduces all four projection estimates and simultaneous nonvanishing at θ = 3333/10000 from nine raw detector moment families and four majorants. These arithmetic hypotheses remain open. |
+| [Lemma 16.2](#item-16-2) | 42 | Conditional | [Intervals.pure_window](proofs/DetectorFive.md) proves the conditional means and Gram matrix at θ = 3333/10000. [Intervals.reduced_window](proofs/Conditional.md) still requires the four mollifier–detector moment families and four component majorants. |
 | [Theorem 18.1](#item-18-1) | 46 | Conditional | Gaussian handles bounded interval and tail deductions under its explicit comparison assumptions. The arithmetic bounds and the full conductor and test uniformity are open. |
 | [Theorem 19.1](#item-19-1) | 48 | Conditional | Moments.Family.fixed_list_of_pairs and growing_prefix prove the covariance and block deductions. The arithmetic moment and leakage estimates are open. |
 | [Theorem 19.2](#item-19-2) | 48 | Conditional | Span.theorem19_2 uses a mixed trace estimate and hypotheses on the rows. Their arithmetic verification remains. |
@@ -442,7 +442,7 @@ allowing infinite endpoints, we also have
 
 ## Item 16.2
 
-Lemma 16.2, page 42, TeX lines 3117–3122. **Conditional.** [Intervals.conditional_window](proofs/Conditional.md) deduces all four projection estimates and simultaneous nonvanishing at θ = 3333/10000 from nine raw detector moment families and four majorants. These arithmetic hypotheses remain open.
+Lemma 16.2, page 42, TeX lines 3117–3122. **Conditional.** [Intervals.pure_window](proofs/DetectorFive.md) proves the conditional means and Gram matrix at θ = 3333/10000. [Intervals.reduced_window](proofs/Conditional.md) still requires the four mollifier–detector moment families and four component majorants.
 
 ```tex
 \begin{lemma}\label{lem:cond}

@@ -553,6 +553,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.self_windows
 #check @QuadraticTwists.Arithmetic.Joint.rectSum_eq
 #check @QuadraticTwists.Arithmetic.Joint.rectLeft_eq
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.gram_trace
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.pure_rows
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.square_with_powers
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.tested_detector
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.first_detector
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.second_detector
 #check @QuadraticTwists.Arithmetic.Joint.detector_diagonal
 #check @QuadraticTwists.Arithmetic.Joint.detector_gram_range
 #check @QuadraticTwists.Arithmetic.Joint.detector_gram_fixed
@@ -590,6 +596,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.DetectorIndex.sum_error
 #check @QuadraticTwists.Arithmetic.Joint.detector_second_bound
 #check @QuadraticTwists.Arithmetic.Joint.detector_second
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_first
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_second
 #check @QuadraticTwists.Arithmetic.Joint.DetectorSplit.single
 #check @QuadraticTwists.Arithmetic.Joint.DetectorSplit.double
 #check @QuadraticTwists.Arithmetic.Joint.DetectorSplit.rectangle
@@ -609,6 +617,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.rect_limit
 #check @QuadraticTwists.Arithmetic.Joint.scalar_limit
 #check @QuadraticTwists.Arithmetic.Joint.gram_of_windows
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.short_cost
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_power
+#check @QuadraticTwists.Arithmetic.Joint.ShortGaussian.propagate_detector
 #check @QuadraticTwists.Arithmetic.Diagonal.mass_nonneg
 #check @QuadraticTwists.Arithmetic.Diagonal.v_bound
 #check @QuadraticTwists.Arithmetic.Diagonal.summable_plain
@@ -2204,6 +2215,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Projection.shifted_derivative
 #check @QuadraticTwists.Projection.shifted_deriv_anti
 #check @QuadraticTwists.Projection.shifted_deriv_bounds
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.assemble
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.pure_window
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.reduced_window
 #check @QuadraticTwists.Arithmetic.Sieve.quadratic_main_vanish
 #check @QuadraticTwists.Arithmetic.Sieve.quadratic_limit
 #check @QuadraticTwists.Arithmetic.Joint.WalkTrace.cover

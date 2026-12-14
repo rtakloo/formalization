@@ -553,6 +553,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.self_windows
 #print axioms QuadraticTwists.Arithmetic.Joint.rectSum_eq
 #print axioms QuadraticTwists.Arithmetic.Joint.rectLeft_eq
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.gram_trace
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.pure_rows
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.square_with_powers
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.tested_detector
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.first_detector
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.second_detector
 #print axioms QuadraticTwists.Arithmetic.Joint.detector_diagonal
 #print axioms QuadraticTwists.Arithmetic.Joint.detector_gram_range
 #print axioms QuadraticTwists.Arithmetic.Joint.detector_gram_fixed
@@ -590,6 +596,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.DetectorIndex.sum_error
 #print axioms QuadraticTwists.Arithmetic.Joint.detector_second_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.detector_second
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_first
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_second
 #print axioms QuadraticTwists.Arithmetic.Joint.DetectorSplit.single
 #print axioms QuadraticTwists.Arithmetic.Joint.DetectorSplit.double
 #print axioms QuadraticTwists.Arithmetic.Joint.DetectorSplit.rectangle
@@ -609,6 +617,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.rect_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.scalar_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.gram_of_windows
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.short_cost
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.small_power
+#print axioms QuadraticTwists.Arithmetic.Joint.ShortGaussian.propagate_detector
 #print axioms QuadraticTwists.Arithmetic.Diagonal.mass_nonneg
 #print axioms QuadraticTwists.Arithmetic.Diagonal.v_bound
 #print axioms QuadraticTwists.Arithmetic.Diagonal.summable_plain
@@ -2204,6 +2215,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Projection.shifted_derivative
 #print axioms QuadraticTwists.Projection.shifted_deriv_anti
 #print axioms QuadraticTwists.Projection.shifted_deriv_bounds
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.assemble
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.pure_window
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.reduced_window
 #print axioms QuadraticTwists.Arithmetic.Sieve.quadratic_main_vanish
 #print axioms QuadraticTwists.Arithmetic.Sieve.quadratic_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.WalkTrace.cover
