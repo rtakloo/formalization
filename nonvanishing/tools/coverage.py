@@ -162,3 +162,21 @@ check(joint + "theorem_1_1", mixed + smooth + profiles + even_moments + semiprim
     prime_moment + "prime_fourth", joint + "semiprime_third", joint + "pair_of_powers",
     joint + "both_probabilities", transfer + "from_formulas", "PairData.joint_size",
 ], smoothing=True)
+
+short = joint + "ShortGaussian."
+walks = [prime_moment + name for name in (
+    "commute", "load_mul", "next_control", "mixed_control", "unit_error",
+    "cap_bound", "contraction_limit", "wick_limit",
+)]
+short_inputs = walks + [prime_moment + name for name in (
+    "propagate_pair", "pair_tested", "local_wick", "continuous_wick",
+)] + [short + name for name in (
+    "strip_log", "signed_bound", "ratio_limit", "reciprocal_limit", "self_limit",
+    "cross_limit", "rows", "moments",
+)] + [
+    joint + "test_continuous", "Typical.reciprocals",
+    "Arithmetic.MixedCharacter.mangoldt_bound", "Arithmetic.MixedCharacter.remove_powers",
+]
+check(prime_moment + "wick_limit", walks[:-1])
+check(short + "polynomial", short_inputs)
+check(short + "rectangles", short_inputs + ["Gaussian.Mixed.positive"])

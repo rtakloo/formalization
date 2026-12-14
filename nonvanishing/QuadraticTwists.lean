@@ -235,6 +235,7 @@ import QuadraticTwists.SharpLog
 import QuadraticTwists.SharpRegroup
 import QuadraticTwists.SharpSecond
 import QuadraticTwists.ShortArc
+import QuadraticTwists.ShortGaussian
 import QuadraticTwists.SingleDensity
 import QuadraticTwists.SmallDelta
 import QuadraticTwists.SmoothMellin
@@ -272,6 +273,7 @@ import QuadraticTwists.UnitProfile
 import QuadraticTwists.VerticalLaws
 import QuadraticTwists.VerticalLimit
 import QuadraticTwists.VerticalTrace
+import QuadraticTwists.WickWalk
 import QuadraticTwists.WindowEdge
 import QuadraticTwists.WindowIntegral
 import QuadraticTwists.WindowJets

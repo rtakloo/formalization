@@ -9,7 +9,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
 | [Theorem 1.1](#item-1-1) | 2 | Relative | [Joint.theorem_1_1](proofs/PairReduction.md) gives simultaneous nonvanishing and the strict size bound with lower limit at least $10^{-16}$ in both normalized measures. The detector estimates are derived at the required length. |
-| [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. Arithmetic input and the extension to all intervals and tests remain. |
+| [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. [ShortGaussian](proofs/ShortGaussian.md) treats the short sums without mollifiers. The weighted moments, logarithm comparisons and full interval and measure changes remain. |
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
 | [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
 | [Corollary 1.5](#item-1-5) | 3 | Relative | [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved. |
@@ -24,7 +24,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
 | [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. The full exponent range and the separate bound (14.4) for the combined polynomial remain. |
-| [Lemma 16.1](#item-16-1) | 40 | Partial | GaussTilt proves tilt and polynomial error deductions. The mixed arithmetic moment comparisons and model estimates are open. |
+| [Lemma 16.1](#item-16-1) | 40 | Partial | [ShortGaussian](proofs/ShortGaussian.md) proves the polynomial limit for $F=1$ and continuous local tests, and the bounded open rectangle limit for nonnegative continuous tests. Mollifier insertions and the full interval statement remain. |
 | [Lemma 16.2](#item-16-2) | 42 | Conditional | The conditioning argument requires moment and component bounds and the standard moment criterion. See the Gaussian note for scope. |
 | [Theorem 18.1](#item-18-1) | 46 | Conditional | Gaussian handles bounded interval and tail deductions under its explicit comparison assumptions. The arithmetic bounds and the full conductor and test uniformity are open. |
 | [Theorem 19.1](#item-19-1) | 48 | Conditional | Moments.Family.fixed_list_of_pairs and growing_prefix prove the covariance and block deductions. The arithmetic moment and leakage estimates are open. |
@@ -64,7 +64,7 @@ $(\log K)^{-1/2-\varepsilon_0}$ for any fixed $\varepsilon_0>0$.
 
 ## Item 1.2
 
-Theorem 1.2, page 2, TeX lines 157–169. **Conditional.** GaussTilt and Gaussian give the probability argument in bounded windows. Arithmetic input and the extension to all intervals and tests remain.
+Theorem 1.2, page 2, TeX lines 157–169. **Conditional.** GaussTilt and Gaussian give the probability argument in bounded windows. [ShortGaussian](proofs/ShortGaussian.md) treats the short sums without mollifiers. The weighted moments, logarithm comparisons and full interval and measure changes remain.
 
 ```tex
 \begin{theorem}\label{thm:joint}
@@ -417,7 +417,7 @@ two fixed discriminants. The error terms may depend on the fixed data.
 
 ## Item 16.1
 
-Lemma 16.1, page 40, TeX lines 2895–2912. **Partial.** GaussTilt proves tilt and polynomial error deductions. The mixed arithmetic moment comparisons and model estimates are open.
+Lemma 16.1, page 40, TeX lines 2895–2912. **Partial.** [ShortGaussian](proofs/ShortGaussian.md) proves the polynomial limit for $F=1$ and continuous local tests, and the bounded open rectangle limit for nonnegative continuous tests. Mollifier insertions and the full interval statement remain.
 
 ```tex
 \begin{lemma}\label{lem:AGauss}

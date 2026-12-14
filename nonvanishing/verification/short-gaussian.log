@@ -1,0 +1,93 @@
+PrimeMoment.commute : ∀ (S : Finset ℕ) (a c : ℕ → ℝ),
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (f : ℕ → ℝ) (n : ℕ),
+      PrimeMoment.up S c (PrimeMoment.step S a f) n =
+        PrimeMoment.step S a (PrimeMoment.up S c f) n + (PrimeMoment.cov S c a - PrimeMoment.blocked S c a n) * f n
+PrimeMoment.unit_error : ∀ (S : Finset ℕ) (a b c w : ℕ → ℝ),
+  (∀ p ∈ S, Nat.Prime p) →
+    (∀ p ∈ S, |a p| ≤ w p) →
+      (∀ p ∈ S, |b p| ≤ w p) →
+        ∀ {e : ℝ},
+          0 ≤ e →
+            (∀ p ∈ S, |c p * a p| ≤ e) →
+              (∀ p ∈ S, |c p * b p| ≤ e) →
+                ∀ (i j : ℕ),
+                  |PrimeMoment.step S c (PrimeMoment.mixed S a b i j) 1 - PrimeMoment.contraction S a b c i j 1| ≤
+                    ↑(i + j) * ↑(i + j) * e * PrimeMoment.walk S w (i + j - 1) 1
+@PrimeMoment.wick_limit : ∀ {T : ℕ → Finset ℕ} {x y : ℕ → ℕ → ℝ},
+  PrimeMoment.Diffuse T x y →
+    Filter.Tendsto (fun k => PrimeMoment.cov (T k) (x k) (x k)) Filter.atTop (nhds 1) →
+      Filter.Tendsto (fun k => PrimeMoment.cov (T k) (y k) (y k)) Filter.atTop (nhds 1) →
+        Filter.Tendsto (fun k => PrimeMoment.cov (T k) (x k) (y k)) Filter.atTop (nhds 0) →
+          ∀ (i j : ℕ),
+            Filter.Tendsto (fun k => PrimeMoment.mixed (T k) (x k) (y k) i j 1) Filter.atTop (nhds (wick i * wick j))
+ShortGaussian.Z_formula : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ)
+  (D : QuadraticTwists.Arithmetic.Twist) (k : ℕ) (i : Fin (J k).F.d),
+  ShortGaussian.Z J P D k i =
+    (∑ p ∈ QuadraticTwists.Arithmetic.Sieve.primes (ShortGaussian.Y (QuadraticTwists.Arithmetic.Sieve.K (J k))) \ P,
+        QuadraticTwists.Arithmetic.Sieve.alpha D p * QuadraticTwists.Arithmetic.Sieve.eigen (J k).F i p) /
+      √(ShortGaussian.B (QuadraticTwists.Arithmetic.Sieve.K (J k)))
+ShortGaussian.polynomial : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (R : QuadraticTwists.Arithmetic.Pair)
+  (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+      QuadraticTwists.Arithmetic.Petersson.Inputs →
+        QuadraticTwists.Arithmetic.SecondStart.Hecke →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+              R.D₁.q.primeFactors ⊆ P →
+                R.D₂.q.primeFactors ⊆ P →
+                  (∀ (k : ℕ) (t : Fin (J k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (J k).F t) →
+                    ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan)
+                      (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                      Continuous G →
+                        ∀ (U : Finset (ℕ × ℕ)) (c : ℕ × ℕ → ℝ),
+                          Filter.Tendsto
+                            (fun k =>
+                              QuadraticTwists.Arithmetic.TraceError.mean (J k).F fun t =>
+                                G (QuadraticTwists.Arithmetic.Transfer.coords P hp D (J k).F t) *
+                                  ∑ r ∈ U,
+                                    c r * (ShortGaussian.Z J P R.D₁ k t ^ r.1 * ShortGaussian.Z J P R.D₂ k t ^ r.2))
+                            Filter.atTop
+                            (nhds
+                              ((∑ r ∈ U, c r * (wick r.1 * wick r.2)) *
+                                ∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                                  G z ∂MeasureTheory.Measure.pi fun x => QuadraticTwists.Arithmetic.Transfer.satoTate))
+def QuadraticTwists.Gaussian.MethodOfMoments : Prop :=
+∀ {N : ℕ → ℕ} (p : Laws N) (x y : QuadraticTwists.Gaussian.Vector N),
+  (∀ (a b : ℕ), Filter.Tendsto (fun k => (p k).avg (mon x y a b k)) Filter.atTop (nhds (wick a * wick b))) →
+    ∀ (I : Box) (ξ : ℝ),
+      Valid I ξ → Filter.Tendsto (fun k => (p k).mass (region x y I ξ k)) Filter.atTop (nhds (limitMass I ξ))
+ShortGaussian.rectangles : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (R : QuadraticTwists.Arithmetic.Pair)
+  (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+      QuadraticTwists.Arithmetic.Petersson.Inputs →
+        QuadraticTwists.Arithmetic.SecondStart.Hecke →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+              R.D₁.q.primeFactors ⊆ P →
+                R.D₂.q.primeFactors ⊆ P →
+                  (∀ (k : ℕ) (t : Fin (J k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (J k).F t) →
+                    ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan)
+                      (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                      Continuous G →
+                        MethodOfMoments →
+                          (∀ (v : QuadraticTwists.Arithmetic.Transfer.Cube P), 0 ≤ G v) →
+                            ∀ (I : Box) (ξ : ℝ),
+                              Valid I ξ →
+                                Filter.Tendsto
+                                  (fun k =>
+                                    ∑ t ∈ region (ShortGaussian.Z J P R.D₁) (ShortGaussian.Z J P R.D₂) I ξ k,
+                                      QuadraticTwists.Arithmetic.TraceError.weight (J k).F t *
+                                        G (QuadraticTwists.Arithmetic.Transfer.coords P hp D (J k).F t))
+                                  Filter.atTop
+                                  (nhds
+                                    ((∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                                        G
+                                          z ∂MeasureTheory.Measure.pi fun x =>
+                                          QuadraticTwists.Arithmetic.Transfer.satoTate) *
+                                      limitMass I ξ))
+'QuadraticTwists.Arithmetic.Joint.PrimeMoment.wick_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.ShortGaussian.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.ShortGaussian.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
