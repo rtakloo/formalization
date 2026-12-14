@@ -1,0 +1,75 @@
+Sieve.moving_uniform : FirstMoment.External →
+  SecondStart.Hecke →
+    ∀ (P : Finset ℕ),
+      (∀ p ∈ P, Nat.Prime p) →
+        ∀ {s : ℕ},
+          Sieve.LocalIndex P s →
+            ∀ {δ a M A : ℝ},
+              0 < M →
+                0 < a →
+                  δ + 3 * a < 1 →
+                    0 < A →
+                      ∃ C K₀,
+                        0 < C ∧
+                          ∀ (J : Instance),
+                            K₀ ≤ Sieve.K J →
+                              sign J.F J.D = 1 →
+                                ↑J.D.q ≤ M * Sieve.K J ^ δ →
+                                  ∀ (n : ℕ),
+                                    0 < n →
+                                      ↑n ≤ (Sieve.K J ^ a) ^ 2 →
+                                        s.Coprime n →
+                                          let B := Sieve.box J P a;
+                                          |(TraceError.mean J.F fun i =>
+                                                  Sieve.eigen J.F i s * (B.value i * Sieve.eigen J.F i n)) -
+                                                Sieve.shiftedLinear B s n (Sieve.testedMain J.D P) /
+                                                  (2 * B.normalizer)| ≤
+                                            C * Sieve.K J ^ (-A)
+Joint.nonconstant_correlation : ∀ (J : ℕ → Instance) (P : Finset ℕ),
+  (∀ p ∈ P, Nat.Prime p) →
+    Sieve.PrimeEstimates →
+      FirstMoment.External →
+        SecondStart.Hecke →
+          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (J k).D = (J 0).D) →
+              (∀ (k : ℕ), sign (J k).F (J k).D = 1) →
+                ∀ {s : ℕ},
+                  Sieve.LocalIndex P s →
+                    s ≠ 1 →
+                      ∀ (Y : Twist),
+                        Filter.Tendsto
+                          (fun k =>
+                            TraceError.mean (J k).F fun i =>
+                              Sieve.eigen (J k).F i s * (Joint.V (J k) P i * Joint.UAt (J k) Y i))
+                          Filter.atTop (nhds 0)
+def QuadraticTwists.Arithmetic.Joint.FiniteProfile : (ℕ → Instance) → Finset ℕ → Prop :=
+fun J P =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∀ a ∈ Joint.DetectorIndex.active (Sieve.K (J k) ^ QuadraticTwists.Projection.θ),
+          |Joint.coefficient (J k) P 1 (Joint.DetectorIndex.idx a) -
+                Joint.DetectorIndex.factorAt (Sieve.K (J k) ^ QuadraticTwists.Projection.θ) (J k).D a| ≤
+            ε / √↑(Joint.DetectorIndex.idx a)
+Joint.pair_of_finite_profiles : ∀ (R : ℕ → Pair),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        (Transfer.Inputs fun k => (R k).F) →
+          Transfer.Ramanujan →
+            Filter.Tendsto (fun k => Sieve.K (Joint.left R k)) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+                (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                  MixedInput.AdditiveDavenport →
+                    (∀ (j : ℕ),
+                        0 < j →
+                          Joint.FiniteProfile (Joint.left R) (Joint.jointPlaces (R 0) j) ∧
+                            Joint.FiniteProfile (Joint.right R) (Joint.jointPlaces (R 0) j)) →
+                      (∀ (j : ℕ),
+                          0 < j →
+                            Joint.DetectorPowers (Joint.left R) (Joint.jointPlaces (R 0) j) ∧
+                              Joint.DetectorPowers (Joint.right R) (Joint.jointPlaces (R 0) j)) →
+                        (Joint.BothProbabilities R fun k => (R k).simultaneous) ∧
+                          ∀ (ε : ℝ), 0 < ε → Joint.BothProbabilities R fun k => Joint.pairSize (R k) ε
+'QuadraticTwists.Arithmetic.Joint.nonconstant_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.pair_of_finite_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]

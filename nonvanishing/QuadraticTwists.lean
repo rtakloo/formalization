@@ -167,6 +167,7 @@ import QuadraticTwists.Mollifier
 import QuadraticTwists.MollifierNorm
 import QuadraticTwists.Moments
 import QuadraticTwists.Mono
+import QuadraticTwists.MovingCorrelations
 import QuadraticTwists.NormalizerGrowth
 import QuadraticTwists.ObservableBound
 import QuadraticTwists.OffSeries

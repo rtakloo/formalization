@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 276 Lean modules contain 2,876 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 11 have relative proofs, 13 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 277 Lean modules contain 2,892 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 11 have relative proofs, 13 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Theorem 1.4.** For $0\le\delta<1/2$, $q\le M K^\delta$ and every fixed positive $\varepsilon$, [SingleDensity.lean](QuadraticTwists/SingleDensity.lean) proves that the ordinary fraction and unnormalized harmonic mass of forms with $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ are both at least $(1-2\delta)/(4+\delta)-o(1)$. It gives $1/4$ for subpower conductors. This uses the [trace bounds](docs/proofs/TraceBounds.md), the [sharp moments](docs/proofs/SharpDensity.md) and [both smoothing estimates](docs/proofs/SingleDensity.md). The relative hypotheses are visible in `Sieve.density_from_formulas`.
 
@@ -10,7 +10,7 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Proposition 12.1.** [MixedLimit.lean](QuadraticTwists/MixedLimit.lean) proves all five [mollified moments](docs/proofs/MixedLimit.md) for fixed distinct twists and continuous real local tests. [DetectorLimits.lean](QuadraticTwists/DetectorLimits.lean) proves [equations (14.1)–(14.2)](docs/proofs/DetectorLimits.md) at $\theta=3333/10000$. The product-character estimates use Davenport cancellation at rational frequencies.
 
-**What remains.** [PairReduction.lean](QuadraticTwists/PairReduction.lean) gives both conclusions of Theorem 1.1 assuming [the remaining detector correlations and higher moments](docs/proofs/PairReduction.md). The later sections have additional outstanding claims. The [general and cited inputs](docs/External.md) are explicit hypotheses throughout, including specialized formulas for the change of measure.
+**What remains.** [MovingCorrelations.lean](QuadraticTwists/MovingCorrelations.lean) gives both conclusions of Theorem 1.1 assuming [finite coefficient estimates](docs/proofs/MovingCorrelations.md) and [higher moments](docs/proofs/PairReduction.md). The later sections have additional outstanding claims. The [general and cited inputs](docs/External.md) are explicit hypotheses throughout, including specialized formulas for the change of measure.
 
 - [Status and remaining work](docs/Status.md)
 - [All 38 manuscript statements and their coverage](docs/Claims.md)

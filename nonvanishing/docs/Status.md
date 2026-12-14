@@ -11,7 +11,7 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 - [Theorem 1.4](proofs/SingleDensity.md) is proved at $(\log K)^{-1/2-\varepsilon}$ in both counts. `Sieve.lemma_10_1` gives the uniform exceptional-mass estimate. `Sieve.taper_cost_raw` controls the mean-square smoothing error.
 - [Corollary 1.5](proofs/LocalConditions.md) gives the continuous and box bounds. [Lemma 11.1](proofs/EulerTruncation.md) proves the local weight comparison for every finite prime set.
 - [Proposition 12.1](proofs/MixedLimit.md) proves all five limits for distinct fixed twists, including the unequal-twist covariance. [The pure detector estimates](proofs/DetectorLimits.md) cover (14.1)–(14.2) at the exponent needed in §15.
-- [PairReduction](proofs/PairReduction.md) proves both conclusions of Theorem 1.1 under the remaining harmonic correlations and power bounds.
+- [MovingCorrelations](proofs/MovingCorrelations.md) reduces Theorem 1.1 to finite coefficient estimates and component power bounds.
 - [RankTail.simple_zeros](../QuadraticTwists/RankTail.lean) derives 37/64 under the coefficient limits, typical estimates and other displayed inputs. The conditional proof of exponential decay includes n = 0.
 
 ## Coverage by argument
@@ -25,7 +25,7 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 | §§6–9 | [Stationary phase](proofs/StationaryPhase.md), [character decomposition](proofs/Primary.md), [signed reindexing](proofs/ScaledIndex.md), [Möbius sums](proofs/MobiusBox.md) and [uniform costs](proofs/ScaledCost.md) establish the [tested bounds](proofs/TraceBounds.md). | The proof estimates the leading sum directly. The older packet representations are unused. |
 | §§10 and 12 | [Normalizers](proofs/Mollifier.md), [tested first moment](proofs/Linear.md), [sharp moments](proofs/SharpDensity.md), [smoothing and typical size](proofs/SingleDensity.md), [local bounds](proofs/LocalConditions.md) and [mixed moments](proofs/MixedLimit.md) via [finite prime replacements](proofs/MixedReplace.md). | The finer varying scale after Lemma 10.1 is separate. The alternative infinite two-variable expansion in §12 is bypassed. |
 | §11 | [Transfer](proofs/Transfer.md), [exact local comparison](proofs/EulerTruncation.md), [Sato–Tate density](proofs/SatoDensity.md) and [two vertical laws](proofs/VerticalLaws.md). | The specialized external trace and norm formulas still require a source-normalization check for an independent arithmetic audit. |
-| §§13–15 | Intersection, projection integrals, finite coefficient profiles, [detector means and products](proofs/DetectorLimits.md) for the required length, [transfer](proofs/DetectorTransfer.md) and the [joint reduction](proofs/PairReduction.md). | Prove the detector correlations with the mollifiers, the absolute moment bounds and the arbitrary-length version of Lemma 14.1. |
+| §§13–15 | Intersection, projection integrals, finite coefficient profiles, [detector means and products](proofs/DetectorLimits.md) for the required length, [transfer](proofs/DetectorTransfer.md) and the [joint reduction](proofs/PairReduction.md). | Prove the unit-index coefficient profiles, the absolute moment bounds and the arbitrary-length version of Lemma 14.1. |
 | §§16–18 | [Gaussian comparisons](proofs/Gaussian.md) include positive tilts, polarization, conditioning and logarithmic upper and lower estimates. | Prove independent model and arithmetic mixed moments, smoothing, tails and the local approximation. Complete the interval and measure changes. |
 | §§19–20 | [Span and plus space](proofs/Span.md), list estimates, [exceptional pairs](proofs/Exceptions.md), finite large-value inequalities and [resonance](proofs/Resonance.md). | Realize arithmetic rows. Prove the pairwise moment and leakage inputs for fixed lists, the moving-conductor estimates, the uniform mixed trace and the resonator estimates. |
 | §21 | [Rank and residue](proofs/Rank.md) and [RankTail](proofs/RankTail.md) prove derivative algebra, Legendre optimization, the Chebyshev tail and simple-zero implication. | Prove the differentiated trace asymptotics and typical estimates in `Residue.CoefficientLimits`. Complete arithmetic transfer. |
@@ -33,8 +33,8 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 ## Resume the simultaneous nonvanishing proof
 
-Start with [Joint.pair_from_formulas](../QuadraticTwists/PairReduction.lean). Beyond the arithmetic data, general inputs and admissibility assumptions, the two remaining premises are defined in [DetectorPass](../QuadraticTwists/DetectorPass.lean). See the [precise quantifiers](proofs/PairReduction.md).
+Start with [Joint.pair_of_finite_profiles](../QuadraticTwists/MovingCorrelations.lean). Beyond the existing general inputs and arithmetic data, two estimates remain for each twist at each fixed positive truncation.
 
-1. Prove `DetectorCorrelations` for every fixed positive truncation. Insert the growing Hecke index into the first moment at length $X^3$ and sum the one- and two-prime profiles in (14.3).
+1. Prove [Joint.FiniteProfile](proofs/MovingCorrelations.md) for the unit index in (14.3). The moving first moment and all nonconstant local components are proved.
 2. Prove `DetectorPowers` using the even prime-sum moments through order twelve, followed by the three product decompositions. The [upper transfer argument](proofs/DetectorHigh.md) uses a strict margin in the constants.
 3. The conclusion covers nonvanishing and simultaneous strict size in both normalized measures. For §20 the common-period trace for a fixed pair remains insufficient. That application requires the calculation with $Z=q_1q_2v$ and uniformity in varying conductors.

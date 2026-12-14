@@ -128,3 +128,10 @@ check(joint + "pair_from_formulas", mixed + smooth + detectors + [
     joint + "high_transfer", joint + "project_harmonic", joint + "both_probabilities",
     "PairData.joint_size", transfer + "from_formulas",
 ], smoothing=True)
+check(joint + "nonconstant_correlation", [
+    sieve + "moving_uniform", joint + "coefficient_zero", joint + "compare_square", joint + "active_mass",
+])
+check(joint + "pair_of_finite_profiles", [
+    joint + "correlations_of_energy", joint + "finite_to_energy", joint + "pair_of_detector_bounds",
+    sieve + "moving_uniform", joint + "compare_square",
+], smoothing=True)
