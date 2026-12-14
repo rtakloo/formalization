@@ -8,7 +8,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
-| [Theorem 1.1](#item-1-1) | 2 | Conditional | Joint.pair_of_cross_estimates and [Joint.pair_size_of_cross_estimates](proofs/PairSize.md) give both conclusions for the common events, conditional on mixed covariance and the projected estimates for each fixed clipped law. The two individual moments and the loss at the strict size thresholds are proved. |
+| [Theorem 1.1](#item-1-1) | 2 | Conditional | [Joint.pair_from_formulas](proofs/PairReduction.md) gives both events in ordinary and normalized harmonic probability. The mixed covariance and (14.1)–(14.2) are proved at the required length. The remaining assumptions are the correlations (14.3) and upper bounds on the fourth and third absolute moments of the two components used in §15. |
 | [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. Arithmetic input and the extension to all intervals and tests remain. |
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
 | [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
@@ -21,9 +21,9 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
 | [Lemma 10.1](#item-10-1) | 28 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
 | [Lemma 11.1](#item-11-1) | 30 | Relative | [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md). |
-| [Proposition 12.1](#item-12-1) | 33 | Partial | [Sieve.continuous_moments](proofs/LocalConditions.md) proves the linear and equal-twist limits with the actual local integral for every continuous test under subpower growth. The unequal-twist covariance is open. |
+| [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
-| [Lemma 14.1](#item-14-1) | 35 | Partial | Projection computes the constant, Detection proves finite coefficient profiles and Projected constructs the statistics. ProjectedEstimates remains open. |
+| [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. The general length, mollifier correlations and higher moments remain. See the [two remaining sets of estimates](proofs/PairReduction.md). |
 | [Lemma 16.1](#item-16-1) | 40 | Partial | GaussTilt proves tilt and polynomial error deductions. The mixed arithmetic moment comparisons and model estimates are open. |
 | [Lemma 16.2](#item-16-2) | 42 | Conditional | The conditioning argument requires moment and component bounds and the standard moment criterion. See the Gaussian note for scope. |
 | [Theorem 18.1](#item-18-1) | 46 | Conditional | Gaussian handles bounded interval and tail deductions under its explicit comparison assumptions. The arithmetic bounds and the full conductor and test uniformity are open. |
@@ -49,7 +49,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 ## Item 1.1
 
-Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** Joint.pair_of_cross_estimates and [Joint.pair_size_of_cross_estimates](proofs/PairSize.md) give both conclusions for the common events, conditional on mixed covariance and the projected estimates for each fixed clipped law. The two individual moments and the loss at the strict size thresholds are proved.
+Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** [Joint.pair_from_formulas](proofs/PairReduction.md) gives both events in ordinary and normalized harmonic probability. The mixed covariance and (14.1)–(14.2) are proved at the required length. The remaining assumptions are the correlations (14.3) and upper bounds on the fourth and third absolute moments of the two components used in §15.
 
 ```tex
 \begin{theorem}\label{thm:pair}
@@ -354,7 +354,7 @@ For each fixed \(P\),
 
 ## Item 12.1
 
-Proposition 12.1, page 33, TeX lines 2340–2347. **Partial.** [Sieve.continuous_moments](proofs/LocalConditions.md) proves the linear and equal-twist limits with the actual local integral for every continuous test under subpower growth. The unequal-twist covariance is open.
+Proposition 12.1, page 33, TeX lines 2340–2347. **Relative.** [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate.
 
 ```tex
 \begin{proposition}\label{prop:V}
@@ -391,7 +391,7 @@ If $0<\theta^{-1}-c<2$, then
 
 ## Item 14.1
 
-Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** Projection computes the constant, Detection proves finite coefficient profiles and Projected constructs the statistics. ProjectedEstimates remains open.
+Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. The general length, mollifier correlations and higher moments remain. See the [two remaining sets of estimates](proofs/PairReduction.md).
 
 ```tex
 \begin{lemma}\label{lem:projection}

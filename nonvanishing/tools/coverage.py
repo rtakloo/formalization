@@ -100,3 +100,31 @@ check(sieve + "local_from_formulas", smooth + local + [
 check("Arithmetic.Joint.pair_size_of_cross_estimates", tested + smooth + [
     sieve + "clipped_miss", sieve + "projection_remainder", "PairData.joint_size",
 ], smoothing=True)
+
+# The off-diagonal mollifier is proved by finite replacements. Neither
+# the two-variable coefficient identification nor its convergence is assumed.
+mixed = [
+    "Arithmetic.TraceBounds.equation_2_4", "Arithmetic.MixedInput.periodic_davenport",
+    "Arithmetic.MixedInput.signed_estimates", "Arithmetic.MixedInput.inverse_limit",
+    "Arithmetic.MixedInput.positive_value", "MixedSeries.sieve_step", "MixedSeries.undo_den",
+    "MixedSeries.patch_bound", "MixedSeries.budget_bound", "MixedSeries.evolve_end",
+    "MixedSeries.square_main", sieve + "mixed_fixed_identity", sieve + "cross_profile",
+    sieve + "mixed_insertion",
+]
+check(sieve + "mixed_means", mixed)
+check(sieve + "proposition_12_1", mixed + [
+    sieve + "mixed_means", sieve + "continuous_moments", sieve + "continuous_mixed",
+])
+joint = "Arithmetic.Joint."
+detectors = [
+    joint + "detector_mean_uniform", joint + "detector_gram", joint + "detector_second_bound",
+    joint + "scaled_uniform", joint + "window_parts", joint + "window_inv",
+    joint + "tri_limit", joint + "detector_products", "Arithmetic.MixedCharacter.chebyshev_bound",
+    "Arithmetic.MixedCharacter.mangoldt_bound", "Arithmetic.MixedCharacter.remove_powers",
+]
+check(joint + "detector_limits", detectors + [joint + "test_continuous"])
+check(joint + "pair_from_formulas", mixed + smooth + detectors + [
+    sieve + "mixed_means", sieve + "clipped_mixed_on", joint + "test_limit",
+    joint + "high_transfer", joint + "project_harmonic", joint + "both_probabilities",
+    "PairData.joint_size", transfer + "from_formulas",
+], smoothing=True)

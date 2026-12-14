@@ -30,4 +30,4 @@ $$
 \sum_f\omega_f G(x_f)V_f^2\to(1+1/a)\int G\,d\mu.
 $$
 
-This uses the same centered estimates and the harmonic full-family limit alone. The unequal-twist covariance in (12.2) still requires the mixed calculation. See the [conditional size result](PairSize.md) for its role in Theorem 1.1.
+This uses the same centered estimates and the harmonic full-family limit alone. For a fixed pair, the [mixed calculation](MixedLimit.md) proves the unequal-twist covariance. See the [conditional size result](PairReduction.md) for its role in Theorem 1.1.

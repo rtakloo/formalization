@@ -236,3 +236,80 @@ Build completed successfully.
 4504 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+
+Mixed main term and finite prime replacements
+✔ [3039/3081] Built QuadraticTwists.MixedEntry
+✔ [3041/3081] Built QuadraticTwists.MixedCoeff
+✔ [3042/3081] Built QuadraticTwists.MixedPartial
+✔ [3043/3081] Built Mathlib.NumberTheory.Harmonic.EulerMascheroni
+✔ [3044/3081] Built QuadraticTwists.MixedReciprocal
+✔ [3047/3081] Built QuadraticTwists.MixedCost
+✔ [3048/3081] Built QuadraticTwists.MixedSieve
+✔ [3049/3081] Built QuadraticTwists.MixedExpand
+✔ [3050/3081] Built QuadraticTwists.MixedLocal
+✔ [3054/3081] Built QuadraticTwists.MixedBudget
+✔ [3055/3081] Built QuadraticTwists.MixedHarmonic
+✔ [3059/3081] Built QuadraticTwists.MixedDefect
+✔ [3061/3081] Built QuadraticTwists.MixedKernel
+✔ [3065/3081] Built QuadraticTwists.MixedEndpoint
+✔ [3068/3081] Built QuadraticTwists.MixedTransport
+✔ [3069/3081] Built QuadraticTwists.MixedInverse
+✔ [3070/3081] Built QuadraticTwists.MixedInput
+✔ [3071/3081] Built QuadraticTwists.MixedNorm
+✔ [3072/3081] Built QuadraticTwists.MixedClip
+✔ [3073/3081] Built QuadraticTwists.MixedStep
+✔ [3074/3081] Built QuadraticTwists.MixedFourier
+✔ [3075/3081] Built QuadraticTwists.MixedProfile
+✔ [3076/3081] Built QuadraticTwists.MixedCenter
+✔ [3077/3081] Built QuadraticTwists.MixedIdentity
+✔ [3078/3081] Built QuadraticTwists.MixedReplace
+✔ [3079/3081] Built QuadraticTwists.MixedPair
+✔ [3080/3081] Built QuadraticTwists
+Build completed successfully.
+
+Proposition 12.1
+✔ [3080/3083] Built QuadraticTwists.MixedLimit
+✔ [3081/3083] Built QuadraticTwists.ProjectedPair
+✔ [3082/3083] Built QuadraticTwists
+Build completed successfully.
+
+Local detector calculations
+✔ [3077/3100] Built QuadraticTwists.DetectorGram
+✔ [3081/3100] Built QuadraticTwists.DetectorWindow
+✔ [3084/3100] Built QuadraticTwists.WindowIntegral
+✔ [3085/3100] Built QuadraticTwists.DetectorMean
+✔ [3086/3100] Built QuadraticTwists.DetectorBound
+✔ [3087/3100] Built QuadraticTwists.DetectorHigh
+✔ [3088/3100] Built QuadraticTwists.WindowScale
+✔ [3089/3100] Built QuadraticTwists.WindowEdge
+✔ [3090/3100] Built QuadraticTwists.DetectorTransfer
+✔ [3091/3100] Built QuadraticTwists.DetectorFactor
+✔ [3092/3100] Built QuadraticTwists.DetectorSymmetry
+✔ [3093/3100] Built QuadraticTwists.DetectorIndex
+✔ [3094/3100] Built QuadraticTwists.WindowParts
+✔ [3095/3100] Built QuadraticTwists.DetectorPass
+✔ [3096/3100] Built QuadraticTwists.DetectorSplit
+✔ [3097/3100] Built QuadraticTwists.DetectorSecond
+✔ [3098/3100] Built QuadraticTwists.DetectorVariance
+✔ [3099/3100] Built QuadraticTwists
+Build completed successfully.
+
+Character estimates and the fixed-pair reduction
+✔ [3099/3108] Built QuadraticTwists.CharacterLog
+✔ [3100/3108] Built Mathlib.NumberTheory.VonMangoldt
+✔ [3101/3108] Built QuadraticTwists.WindowLimits
+✔ [3102/3108] Built QuadraticTwists.CharacterMangoldt
+✔ [3103/3108] Built QuadraticTwists.CharacterPowers
+✔ [3104/3108] Built QuadraticTwists.DetectorDiagonal
+✔ [3105/3108] Built QuadraticTwists.DetectorLimits
+✔ [3106/3108] Built QuadraticTwists.PairReduction
+✔ [3107/3108] Built QuadraticTwists
+Build completed successfully.
+
+Full project and kernel audit
+276 modules, 2876 public theorem declarations
+Build completed successfully.
+2876 indexed public theorems present in the kernel environment.
+4965 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

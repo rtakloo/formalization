@@ -1,0 +1,9 @@
+# Joint nonvanishing and size from mixed harmonic means
+
+The reductions `Joint.pair_of_mixed_means` and `Joint.pair_size_of_mixed_means` combine the fixed-twist mixed means of §12 with the projection argument of §§14–17 in Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*. Both conclusions give a lower bound of $10^{-16}$ for the lower limit of the minimum of the ordinary fraction and the unnormalized harmonic mass. The first event requires both central values to be nonzero. The second requires each absolute value to be strictly above $(\log K)^{-1/2-\varepsilon}$ for any fixed $\varepsilon>0$.
+
+The two twists are distinct, fixed as $K$ tends to infinity, and have admissible signs. For each positive clipping parameter $j$, `jointPlaces` adds all prime divisors of both conductors to the primes of the clipping polynomial. The resulting set $P_j$ is fixed in the weight and already contains every prime forbidden by either conductor. The same set must be used in both mollifiers, the mixed mean, and the projected estimates.
+
+In `pair_remainder_of_mixed_means`, fixed conductors imply the subpower estimates required by the individual moments. The mixed harmonic means against all supported Hecke indices then give the clipped covariance using `clipped_mixed_on`. The nonzero result follows from the two-measure transfer in `pair_density`. For the strict size event, the two applications of `clipped_miss_on` use this same enlarged prime set. The [joint cutoff argument](PairLeakage.md) gives a clipped bound for each $j$, and `Transfer.both` applies because the event is independent of $j$.
+
+These reductions take the mixed harmonic means and `ProjectedEstimates` as hypotheses. A use of the reductions must supply the former for the indicated prime sets and the latter for each positive clipping parameter with precisely the same exclusions.

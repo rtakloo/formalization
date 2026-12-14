@@ -6,7 +6,7 @@ Lean 4 projects in number theory and automorphic forms.
 
 Relative formalization in progress of Ramin Takloo-Bighash’s *Quadratic twists of modular and Hilbert modular forms in a single weight* (13 December 2026).
 
-The [trace estimates (2.1)–(2.4)](nonvanishing/docs/proofs/TraceBounds.md), [Theorem 1.4](nonvanishing/docs/proofs/SingleDensity.md) at $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ and [Corollary 1.5](nonvanishing/docs/proofs/LocalConditions.md) for fixed local conditions are proved relative to the [listed inputs](nonvanishing/docs/External.md). The [two-twist result](nonvanishing/docs/proofs/PairSize.md) remains conditional on mixed covariance and projection estimates. See the [38 statements](nonvanishing/docs/Claims.md) and [overall status](nonvanishing/docs/Status.md).
+The [trace estimates (2.1)–(2.4)](nonvanishing/docs/proofs/TraceBounds.md), [Theorem 1.4](nonvanishing/docs/proofs/SingleDensity.md) at $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ and [Corollary 1.5](nonvanishing/docs/proofs/LocalConditions.md) for fixed local conditions are proved relative to the [listed inputs](nonvanishing/docs/External.md). [Proposition 12.1](nonvanishing/docs/proofs/MixedLimit.md) now covers the unequal-twist covariance. [Theorem 1.1](nonvanishing/docs/proofs/PairReduction.md) remains conditional on correlations with the projection polynomials and higher moment bounds. See the [38 statements](nonvanishing/docs/Claims.md) and [overall status](nonvanishing/docs/Status.md).
 
 - [Coverage and build instructions](nonvanishing/README.md)
 - [Lean proof modules](nonvanishing/QuadraticTwists/)

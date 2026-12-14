@@ -218,3 +218,45 @@ open QuadraticTwists QuadraticTwists.Arithmetic
 #print axioms Joint.mem_pairSize
 #check @Joint.pair_size_of_cross_estimates
 #print axioms Joint.pair_size_of_cross_estimates
+
+-- Proposition 12.1 and the remaining detector assumptions for Theorem 1.1.
+#print MixedInput.AdditiveDavenport
+#print MixedInput.phaseSum
+#print Sieve.MixedMeans
+#print Joint.Tested
+#print Joint.DetectorCorrelations
+#print Joint.DetectorPowers
+#print Joint.HighOn
+#print Joint.BothProbabilities
+#check @MixedInput.additive_input
+#print axioms MixedInput.additive_input
+#check @MixedSeries.sieve_step
+#print axioms MixedSeries.sieve_step
+#check @MixedSeries.square_main
+#print axioms MixedSeries.square_main
+#check @Sieve.mixed_fixed_identity
+#print axioms Sieve.mixed_fixed_identity
+#check @Sieve.mixed_insertion
+#print axioms Sieve.mixed_insertion
+#check @Sieve.mixed_means
+#print axioms Sieve.mixed_means
+#check @Sieve.proposition_12_1
+#print axioms Sieve.proposition_12_1
+#check @Sieve.clipped_mixed_on
+#print axioms Sieve.clipped_mixed_on
+#check @Joint.pair_size_of_projection
+#print axioms Joint.pair_size_of_projection
+#check @MixedCharacter.chebyshev_bound
+#print axioms MixedCharacter.chebyshev_bound
+#check @MixedCharacter.mangoldt_bound
+#print axioms MixedCharacter.mangoldt_bound
+#check @Joint.detector_mean_uniform
+#print axioms Joint.detector_mean_uniform
+#check @Joint.detector_second_bound
+#print axioms Joint.detector_second_bound
+#check @Joint.detector_limits
+#print axioms Joint.detector_limits
+#check @Joint.project_harmonic
+#print axioms Joint.project_harmonic
+#check @Joint.pair_from_formulas
+#print axioms Joint.pair_from_formulas
