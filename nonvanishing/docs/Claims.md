@@ -13,11 +13,11 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
 | [Theorem 1.4](#item-1-4) | 3 | Conditional | Transfer.density proves the deduction for both measures with the two discrepancies and smoothing supplied. The linear discrepancy is proved for normalized harmonic measure. The quadratic discrepancy, clipped tests and smoothing remain. |
 | [Corollary 1.5](#item-1-5) | 3 | Open | Finite local factors occur in Mollifier. The tested asymptotics and indicator approximation for local regions remain. |
-| [Theorem 2.1](#item-2-1) | 7 | Partial | FirstMoment.equation_2_2 gives (2.2). FiniteTrace.square_uniform gives the §5 reduction. Pointwise.equation_2_3 requires Stationary. Reduction.equation_2_1 additionally requires Separated. |
-| [Lemma 2.2](#item-2-2) | 8 | Conditional | MixedTrace and MixedDiagonal prove the trace and diagonal estimates. FiniteTrace.mixed_uniform truncates the oscillation. MixedReduction.both_orders still needs the stationary estimates and the leading lattice decomposition. |
+| [Theorem 2.1](#item-2-1) | 7 | Partial | FirstMoment.equation_2_2 and StationaryPhase.equation_2_3 prove the first moment and the following pointwise estimate. StationaryPhase.equation_2_1 still requires Reduction.Separated for the leading lattice sum. |
+| [Lemma 2.2](#item-2-2) | 8 | Conditional | StationaryPhase.equation_2_4 uses the proved mixed trace, diagonal and common-period saddle bounds. MixedReduction.Separated for the actual finite leading sum is open. |
 | [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.trilinear uses the general differencing and first derivative tests. See the lattice note for coordinates and both signs. |
 | [Lemma 4.1](#item-4-1) | 10 | Open | The independent untwisted special-function proof of §4 is absent. |
-| [Lemma 6.1](#item-6-1) | 16 | Partial | Angular, Frequency and FiniteTrace give a finite reduction. SaddleSum proves the arithmetic summation of the local errors. Uniform exterior bounds and Fourier data for the candidate integrals remain. |
+| [Lemma 6.1](#item-6-1) | 16 | Relative | StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md). |
 | [Lemma 7.1](#item-7-1) | 19 | Partial | Poisson.full_separation proves the finite tensor identity with CRT data. Gauss.data supplies the primitive record. The primary decomposition and matching of sign and gcd classes are open. |
 | [Lemma 10.1](#item-10-1) | 28 | Open | The exceptional mass in Sieve.Smoothing.typical is an obligation. |
 | [Lemma 11.1](#item-11-1) | 30 | Conditional | Transfer.lemma11_1 needs the Euler expansion. An alternative finite-sum route proves event transfer from trace and norm limits. |
@@ -145,7 +145,7 @@ least $\rho_\delta$ in each measure.
 
 ## Item 2.1
 
-Theorem 2.1, page 7, TeX lines 441–456. **Partial.** FirstMoment.equation_2_2 gives (2.2). FiniteTrace.square_uniform gives the §5 reduction. Pointwise.equation_2_3 requires Stationary. Reduction.equation_2_1 additionally requires Separated.
+Theorem 2.1, page 7, TeX lines 441–456. **Partial.** FirstMoment.equation_2_2 and StationaryPhase.equation_2_3 prove the first moment and the following pointwise estimate. StationaryPhase.equation_2_1 still requires Reduction.Separated for the leading lattice sum.
 
 ```tex
 \begin{theorem}\label{thm:aggregate}
@@ -168,7 +168,7 @@ $qr\le K^{1-\eta}$ and every $A>0$, one also has
 
 ## Item 2.2
 
-Lemma 2.2, page 8, TeX lines 508–536. **Conditional.** MixedTrace and MixedDiagonal prove the trace and diagonal estimates. FiniteTrace.mixed_uniform truncates the oscillation. MixedReduction.both_orders still needs the stationary estimates and the leading lattice decomposition.
+Lemma 2.2, page 8, TeX lines 508–536. **Conditional.** StationaryPhase.equation_2_4 uses the proved mixed trace, diagonal and common-period saddle bounds. MixedReduction.Separated for the actual finite leading sum is open.
 
 ```tex
 \begin{lemma}\label{lem:mixedA}
@@ -262,7 +262,7 @@ In particular $|A_K|\ll K^{-1/2}$.
 
 ## Item 6.1
 
-Lemma 6.1, page 16, TeX lines 1126–1155. **Partial.** Angular, Frequency and FiniteTrace give a finite reduction. SaddleSum proves the arithmetic summation of the local errors. Uniform exterior bounds and Fourier data for the candidate integrals remain.
+Lemma 6.1, page 16, TeX lines 1126–1155. **Relative.** StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md).
 
 ```tex
 \begin{lemma}\label{lem:saddle}

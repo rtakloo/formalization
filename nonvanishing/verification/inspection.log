@@ -1105,3 +1105,149 @@ Frequency.amplitudes : MellinBounds.Inputs →
                                                   else 0‖ ≤
                                           MobiusBox.boxCount K * MobiusBox.price K C T l R 1 1 / ↑g * Aggregate.Z ^ 2
 'QuadraticTwists.MobiusBox.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure QuadraticTwists.Active.Fourier : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Active.Fourier.inverse : ∀ (g : ℝ → ℂ),
+      Continuous g →
+        MeasureTheory.Integrable g MeasureTheory.volume →
+          MeasureTheory.Integrable (Active.fourier g) MeasureTheory.volume → Saddle.InversePair (Active.fourier g) g
+  QuadraticTwists.Active.Fourier.fresnel : ∀ (g : ℝ → ℂ),
+      ContDiff ℝ (↑⊤) g →
+        HasCompactSupport g →
+          ∀ (σ a : ℝ),
+            σ = 1 ∨ σ = -1 →
+              0 < a →
+                ∫ (h : ℝ), g h * Saddle.wave (-σ * a * h ^ 2) =
+                  Saddle.wave (-σ * Real.pi / 4) * ↑√(Real.pi / a) *
+                    ∫ (y : ℝ), Active.hat g y * Saddle.wave (σ * y ^ 2 / (4 * a))
+constructor:
+  QuadraticTwists.Active.Fourier.mk
+    (inverse :
+      ∀ (g : ℝ → ℂ),
+        Continuous g →
+          MeasureTheory.Integrable g MeasureTheory.volume →
+            MeasureTheory.Integrable (Active.fourier g) MeasureTheory.volume → Saddle.InversePair (Active.fourier g) g)
+    (fresnel :
+      ∀ (g : ℝ → ℂ),
+        ContDiff ℝ (↑⊤) g →
+          HasCompactSupport g →
+            ∀ (σ a : ℝ),
+              σ = 1 ∨ σ = -1 →
+                0 < a →
+                  ∫ (h : ℝ), g h * Saddle.wave (-σ * a * h ^ 2) =
+                    Saddle.wave (-σ * Real.pi / 4) * ↑√(Real.pi / a) *
+                      ∫ (y : ℝ), Active.hat g y * Saddle.wave (σ * y ^ 2 / (4 * a))) :
+    Active.Fourier
+structure QuadraticTwists.Arithmetic.StationaryPhase.Inputs : Prop
+number of parameters: 0
+fields:
+  QuadraticTwists.Arithmetic.StationaryPhase.Inputs.contour : MellinBounds.Inputs
+  QuadraticTwists.Arithmetic.StationaryPhase.Inputs.poisson : DoublePoisson.Formula
+  QuadraticTwists.Arithmetic.StationaryPhase.Inputs.fourier : Active.Fourier
+constructor:
+  QuadraticTwists.Arithmetic.StationaryPhase.Inputs.mk (contour : MellinBounds.Inputs) (poisson : DoublePoisson.Formula)
+    (fourier : Active.Fourier) : StationaryPhase.Inputs
+def QuadraticTwists.Arithmetic.Cost.DivisorBound : Prop :=
+∀ (t : ℝ), 0 < t → ∃ D, 0 < D ∧ ∀ (n : ℕ), 0 < n → TraceError.tau n ≤ D * ↑n ^ t
+Frequency.Directions.direct : Frequency.Nonstationary
+'QuadraticTwists.Frequency.Directions.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frequency.Radial.direct : Frequency.RadialIBP
+Frequency.Transition.exterior_bound : Frequency.RadialIBP → MellinBounds.Inputs → Frequency.ExteriorBound
+Frequency.Plane.estimate : MellinBounds.Inputs → Frequency.PlaneEstimate
+SaddleGeometry.small_delta : MellinBounds.Inputs →
+  ∃ T,
+    0 < T ∧
+      ∀ (J L : Instance),
+        6 ≤ Sieve.K J →
+          Sieve.K J = Sieve.K L →
+            ∀ (Q u v : ℕ),
+              0 < u →
+                ∀ (t : SaddleSum.Triple),
+                  SaddleSum.Candidate (Q ^ 2 * v) t →
+                    ∀ (b : SaddleGeometry.Grid),
+                      SaddleGeometry.C v t b ≤ 4 * Real.pi * Sieve.K J ^ (3 / 2) →
+                        √(SaddleGeometry.M b * SaddleGeometry.N b) ≤ Sieve.K J ^ 3 →
+                          SaddleGeometry.Δ Q v t b < Sieve.K J / 32 →
+                            ‖CandidateSum.piece J L Q u v t b‖ ≤ T * Sieve.K J ^ (-5)
+SaddleGeometry.large_delta : Frequency.PlaneEstimate →
+  MellinBounds.Inputs →
+    ∃ T,
+      0 < T ∧
+        ∀ (J L : Instance),
+          6 ≤ Sieve.K J →
+            Sieve.K J = Sieve.K L →
+              ∀ (Q u v : ℕ),
+                0 < u →
+                  ∀ (t : SaddleSum.Triple),
+                    SaddleSum.Candidate (Q ^ 2 * v) t →
+                      ∀ (b : SaddleGeometry.Grid),
+                        SaddleGeometry.C v t b ≤ 4 * Real.pi * Sieve.K J ^ (3 / 2) →
+                          √(SaddleGeometry.M b * SaddleGeometry.N b) ≤ Sieve.K J ^ 3 →
+                            |SaddleGeometry.B' Q t b| ≤ 8 * SaddleGeometry.C v t b →
+                              32 * Sieve.K J < SaddleGeometry.Δ Q v t b →
+                                ‖CandidateSum.piece J L Q u v t b‖ ≤ T * Sieve.K J ^ (-5)
+Active.partial_transform : ∀ (D : ℕ → ℕ → ℝ) (R : ℝ),
+  ∃ P, ∀ (f : ℝ → ℝ → ℂ), Active.SmoothFamily f D R → Active.Rapid f P
+@Active.local_data : ∀ {η ξ : ℝ},
+  MellinBounds.Inputs → Active.Fourier → 0 < ξ → ξ ≤ 1 / 20 → 2 * ξ < η → CandidateTrace.Local η ξ
+def QuadraticTwists.SaddleSum.main : {Q : ℕ} →
+  {D E : Poisson.Primitive} → Instance → Instance → ℝ → Poisson.Period Q D → Poisson.Period Q E → ℕ → ℕ → ℂ :=
+fun {Q} {D E} J J' K i j u v =>
+  let Z := Q ^ 2 * v;
+  SaddleSum.sum i j v (SaddleSum.candidates Z) fun t =>
+    SaddleSum.principalTerm (K - 1) Q Z t (SaddleSum.weights J J' (K - 1) u Q Z t)
+def QuadraticTwists.SaddleSum.leading : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℂ → ℂ :=
+fun ν σ c q X Y W₀ =>
+  ↑(c * q / (√(2 * Real.pi * ν) * (X * Y) ^ (1 / 4))) * Saddle.wave (-σ * (ν * Projection.phase X Y + Real.pi / 4)) * W₀
+def QuadraticTwists.DoublePoisson.Window.full : {Q : ℕ} →
+  {D E : Poisson.Primitive} → Instance → Instance → Poisson.Period Q D → Poisson.Period Q E → ℕ → ℕ → ℂ :=
+fun {Q} {D E} J L i j u v =>
+  ∑' (k : ℕ) (b : ℤ × ℤ) (z : ℤ × ℤ), DoublePoisson.packet DoublePoisson.Dyadic.partition J L i j u v (k + 1) b z
+@StationaryPhase.lemma_6_1 : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      StationaryPhase.Inputs →
+        Cost.DivisorBound →
+          ∃ C K₀,
+            0 < C ∧
+              ∀ (J L : Instance),
+                K₀ ≤ Sieve.K J →
+                  Sieve.K J = Sieve.K L →
+                    ∀ {Q : ℕ} (i : Poisson.Period Q (Gauss.data J.D)) (e : Poisson.Period Q (Gauss.data L.D)) (u v : ℕ),
+                      0 < u →
+                        0 < v →
+                          ↑Q ^ 2 * ↑v ≤ Sieve.K J ^ (1 - η) →
+                            ‖DoublePoisson.Window.full J L i e u v - SaddleSum.main J L (Sieve.K J) i e u v‖ ≤
+                              C * (↑Q / √(↑J.D.q * ↑L.D.q)) * Sieve.K J ^ (-(3 / 2) + ε) * (↑Q ^ 2 * ↑v)
+'QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StationaryPhase.equation_2_3 : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      SquareTrace.External →
+        Active.Fourier →
+          Cost.DivisorBound →
+            ∃ C K₀,
+              0 < C ∧
+                ∀ (J : Instance),
+                  K₀ ≤ Sieve.K J →
+                    sign J.F J.D = 1 →
+                      ∀ (r : ℕ),
+                        0 < r →
+                          ↑J.D.q ^ 2 * ↑r ≤ Sieve.K J ^ (1 - η) →
+                            |TraceError.squareError J r| ≤ C * Sieve.K J ^ (-(1 / 2) + ε) * ↑J.D.q * √↑r
+'QuadraticTwists.Arithmetic.StationaryPhase.equation_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StationaryPhase.equation_2_1 : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      SquareTrace.External →
+        Active.Fourier → Cost.DivisorBound → Reduction.Separated η (ε / 2) → TraceError.SquareConclusion η ε
+'QuadraticTwists.Arithmetic.StationaryPhase.equation_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StationaryPhase.equation_2_4 : ∀ {ε : ℝ} (P : Pair),
+  0 < ε →
+    MixedReduction.External →
+      Active.Fourier →
+        Cost.DivisorBound →
+          MixedTrace.Classification →
+            (∀ (X Y : Twist), Y.q < X.q → MixedReduction.Separated X Y (ε / 2)) → TraceError.MixedConclusion P.D₁ P.D₂ ε
+'QuadraticTwists.Arithmetic.StationaryPhase.equation_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]

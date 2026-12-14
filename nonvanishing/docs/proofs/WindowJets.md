@@ -1,0 +1,5 @@
+# Mixed derivatives of the logarithmic window
+
+For the logarithmic coordinates of §§5–6 of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, `QuadraticTwists.Frequency.window_jets` constructs the mixed derivatives specified in `Jets.lean` for the actual amplitude of [LogCoordinates](LogCoordinates.md). Its sole external input is the general contour shift in `MellinBounds.Inputs`.
+
+Each coordinate is treated as a real one-variable profile. The directional formulas of [Amplitude](Amplitude.md) yield its ordinary derivatives after translation. Their support lies where the exponential is in $[1/2,2]$. This follows at order zero from the bump and at each successive order by local vanishing on the open complement. Multiplying the two families gives a continuous mixed derivative of each order $(i,j)$ with the exact partial derivative recurrences, including at the boundary. Its norm is bounded by $D(i)D(j)$ for the same profile bound D at all equal weights $K\ge 4$, all positive insertions and all dyadic boxes. These constants are independent of the conductors.

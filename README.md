@@ -6,7 +6,7 @@ Lean 4 projects in number theory and automorphic forms.
 
 Relative formalization in progress of Ramin Takloo-Bighash’s *Quadratic twists of modular and Hilbert modular forms in a single weight* (13 December 2026).
 
-The project proves the uniform first moment, the lattice estimate and the mollifier normalizations relative to standard results. It also derives [finite trace formulas](nonvanishing/docs/proofs/FiniteTrace.md) with an arbitrary power saving for the truncation. The density bounds still depend on manuscript-specific analytic estimates. See [all 38 statements](nonvanishing/docs/Claims.md) and [proof status](nonvanishing/docs/Status.md).
+The [uniform stationary-phase estimate and its pointwise application](nonvanishing/docs/proofs/StationaryPhase.md) join the first moment, lattice estimate and mollifier normalizations proved relative to standard results. Aggregate trace bounds and the density theorems still have manuscript-specific premises. See [all 38 statements](nonvanishing/docs/Claims.md) and [proof status](nonvanishing/docs/Status.md).
 
 - [Coverage and build instructions](nonvanishing/README.md)
 - [Lean proof modules](nonvanishing/QuadraticTwists/)

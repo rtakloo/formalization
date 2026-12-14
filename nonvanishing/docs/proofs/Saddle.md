@@ -9,4 +9,4 @@
 
 **Standard input.** `InversePair W W₁` specifies the inverse Fourier identity ∫ exp(−iws) W(s) ds = 2π W₁(w) for all real w. It is an explicit premise in the two angular inversion lemmas. The analytic estimates above specify the required integrability, transform moments, tail and cutoff bounds separately.
 
-**Status of Lemma 6.1.** [Angular](Angular.md) proves the Bessel and radial substitution. [FiniteWindow](FiniteWindow.md) treats the scales and moduli. [SaddleSum](SaddleSum.md) sums the local errors and [SaddleMellin](SaddleMellin.md) separates the actual weights. The missing uniform Fourier estimates and the candidate and exterior bounds are specified in [Reduction](Reduction.md).
+**Status of Lemma 6.1.** [StationaryPhase](StationaryPhase.md) now supplies the full relative proof. In particular [ShortArc](ShortArc.md) checks the substitution and [Fresnel](Fresnel.md) gives the required inversion pair.

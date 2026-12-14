@@ -99,3 +99,28 @@ open QuadraticTwists QuadraticTwists.Arithmetic
 #check @MobiusBox.equation_8_1
 #check @MobiusBox.dual_bound
 #print axioms MobiusBox.dual_bound
+
+-- Section 6. General Fourier identities and the final uniform estimates.
+#print Active.Fourier
+#print StationaryPhase.Inputs
+#print Arithmetic.Cost.DivisorBound
+#check @Frequency.Directions.direct
+#print axioms Frequency.Directions.direct
+#check @Frequency.Radial.direct
+#check @Frequency.Transition.exterior_bound
+#check @Frequency.Plane.estimate
+#check @SaddleGeometry.small_delta
+#check @SaddleGeometry.large_delta
+#check @Active.partial_transform
+#check @Active.local_data
+#print SaddleSum.main
+#print SaddleSum.leading
+#print DoublePoisson.Window.full
+#check @StationaryPhase.lemma_6_1
+#print axioms StationaryPhase.lemma_6_1
+#check @StationaryPhase.equation_2_3
+#print axioms StationaryPhase.equation_2_3
+#check @StationaryPhase.equation_2_1
+#print axioms StationaryPhase.equation_2_1
+#check @StationaryPhase.equation_2_4
+#print axioms StationaryPhase.equation_2_4

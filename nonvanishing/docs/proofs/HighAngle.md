@@ -1,0 +1,9 @@
+# High angular cutoff
+
+The theorem `QuadraticTwists.Frequency.high_decay` in [HighAngle.lean](../../QuadraticTwists/HighAngle.lean) treats the upper cutoff on $|C\cos t|/K$ in the angular integration by parts of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, §6, proof of Lemma 6.1. It uses the [periodic integration by parts](AngleDecay.md) proved in this project and requires no extra integration-by-parts hypothesis.
+
+Write $x=C\cos t/K$ and $w=\exp((p_1+p_2)/2)$. The smooth function `highCut` is $1-\operatorname{angleCut}(x/64)$, equal to one for $|x|\le 4$ and zero for $|x|\ge 8$. On the closed support of $1-\operatorname{highCut}(x)$ one has $|x|\ge 4$. The band gives $w\ge 1/2$, so the normalized phase derivative $g=xw-n/K$ satisfies $|g|\ge 1$ whenever $0\le n\le K$. This includes both signs of the cosine.
+
+The reciprocal profile $b(y)=\operatorname{angleCut}(y)/y$ vanishes near zero and agrees with $1/y$ on this support. Its argument $g$ can be arbitrarily large as $K$ increases. The proof `Periodic.power_tail` inductively identifies each derivative outside $[-8,8]$ as a constant times an inverse nonnegative power of $y$. This applies to both the reciprocal and the complementary cutoff. Compactness on the remaining interval gives global derivative bounds. Composition with the trigonometric expressions then costs at most a constant times $X^j$ at order $j$, with $X=8\pi\sqrt K$ for $0<C\le 4\pi K^{3/2}$.
+
+For integral $n$ the boundary terms in repeated angular integration by parts cancel. Choosing the number of steps greater than $2s$ proves a bound $D_s K^{-s}$ on the complementary integral for every $s>0$. The constant is uniform over $K\ge 4$, $K/2\le n\le K$, the stated range of $C$, all real $A,B$, and all $p$ in the logarithmic band.

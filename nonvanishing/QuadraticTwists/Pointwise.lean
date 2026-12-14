@@ -70,12 +70,12 @@ theorem simplify {k q u v B δ : ℝ} (hk : 1 ≤ k) (hq : 0 ≤ q)
       ring
 
 
-theorem individual {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
-    (H : SquareTrace.External) (h : Cost.DivisorBound) (hs : Stationary η) :
+theorem individual_of_expansion {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
+    (H : SquareTrace.External) (h : Cost.DivisorBound) (hs : ExpansionAt η) :
     ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → sign J.F J.D = 1 →
       ∀ u v : ℕ, 0 < u → 0 < v → (J.D.q:ℝ)^2*((u:ℝ)*v) ≤ K J ^ (1-η) →
       |entry J (raw J) u v| ≤ C * K J ^ (-(1/2:ℝ)+δ) * J.D.q := by
-  obtain ⟨B,K₁,hB,hb⟩ := remainder_estimate hη hd h hs
+  obtain ⟨B,K₁,hB,hb⟩ := remainder_estimate_of_expansion hη hd h hs
   obtain ⟨C,K₂,hC,hc⟩ := model_bound hd h H.first.contour
   refine ⟨B+C,max K₁ K₂,by positivity,?_⟩
   intro J hj ha u v hu hv hr
@@ -87,6 +87,13 @@ theorem individual {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
     (simplify (weight_gt J).le (Nat.cast_nonneg _) (by exact_mod_cast hu) (Nat.cast_nonneg _) hB hv')
   rw [entry_split,add_mul,add_mul]
   exact (abs_add_le _ _).trans (add_le_add he hm)
+
+theorem individual {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
+    (H : SquareTrace.External) (h : Cost.DivisorBound) (hs : Stationary η) :
+    ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → sign J.F J.D = 1 →
+      ∀ u v : ℕ, 0 < u → 0 < v → (J.D.q:ℝ)^2*((u:ℝ)*v) ≤ K J ^ (1-η) →
+      |entry J (raw J) u v| ≤ C * K J ^ (-(1/2:ℝ)+δ) * J.D.q :=
+  individual_of_expansion hη hd H h hs.toExpansionAt
 
 theorem divisor_count (r : ℕ) : (r.divisors.card:ℝ) = tau r := by
   simpa only [sum_const, nsmul_eq_mul,mul_one,tau] using
@@ -109,15 +116,15 @@ theorem absorb {K q A B C ε : ℝ} (hk : 1 ≤ K) (hq : 1 ≤ q) (ha : 0 < A)
   linear_combination B*C*q*h₂
 
 
-theorem equation_2_3 {η ε : ℝ} (hη : 0 < η) (he : 0 < ε)
-    (H : SquareTrace.External) (h : Cost.DivisorBound) (hs : Stationary η) :
+theorem equation_2_3_of_expansion {η ε : ℝ} (hη : 0 < η) (he : 0 < ε)
+    (H : SquareTrace.External) (h : Cost.DivisorBound) (hs : ExpansionAt η) :
     ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → sign J.F J.D = 1 →
       ∀ r : ℕ, 0 < r → (J.D.q:ℝ)^2*r ≤ K J ^ (1-η) →
       |squareError J r| ≤ C * K J ^ (-(1/2:ℝ)+ε) * J.D.q * √(r:ℝ) := by
   have hp : 0 < ε/2 := by positivity
   obtain ⟨A,K₁,hA,ha⟩ := diagonal_estimate hη H
   obtain ⟨B,hB,hb⟩ := h (ε/2) hp
-  obtain ⟨C,K₂,hC,hc⟩ := individual hη hp H h hs
+  obtain ⟨C,K₂,hC,hc⟩ := individual_of_expansion hη hp H h hs
   refine ⟨A+B*C,max 6 (max K₁ K₂),by positivity,?_⟩
   intro J hj had r hr hq
   obtain ⟨hk,h₁,h₂⟩ := (show 6 ≤ K J ∧ K₁ ≤ K J ∧ K₂ ≤ K J by simpa only [max_le_iff] using hj)
@@ -138,5 +145,12 @@ theorem equation_2_3 {η ε : ℝ} (hη : 0 < η) (he : 0 < ε)
   obtain ⟨hu',hv,_,_⟩ := Diagonal.divisor_bounds hu ht
   apply hc J h₂ had u (r/u) hu' hv
   rwa [← Nat.cast_mul,Nat.mul_div_cancel' (Nat.dvd_of_mem_divisors hu)]
+
+theorem equation_2_3 {η ε : ℝ} (hη : 0 < η) (he : 0 < ε)
+    (H : SquareTrace.External) (h : Cost.DivisorBound) (hs : Stationary η) :
+    ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → sign J.F J.D = 1 →
+      ∀ r : ℕ, 0 < r → (J.D.q:ℝ)^2*r ≤ K J ^ (1-η) →
+      |squareError J r| ≤ C * K J ^ (-(1/2:ℝ)+ε) * J.D.q * √(r:ℝ) :=
+  equation_2_3_of_expansion hη he H h hs.toExpansionAt
 
 end QuadraticTwists.Arithmetic.Pointwise

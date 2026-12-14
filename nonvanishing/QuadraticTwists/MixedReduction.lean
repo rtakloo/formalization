@@ -75,6 +75,22 @@ def Stationary (X Y : Twist) : Prop :=
     SaddleSum.Expansion (left P) (Joint.second P) B H (K (left P)) (firstPeriod P)
       (secondPeriod P) u v (integral P u v) (raw P u v)
 
+/-- Variant allowing the sum of retained integrals for each candidate
+while controlling the error against the full mixed expression. -/
+def ExpansionAt (X Y : Twist) : Prop :=
+  ∃ B H K₀ : ℝ, 0 < B ∧ 0 ≤ H ∧ ∀ P : Pair, P.D₁ = X → P.D₂ = Y →
+    K₀ ≤ K (left P) → ∀ u v : ℕ, 0 < u → 0 < v →
+    (TraceError.period P)^2*((u:ℝ)*v) ≤ K (left P) ^ (3/4:ℝ) →
+    ∃ I : SaddleSum.Triple → ℂ,
+      SaddleSum.Expansion (left P) (Joint.second P) B H (K (left P)) (firstPeriod P)
+        (secondPeriod P) u v I (raw P u v)
+
+theorem Stationary.toExpansionAt {X Y : Twist} (h : Stationary X Y) : ExpansionAt X Y := by
+  obtain ⟨B,H,K₀,hB,hH,hh⟩ := h
+  refine ⟨B,H,K₀,hB,hH,?_⟩
+  intro R hx hy hk u v hu hv hr
+  exact ⟨integral R u v, hh R hx hy hk u v hu hv hr⟩
+
 structure Packets (R B : ℝ) (D : Aggregate.Expansion) : Prop where
   identity : ∀ β : ℕ → ℝ, (∀ r, |β r| ≤ 1) →
     Hyperbola.pairSum R β (entry P (model P)) = leading D (K (left P)) R β
@@ -128,8 +144,8 @@ theorem amp_le :
   exact Real.one_le_sqrt.mpr (one_le_mul_of_one_le_of_one_le (conductor_ge P.D₁)
     (conductor_ge P.D₂))
 
-theorem construct {δ : ℝ} (hd : 0 < δ) (E : External) (h : Cost.DivisorBound)
-    {X Y : Twist} (hlt : Y.q < X.q) (hs : Stationary X Y) (hp : Separated X Y δ) :
+theorem construct_of_expansion {δ : ℝ} (hd : 0 < δ) (E : External) (h : Cost.DivisorBound)
+    {X Y : Twist} (hlt : Y.q < X.q) (hs : ExpansionAt X Y) (hp : Separated X Y δ) :
     MixedConstruction X Y δ := by
   obtain ⟨A,hA,ha⟩ := MixedDiagonal.pointwise E.first.contour
   obtain ⟨D,hD,hdv⟩ := h δ hd
@@ -178,10 +194,10 @@ theorem construct {δ : ℝ} (hd : 0 < δ) (E : External) (h : Cost.DivisorBound
     have hv' : 0 < v := (mem_Icc.mp hv).1
     obtain ⟨hZ,hZ'⟩ := frame P hr hs' hu hv
     have hphase : ‖Hyperbola.phase (left P)‖ = 1 := by simp [Hyperbola.phase]
+    obtain ⟨I,hI⟩ := hf P hx hy h₁ u v hu' hv' hZ'
     have ht' := hb _ (show 2 ≤ K (left P) by linarith) (Q P) u v hu' hv' hZ
-      (firstPeriod P) (secondPeriod P) (left P) (Joint.second P) (integral P u v) (raw P u v)
-      (P.D₁.value u) (Hyperbola.phase (left P)) (P.D₁.χ.norm_le_one _) hphase
-      (hf P hx hy h₁ u v hu' hv' hZ')
+      (firstPeriod P) (secondPeriod P) (left P) (Joint.second P) I (raw P u v)
+      (P.D₁.value u) (Hyperbola.phase (left P)) (P.D₁.χ.norm_le_one _) hphase hI
     have hval : B * SaddleSum.amp (Q P) (Gauss.data P.D₁) (Gauss.data P.D₂) ≤ L :=
       (mul_le_mul_of_nonneg_left ((amp_le P).trans_eq he) hB.le).trans
         (by unfold L; linarith [show 0 < A*q*D by positivity])
@@ -191,19 +207,35 @@ theorem construct {δ : ℝ} (hd : 0 < δ) (E : External) (h : Cost.DivisorBound
   · intro g hg u hu e he'
     exact Reduction.enlarge (d.boxes g hg u hu e he') hc'
 
+theorem construct {δ : ℝ} (hd : 0 < δ) (E : External) (h : Cost.DivisorBound)
+    {X Y : Twist} (hlt : Y.q < X.q) (hs : Stationary X Y) (hp : Separated X Y δ) :
+    MixedConstruction X Y δ :=
+  construct_of_expansion hd E h hlt hs.toExpansionAt hp
+
+theorem equation_2_4_of_expansion {ε : ℝ} (he : 0 < ε) (E : External) (h : Cost.DivisorBound)
+    {X Y : Twist} (hlt : Y.q < X.q) (hs : ExpansionAt X Y) (hp : Separated X Y (ε/2)) :
+    MixedConclusion X Y ε :=
+  mixed_deduction he (construct_of_expansion (by positivity) E h hlt hs hp)
 
 theorem equation_2_4 {ε : ℝ} (he : 0 < ε) (E : External) (h : Cost.DivisorBound)
     {X Y : Twist} (hlt : Y.q < X.q) (hs : Stationary X Y) (hp : Separated X Y (ε/2)) :
     MixedConclusion X Y ε :=
-  mixed_deduction he (construct (by positivity) E h hlt hs hp)
+  equation_2_4_of_expansion he E h hlt hs.toExpansionAt hp
+
+theorem both_orders_of_expansion {ε : ℝ} (he : 0 < ε) (E : External) (h : Cost.DivisorBound)
+    (hclass : Classification) (hs : ∀ X Y : Twist, Y.q < X.q → ExpansionAt X Y)
+    (hp : ∀ X Y : Twist, Y.q < X.q → Separated X Y (ε/2)) :
+    MixedConclusion P.D₁ P.D₂ ε := by
+  rcases lt_or_gt_of_ne (unequal P hclass) with hlt|hlt
+  · exact swap_conclusion (equation_2_4_of_expansion he E h hlt (hs _ _ hlt) (hp _ _ hlt))
+  exact equation_2_4_of_expansion he E h hlt (hs _ _ hlt) (hp _ _ hlt)
 
 theorem both_orders {ε : ℝ} (he : 0 < ε) (E : External) (h : Cost.DivisorBound)
     (hclass : Classification) (hs : ∀ X Y : Twist, Y.q < X.q → Stationary X Y)
     (hp : ∀ X Y : Twist, Y.q < X.q → Separated X Y (ε/2)) :
-    MixedConclusion P.D₁ P.D₂ ε := by
-  rcases lt_or_gt_of_ne (unequal P hclass) with hlt|hlt
-  · exact swap_conclusion (equation_2_4 he E h hlt (hs _ _ hlt) (hp _ _ hlt))
-  exact equation_2_4 he E h hlt (hs _ _ hlt) (hp _ _ hlt)
+    MixedConclusion P.D₁ P.D₂ ε :=
+  both_orders_of_expansion P he E h hclass
+    (fun X Y hlt => (hs X Y hlt).toExpansionAt) hp
 
 end QuadraticTwists.Arithmetic.MixedReduction
 

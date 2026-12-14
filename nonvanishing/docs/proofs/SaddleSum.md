@@ -15,4 +15,4 @@ Source. Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular f
 
 `summed_remainder` gives the difference from the finite main term, including both Mellin weights and 1/√(2πν). `entry_bound` restores 4χ(u)/√u, the 2π phase and the divisor √(uv), giving the shape of `Aggregate.Estimates.error`. The extra factor A equals one for the individual period.
 
-The existence of `Expansion` for the original integral remains open. The dyadic partition and the initial modulus and scale truncation are proved in [Dyadic](Dyadic.md) and [FiniteWindow](FiniteWindow.md). [Reduction](Reduction.md) records the remaining exterior bound, costs of extending candidates, and local Fourier and inversion estimates.
+[StationaryPhase.expansion](StationaryPhase.md) constructs `Expansion` from the standard inputs using the retained packet integrals as witnesses. The earlier fixed choice of full integrals is unnecessary for this argument.

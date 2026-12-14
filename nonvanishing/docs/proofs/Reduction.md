@@ -1,18 +1,12 @@
 # From the explicit Fourier sum to (2.1) and (2.3)
 
-Source. Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, §§5–8. Start with the [square trace](SquareTrace.md). The two obligations `Reduction.Stationary` and `Reduction.Separated` are statements about different expressions. Neither is treated as a standard input.
+Source. Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, §§5–8. Start with the [square trace](SquareTrace.md). [StationaryPhase](StationaryPhase.md) gives a relative proof of (2.3) and reduces (2.1) to the leading lattice decomposition `Reduction.Separated`.
 
-## The integrals in §6
+## Two possible choices of the integrals
 
-For fixed $u,v>0$, put $Z=q^2v$. [Exterior](../../QuadraticTwists/Exterior.lean) extracts all candidate triples $(c,a,b)$ with $c>0$, $0<ab<Z$ and $c\mid Z-ab$. This is a finite set, even when Z = 1. `transform_series` reassembles one candidate integral over the whole quadrant by dominated convergence with majorant the absolute kernel. Each packet splits off its finite candidate sum. `outside_sum` proves convergence of the remaining iterated series and `support` proves that every contributing pair is nonzero with $ab\le 0$ or $ab\ge Z$. The boundary $ab=Z$ stays outside.
+The proof uses the finite sum over retained dyadic pieces at each triple. The [expansion argument](ExpansionAt.md) allows this choice while keeping the original spectrum and the uncut leading term in the final estimate. [CandidateTrace](../../QuadraticTwists/CandidateTrace.lean) bounds the omitted terms and [StationWeight](StationWeight.md) controls the difference in the main term. No assumption concerning the extension of an individual integral to the entire quadrant occurs in the final theorem.
 
-[Localization](../../QuadraticTwists/Localization.lean) restricts the series to the [finite window](FiniteWindow.md). `estimate` bounds the exterior contribution by the window truncation error, the norm of the exterior series within the window, and the sum of absolute errors in extending the cut candidates to full integrals. Only the first of these three estimates is supplied by the truncation theorem. `stationary` shows that it suffices to prove `Localization.Bounds ξ η` for one allowed ξ. Its three requirements are
-
-- a uniform $O(K^{-2})$ bound on the retained exterior sum,
-- the same bound for the summed extension errors,
-- `SaddleSum.Boxes` for each contributing candidate. These data specify the pieces, their Fourier estimates and the two costs in assembling them.
-
-The first two bounds are sufficient conditions for this route. [Angular](Angular.md) supplies the exact angular integral with the radial Jacobian. [FiniteTrace](FiniteTrace.md) checks the reduction to a finite frequency range. [SaddleSum](SaddleSum.md) proves the arithmetic summation including the gcd, multiplicity and endpoint estimates. It also bounds the finite main term without assuming separation. [Pointwise](../../QuadraticTwists/Pointwise.lean) therefore gives (2.3) assuming `Reduction.Stationary` and the external inputs. The constants are uniform for positive sign and $q^2r\le K^{1-\eta}$.
+An earlier route extracts the uncut integrals first. [Exterior](../../QuadraticTwists/Exterior.lean) proves the exact splitting and [Localization](../../QuadraticTwists/Localization.lean) gives sufficient conditions to control it. This route would require separate extension estimates.
 
 ## The finite sum in §§7–8
 
@@ -20,4 +14,4 @@ The first two bounds are sufficient conditions for this route. [Angular](Angular
 
 [SaddleMellin](SaddleMellin.md) separates the two actual weights and bounds the Mellin cost. [Poisson](Poisson.md) and [Separation](Separation.md) give finite tensor identities given the primary data. [MobiusBox](MobiusBox.md) treats the Möbius step and grouped lattice weights. Instantiating these constructions together with uniform costs for the particular finite sum is open.
 
-[Reduction.construct](../../QuadraticTwists/Reduction.lean) supplies `TraceError.SquareConstruction` from these two obligations and the stated general results. `equation_2_1` applies [Aggregate](Aggregate.md) with δ = ε/2. See [MixedReduction](MixedReduction.md) for the distinct-character case. The fixed-pair bounds do not supply growing-conductor uniformity.
+[Reduction.construct_of_expansion](../../QuadraticTwists/Reduction.lean) builds `TraceError.SquareConstruction` and applies [Aggregate](Aggregate.md) with δ = ε/2. See [MixedReduction](MixedReduction.md) for the distinct-character case. Fixed-pair estimates alone do not supply the growing-conductor result.

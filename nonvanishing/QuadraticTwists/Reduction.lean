@@ -17,6 +17,23 @@ def Stationary (η : ℝ) : Prop :=
     SaddleSum.Expansion J J B H (K J) (individual (datum J)) (individual (datum J))
       u v (integral J u v) (raw J u v)
 
+/-- The tuple integrals may be taken over just the retained dyadic
+pieces. The complete oscillatory sum is still the value to be estimated,
+and both constants precede all instances and indices. -/
+def ExpansionAt (η : ℝ) : Prop :=
+  ∃ B H K₀ : ℝ, 0 < B ∧ 0 ≤ H ∧ ∀ J : Instance, K₀ ≤ K J →
+    sign J.F J.D = 1 → ∀ u v : ℕ, 0 < u → 0 < v →
+    (J.D.q:ℝ)^2*((u:ℝ)*v) ≤ K J ^ (1-η) →
+    ∃ I : SaddleSum.Triple → ℂ,
+      SaddleSum.Expansion J J B H (K J) (individual (datum J)) (individual (datum J))
+        u v I (raw J u v)
+
+theorem Stationary.toExpansionAt {η : ℝ} (h : Stationary η) : ExpansionAt η := by
+  obtain ⟨B,H,K₀,hB,hH,hh⟩ := h
+  refine ⟨B,H,K₀,hB,hH,?_⟩
+  intro J hk hs u v hu hv hr
+  exact ⟨integral J u v, hh J hk hs u v hu hv hr⟩
+
 /-- Only the explicit finite sum of stationary terms occurs here. -/
 structure Packets (J : Instance) (R B : ℝ) (D : Aggregate.Expansion) : Prop where
   identity : ∀ β : ℕ → ℝ, (∀ r, |β r| ≤ 1) →
@@ -45,8 +62,8 @@ theorem range {η : ℝ} (hη : 0 < η) (J : Instance) {u v : ℕ} (hu : 0 < u)
   exact h.trans ((Real.rpow_le_rpow_of_exponent_le (weight_gt J).le
     (by linarith : 1-η ≤ 1)).trans_eq (Real.rpow_one _))
 
-theorem remainder_estimate {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
-    (h : Cost.DivisorBound) (hs : Stationary η) :
+theorem remainder_estimate_of_expansion {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
+    (h : Cost.DivisorBound) (hs : ExpansionAt η) :
     ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → sign J.F J.D = 1 →
       ∀ u v : ℕ, 0 < u → 0 < v → (J.D.q:ℝ)^2*((u:ℝ)*v) ≤ K J ^ (1-η) →
       |residual J u v| ≤ (C*K J^δ) * K J ^ (-(3/2:ℝ)) * (J.D.q:ℝ)^2 * (√(v:ℝ)/u) := by
@@ -56,13 +73,20 @@ theorem remainder_estimate {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
   intro J hj ha u v hu hv hr
   have ht := max_le_iff.mp hj
   have hphase : ‖Hyperbola.phase J‖ = 1 := by simp [Hyperbola.phase]
+  obtain ⟨I,hI⟩ := hh J ht.2 ha u v hu hv hr
   have he := hc (K J) ht.1 J.D.q u v hu hv (range hη J hu hr)
-    (individual (datum J)) (individual (datum J)) J J (integral J u v) (raw J u v)
-    (J.D.value u) (Hyperbola.phase J) (J.D.χ.norm_le_one _) hphase (hh J ht.2 ha u v hu hv hr)
+    (individual (datum J)) (individual (datum J)) J J I (raw J u v)
+    (J.D.value u) (Hyperbola.phase J) (J.D.χ.norm_le_one _) hphase hI
   have ham : SaddleSum.amp J.D.q (datum J) (datum J) = 1 := amp J
   rw [ham,mul_one] at he
   exact he
 
+theorem remainder_estimate {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ)
+    (h : Cost.DivisorBound) (hs : Stationary η) :
+    ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → sign J.F J.D = 1 →
+      ∀ u v : ℕ, 0 < u → 0 < v → (J.D.q:ℝ)^2*((u:ℝ)*v) ≤ K J ^ (1-η) →
+      |residual J u v| ≤ (C*K J^δ) * K J ^ (-(3/2:ℝ)) * (J.D.q:ℝ)^2 * (√(v:ℝ)/u) :=
+  remainder_estimate_of_expansion hη hd h hs.toExpansionAt
 
 theorem diagonal_estimate {η : ℝ} (hη : 0 < η) (H : SquareTrace.External) :
     ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → ∀ r : ℕ, 0 < r →
@@ -82,11 +106,11 @@ theorem enlarge {p : Packet} {K Q R B B' : ℝ} {u e : ℕ}
   ⟨b.cost.trans h,b.mass_nonneg,b.size,b.differencing,b.separated⟩
 
 
-theorem construct {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ) (E : SquareTrace.External)
-    (h : Cost.DivisorBound) (hs : Stationary η) (hp : Separated η δ) :
+theorem construct_of_expansion {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ) (E : SquareTrace.External)
+    (h : Cost.DivisorBound) (hs : ExpansionAt η) (hp : Separated η δ) :
     SquareConstruction η δ := by
   obtain ⟨A,K₁,hA,ha⟩ := diagonal_estimate hη E
-  obtain ⟨B,K₂,hB,hb⟩ := remainder_estimate hη hd h hs
+  obtain ⟨B,K₂,hB,hb⟩ := remainder_estimate_of_expansion hη hd h hs
   obtain ⟨C,K₃,hC,hc⟩ := hp
   let L := A+B+C
   have hL : 1 ≤ L := by unfold L; linarith
@@ -121,10 +145,21 @@ theorem construct {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ) (E : SquareTrace.Ex
   · intro g hg u hu e he
     exact enlarge (d.boxes g hg u hu e he) hc'
 
+theorem construct {η δ : ℝ} (hη : 0 < η) (hd : 0 < δ) (E : SquareTrace.External)
+    (h : Cost.DivisorBound) (hs : Stationary η) (hp : Separated η δ) :
+    SquareConstruction η δ :=
+  construct_of_expansion hη hd E h hs.toExpansionAt hp
+
+theorem equation_2_1_of_expansion {η ε : ℝ} (hη : 0 < η) (he : 0 < ε)
+    (E : SquareTrace.External) (h : Cost.DivisorBound)
+    (hs : ExpansionAt η) (hp : Separated η (ε/2)) :
+    SquareConclusion η ε :=
+  square_deduction he (construct_of_expansion hη (by positivity) E h hs hp)
+
 theorem equation_2_1 {η ε : ℝ} (hη : 0 < η) (he : 0 < ε)
     (E : SquareTrace.External) (h : Cost.DivisorBound)
     (hs : Stationary η) (hp : Separated η (ε/2)) :
     SquareConclusion η ε :=
-  square_deduction he (construct hη (by positivity) E h hs hp)
+  equation_2_1_of_expansion hη he E h hs.toExpansionAt hp
 
 end QuadraticTwists.Arithmetic.Reduction
