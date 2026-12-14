@@ -1,0 +1,72 @@
+finite_profile : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ),
+  (∀ q ∈ P, Nat.Prime q) →
+    QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+      Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+        (∀ (k : ℕ), (J k).D = (J 0).D) → FiniteProfile J P
+correlation_limits : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (left R k)) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+              (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                  (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (R k).F i) →
+                    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) (G : QuadraticTwists.Arithmetic.Transfer.Cube P → ℝ),
+                      Continuous G →
+                        let M :=
+                          ∫ (z : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                            G z ∂MeasureTheory.Measure.pi fun x => QuadraticTwists.Arithmetic.Transfer.satoTate;
+                        let f := fun k i => G (QuadraticTwists.Arithmetic.Transfer.coords P hp D (R k).F i);
+                        let x := LeftV R P;
+                        let y := RightV R P;
+                        let u := LeftU R;
+                        let v := RightU R;
+                        Filter.Tendsto
+                            (fun k =>
+                              QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i => f k i * (x k i * u k i))
+                            Filter.atTop (nhds (QuadraticTwists.Projection.c * M)) ∧
+                          Filter.Tendsto
+                              (fun k =>
+                                QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i => f k i * (x k i * v k i))
+                              Filter.atTop (nhds 0) ∧
+                            Filter.Tendsto
+                                (fun k =>
+                                  QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i => f k i * (y k i * u k i))
+                                Filter.atTop (nhds 0) ∧
+                              Filter.Tendsto
+                                (fun k =>
+                                  QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i => f k i * (y k i * v k i))
+                                Filter.atTop (nhds (QuadraticTwists.Projection.c * M))
+structure QuadraticTwists.Arithmetic.Joint.DetectorPowers (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) :
+  Prop
+number of parameters: 2
+fields:
+  QuadraticTwists.Arithmetic.Joint.DetectorPowers.fourth : ∃ A,
+      0 ≤ A ∧ A < 1.26 ^ 4 ∧ HighOn J P (fun k i => |primesPart (J k) i| ^ 4) A
+  QuadraticTwists.Arithmetic.Joint.DetectorPowers.third : ∃ B,
+      0 ≤ B ∧ B < 2.29 ^ 3 ∧ HighOn J P (fun k i => |semi (J k) i| ^ 3) B
+constructor:
+  QuadraticTwists.Arithmetic.Joint.DetectorPowers.mk {J : ℕ → QuadraticTwists.Arithmetic.Instance} {P : Finset ℕ}
+    (fourth : ∃ A, 0 ≤ A ∧ A < 1.26 ^ 4 ∧ HighOn J P (fun k i => |primesPart (J k) i| ^ 4) A)
+    (third : ∃ B, 0 ≤ B ∧ B < 2.29 ^ 3 ∧ HighOn J P (fun k i => |semi (J k) i| ^ 3) B) : DetectorPowers J P
+pair_of_powers : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (R k).F) →
+          QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+            Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (left R k)) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+                (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                  QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+                    (∀ (j : ℕ),
+                        0 < j →
+                          DetectorPowers (left R) (jointPlaces (R 0) j) ∧
+                            DetectorPowers (right R) (jointPlaces (R 0) j)) →
+                      (BothProbabilities R fun k => (R k).simultaneous) ∧
+                        ∀ (ε : ℝ), 0 < ε → BothProbabilities R fun k => pairSize (R k) ε
+'QuadraticTwists.Arithmetic.Joint.finite_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.correlation_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.pair_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]

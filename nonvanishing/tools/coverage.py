@@ -135,3 +135,12 @@ check(joint + "pair_of_finite_profiles", [
     joint + "correlations_of_energy", joint + "finite_to_energy", joint + "pair_of_detector_bounds",
     sieve + "moving_uniform", joint + "compare_square",
 ], smoothing=True)
+profiles = [
+    joint + "divisor_product", joint + "divisor_term", joint + "coefficient_formula",
+    joint + "harmonic_shift", joint + "one_detector", joint + "two_detector",
+    "Detection.prime_profile", "Detection.semiprime_profile",
+    sieve + "lower_normalizer_excluding", "Arithmetic.HarmonicBox.estimate_exact",
+    joint + "finite_profile", joint + "detector_correlations", sieve + "moving_uniform",
+]
+check(joint + "correlation_limits", profiles + [joint + "test_continuous", joint + "v_bounded"])
+check(joint + "pair_of_powers", profiles + [joint + "pair_of_detector_bounds"], smoothing=True)

@@ -266,6 +266,7 @@ import QuadraticTwists.Transition
 import QuadraticTwists.TypicalBase
 import QuadraticTwists.TypicalLimit
 import QuadraticTwists.UnitGeneration
+import QuadraticTwists.UnitProfile
 import QuadraticTwists.VerticalLaws
 import QuadraticTwists.VerticalLimit
 import QuadraticTwists.VerticalTrace

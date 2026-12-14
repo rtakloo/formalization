@@ -17,7 +17,7 @@ Here the outer sum uses the box indices and sharp weights, $H$ is the box normal
 
 For $s\ne1$ a prime of $P$ divides every argument of $T$, so Joint.coefficient_zero gives exact zero. At $\theta=3333/10000$, for a fixed twist of positive sign along the sequence, Joint.trace_profile bounds the remaining error uniformly by $o(1)/\sqrt n$ on the active indices. These eventually avoid the fixed primes. The reciprocal mass of those indices is eventually at most $300+300^2$ by the prime band estimate. Thus the sum of squared errors tends to zero. Joint.compare_square applies Cauchy–Schwarz to the detector, and Joint.nonconstant_correlation proves the zero limit for every fixed detector twist.
 
-For $s=1$ the following sufficient estimate remains open. For every $\epsilon>0$, eventually for every active prime or semiprime label $u$ of index $n$,
+For $s=1$ [Joint.finite_profile](UnitProfile.md) now proves the following estimate. For every $\epsilon>0$, eventually for every active prime or semiprime label $u$ of index $n$,
 
 $$
  |C_1(n)-\mathrm{factorAt}(X,D,u)|\le\epsilon/\sqrt n.

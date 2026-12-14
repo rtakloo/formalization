@@ -8,7 +8,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
-| [Theorem 1.1](#item-1-1) | 2 | Conditional | [Joint.pair_of_finite_profiles](proofs/MovingCorrelations.md) gives both events in ordinary and normalized harmonic probability. The mixed covariance and (14.1)–(14.2) are proved at the required length. The remaining assumptions are two finite coefficient estimates for the constant component of (14.3) and upper bounds on the fourth and third absolute moments of the two components used in §15. |
+| [Theorem 1.1](#item-1-1) | 2 | Conditional | [Joint.pair_of_powers](proofs/UnitProfile.md) gives both events in ordinary and normalized harmonic probability. The mixed covariance and (14.1)–(14.3) are proved at the required length. The remaining assumptions are upper bounds on the fourth and third absolute moments of the two components used in §15. |
 | [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. Arithmetic input and the extension to all intervals and tests remain. |
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
 | [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
@@ -23,7 +23,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 11.1](#item-11-1) | 30 | Relative | [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md). |
 | [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
-| [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. The [nonconstant components of (14.3)](proofs/MovingCorrelations.md) vanish at this length. The constant component, general length and higher moments remain. See the [two remaining sets of estimates](proofs/PairReduction.md). |
+| [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The general length and higher moments remain. See the [component moment bounds](proofs/PairReduction.md). |
 | [Lemma 16.1](#item-16-1) | 40 | Partial | GaussTilt proves tilt and polynomial error deductions. The mixed arithmetic moment comparisons and model estimates are open. |
 | [Lemma 16.2](#item-16-2) | 42 | Conditional | The conditioning argument requires moment and component bounds and the standard moment criterion. See the Gaussian note for scope. |
 | [Theorem 18.1](#item-18-1) | 46 | Conditional | Gaussian handles bounded interval and tail deductions under its explicit comparison assumptions. The arithmetic bounds and the full conductor and test uniformity are open. |
@@ -49,7 +49,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 ## Item 1.1
 
-Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** [Joint.pair_of_finite_profiles](proofs/MovingCorrelations.md) gives both events in ordinary and normalized harmonic probability. The mixed covariance and (14.1)–(14.2) are proved at the required length. The remaining assumptions are two finite coefficient estimates for the constant component of (14.3) and upper bounds on the fourth and third absolute moments of the two components used in §15.
+Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** [Joint.pair_of_powers](proofs/UnitProfile.md) gives both events in ordinary and normalized harmonic probability. The mixed covariance and (14.1)–(14.3) are proved at the required length. The remaining assumptions are upper bounds on the fourth and third absolute moments of the two components used in §15.
 
 ```tex
 \begin{theorem}\label{thm:pair}
@@ -391,7 +391,7 @@ If $0<\theta^{-1}-c<2$, then
 
 ## Item 14.1
 
-Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. The [nonconstant components of (14.3)](proofs/MovingCorrelations.md) vanish at this length. The constant component, general length and higher moments remain. See the [two remaining sets of estimates](proofs/PairReduction.md).
+Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The general length and higher moments remain. See the [component moment bounds](proofs/PairReduction.md).
 
 ```tex
 \begin{lemma}\label{lem:projection}
