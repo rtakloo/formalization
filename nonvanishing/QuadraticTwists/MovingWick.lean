@@ -82,8 +82,8 @@ theorem moving_variance :
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hh (he.mono fun _ h => h.1)
     (he.mono fun _ h => h.2)
 
-theorem moving_rows :
-    ∃ y, WickRows J P (shortSet J P a) (movingRow J) y := by
+theorem balanced_rows :
+    ∃ y, (∀ k p, |y k p| = |movingRow J k p|) ∧ WickRows J P (shortSet J P a) (movingRow J) y := by
   let T := shortSet J P a
   let x := movingRow J
   let d := fun k => 1 / B (K (J k))
@@ -117,7 +117,7 @@ theorem moving_rows :
         exact (div_le_self (abs_nonneg _) (one_le_sqrt.mpr hB)).trans (FirstMoment.character _ _)
       simpa using sum_le_card_nsmul _ _ _ he
     nlinarith
-  refine ⟨y,⟨hprime,?_⟩,hc,?_,?_,?_,hv,?_,?_⟩
+  refine ⟨y,hy,⟨⟨hprime,?_⟩,hc,?_,?_,?_,hv,?_,?_⟩⟩
   · refine ⟨fun k => scale (K (J k)),d,2,ht,?_⟩
     filter_upwards [hb,hv.eventually_lt_const (by norm_num : (1:ℝ)<2)] with k hk h
     change 0 < B (K (J k)) at hk
@@ -146,5 +146,10 @@ theorem moving_rows :
   · apply (tendsto_zero_iff_abs_tendsto_zero _).mpr
     exact squeeze_zero' (Eventually.of_forall fun _ => abs_nonneg _)
       (hb.mono fun k hk => hy' k hk) ht
+
+theorem moving_rows :
+    ∃ y, WickRows J P (shortSet J P a) (movingRow J) y := by
+  obtain ⟨y,_,hy⟩ := balanced_rows J P E hp hd hm ha ha' hw hq
+  exact ⟨y,hy⟩
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt

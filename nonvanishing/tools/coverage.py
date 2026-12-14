@@ -398,3 +398,13 @@ check(log_tilt + "upper_tail_from_formulas", [log_tilt + name for name in (
     "tail_from_below", "normalized_sum",
 )] + [joint + "PrimeMoment.continuous_wick", "Gaussian.OpenLaw.positive",
       transfer + "natural_test", transfer + "from_formulas"])
+check(log_tilt + "theorem_18_1", [log_tilt + name for name in (
+    "balanced_rows", "moving_band", "moving_base", "linear_mixed",
+    "shifted_error", "shifted_vanish", "moving_identity", "moving_remainder",
+    "ratio_bound", "moving_loss", "log_discrepancy", "slope_discrepancy",
+    "index_stability", "sum_stability", "square_deviation", "padded_limit",
+    "padded_mixed", "residual_intervals", "localized_moments", "window_inequality",
+    "moving_comparison", "fixed_length", "interval_surplus", "counting_interval",
+    "interval_laws", "upper_tail_from_formulas", "sharper_size",
+)] + [joint + "Offset.return_estimate", joint + "Offset.log_estimate",
+      transfer + "natural_test", transfer + "from_formulas"], smoothing=True)

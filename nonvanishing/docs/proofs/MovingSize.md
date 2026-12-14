@@ -35,6 +35,6 @@ For the [short sum](../../QuadraticTwists/MovingGaussian.lean), the proof uses t
 
 [MovingTail](../../QuadraticTwists/MovingTail.lean) counts zeros together with values strictly below the threshold $l$. For every $\xi>0$, this set contains $Z\le l-2\xi$ outside the upper comparison exception. Its harmonic mass against the test is thus at least $\Phi(l)$ times the limiting full mass after taking $\xi$ down to zero. The exact finite sum for the transfer observable gives the same comparison against counting measure on the original cube. Taking complements proves the upper bound $\nu_P(G)(1-\Phi(l))$. This step uses the sign input and standard method of moments in addition to the relevant trace and transfer hypotheses.
 
-## Still open
+## Interval lower bound
 
-The Gaussian lower bound on bounded intervals needs the varying-twist short-sum law with mollified first and second moment insertions. The unweighted short-sum law alone provides no control of how the mollified moments are distributed across an interval.
+[Theorem18](Theorem18.md) gives the localized moment argument and the combined result for both measures.

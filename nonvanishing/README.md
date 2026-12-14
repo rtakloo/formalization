@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 373 Lean modules contain 3,437 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 14 have relative proofs, 9 have conditional deductions, 8 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 389 Lean modules contain 3,477 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 15 have relative proofs, 9 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Theorem 1.4.** For $0\le\delta<1/2$, $q\le M K^\delta$ and every fixed positive $\varepsilon$, [SingleDensity.lean](QuadraticTwists/SingleDensity.lean) proves that the ordinary fraction and unnormalized harmonic mass of forms with $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ are both at least $(1-2\delta)/(4+\delta)-o(1)$. It gives $1/4$ for subpower conductors. This uses the [trace bounds](docs/proofs/TraceBounds.md), the [sharp moments](docs/proofs/SharpDensity.md) and [both smoothing estimates](docs/proofs/SingleDensity.md). The relative hypotheses are visible in `Sieve.density_from_formulas`.
 
@@ -18,7 +18,7 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Theorem 1.2.** [The counting bound](docs/proofs/CountingWindows.md) holds for fixed distinct admissible twists, every open rectangle and every nonnegative continuous test on any fixed finite set of primes. The proof uses the [two logarithmic comparisons](docs/proofs/CentralWindows.md), including the central-value sign input. Both local laws and bounds within local interval boxes are available in `Intervals.window_laws`.
 
-**Theorem 18.1 (partial).** [The Gaussian upper tail and sharper size bound](docs/proofs/MovingSize.md) hold for both normalized measures, fixed continuous nonnegative local tests and any diverging loss parameter. The two logarithmic comparisons now allow varying twists. The lower bound on bounded intervals remains open.
+**Theorem 18.1.** [All three conclusions](docs/proofs/Theorem18.md) hold for both normalized measures with arbitrary fixed local tests as in the paper. The relative proof covers varying twists with $q\le M K^\delta$, $0\le\delta<1/2$. The localized second moment uses a nonnegative correction to handle oscillation of the conductor.
 
 **What remains.** The later sections have additional outstanding claims. The [general and cited inputs](docs/External.md) are explicit hypotheses throughout, including specialized formulas for the change of measure.
 
