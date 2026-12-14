@@ -6,7 +6,7 @@ Lean 4 projects in number theory and automorphic forms.
 
 Relative formalization in progress of Ramin Takloo-Bighash’s *Quadratic twists of modular and Hilbert modular forms in a single weight* (13 December 2026).
 
-The [trace estimates (2.1)–(2.4)](nonvanishing/docs/proofs/TraceBounds.md) and the [single-twist nonzero density](nonvanishing/docs/proofs/SharpDensity.md) are proved relative to the listed inputs. For the size event the sharp mollifier gives the density constant in both measures at $(\log K)^{-3/2-\varepsilon}$. The stronger threshold in Theorem 1.4 still needs the two harmonic smoothing estimates. See [all 38 statements](nonvanishing/docs/Claims.md) and [proof status](nonvanishing/docs/Status.md).
+The [trace estimates (2.1)–(2.4)](nonvanishing/docs/proofs/TraceBounds.md), [Theorem 1.4](nonvanishing/docs/proofs/SingleDensity.md) at $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ and [Corollary 1.5](nonvanishing/docs/proofs/LocalConditions.md) for fixed local conditions are proved relative to the [listed inputs](nonvanishing/docs/External.md). The [two-twist result](nonvanishing/docs/proofs/PairSize.md) remains conditional on mixed covariance and projection estimates. See the [38 statements](nonvanishing/docs/Claims.md) and [overall status](nonvanishing/docs/Status.md).
 
 - [Coverage and build instructions](nonvanishing/README.md)
 - [Lean proof modules](nonvanishing/QuadraticTwists/)

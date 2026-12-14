@@ -1,0 +1,9 @@
+# Varying profiles in the second-moment trace error
+
+The replacement-coefficient argument following the bound labeled `eq:cost` in §10 of R. Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, applies to two real profiles bounded in absolute value by the sharp cutoff. The two profiles may be different. The results here concern the error after Hecke expansion.
+
+The map `Sieve.profileSeq` includes the character and assigns the inverse tensor coefficients to their natural integer indices. The injectivity of `HarmonicBox.ix` prevents any multiplicity loss. The support lemma `onBox_support` gives the exact cutoff and `profile_growth` gives a uniform bound exp(4ζ(1+t/a)) Kᵗ for every t > 0 at length Kᵃ. The finite identity `profile_regroup_pair` applies the resulting change of variables twice and then uses the common-divisor bijection `hecke_regroup`. The square specialization is `profile_regroup_all`.
+
+Theorem `profile_insertion` applies `TraceBounds.equation_2_1` through `Cost.vanishing_cost` with the proved divisor estimate. For 0 ≤ δ, 0 < a < (1−2δ)/3, weights tending to infinity, eventually positive root number and conductor at most M K^δ, the unnormalized error tends to zero. The excluded places and test supports may vary in this error estimate. The length multiplier L ≥ 1 is fixed and the test coefficients must satisfy an eventual uniform bound for ∑|γ(s)|√s. The exact regrouping additionally requires the tested indices to lie in [1,L]. The result uses the explicit trace and Fourier hypotheses of (2.1).
+
+For the same profile in both slots and a fixed finite test with bounded coefficients, `profile_insertion_normalized` divides the error by 4H², where H is the original sharp normalizer. This is valid even when the profile vanishes identically, since H ≥ 1 independently of the chosen profile.

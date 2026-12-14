@@ -66,3 +66,37 @@ check(sieve + "sharp_quarter", tested + [sieve + "sharp_density"])
 check(sieve + "density_of_harmonic_smoothing", tested + [sieve + "clip_domination"],
       smoothing=True)
 check("Arithmetic.Joint.pair_of_cross_estimates", tested + [sieve + "projection_remainder"])
+
+# The exact size bound uses the smoothing interface internally. Check the
+# actual estimates, not just the conditional implication above.
+transfer = "Arithmetic.Transfer."
+typical = [
+    "Typical.quadrature", "Typical.inversion", "Typical.compare_profile",
+    "Typical.compare_prime", "Typical.model_moment", "Typical.product_bound", "Typical.estimates",
+]
+cost = [
+    sieve + "taper_cost_raw", sieve + "profile_insertion_normalized",
+    sieve + "boundary_ratio", "Squarefree.logEnergy_le",
+]
+smooth = typical + cost + [sieve + "harmonic_smoothing"]
+check(sieve + "lemma_10_1", typical)
+check(sieve + "density_from_formulas", tested + smooth + [transfer + "from_formulas"],
+      smoothing=True)
+check(sieve + "quarter", tested + smooth + [sieve + "density"], smoothing=True)
+check(transfer + "lemma_11_1", [transfer + name for name in
+                               ("local_product", "euler_squared", "euler_part", "lemma11_1")])
+check(sieve + "continuous_moments", [
+    sieve + "local_second", sieve + "approx_centered", transfer + "harmonic_vertical",
+    transfer + "satoTate_ortho",
+])
+local = [transfer + name for name in (
+    "from_formulas", "satoTate_ortho", "cheb_noAtoms", "cheb_openPos", "vertical_trace",
+    "harmonic_vertical", "ordinary_vertical", "continuous_trace", "local_result",
+    "continuity_set", "box_frontier", "box_positive", "approximate_clip", "natural_test",
+)]
+check(sieve + "local_from_formulas", smooth + local + [
+    sieve + "local_second", sieve + "missed_absolute", sieve + "test_tangent",
+], smoothing=True)
+check("Arithmetic.Joint.pair_size_of_cross_estimates", tested + smooth + [
+    sieve + "clipped_miss", sieve + "projection_remainder", "PairData.joint_size",
+], smoothing=True)

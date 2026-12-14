@@ -25,9 +25,9 @@ In Lean, `Moments.Lower` means that the quantity eventually exceeds every fixed 
 | Nonzero | Ordinary and harmonic | `both_nonzero` |
 | Sharp cutoff above | Normalized harmonic | `harmonic_sharp` |
 | Sharp cutoff above | Ordinary and harmonic | `sharp_density` and `sharp_density_from_formulas` |
-| Paper's threshold $(\log K)^{-1/2-\varepsilon}$ | Ordinary and harmonic | [density_of_harmonic_smoothing](../../QuadraticTwists/HarmonicSmoothing.lean), conditional |
+| Paper's threshold $(\log K)^{-1/2-\varepsilon}$ | Ordinary and harmonic | [density_from_formulas](SingleDensity.md) with smoothing |
 
-The proof of the sharp bound gives the paper's threshold when the paper's parameter is strictly greater than 1, by subtracting 1 from it. For $0<\varepsilon\le 1$ the paper asks for a stronger result. At a fixed ε the proved cutoff is smaller by a factor $\log K$.
+The proof of the sharp bound gives the paper's threshold when the paper's parameter is strictly greater than 1, by subtracting 1 from it. For $0<\varepsilon\le 1$ the paper asks for a stronger result. At a fixed ε the sharp-cutoff argument alone gives a threshold smaller by a factor $\log K$.
 
 ## Arithmetic proof
 
@@ -45,11 +45,6 @@ The two ratios tend to $1/a$ and 1. The comparison term can vary with $K$. [Quad
 4. [ObservableBound](ObservableBound.md) and [ClipPolynomial](ClipPolynomial.md) approximate the positive part of the fixed square-index test by a finite Hecke expansion. [CenterTest](CenterTest.md) bounds the first absolute moments of the centered statistics. [ClipLimit](ClipLimit.md) therefore passes the approximation through the averages. `clipped_moments` proves both fields of `Remainder` at every fixed positive truncation. [Transfer](Transfer.md) takes the truncation limit after the weight limit. The ordinary-counting result uses the stated prime eigenvalue bound, trace comparison and symmetric-square normalization. No numerical experiment or assumption on the proportion of successful forms enters.
 5. [SharpLog](SharpLog.md) and [MollifierNorm](MollifierNorm.md) bound the second moment of the mollifier alone by $O((\log K)^5)$. [SharpLeakage](SharpLeakage.md) and [ClipLeakage](ClipLeakage.md) bound the missed first moment by Cauchy–Schwarz. For threshold $b$ the bound is $O(b(\log K)^{5/2}/H)$ with $H\ge(\log K)^{1-t}$ eventually for each $t>0$. Choosing $t=\varepsilon/2$ gives $O((\log K)^{-\varepsilon/2})$. Optimizing over the strictly interior lengths yields the claimed density.
 
-## Remaining implication for Theorem 1.4
+## Theorem 1.4 with smoothing
 
-[HarmonicSmoothing](../../QuadraticTwists/HarmonicSmoothing.lean) proves eventual domination of each fixed clipped probability law by a constant times harmonic probability. Consequently it suffices to prove the following for harmonic probability at each fixed prime set of the form `Transfer.places N` and each permitted length.
-
-- Bound the squared difference between the sharp statistic and the prescribed tapered statistic by a quantity tending to zero as the taper approaches the sharp cutoff. See (10.8).
-- For each fixed taper show that the exceptional mass tends to zero at a level whose product with the target threshold tends to zero. See Lemma 10.1. Lean's `Box.smooth` includes division by $2H$.
-
-The full claim remains open in this development. The weaker result gives no counterexample to it.
+[SingleDensity](SingleDensity.md) supplies both harmonic smoothing estimates. [HarmonicSmoothing](../../QuadraticTwists/HarmonicSmoothing.lean) passes these estimates to each clipped law by domination. The stronger conclusion holds for all positive ε under the same relative inputs.

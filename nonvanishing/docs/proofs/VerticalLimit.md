@@ -1,0 +1,7 @@
+# Continuous local trace limits
+
+For the local argument in Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, Corollary 1.5, `Arithmetic.Transfer.continuous_trace` extends convergence against each supported Hecke coefficient to every fixed real continuous test on the compact cube. It uses the [uniform Hecke approximation](CubeBasis.md) and the identification of basis evaluations with eigenvalues. It does not require convergence uniform in the index.
+
+Write $z_{k,i}$ for the prime coordinates and $w_{k,i}$ for the nonnegative weights. At index one the assumed trace gives $\sum_i w_{k,i}\to\int g\,d\mu$. Hence some $C\ge0$ bounds the mass eventually. The signed version `continuous_trace_bounded` instead takes an eventual bound $\sum_i |w_{k,i}|\le C$.
+
+Given $\varepsilon>0$, take $A=\int |g|\,d\mu$ and $\delta=\varepsilon/(C+A+1)$. Choose one finite linear combination $f$ of basis functions within $\delta$ of the test $G$ on the whole cube. The approximation costs at most $C\delta$ in the finite sum and $A\delta$ in the integral. For the chosen combination the trace error is eventually less than $\delta$ by finite linearity, so the total error is less than $\varepsilon$. Lemma `trace_of_approx` proves this estimate on any compact space with a finite Borel measure. The application still requires the basis integrals to agree with the limiting Hecke traces.

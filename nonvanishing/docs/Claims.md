@@ -8,20 +8,20 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
-| [Theorem 1.1](#item-1-1) | 2 | Conditional | Joint.pair_of_cross_estimates proves the nonzero deduction in both measures with the individual moment estimates supplied internally. The mixed covariance and projected estimates are open. See Gaussian for the additional size assertion. |
+| [Theorem 1.1](#item-1-1) | 2 | Conditional | Joint.pair_of_cross_estimates and [Joint.pair_size_of_cross_estimates](proofs/PairSize.md) give both conclusions for the common events, conditional on mixed covariance and the projected estimates for each fixed clipped law. The two individual moments and the loss at the strict size thresholds are proved. |
 | [Theorem 1.2](#item-1-2) | 2 | Conditional | GaussTilt and Gaussian give the probability argument in bounded windows. Arithmetic input and the extension to all intervals and tests remain. |
 | [Corollary 1.3](#item-1-3) | 3 | Conditional | Plus in Span transfers the count from cuspidal lines and bounds the extra contribution. The correspondence, quotient action and arithmetic pair conclusion remain. |
-| [Theorem 1.4](#item-1-4) | 3 | Partial | [SharpDensity](proofs/SharpDensity.md) proves the density constant in both measures at the smaller threshold (log K)^(−3/2−ε), including 1/4 for subpower conductors. This covers the stated size bound for ε₀ > 1. For the full range, Sieve.density_of_harmonic_smoothing still needs the two smoothing estimates in harmonic probability. |
-| [Corollary 1.5](#item-1-5) | 3 | Partial | Sieve.local_second and Sieve.polynomial_limit cover fixed local Hecke tests in harmonic moments. Localization of the size event in local regions and the required indicator approximations remain. |
+| [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
+| [Corollary 1.5](#item-1-5) | 3 | Relative | [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved. |
 | [Theorem 2.1](#item-2-1) | 7 | Relative | [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed. |
 | [Lemma 2.2](#item-2-2) | 8 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
 | [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
 | [Lemma 4.1](#item-4-1) | 10 | Open | The independent untwisted special-function proof of §4 is absent. |
 | [Lemma 6.1](#item-6-1) | 16 | Relative | StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md). |
 | [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
-| [Lemma 10.1](#item-10-1) | 28 | Open | The exceptional mass in Sieve.Smoothing.typical is an obligation. |
-| [Lemma 11.1](#item-11-1) | 30 | Conditional | Transfer.lemma11_1 requires the Euler expansion. A separate finite square-index argument now transfers the sharp size and nonzero results to ordinary counting, under the stated trace and norm formulas. |
-| [Proposition 12.1](#item-12-1) | 33 | Partial | Sieve.polynomial_moments proves the linear and equal-twist limits for finite local Hecke expansions under subpower growth. Identification of the coefficient with the local integral and the mixed covariance remain. |
+| [Lemma 10.1](#item-10-1) | 28 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
+| [Lemma 11.1](#item-11-1) | 30 | Relative | [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md). |
+| [Proposition 12.1](#item-12-1) | 33 | Partial | [Sieve.continuous_moments](proofs/LocalConditions.md) proves the linear and equal-twist limits with the actual local integral for every continuous test under subpower growth. The unequal-twist covariance is open. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
 | [Lemma 14.1](#item-14-1) | 35 | Partial | Projection computes the constant, Detection proves finite coefficient profiles and Projected constructs the statistics. ProjectedEstimates remains open. |
 | [Lemma 16.1](#item-16-1) | 40 | Partial | GaussTilt proves tilt and polynomial error deductions. The mixed arithmetic moment comparisons and model estimates are open. |
@@ -49,7 +49,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 ## Item 1.1
 
-Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** Joint.pair_of_cross_estimates proves the nonzero deduction in both measures with the individual moment estimates supplied internally. The mixed covariance and projected estimates are open. See Gaussian for the additional size assertion.
+Theorem 1.1, page 2, TeX lines 121–128. **Conditional.** Joint.pair_of_cross_estimates and [Joint.pair_size_of_cross_estimates](proofs/PairSize.md) give both conclusions for the common events, conditional on mixed covariance and the projected estimates for each fixed clipped law. The two individual moments and the loss at the strict size thresholds are proved.
 
 ```tex
 \begin{theorem}\label{thm:pair}
@@ -98,7 +98,7 @@ holds in the full holomorphic plus space $M^+_{\ell+1/2}(4)$.
 
 ## Item 1.4
 
-Theorem 1.4, page 3, TeX lines 217–235. **Partial.** [SharpDensity](proofs/SharpDensity.md) proves the density constant in both measures at the smaller threshold (log K)^(−3/2−ε), including 1/4 for subpower conductors. This covers the stated size bound for ε₀ > 1. For the full range, Sieve.density_of_harmonic_smoothing still needs the two smoothing estimates in harmonic probability.
+Theorem 1.4, page 3, TeX lines 217–235. **Relative.** [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved.
 
 ```tex
 \begin{theorem}\label{thm:density}
@@ -124,7 +124,7 @@ limit at each fixed $\delta>0$ and then letting $\delta\downarrow0$.
 
 ## Item 1.5
 
-Corollary 1.5, page 3, TeX lines 244–257. **Partial.** Sieve.local_second and Sieve.polynomial_limit cover fixed local Hecke tests in harmonic moments. Localization of the size event in local regions and the required indicator approximations remain.
+Corollary 1.5, page 3, TeX lines 244–257. **Relative.** [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved.
 
 ```tex
 \begin{corollary}\label{cor:local}
@@ -325,7 +325,7 @@ The formula also holds when the left side vanishes on this domain.
 
 ## Item 10.1
 
-Lemma 10.1, page 28, TeX lines 1951–1958. **Open.** The exceptional mass in Sieve.Smoothing.typical is an obligation.
+Lemma 10.1, page 28, TeX lines 1951–1958. **Relative.** [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate.
 
 ```tex
 \begin{lemma}\label{lem:btypical}
@@ -340,7 +340,7 @@ in the permitted twists,
 
 ## Item 11.1
 
-Lemma 11.1, page 30, TeX lines 2170–2176. **Conditional.** Transfer.lemma11_1 requires the Euler expansion. A separate finite square-index argument now transfers the sharp size and nonzero results to ordinary counting, under the stated trace and norm formulas.
+Lemma 11.1, page 30, TeX lines 2170–2176. **Relative.** [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md).
 
 ```tex
 \begin{lemma}\label{lem:Mlocalize}
@@ -354,7 +354,7 @@ For each fixed \(P\),
 
 ## Item 12.1
 
-Proposition 12.1, page 33, TeX lines 2340–2347. **Partial.** Sieve.polynomial_moments proves the linear and equal-twist limits for finite local Hecke expansions under subpower growth. Identification of the coefficient with the local integral and the mixed covariance remain.
+Proposition 12.1, page 33, TeX lines 2340–2347. **Partial.** [Sieve.continuous_moments](proofs/LocalConditions.md) proves the linear and equal-twist limits with the actual local integral for every continuous test under subpower growth. The unequal-twist covariance is open.
 
 ```tex
 \begin{proposition}\label{prop:V}

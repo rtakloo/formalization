@@ -29,6 +29,8 @@ The [divisor bound](proofs/DivisorGrowth.md), [differencing](proofs/Differencing
 
 ## Premises outside the allowance
 
-For [the sharp density estimate](proofs/SharpDensity.md), the individual discrepancies are proved for each fixed clipped law. At the larger threshold of Theorem 1.4, `Sieve.Smoothing` for harmonic probability is still an internal hypothesis. The mixed covariance and projected estimates in `Joint.pair_of_cross_estimates`, the mixed-series matching, the arithmetic Gaussian comparisons, the large-value inputs, `CoefficientLimits` and the Hilbert estimates also remain internal. The [claim register](Claims.md) distinguishes these reductions from completed results.
+The [single-twist size proof](proofs/SingleDensity.md) derives `Sieve.Smoothing` from the standing inputs. The [finite independent model](proofs/ModelProduct.md), [Fourier inversion for the smooth taper](proofs/TaperInversion.md), [local Euler expansion](proofs/EulerTruncation.md), [Sato–Tate orthogonality](proofs/SatoTate.md) and [conditional proportions inside boxes](proofs/LocalConditions.md) are proved internally. The general oscillatory input `Active.Fourier` remains in the earlier trace calculation.
+
+The mixed covariance and projected estimates in `Joint.pair_of_cross_estimates`, the mixed-series matching, the arithmetic Gaussian comparisons, the large-value inputs, `CoefficientLimits` and the Hilbert estimates also remain internal. The [claim register](Claims.md) distinguishes these reductions from completed results.
 
 The grouped audit follows Lean definitions and proofs through dependencies, including private helpers. It rules out unexpected axioms in the proof terms. It does not check consistency of every possible input bundle or certify completeness of the translation. The original distribution is retained as a historical artifact and is outside the current build.

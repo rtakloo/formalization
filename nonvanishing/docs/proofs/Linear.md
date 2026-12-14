@@ -13,7 +13,7 @@ $$
 
 The constant and starting weight may depend on the fixed parameters and precede the instance in the Lean statement. The special case s = 1 includes P empty. Here V is the sharp mollifier multiplied by the real part of the central value and divided by 2H, including the local correction on P. [FirstMoment.center_real](../../QuadraticTwists/FirstMoment.lean) identifies that real part with the continued central value after coercion. The length restriction in this linear calculation is less restrictive than the second-moment range.
 
-`Sieve.polynomial_limit` sums over any fixed finite linear combination of these indices and returns its coefficient at 1, or zero if 1 is absent. The test is specified by its Hecke coefficients. Translating an arbitrary polynomial in the local coordinates to those coefficients and identifying the constant with its local integral is a remaining interface. The result does not authorize replacing the fixed polynomial by a cutoff depending on K or by the positive part of a polynomial.
+`Sieve.polynomial_limit` sums over any fixed finite linear combination of these indices and returns its coefficient at 1, or zero if 1 is absent. The test is specified by its Hecke coefficients. [LocalMoments](../../QuadraticTwists/LocalMoments.lean) passes to every fixed continuous local test and identifies its limiting integral. The approximation may depend on a fixed tolerance. No rate for tests varying with the weight is asserted.
 
 ## Proof structure
 
@@ -25,4 +25,4 @@ The constant and starting weight may depend on the fixed parameters and precede 
 
 ## Applications
 
-[SharpLimits](../../QuadraticTwists/SharpLimits.lean) supplies the quadratic discrepancy required by `Sieve.harmonic_nonzero`. [SharpDensity](SharpDensity.md) now proves both centered estimates for the fixed clipped laws and transfers the density bound to ordinary counting. The stronger threshold still requires harmonic smoothing.
+[SharpLimits](../../QuadraticTwists/SharpLimits.lean) supplies the quadratic discrepancy required by `Sieve.harmonic_nonzero`. [SharpDensity](SharpDensity.md) now proves both centered estimates for the fixed clipped laws and transfers the density bound to ordinary counting. [SingleDensity](SingleDensity.md) proves the harmonic smoothing estimates and the stronger threshold.

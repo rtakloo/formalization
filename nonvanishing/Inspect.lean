@@ -172,3 +172,49 @@ open QuadraticTwists QuadraticTwists.Arithmetic
 #print axioms Sieve.both_nonzero
 #print axioms Sieve.density_of_harmonic_smoothing
 #print axioms Joint.pair_of_cross_estimates
+
+-- The two smoothing estimates, Theorem 1.4, Corollary 1.5,
+-- the individual moments, and the remaining two-twist hypotheses.
+#print Transfer.satoTate
+#print Transfer.LocalResult
+#print Joint.ProjectedEstimates
+#check @Sieve.taper_cost_raw
+#print axioms Sieve.taper_cost_raw
+#check @Typical.quadrature
+#print axioms Typical.quadrature
+#check @Typical.inversion
+#print axioms Typical.inversion
+#check @Typical.compare_profile
+#print axioms Typical.compare_profile
+#check @Typical.model_moment
+#print axioms Typical.model_moment
+#check @Typical.estimates
+#print axioms Typical.estimates
+#check @Sieve.lemma_10_1
+#print axioms Sieve.lemma_10_1
+#check @Sieve.harmonic_smoothing
+#print axioms Sieve.harmonic_smoothing
+#check @Sieve.density_from_formulas
+#print axioms Sieve.density_from_formulas
+#check @Sieve.quarter
+#print axioms Sieve.quarter
+#check @Transfer.satoTate_semicircle
+#print axioms Transfer.satoTate_semicircle
+#check @Transfer.satoTate_ortho
+#print axioms Transfer.satoTate_ortho
+#check @Transfer.lemma_11_1
+#print axioms Transfer.lemma_11_1
+#check @Sieve.continuous_surplus
+#print axioms Sieve.continuous_surplus
+#check @Sieve.local_from_formulas
+#print axioms Sieve.local_from_formulas
+#check @Sieve.continuous_moments
+#print axioms Sieve.continuous_moments
+#check @Sieve.clipped_miss
+#print axioms Sieve.clipped_miss
+#check @PairData.joint_size
+#print axioms PairData.joint_size
+#check @Joint.mem_pairSize
+#print axioms Joint.mem_pairSize
+#check @Joint.pair_size_of_cross_estimates
+#print axioms Joint.pair_size_of_cross_estimates
