@@ -1,6 +1,6 @@
 # Quadratic insertions in Lemma 16.1
 
-This covers the trace error in the argument of §16 (TeX lines 2940–3020) for fixed twists, fixed degrees $i,j$, and $0<a<1/3$. The [square comparison](SquareGaussian.md) is proved. The mixed unit-index comparison remains open. See the [Lean statements and axiom reports](../../verification/quadratic-wick.log).
+This covers the trace error in the argument of §16 (TeX lines 2940–3020) for fixed twists, fixed degrees $i,j$, and $0<a<1/3$. The [square comparison](SquareGaussian.md) is proved. The [mixed unit-index comparison](CrossGaussian.md) is also proved. See the [Lean statements and axiom reports](../../verification/quadratic-wick.log).
 
 ## Moving the short sums onto the trace
 
@@ -32,7 +32,7 @@ $$
  \qquad N\sim\mathcal N(0,1).
 $$
 
-No harmonic average occurs in this premise. The square argument below and in [SquareGaussian](SquareGaussian.md) controls the marked primes and sharp cutoff boundaries in the square sum, including its logarithmic term. The signed mixed sum requires a separate comparison.
+No harmonic average occurs in this premise. The square argument below and in [SquareGaussian](SquareGaussian.md) controls the marked primes and sharp cutoff boundaries in the square sum, including its logarithmic term. The signed mixed sum uses [a separate comparison](CrossGaussian.md).
 
 The proved lemma `stable_sum` extends this premise to bounded varying coefficients on fixed finite support. The previously established degree-zero limits then give the conditional monomial limits. [QuadraticWindow](../../QuadraticTwists/QuadraticWindow.lean) uses a single square comparison for the corresponding square window. Both squares and the mixed comparison together give the continuous mixed moments and, by polarization with the moment criterion, bounded open rectangle limits for nonnegative continuous local tests. General intervals and comparison with the central logarithms remain outside this deduction.
 

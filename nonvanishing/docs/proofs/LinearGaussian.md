@@ -43,4 +43,4 @@ The unit contribution has the same Wick limit as in the unweighted calculation. 
 
 [SignedWindow.lean](../../QuadraticTwists/SignedWindow.lean) reduces signed open rectangles to SquareTests, the monomial limits with $V^2$ on the local Hecke basis. [SquareGaussian](SquareGaussian.md) now proves SquareTests. Positivity, polarization and the standard moment criterion then give the signed limit for nonnegative continuous local tests, including zero limiting mass.
 
-The distinct-twist quadratic insertion and general intervals of Lemma 16.1 remain open, as do the subsequent comparisons with the actual central logarithms in Theorem 1.2.
+The [mixed product](CrossGaussian.md) now has the same window coverage. General intervals of Lemma 16.1 and the subsequent comparisons with the actual central logarithms in Theorem 1.2 remain open.

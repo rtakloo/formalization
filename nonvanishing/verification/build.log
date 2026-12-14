@@ -709,3 +709,27 @@ Build completed successfully.
 5528 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+✔ [3126/3126] Built QuadraticTwists.CrossCancel
+Build completed successfully.
+✔ [3127/3127] Built QuadraticTwists.CrossOmit
+Build completed successfully.
+✔ [3128/3128] Built QuadraticTwists.CrossPlane
+Build completed successfully.
+✔ [3129/3130] Built QuadraticTwists.CrossUniform
+✔ [3130/3130] Built QuadraticTwists.CrossRows
+Build completed successfully.
+✔ [3131/3131] Built QuadraticTwists.CrossEstimate
+Build completed successfully.
+✔ [3132/3132] Built QuadraticTwists.CrossWalk
+Build completed successfully.
+✔ [3133/3133] Built QuadraticTwists.CrossScale
+Build completed successfully.
+✔ [3134/3134] Built QuadraticTwists.CrossGaussian
+Build completed successfully.
+318 modules, 3235 public theorem declarations
+✔ [3149/3150] Built QuadraticTwists
+Build completed successfully.
+3235 indexed public theorems present in the kernel environment.
+5628 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

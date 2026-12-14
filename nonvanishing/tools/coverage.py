@@ -270,3 +270,23 @@ check(offset + "square_polynomial", square_route + [offset + "square_basis"])
 check(offset + "square_windows", square_route + [quad + "square_rectangles"])
 check(offset + "signed_windows", square_route + [offset + "square_basis",
     linear_gauss + "linear_rectangles", linear_gauss + "linear_test"])
+
+cross = joint + "Cross."
+moving_signed = ["MixedSeries." + name for name in (
+    "uniform_shift", "uniform_defect", "moving_omit", "moving_delete", "run_union",
+    "run_error", "run_end", "uniform_blocks", "install_primes", "delete_primes",
+    "budget_bound", "undo_den",
+)]
+cross_route = moving_signed + [cross + name for name in (
+    "tensor_identity", "transport", "untouched", "remove_pow", "residual_initial",
+    "residual_comm", "total_scale", "marked_row", "update_budget", "compare", "error_step",
+    "walk_estimate", "decay", "main_bound", "leading_converges", "main_error",
+)] + [prime_moment + "wick_limit", sieve + "MixedCorrection.act_cross",
+      sieve + "cross_local", offset + "cost_decay"]
+check(cross + "mixed_unit", cross_route)
+both_products = cross_route + log_route + same + different + [
+    cross + "mixed_unit", cross + "all_comparisons", offset + "comparisons_iff_mixed",
+    quad + "mixed_tests", quad + "square_tests", quad + "mixed_continuous", sieve + "mixed_means",
+]
+check(cross + "mixed_polynomial", both_products)
+check(cross + "mixed_windows", both_products + [quad + "mixed_rectangles", "Gaussian.Mixed.signed"])

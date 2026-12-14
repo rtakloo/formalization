@@ -40,6 +40,16 @@ import QuadraticTwists.ConductorShape
 import QuadraticTwists.ConductorSplit
 import QuadraticTwists.ContinuitySet
 import QuadraticTwists.Cost
+import QuadraticTwists.CrossCancel
+import QuadraticTwists.CrossEstimate
+import QuadraticTwists.CrossGaussian
+import QuadraticTwists.CrossOmit
+import QuadraticTwists.CrossPlane
+import QuadraticTwists.CrossRows
+import QuadraticTwists.CrossScale
+import QuadraticTwists.CrossTensor
+import QuadraticTwists.CrossUniform
+import QuadraticTwists.CrossWalk
 import QuadraticTwists.CubeAtom
 import QuadraticTwists.CubeBasis
 import QuadraticTwists.CubeBox

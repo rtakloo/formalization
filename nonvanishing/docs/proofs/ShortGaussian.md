@@ -50,4 +50,4 @@ for $i+j>0$, with $W$ the positive walk of weights $w$. At degree zero the corre
 
 ## Remaining scope
 
-The [single-mollifier polynomial limit](LinearGaussian.md) controls the nonunit indices for $F=V_i$. The next task is the quadratic insertion $F=V_i^2$. In particular the signed mixed quadratic form requires separate control. Unbounded endpoints and other interval conventions are still open here. Theorem 1.2 concerns the actual central logarithms and also requires the subsequent conditioning, comparison and change of measure.
+The [single-mollifier polynomial limit](LinearGaussian.md) controls the nonunit indices for $F=V_i$. See [SquareGaussian](SquareGaussian.md) and [CrossGaussian](CrossGaussian.md) for the quadratic insertions. Unbounded endpoints and other interval conventions are still open here. Theorem 1.2 concerns the actual central logarithms and also requires the subsequent conditioning, comparison and change of measure.
