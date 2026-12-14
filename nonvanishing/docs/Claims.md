@@ -27,7 +27,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 16.1](#item-16-1) | 40 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
 | [Lemma 16.2](#item-16-2) | 42 | Partial | [Intervals.pure_window](proofs/DetectorFive.md) proves the conditional means and Gram matrix at θ = 3333/10000. [Intervals.four_window](proofs/CorrelationWindow.md) proves the four conditional correlations at this length. [Intervals.lemma_16_2_fixed](proofs/JointCutoff.md) proves all projection conclusions, including the higher moments, at this exponent. The general exponent range remains open. |
 | [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
-| [Theorem 19.1](#item-19-1) | 48 | Conditional | Moments.Family.fixed_list_of_pairs and growing_prefix prove the covariance and block deductions. The arithmetic moment and leakage estimates are open. |
+| [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
 | [Theorem 19.2](#item-19-2) | 48 | Conditional | Span.theorem19_2 uses a mixed trace estimate and hypotheses on the rows. Their arithmetic verification remains. |
 | [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The analytic estimates are open. |
 | [Corollary 20.2](#item-20-2) | 53 | Conditional | Lists.polylog_density_one gives the limiting implication from the list inputs, which remain arithmetic obligations. |
@@ -487,7 +487,7 @@ every fixed $\epsilon_0>0$.
 
 ## Item 19.1
 
-Theorem 19.1, page 48, TeX lines 3487–3497. **Conditional.** Moments.Family.fixed_list_of_pairs and growing_prefix prove the covariance and block deductions. The arithmetic moment and leakage estimates are open.
+Theorem 19.1, page 48, TeX lines 3487–3497. **Relative.** [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs.
 
 ```tex
 \begin{theorem}\label{fixedunion}

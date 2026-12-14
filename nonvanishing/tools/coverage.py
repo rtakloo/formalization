@@ -408,3 +408,9 @@ check(log_tilt + "theorem_18_1", [log_tilt + name for name in (
     "interval_laws", "upper_tail_from_formulas", "sharper_size",
 )] + [joint + "Offset.return_estimate", joint + "Offset.log_estimate",
       transfer + "natural_test", transfer + "from_formulas"], smoothing=True)
+fixed_list = "Arithmetic.FixedList."
+for result in ("theorem_19_1_fixed", "theorem_19_1_growing"):
+    check(fixed_list + result, [fixed_list + name for name in (
+        "cross", "single_row", "event_leakage", "clipped_list", "transfer_lower", "list_lower",
+    )] + [sieve + "mixed_means", sieve + "continuous_mixed", log_tilt + "size_smoothing",
+          "Moments.Family.fixed_list_of_pairs", transfer + "from_formulas"], smoothing=True)

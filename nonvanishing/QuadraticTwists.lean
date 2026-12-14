@@ -347,6 +347,7 @@ import QuadraticTwists.TestTangent
 import QuadraticTwists.TestedLinear
 import QuadraticTwists.TestedSecond
 import QuadraticTwists.Theorem18
+import QuadraticTwists.Theorem19List
 import QuadraticTwists.Threshold
 import QuadraticTwists.TiltBounds
 import QuadraticTwists.TiltCompare
@@ -364,6 +365,9 @@ import QuadraticTwists.Transform
 import QuadraticTwists.Transition
 import QuadraticTwists.TypicalBase
 import QuadraticTwists.TypicalLimit
+import QuadraticTwists.UnionCount
+import QuadraticTwists.UnionMoments
+import QuadraticTwists.UnionRows
 import QuadraticTwists.UnitGeneration
 import QuadraticTwists.UnitProfile
 import QuadraticTwists.VerticalLaws
