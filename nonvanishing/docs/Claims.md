@@ -23,9 +23,9 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 11.1](#item-11-1) | 30 | Relative | [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md). |
 | [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
-| [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. The full exponent range and the separate bound (14.4) for the combined polynomial remain. |
+| [Lemma 14.1](#item-14-1) | 35 | Partial | [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. [Joint.cubic_normalized](proofs/Conditional.md) proves (14.4) at this exponent for continuous nonnegative tests of mass one. The full exponent range remains open. |
 | [Lemma 16.1](#item-16-1) | 40 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
-| [Lemma 16.2](#item-16-2) | 42 | Conditional | The conditioning argument requires moment and component bounds and the standard moment criterion. See the Gaussian note for scope. |
+| [Lemma 16.2](#item-16-2) | 42 | Conditional | [Intervals.conditional_window](proofs/Conditional.md) deduces all four projection estimates and simultaneous nonvanishing at θ = 3333/10000 from nine raw detector moment families and four majorants. These arithmetic hypotheses remain open. |
 | [Theorem 18.1](#item-18-1) | 46 | Conditional | Gaussian handles bounded interval and tail deductions under its explicit comparison assumptions. The arithmetic bounds and the full conductor and test uniformity are open. |
 | [Theorem 19.1](#item-19-1) | 48 | Conditional | Moments.Family.fixed_list_of_pairs and growing_prefix prove the covariance and block deductions. The arithmetic moment and leakage estimates are open. |
 | [Theorem 19.2](#item-19-2) | 48 | Conditional | Span.theorem19_2 uses a mixed trace estimate and hypotheses on the rows. Their arithmetic verification remains. |
@@ -391,7 +391,7 @@ If $0<\theta^{-1}-c<2$, then
 
 ## Item 14.1
 
-Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. The full exponent range and the separate bound (14.4) for the combined polynomial remain.
+Lemma 14.1, page 35, TeX lines 2563–2581. **Partial.** [Joint.detector_limits](proofs/DetectorLimits.md) proves (14.1) and (14.2) for θ = 3333/10000 and all continuous tests. The variance constant is evaluated explicitly. [Joint.correlation_limits](proofs/UnitProfile.md) proves (14.3) for all continuous tests at this length. The [component moment bounds](proofs/PairReduction.md) used in §15 are proved. [Joint.cubic_normalized](proofs/Conditional.md) proves (14.4) at this exponent for continuous nonnegative tests of mass one. The full exponent range remains open.
 
 ```tex
 \begin{lemma}\label{lem:projection}
@@ -442,7 +442,7 @@ allowing infinite endpoints, we also have
 
 ## Item 16.2
 
-Lemma 16.2, page 42, TeX lines 3117–3122. **Conditional.** The conditioning argument requires moment and component bounds and the standard moment criterion. See the Gaussian note for scope.
+Lemma 16.2, page 42, TeX lines 3117–3122. **Conditional.** [Intervals.conditional_window](proofs/Conditional.md) deduces all four projection estimates and simultaneous nonvanishing at θ = 3333/10000 from nine raw detector moment families and four majorants. These arithmetic hypotheses remain open.
 
 ```tex
 \begin{lemma}\label{lem:cond}

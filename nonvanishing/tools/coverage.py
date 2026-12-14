@@ -303,3 +303,14 @@ check(intervals + "lemma_16_1", interval_route + [
     offset + "signed_windows", offset + "square_polynomial", offset + "square_windows",
     cross + "mixed_polynomial", cross + "mixed_windows",
 ])
+
+check(joint + "cubic_normalized", [
+    joint + "combined_cubic", joint + "PrimeMoment.prime_fourth", joint + "Third.combined",
+    "Arithmetic.Transfer.approximate_cube", "Arithmetic.Transfer.harmonic_vertical", "cube_five",
+])
+check(intervals + "conditional_window", [
+    intervals + "lemma_16_1", intervals + "projection", intervals + "window_pair",
+    intervals + "raw_window", "Gaussian.WindowData.moments", "Gaussian.WindowData.normalize",
+    "Gaussian.WindowData.high_limit", "Gaussian.WickRows.signed", "Gaussian.WickRows.positive",
+    "PairData.positive_threshold", "Components.cubic",
+])

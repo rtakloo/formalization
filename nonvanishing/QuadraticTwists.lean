@@ -34,8 +34,10 @@ import QuadraticTwists.ClipLeakage
 import QuadraticTwists.ClipLimit
 import QuadraticTwists.ClipPolynomial
 import QuadraticTwists.ClippedMiss
+import QuadraticTwists.CombinedDetector
 import QuadraticTwists.CommonPeriod
 import QuadraticTwists.Complement
+import QuadraticTwists.ConditionalWindow
 import QuadraticTwists.Conductor
 import QuadraticTwists.ConductorShape
 import QuadraticTwists.ConductorSplit
@@ -61,6 +63,7 @@ import QuadraticTwists.Derivative
 import QuadraticTwists.DerivativeResidue
 import QuadraticTwists.Detection
 import QuadraticTwists.DetectorBound
+import QuadraticTwists.DetectorCubic
 import QuadraticTwists.DetectorDiagonal
 import QuadraticTwists.DetectorFactor
 import QuadraticTwists.DetectorGram
@@ -317,6 +320,8 @@ import QuadraticTwists.WickWalk
 import QuadraticTwists.WindowEdge
 import QuadraticTwists.WindowIntegral
 import QuadraticTwists.WindowJets
+import QuadraticTwists.WindowLaw
 import QuadraticTwists.WindowLimits
 import QuadraticTwists.WindowParts
+import QuadraticTwists.WindowProjection
 import QuadraticTwists.WindowScale

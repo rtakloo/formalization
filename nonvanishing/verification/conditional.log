@@ -1,0 +1,107 @@
+cubic_normalized : ∀ (R : ℕ → Arithmetic.Pair),
+  Arithmetic.Sieve.PrimeEstimates →
+    Arithmetic.Petersson.Inputs →
+      Arithmetic.SecondStart.Hecke →
+        ∀ (D : Arithmetic.Transfer.Ramanujan),
+          Filter.Tendsto (fun k => Arithmetic.Sieve.K (left R k)) Filter.atTop Filter.atTop →
+            (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < Arithmetic.TraceError.weight (R k).F i) →
+              (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+                (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                  ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) (G : Arithmetic.Transfer.Cube P → ℝ),
+                    Continuous G →
+                      (∀ (x : Arithmetic.Transfer.Cube P), 0 ≤ G x) →
+                        (∫ (x : { x // x ∈ P } → ↑(Set.Icc (-2) 2)),
+                              G x ∂MeasureTheory.Measure.pi fun x => Arithmetic.Transfer.satoTate) =
+                            1 →
+                          ∀ᶠ (k : ℕ) in Filter.atTop,
+                            (Arithmetic.TraceError.mean (R k).F fun i =>
+                                G (Arithmetic.Transfer.coords P hp D (R k).F i) *
+                                  |2 + LeftU R k i + RightU R k i| ^ 3) ≤
+                              10 ^ 3
+'QuadraticTwists.Arithmetic.Joint.cubic_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gaussian.WindowData.moments : ∀ {n : ℕ → ℕ} {x y ρ v w : Gaussian.Vector n} {m b : ℝ}
+  (r : Gaussian.WindowData x y ρ m),
+  Gaussian.SixLimits x y ρ v w m (b * m) →
+    r.Limit v 1 ∧
+      r.Limit w 1 ∧ r.Limit (Gaussian.square v) b ∧ r.Limit (Gaussian.square w) b ∧ r.Limit (Gaussian.prod v w) 1
+structure QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows (R : ℕ → Arithmetic.Pair) (P : Finset ℕ)
+  (x y ρ : Gaussian.Vector fun k => (R k).F.d) (m : ℝ) : Prop
+number of parameters: 6
+fields:
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.u : Gaussian.WickRows x y (Gaussian.prod ρ (LeftU R)) 0
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.v : Gaussian.WickRows x y (Gaussian.prod ρ (RightU R)) 0
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.uu : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.square (LeftU R))) (Projection.c * m)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.vv : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.square (RightU R))) (Projection.c * m)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.uv : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.prod (LeftU R) (RightU R))) 0
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.xu : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.prod (LeftV R P) (LeftU R))) (Projection.c * m)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.xv : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.prod (LeftV R P) (RightU R))) 0
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.yu : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.prod (RightV R P) (LeftU R))) 0
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.yv : Gaussian.WickRows x y
+      (Gaussian.prod ρ (Gaussian.prod (RightV R P) (RightU R))) (Projection.c * m)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.lp : Gaussian.MajorizedRows x y ρ
+      (fun k => primesPart (first (R k))) m 4 (1.26 ^ 4)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.rp : Gaussian.MajorizedRows x y ρ
+      (fun k => primesPart (second (R k))) m 4 (1.26 ^ 4)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.ls : Gaussian.MajorizedRows x y ρ
+      (fun k => semi (first (R k))) m 3 (2.29 ^ 3)
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.rs : Gaussian.MajorizedRows x y ρ
+      (fun k => semi (second (R k))) m 3 (2.29 ^ 3)
+constructor:
+  QuadraticTwists.Arithmetic.Joint.Intervals.DetectorRows.mk {R : ℕ → Arithmetic.Pair} {P : Finset ℕ}
+    {x y ρ : Gaussian.Vector fun k => (R k).F.d} {m : ℝ} (u : Gaussian.WickRows x y (Gaussian.prod ρ (LeftU R)) 0)
+    (v : Gaussian.WickRows x y (Gaussian.prod ρ (RightU R)) 0)
+    (uu : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.square (LeftU R))) (Projection.c * m))
+    (vv : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.square (RightU R))) (Projection.c * m))
+    (uv : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.prod (LeftU R) (RightU R))) 0)
+    (xu : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.prod (LeftV R P) (LeftU R))) (Projection.c * m))
+    (xv : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.prod (LeftV R P) (RightU R))) 0)
+    (yu : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.prod (RightV R P) (LeftU R))) 0)
+    (yv : Gaussian.WickRows x y (Gaussian.prod ρ (Gaussian.prod (RightV R P) (RightU R))) (Projection.c * m))
+    (lp : Gaussian.MajorizedRows x y ρ (fun k => primesPart (first (R k))) m 4 (1.26 ^ 4))
+    (rp : Gaussian.MajorizedRows x y ρ (fun k => primesPart (second (R k))) m 4 (1.26 ^ 4))
+    (ls : Gaussian.MajorizedRows x y ρ (fun k => semi (first (R k))) m 3 (2.29 ^ 3))
+    (rs : Gaussian.MajorizedRows x y ρ (fun k => semi (second (R k))) m 3 (2.29 ^ 3)) :
+    Intervals.DetectorRows R P x y ρ m
+Intervals.conditional_window : ∀ (U : ℕ → Arithmetic.Pair) (P : Finset ℕ),
+  Arithmetic.Sieve.PrimeEstimates →
+    Arithmetic.SquareTrace.External →
+      Active.Fourier →
+        Arithmetic.MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            Filter.Tendsto (fun k => Arithmetic.Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                  (∀ (k : ℕ), Arithmetic.Sieve.forbidden (first (U k)) P = P) →
+                    (∀ (k : ℕ), Arithmetic.Sieve.forbidden (second (U k)) P = P) →
+                      ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < Arithmetic.TraceError.weight (U k).F t)
+                        (D : Arithmetic.Transfer.Ramanujan) (G : Arithmetic.Transfer.Cube P → ℝ),
+                        Continuous G →
+                          ∀ (hG : ∀ (v : Arithmetic.Transfer.Cube P), 0 ≤ G v),
+                            Gaussian.MethodOfMoments →
+                              Intervals.DetectorRows U P (ShortGaussian.Z (left U) P (U 0).D₁)
+                                  (ShortGaussian.Z (left U) P (U 0).D₂) (Intervals.density P hp D G (left U))
+                                  (Intervals.localMass P G) →
+                                ∀ (I J : Set ℝ),
+                                  I.OrdConnected →
+                                    J.OrdConnected →
+                                      0 < Intervals.localMass P G * (Gaussian.normalMass I * Gaussian.normalMass J) →
+                                        let x := ShortGaussian.Z (left U) P (U 0).D₁;
+                                        let y := ShortGaussian.Z (left U) P (U 0).D₂;
+                                        let ρ := Intervals.density P hp D G (left U);
+                                        let μ :=
+                                          Gaussian.restrictLaw (fun k => Arithmetic.Transfer.uniform (U k).F) ρ ⋯
+                                            (Gaussian.window x y I J);
+                                        ProjectedEstimates U μ P ∧
+                                          (∀ᶠ (k : ℕ) in Filter.atTop, (μ k).moment 3 (row (U k) (μ k) P).t ≤ 10 ^ 3) ∧
+                                            ∀ᶠ (k : ℕ) in Filter.atTop,
+                                              Gaussian.inside x y ρ I J k / 10 ^ 16 <
+                                                ∑ i ∈ Gaussian.window x y I J k ∩ (U k).simultaneous, ρ k i
+'QuadraticTwists.Arithmetic.Joint.Intervals.conditional_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
