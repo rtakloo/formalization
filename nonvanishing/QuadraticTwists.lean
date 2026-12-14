@@ -245,6 +245,7 @@ import QuadraticTwists.SingleDensity
 import QuadraticTwists.SmallDelta
 import QuadraticTwists.SmoothMellin
 import QuadraticTwists.Span
+import QuadraticTwists.SquareShift
 import QuadraticTwists.SquareTrace
 import QuadraticTwists.Squarefree
 import QuadraticTwists.StationWeight

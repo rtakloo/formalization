@@ -222,3 +222,9 @@ check(quad + "mixed_rectangles", same + different + [
     quad + "square_tests", quad + "mixed_tests", quad + "stable_sum",
     quad + "mixed_continuous", sieve + "mixed_means", "Gaussian.Mixed.signed",
 ])
+check(quad + "comparisons_iff_units", [quad + name for name in (
+    "square_shift", "act_shift", "applied_shift", "main_shift", "offset_eval",
+    "slope_zero", "slope_zero_limit", "stable_iff_unit", "mixed_applied_shift",
+    "mixed_main_shift", "mixed_stable_iff_unit",
+)] + [sieve + "crossCoeff_coprime", sieve + "lower_normalizer_excluding",
+      sieve + "SharpDiagonal.diag_eq_kernel", "Squarefree.quadratic"])

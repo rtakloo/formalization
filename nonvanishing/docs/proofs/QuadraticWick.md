@@ -35,3 +35,19 @@ $$
 No harmonic average occurs in this premise. The next step is to control the marked primes and sharp cutoff boundaries in the square sum, including its logarithmic term. The signed mixed sum requires a separate comparison.
 
 The proved lemma `stable_sum` extends this premise to bounded varying coefficients on fixed finite support. The previously established degree-zero limits then give the conditional monomial limits. [QuadraticWindow](../../QuadraticTwists/QuadraticWindow.lean) uses a single square comparison for the corresponding square window. Both squares and the mixed comparison together give the continuous mixed moments and, by polarization with the moment criterion, bounded open rectangle limits for nonnegative continuous local tests. General intervals and comparison with the central logarithms remain outside this deduction.
+
+## Removing the local index
+
+[SquareShift](../../QuadraticTwists/SquareShift.lean) proves an equivalence, `comparisons_iff_units`, under prime estimates, fixed twists, prime local support, positive exponent and growing weight. See the [elaborated hypotheses](../../verification/local-shift.log).
+
+For the square write $N_{ij}$ for the same unit-index sum as $M_{ij}(1)$ with the trace replaced by its coefficient of $C_q$, namely $4c_q\alpha_D(n)\tau(n)$. Then
+
+$$
+M_{ij}(s)=\alpha_D(s)\tau(s)\left(M_{ij}(1)-\tfrac12\log(s)N_{ij}\right).
+$$
+
+The starting reduced indices are coprime to $s$. Each short prime lies outside the local set, so it divides $sn$ exactly when it divides $n$. Both branches preserve coprimality, even after repeated visits. This transports the divisor identity and the logarithmic shift through the full walk. Evaluating the sharp quadratic form at offsets one and zero and subtracting gives $N_{00}=c_q/H_A\to0$.
+
+Consequently each square needs the unit comparison and, if some admissible $s$ has $\alpha_D(s)\tau(s)\log(s)\ne0$, decay of $N_{ij}$ for all degrees. Necessity follows by subtracting the scaled unit comparison at any such index and dividing by its fixed nonzero coefficient. If all coefficients vanish the unit comparison suffices.
+
+For the mixed product multiplicativity gives $M_{ij}(s)=(\alpha_{D_1}*\alpha_{D_2})(s)M_{ij}(1)$ with Dirichlet convolution. This reduction never divides by the signed coefficient. Both unit comparisons and higher-degree offset decay remain to be estimated at the sharp cutoff.
