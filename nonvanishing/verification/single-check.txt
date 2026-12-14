@@ -1,0 +1,4 @@
+Command: lake env lean Quadratic_Twists_Single_2026-12-13_19-01-08_CST.lean
+Exit status: 0
+Diagnostics: none
+SHA-256: d6f98250f88513e72abd5f24a61e87a1a31a107a380f82241986fc0e400944f9

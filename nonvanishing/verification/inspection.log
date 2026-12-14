@@ -1,0 +1,58 @@
+QuadraticTwists.General.intersection_limit {R : ℕ → General.Experiment} {C d : ℝ} (H : General.Estimates R d C)
+  (hd : 0 < d) (hd' : d < 4) (hC : 0 < C) :
+  ∃ L, Filter.Tendsto (General.lower R) (nhdsWithin 0 (Set.Ioi 0)) (nhds L) ∧ ((2 - √d) / C) ^ 6 ≤ L
+structure QuadraticTwists.PairData (R : ℕ → Row) : Prop
+number of parameters: 1
+fields:
+  QuadraticTwists.PairData.v2 : Filter.Tendsto (fun k => (R k).law.sq Finset.univ (R k).v) Filter.atTop
+      (nhds (1 + 1 / Projection.θ))
+  QuadraticTwists.PairData.w2 : Filter.Tendsto (fun k => (R k).law.sq Finset.univ (R k).w) Filter.atTop
+      (nhds (1 + 1 / Projection.θ))
+  QuadraticTwists.PairData.mixed : Filter.Tendsto (fun k => (R k).mixed) Filter.atTop (nhds 1)
+  QuadraticTwists.PairData.inner : Filter.Tendsto (fun k => (R k).inner) Filter.atTop (nhds (4 + 2 * Projection.c))
+  QuadraticTwists.PairData.t2 : Filter.Tendsto (fun k => (R k).law.sq Finset.univ (R k).t) Filter.atTop
+      (nhds (4 + 2 * Projection.c))
+  QuadraticTwists.PairData.cells : ∃ A B,
+      Filter.Tendsto A Filter.atTop (nhds 1.26) ∧
+        Filter.Tendsto B Filter.atTop (nhds 2.29) ∧ ∀ᶠ (k : ℕ) in Filter.atTop, Components (R k) (A k) (B k)
+constructor:
+  QuadraticTwists.PairData.mk {R : ℕ → Row}
+    (v2 : Filter.Tendsto (fun k => (R k).law.sq Finset.univ (R k).v) Filter.atTop (nhds (1 + 1 / Projection.θ)))
+    (w2 : Filter.Tendsto (fun k => (R k).law.sq Finset.univ (R k).w) Filter.atTop (nhds (1 + 1 / Projection.θ)))
+    (mixed : Filter.Tendsto (fun k => (R k).mixed) Filter.atTop (nhds 1))
+    (inner : Filter.Tendsto (fun k => (R k).inner) Filter.atTop (nhds (4 + 2 * Projection.c)))
+    (t2 : Filter.Tendsto (fun k => (R k).law.sq Finset.univ (R k).t) Filter.atTop (nhds (4 + 2 * Projection.c)))
+    (cells :
+      ∃ A B,
+        Filter.Tendsto A Filter.atTop (nhds 1.26) ∧
+          Filter.Tendsto B Filter.atTop (nhds 2.29) ∧ ∀ᶠ (k : ℕ) in Filter.atTop, Components (R k) (A k) (B k)) :
+    PairData R
+def QuadraticTwists.Arithmetic.Pair.HasMoments : (P : ℕ → Arithmetic.Pair) → Arithmetic.Pair.Weights P → Prop :=
+fun P μ => ∃ M N T, PairData fun k => (P k).row (μ k) (M k) (N k) (T k)
+QuadraticTwists.Arithmetic.Pair.ordinary {P : ℕ → Arithmetic.Pair} {μ : ℕ → Arithmetic.Pair.Weights P} {e : ℕ → ℝ}
+  (hm : ∀ (j : ℕ), Arithmetic.Pair.HasMoments P (μ j)) (he : Filter.Tendsto e Filter.atTop (nhds 0))
+  (transfer :
+    ∀ (j : ℕ),
+      ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (s : Finset (Fin (P k).F.d)), (μ j k).mass s ≤ ↑s.card / ↑(P k).F.d + e j) :
+  1 / 10 ^ 16 ≤ Filter.liminf (fun k => ↑(P k).simultaneous.card / ↑(P k).F.d) Filter.atTop
+def QuadraticTwists.Moments.Family.Bounds : (F : Moments.Family) → F.Event → ℝ → ℝ → Prop :=
+fun F E m s =>
+  ∃ V Q,
+    Filter.Tendsto (F.mean V) Filter.atTop (nhds m) ∧
+      Filter.Tendsto (F.leakage E V) Filter.atTop (nhds 0) ∧
+        Filter.Tendsto Q Filter.atTop (nhds s) ∧ ∀ᶠ (k : ℕ) in Filter.atTop, F.second V k ≤ Q k
+def QuadraticTwists.Derivative.Inputs : (F : Moments.Family) → F.Event → ℝ → Prop :=
+fun F E A =>
+  ∀ (a : ℝ),
+    0 < a →
+      a < A →
+        ∀ (g : ℝ → ℝ),
+          ContDiff ℝ (↑⊤) g →
+            (∃ c < a, ∀ (x : ℝ), c ≤ x → g x = 0) →
+              F.Bounds E (Derivative.first a g) (Derivative.first a g ^ 2 + Derivative.excess a g)
+QuadraticTwists.Arithmetic.Instance.simple_lower_smooth (J : ℕ → Arithmetic.Instance) (μ : (k : ℕ) → Law (J k).F.d)
+  (b : ℕ → ℝ) (hb : ∀ᶠ (k : ℕ) in Filter.atTop, 0 < b k) (hfe : ∀ (k : ℕ), (J k).FE)
+  (hneg : ∀ (k : ℕ), Arithmetic.sign (J k).F (J k).D = -1)
+  (hm : Derivative.Inputs (Arithmetic.Instance.family J μ) (Arithmetic.Instance.derivativeEvent J μ b) (1 / 3)) :
+  37 / 64 ≤ Filter.liminf ((Arithmetic.Instance.family J μ).mass (Arithmetic.Instance.simpleEvent J μ)) Filter.atTop
+'QuadraticTwists.Arithmetic.Instance.simple_lower_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
