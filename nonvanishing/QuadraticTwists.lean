@@ -45,6 +45,7 @@ import QuadraticTwists.Conductor
 import QuadraticTwists.ConductorShape
 import QuadraticTwists.ConductorSplit
 import QuadraticTwists.ContinuitySet
+import QuadraticTwists.CorollaryPlus
 import QuadraticTwists.CorrelationWick
 import QuadraticTwists.CorrelationWindow
 import QuadraticTwists.Cost
@@ -264,6 +265,9 @@ import QuadraticTwists.Petersson
 import QuadraticTwists.PlaneBound
 import QuadraticTwists.PlaneDecay
 import QuadraticTwists.PlaneParts
+import QuadraticTwists.PlusAction
+import QuadraticTwists.PlusCounts
+import QuadraticTwists.PlusNormalize
 import QuadraticTwists.Pointwise
 import QuadraticTwists.Poisson
 import QuadraticTwists.PositiveAngle

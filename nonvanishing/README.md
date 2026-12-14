@@ -2,7 +2,9 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 397 Lean modules contain 3,512 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 17 have relative proofs, 7 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 401 Lean modules contain 3,523 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 18 have relative proofs, 6 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+
+**Corollary 1.3.** [Plus eigenlines](docs/proofs/PlusSpace.md) transfers Theorem 1.1 to both half-integral weight spaces using the Kohnen correspondence, the coefficient formulas and the action at index zero.
 
 **Theorem 1.4.** For $0\le\delta<1/2$, $q\le M K^\delta$ and every fixed positive $\varepsilon$, [SingleDensity.lean](QuadraticTwists/SingleDensity.lean) proves that the ordinary fraction and unnormalized harmonic mass of forms with $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ are both at least $(1-2\delta)/(4+\delta)-o(1)$. It gives $1/4$ for subpower conductors. This uses the [trace bounds](docs/proofs/TraceBounds.md), the [sharp moments](docs/proofs/SharpDensity.md) and [both smoothing estimates](docs/proofs/SingleDensity.md). The relative hypotheses are visible in `Sieve.density_from_formulas`.
 

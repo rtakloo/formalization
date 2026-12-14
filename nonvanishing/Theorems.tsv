@@ -371,6 +371,8 @@ QuadraticTwists/ContinuitySet.lean	22	QuadraticTwists.Arithmetic.Transfer.contin
 QuadraticTwists/ContinuitySet.lean	73	QuadraticTwists.Arithmetic.Transfer.lower_on_continuity_set
 QuadraticTwists/ContinuitySet.lean	92	QuadraticTwists.Arithmetic.Transfer.tendsto_on_continuity_set
 QuadraticTwists/ContinuitySet.lean	120	QuadraticTwists.Arithmetic.Transfer.continuity_set
+QuadraticTwists/CorollaryPlus.lean	8	QuadraticTwists.Arithmetic.PlusSpace.dimension_top
+QuadraticTwists/CorollaryPlus.lean	18	QuadraticTwists.Arithmetic.PlusSpace.corollary_1_3
 QuadraticTwists/CorrelationWick.lean	22	QuadraticTwists.Arithmetic.Joint.LinearGaussian.shifted_test
 QuadraticTwists/CorrelationWick.lean	57	QuadraticTwists.Arithmetic.Joint.LinearGaussian.correlation_rows
 QuadraticTwists/CorrelationWindow.lean	35	QuadraticTwists.Arithmetic.Joint.Intervals.four_rows
@@ -2166,6 +2168,15 @@ QuadraticTwists/PlaneDecay.lean	132	QuadraticTwists.Frequency.Plane.estimate
 QuadraticTwists/PlaneParts.lean	11	QuadraticTwists.Frequency.line_zero
 QuadraticTwists/PlaneParts.lean	20	QuadraticTwists.Frequency.axis_zero
 QuadraticTwists/PlaneParts.lean	47	QuadraticTwists.Frequency.parts
+QuadraticTwists/PlusAction.lean	34	QuadraticTwists.Arithmetic.PlusSpace.System.scale_sq
+QuadraticTwists/PlusAction.lean	43	QuadraticTwists.Arithmetic.PlusSpace.System.separated
+QuadraticTwists/PlusAction.lean	76	QuadraticTwists.Arithmetic.PlusSpace.System.gap
+QuadraticTwists/PlusAction.lean	83	QuadraticTwists.Arithmetic.PlusSpace.System.outside
+QuadraticTwists/PlusAction.lean	93	QuadraticTwists.Arithmetic.PlusSpace.System.encode_injective
+QuadraticTwists/PlusCounts.lean	17	QuadraticTwists.Arithmetic.PlusSpace.System.totals
+QuadraticTwists/PlusCounts.lean	33	QuadraticTwists.Arithmetic.PlusSpace.System.cusp_success
+QuadraticTwists/PlusNormalize.lean	9	QuadraticTwists.Arithmetic.PlusSpace.System.normal_iff
+QuadraticTwists/PlusNormalize.lean	22	QuadraticTwists.Arithmetic.PlusSpace.System.representative
 QuadraticTwists/Pointwise.lean	9	QuadraticTwists.Arithmetic.Pointwise.finite_main
 QuadraticTwists/Pointwise.lean	36	QuadraticTwists.Arithmetic.Pointwise.model_bound
 QuadraticTwists/Pointwise.lean	53	QuadraticTwists.Arithmetic.Pointwise.simplify

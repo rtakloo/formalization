@@ -424,3 +424,8 @@ for result in ("theorem_19_2", "span_count"):
     )] + [joint + "Intervals.harmonic_rays", "Arithmetic.Petersson.estimates"], smoothing=False)
 check(prime_span + "linear_count", [prime_span + "selected_eq", prime_span + "above",
     joint + "Intervals.theorem_1_2", transfer + "dimension"], smoothing=False)
+plus_space = "Arithmetic.PlusSpace."
+check(plus_space + "corollary_1_3", [plus_space + "System." + name for name in (
+    "totals", "encode_injective", "outside", "gap", "separated", "scale_sq", "cusp_success",
+)] + ["Plus.coefficient", "Plus.unique_line", "Plus.full_space", joint + "theorem_1_1",
+      transfer + "dimension", plus_space + "dimension_top"], smoothing=True)

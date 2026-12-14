@@ -2948,6 +2948,31 @@ QuadraticTwists.Scaled.conductor_split : ∀ (D : QuadraticTwists.Arithmetic.Twi
                         Filter.Tendsto F Filter.atTop (nhds m) ∧
                           QuadraticTwists.Moments.Lower R (ρ * m) ∧
                             (0 < μ (interior B) → QuadraticTwists.Moments.Lower (fun k => R k / F k) ρ)
+QuadraticTwists.Arithmetic.PlusSpace.dimension_top : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (J k).F) →
+    Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+      Filter.Tendsto (fun k => ↑(J k).F.d) Filter.atTop Filter.atTop
+QuadraticTwists.Arithmetic.PlusSpace.corollary_1_3 : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (S : ℕ → QuadraticTwists.Arithmetic.PlusSpace.System),
+  ((k : ℕ) → (S k).Data (R k)) →
+    QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+      QuadraticTwists.Arithmetic.SquareTrace.External →
+        QuadraticTwists.Active.Fourier →
+          QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+            (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (R k).F i) →
+              ∀ {L : (k : ℕ) → Fin (R k).F.d → ℝ} {A : ℤ → ℝ},
+                QuadraticTwists.Arithmetic.Transfer.EichlerSelberg (fun k => (R k).F) A →
+                  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (fun k => (R k).F) L →
+                    Filter.Tendsto
+                        (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.left R k))
+                        Filter.atTop Filter.atTop →
+                      (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+                        (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                          QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+                            QuadraticTwists.Moments.Lower
+                                (fun k => ↑(Nat.card ((S k).cuspGood (R k))) / ↑(Nat.card (S k).cusp)) (1 / 10 ^ 16) ∧
+                              QuadraticTwists.Moments.Lower
+                                (fun k => ↑(Nat.card ((S k).allGood (R k))) / ↑(Nat.card (S k).lines)) (1 / 10 ^ 16)
 QuadraticTwists.Arithmetic.Joint.LinearGaussian.shifted_test : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
   (P : Finset ℕ) (R : QuadraticTwists.Arithmetic.Pair),
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
@@ -17389,6 +17414,37 @@ QuadraticTwists.Frequency.Plane.estimate : QuadraticTwists.Arithmetic.MellinBoun
                       QuadraticTwists.Frequency.oscillate
                         (fun p => W p * ↑(QuadraticTwists.Frequency.terms C A B t d p 1))
                         (QuadraticTwists.Frequency.phase C A B t ν)
+QuadraticTwists.Arithmetic.PlusSpace.System.scale_sq : ∀ (F : QuadraticTwists.Arithmetic.Population),
+  QuadraticTwists.Arithmetic.PlusSpace.System.amplitude F ^ 2 = 3 ^ (2 * F.halfWeight - 1)
+QuadraticTwists.Arithmetic.PlusSpace.System.separated : ∀ (F : QuadraticTwists.Arithmetic.Population) (x : ℝ),
+  |x| ≤ 2 →
+    QuadraticTwists.Arithmetic.PlusSpace.System.quotient F ≠
+      ↑(QuadraticTwists.Arithmetic.PlusSpace.System.amplitude F * x)
+@QuadraticTwists.Arithmetic.PlusSpace.System.gap : ∀ {S : QuadraticTwists.Arithmetic.PlusSpace.System}
+  {R : QuadraticTwists.Arithmetic.Pair},
+  S.Data R →
+    QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+      ∀ (v : ↥S.V), S.c v = 0 → (S.T 3) v = QuadraticTwists.Arithmetic.PlusSpace.System.quotient R.F • v → v = 0
+@QuadraticTwists.Arithmetic.PlusSpace.System.outside : ∀ {S : QuadraticTwists.Arithmetic.PlusSpace.System}
+  {R : QuadraticTwists.Arithmetic.Pair},
+  S.Data R → QuadraticTwists.Arithmetic.Transfer.Ramanujan → ∀ (v w : S.lines), S.c ↑v ≠ 0 → S.c ↑w ≠ 0 → v = w
+@QuadraticTwists.Arithmetic.PlusSpace.System.encode_injective : ∀ {S : QuadraticTwists.Arithmetic.PlusSpace.System}
+  {R : QuadraticTwists.Arithmetic.Pair} (B : S.Data R),
+  QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+    Function.Injective (QuadraticTwists.Arithmetic.PlusSpace.System.encode B)
+@QuadraticTwists.Arithmetic.PlusSpace.System.totals : ∀ {S : QuadraticTwists.Arithmetic.PlusSpace.System}
+  {R : QuadraticTwists.Arithmetic.Pair},
+  S.Data R →
+    QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+      Nat.card S.cusp = R.F.d ∧
+        R.F.d ≤ Nat.card S.lines ∧ Nat.card S.lines ≤ R.F.d + 1 ∧ Nat.card (S.cuspGood R) ≤ Nat.card (S.allGood R)
+@QuadraticTwists.Arithmetic.PlusSpace.System.cusp_success : ∀ {S : QuadraticTwists.Arithmetic.PlusSpace.System}
+  {R : QuadraticTwists.Arithmetic.Pair},
+  S.Data R → QuadraticTwists.Arithmetic.FirstMoment.External → Nat.card (S.cuspGood R) = R.simultaneous.card
+QuadraticTwists.Arithmetic.PlusSpace.System.normal_iff : ∀ (S : QuadraticTwists.Arithmetic.PlusSpace.System) (v : ↥S.V),
+  (if S.c v = 0 then S.chosen v else S.c v = 1) ↔ S.chosen v
+QuadraticTwists.Arithmetic.PlusSpace.System.representative : ∀ (S : QuadraticTwists.Arithmetic.PlusSpace.System)
+  (v : ↥S.V), v ≠ 0 → (∀ (p : ℕ), Nat.Prime p → p ≠ 2 → ∃ a, (S.T p) v = a • v) → ∃! w, ∃ a, ↑w = a • v
 QuadraticTwists.Arithmetic.Pointwise.finite_main : ∀ (J : QuadraticTwists.Arithmetic.Instance) {u v : ℕ},
   0 < u →
     0 < v →

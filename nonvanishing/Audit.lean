@@ -372,6 +372,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Transfer.lower_on_continuity_set
 #print axioms QuadraticTwists.Arithmetic.Transfer.tendsto_on_continuity_set
 #print axioms QuadraticTwists.Arithmetic.Transfer.continuity_set
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.dimension_top
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.corollary_1_3
 #print axioms QuadraticTwists.Arithmetic.Joint.LinearGaussian.shifted_test
 #print axioms QuadraticTwists.Arithmetic.Joint.LinearGaussian.correlation_rows
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.four_rows
@@ -2167,6 +2169,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Frequency.line_zero
 #print axioms QuadraticTwists.Frequency.axis_zero
 #print axioms QuadraticTwists.Frequency.parts
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.scale_sq
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.separated
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.gap
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.outside
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.encode_injective
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.totals
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.cusp_success
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.normal_iff
+#print axioms QuadraticTwists.Arithmetic.PlusSpace.System.representative
 #print axioms QuadraticTwists.Arithmetic.Pointwise.finite_main
 #print axioms QuadraticTwists.Arithmetic.Pointwise.model_bound
 #print axioms QuadraticTwists.Arithmetic.Pointwise.simplify

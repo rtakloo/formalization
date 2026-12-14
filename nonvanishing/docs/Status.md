@@ -18,7 +18,7 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 | Paper | Checked work | Main remaining work |
 |---|---|---|
-| §§1–2 | The populations, characters and continued twists. [TraceBounds](proofs/TraceBounds.md) gives all four estimates. | Construction of the initial arithmetic data from a bare weight and conductor is outside these relative proofs. |
+| §§1–2 | The populations, characters and continued twists. [TraceBounds](proofs/TraceBounds.md) gives all four estimates. [Corollary 1.3](proofs/PlusSpace.md) covers both plus spaces. | Construction of the initial arithmetic data from a bare weight and conductor is outside these relative proofs. |
 | §3 | [Lattice](proofs/Lattice.md) proves both signs, with [differencing](proofs/Differencing.md) and the [first derivative estimate](proofs/FirstDerivative.md) supplied internally. | The application to the leading sums is checked. |
 | §4 | The general first moment accommodates q = 1. | The independent untwisted second-moment proof, including Lemma 4.1, is absent. |
 | §5 | [Petersson](proofs/Petersson.md), [Mellin estimates](proofs/SmoothMellin.md), [square trace](proofs/SquareTrace.md), [Gauss data](proofs/Poisson.md), [double Poisson](proofs/DoublePoisson.md), [Bessel complement](proofs/Complement.md), [Euler–Maclaurin](proofs/EulerZero.md), [residue](proofs/DiagonalMellin.md) and [finite truncation](proofs/FiniteTrace.md). | The application to §6 is checked. The version with separate periods in §20 needs its own argument. |

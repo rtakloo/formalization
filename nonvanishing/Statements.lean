@@ -372,6 +372,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Transfer.lower_on_continuity_set
 #check @QuadraticTwists.Arithmetic.Transfer.tendsto_on_continuity_set
 #check @QuadraticTwists.Arithmetic.Transfer.continuity_set
+#check @QuadraticTwists.Arithmetic.PlusSpace.dimension_top
+#check @QuadraticTwists.Arithmetic.PlusSpace.corollary_1_3
 #check @QuadraticTwists.Arithmetic.Joint.LinearGaussian.shifted_test
 #check @QuadraticTwists.Arithmetic.Joint.LinearGaussian.correlation_rows
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.four_rows
@@ -2167,6 +2169,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Frequency.line_zero
 #check @QuadraticTwists.Frequency.axis_zero
 #check @QuadraticTwists.Frequency.parts
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.scale_sq
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.separated
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.gap
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.outside
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.encode_injective
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.totals
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.cusp_success
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.normal_iff
+#check @QuadraticTwists.Arithmetic.PlusSpace.System.representative
 #check @QuadraticTwists.Arithmetic.Pointwise.finite_main
 #check @QuadraticTwists.Arithmetic.Pointwise.model_bound
 #check @QuadraticTwists.Arithmetic.Pointwise.simplify

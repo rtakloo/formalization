@@ -1,0 +1,76 @@
+def QuadraticTwists.Arithmetic.PlusSpace.System.lines : System → Type :=
+fun S =>
+  { v //
+    v ≠ 0 ∧ (if S.c v = 0 then S.chosen v else S.c v = 1) ∧ ∀ (p : ℕ), Nat.Prime p → p ≠ 2 → ∃ a, (S.T p) v = a • v }
+structure QuadraticTwists.Arithmetic.PlusSpace.System.Data (S : System) (R : QuadraticTwists.Arithmetic.Pair) : Type
+number of parameters: 2
+fields:
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.corr : Fin R.F.d ≃ S.cusp
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.kz₁ : ∀ (i : Fin R.F.d),
+      ∃ A,
+        0 < A ∧
+          ‖↑↑↑(self.corr i) R.D₁.q‖ ^ 2 =
+            A * QuadraticTwists.Arithmetic.TraceError.central (QuadraticTwists.Arithmetic.Joint.first R) i
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.kz₂ : ∀ (i : Fin R.F.d),
+      ∃ A,
+        0 < A ∧
+          ‖↑↑↑(self.corr i) R.D₂.q‖ ^ 2 =
+            A * QuadraticTwists.Arithmetic.TraceError.central (QuadraticTwists.Arithmetic.Joint.second R) i
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.coord : Fin R.F.d → ↥S.V →ₗ[ℂ] ℂ
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.complete : ∀ (v : ↥S.V),
+      S.c v = 0 → (∀ (i : Fin R.F.d), (self.coord i) v = 0) → v = 0
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.hecke : ∀ (v : ↥S.V),
+      S.c v = 0 →
+        ∀ (i : Fin R.F.d),
+          (self.coord i) ((S.T 3) v) =
+            ↑(System.amplitude R.F * QuadraticTwists.Arithmetic.Sieve.eigen R.F i 3) * (self.coord i) v
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.zero_term : ∀ (v : ↥S.V),
+      S.c ((S.T 3) v) = S.c v + 0 + 3 ^ (2 * R.F.halfWeight - 1) * S.c v
+constructor:
+  QuadraticTwists.Arithmetic.PlusSpace.System.Data.mk {S : System} {R : QuadraticTwists.Arithmetic.Pair}
+    (corr : Fin R.F.d ≃ S.cusp)
+    (kz₁ :
+      ∀ (i : Fin R.F.d),
+        ∃ A,
+          0 < A ∧
+            ‖↑↑↑(corr i) R.D₁.q‖ ^ 2 =
+              A * QuadraticTwists.Arithmetic.TraceError.central (QuadraticTwists.Arithmetic.Joint.first R) i)
+    (kz₂ :
+      ∀ (i : Fin R.F.d),
+        ∃ A,
+          0 < A ∧
+            ‖↑↑↑(corr i) R.D₂.q‖ ^ 2 =
+              A * QuadraticTwists.Arithmetic.TraceError.central (QuadraticTwists.Arithmetic.Joint.second R) i)
+    (coord : Fin R.F.d → ↥S.V →ₗ[ℂ] ℂ)
+    (complete : ∀ (v : ↥S.V), S.c v = 0 → (∀ (i : Fin R.F.d), (coord i) v = 0) → v = 0)
+    (hecke :
+      ∀ (v : ↥S.V),
+        S.c v = 0 →
+          ∀ (i : Fin R.F.d),
+            (coord i) ((S.T 3) v) =
+              ↑(System.amplitude R.F * QuadraticTwists.Arithmetic.Sieve.eigen R.F i 3) * (coord i) v)
+    (zero_term : ∀ (v : ↥S.V), S.c ((S.T 3) v) = S.c v + 0 + 3 ^ (2 * R.F.halfWeight - 1) * S.c v) : S.Data R
+System.representative : ∀ (S : System) (v : ↥S.V),
+  v ≠ 0 → (∀ (p : ℕ), Nat.Prime p → p ≠ 2 → ∃ a, (S.T p) v = a • v) → ∃! w, ∃ a, ↑w = a • v
+corollary_1_3 : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair) (S : ℕ → System),
+  ((k : ℕ) → (S k).Data (R k)) →
+    QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+      QuadraticTwists.Arithmetic.SquareTrace.External →
+        QuadraticTwists.Active.Fourier →
+          QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+            (∀ (k : ℕ) (i : Fin (R k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (R k).F i) →
+              ∀ {L : (k : ℕ) → Fin (R k).F.d → ℝ} {A : ℤ → ℝ},
+                QuadraticTwists.Arithmetic.Transfer.EichlerSelberg (fun k => (R k).F) A →
+                  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (fun k => (R k).F) L →
+                    Filter.Tendsto
+                        (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.left R k))
+                        Filter.atTop Filter.atTop →
+                      (∀ (k : ℕ), (R k).D₁ = (R 0).D₁) →
+                        (∀ (k : ℕ), (R k).D₂ = (R 0).D₂) →
+                          QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+                            QuadraticTwists.Moments.Lower
+                                (fun k => ↑(Nat.card ((S k).cuspGood (R k))) / ↑(Nat.card (S k).cusp)) (1 / 10 ^ 16) ∧
+                              QuadraticTwists.Moments.Lower
+                                (fun k => ↑(Nat.card ((S k).allGood (R k))) / ↑(Nat.card (S k).lines)) (1 / 10 ^ 16)
+'QuadraticTwists.Arithmetic.PlusSpace.System.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.PlusSpace.corollary_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
