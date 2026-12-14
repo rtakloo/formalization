@@ -1,0 +1,119 @@
+component_rows : ∀ (U : ℕ → Arithmetic.Pair) (P : Finset ℕ),
+  Arithmetic.Sieve.PrimeEstimates →
+    Arithmetic.MixedInput.AdditiveDavenport →
+      ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+        Filter.Tendsto (fun k => Arithmetic.Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+          (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+            (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+              (∀ (k : ℕ), Arithmetic.Sieve.forbidden (first (U k)) P = P) →
+                (∀ (k : ℕ), Arithmetic.Sieve.forbidden (second (U k)) P = P) →
+                  (∀ (k : ℕ) (t : Fin (U k).F.d), 0 < Arithmetic.TraceError.weight (U k).F t) →
+                    ∀ (D : Arithmetic.Transfer.Ramanujan) (G : Arithmetic.Transfer.Cube P → ℝ),
+                      Continuous G →
+                        Arithmetic.Petersson.Inputs →
+                          Arithmetic.SecondStart.Hecke →
+                            ComponentRows U (ShortGaussian.Z (left U) P (U 0).D₁) (ShortGaussian.Z (left U) P (U 0).D₂)
+                              (density P hp D G (left U)) (localMass P G)
+'QuadraticTwists.Arithmetic.Joint.Intervals.component_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure QuadraticTwists.Arithmetic.Joint.ProjectedEstimates (R : ℕ → Arithmetic.Pair) (μ : Arithmetic.Pair.Weights R)
+  (P : Finset ℕ) : Prop
+number of parameters: 3
+fields:
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.u : Filter.Tendsto (fun k => (μ k).avg (LeftU R k)) Filter.atTop
+      (nhds 0)
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.v : Filter.Tendsto (fun k => (μ k).avg (RightU R k)) Filter.atTop
+      (nhds 0)
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.uu : Cov R μ (LeftU R) (LeftU R) Projection.c
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.vv : Cov R μ (RightU R) (RightU R) Projection.c
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.uv : Cov R μ (LeftU R) (RightU R) 0
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.xu : Cov R μ (LeftV R P) (LeftU R) Projection.c
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.xv : Cov R μ (LeftV R P) (RightU R) 0
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.yu : Cov R μ (RightV R P) (LeftU R) 0
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.yv : Cov R μ (RightV R P) (RightU R) Projection.c
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.high : ∀ᶠ (k : ℕ) in Filter.atTop,
+      (μ k).moment 4 (primesPart (first (R k))) ≤ 1.26 ^ 4 ∧
+        (μ k).moment 4 (primesPart (second (R k))) ≤ 1.26 ^ 4 ∧
+          (μ k).moment 3 (semi (first (R k))) ≤ 2.29 ^ 3 ∧ (μ k).moment 3 (semi (second (R k))) ≤ 2.29 ^ 3
+constructor:
+  QuadraticTwists.Arithmetic.Joint.ProjectedEstimates.mk {R : ℕ → Arithmetic.Pair} {μ : Arithmetic.Pair.Weights R}
+    {P : Finset ℕ} (u : Filter.Tendsto (fun k => (μ k).avg (LeftU R k)) Filter.atTop (nhds 0))
+    (v : Filter.Tendsto (fun k => (μ k).avg (RightU R k)) Filter.atTop (nhds 0))
+    (uu : Cov R μ (LeftU R) (LeftU R) Projection.c) (vv : Cov R μ (RightU R) (RightU R) Projection.c)
+    (uv : Cov R μ (LeftU R) (RightU R) 0) (xu : Cov R μ (LeftV R P) (LeftU R) Projection.c)
+    (xv : Cov R μ (LeftV R P) (RightU R) 0) (yu : Cov R μ (RightV R P) (LeftU R) 0)
+    (yv : Cov R μ (RightV R P) (RightU R) Projection.c)
+    (high :
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        (μ k).moment 4 (primesPart (first (R k))) ≤ 1.26 ^ 4 ∧
+          (μ k).moment 4 (primesPart (second (R k))) ≤ 1.26 ^ 4 ∧
+            (μ k).moment 3 (semi (first (R k))) ≤ 2.29 ^ 3 ∧ (μ k).moment 3 (semi (second (R k))) ≤ 2.29 ^ 3) :
+    ProjectedEstimates R μ P
+lemma_16_2_fixed : ∀ (U : ℕ → Arithmetic.Pair) (P : Finset ℕ),
+  Arithmetic.Sieve.PrimeEstimates →
+    Arithmetic.SquareTrace.External →
+      Active.Fourier →
+        Arithmetic.MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            Filter.Tendsto (fun k => Arithmetic.Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                  (∀ (k : ℕ), Arithmetic.Sieve.forbidden (first (U k)) P = P) →
+                    (∀ (k : ℕ), Arithmetic.Sieve.forbidden (second (U k)) P = P) →
+                      ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < Arithmetic.TraceError.weight (U k).F t)
+                        (D : Arithmetic.Transfer.Ramanujan) (G : Arithmetic.Transfer.Cube P → ℝ),
+                        Continuous G →
+                          ∀ (hG : ∀ (v : Arithmetic.Transfer.Cube P), 0 ≤ G v),
+                            Gaussian.MethodOfMoments →
+                              ∀ (I J : Set ℝ),
+                                I.OrdConnected →
+                                  J.OrdConnected →
+                                    0 < localMass P G * (Gaussian.normalMass I * Gaussian.normalMass J) →
+                                      let x := ShortGaussian.Z (left U) P (U 0).D₁;
+                                      let y := ShortGaussian.Z (left U) P (U 0).D₂;
+                                      let ρ := density P hp D G (left U);
+                                      let μ :=
+                                        Gaussian.restrictLaw (fun k => Arithmetic.Transfer.uniform (U k).F) ρ ⋯
+                                          (Gaussian.window x y I J);
+                                      (∀ᶠ (k : ℕ) in Filter.atTop, 0 < Gaussian.inside x y ρ I J k) ∧
+                                        ProjectedEstimates U μ P ∧
+                                          (∀ᶠ (k : ℕ) in Filter.atTop, (μ k).moment 3 (row (U k) (μ k) P).t ≤ 10 ^ 3) ∧
+                                            (PairData fun k => row (U k) (μ k) P) ∧
+                                              ∀ᶠ (k : ℕ) in Filter.atTop,
+                                                Gaussian.inside x y ρ I J k / 10 ^ 16 <
+                                                  ∑ i ∈ Gaussian.window x y I J k ∩ (U k).simultaneous, ρ k i
+'QuadraticTwists.Arithmetic.Joint.Intervals.lemma_16_2_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QuadraticTwists.Gaussian.cutoffMass : {n : ℕ → ℕ} →
+  Gaussian.Event n → Gaussian.Vector n → Gaussian.Vector n → Gaussian.Vector n → ℝ → ℕ → ℝ :=
+fun {n} D ρ v w a k => ∑ i ∈ D k ∩ {i | a ≤ min |v k i| |w k i|}, ρ k i
+joint_cutoff : ∀ (U : ℕ → Arithmetic.Pair) (P : Finset ℕ),
+  Arithmetic.Sieve.PrimeEstimates →
+    Arithmetic.SquareTrace.External →
+      Active.Fourier →
+        Arithmetic.MixedInput.AdditiveDavenport →
+          ∀ (hp : ∀ p ∈ P, Nat.Prime p),
+            Filter.Tendsto (fun k => Arithmetic.Sieve.K (first (U k))) Filter.atTop Filter.atTop →
+              (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+                (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                  (∀ (k : ℕ), Arithmetic.Sieve.forbidden (first (U k)) P = P) →
+                    (∀ (k : ℕ), Arithmetic.Sieve.forbidden (second (U k)) P = P) →
+                      (∀ (k : ℕ) (t : Fin (U k).F.d), 0 < Arithmetic.TraceError.weight (U k).F t) →
+                        ∀ (D : Arithmetic.Transfer.Ramanujan) (G : Arithmetic.Transfer.Cube P → ℝ),
+                          Continuous G →
+                            (∀ (v : Arithmetic.Transfer.Cube P), 0 ≤ G v) →
+                              Gaussian.MethodOfMoments →
+                                ∀ (I J : Set ℝ),
+                                  I.OrdConnected →
+                                    J.OrdConnected →
+                                      let x := ShortGaussian.Z (left U) P (U 0).D₁;
+                                      let y := ShortGaussian.Z (left U) P (U 0).D₂;
+                                      let ρ := density P hp D G (left U);
+                                      ∃ L,
+                                        Filter.Tendsto
+                                            (fun a =>
+                                              Filter.liminf
+                                                (Gaussian.cutoffMass (Gaussian.window x y I J) ρ (LeftV U P)
+                                                  (RightV U P) a)
+                                                Filter.atTop)
+                                            (nhdsWithin 0 (Set.Ioi 0)) (nhds L) ∧
+                                          localMass P G * (Gaussian.normalMass I * Gaussian.normalMass J) / 10 ^ 16 ≤ L
+'QuadraticTwists.Arithmetic.Joint.Intervals.joint_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

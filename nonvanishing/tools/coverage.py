@@ -344,3 +344,16 @@ check(intervals + "four_rows", correlation_route)
 check(intervals + "four_window", [intervals + "four_rows", intervals + "pure_rows",
     intervals + "lemma_16_1", "Gaussian.WindowData.product_limit"])
 check(intervals + "window_of_components", [intervals + "four_rows", intervals + "reduced_window"])
+
+majorant = joint + "Majorant."
+check(intervals + "component_rows", [majorant + name for name in (
+    "mix_high", "Upper.strict", "transfer_rows", "even_window", "prime_fourth", "affine_high",
+    "product66", "product124", "add_bound", "neg_bound", "diag_bound", "triangle_left",
+    "triangle_right", "separated_left", "separated_right", "lower_shift", "upper_mass",
+    "lower_mass", "upper_shift", "combined",
+)] + [short + "propagate_tiny", joint + "PrimeMoment.corrected_trace",
+      joint + "PrimeMoment.return_bound", joint + "Third.decompose"])
+check(intervals + "lemma_16_2_fixed", [intervals + "component_rows",
+    intervals + "window_of_components", intervals + "window_pair", "Components.cubic"])
+check(intervals + "joint_cutoff", [intervals + "lemma_16_2_fixed", "Gaussian.restrict_mass",
+    "Gaussian.cutoff_limit", "PairData.positive_threshold"])

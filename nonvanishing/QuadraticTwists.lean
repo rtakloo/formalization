@@ -37,6 +37,7 @@ import QuadraticTwists.ClippedMiss
 import QuadraticTwists.CombinedDetector
 import QuadraticTwists.CommonPeriod
 import QuadraticTwists.Complement
+import QuadraticTwists.ConditionalProjection
 import QuadraticTwists.ConditionalWindow
 import QuadraticTwists.Conductor
 import QuadraticTwists.ConductorShape
@@ -102,6 +103,8 @@ import QuadraticTwists.Dyadic
 import QuadraticTwists.DyadicTail
 import QuadraticTwists.EulerTruncation
 import QuadraticTwists.EulerZero
+import QuadraticTwists.EvenTrace
+import QuadraticTwists.EvenWick
 import QuadraticTwists.Exceptions
 import QuadraticTwists.Exterior
 import QuadraticTwists.ExteriorSum
@@ -129,6 +132,7 @@ import QuadraticTwists.InteriorTrace
 import QuadraticTwists.IntervalMoments
 import QuadraticTwists.IntervalTransfer
 import QuadraticTwists.Jets
+import QuadraticTwists.JointCutoff
 import QuadraticTwists.Kernel
 import QuadraticTwists.LargeDelta
 import QuadraticTwists.LargeValues
@@ -224,6 +228,7 @@ import QuadraticTwists.Pointwise
 import QuadraticTwists.Poisson
 import QuadraticTwists.PositiveAngle
 import QuadraticTwists.Primary
+import QuadraticTwists.PrimeMajorant
 import QuadraticTwists.PrimePowers
 import QuadraticTwists.PrimeSum
 import QuadraticTwists.Primitive
@@ -262,6 +267,7 @@ import QuadraticTwists.ScaledIndex
 import QuadraticTwists.ScaledSupport
 import QuadraticTwists.ScaledTransfer
 import QuadraticTwists.SecondStart
+import QuadraticTwists.SemiMajorant
 import QuadraticTwists.SemiPowers
 import QuadraticTwists.Separation
 import QuadraticTwists.SharpCost

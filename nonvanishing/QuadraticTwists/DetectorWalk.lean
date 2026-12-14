@@ -36,11 +36,16 @@ def SmallTrace (g : ∀ k, Fin (J k).F.d → ℝ) (z : ℕ → ℝ) :=
 
 def powers (a b : ℕ) := monomial J (sets J P) (row J R.D₁) (row J R.D₂) a b
 
-theorem propagate_detector (hh : SecondStart.Hecke)
+def TinyTrace (g : ∀ k, Fin (J k).F.d → ℝ) (z : ℕ → ℝ) :=
+  ∀ᶠ k in atTop, ∀ s : ℕ, 0 < s → (s:ℝ) < K (J k) ^ (1/10000:ℝ) →
+    |mean (J k).F (fun i => eigen (J k).F i s * g k i) -
+      (if s = 1 then z k else 0)| ≤ K (J k) ^ (-(2:ℝ))
+
+theorem propagate_tiny (hh : SecondStart.Hecke)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (h : PrimeMoment.WickRows J P (sets J P) (row J R.D₁) (row J R.D₂))
     {g : ∀ k, Fin (J k).F.d → ℝ} {z : ℕ → ℝ} {v : ℝ}
-    (hg : SmallTrace J g z) (hz : Tendsto z atTop (𝓝 v))
+    (hg : TinyTrace J g z) (hz : Tendsto z atTop (𝓝 v))
     (a b s : ℕ) (hs : LocalIndex P s) :
     Tendsto (fun k => mean (J k).F (fun i => eigen (J k).F i s *
       (g k i * powers J R P a b k i))) atTop
@@ -55,11 +60,18 @@ theorem propagate_detector (hh : SecondStart.Hecke)
       (if s = 1 then z k else 0) * mixed (sets J P k) (row J R.D₁ k) (row J R.D₂ k) a b 1)
       atTop (𝓝 0) by simpa only [sub_add_cancel,zero_add] using he.add hm
   apply squeeze_zero_norm' _ ((tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp hw)
-  filter_upwards [hg,h.outside s hs,hw.eventually (small_power (a+b)),
+  have tiny : ∀ᶠ k in atTop, Y k ^ (a+b) ≤ k ^ (1/100000:ℝ) := by
+    have hrate := rate_zero.mul_const ((a+b:ℕ):ℝ)
+    rw [zero_mul] at hrate
+    filter_upwards [hrate.eventually_lt_const (by norm_num : (0:ℝ) < 1/100000),
+      eventually_ge_atTop (1:ℝ)] with k hk hl
+    rw [Y,← Real.rpow_mul_natCast (zero_le_one.trans hl)]
+    exact rpow_le_rpow_of_exponent_le hl hk.le
+  filter_upwards [hw.eventually tiny,hg,h.outside s hs,hw.eventually (small_power (a+b)),
     hw.eventually (Y_top.eventually (eventually_ge_atTop 4)),
     hw.eventually (B_top.eventually (eventually_ge_atTop 1)),
-    ((tendsto_rpow_atTop (show (0:ℝ)<1/1000 by norm_num)).comp hw).eventually
-      (eventually_ge_atTop (s:ℝ))] with k hk hc hd hy hb hsmall
+    ((tendsto_rpow_atTop (show (0:ℝ)<1/100000 by norm_num)).comp hw).eventually
+      (eventually_ge_atTop (s:ℝ))] with k htiny hk hc hd hy hb hsmall
   let I := J k
   have hl := weight_gt I
   have hp := zero_lt_one.trans hl
@@ -74,13 +86,13 @@ theorem propagate_detector (hh : SecondStart.Hecke)
       |mean I.F (fun i => eigen I.F i s * g k i * eigen I.F i m) -
         (if m = 1 then (if s = 1 then z k else 0) else 0)| ≤ K I ^ (-(2:ℝ)) := by
     rw [one_mul] at hsize
-    have hsm : ((s*m:ℕ):ℝ) < (K I ^ θ) ^ (1/100:ℝ) := by
-      rw [Nat.cast_mul,← Real.rpow_mul hp.le]
-      refine (mul_le_mul hsmall (hsize.trans hd) (Nat.cast_nonneg _) (by positivity :
-        0 ≤ K I ^ (1/1000:ℝ))).trans_lt ?_
-      change K I ^ (1/1000:ℝ) * K I ^ (1/1000:ℝ) < _
+    have hsm : ((s*m:ℕ):ℝ) < K I ^ (1/10000:ℝ) := by
+      rw [Nat.cast_mul]
+      refine (mul_le_mul hsmall (hsize.trans htiny) (Nat.cast_nonneg _) (by positivity :
+        0 ≤ K I ^ (1/100000:ℝ))).trans_lt ?_
+      change K I ^ (1/100000:ℝ) * K I ^ (1/100000:ℝ) < _
       rw [← Real.rpow_add hp]
-      exact rpow_lt_rpow_of_exponent_lt hl (by norm_num [θ])
+      exact rpow_lt_rpow_of_exponent_lt hl (by norm_num)
     have hh' := hk (s*m) (Nat.mul_pos hs.1 hn) hsm
     have e : (if s*m = 1 then z k else 0) = (if m = 1 then (if s = 1 then z k else 0) else 0) := by
       by_cases h1 : m = 1
@@ -100,5 +112,22 @@ theorem propagate_detector (hh : SecondStart.Hecke)
     exact rpow_le_rpow_of_exponent_le hl.le (by norm_num)
   simpa only [I,moment,powers,monomial,eigen_one,one_mul,row,mul_assoc,mul_comm,mul_left_comm]
     using he'.trans hbound
+
+theorem propagate_detector (hh : SecondStart.Hecke)
+    (hw : Tendsto (fun k => K (J k)) atTop atTop)
+    (h : PrimeMoment.WickRows J P (sets J P) (row J R.D₁) (row J R.D₂))
+    {g : ∀ k, Fin (J k).F.d → ℝ} {z : ℕ → ℝ} {v : ℝ}
+    (hg : SmallTrace J g z) (hz : Tendsto z atTop (𝓝 v))
+    (a b s : ℕ) (hs : LocalIndex P s) :
+    Tendsto (fun k => mean (J k).F (fun i => eigen (J k).F i s *
+      (g k i * powers J R P a b k i))) atTop
+        (𝓝 (if s = 1 then v * (wick a * wick b) else 0)) := by
+  apply propagate_tiny J R P hh hw h (z := z) _ hz a b s hs
+  filter_upwards [hg] with k hk
+  intro n hn hsmall
+  apply hk n hn
+  have hK := weight_gt (J k)
+  rw [← Real.rpow_mul (zero_lt_one.trans hK).le]
+  exact hsmall.trans (rpow_lt_rpow_of_exponent_lt hK (by norm_num [θ]))
 
 end QuadraticTwists.Arithmetic.Joint.ShortGaussian

@@ -20,4 +20,4 @@ Here $N_1,N_2$ are standard normals, $Z_1,Z_2$ are the two short sums, and $X=K^
 
 ## Remaining work
 
-Intervals.window_of_components combines these four limits with [the five pure detector limits](DetectorFive.md). Only the four higher-moment majorants remain as additional arithmetic inputs in this deduction of simultaneous nonvanishing on short-sum rectangles. They are sufficient conditions for the cubic estimate. The full transfer to central logarithms in Theorem 1.2 is separate.
+Intervals.window_of_components combines these four limits with [the five pure detector limits](DetectorFive.md). [The four higher-moment majorants](JointCutoff.md) are proved separately and applied in Intervals.lemma_16_2_fixed. The full transfer to central logarithms in Theorem 1.2 is separate.
