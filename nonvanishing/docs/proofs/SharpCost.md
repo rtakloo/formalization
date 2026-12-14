@@ -1,0 +1,7 @@
+### §§10 and 12 • First-moment coefficient loss
+
+**[certain] Scope.** The module `SharpCost.lean` uses the actual finite arithmetic mollifier of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*. Its theorems are in `QuadraticTwists.Arithmetic.Sieve`.
+
+`sharp_support` shows that every nonzero coefficient has integer index at most X. The inverted local matrix is triangular, so its nonzero entry requires the input divisor to contain every prime of the output divisor. Each selected column has absolute sum (p+2)/(p−1) ≤ p², with equality at 2. Factorizing the absolute tensor product and counting distinct input indices by the inclusion in [1,⌊X⌋] gives `sharp_cost`, an absolute coefficient sum at most X³. The same two statements hold for profiles bounded in absolute value by the sharp cutoff. `h_one` isolates the empty divisor to prove that the denominator H is at least one, including at X=1.
+
+`atom_error_bound` and `atom_error_zero` convert a uniform unnormalized atomic trace error E into a bound X³E/2 on the absolute normalized linear discrepancy and convergence to zero whenever X³E tends to zero. For the unnormalized harmonic sum the [linear calculation](Linear.md) proves the corresponding atom estimate and handles normalization after summation. The coarse power is appropriate when the trace error has arbitrary power saving. It does not replace the finer coefficient bound required for the summed second-moment errors.

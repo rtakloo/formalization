@@ -24,12 +24,15 @@ import QuadraticTwists.HarmonicBox
 import QuadraticTwists.Hilbert
 import QuadraticTwists.LargeValues
 import QuadraticTwists.Lattice
+import QuadraticTwists.Linear
 import QuadraticTwists.Lists
+import QuadraticTwists.LocalFirst
 import QuadraticTwists.LogForm
 import QuadraticTwists.MellinBounds
 import QuadraticTwists.MixedSeries
 import QuadraticTwists.Mollifier
 import QuadraticTwists.Moments
+import QuadraticTwists.Mono
 import QuadraticTwists.Overlap
 import QuadraticTwists.Pair
 import QuadraticTwists.Petersson
@@ -44,9 +47,11 @@ import QuadraticTwists.Resonance
 import QuadraticTwists.Saddle
 import QuadraticTwists.SecondStart
 import QuadraticTwists.Separation
+import QuadraticTwists.SharpCost
 import QuadraticTwists.SmoothMellin
 import QuadraticTwists.Span
 import QuadraticTwists.Squarefree
+import QuadraticTwists.TestedLinear
 import QuadraticTwists.Threshold
 import QuadraticTwists.TraceError
 import QuadraticTwists.TraceForms

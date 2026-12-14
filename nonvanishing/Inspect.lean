@@ -42,3 +42,10 @@ open QuadraticTwists QuadraticTwists.Arithmetic
 #print axioms RankTail.simple_zeros
 #check @Hilbert.Comparison.quarter
 
+#check @Sieve.first_mollified
+#print axioms Sieve.first_mollified
+#check @Sieve.local_uniform
+#check @Sieve.polynomial_limit
+#print axioms Sieve.polynomial_limit
+#check @Sieve.harmonic_nonzero
+#print axioms Sieve.harmonic_nonzero

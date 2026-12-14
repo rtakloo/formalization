@@ -513,3 +513,78 @@ RankTail.simple_zeros : ∀ (L : Rank.Legendre),
               (∀ (R : ℕ), Moments.Lower (fun k => ∑ i ∈ t k, d k i * P R k i) (b / 4)) →
                 Filter.Tendsto (fun k => a k * ↑(s k).card) Filter.atTop (nhds b) ∧
                   1 / 4 ≤ Filter.liminf (fun k => ↑(t k).card / ↑(s k).card) Filter.atTop
+Sieve.first_mollified : FirstMoment.External →
+  SecondStart.Hecke →
+    ∀ (P : Finset ℕ),
+      (∀ p ∈ P, Nat.Prime p) →
+        ∀ {δ a M A : ℝ},
+          0 < M →
+            0 < a →
+              δ + a < 1 →
+                0 < A →
+                  ∃ C K₀,
+                    0 < C ∧
+                      ∀ (J : Instance),
+                        K₀ ≤ Sieve.K J →
+                          sign J.F J.D = 1 →
+                            ↑J.D.q ≤ M * Sieve.K J ^ δ →
+                              |TraceError.mean J.F (Sieve.box J P a).value - 1| ≤ C * Sieve.K J ^ (-A)
+'QuadraticTwists.Arithmetic.Sieve.first_mollified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sieve.local_uniform : FirstMoment.External →
+  SecondStart.Hecke →
+    ∀ (P : Finset ℕ),
+      (∀ p ∈ P, Nat.Prime p) →
+        ∀ {s : ℕ},
+          Sieve.LocalIndex P s →
+            ∀ {δ a M A : ℝ},
+              0 < M →
+                0 < a →
+                  δ + a < 1 →
+                    0 < A →
+                      ∃ C K₀,
+                        0 < C ∧
+                          ∀ (J : Instance),
+                            K₀ ≤ Sieve.K J →
+                              sign J.F J.D = 1 →
+                                ↑J.D.q ≤ M * Sieve.K J ^ δ →
+                                  |Sieve.localMean (Sieve.box J P a) s - if s = 1 then 1 else 0| ≤ C * Sieve.K J ^ (-A)
+Sieve.polynomial_limit : FirstMoment.External →
+  SecondStart.Hecke →
+    ∀ (P : Finset ℕ),
+      (∀ p ∈ P, Nat.Prime p) →
+        ∀ (S : Finset ℕ),
+          (∀ s ∈ S, Sieve.LocalIndex P s) →
+            ∀ (c : ℕ → ℝ) (J : ℕ → Instance) {δ a M : ℝ},
+              0 < M →
+                0 < a →
+                  δ + a < 1 →
+                    Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                        (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                          Filter.Tendsto
+                            (fun k =>
+                              TraceError.mean (J k).F fun i =>
+                                (∑ s ∈ S, c s * Sieve.eigen (J k).F i s) * (Sieve.box (J k) P a).value i)
+                            Filter.atTop (nhds (if 1 ∈ S then c 1 else 0))
+'QuadraticTwists.Arithmetic.Sieve.polynomial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sieve.harmonic_nonzero : ∀ (J : ℕ → Instance) (P : Finset ℕ),
+  Sieve.PrimeEstimates →
+    FirstMoment.External →
+      SecondStart.Hecke →
+        (∀ p ∈ P, Nat.Prime p) →
+          ∀ (hω : ∀ (k : ℕ) (i : Fin (J k).F.d), 0 < TraceError.weight (J k).F i) {δ M : ℝ},
+            0 ≤ δ →
+              δ < 1 / 2 →
+                0 < M →
+                  Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = 1) →
+                      (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * Sieve.K (J k) ^ δ) →
+                        (∀ (a : ℝ),
+                            0 < a →
+                              a < (1 - 2 * δ) / 3 →
+                                Filter.Tendsto (fun k => (Sieve.box (J k) P a).errorTwo (Transfer.tilted (J k).F 1 ⋯))
+                                  Filter.atTop (nhds 0)) →
+                          (1 - 2 * δ) / (4 + δ) ≤
+                            Filter.liminf (fun k => (Transfer.tilted (J k).F 1 ⋯).mass {i | (J k).X.central i ≠ 0})
+                              Filter.atTop
+'QuadraticTwists.Arithmetic.Sieve.harmonic_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

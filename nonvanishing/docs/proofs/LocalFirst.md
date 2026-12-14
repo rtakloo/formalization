@@ -1,0 +1,5 @@
+### §§10, 12 • Exact local correction to the first moment
+
+**[certain]** In `QuadraticTwists.Arithmetic.Sieve`, `local_first` bounds the actual unnormalized harmonic first-moment discrepancy with the correction test at P and a coprime Hecke insertion r. The bound is 3^|P| E when E controls the untreated first-moment errors up to r times the product of P. The more precise `local_first_tight` requires only indices r times products of subsets of P, with loss ∏(1+α(p)²+|α(p)|).
+
+The proof uses the standard Hecke product formula `SecondStart.Hecke` and complete multiplicativity of α. The recurrence `localGap_insert` cancels the two new contributions of α(p)² exactly. When a prime p in P divides r, the Hecke formula has one additional term at r/p, and this cancels the remaining main term. Accordingly `local_first_all` proves a uniform 4^|P| E discrepancy for arbitrary r with main term zero on the overlapping indices. `uniform_tested` combines the latter bound with equation (2.2) under its stated standard premises, with explicit support range q r ∏P ≤ K^(1−η). No new external arithmetic input is used.
