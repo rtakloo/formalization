@@ -447,3 +447,8 @@ check("Arithmetic.ProductTail.pointwise", ["Arithmetic.ProductTail." + name for 
     "approximate", "truncate", "eliminate_modes", "mode_data", "inner_error",
     "exterior_mode", "regroup", "as_packet", "must_keep",
 )] + ["Frequency.balanced", "Arithmetic.MixedTrace.from_retained"])
+check("Arithmetic.ProductTail.mixed_trace", ["Arithmetic.ProductTail." + name for name in (
+    "pointwise", "integral_bound", "count", "box_bound", "active_bound",
+    "lift_geometry", "lift_candidate", "lift_ratio", "period_scale", "negligible_bound",
+)] + ["Active.local_of_geometry", "Arithmetic.Cost.divisorBound", "Arithmetic.classification",
+      "Arithmetic.MixedTrace.swap_error", "SaddleGeometry.large_delta", "SaddleGeometry.small_delta"])

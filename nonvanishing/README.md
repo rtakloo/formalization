@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 419 Lean modules contain 3,589 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 20 have relative proofs, 6 have conditional deductions, 5 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 424 Lean modules contain 3,610 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 20 have relative proofs, 6 have conditional deductions, 5 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Corollary 1.3.** [Plus eigenlines](docs/proofs/PlusSpace.md) transfers Theorem 1.1 to both half-integral weight spaces using the Kohnen correspondence, the coefficient formulas and the action at index zero.
 
@@ -16,7 +16,9 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Lemma 16.1.** [Intervals.lemma_16_1](QuadraticTwists/AllIntervals.lean) proves both limits for all six insertions when the twists are fixed and $0<a<1/3$. The [proof guide](docs/proofs/AllIntervals.md) explains how the bounded open rectangle criterion gives arbitrary intervals, including infinite endpoints, and lists the external inputs.
 
-**Lemmas 14.1 and 16.2.** [The projection estimates](docs/proofs/VariableLength.md) hold for all fixed exponents strictly between zero and one third, including the cubic bounds and the conditional version on positive-mass rectangles. The [two-period mixed trace](docs/proofs/ProductPeriod.md) in §20.1 remains conditional.
+**Lemmas 14.1 and 16.2.** [The projection estimates](docs/proofs/VariableLength.md) hold for all fixed exponents strictly between zero and one third, including the cubic bounds and the conditional version on positive-mass rectangles.
+
+**Section 20.1.** The [two-period mixed trace](docs/proofs/ProductPeriod.md) holds uniformly in both conductor orders for $q_1 q_2 r \le K^{1-\eta}$. The later list estimates remain conditional.
 
 **Theorem 1.2.** [The counting bound](docs/proofs/CountingWindows.md) holds for fixed distinct admissible twists, every open rectangle and every nonnegative continuous test on any fixed finite set of primes. The proof uses the [two logarithmic comparisons](docs/proofs/CentralWindows.md), including the central-value sign input. Both local laws and bounds within local interval boxes are available in `Intervals.window_laws`.
 

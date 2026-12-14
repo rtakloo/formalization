@@ -279,11 +279,16 @@ import QuadraticTwists.PrimePowers
 import QuadraticTwists.PrimeSum
 import QuadraticTwists.Primitive
 import QuadraticTwists.ProductAggregate
+import QuadraticTwists.ProductAmplitude
+import QuadraticTwists.ProductBoxBound
 import QuadraticTwists.ProductBoxes
 import QuadraticTwists.ProductEliminate
+import QuadraticTwists.ProductEstimate
 import QuadraticTwists.ProductExterior
 import QuadraticTwists.ProductFrequency
 import QuadraticTwists.ProductInterior
+import QuadraticTwists.ProductLift
+import QuadraticTwists.ProductLocal
 import QuadraticTwists.ProductMode
 import QuadraticTwists.ProductPeriod
 import QuadraticTwists.ProductPointwise

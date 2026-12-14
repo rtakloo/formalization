@@ -29,7 +29,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
 | [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
 | [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
-| [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace reduction](proofs/ProductPeriod.md) leaves the explicit IntegralBound and arithmetic list inputs open. |
+| [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace](proofs/ProductPeriod.md) is proved. The Dirichlet ratios, Euler product estimates and list inputs remain. |
 | [Corollary 20.2](#item-20-2) | 53 | Conditional | Lists.polylog_density_one gives the limiting implication from the list inputs, which remain arithmetic obligations. |
 | [Theorem 20.3](#item-20-3) | 53 | Open | Subpower conductors are allowed in the scalar normalizers. The full moving-pair estimates are open. |
 | [Theorem 20.4](#item-20-4) | 55 | Partial | LargeValues gives the finite surplus and count inequalities. The required uniform analytic estimates and passage to the stated bound are open. |
@@ -523,7 +523,7 @@ gives the stronger count of order $K$ by exhausting the plane.
 
 ## Item 20.1
 
-Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace reduction](proofs/ProductPeriod.md) leaves the explicit IntegralBound and arithmetic list inputs open.
+Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace](proofs/ProductPeriod.md) is proved. The Dirichlet ratios, Euler product estimates and list inputs remain.
 
 ```tex
 \begin{theorem}\label{thm:lists}

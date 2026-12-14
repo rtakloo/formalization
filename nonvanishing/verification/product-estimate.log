@@ -1,0 +1,31 @@
+def QuadraticTwists.Arithmetic.TraceError.mixedError : Pair → ℕ → ℝ :=
+fun P r =>
+  (TraceError.mean P.F fun i => Sieve.eigen P.F i r * (P.X.central i).re * (P.Y.central i).re) -
+    TraceError.mixedMain P r
+def QuadraticTwists.Arithmetic.TraceError.mixedMain : Pair → ℕ → ℝ :=
+fun P r => 4 * TraceError.Lproduct P / √↑r * TraceError.convolution P r
+def QuadraticTwists.Arithmetic.TraceError.Lproduct : Pair → ℝ :=
+fun P => limUnder Filter.atTop (TraceError.partialL P)
+def QuadraticTwists.Arithmetic.TraceError.convolution : Pair → ℕ → ℝ :=
+fun P r => ∑ d ∈ r.divisorsAntidiagonal, (P.D₁.value d.1 * P.D₂.value d.2).re
+ProductTail.integral_bound : MellinBounds.Inputs →
+  QuadraticTwists.Active.Fourier →
+    ∀ {η ξ ε : ℝ}, ξ ≤ 1 / 20 → 0 < ξ → 2 * ξ < η → 0 < ε → ProductTail.IntegralBound η ξ ε
+ProductTail.mixed_trace : QuadraticTwists.DoublePoisson.Formula →
+  FirstMoment.External →
+    SecondStart.Hecke →
+      QuadraticTwists.Active.Fourier →
+        ∀ {η ε : ℝ},
+          0 < η →
+            0 < ε →
+              ∃ C k₀,
+                0 < C ∧
+                  ∀ (P : Pair),
+                    k₀ ≤ Sieve.K (TraceError.left P) →
+                      ∀ (r : ℕ),
+                        0 < r →
+                          ↑P.D₁.q * ↑P.D₂.q * ↑r ≤ Sieve.K (TraceError.left P) ^ (1 - η) →
+                            |TraceError.mixedError P r| ≤
+                              C * Sieve.K (TraceError.left P) ^ (-1 / 2 + ε) * √(↑P.D₁.q * ↑P.D₂.q * ↑r)
+'QuadraticTwists.Arithmetic.ProductTail.integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.ProductTail.mixed_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

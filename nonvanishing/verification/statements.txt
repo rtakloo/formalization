@@ -18379,6 +18379,63 @@ QuadraticTwists.Poisson.ProductPeriod.uniform_sum : QuadraticTwists.Arithmetic.C
                           ‖∑ t ∈ QuadraticTwists.SaddleSum.candidates (D.q * E.q * v),
                                 QuadraticTwists.Poisson.ProductPeriod.entry D E v t * I t‖ ≤
                             C * K ^ ε * A * √(↑D.q * ↑E.q * ↑v)
+@QuadraticTwists.Arithmetic.ProductTail.value_bound : ∀ {J L : QuadraticTwists.Arithmetic.Instance} {q u v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple} {b : QuadraticTwists.SaddleGeometry.Grid} {W : ℝ},
+  0 ≤ W →
+    (∀ (z : ℝ), |QuadraticTwists.Arithmetic.SmoothMellin.weight J z| ≤ W) →
+      (∀ (z : ℝ), |QuadraticTwists.Arithmetic.SmoothMellin.weight L z| ≤ W) →
+        ‖QuadraticTwists.SaddleGeometry.value J L q u v t b‖ ≤ W ^ 2
+@QuadraticTwists.Arithmetic.ProductTail.active_bound : ∀ {J L : QuadraticTwists.Arithmetic.Instance} {q u v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple} {b : QuadraticTwists.SaddleGeometry.Grid} {B W : ℝ},
+  2 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+    32 ≤ B →
+      0 < q →
+        QuadraticTwists.SaddleSum.Candidate (q ^ 2 * v) t →
+          √↑(q ^ 2 * v) ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            0 < u →
+              QuadraticTwists.SaddleGeometry.Active 32 (QuadraticTwists.Arithmetic.Sieve.K J) q v t b →
+                QuadraticTwists.SaddleGeometry.LocalData B J L q u v t b →
+                  ‖QuadraticTwists.SaddleGeometry.value J L q u v t b‖ ≤ W ^ 2 →
+                    ‖QuadraticTwists.CandidateSum.piece J L q u v t b‖ ≤
+                      (QuadraticTwists.SaddleSum.unitCost B + W ^ 2) *
+                          (↑t.1 * ↑q / QuadraticTwists.SaddleSum.factor (q ^ 2 * v) t) /
+                        √(QuadraticTwists.Arithmetic.Sieve.K J)
+@QuadraticTwists.Arithmetic.ProductTail.period_scale : ∀ {v : ℕ} (P : QuadraticTwists.Arithmetic.Pair),
+  0 < v →
+    ↑P.D₁.q * ↑P.D₂.q * ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) →
+      √↑(QuadraticTwists.Arithmetic.MixedTrace.Q P ^ 2 * v) ≤
+        QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P)
+@QuadraticTwists.Arithmetic.ProductTail.negligible_bound : ∀ {q v : ℕ} {t : QuadraticTwists.SaddleSum.Triple} {k D : ℝ},
+  1 ≤ k →
+    0 ≤ D →
+      0 < q →
+        QuadraticTwists.SaddleSum.Candidate (q ^ 2 * v) t →
+          √↑(q ^ 2 * v) ≤ k → D * k ^ (-5) ≤ D * (↑t.1 * ↑q / QuadraticTwists.SaddleSum.factor (q ^ 2 * v) t) / √k
+QuadraticTwists.Arithmetic.ProductTail.box_bound : QuadraticTwists.Arithmetic.MellinBounds.Inputs →
+  QuadraticTwists.Active.Fourier →
+    ∀ {η ξ : ℝ},
+      ξ ≤ 1 / 20 →
+        0 < ξ →
+          2 * ξ < η →
+            ∃ D k₀,
+              0 < D ∧
+                ∀ (P : QuadraticTwists.Arithmetic.Pair),
+                  k₀ ≤ QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) →
+                    ∀ (u v : ℕ),
+                      0 < u →
+                        0 < v →
+                          ↑P.D₁.q * ↑P.D₂.q * ↑v ≤
+                              QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^
+                                (1 - η) →
+                            ∀ (t : QuadraticTwists.SaddleSum.Triple),
+                              QuadraticTwists.SaddleSum.Candidate (P.D₁.q * P.D₂.q * v) t →
+                                ∀ b ∈ QuadraticTwists.Arithmetic.ProductTail.boxes P v ξ t,
+                                  ‖QuadraticTwists.Arithmetic.ProductTail.piece P u v t b‖ ≤
+                                    D *
+                                        (↑t.1 * √(↑P.D₁.q * ↑P.D₂.q) /
+                                          QuadraticTwists.SaddleSum.factor (P.D₁.q * P.D₂.q * v) t) /
+                                      √(QuadraticTwists.Arithmetic.Sieve.K
+                                          (QuadraticTwists.Arithmetic.TraceError.left P))
 @QuadraticTwists.Arithmetic.ProductTail.sizes : ∀ {J L : QuadraticTwists.Arithmetic.Instance} {v : ℕ} {ξ : ℝ},
   QuadraticTwists.Arithmetic.ProductTail.Range J L v ξ →
     QuadraticTwists.Arithmetic.ProductTail.size J ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ 2 ∧
@@ -18438,6 +18495,35 @@ QuadraticTwists.Arithmetic.ProductTail.eliminate_modes : QuadraticTwists.Arithme
                                   QuadraticTwists.Arithmetic.ProductTail.stationary P u v ξ‖ ≤
                               C *
                                 QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^ (-A)
+QuadraticTwists.Arithmetic.ProductTail.count : ∀ (P : QuadraticTwists.Arithmetic.Pair) (v : ℕ) (ξ : ℝ)
+  (t : QuadraticTwists.SaddleSum.Triple),
+  ↑(QuadraticTwists.Arithmetic.ProductTail.boxes P v ξ t).card ≤
+    QuadraticTwists.CandidateSum.bound *
+      (1 + Real.log (QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P))) ^ 2
+QuadraticTwists.Arithmetic.ProductTail.integral_bound : QuadraticTwists.Arithmetic.MellinBounds.Inputs →
+  QuadraticTwists.Active.Fourier →
+    ∀ {η ξ ε : ℝ}, ξ ≤ 1 / 20 → 0 < ξ → 2 * ξ < η → 0 < ε → QuadraticTwists.Arithmetic.ProductTail.IntegralBound η ξ ε
+QuadraticTwists.Arithmetic.ProductTail.mixed_trace : QuadraticTwists.DoublePoisson.Formula →
+  QuadraticTwists.Arithmetic.FirstMoment.External →
+    QuadraticTwists.Arithmetic.SecondStart.Hecke →
+      QuadraticTwists.Active.Fourier →
+        ∀ {η ε : ℝ},
+          0 < η →
+            0 < ε →
+              ∃ C k₀,
+                0 < C ∧
+                  ∀ (P : QuadraticTwists.Arithmetic.Pair),
+                    k₀ ≤ QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) →
+                      ∀ (r : ℕ),
+                        0 < r →
+                          ↑P.D₁.q * ↑P.D₂.q * ↑r ≤
+                              QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^
+                                (1 - η) →
+                            |QuadraticTwists.Arithmetic.TraceError.mixedError P r| ≤
+                              C *
+                                  QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^
+                                    (-1 / 2 + ε) *
+                                √(↑P.D₁.q * ↑P.D₂.q * ↑r)
 QuadraticTwists.Arithmetic.ProductTail.exterior_index : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v : ℕ} (z : ℤ × ℤ),
   ↑(P.D₁.q * P.D₂.q * v) ≤ z.1 * z.2 →
     let w :=
@@ -18549,6 +18635,104 @@ QuadraticTwists.Arithmetic.ProductTail.inner_error : QuadraticTwists.Arithmetic.
                                   QuadraticTwists.Arithmetic.ProductTail.inside P u v ξ‖ ≤
                               C *
                                 QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^ (-A)
+QuadraticTwists.Arithmetic.ProductTail.mult_pos : ∀ (P : QuadraticTwists.Arithmetic.Pair),
+  0 < QuadraticTwists.Arithmetic.ProductTail.mult P
+QuadraticTwists.Arithmetic.ProductTail.mult_sq : ∀ (P : QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.MixedTrace.Q P ^ 2 = QuadraticTwists.Arithmetic.ProductTail.mult P * (P.D₁.q * P.D₂.q)
+QuadraticTwists.Arithmetic.ProductTail.lift_x : ∀ (P : QuadraticTwists.Arithmetic.Pair)
+  {t : QuadraticTwists.SaddleSum.Triple},
+  QuadraticTwists.SaddleSum.x (QuadraticTwists.Arithmetic.ProductTail.lift P t) =
+    QuadraticTwists.Arithmetic.ProductTail.mult P * QuadraticTwists.SaddleSum.x t
+QuadraticTwists.Arithmetic.ProductTail.lift_y : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple},
+  QuadraticTwists.SaddleSum.y (QuadraticTwists.Arithmetic.MixedTrace.Q P ^ 2 * v)
+      (QuadraticTwists.Arithmetic.ProductTail.lift P t) =
+    QuadraticTwists.Arithmetic.ProductTail.mult P * QuadraticTwists.SaddleSum.y (P.D₁.q * P.D₂.q * v) t
+QuadraticTwists.Arithmetic.ProductTail.lift_candidate : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple},
+  QuadraticTwists.SaddleSum.Candidate (P.D₁.q * P.D₂.q * v) t →
+    QuadraticTwists.SaddleSum.Candidate (QuadraticTwists.Arithmetic.MixedTrace.Q P ^ 2 * v)
+      (QuadraticTwists.Arithmetic.ProductTail.lift P t)
+QuadraticTwists.Arithmetic.ProductTail.lift_piece : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v u : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple},
+  0 < t.1 →
+    ∀ (b : QuadraticTwists.SaddleGeometry.Grid),
+      QuadraticTwists.Arithmetic.ProductTail.piece P u v t b =
+        QuadraticTwists.CandidateSum.piece (QuadraticTwists.Arithmetic.TraceError.left P)
+          (QuadraticTwists.Arithmetic.Joint.second P) (QuadraticTwists.Arithmetic.MixedTrace.Q P) u v
+          (QuadraticTwists.Arithmetic.ProductTail.lift P t) b
+QuadraticTwists.Arithmetic.ProductTail.lift_factor : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple},
+  QuadraticTwists.SaddleSum.factor (QuadraticTwists.Arithmetic.MixedTrace.Q P ^ 2 * v)
+      (QuadraticTwists.Arithmetic.ProductTail.lift P t) =
+    √↑(QuadraticTwists.Arithmetic.ProductTail.mult P) * QuadraticTwists.SaddleSum.factor (P.D₁.q * P.D₂.q * v) t
+QuadraticTwists.Arithmetic.ProductTail.lift_ratio : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple},
+  ↑(QuadraticTwists.Arithmetic.ProductTail.lift P t).1 * ↑(QuadraticTwists.Arithmetic.MixedTrace.Q P) /
+      QuadraticTwists.SaddleSum.factor (QuadraticTwists.Arithmetic.MixedTrace.Q P ^ 2 * v)
+        (QuadraticTwists.Arithmetic.ProductTail.lift P t) =
+    ↑t.1 * √(↑P.D₁.q * ↑P.D₂.q) / QuadraticTwists.SaddleSum.factor (P.D₁.q * P.D₂.q * v) t
+QuadraticTwists.Active.local_of_geometry : QuadraticTwists.Arithmetic.MellinBounds.Inputs →
+  QuadraticTwists.Active.Fourier →
+    ∃ B K₀,
+      32 ≤ B ∧
+        ∀ (J L : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            QuadraticTwists.Arithmetic.Sieve.K J = QuadraticTwists.Arithmetic.Sieve.K L →
+              ∀ (Q u v : ℕ),
+                0 < u →
+                  ∀ (t : QuadraticTwists.SaddleSum.Triple),
+                    QuadraticTwists.SaddleSum.Candidate (Q ^ 2 * v) t →
+                      ∀ (b : QuadraticTwists.SaddleGeometry.Grid),
+                        |QuadraticTwists.SaddleGeometry.center Q t b| ≤ 2 →
+                          1 ≤ QuadraticTwists.SaddleGeometry.U Q t b →
+                            QuadraticTwists.SaddleGeometry.C v t b ≤
+                                4 * Real.pi * QuadraticTwists.Arithmetic.Sieve.K J ^ (3 / 2) →
+                              QuadraticTwists.SaddleGeometry.Active 32 (QuadraticTwists.Arithmetic.Sieve.K J) Q v t b →
+                                Nonempty (QuadraticTwists.SaddleGeometry.LocalData B J L Q u v t b)
+QuadraticTwists.Arithmetic.ProductTail.lift_a : ∀ (P : QuadraticTwists.Arithmetic.Pair)
+  {t : QuadraticTwists.SaddleSum.Triple} {b : QuadraticTwists.SaddleGeometry.Grid},
+  QuadraticTwists.SaddleGeometry.A (QuadraticTwists.Arithmetic.MixedTrace.Q P)
+      (QuadraticTwists.Arithmetic.ProductTail.lift P t) b =
+    QuadraticTwists.Frequency.step (QuadraticTwists.SaddleGeometry.M b) ↑t.1 ↑P.D₁.q * ↑t.2.1
+QuadraticTwists.Arithmetic.ProductTail.lift_b : ∀ (P : QuadraticTwists.Arithmetic.Pair)
+  {t : QuadraticTwists.SaddleSum.Triple} {b : QuadraticTwists.SaddleGeometry.Grid},
+  QuadraticTwists.SaddleGeometry.B' (QuadraticTwists.Arithmetic.MixedTrace.Q P)
+      (QuadraticTwists.Arithmetic.ProductTail.lift P t) b =
+    QuadraticTwists.Frequency.step (QuadraticTwists.SaddleGeometry.N b) ↑t.1 ↑P.D₂.q * ↑t.2.2
+QuadraticTwists.Arithmetic.ProductTail.lift_center : ∀ (P : QuadraticTwists.Arithmetic.Pair) {v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple} {b : QuadraticTwists.SaddleGeometry.Grid} {ξ : ℝ},
+  QuadraticTwists.SaddleSum.Candidate (P.D₁.q * P.D₂.q * v) t →
+    b ∈ QuadraticTwists.Arithmetic.ProductTail.boxes P v ξ t →
+      |QuadraticTwists.SaddleGeometry.center (QuadraticTwists.Arithmetic.MixedTrace.Q P)
+              (QuadraticTwists.Arithmetic.ProductTail.lift P t) b| ≤
+          2 ∧
+        |QuadraticTwists.SaddleGeometry.B' (QuadraticTwists.Arithmetic.MixedTrace.Q P)
+              (QuadraticTwists.Arithmetic.ProductTail.lift P t) b| ≤
+          8 * QuadraticTwists.SaddleGeometry.C v (QuadraticTwists.Arithmetic.ProductTail.lift P t) b
+@QuadraticTwists.Arithmetic.ProductTail.lift_geometry : ∀ {η ξ : ℝ},
+  ξ ≤ 1 / 20 →
+    0 < ξ →
+      2 * ξ < η →
+        ∃ k₀,
+          ∀ (P : QuadraticTwists.Arithmetic.Pair),
+            k₀ ≤ QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) →
+              ∀ (v : ℕ),
+                0 < v →
+                  ↑P.D₁.q * ↑P.D₂.q * ↑v ≤
+                      QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^ (1 - η) →
+                    ∀ (t : QuadraticTwists.SaddleSum.Triple),
+                      QuadraticTwists.SaddleSum.Candidate (P.D₁.q * P.D₂.q * v) t →
+                        ∀ b ∈ QuadraticTwists.Arithmetic.ProductTail.boxes P v ξ t,
+                          1 ≤
+                              QuadraticTwists.SaddleGeometry.U (QuadraticTwists.Arithmetic.MixedTrace.Q P)
+                                (QuadraticTwists.Arithmetic.ProductTail.lift P t) b ∧
+                            QuadraticTwists.SaddleGeometry.C v (QuadraticTwists.Arithmetic.ProductTail.lift P t) b ≤
+                                4 * Real.pi *
+                                  QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^
+                                    (3 / 2) ∧
+                              √(QuadraticTwists.SaddleGeometry.M b * QuadraticTwists.SaddleGeometry.N b) ≤
+                                QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left P) ^ 3
 @QuadraticTwists.Arithmetic.ProductTail.step_stretch : ∀ {D : QuadraticTwists.Poisson.Primitive} {Q : ℕ}
   (i : QuadraticTwists.Poisson.Period Q D) (M c : ℝ) (a : ℤ),
   QuadraticTwists.Frequency.step M c ↑Q * ↑(↑i.copies * a) = QuadraticTwists.Frequency.step M c ↑D.q * ↑a
