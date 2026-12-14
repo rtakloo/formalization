@@ -23996,6 +23996,102 @@ QuadraticTwists.Span.theorem19_2 : ∀ (r : ℕ → QuadraticTwists.Span.Row) {K
         (∀ (x : E), c x = 0 → T x = q • x → x = 0) →
           (∀ (i : α), ∃ a, T (v i) = a • v i) →
             (∀ (i : α), c (v i) ≠ 0 → c (v i) = 1) → Fintype.card α ≤ {i | c (v i) = 0}.card + 1
+@QuadraticTwists.Span.trace_energy : ∀ {R h : ℕ} (M : Fin R → Fin R → ℝ) (b : Fin h → QuadraticTwists.Span.Vec R),
+  Orthonormal ℝ b →
+    (∀ (k : Fin h), QuadraticTwists.Span.quad M (b k) = 0) → ↑h ≤ ∑ i, ∑ j, ((if i = j then 1 else 0) - M i j) ^ 2
+QuadraticTwists.Span.Row.codimension : ∀ (r : QuadraticTwists.Span.Row) (w : Fin r.n → ℝ),
+  (∀ t ∉ r.good, w t = 0) →
+    ↑r.R - ↑r.dimension ≤ ∑ i, ∑ j, ((if i = j then 1 else 0) - QuadraticTwists.Span.gram w r.v i j) ^ 2
+@QuadraticTwists.Span.restricted_energy : ∀ {n : ℕ} (w : Fin n → ℝ),
+  (∀ (t : Fin n), 0 ≤ w t) →
+    ∀ (A : Finset (Fin n)) (S : Finset ℕ) (v : Fin n → ℕ → ℝ) {e : ℝ},
+      0 ≤ e →
+        ↑S.card * e ≤ 1 →
+          (∀ i ∈ S, ∀ j ∈ S, |∑ t, w t * (v t i * v t j) - if j = i then 1 else 0| ≤ e) →
+            ∑ i ∈ S, (∑ t ∈ A, w t * v t i) ^ 2 ≤ 2 * ∑ t ∈ A, w t
+@QuadraticTwists.Span.product_energy : ∀ {R : ℕ} (p : Fin R → ℕ),
+  (∀ (i : Fin R), Nat.Prime (p i)) →
+    Function.Injective p →
+      ∀ (a : ℕ → ℝ), ∑ i, ∑ j, a (p i * p j) ^ 2 ≤ 2 * ∑ n ∈ QuadraticTwists.Span.products p, a n ^ 2
+QuadraticTwists.Span.Row.mass_codimension : ∀ (r : QuadraticTwists.Span.Row) (p : Fin r.R → ℕ),
+  (∀ (i : Fin r.R), Nat.Prime (p i)) →
+    Function.Injective p →
+      ∀ (v : Fin r.n → ℕ → ℝ),
+        0 < ∑ t ∈ r.good, r.w t →
+          (∀ (t : Fin r.n) (i j : Fin r.R), r.v t i * r.v t j = v t (p i * p j) + if i = j then 1 else 0) →
+            ∀ {e : ℝ},
+              0 ≤ e →
+                ↑(QuadraticTwists.Span.products p).card * e ≤ 1 →
+                  (∀ i ∈ QuadraticTwists.Span.products p,
+                      ∀ j ∈ QuadraticTwists.Span.products p,
+                        |∑ t, r.w t * (v t i * v t j) - if j = i then 1 else 0| ≤ e) →
+                    ↑r.R - ↑r.dimension ≤ 4 / ∑ t ∈ r.good, r.w t
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt_spec : ∀ (X : ℝ)
+  (i : Fin (QuadraticTwists.Arithmetic.Joint.PrimeSpan.band X).card),
+  Nat.Prime (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X i) ∧
+    ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X i) ≤ 2 * X
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.above : ∀ (J : QuadraticTwists.Arithmetic.Instance) (t : Fin J.F.d) {h : ℝ},
+  0 ≤ h → J.X.central t ≠ 0 → 0 < QuadraticTwists.Arithmetic.Joint.LogTilt.centralLog J t → J.scale h ≤ ‖J.X.central t‖
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.normal_half : QuadraticTwists.Gaussian.normalMass (Set.Ioi 0) = 1 / 2
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.ray_mass : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t)
+                  (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                  QuadraticTwists.Gaussian.MethodOfMoments →
+                    ∀ (h : ℕ → ℝ),
+                      Filter.Tendsto h Filter.atTop Filter.atTop →
+                        ∀ (X : ℕ → ℝ),
+                          ∀ᶠ (k : ℕ) in Filter.atTop,
+                            1 / (8 * 10 ^ 16) ≤
+                              ∑ t ∈ (QuadraticTwists.Arithmetic.Joint.PrimeSpan.row (U k) (h k) (X k) D ⋯).good,
+                                QuadraticTwists.Arithmetic.TraceError.weight (U k).F t
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt_injective : ∀ (X : ℝ),
+  Function.Injective (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X)
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.prime_identity : QuadraticTwists.Arithmetic.SecondStart.Hecke →
+  ∀ (F : QuadraticTwists.Arithmetic.Population) (t : Fin F.d) (X : ℝ)
+    (i j : Fin (QuadraticTwists.Arithmetic.Joint.PrimeSpan.band X).card),
+    QuadraticTwists.Arithmetic.Sieve.eigen F t (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X i) *
+        QuadraticTwists.Arithmetic.Sieve.eigen F t (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X j) =
+      QuadraticTwists.Arithmetic.Sieve.eigen F t
+          (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X i *
+            QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X j) +
+        if i = j then 1 else 0
+@QuadraticTwists.Arithmetic.Joint.PrimeSpan.product_size : ∀ {X : ℝ} {n : ℕ},
+  n ∈ QuadraticTwists.Span.products (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt X) → 0 < n ∧ ↑n ≤ 4 * X ^ 2
+@QuadraticTwists.Arithmetic.Joint.PrimeSpan.small_products : ∀ {W : ℕ → ℝ},
+  Filter.Tendsto W Filter.atTop Filter.atTop →
+    ∀ {α : ℝ}, α < 1 / 2 → ∀ᶠ (k : ℕ) in Filter.atTop, 4 * (W k ^ α) ^ 2 ≤ W k ^ (α + 1 / 2)
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.short_trace : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Petersson.Inputs →
+    Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+      ∀ {α : ℝ},
+        α < 1 / 2 →
+          ∀ᶠ (k : ℕ) in Filter.atTop,
+            ∃ e,
+              0 ≤ e ∧
+                ↑(QuadraticTwists.Span.products
+                            (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt
+                              (QuadraticTwists.Arithmetic.Sieve.K (J k) ^ α))).card *
+                      e ≤
+                    1 ∧
+                  ∀
+                    i ∈
+                      QuadraticTwists.Span.products
+                        (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt
+                          (QuadraticTwists.Arithmetic.Sieve.K (J k) ^ α)),
+                    ∀
+                      j ∈
+                        QuadraticTwists.Span.products
+                          (QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt
+                            (QuadraticTwists.Arithmetic.Sieve.K (J k) ^ α)),
+                      |QuadraticTwists.Arithmetic.TraceError.off (J k) i j| ≤ e
 QuadraticTwists.Arithmetic.Joint.Offset.square_basis : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ)
   (R : QuadraticTwists.Arithmetic.Pair) {a : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
@@ -25309,6 +25405,124 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.theorem_18_1 : ∀ (J : ℕ → Quadrat
                                     (fun k => QuadraticTwists.Arithmetic.Transfer.uniform (X k))
                                     (QuadraticTwists.Arithmetic.FixedList.many U h t s))
                                   Filter.atTop (nhds 1)
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.selected_eq : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.SquareTrace.External →
+    ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t)
+      (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan) (h : ℕ → ℝ),
+      QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative (QuadraticTwists.Arithmetic.Joint.left U) →
+        QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative (QuadraticTwists.Arithmetic.Joint.right U) →
+          ∀ (α : ℝ),
+            ∀ᶠ (k : ℕ) in Filter.atTop,
+              (QuadraticTwists.Arithmetic.Joint.PrimeSpan.rows U hω D h α k).good =
+                QuadraticTwists.Arithmetic.Joint.PrimeSpan.selected (U k) (h k)
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.bounded_loss : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t)
+                  (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                  QuadraticTwists.Gaussian.MethodOfMoments →
+                    ∀ (h : ℕ → ℝ),
+                      Filter.Tendsto h Filter.atTop Filter.atTop →
+                        ∀ {α : ℝ},
+                          α < 1 / 2 →
+                            ∀ᶠ (k : ℕ) in Filter.atTop,
+                              ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.band
+                                        (QuadraticTwists.Arithmetic.Sieve.K
+                                            (QuadraticTwists.Arithmetic.Joint.first (U k)) ^
+                                          α)).card -
+                                  ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.rows U hω D h α k).dimension ≤
+                                32 * 10 ^ 16
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.theorem_19_2 : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                ∀ (hω : ∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t)
+                  (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                  QuadraticTwists.Gaussian.MethodOfMoments →
+                    ∀ (h : ℕ → ℝ),
+                      Filter.Tendsto h Filter.atTop Filter.atTop →
+                        QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                            (QuadraticTwists.Arithmetic.Joint.left U) →
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                              (QuadraticTwists.Arithmetic.Joint.right U) →
+                            QuadraticTwists.Arithmetic.Joint.PrimeSpan.DyadicPrimes →
+                              ∀ {α : ℝ},
+                                0 < α →
+                                  α < 1 / 2 →
+                                    ∀ {β : ℝ},
+                                      β < 1 →
+                                        ∀ᶠ (k : ℕ) in Filter.atTop,
+                                          (QuadraticTwists.Arithmetic.Joint.PrimeSpan.rows U hω D h α k).good =
+                                              QuadraticTwists.Arithmetic.Joint.PrimeSpan.selected (U k) (h k) ∧
+                                            β *
+                                                ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.band
+                                                      (QuadraticTwists.Arithmetic.Sieve.K
+                                                          (QuadraticTwists.Arithmetic.Joint.first (U k)) ^
+                                                        α)).card ≤
+                                              ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.rows U hω D h α k).dimension
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.span_count : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                (∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t) →
+                  QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+                    QuadraticTwists.Gaussian.MethodOfMoments →
+                      ∀ (h : ℕ → ℝ),
+                        Filter.Tendsto h Filter.atTop Filter.atTop →
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                              (QuadraticTwists.Arithmetic.Joint.left U) →
+                            QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                                (QuadraticTwists.Arithmetic.Joint.right U) →
+                              QuadraticTwists.Arithmetic.Joint.PrimeSpan.DyadicPrimes →
+                                ∀ {γ : ℝ},
+                                  γ < 1 / 2 →
+                                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                                      QuadraticTwists.Arithmetic.Sieve.K
+                                            (QuadraticTwists.Arithmetic.Joint.first (U k)) ^
+                                          γ ≤
+                                        ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.selected (U k) (h k)).card
+QuadraticTwists.Arithmetic.Joint.PrimeSpan.linear_count : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                (∀ (k : ℕ) (t : Fin (U k).F.d), 0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F t) →
+                  QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+                    QuadraticTwists.Gaussian.MethodOfMoments →
+                      ∀ (h : ℕ → ℝ),
+                        Filter.Tendsto h Filter.atTop Filter.atTop →
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                              (QuadraticTwists.Arithmetic.Joint.left U) →
+                            QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                                (QuadraticTwists.Arithmetic.Joint.right U) →
+                              ∀ {L : (k : ℕ) → Fin (U k).F.d → ℝ} {A : ℤ → ℝ},
+                                QuadraticTwists.Arithmetic.Transfer.EichlerSelberg (fun k => (U k).F) A →
+                                  QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (fun k => (U k).F) L →
+                                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                                      QuadraticTwists.Arithmetic.Sieve.K
+                                            (QuadraticTwists.Arithmetic.Joint.first (U k)) /
+                                          (384 * 10 ^ 16) ≤
+                                        ↑(QuadraticTwists.Arithmetic.Joint.PrimeSpan.selected (U k) (h k)).card
 QuadraticTwists.Moments.Family.change_stat : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V W : F.Stat)
   (k : ℕ), F.total k = 1 → |F.leakage E V k - F.leakage E W k| ≤ √(F.second (fun t i => V t i - W t i) k)
 QuadraticTwists.Moments.Family.sharp_leakage : ∀ (F : QuadraticTwists.Moments.Family) (E : F.Event) (V : F.Stat)

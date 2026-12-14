@@ -414,3 +414,13 @@ for result in ("theorem_19_1_fixed", "theorem_19_1_growing"):
         "cross", "single_row", "event_leakage", "clipped_list", "transfer_lower", "list_lower",
     )] + [sieve + "mixed_means", sieve + "continuous_mixed", log_tilt + "size_smoothing",
           "Moments.Family.fixed_list_of_pairs", transfer + "from_formulas"], smoothing=True)
+prime_span = joint + "PrimeSpan."
+for result in ("theorem_19_2", "span_count"):
+    check(prime_span + result, [prime_span + name for name in (
+        "selected_eq", "bounded_loss", "prime_identity", "short_trace", "small_products",
+        "ray_mass", "above",
+    )] + ["Span." + name for name in (
+        "Row.mass_codimension", "product_energy", "restricted_energy", "trace_energy",
+    )] + [joint + "Intervals.harmonic_rays", "Arithmetic.Petersson.estimates"], smoothing=False)
+check(prime_span + "linear_count", [prime_span + "selected_eq", prime_span + "above",
+    joint + "Intervals.theorem_1_2", transfer + "dimension"], smoothing=False)

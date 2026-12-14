@@ -332,6 +332,9 @@ import QuadraticTwists.SlopeWalk
 import QuadraticTwists.SmallDelta
 import QuadraticTwists.SmoothMellin
 import QuadraticTwists.Span
+import QuadraticTwists.SpanEnergy
+import QuadraticTwists.SpanRows
+import QuadraticTwists.SpanTrace
 import QuadraticTwists.SquareGaussian
 import QuadraticTwists.SquareShift
 import QuadraticTwists.SquareTrace
@@ -348,6 +351,7 @@ import QuadraticTwists.TestedLinear
 import QuadraticTwists.TestedSecond
 import QuadraticTwists.Theorem18
 import QuadraticTwists.Theorem19List
+import QuadraticTwists.Theorem19Span
 import QuadraticTwists.Threshold
 import QuadraticTwists.TiltBounds
 import QuadraticTwists.TiltCompare

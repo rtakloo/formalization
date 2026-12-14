@@ -28,7 +28,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Lemma 16.2](#item-16-2) | 42 | Partial | [Intervals.pure_window](proofs/DetectorFive.md) proves the conditional means and Gram matrix at θ = 3333/10000. [Intervals.four_window](proofs/CorrelationWindow.md) proves the four conditional correlations at this length. [Intervals.lemma_16_2_fixed](proofs/JointCutoff.md) proves all projection conclusions, including the higher moments, at this exponent. The general exponent range remains open. |
 | [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
 | [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
-| [Theorem 19.2](#item-19-2) | 48 | Conditional | Span.theorem19_2 uses a mixed trace estimate and hypotheses on the rows. Their arithmetic verification remains. |
+| [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
 | [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The analytic estimates are open. |
 | [Corollary 20.2](#item-20-2) | 53 | Conditional | Lists.polylog_density_one gives the limiting implication from the list inputs, which remain arithmetic obligations. |
 | [Theorem 20.3](#item-20-3) | 53 | Open | Subpower conductors are allowed in the scalar normalizers. The full moving-pair estimates are open. |
@@ -505,7 +505,7 @@ among the first $t(K)$ tends to one for each fixed $s$.
 
 ## Item 19.2
 
-Theorem 19.2, page 48, TeX lines 3514–3524. **Conditional.** Span.theorem19_2 uses a mixed trace estimate and hypotheses on the rows. Their arithmetic verification remains.
+Theorem 19.2, page 48, TeX lines 3514–3524. **Relative.** [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law.
 
 ```tex
 \begin{theorem}\label{thm:Bsimul}

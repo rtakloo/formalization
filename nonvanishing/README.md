@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 393 Lean modules contain 3,493 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 16 have relative proofs, 8 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 397 Lean modules contain 3,512 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 17 have relative proofs, 7 have conditional deductions, 7 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Theorem 1.4.** For $0\le\delta<1/2$, $q\le M K^\delta$ and every fixed positive $\varepsilon$, [SingleDensity.lean](QuadraticTwists/SingleDensity.lean) proves that the ordinary fraction and unnormalized harmonic mass of forms with $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ are both at least $(1-2\delta)/(4+\delta)-o(1)$. It gives $1/4$ for subpower conductors. This uses the [trace bounds](docs/proofs/TraceBounds.md), the [sharp moments](docs/proofs/SharpDensity.md) and [both smoothing estimates](docs/proofs/SingleDensity.md). The relative hypotheses are visible in `Sieve.density_from_formulas`.
 
@@ -17,6 +17,8 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 **Lemmas 14.1 and 16.2.** [The combined cubic bound](QuadraticTwists/CombinedDetector.lean) holds for continuous nonnegative local tests of mass one at the exponent used in §15. [The two detector means and three products](docs/proofs/DetectorFive.md) have the required limits on each rectangle of positive limiting mass. [All four mollifier–detector correlations](docs/proofs/CorrelationWindow.md) are proved on these rectangles. [The conditional higher moments and the iterated cutoff bound](docs/proofs/JointCutoff.md) are also proved at this exponent. The full detector exponent range remains open.
 
 **Theorem 1.2.** [The counting bound](docs/proofs/CountingWindows.md) holds for fixed distinct admissible twists, every open rectangle and every nonnegative continuous test on any fixed finite set of primes. The proof uses the [two logarithmic comparisons](docs/proofs/CentralWindows.md), including the central-value sign input. Both local laws and bounds within local interval boxes are available in `Intervals.window_laws`.
+
+**Theorem 19.2.** [Prime vectors](docs/proofs/PrimeSpan.md) have bounded codimension for every fixed $0<α<1/2$. This proof uses the joint law.
 
 **Theorem 19.1.** [Fixed lists and growing prefixes](docs/proofs/FixedList.md) have relative proofs for both measures. The prefix length can tend to infinity at any rate.
 
