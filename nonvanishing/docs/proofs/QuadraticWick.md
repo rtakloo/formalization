@@ -50,4 +50,21 @@ The starting reduced indices are coprime to $s$. Each short prime lies outside t
 
 Consequently each square needs the unit comparison and, if some admissible $s$ has $\alpha_D(s)\tau(s)\log(s)\ne0$, decay of $N_{ij}$ for all degrees. Necessity follows by subtracting the scaled unit comparison at any such index and dividing by its fixed nonzero coefficient. If all coefficients vanish the unit comparison suffices.
 
-For the mixed product multiplicativity gives $M_{ij}(s)=(\alpha_{D_1}*\alpha_{D_2})(s)M_{ij}(1)$ with Dirichlet convolution. This reduction never divides by the signed coefficient. Both unit comparisons and higher-degree offset decay remain to be estimated at the sharp cutoff.
+For the mixed product multiplicativity gives $M_{ij}(s)=(\alpha_{D_1}*\alpha_{D_2})(s)M_{ij}(1)$ with Dirichlet convolution. This reduction never divides by the signed coefficient. The following estimate removes the offset condition when the local set contains the conductor primes.
+
+## Decay of the square offset in every fixed degree
+
+For the sharp mollifier in §16 of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, let $T$ be the primes up to $Y$ outside $P$, $d=i+j$, and $H_A$ the sharp normalizer. Assume $X\ge1$, $Y\le X$, $\log\log K\ge1$ and that $P$ contains all prime divisors of the mollifier conductor. [SlopeDecay](../../QuadraticTwists/SlopeDecay.lean) proves the finite inequality
+
+$$
+ |N_{ij}|\le \frac{\big[768(\sum_{p\in T}1/p+d)\big]^d}{H_A}.
+$$
+
+The two twists defining the short sums may coincide. For fixed conductor and finite prime set $P$, $K\to\infty$, and any fixed $a>0$ with $X=K^a$, the hypotheses on the lengths hold eventually. Under the project's prime estimates, the reciprocal sum is asymptotic to $\log\log K$ and $H_A\ge(\log K)^{1/2}$ eventually. This gives decay for each fixed degree. See [exact Lean statements](../../verification/slope-decay.log).
+
+1. [SlopeTensor](../../QuadraticTwists/SlopeTensor.lean) factors the offset into rows $g_p(r)=(r+1)\alpha_D(p)^r$. A Hecke step replaces just one row by $g_p(r+1)+\mathbf1_{r>0}g_p(r-1)$. The common-divisor expansion gives a two-by-two block for each row. The squarefree congruence from §10 then acts on both sides.
+2. [SlopeMass](../../QuadraticTwists/SlopeMass.lean) bounds the absolute row sums of these transformed blocks. After dropping the second cutoff, keep the first. At each coordinate the allowed bits form an initial segment of $0,1$. Comparing the mass at zero and the total mass therefore suffices. Iterating gives one factor of $H_A$.
+3. [SlopeRows](../../QuadraticTwists/SlopeRows.lean) uses the exact diagonal mass at untouched primes. On a first visit the new row at zero equals $2\alpha_D(p)$. The local bound costs at most $768/\sqrt p$ on this visit and grows by at most $3\sqrt p$ on each later visit.
+4. [SlopeWalk](../../QuadraticTwists/SlopeWalk.lean) includes the short coefficient of absolute value at most $1/\sqrt p$. A new prime costs at most $768/p$, and a previously visited prime costs at most three. At most $d$ distinct primes have been visited. Summing over all ordered choices and dividing by $4H_A^2$ yields the displayed bound since $0\le c_q\le1$.
+
+The resulting theorem `Offset.comparisons_iff` needs only the two square unit comparisons and the mixed unit comparison. Their asymptotics are open. In particular, decay of the offset alone cannot control a term multiplied by $C_q$, which grows with the weight. The next square estimate needs cancellation in the transformed rows at the cutoff boundary.

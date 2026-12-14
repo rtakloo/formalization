@@ -242,6 +242,11 @@ import QuadraticTwists.ShortArc
 import QuadraticTwists.ShortGaussian
 import QuadraticTwists.SignedWindow
 import QuadraticTwists.SingleDensity
+import QuadraticTwists.SlopeDecay
+import QuadraticTwists.SlopeMass
+import QuadraticTwists.SlopeRows
+import QuadraticTwists.SlopeTensor
+import QuadraticTwists.SlopeWalk
 import QuadraticTwists.SmallDelta
 import QuadraticTwists.SmoothMellin
 import QuadraticTwists.Span

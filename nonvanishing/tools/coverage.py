@@ -228,3 +228,17 @@ check(quad + "comparisons_iff_units", [quad + name for name in (
     "mixed_main_shift", "mixed_stable_iff_unit",
 )] + [sieve + "crossCoeff_coprime", sieve + "lower_normalizer_excluding",
       sieve + "SharpDiagonal.diag_eq_kernel", "Squarefree.quadratic"])
+
+offset = joint + "Offset."
+offset_route = [offset + name for name in (
+    "tensor_identity", "entries", "hit_factors", "slope_factors", "volume_one",
+    "volume_mono", "form_bound", "original", "first_visit", "revisit", "marked_row",
+    "budget_form", "push_control", "iterate_control", "walk_bound", "scalar_bound",
+    "cost_decay",
+)] + [sieve + "lower_normalizer_excluding", joint + "ShortGaussian.reciprocal_limit",
+      "Squarefree.local_A", "Squarefree.congruence"]
+check(offset + "decay", offset_route)
+check(offset + "comparisons_iff", offset_route + [
+    offset + "decay", offset + "stable_iff", quad + "stable_iff_unit",
+    quad + "mixed_stable_iff_unit",
+])
