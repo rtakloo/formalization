@@ -41,12 +41,18 @@ def visit(start,stop):
         stack.extend(graph.get(x,()))
     seen.remove(start)
     return seen
+def relative_names(items):
+    prefix = 'QuadraticTwists.'
+    if any(not x.startswith(prefix) for x in items):
+        raise ValueError('Unexpected external dependency in project report')
+    return ' '.join(x[len(prefix):] for x in sorted(items))
+
 lines=['theorem\tuses_public_proofs\tall_public_proof_dependencies\tproject_definitions']
 for name in names:
     first=visit(name,declared)
     all_used=visit(name,set())
     definitions=sorted(x for x in all_used-proofs if x.startswith('QuadraticTwists.') and '._' not in x)
-    lines.append('\t'.join([name,' '.join(sorted(first&declared)),' '.join(sorted(all_used&declared)),' '.join(definitions)]))
+    lines.append('\t'.join([name,relative_names(first&declared),relative_names(all_used&declared),relative_names(definitions)]))
 (out/'dependencies.tsv').write_text('\n'.join(lines)+'\n')
 status=(f'{len(names)} indexed public theorems present in the kernel environment.\n'
         f'{n} theorem declarations scanned, including private and generated helpers.\n'

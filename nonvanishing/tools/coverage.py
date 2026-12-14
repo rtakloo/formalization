@@ -10,18 +10,24 @@ base = Path(__file__).resolve().parents[1]
 index = (base / "Theorems.tsv").read_text().splitlines()[1:]
 names = [row.split("\t")[2] for row in index]
 rows = (base / "verification/dependencies.tsv").read_text().splitlines()[1:]
+prefix = "QuadraticTwists."
+
+
+def qualified(field):
+    return {prefix + x for x in field.split()}
+
+
 graph = {}
 for row in rows:
     name, direct, closure, definitions = row.split("\t")
     if name in graph:
         raise ValueError(f"Duplicate entry {name}")
-    graph[name] = set(closure.split()), set(definitions.split())
-    if not set(direct.split()) <= graph[name][0]:
+    graph[name] = qualified(closure), qualified(definitions)
+    if not qualified(direct) <= graph[name][0]:
         raise ValueError(f"Missing direct dependency in {name}")
 if list(graph) != names:
     raise ValueError("Regenerate the proof inventory and dependency report together")
 
-prefix = "QuadraticTwists."
 old_routes = {
     "Arithmetic.Reduction.Separated", "Arithmetic.MixedReduction.Separated",
     "Arithmetic.TraceError.SquareConstruction", "Arithmetic.TraceError.MixedConstruction",
@@ -327,3 +333,14 @@ check(intervals + "pure_window", [intervals + "pure_rows", "Gaussian.WindowData.
     "Gaussian.WindowData.square_limit", "Gaussian.WindowData.product_limit"])
 check(intervals + "reduced_window", [intervals + "conditional_window", intervals + "assemble",
     intervals + "pure_rows"])
+
+correlation_route = [linear_gauss + name for name in (
+    "short_band", "one_short_mark", "marks_active", "shifted_marks", "shifted_coefficient",
+    "factor_decay", "sum_shift", "trace_cost", "mixed_base", "error_decay", "expansion",
+    "shifted_test", "correlation_rows",
+)] + ["Arithmetic.Sieve.shifted_large", "Arithmetic.Sieve.moving_large",
+      joint + "detector_correlations", joint + "active_mass", offset + "square_basis"]
+check(intervals + "four_rows", correlation_route)
+check(intervals + "four_window", [intervals + "four_rows", intervals + "pure_rows",
+    intervals + "lemma_16_1", "Gaussian.WindowData.product_limit"])
+check(intervals + "window_of_components", [intervals + "four_rows", intervals + "reduced_window"])

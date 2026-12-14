@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 332 Lean modules contain 3,293 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 13 have relative proofs, 12 have conditional deductions, 6 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 339 Lean modules contain 3,312 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 13 have relative proofs, 12 have conditional deductions, 6 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Theorem 1.4.** For $0\le\delta<1/2$, $q\le M K^\delta$ and every fixed positive $\varepsilon$, [SingleDensity.lean](QuadraticTwists/SingleDensity.lean) proves that the ordinary fraction and unnormalized harmonic mass of forms with $|L_f|\ge(\log K)^{-1/2-\varepsilon}$ are both at least $(1-2\delta)/(4+\delta)-o(1)$. It gives $1/4$ for subpower conductors. This uses the [trace bounds](docs/proofs/TraceBounds.md), the [sharp moments](docs/proofs/SharpDensity.md) and [both smoothing estimates](docs/proofs/SingleDensity.md). The relative hypotheses are visible in `Sieve.density_from_formulas`.
 
@@ -14,7 +14,7 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Lemma 16.1.** [Intervals.lemma_16_1](QuadraticTwists/AllIntervals.lean) proves both limits for all six insertions when the twists are fixed and $0<a<1/3$. The [proof guide](docs/proofs/AllIntervals.md) explains how the bounded open rectangle criterion gives arbitrary intervals, including infinite endpoints, and lists the external inputs.
 
-**Lemmas 14.1 and 16.2.** [The combined cubic bound](QuadraticTwists/CombinedDetector.lean) holds for continuous nonnegative local tests of mass one at the exponent used in §15. [The two detector means and three products](docs/proofs/DetectorFive.md) have the required limits on each rectangle of positive limiting mass. The [remaining conditions](docs/proofs/Conditional.md) concern mixed moments with mollified values and component majorants.
+**Lemmas 14.1 and 16.2.** [The combined cubic bound](QuadraticTwists/CombinedDetector.lean) holds for continuous nonnegative local tests of mass one at the exponent used in §15. [The two detector means and three products](docs/proofs/DetectorFive.md) have the required limits on each rectangle of positive limiting mass. [All four mollifier–detector correlations](docs/proofs/CorrelationWindow.md) are proved on these rectangles. The [remaining conditions](docs/proofs/Conditional.md) concern the higher moments of the prime and semiprime components.
 
 **What remains.** The later sections have additional outstanding claims. The [general and cited inputs](docs/External.md) are explicit hypotheses throughout, including specialized formulas for the change of measure.
 
@@ -24,7 +24,7 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 - [Selected hypotheses and axiom checks](verification/inspection.log)
 - [Modules](QuadraticTwists/) and [theorem index with source lines](Theorems.tsv)
 - [Elaborated statements and hypotheses](verification/statements.txt)
-- [Proof dependencies](verification/dependencies.tsv) and [axiom audit](verification/audit.txt)
+- [Proof dependencies](verification/dependencies.tsv) and [axiom audit](verification/audit.txt). The first column uses fully qualified theorem names. Columns 2–4 list names relative to the common `QuadraticTwists.` namespace.
 - [Detailed proof notes](docs/proofs/)
 
 ## Reproduce the checks

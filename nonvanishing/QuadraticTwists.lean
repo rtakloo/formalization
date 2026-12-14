@@ -42,6 +42,8 @@ import QuadraticTwists.Conductor
 import QuadraticTwists.ConductorShape
 import QuadraticTwists.ConductorSplit
 import QuadraticTwists.ContinuitySet
+import QuadraticTwists.CorrelationWick
+import QuadraticTwists.CorrelationWindow
 import QuadraticTwists.Cost
 import QuadraticTwists.CrossCancel
 import QuadraticTwists.CrossEstimate
@@ -74,9 +76,13 @@ import QuadraticTwists.DetectorIndex
 import QuadraticTwists.DetectorLimits
 import QuadraticTwists.DetectorMean
 import QuadraticTwists.DetectorPass
+import QuadraticTwists.DetectorPrincipal
+import QuadraticTwists.DetectorRadius
 import QuadraticTwists.DetectorSecond
+import QuadraticTwists.DetectorShift
 import QuadraticTwists.DetectorSmall
 import QuadraticTwists.DetectorSplit
+import QuadraticTwists.DetectorSum
 import QuadraticTwists.DetectorSymmetry
 import QuadraticTwists.DetectorTransfer
 import QuadraticTwists.DetectorVariance
@@ -155,6 +161,7 @@ import QuadraticTwists.LogRows
 import QuadraticTwists.LogScale
 import QuadraticTwists.LogWalk
 import QuadraticTwists.MainTerm
+import QuadraticTwists.MarkedDetector
 import QuadraticTwists.MellinBounds
 import QuadraticTwists.MixedBudget
 import QuadraticTwists.MixedCenter
