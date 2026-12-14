@@ -1,0 +1,28 @@
+# External inputs and internal premises
+
+See [Citations.tsv](Citations.tsv) for the manuscript's 109 citation records and [Bibliography.tex](Bibliography.tex) for its 53 entries. These are taken from the final December 13 text. The locators belong to that article. A blank locator means the particular citation supplied none. This inventory includes historical comparisons. It is neither a list of axioms nor a fresh source audit of the entire bibliography. The proof notes identify uses and changes in proof. The printed types in [inspection.log](../verification/inspection.log) and the [full statement index](../verification/statements.txt) are the authority for assumptions.
+
+## General results supplied explicitly
+
+No custom axiom declarations are used. These are input propositions, data or known specializations. A Lean application checks their formal hypotheses. Identifying an external theorem with the mathematical object and normalization of its Lean statement requires a separate argument.
+
+| Interface | Intended general input and conventions | Use |
+|---|---|---|
+| `Arithmetic.Population`, `Twist` and `Continued` | Level-one normalized Hecke basis, primitive real quadratic character, entire continuation with Dirichlet series on a right half-plane. Given as data. | [First moment](proofs/FirstMoment.md). The existence of an instance for arbitrary compatible arithmetic parameters is not constructed. |
+| `FirstMoment.External` | Reality of normalized level-one coefficients. Positive-sign completed functional equation with strip bound, following Lau [25], (1.1)–(1.3) for normalization. The Petersson formula in the form of [25], (2.1), and the Gaussian contour shift. | [First moment](proofs/FirstMoment.md), [Petersson](proofs/Petersson.md), [Mellin estimates](proofs/SmoothMellin.md). The elementary Bessel bounds and contour applications are proved here. |
+| `SecondStart.Hecke` | Hecke multiplication at positive integers, expressed as a sum over common divisors. | Rectangular truncation and (5.2). |
+| `Complement.DLMF` | [NIST DLMF 10.22.43](https://dlmf.nist.gov/10.22.E43) for the Mellin transform of J, on the smaller absolute convergence strip. | [Complement](proofs/Complement.md). The substitution uses Re μ = −4 and K > 4. |
+| `Lattice.Differencing` and `FirstDerivative` | Finite van der Corput inequality and the first derivative estimate in radians with monotone derivative between λ and 1/8. | [Lemma 3.1](proofs/Lattice.md). Both are universal and carry no prescribed phase or exponent from the conclusion. |
+| `Poisson.Primitive` and primary data | Primitive character evaluation including nonunits, Gauss norm and square, positive additive phase, CRT and explicit odd and dyadic data. | [Poisson](proofs/Poisson.md), [Separation](proofs/Separation.md). Instantiation and comparison of the data for each arithmetic character remain. |
+| `Saddle.InversePair` | Fourier inversion for the indicated functions with the 2π convention in the [proof note](proofs/Saddle.md). | Angular identities. Integrability, tail estimates and transform bounds for the actual amplitude are separate obligations. |
+| `Sieve.PrimeEstimates` and `Cost.DivisorBound` | Mertens' weighted sum and product bound on all real cutoffs x ≥ 1, and the divisor bound τ(n) ≪ₜ nᵗ for t > 0. | [HarmonicBox](proofs/HarmonicBox.md), [Mollifier](proofs/Mollifier.md) and [insertion](proofs/Cost.md). |
+| `Transfer.from_formulas` | Petersson, positive weights, square-index Eichler–Selberg in the convention of Popa–Zagier [36], the norm identity and the symmetric-square moment after Lau–Wu [26], Prop. 6.1. | [Transfer](proofs/Transfer.md). The specialized expressions, including evaluation of the source Euler product, require checking against the source normalizations. The Gram limit follows from Petersson. |
+| `Gaussian.MethodOfMoments` | Joint Gaussian method of moments and continuity sets, for varying probability laws and fixed bounded open rectangles. | [Gaussian](proofs/Gaussian.md). The arithmetic moment limits and conditioning weights must be proved separately. |
+| `Exceptions.Density` | Thorner–Zaman [46], Thm. 1.2 in degree one, specialized to rational characters and height one. | [Exceptional pairs](proofs/Exceptions.md). The family of primitive products and zero counts has to be supplied. |
+| `Rank.Legendre`, `RankTail.Bonnet`, `Residue.Leibniz` | Legendre expansion, orthogonality, normalization, recurrence and general differentiation of an integral with moving lower limit. | [Derivative calculation](proofs/Rank.md) and [rank tail](proofs/RankTail.md). The negative-sign application uses only the functional equation in the central strip. |
+
+## Premises outside the allowance
+
+Several formal interfaces deliberately expose unfinished arguments. In particular, `SquareConstruction`, `MixedConstruction`, `Remainder`, `Smoothing`, `PairRemainder`, the mixed-series matching and shifted estimates, the arithmetic Gaussian comparisons, the large-value input bounds, `CoefficientLimits` and the Hilbert estimates are internal obligations. None is licensed by a reference merely because its consequences occur in the paper. A derived version of a known theorem with new weights, ranges or limits remains open until that passage has been justified. See the [claim register](Claims.md) for the consequences.
+
+The grouped audit follows Lean definitions and proofs through dependencies, including private helpers. It rules out unexpected axioms in the proof terms. It does not check consistency of every possible input bundle or certify completeness of the translation. The original distribution is retained as a historical artifact and is outside the current build.

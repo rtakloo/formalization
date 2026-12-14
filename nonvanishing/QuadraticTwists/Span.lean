@@ -471,6 +471,34 @@ theorem count_from_span {r : ℕ → Row} {K : ℕ → ℝ} (hk : Tendsto K atTo
   exact h1.trans ((mul_le_mul_of_nonneg_left hpk (by norm_num : (0:ℝ) ≤ 1/2)).trans
     (hsk.trans (Nat.cast_le.mpr (r k).dimension_le_count)))
 
+/-- Combined relative form of Theorem 19.2. The mixed estimate and
+diagonal second-moment estimates must be proved on the arithmetic
+rows. The span conclusion itself requires no prime number theorem. -/
+theorem theorem19_2 (r : ℕ → Row) {K h : ℕ → ℝ} (hK : Tendsto K atTop atTop)
+    (hh : Tendsto h atTop atTop)
+    {α Q : ℝ} (ha : 0 < α) (ha' : α < 1/3)
+    (hcut : ∀ᶠ k in atTop, (r k).cutoff =
+        (log (K k))^(-(1/2):ℝ) * exp (-h k*√(log (log (K k)))))
+    (hm : ∀ ξ : ℝ, 0 < ξ → ∃ C : ℝ, 0 ≤ C ∧
+      (∀ᶠ k in atTop, 4*Q*((K k)^α)^2 ≤ (K k)^(3/4:ℝ) →
+        Nonempty ((r k).Inputs ((K k)^α) (C*(K k)^(-1/2+ξ)))) ∧
+      (∀ᶠ k in atTop, (r k).size ≤ C) ∧
+      (∀ᶠ k in atTop, (r k).mass (fun f => ((r k).x f)^2) ≤ C*log (K k)) ∧
+      (∀ᶠ k in atTop, (r k).mass (fun f => ((r k).y f)^2) ≤ C*log (K k))) :
+    (∀ β : ℝ, β < 1 → ∀ᶠ k in atTop, β * (r k).R ≤ (r k).dimension) ∧
+    (∀ ε c : ℝ, 1/3-ε < α → 0 < c →
+      (∀ᶠ k in atTop, c*(K k)^α / log (K k) ≤ (r k).R) →
+      ∀ᶠ k in atTop, (K k)^(1/3-ε) ≤ ((r k).good.card : ℝ)) := by
+  let ξ := (1-3*α)/4
+  obtain ⟨C,hc,hi,hmass,hx,hy⟩ := hm ξ (by unfold ξ; linarith)
+  have ht : Tendsto (fun k => (r k).cutoff * √(log (K k))) atTop (𝓝 0) := by
+    apply (cutoff_limit hK hh).congr'
+    filter_upwards [hcut] with k hk
+    rw [hk]
+  have hs := span_asymptotic r hK ha ha' (ξ := ξ) (by unfold ξ; linarith)
+    hc hi ht hmass hx hy
+  exact ⟨hs,fun _ _ he hcp hpi => count_from_span hK hcp he hpi hs⟩
+
 end QuadraticTwists.Span
 
 namespace QuadraticTwists.Plus

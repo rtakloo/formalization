@@ -4,7 +4,12 @@ Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of
 
 **Scope.** Several arguments are complete relative to standard theorems. The main arithmetic results still have manuscript-specific hypotheses. The project does not yet derive the density bounds from the paper's initial data and external results alone.
 
+The current source comprises 53 Lean modules. The [uniform first moment](docs/proofs/FirstMoment.md), [lattice estimate](docs/proofs/Lattice.md) and [mollifier normalization](docs/proofs/Mollifier.md) are useful entry points. The [two-measure deductions](QuadraticTwists/BothMeasures.lean) make the residual assumptions of the nonvanishing assertions explicit.
+
 - [Status and remaining work](docs/Status.md)
+- [All 38 manuscript statements and their coverage](docs/Claims.md)
+- [External inputs and bibliography](docs/External.md)
+- [Selected hypotheses and axiom checks](verification/inspection.log)
 - [Modules](QuadraticTwists/) and [theorem index with source lines](Theorems.tsv)
 - [Elaborated statements and hypotheses](verification/statements.txt)
 - [Proof dependencies](verification/dependencies.tsv) and [axiom audit](verification/audit.txt)
@@ -17,10 +22,12 @@ Run from this directory with Elan, Git, Bash and Python 3. The manifest pins Lea
 ```bash
 lake exe cache get $(grep -h '^import Mathlib\.' QuadraticTwists/*.lean | awk '{print $2}' | sort -u)
 bash check.sh
+lake env lean Inspect.lean
+sha256sum -c SHA256SUMS
 ```
 
 The first command needs network access on a fresh installation. The check builds the modules, verifies the index, reads all project theorems from Lean's environment, and runs Lean's transitive axiom collector over them. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. A theorem with explicit hypotheses can pass this check even when no proof has been supplied for its hypotheses.
 
 For individual `#print axioms` reports use `bash check.sh --individual`. To add modules, run `python3 tools/index.py` followed by `bash check.sh --record`. The graph traces proof and type constants, including private intermediates. It records project dependencies only.
 
-The [initial distribution](distribution/) and [original coverage guide](docs/Initial.md) preserve the earlier 152-theorem version. Build the current source from this directory.
+The [initial distribution](distribution/) and [original coverage guide](docs/Initial.md) preserve the earlier 152-theorem version. The historical files predate a [correction to the functional equation at Gamma poles](docs/proofs/FirstMoment.md#correction-to-the-older-interface). Build the current source from this directory. The [build log](verification/build.log) records a clean build of the project with cached dependencies. The [version record](verification/versions.txt) identifies the toolchain and the Chicago verification time.

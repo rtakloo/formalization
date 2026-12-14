@@ -33,14 +33,26 @@ theorem completed_zero (J : Instance) (i : Fin J.F.d) :
     exact_mod_cast Nat.factorial_ne_zero m
   simp [completed,Continued.central,h]
 
+/-- The central strip suffices here. At poles of Gamma, a pointwise
+product with the totalized Gamma function need not give the analytic
+continuation. Both Gamma arguments have positive real part in this strip. -/
 def FE (J : Instance) : Prop :=
-  ∀ i s, J.completed i s = sign J.F J.D * J.completed i (-s)
+  ∀ i (s : ℂ), |s.re| < (J.F.halfWeight : ℝ) →
+    J.completed i s = sign J.F J.D * J.completed i (-s)
+
+theorem strip_of_completion (J : Instance) (Λ : Fin J.F.d → ℂ → ℂ)
+    (right : ∀ i (s : ℂ), 0 < (J.F.halfWeight:ℝ) + s.re → Λ i s = J.completed i s)
+    (symm : ∀ i s, Λ i s = sign J.F J.D * Λ i (-s)) : J.FE := by
+  intro i s hs
+  obtain ⟨hl,hu⟩ := abs_lt.mp hs
+  rw [← right i s (by linarith),← right i (-s) (by rw [Complex.neg_re]; linarith)]
+  exact symm i s
 
 theorem vanishes (J : Instance) (fe : J.FE) (neg : sign J.F J.D = -1)
     (i : Fin J.F.d) : J.X.central i = 0 := by
   apply J.X.forced_zero neg _ i
   intro j
-  simpa only [neg_zero,J.completed_zero] using fe j 0
+  simpa only [neg_zero,J.completed_zero] using fe j 0 (by simpa using J.F.weight_pos)
 
 def SimpleZero (J : Instance) (i : Fin J.F.d) : Prop :=
   J.X.central i = 0 ∧ deriv (J.X.L i) (J.F.halfWeight : ℂ) ≠ 0

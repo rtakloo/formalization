@@ -1,0 +1,113 @@
+key	reference	section	tex_lines	printed_locator
+Deligne	5	1	103	Th\'eor\`eme~8.2
+Lau	25	1	106	(1.1)
+KZ	20	1	111	Theorem~1
+Serre	41	1	155	Th\'eor\`eme~3
+KZ	20	1	194	pp.~176--177
+Su	43	1	200	pp.~2--3 and Corollary~11.3
+Su	43	1	205	p.~3
+BF	1	1	312	Theorems~1.1 and~8.7
+BF	1	1	314	Lemma~8.5
+WYZ	50	1	315	Corollary~B, (1.5)
+LT	24	1	324	Corollary~3(i)
+Yang	52	1	331	Corollary~1.2
+Jaa	15	1	336	Proposition~2.1 and (10.1)
+KLNNX	18	1	344	Theorem~1.2
+RTB	45	1	347	Theorem~1.1, (2)--(3), and Corollary~1.2
+KMV4	22	1	357	discussion following Theorem~1.5
+IS	14	1	358	
+KMV4	22	1	361	Theorem~1.5 and \S7
+MVK	31	1	362	Theorem~1.1
+Hough	13	1	367-368	"Corollary~1.1 and
+Theorem~1.5"
+RS1	37	1	372	Theorem~2
+RS2	38	1	373	Theorem~1
+LS	27	1	374	Theorem~2
+BELP	4	1	376-377	"Theorem~1.4 and
+Corollary~1.5"
+LT	24	2	503	Theorem~2
+Xiao	51	3	541	Theorem~1.3 and \S2
+GX	10	3	542	\S1
+Li	28	3	542	\S5, (5-6)--(5-7)
+BF	1	4	692	
+BF	1	4	693	before Theorem~4.2
+Fro	7	4	695	Conjecture~1.2 and Theorem~1.3
+BF	1	4	722	Lemma~6.1, (6.1)
+WYZ	50	4	733	Proposition~7.7 and Remark~7.8
+BF	1	4	735	Lemma~6.2, (6.2)
+BF	1	4	740	Corollary~5.2, Lemmas~5.4 and~5.8
+Lau	25	5	818	\S1, (1.2)--(1.3)
+Lau	25	5	826	
+DLMF	6	5	846	\S5.11
+Lau	25	5	859	(2.1)
+Lau	25	5	861	\S2, (i)--(ii) after (2.2)
+DLMF	6	5	960	(10.22.43)
+BF	1	10	1730	\S8.1, (8.1)--(8.3)
+IS	14	10	1731	
+KMV	21	10	1732	(8)--(9)
+BF	1	11	2159	(2.12)
+MLW	26	11	2161	before Proposition~6.1
+PZ	36	11	2190	p.~107
+PZ	36	11	2191	p.~110
+MLW	26	11	2225	Proposition 6.1
+ST	44	12	2388	Theorem~1.1
+GT	9	12	2470-2471	"Example~3, (1.3)
+and \S5"
+KZ	20	17	3234	Theorem~1
+TZ	46	20	3682	Theorem~1.2 with $n=1$
+GT	9	20	3925	Example~3, (1.3) and \S5
+LT	24	20	4113	Theorem~2
+Young	53	20	4125	Theorem~1.1, (1.6)
+PY1	34	20	4127	\S13, pp.~37--38
+PY1	34	20	4129	Theorem~1.5, (1.8)
+PY1	34	20	4137	Proposition~2.1
+PY1	34	20	4139	\S1.2
+PY1	34	20	4139	Conjecture~8.2
+PY2	35	20	4142	\S4, Lemma~4.2
+PY1	34	20	4144	Lemma~8.1
+PY1	34	20	4147	\S\S12--13, pp.~34--35, 37
+PY1	34	20	4153	(1.8)
+LR	23	20	4161	Theorem~1 and the discussion for $n=2$, pp.~891--892
+PY1	34	20	4162	\S1.1
+LT	24	20	4168	(1.5)
+GT	9	20	4176	Example~3, (1.3) and \S5
+Sound	42	20	4235	\S2, proof of Theorem~2.1, and \S4
+HL	12	20	4237	discussion of (1.5)
+LiuTh	29	21	4418	Theorems~1.1 and~2.2
+JobTh	17	21	4419	Theorem~2.3.1
+Job	16	21	4421	
+KMV	21	21	4423	Theorem~6.1, (32)
+HBM	11	21	4487	Theorem~0.1 and Corollary~0.2
+BFKMMS	3	21	4489	Theorem~1.13
+KMV	21	21	4508	(32)
+Sch	40	22	4923	\S\S1.1, 3.1--3.2
+Tro	48	22	4942	Th\'eor\`emes~1.1 and~1.3
+WYZ	50	22	4944	Corollary B and Theorems C, E
+KL	19	22	4948	
+BF	1	22	4953	Theorem 1.1
+Bl	2	22	4983	Theorem 1
+Sch	40	23	5023	Theorem 1.2.1, \S2.4 and Theorem 3.2.2
+Mora	32	23	5102	Theorems 1, 28 and 30
+Wal	49	23	5102	\S VIII.1
+WYZ	50	24	5175	\S1.4.4
+WYZ	50	24	5208	\S3.1
+WYZ	50	24	5241	\S2.1, (2.1)
+KL	19	24	5241	(16)
+KL	19	24	5250	\S3.2 and (16)
+KL	19	24	5262	Proposition 4.1 and \S5
+WYZ	50	24	5262	(2.5)--(2.6)
+KL	19	24	5263	Proposition~4.1
+WYZ	50	25	5388	\S9.2
+WYZ	50	26	5469	(2.11)
+WYZ	50	27	5655	\S7
+Xiao	51	27	5660	Theorem 1.3 and \S2
+GX	10	27	5661	\S1
+Li	28	27	5662	\S5, (5-6)--(5-7)
+BF	1	28	6126	\S8.1
+MV	30	29	6361	(2.2)--(2.5), Lemma 2.2.3
+WYZ	50	29	6418	\S11
+GJ	8	29	6449	Theorem~(9.3)
+ThZ	47	29	6450	Lemma~3.2(1)--(2)
+Ram	39	29	6475	Theorem 4.1.2
+TZ	46	29	6482	Theorem 1.2
+PY	33	30	6608	\S8.1, (8.1)--(8.2)
