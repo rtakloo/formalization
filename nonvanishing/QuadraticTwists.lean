@@ -286,6 +286,12 @@ import QuadraticTwists.VerticalLimit
 import QuadraticTwists.VerticalTrace
 import QuadraticTwists.WalkRegroup
 import QuadraticTwists.WalkTrace
+import QuadraticTwists.WickBoundary
+import QuadraticTwists.WickCancel
+import QuadraticTwists.WickConstant
+import QuadraticTwists.WickModel
+import QuadraticTwists.WickScale
+import QuadraticTwists.WickTransfer
 import QuadraticTwists.WickWalk
 import QuadraticTwists.WindowEdge
 import QuadraticTwists.WindowIntegral

@@ -67,4 +67,43 @@ The two twists defining the short sums may coincide. For fixed conductor and fin
 3. [SlopeRows](../../QuadraticTwists/SlopeRows.lean) uses the exact diagonal mass at untouched primes. On a first visit the new row at zero equals $2\alpha_D(p)$. The local bound costs at most $768/\sqrt p$ on this visit and grows by at most $3\sqrt p$ on each later visit.
 4. [SlopeWalk](../../QuadraticTwists/SlopeWalk.lean) includes the short coefficient of absolute value at most $1/\sqrt p$. A new prime costs at most $768/p$, and a previously visited prime costs at most three. At most $d$ distinct primes have been visited. Summing over all ordered choices and dividing by $4H_A^2$ yields the displayed bound since $0\le c_q\le1$.
 
-The resulting theorem `Offset.comparisons_iff` needs only the two square unit comparisons and the mixed unit comparison. Their asymptotics are open. In particular, decay of the offset alone cannot control a term multiplied by $C_q$, which grows with the weight. The next square estimate needs cancellation in the transformed rows at the cutoff boundary.
+The resulting theorem `Offset.comparisons_iff` needs only the two square unit comparisons and the mixed unit comparison. Their asymptotics are open. In particular, decay of the offset alone cannot control a term multiplied by $C_q$, which grows with the weight. The next argument supplies the required cancellation for the $C_q$ term.
+
+## The full constant contribution
+
+[WickConstant](../../QuadraticTwists/WickConstant.lean) proves the following refinement of the offset estimate for §16. Assume fixed twists, $X=K^a$ for fixed $a>0$, growing weight, and a fixed finite prime set $P$ containing the conductor primes of the mollifier and of both short sums. For the two distinct twists in the short sums, use the project's prime estimates and additive Davenport input. With $w_{ij}=\mathbb E[N^i]\mathbb E[N^j]$ and $c_q=\varphi(q)/q$, the results are
+
+$$
+H_A N_{ij}\longrightarrow c_q w_{ij},\qquad
+C_q(N_{ij}-w_{ij}N_{00})\longrightarrow0.
+$$
+
+The second assertion uses $C_q/H_A\to 1/(a\prod_{p\in P}(1-1/p))$. The larger range $a>0$ applies to these arithmetic sums. The harmonic trace error still uses $0<a<1/3$.
+
+**Local cancellation.** Write $x=\alpha_D(p)$, so $px^2=1$, and let $T$ send a row $g(r)$ to $g(r+1)+\mathbf1_{r>0}g(r-1)$. In [WickCancel](../../QuadraticTwists/WickCancel.lean) the operator $R=(p+1)I-pxT$ sends $(r+1)x^r$ to $(p-1)x^r$, and a second application gives $p(p-1)\mathbf1_{r=0}$. The sum of the four transformed block entries is
+
+$$
+\left(1+\frac{1}{p-1}\right)\frac{(R^2g)(0)}{p(p-1)}.
+$$
+
+Since $R$ commutes with $T$, this identity turns the unrestricted sum over both local bits into the Hecke return coefficient for any number of visits.
+
+**Sharp boundary.** [WickBoundary](../../QuadraticTwists/WickBoundary.lean) and [WickModel](../../QuadraticTwists/WickModel.lean) clear the visited prime bits in both cutoff tests. If at most $d$ primes are visited, all at most $Y$, the original index is between the cleared index and $Y^d$ times that index. The actual and comparison blocks have identical totals at the cleared coordinates. The cost of restoring both sharp tests is bounded for each form by the product of its local budgets times
+
+$$
+H_A-H(X/Y^d)\le(d+1)(c_P\log Y+2e),
+$$
+
+where $H$ uses the same divisor cube, $c_P=\prod_{p\in P}(1-1/p)$, and $e$ is the uniform harmonic error on $[1,X]$. This requires $Y\ge1$ and $Y^d\le X$, both eventual for fixed degree.
+
+**Summation.** [WickTransfer](../../QuadraticTwists/WickTransfer.lean) sums over all ordered walks, including repeated primes. With $d=i+j$, $S$ the short prime set and $r_{ij}$ the finite mixed return coefficient, [WickScale](../../QuadraticTwists/WickScale.lean) gives
+
+$$
+|H_A N_{ij}-c_q r_{ij}|\le
+\left[768\left(\sum_{p\in S}\frac1p+d\right)\right]^d
+\frac{2(H_A-H(X/Y^d))}{H_A}.
+$$
+
+The right side tends to zero since $\log Y/\log K=\exp(-(\log\log K)^{1/4})$. The joint return limit then gives the stated Gaussian factor.
+
+**Remaining comparison.** The trace splits as $C_q f(n)-f(n)\log(n)/2$ with $f(n)=4c_q\alpha_D(n)\tau(n)$. The theorem `square_iff_log` proves that the full square stability statement is equivalent to `LogComparison` for the second summand alone. Controlling it requires accounting for a logarithm at a prime that may also occur in the short walk. The signed mixed unit comparison is separate. See the [exact hypotheses and axiom audit](../../verification/wick-constant.log).

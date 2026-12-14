@@ -33,7 +33,7 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 ## From the fixed pair to Theorem 1.2
 
-[ShortGaussian](proofs/ShortGaussian.md) proves the joint moments for the paper’s short sums before mollifier insertion. [LinearWick](proofs/LinearGaussian.md) proves the polynomial case for $F=V_i$. [QuadraticWick](proofs/QuadraticWick.md) removes the trace errors for both quadratic products. SlopeDecay proves the logarithmic offset estimate in every fixed degree when the local set contains the conductor primes. The unit-index square comparison would give SquareTests and the signed linear windows. Mixed windows require both square comparisons and the mixed comparison.
+[ShortGaussian](proofs/ShortGaussian.md) proves the joint moments for the paper’s short sums before mollifier insertion. [LinearWick](proofs/LinearGaussian.md) proves the polynomial case for $F=V_i$. [QuadraticWick](proofs/QuadraticWick.md) removes the trace errors for both quadratic products. SlopeDecay proves the logarithmic offset estimate in every fixed degree when the local set contains the conductor primes. WickConstant proves the comparison for the full $C_q$ contribution. The remaining square step is LogComparison for the trace weighted by $\log(n)/2$. This would give SquareTests and the signed linear windows. Mixed windows require both square comparisons and the mixed comparison.
 
 [Joint.theorem_1_1](../QuadraticTwists/SemiPowers.lean) displays the external inputs. The harmonic estimates at the required length are proved. See the [inspection log](../verification/fixed-pair.log) for the precise quantifiers.
 

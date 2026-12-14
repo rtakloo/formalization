@@ -242,3 +242,16 @@ check(offset + "comparisons_iff", offset_route + [
     offset + "decay", offset + "stable_iff", quad + "stable_iff_unit",
     quad + "mixed_stable_iff_unit",
 ])
+
+sharp_boundary = [offset + name for name in (
+    "residual_initial", "residual_comm", "total_changed", "model_total", "model_abs",
+    "clear_apply", "compressed", "freeze_form", "indices", "frozen_band", "freeze_error",
+    "compare_form", "hit_return", "insert_vacuum", "error_step", "return_estimate",
+    "band_bound", "scaled_bound", "scaled_error",
+)] + [linear_gauss + "error_decay", linear_gauss + "normalizer_control"]
+check(offset + "scaled_limit", sharp_boundary + [prime_moment + "wick_limit"])
+check(offset + "square_iff_log", sharp_boundary + [
+    offset + "scaled_limit", offset + "constant_comparison", offset + "offset_ratio",
+    offset + "scalar_split", offset + "stable_iff", sieve + "constant_limit",
+    sieve + "normalizers", prime_moment + "wick_limit",
+])
