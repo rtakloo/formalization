@@ -33,7 +33,13 @@ but §20.3 needs only *a fixed power* of 1 + B.
 
 ## Remaining for (20.4)
 
-1. The local entries F(p,1), F(p,p) and the factorization
+1. *(Algebra checked symbolically, not yet in Lean.)* `tools/listcross_local.py` verifies with
+   sympy that the stated change of variables yields F(p,1) = (1−b)/(p−1) and
+   F(p,p) = ((p−2)b+1)/(p−1)². It also writes 𝒢_p − 1 as num/(p³(p−1)²(1−bx/p)(1−by/p)), where
+   num is a 57-term polynomial of degree 3 in p with total absolute coefficient 66. Hence
+   |𝒢_p − 1| ≤ 264/(p−1)² for |x|, |y|, |b| ≤ 1. Planned Lean route: generate the monomial
+   list from the script, prove the identity by `field_simp; ring`, and bound term by term. For
+   the Lipschitz bound use |p^{−s} − 1| ≤ |s| log p on Re s ≥ 0. Remaining items: the local entries and the factorization
    ∑F(d,e)d^{−s}e^{−v} = ζ(1+s)ζ(1+v)L(1+s+v)/(L(1+s)L(1+v))·𝒢(s,v). Then 𝒢_p = 1 + O(p^{−2})
    with derivative O(log p/p²) off P and the conductor primes, 𝒢/𝒢(0,0) ≪ (1+B)^C on the
    quadrant (via the bounds above), and 𝒢/𝒢(0,0) → 1 on |s|+|v| ≤ U^{−1/2}. This needs the §8
