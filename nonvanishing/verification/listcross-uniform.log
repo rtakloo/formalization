@@ -1,0 +1,61 @@
+listcross : ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+  QuadraticTwists.DoublePoisson.Formula →
+    QuadraticTwists.Arithmetic.FirstMoment.External →
+      QuadraticTwists.Arithmetic.SecondStart.Hecke →
+        QuadraticTwists.Active.Fourier →
+          QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+            QuadraticTwists.Arithmetic.Sieve.OrderedAtOne →
+              ∀ {C : ℝ},
+                QuadraticTwists.Exceptions.Ratio.Hadamard C →
+                  ∀ {δ M a : ℝ},
+                    0 ≤ δ →
+                      0 < M →
+                        0 < a →
+                          a < (1 - 2 * δ) / 4 →
+                            ∀ {h : ℝ → ℝ},
+                              ContDiff ℝ (↑⊤) h →
+                                HasCompactSupport h →
+                                  (∀ (u : ℝ), 1 ≤ u → h u = 0) →
+                                    ∀ (S : Finset ℕ),
+                                      (∀ r ∈ S, QuadraticTwists.Arithmetic.Sieve.LocalIndex P r) →
+                                        ∀ (c : ℕ → ℝ) {ε : ℝ},
+                                          0 < ε →
+                                            ∃ N,
+                                              ∀ (R : QuadraticTwists.Arithmetic.Pair) (t : ℝ),
+                                                ↑N ≤ t →
+                                                  t ≤
+                                                      QuadraticTwists.Arithmetic.Sieve.K
+                                                        (QuadraticTwists.Arithmetic.TraceError.left R) →
+                                                    ↑R.D₁.q ≤
+                                                        M *
+                                                          QuadraticTwists.Arithmetic.Sieve.K
+                                                              (QuadraticTwists.Arithmetic.TraceError.left R) ^
+                                                            δ →
+                                                      ↑R.D₂.q ≤
+                                                          M *
+                                                            QuadraticTwists.Arithmetic.Sieve.K
+                                                                (QuadraticTwists.Arithmetic.TraceError.left R) ^
+                                                              δ →
+                                                        (∀ (s : ℂ),
+                                                            ‖s - 1‖ ≤
+                                                                QuadraticTwists.Exceptions.radius a
+                                                                  (QuadraticTwists.Arithmetic.Sieve.K
+                                                                    (QuadraticTwists.Arithmetic.TraceError.left R))
+                                                                  t →
+                                                              DirichletCharacter.LFunction
+                                                                  (QuadraticTwists.Arithmetic.Sieve.analyticPair R P
+                                                                        hp).ψ.primitiveCharacter
+                                                                  s ≠
+                                                                0) →
+                                                          |(QuadraticTwists.Arithmetic.TraceError.mean R.F fun i =>
+                                                                  (∑ r ∈ S,
+                                                                      c r *
+                                                                        QuadraticTwists.Arithmetic.Sieve.eigen R.F i
+                                                                          r) *
+                                                                    value R P a h i) -
+                                                                (if 1 ∈ S then c 1 else 0) *
+                                                                  (∫ (y : ℝ) in Set.Ioc 0 1, h y) ^ 2| <
+                                                            ε
+'QuadraticTwists.Arithmetic.Sieve.CrossPad.listcross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.CrossPad.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.CrossPad.polynomial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # The mixed mollified moment (§20.3, equation (20.4)): inputs
 
-Manuscript TeX 3746–3830. **Status: in progress.** Equation (20.4) itself is not yet formalized. Manuscript text checked against the TeX file with SHA-256 0df8d62c… on 14 December 2026, 20:14 CST.
+Manuscript TeX 3746–3830. **Status on 15 December.** CrossPad.listcross proves the uniform harmonic estimate in the local Hecke basis. The earlier stages below record the development. The final endpoint and its premises are described at the end. Manuscript text checked against the TeX file with SHA-256 0df8d62c… on 14 December 2026, 20:14 CST.
 The conductor estimates are unconditional. The moving-pair limit uses Ratio.Hadamard.
 
 ## Conductor prime sums (`QuadraticTwists/ConductorPrimes.lean`)
@@ -253,3 +253,27 @@ one-sided ramified prime only the selected character needs its square
 identity. The full signed block can therefore be used on supported pairs
 before applying the tensor congruence. CrossPad.common proves the transformed
 finite diagonal without requiring the two excluded sets to coincide.
+
+
+### Uniform mixed moment (20.4)
+
+CrossPad.listcross in ListCrossUniform.lean uses a single threshold N for all
+admissible pairs with N ≤ t ≤ K, both q ≤ M K^δ, and zero exclusion for
+the primitive character on the closed disk of radius √(log t)/(a log K).
+Here 0 ≤ δ and 0 < a < (1−2δ)/4. A polynomial is supplied as a fixed
+finite sum of Hecke modes with indices supported on P. Its local mean
+is the coefficient at 1, taken to be zero when absent. The profile is
+any smooth compactly supported real function vanishing on [1,∞).
+The spectral mean is the harmonic one in TraceError.mean. The counting
+measure and sharp cutoff are separate steps.
+
+CrossIndices proves the squarefree indexing in both directions. CrossEntry
+compares the unramified, one-sided and forbidden Euler entries, and proves
+vanishing off the allowed supports. CrossSeriesEq.diagonal uses those facts
+to replace the full double series with the finite paired expression.
+CrossMoment restores the local factors, applies the remainder estimate,
+removes the profile size restriction by scaling and sums the Hecke modes.
+ListCrossUniform selects a violating sequence to prove simultaneous uniformity.
+The explicit inputs are DoublePoisson.Formula, FirstMoment.External,
+SecondStart.Hecke, Active.Fourier, PrimeEstimates, OrderedAtOne and
+Ratio.Hadamard. No mixed-moment estimate is supplied as a premise.

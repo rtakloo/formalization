@@ -441,6 +441,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.coeff_formula
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.alpha_zero
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.char_value
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.local_match
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.coeff_support
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.tensor_eq
 #print axioms QuadraticTwists.Arithmetic.Sieve.product_weighted
 #print axioms QuadraticTwists.Arithmetic.Sieve.profile_error_bound
 #print axioms QuadraticTwists.Arithmetic.Sieve.profile_error_limit
@@ -455,6 +461,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_growth
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_growth
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.sq_ix
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.selected
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.pad_iff
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.ix_exists
 #print axioms QuadraticTwists.Exceptions.PairEuler.pole_quotient
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
@@ -466,6 +476,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Sieve.cross_mass
 #print axioms QuadraticTwists.Arithmetic.Sieve.twist_nonprincipal
 #print axioms QuadraticTwists.Arithmetic.Sieve.twist_main_limit
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.main_eq
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.scale
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.diagonal_limit
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.mode_limit
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.unrestricted
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.polynomial_limit
 #print axioms QuadraticTwists.MixedSeries.uniform_shift
 #print axioms QuadraticTwists.MixedSeries.uniform_u
 #print axioms QuadraticTwists.MixedSeries.uniform_v
@@ -498,6 +514,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.main_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.leading_converges
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.main_error
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.log_support
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.smooth_box
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.diagonal
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.factors
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.entry_swap
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.entry_one
@@ -1466,6 +1485,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
 #print axioms QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
 #print axioms QuadraticTwists.Exceptions.PairEuler.listcross_open
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.listcross
 #print axioms QuadraticTwists.Lists.pointwise
 #print axioms QuadraticTwists.Lists.Row.finite_bound
 #print axioms QuadraticTwists.Lists.few_eventually

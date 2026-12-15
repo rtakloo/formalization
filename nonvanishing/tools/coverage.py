@@ -549,3 +549,9 @@ check("Arithmetic.Sieve.CrossPad.common", ["Arithmetic.Sieve.cross_transform",
     "Arithmetic.Sieve.CrossPad.expansion"])
 check("Arithmetic.Sieve.ordered_eq", ["Arithmetic.MixedCharacter.converges",
     "Arithmetic.Sieve.analytic_value", "Arithmetic.Sieve.twist_nonprincipal"])
+check("Arithmetic.Sieve.CrossPad.listcross", ["Arithmetic.Sieve.CrossPad.polynomial_limit",
+    "Arithmetic.Sieve.CrossPad.diagonal", "Arithmetic.Sieve.CrossPad.coeff_support",
+    "Arithmetic.Sieve.CrossPad.tensor_eq", "Arithmetic.Sieve.CrossPad.common",
+    "Arithmetic.Sieve.CrossPad.local_match", "Arithmetic.Sieve.ordered_eq",
+    "Arithmetic.Sieve.CrossTransport.local_remainder", "Arithmetic.Sieve.twist_main_limit",
+    "Exceptions.PairEuler.MovingPair.weighted_limit","Arithmetic.ProductTail.mixed_trace"])

@@ -441,6 +441,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.coeff_formula
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.alpha_zero
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.char_value
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.local_match
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.coeff_support
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.tensor_eq
 #check @QuadraticTwists.Arithmetic.Sieve.product_weighted
 #check @QuadraticTwists.Arithmetic.Sieve.profile_error_bound
 #check @QuadraticTwists.Arithmetic.Sieve.profile_error_limit
@@ -455,6 +461,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_growth
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_growth
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.sq_ix
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.selected
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.pad_iff
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.ix_exists
 #check @QuadraticTwists.Exceptions.PairEuler.pole_quotient
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
@@ -466,6 +476,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Sieve.cross_mass
 #check @QuadraticTwists.Arithmetic.Sieve.twist_nonprincipal
 #check @QuadraticTwists.Arithmetic.Sieve.twist_main_limit
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.main_eq
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.scale
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.diagonal_limit
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.mode_limit
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.unrestricted
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.polynomial_limit
 #check @QuadraticTwists.MixedSeries.uniform_shift
 #check @QuadraticTwists.MixedSeries.uniform_u
 #check @QuadraticTwists.MixedSeries.uniform_v
@@ -498,6 +514,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.main_bound
 #check @QuadraticTwists.Arithmetic.Joint.Cross.leading_converges
 #check @QuadraticTwists.Arithmetic.Joint.Cross.main_error
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.log_support
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.smooth_box
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.diagonal
 #check @QuadraticTwists.Arithmetic.Joint.Cross.factors
 #check @QuadraticTwists.Arithmetic.Joint.Cross.entry_swap
 #check @QuadraticTwists.Arithmetic.Joint.Cross.entry_one
@@ -1466,6 +1485,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
 #check @QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
 #check @QuadraticTwists.Exceptions.PairEuler.listcross_open
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.listcross
 #check @QuadraticTwists.Lists.pointwise
 #check @QuadraticTwists.Lists.Row.finite_bound
 #check @QuadraticTwists.Lists.few_eventually
