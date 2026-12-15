@@ -6300,6 +6300,34 @@ QuadraticTwists.Exceptions.Ratio.logDeriv_shift : ∀ (f : ℂ → ℂ),
                               (Real.exp ((16 / u * (1 / u + 2 * C + Real.log K / 2) + C) * ‖z‖ * ‖w‖) - 1) *
                                   (1 + 2 * (4 * Real.log K * ‖z‖ * ‖w‖)) +
                                 2 * (4 * Real.log K * ‖z‖ * ‖w‖)
+@QuadraticTwists.Exceptions.Ratio.ratio_all : ∀ {C : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    ∀ {θ : ℝ},
+      0 < θ →
+        ∀ {K t : ℕ → ℝ},
+          Filter.Tendsto K Filter.atTop Filter.atTop →
+            Filter.Tendsto t Filter.atTop Filter.atTop →
+              (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+                ∀ (M : ℝ) {ε : ℝ},
+                  0 < ε →
+                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                      ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N),
+                        χ ≠ 1 →
+                          ↑N ≤ K k →
+                            (∀ (s : ℂ),
+                                ‖s - 1‖ ≤ QuadraticTwists.Exceptions.radius θ (K k) (t k) →
+                                  DirichletCharacter.LFunction χ.primitiveCharacter s ≠ 0) →
+                              ∀ (z w : ℂ),
+                                0 ≤ z.re →
+                                  0 ≤ w.re →
+                                    ‖z‖ ≤ M →
+                                      ‖w‖ ≤ M →
+                                        ‖DirichletCharacter.LFunction χ 1 *
+                                                  DirichletCharacter.LFunction χ (1 + (z + w) / ↑(θ * Real.log (K k))) /
+                                                (DirichletCharacter.LFunction χ (1 + z / ↑(θ * Real.log (K k))) *
+                                                  DirichletCharacter.LFunction χ (1 + w / ↑(θ * Real.log (K k)))) -
+                                              1‖ ≤
+                                          ε
 @QuadraticTwists.Exceptions.Ratio.ratio_uniform : ∀ {C : ℝ},
   QuadraticTwists.Exceptions.Ratio.Hadamard C →
     ∀ {θ : ℝ},
@@ -20862,6 +20890,84 @@ QuadraticTwists.RankTail.simple_zeros : ∀ (L : QuadraticTwists.Rank.Legendre),
                   ((QuadraticTwists.Arithmetic.Instance.family X μ).mass
                     (QuadraticTwists.Arithmetic.Instance.simpleEvent X μ))
                   Filter.atTop
+QuadraticTwists.Exceptions.Ratio.pblock_recip : ∀ (k : ℕ),
+  1 ≤ k → ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, 1 / ↑p ≤ 4 / ↑k
+@QuadraticTwists.Exceptions.Ratio.min_le_log_diff : ∀ {a : ℝ},
+  0 ≤ a → ∀ (k : ℕ), min (1 / (↑k + 1)) a ≤ 2 * (Real.log (1 + a * (↑k + 1)) - Real.log (1 + a * ↑k))
+@QuadraticTwists.Exceptions.Ratio.weighted_sum : ∀ {a lam : ℝ},
+  0 ≤ a →
+    0 < lam →
+      ∀ (n : ℕ),
+        ∑ k ∈ Finset.range n, min (1 / (↑k + 1)) a * Real.exp (-lam * (↑k + 1)) ≤ 2 * Real.log (1 + a / lam) + 1
+QuadraticTwists.Exceptions.Ratio.wterm_nonneg : ∀ (δ τ : ℝ) (n : ℕ), 0 ≤ QuadraticTwists.Exceptions.Ratio.wterm δ τ n
+@QuadraticTwists.Exceptions.Ratio.wterm_block : ∀ {δ τ : ℝ},
+  0 < δ →
+    ∀ {k n : ℕ},
+      n ∈ QuadraticTwists.Exceptions.Ratio.pblock (k + 1) →
+        QuadraticTwists.Exceptions.Ratio.wterm δ τ n ≤
+          1 / ↑n * (2 * min 1 (|τ| * Real.log 2 * (↑k + 1)) * Real.exp (-(δ * Real.log 2) * (↑k + 1)))
+@QuadraticTwists.Exceptions.Ratio.pblock_sum : ∀ {δ τ : ℝ},
+  0 < δ →
+    ∀ (k : ℕ),
+      ∑ n ∈ QuadraticTwists.Exceptions.Ratio.pblock (k + 1), QuadraticTwists.Exceptions.Ratio.wterm δ τ n ≤
+        8 * (min (1 / (↑k + 1)) (|τ| * Real.log 2) * Real.exp (-(δ * Real.log 2) * (↑k + 1)))
+@QuadraticTwists.Exceptions.Ratio.prime_sum : ∀ {δ τ : ℝ},
+  0 < δ →
+    ∀ (s : Finset ℕ),
+      (∀ n ∈ s, Nat.Prime n) →
+        ∑ n ∈ s, QuadraticTwists.Exceptions.Ratio.wterm δ τ n ≤ 8 * (2 * Real.log (1 + |τ| / δ) + 1)
+@QuadraticTwists.Exceptions.Ratio.log_one_sub_diff : ∀ {x y : ℂ},
+  ‖x‖ ≤ 1 / 2 → ‖y‖ ≤ 1 / 2 → ‖Complex.log (1 - x) - Complex.log (1 - y)‖ ≤ 2 * ‖x - y‖
+QuadraticTwists.Exceptions.Ratio.exp_I_sub_one : ∀ (θ : ℝ), ‖Complex.exp (↑θ * Complex.I) - 1‖ ≤ |θ|
+@QuadraticTwists.Exceptions.Ratio.cpow_diff : ∀ {p : ℕ},
+  2 ≤ p →
+    ∀ (δ τ : ℝ), ‖↑p ^ (-(↑(1 + δ) + ↑τ * Complex.I)) - ↑p ^ (-↑(1 + δ))‖ ≤ QuadraticTwists.Exceptions.Ratio.wterm δ τ p
+@QuadraticTwists.Exceptions.Ratio.summable_elog : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ},
+  1 < s.re → Summable fun p => Complex.log (1 - χ ↑↑p * ↑↑p ^ (-s))
+@QuadraticTwists.Exceptions.Ratio.LFunction_eq_exp : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ},
+  1 < s.re → DirichletCharacter.LFunction χ s = Complex.exp (QuadraticTwists.Exceptions.Ratio.elog χ s)
+@QuadraticTwists.Exceptions.Ratio.small_term : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) (p : Nat.Primes) {s : ℂ},
+  1 ≤ s.re → ‖χ ↑↑p * ↑↑p ^ (-s)‖ ≤ 1 / 2
+@QuadraticTwists.Exceptions.Ratio.elog_diff : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) {δ τ : ℝ},
+  0 < δ →
+    ‖QuadraticTwists.Exceptions.Ratio.elog χ (↑(1 + δ) + ↑τ * Complex.I) -
+          QuadraticTwists.Exceptions.Ratio.elog χ ↑(1 + δ)‖ ≤
+      16 * (2 * Real.log (1 + |τ| / δ) + 1)
+@QuadraticTwists.Exceptions.Ratio.euler_compare : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) {δ τ : ℝ},
+  0 < δ →
+    ‖DirichletCharacter.LFunction χ (↑(1 + δ) + ↑τ * Complex.I)‖ ≤
+        ‖DirichletCharacter.LFunction χ ↑(1 + δ)‖ * Real.exp (16 * (2 * Real.log (1 + |τ| / δ) + 1)) ∧
+      ‖DirichletCharacter.LFunction χ ↑(1 + δ)‖ ≤
+          ‖DirichletCharacter.LFunction χ (↑(1 + δ) + ↑τ * Complex.I)‖ *
+            Real.exp (16 * (2 * Real.log (1 + |τ| / δ) + 1)) ∧
+        DirichletCharacter.LFunction χ ↑(1 + δ) ≠ 0 ∧ DirichletCharacter.LFunction χ (↑(1 + δ) + ↑τ * Complex.I) ≠ 0
+QuadraticTwists.Exceptions.Ratio.exp_bound : ∀ (x : ℝ),
+  0 ≤ x → Real.exp (16 * (2 * Real.log (1 + x) + 1)) = Real.exp 16 * (1 + x) ^ 32
+@QuadraticTwists.Exceptions.Ratio.shift_point : ∀ {U x : ℝ},
+  0 < U → ∀ {z : ℂ}, z.re = x → 1 + z / ↑U = ↑(1 + x / U) + ↑(z.im / U) * Complex.I
+@QuadraticTwists.Exceptions.Ratio.ratio_majorant : ∀ {C : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    ∀ {θ : ℝ},
+      0 < θ →
+        ∀ {K t : ℕ → ℝ},
+          Filter.Tendsto K Filter.atTop Filter.atTop →
+            Filter.Tendsto t Filter.atTop Filter.atTop →
+              (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+                ∀ᶠ (k : ℕ) in Filter.atTop,
+                  ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N),
+                    χ ≠ 1 →
+                      ↑N ≤ K k →
+                        (∀ (s : ℂ),
+                            ‖s - 1‖ ≤ QuadraticTwists.Exceptions.radius θ (K k) (t k) →
+                              DirichletCharacter.LFunction χ.primitiveCharacter s ≠ 0) →
+                          ∀ (z w : ℂ),
+                            z.re = 1 →
+                              w.re = 1 →
+                                ‖DirichletCharacter.LFunction χ 1 *
+                                        DirichletCharacter.LFunction χ (1 + (z + w) / ↑(θ * Real.log (K k))) /
+                                      (DirichletCharacter.LFunction χ (1 + z / ↑(θ * Real.log (K k))) *
+                                        DirichletCharacter.LFunction χ (1 + w / ↑(θ * Real.log (K k))))‖ ≤
+                                  2 * Real.exp 48 * (1 + ‖z‖ + ‖w‖) ^ 96
 @QuadraticTwists.Arithmetic.Reduction.Stationary.toExpansionAt : ∀ {η : ℝ},
   QuadraticTwists.Arithmetic.Reduction.Stationary η → QuadraticTwists.Arithmetic.Reduction.ExpansionAt η
 QuadraticTwists.Arithmetic.Reduction.amp : ∀ (J : QuadraticTwists.Arithmetic.Instance),

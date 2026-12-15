@@ -315,6 +315,7 @@ import QuadraticTwists.RadialDecay
 import QuadraticTwists.RadialDirect
 import QuadraticTwists.Rank
 import QuadraticTwists.RankTail
+import QuadraticTwists.RatioMajorant
 import QuadraticTwists.Reduction
 import QuadraticTwists.Residuals
 import QuadraticTwists.Resonance

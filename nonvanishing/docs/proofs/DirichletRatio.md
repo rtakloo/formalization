@@ -52,8 +52,39 @@ with digamma term bounded by C, the comparison with −ζ'/ζ, and the different
 formula with trigamma term bounded by C. Constructing an instance from Mathlib is open. That is
 general analytic number theory, not a deduction of the paper.
 
-## Remaining for §20.2
+## Uniformity over pairs (added 14 December 2026, review branch)
 
-The whole-line polynomial majorant (20.3) (`ratiosize`) is **open**. It needs the Euler-product
-logarithm (`DirichletCharacter.LSeries_eulerProduct_exp_log`) and Mertens-type prime sums
-(`Sieve.PrimeEstimates`).
+`ratio_all` proves the same limit uniformly at each stage. Eventually in k, the bound holds for
+**every** nontrivial character of level N ≤ K_k whose primitive character is zero-free on
+|s−1| ≤ R/U, and for all z, w as above. This is the paper's "uniformly" over nonexceptional
+pairs. `ratio_uniform` is now its one-line corollary.
+
+## The whole-line majorant (20.3)
+
+Module `QuadraticTwists/RatioMajorant.lean`. Manuscript TeX 3724–3745.
+
+`ratio_majorant`: eventually in k, for every nontrivial χ of level N ≤ K_k that is
+nonexceptional, and all z, w with Re z = Re w = 1,
+
+    |L(1,χ)L(1+(z+w)/U,χ) / (L(1+z/U,χ)L(1+w/U,χ))| ≤ 2e^{48}(1+|z|+|w|)^{96}.
+
+The paper states ≪_θ (1+|z|+|w|)^C with an absolute C. Here both the constant and the
+exponent are absolute.
+
+Proof, following the manuscript's structure:
+1. `LFunction_eq_exp`: on Re s > 1, L(s,χ) = exp(∑_p −log(1−χ(p)p^{−s})) (Mathlib's
+   `LSeries_eulerProduct_exp_log` and `LFunction_eq_LSeries`).
+2. `elog_diff`: at σ+iτ and σ = 1+δ the Euler logarithms differ by at most
+   2∑_p p^{−1−δ}min(2,|τ| log p). This uses |log(1−x)−log(1−y)| ≤ 2|x−y| for |x|,|y| ≤ ½ and
+   |p^{−iτ}−1| ≤ min(2,|τ| log p).
+3. `prime_sum`: ∑_p p^{−1−δ}min(2,|τ| log p) ≤ 8(2 log(1+|τ|/δ)+1). **Deviation of method:**
+   the paper splits log p at U/(1+|v|) and U and uses Mertens' estimates. Here primes are grouped
+   in dyadic blocks [2^k, 2^{k+1}), where ∑ 1/p ≤ 4/k by Mathlib's `primorial_le_4_pow`
+   (`pblock_recip`). The weighted harmonic sum ∑ min(1/k,a)e^{−λk} ≤ 2 log(1+a/λ)+1
+   (`weighted_sum`) is telescoped. No Mertens premise is used.
+4. `euler_compare` turns this into two-sided comparisons of |L|. With δ = b/U and τ = v/U,
+   |τ|/δ = |v|/b. `ratio_majorant` writes R(z,w) as R(1,1) times three comparison factors,
+   and bounds |R(1,1)| ≤ 2 by `ratio_all` at z = w = 1.
+
+Step 4 is the only place the majorant uses the `Hadamard` input. Steps 1–3 are unconditional
+and hold for every Dirichlet character.

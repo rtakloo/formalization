@@ -457,3 +457,10 @@ check("Exceptions.Ratio.ratio_uniform", ["Exceptions.Ratio." + name for name in 
     "sum_log_primeFactors", "lfac2_bound", "changeLevel_primitive", "primitive_ne_one",
 )] + ["Exceptions.zero_distance", "Exceptions.mixed_difference", "Exceptions.ratio",
       "Exceptions.radius_bounds", "Exceptions.radius_limit", "Exceptions.R_limit"])
+check("Exceptions.Ratio.ratio_all", ["Exceptions.Ratio." + name for name in (
+    "ratio_bound", "primitive_second", "ratio_gronwall", "eprod_logData", "factor_eq",
+)] + ["Exceptions.radius_limit", "Exceptions.R_limit"])
+check("Exceptions.Ratio.ratio_majorant", ["Exceptions.Ratio." + name for name in (
+    "ratio_all", "euler_compare", "elog_diff", "prime_sum", "pblock_recip", "weighted_sum",
+    "min_le_log_diff", "log_one_sub_diff", "exp_I_sub_one", "cpow_diff", "LFunction_eq_exp",
+)])

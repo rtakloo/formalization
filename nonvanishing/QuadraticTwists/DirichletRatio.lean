@@ -531,23 +531,24 @@ theorem ratio_bound {C : ℝ} (hH : Hadamard C) {N : ℕ} [NeZero N]
 
 /-! ## Equation (20.2), uniformly on bounded sets -/
 
-/-- Equation (20.2). Along any sequence of nonexceptional characters with
-level at most K, and any list size t → ∞ with t ≤ K, the ratio tends
-to one uniformly for z, w in the closed right half-plane with
-‖z‖, ‖w‖ ≤ M. Here U = θ log K and the zero-free radius is
-`radius θ K t` = √(log t)/U, as in `exceptional_pairs`. -/
-theorem ratio_uniform {C : ℝ} (hH : Hadamard C) {θ : ℝ} (hθ : 0 < θ)
-    {N : ℕ → ℕ} [∀ k, NeZero (N k)] (χ : ∀ k, DirichletCharacter ℂ (N k))
-    (h1 : ∀ k, χ k ≠ 1) {K t : ℕ → ℝ} (hK : Tendsto K atTop atTop)
+/-- Equation (20.2), uniformly over all characters at each stage. For list
+sizes t → ∞ with t ≤ K and K → ∞, eventually in k the ratio is within ε of
+one for **every** nontrivial Dirichlet character χ of level N ≤ K whose
+primitive character has no zero in |s-1| ≤ R/U (the nonexceptional
+condition), and all z, w in the closed right half-plane with
+‖z‖, ‖w‖ ≤ M. Here U = θ log K and `radius θ K t` = √(log t)/U. This is
+the paper's "uniformly" over nonexceptional pairs. -/
+theorem ratio_all {C : ℝ} (hH : Hadamard C) {θ : ℝ} (hθ : 0 < θ)
+    {K t : ℕ → ℝ} (hK : Tendsto K atTop atTop)
     (ht : Tendsto t atTop atTop) (htK : ∀ᶠ k in atTop, t k ≤ K k)
-    (hN : ∀ᶠ k in atTop, (N k : ℝ) ≤ K k)
-    (hfree : ∀ᶠ k in atTop, ∀ s : ℂ, ‖s - 1‖ ≤ radius θ (K k) (t k) →
-      LFunction (χ k).primitiveCharacter s ≠ 0)
     (M : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ k in atTop, ∀ z w : ℂ, 0 ≤ z.re → 0 ≤ w.re → ‖z‖ ≤ M → ‖w‖ ≤ M →
-      ‖LFunction (χ k) 1 * LFunction (χ k) (1 + (z+w)/((θ*Real.log (K k) : ℝ) : ℂ)) /
-        (LFunction (χ k) (1 + z/((θ*Real.log (K k) : ℝ) : ℂ)) *
-          LFunction (χ k) (1 + w/((θ*Real.log (K k) : ℝ) : ℂ))) - 1‖ ≤ ε := by
+    ∀ᶠ k in atTop, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
+      (N : ℝ) ≤ K k →
+      (∀ s : ℂ, ‖s - 1‖ ≤ radius θ (K k) (t k) → LFunction χ.primitiveCharacter s ≠ 0) →
+      ∀ z w : ℂ, 0 ≤ z.re → 0 ≤ w.re → ‖z‖ ≤ M → ‖w‖ ≤ M →
+      ‖LFunction χ 1 * LFunction χ (1 + (z+w)/((θ*Real.log (K k) : ℝ) : ℂ)) /
+        (LFunction χ (1 + z/((θ*Real.log (K k) : ℝ) : ℂ)) *
+          LFunction χ (1 + w/((θ*Real.log (K k) : ℝ) : ℂ))) - 1‖ ≤ ε := by
   have hC := hH.nonneg
   set m := max M 1 with hm
   have hm1 : 1 ≤ m := le_max_right _ _
@@ -597,12 +598,12 @@ theorem ratio_uniform {C : ℝ} (hH : Hadamard C) {θ : ℝ} (hθ : 0 < θ)
       simpa using this.sub_const 1
     simpa using (hx.mul ((he2'.const_mul 2).const_add 1)).add (he2'.const_mul 2)
   have hrad := radius_limit hθ ht htK
-  filter_upwards [hpos, hfree, hN, htK, ht.eventually (eventually_gt_atTop 1),
+  filter_upwards [hpos, htK, ht.eventually (eventually_gt_atTop 1),
     hrad.eventually (ge_mem_nhds (by norm_num : (0:ℝ) < 1)),
     hR.eventually (eventually_ge_atTop (4*m)),
     he2'.eventually (ge_mem_nhds (by norm_num : (0:ℝ) < 1)),
-    hη.eventually (ge_mem_nhds hε)] with k hk hf hn htk ht1 hu1 hR4 he21 hηk
-  intro z w hz hw hzM hwM
+    hη.eventually (ge_mem_nhds hε)] with k hk htk ht1 hu1 hR4 he21 hηk
+  intro N _ χ h1 hn hf z w hz hw hzM hwM
   obtain ⟨hU0, hR0⟩ := hk
   have hu := (radius_bounds hθ ht1 htk).1
   set u := radius θ (K k) (t k) with hudef
@@ -637,7 +638,7 @@ theorem ratio_uniform {C : ℝ} (hH : Hadamard C) {θ : ℝ} (hθ : 0 < θ)
   have hsm : 4*Real.log (K k)*‖z'‖*‖w'‖ ≤ e2 k := by
     simp only [he2, mul_assoc]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hzz hlK) (by norm_num)
-  have hb := ratio_bound hH (χ k) (h1 k) hu hu1 hn hf hz' hw' hzw (hsm.trans he21)
+  have hb := ratio_bound hH χ h1 hu hu1 hn hf hz' hw' hzw (hsm.trans he21)
   rw [show (z+w)/Uc = z' + w' by simp only [z', w']; ring]
   refine hb.trans (hηk.trans' ?_)
   have hD : 0 ≤ (16/u)*(1/u + 2*C + Real.log (K k)/2) + C := by positivity
@@ -652,5 +653,21 @@ theorem ratio_uniform {C : ℝ} (hH : Hadamard C) {θ : ℝ} (hθ : 0 < θ)
   have h2' : 0 ≤ 4*Real.log (K k)*‖z'‖*‖w'‖ := by positivity
   nlinarith [mul_le_mul h1' (show 1 + 2*(4*Real.log (K k)*‖z'‖*‖w'‖) ≤ 1 + 2*e2 k by linarith)
     (by linarith) (by linarith [h0, h1'])]
+
+/-- Equation (20.2) along a sequence of nonexceptional characters. -/
+theorem ratio_uniform {C : ℝ} (hH : Hadamard C) {θ : ℝ} (hθ : 0 < θ)
+    {N : ℕ → ℕ} [∀ k, NeZero (N k)] (χ : ∀ k, DirichletCharacter ℂ (N k))
+    (h1 : ∀ k, χ k ≠ 1) {K t : ℕ → ℝ} (hK : Tendsto K atTop atTop)
+    (ht : Tendsto t atTop atTop) (htK : ∀ᶠ k in atTop, t k ≤ K k)
+    (hN : ∀ᶠ k in atTop, (N k : ℝ) ≤ K k)
+    (hfree : ∀ᶠ k in atTop, ∀ s : ℂ, ‖s - 1‖ ≤ radius θ (K k) (t k) →
+      LFunction (χ k).primitiveCharacter s ≠ 0)
+    (M : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ z w : ℂ, 0 ≤ z.re → 0 ≤ w.re → ‖z‖ ≤ M → ‖w‖ ≤ M →
+      ‖LFunction (χ k) 1 * LFunction (χ k) (1 + (z+w)/((θ*Real.log (K k) : ℝ) : ℂ)) /
+        (LFunction (χ k) (1 + z/((θ*Real.log (K k) : ℝ) : ℂ)) *
+          LFunction (χ k) (1 + w/((θ*Real.log (K k) : ℝ) : ℂ))) - 1‖ ≤ ε := by
+  filter_upwards [ratio_all hH hθ hK ht htK M hε, hfree, hN] with k h hf hn
+  exact h (N k) (χ k) (h1 k) hn hf
 
 end QuadraticTwists.Exceptions.Ratio
