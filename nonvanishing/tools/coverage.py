@@ -492,3 +492,16 @@ check("Exceptions.Ratio.ram_size", ["Exceptions.Ratio." + name for name in (
 check("Exceptions.Ratio.unram_size", ["Exceptions.Ratio." + name for name in (
     "gloc_bound", "prod_near",
 )])
+check("Exceptions.PairEuler.pair_euler", ["Exceptions.PairEuler." + name for name in (
+    "gfun_mul", "gfun_local", "gfun_summable", "code_injective", "code_split", "pairF_mul",
+)])
+check("Exceptions.PairEuler.pair_factorization", ["Exceptions.PairEuler." + name for name in (
+    "pair_euler", "pairF_twist", "pairD_summable", "hasProd_inv", "cpow_shift", "npow_sqf",
+)])
+check("Exceptions.PairEuler.gfac_types", [])
+check("Exceptions.PairEuler.local_entries", [])
+check("Exceptions.PairEuler.local_entry_ram", [])
+check("Exceptions.Laplace.laplace_recip", ["Exceptions.Laplace." + name for name in (
+    "laplace_inversion", "lap_eq_fourier", "lap_integrable_line", "lap_continuous_line",
+)])
+check("Exceptions.Laplace.lap_decay", ["Exceptions.Laplace.lap_eq_fourier"])

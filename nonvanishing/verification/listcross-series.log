@@ -1,0 +1,73 @@
+pair_euler : ∀ (a a' c : ℕ → ℂ),
+  (Summable fun p => ‖a ↑p‖ + ‖a' ↑p‖ + ‖c ↑p‖) →
+    HasProd (fun p => 1 + a ↑p + a' ↑p + c ↑p) (∑' (x : ℕ × ℕ), pairF a a' c x.1 x.2)
+@pairD_summable : ∀ {α α' γ : ℕ → ℂ} {C : ℝ},
+  (∀ (p : ℕ), Nat.Prime p → ‖α p‖ ≤ C / ↑p ∧ ‖α' p‖ ≤ C / ↑p ∧ ‖γ p‖ ≤ C / ↑p) →
+    ∀ {s v : ℂ},
+      0 < s.re →
+        0 < v.re → Summable fun p => ‖α ↑p * ↑↑p ^ (-s)‖ + ‖α' ↑p * ↑↑p ^ (-v)‖ + ‖γ ↑p * (↑↑p ^ (-s) * ↑↑p ^ (-v))‖
+@pair_factorization : ∀ {N : ℕ} [inst : NeZero N] (ψ : DirichletCharacter ℂ N) {α α' γ : ℕ → ℂ} {C : ℝ},
+  (∀ (p : ℕ), Nat.Prime p → ‖α p‖ ≤ C / ↑p ∧ ‖α' p‖ ≤ C / ↑p ∧ ‖γ p‖ ≤ C / ↑p) →
+    ∀ {s v : ℂ},
+      0 < s.re →
+        0 < v.re →
+          ∃ G,
+            HasProd (fun p => gfac (↑p) (α ↑p) (α' ↑p) (γ ↑p) (ψ ↑↑p) (↑↑p ^ (-s)) (↑↑p ^ (-v))) G ∧
+              ∑' (x : ℕ × ℕ), pairF α α' γ x.1 x.2 * ↑x.1 ^ (-s) * ↑x.2 ^ (-v) =
+                riemannZeta (1 + s) * riemannZeta (1 + v) * DirichletCharacter.LFunction ψ (1 + s + v) /
+                    (DirichletCharacter.LFunction ψ (1 + s) * DirichletCharacter.LFunction ψ (1 + v)) *
+                  G
+@local_entries : ∀ {p : ℝ},
+  1 < p →
+    ∀ {χ₁ χ₂ : ℝ},
+      χ₁ = 1 ∨ χ₁ = -1 →
+        χ₂ = 1 ∨ χ₂ = -1 →
+          ∀ (Λ : Polynomial ℝ →ₗ[ℝ] ℝ),
+            Λ 1 = 1 →
+              Λ Polynomial.X = χ₁ / √p + χ₂ / √p →
+                Λ (Polynomial.X ^ 2 - 1) = (χ₁ / √p) ^ 2 + χ₁ / √p * (χ₂ / √p) + (χ₂ / √p) ^ 2 →
+                  let d := fun χ => (2 / (p - 1)) • 1 - (χ * √p / (p - 1)) • Polynomial.X;
+                  Λ (d χ₁) = (1 - χ₁ * χ₂) / (p - 1) ∧
+                    Λ (d χ₂) = (1 - χ₁ * χ₂) / (p - 1) ∧ Λ (d χ₁ * d χ₂) = ((p - 2) * (χ₁ * χ₂) + 1) / (p - 1) ^ 2
+@local_entry_ram : ∀ {p : ℝ},
+  1 < p →
+    ∀ {χ : ℝ},
+      χ = 1 ∨ χ = -1 →
+        ∀ (Λ : Polynomial ℝ →ₗ[ℝ] ℝ),
+          Λ 1 = 1 → Λ Polynomial.X = χ / √p → Λ ((2 / (p - 1)) • 1 - (χ * √p / (p - 1)) • Polynomial.X) = 1 / (p - 1)
+gfac_types : ∀ (qi qj : ℕ) (P : Finset ℕ) {p : ℕ} (b x y : ℂ),
+  (p ∣ qi * qj → b = 0) →
+    let E := entries qi qj P b p;
+    gfac p E.1 E.2.1 E.2.2 b x y =
+      if p ∈ P then QuadraticTwists.Exceptions.Ratio.fD (↑p) b x y
+      else
+        if p ∣ qi ∧ p ∣ qj then QuadraticTwists.Exceptions.Ratio.fC (↑p) x y
+        else
+          if p ∣ qi then QuadraticTwists.Exceptions.Ratio.fB (↑p) x y
+          else
+            if p ∣ qj then QuadraticTwists.Exceptions.Ratio.fB (↑p) y x
+            else QuadraticTwists.Exceptions.Ratio.Gloc (↑p) b x y
+@laplace_inversion : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ (c y : ℝ),
+        ↑(h y) =
+          ↑(1 / (2 * Real.pi)) * ∫ (t : ℝ), lap h (↑c + ↑t * Complex.I) * Complex.exp (-(↑c + ↑t * Complex.I) * ↑y)
+@laplace_recip : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ {c : ℝ},
+        0 < c →
+          ↑(∫ (y : ℝ) in Set.Ioi 0, h y) =
+            ↑(1 / (2 * Real.pi)) * ∫ (t : ℝ), lap h (↑c + ↑t * Complex.I) / (↑c + ↑t * Complex.I)
+@lap_decay : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h → ∀ (c : ℝ) (N : ℕ), ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), ‖lap h (↑c + ↑t * Complex.I)‖ ≤ C / (1 + |t|) ^ N
+'QuadraticTwists.Exceptions.PairEuler.pair_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.pair_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.local_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.local_entry_ram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.gfac_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Laplace.laplace_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Laplace.laplace_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Laplace.lap_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

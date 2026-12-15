@@ -148,6 +148,7 @@ import QuadraticTwists.IntervalTransfer
 import QuadraticTwists.Jets
 import QuadraticTwists.JointCutoff
 import QuadraticTwists.Kernel
+import QuadraticTwists.LaplaceLine
 import QuadraticTwists.LargeDelta
 import QuadraticTwists.LargeValues
 import QuadraticTwists.Lattice
@@ -260,6 +261,8 @@ import QuadraticTwists.OffSeries
 import QuadraticTwists.Original
 import QuadraticTwists.Overlap
 import QuadraticTwists.Pair
+import QuadraticTwists.PairDirichlet
+import QuadraticTwists.PairEuler
 import QuadraticTwists.PairLeakage
 import QuadraticTwists.PairMoments
 import QuadraticTwists.PairReduction

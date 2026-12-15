@@ -1,6 +1,6 @@
 # The mixed mollified moment (§20.3, equation (20.4)): inputs
 
-Manuscript TeX 3746–3830. **Status: in progress.** Equation (20.4) itself is not yet formalized.
+Manuscript TeX 3746–3830. **Status: in progress.** Equation (20.4) itself is not yet formalized. Manuscript text checked against the TeX file with SHA-256 0df8d62c… on 14 December 2026, 20:14 CST.
 The analytic inputs below are proved, unconditionally, with explicit constants.
 
 ## Conductor prime sums (`QuadraticTwists/ConductorPrimes.lean`)
@@ -58,13 +58,52 @@ but §20.3 needs only *a fixed power* of 1 + B.
      i.e. ≪ (1+B)^{256}. `unram_size`: the unramified product is at most exp(1056·ζ(3/2)).
      Together these give the manuscript's 𝒢/𝒢(0,0) ≪ (1+B)^C on the quadrant, for any finite
      set of primes.
-   - **Not yet formalized:** the derivation of F(p,1), F(p,p) from the matrix before inversion
-     (checked by sympy in `tools/listcross_local.py`); the factorization
-     ∑F(d,e)d^{−s}e^{−v} = ζζL/(LL)·𝒢 as an identity of Dirichlet series; the passage from
-     finite to infinite products; and the matching of the three ramified types to the primes of
-     q_i, q_j and P from the §8 definitions.
-2. Laplace inversion on Re z = 1 for compactly supported smooth h, and
-   (2πi)^{−1}∫ ĥ(z)/z dz = ∫_0^∞ h.
+   - **Local entries from §8: proved in Lean** (`QuadraticTwists/PairDirichlet.lean`).
+     `local_entries`: for any ℝ-linear functional Λ on ℝ[t] with Λ(1) = 1, Λ(𝒰₁) = a₁+a₂,
+     Λ(𝒰₂) = a₁²+a₁a₂+a₂² (𝒰₁ = t, 𝒰₂ = t²−1, a_i = χ_i(p)/√p, χ_i(p) = ±1), the choices
+     d_i(t) = (2−χ_i(p)√p t)/(p−1) give Λ(d₁) = Λ(d₂) = (1−e)/(p−1) and
+     Λ(d₁d₂) = ((p−2)e+1)/(p−1)², e = χ₁(p)χ₂(p). These are the moments of ρ_{12,p} stated in §8
+     (TeX 2381–2383, 2446–2447). `local_entry_ram`: with Λ(𝒰₁) = χ(p)/√p (law R_{j,p}, p | q_i),
+     Λ(d_j) = 1/(p−1) (TeX 3781–3783). The matrix computation of `tools/listcross_local.py` is
+     superseded. The step from the Sato–Tate integrals of 𝒰_n to these moments (the divided
+     difference, TeX 2381–2383) is taken as the input normalization of Λ here; it is the
+     functional already used for Proposition 12.1.
+   - **Type matching: proved** (`entries`, `gfac_types`). For conductors q_i, q_j, a finite set P
+     and b = ψ(p) with b = 0 whenever p | q_iq_j, the local factor of 𝒢 built from the
+     manuscript's entries equals `fD` for p ∈ P, `fC` at common conductor primes, `fB p x y`
+     for p | q_i only, `fB p y x` for p | q_j only, and `Gloc` otherwise.
+
+## The Dirichlet series and its factorization (`PairEuler.lean`, `PairDirichlet.lean`)
+
+- `pair_euler`: for any local data a, a′, c with ∑_p(|a_p|+|a′_p|+|c_p|) < ∞, the double series
+  ∑_{d,e} F(d,e) over squarefree pairs (F multiplicative in the pair, F(p,1) = a_p, F(1,p) = a′_p,
+  F(p,p) = c_p) converges absolutely (`pairF_summable`) and
+  `HasProd (p ↦ 1 + a_p + a′_p + c_p) (∑' F)`. This is the passage from finite to infinite
+  products: the finite products over p ∈ S converge to the sum along finite sets S.
+  **Method (not in the manuscript):** squarefree pairs are coded injectively by n = de²; the
+  coded function is multiplicative on coprime arguments, so Mathlib's
+  `EulerProduct.eulerProduct_hasProd` applies.
+- `pair_factorization`: for any Dirichlet character ψ (with `NeZero N`), local entries bounded by
+  C/p, and Re s, Re v > 0, there is G with `HasProd (p ↦ 𝒢_p) G` and
+  ∑ F(d,e)d^{−s}e^{−v} = ζ(1+s)ζ(1+v)L(1+s+v,ψ)/(L(1+s,ψ)L(1+v,ψ))·G, where
+  𝒢_p = `gfac` = (1+F(p,1)x+F(1,p)y+F(p,p)xy)(1−x/p)(1−y/p)(1−bxy/p)/((1−bx/p)(1−by/p)).
+  L is Mathlib's `DirichletCharacter.LFunction` (imprimitive), as in (20.2). This is TeX
+  3786–3791 for Re s, Re v > 0, which is the range used on Re z = Re w = 1.
+- Not yet proved: the formula 𝒢(0,0) = c_{Q_i}c_{Q_j}∏_{p∈P}(1−ψ(p)/p)^{−1} (convergence of the
+  product at s = v = 0 and evaluation; each local value is checked by `gfac_types` together with
+  `gnum_one`), and the instantiated bound |entries| ≤ 4/p feeding `pair_factorization`.
+
+## Laplace inversion (`LaplaceLine.lean`)
+
+With ĥ(z) = ∫ h(u)e^{zu}du (`lap`, the manuscript's convention, TeX 3809), for smooth compactly
+supported real h:
+- `laplace_inversion`: for every real c and y, h(y) = (1/2π)∫ ĥ(c+it)e^{−(c+it)y} dt.
+- `laplace_recip`: for c > 0, ∫_0^∞ h = (1/2π)∫ ĥ(c+it)/(c+it) dt.
+- `lap_decay`: for each N, ‖ĥ(c+it)‖ ≤ C_N/(1+|t|)^N.
+Proved from Mathlib's `Continuous.fourier_inversion` applied to the Schwartz function
+u ↦ h(u)e^{cu}; the 1/z identity integrates the inversion formula over y > 0 (Fubini). No premise.
+
+2. ~~Laplace inversion~~ done (above).
 3. Dominated convergence for the normalized double integral, split at |z|+|w| = U^{1/2}.
 4. The Hecke expansion with eq:mixed, the total error O(K^{−1/2+ε}√(q_iq_j)X²), and H_i ∼ c_{Q_i}U.
 5. Feeding the result into `Exceptions.Estimates` (the mixed hypothesis).

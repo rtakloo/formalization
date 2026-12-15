@@ -9988,6 +9988,43 @@ QuadraticTwists.Arithmetic.Kernel.summable_integrals : ∀ (J L : QuadraticTwist
         0 < v →
           QuadraticTwists.Arithmetic.MellinBounds.Inputs →
             Summable fun c => ∫ (p : ℝ × ℝ), ‖QuadraticTwists.Arithmetic.Kernel.F J L u v (c + 1) p‖
+@QuadraticTwists.Exceptions.Laplace.tilt_contDiff : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h → ∀ (c : ℝ), ContDiff ℝ (↑⊤) (QuadraticTwists.Exceptions.Laplace.tilt h c)
+@QuadraticTwists.Exceptions.Laplace.tilt_support : ∀ {h : ℝ → ℝ},
+  HasCompactSupport h → ∀ (c : ℝ), HasCompactSupport (QuadraticTwists.Exceptions.Laplace.tilt h c)
+QuadraticTwists.Exceptions.Laplace.lap_eq_fourier : ∀ (h : ℝ → ℝ) (c t : ℝ),
+  QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I) =
+    Real.fourierIntegral (QuadraticTwists.Exceptions.Laplace.tilt h c) (-t / (2 * Real.pi))
+@QuadraticTwists.Exceptions.Laplace.lap_continuous_line : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h → ∀ (c : ℝ), Continuous fun t => QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I)
+@QuadraticTwists.Exceptions.Laplace.lap_integrable_line : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ (c : ℝ),
+        MeasureTheory.Integrable (fun t => QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I))
+          MeasureTheory.volume
+@QuadraticTwists.Exceptions.Laplace.lap_decay : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ (c : ℝ) (N : ℕ),
+        ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), ‖QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I)‖ ≤ C / (1 + |t|) ^ N
+@QuadraticTwists.Exceptions.Laplace.laplace_inversion : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ (c y : ℝ),
+        ↑(h y) =
+          ↑(1 / (2 * Real.pi)) *
+            ∫ (t : ℝ),
+              QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I) * Complex.exp (-(↑c + ↑t * Complex.I) * ↑y)
+@QuadraticTwists.Exceptions.Laplace.laplace_recip : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ {c : ℝ},
+        0 < c →
+          ↑(∫ (y : ℝ) in Set.Ioi 0, h y) =
+            ↑(1 / (2 * Real.pi)) *
+              ∫ (t : ℝ), QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I) / (↑c + ↑t * Complex.I)
 QuadraticTwists.Frequency.midCut_continuous : Continuous QuadraticTwists.Frequency.midCut
 QuadraticTwists.Frequency.midCut_bounds : ∀ (x : ℝ),
   0 ≤ QuadraticTwists.Frequency.midCut x ∧ QuadraticTwists.Frequency.midCut x ≤ 1
@@ -17426,6 +17463,126 @@ QuadraticTwists.Row.expand : ∀ (r : QuadraticTwists.Row),
             ∀ (S : Finset (Fin (R k).n)), (μ k).mass (D k ∩ S) = (μ k).mass (D k) * (R k).law.mass S) →
           (∀ (a : ℝ), 0 < a → Filter.Tendsto (fun k => (μ k).mass ((D k ∩ (R k).good a) \ E k)) Filter.atTop (nhds 0)) →
             z * (1 / 10 ^ 16) ≤ Filter.liminf (fun k => (μ k).mass (E k)) Filter.atTop
+QuadraticTwists.Exceptions.PairEuler.npow_sqf : ∀ (s : ℂ) {d : ℕ},
+  Squarefree d → ↑d ^ (-s) = ∏ p ∈ d.primeFactors, ↑p ^ (-s)
+@QuadraticTwists.Exceptions.PairEuler.pf_filter_left : ∀ {d e : ℕ},
+  d ≠ 0 → e ≠ 0 → {x ∈ (d * e).primeFactors | x ∣ d} = d.primeFactors
+@QuadraticTwists.Exceptions.PairEuler.pf_filter_right : ∀ {d e : ℕ},
+  d ≠ 0 → e ≠ 0 → {x ∈ (d * e).primeFactors | x ∣ e} = e.primeFactors
+QuadraticTwists.Exceptions.PairEuler.pairF_twist : ∀ (α α' γ : ℕ → ℂ) (s v : ℂ) (d e : ℕ),
+  QuadraticTwists.Exceptions.PairEuler.pairF α α' γ d e * ↑d ^ (-s) * ↑e ^ (-v) =
+    QuadraticTwists.Exceptions.PairEuler.pairF (fun p => α p * ↑p ^ (-s)) (fun p => α' p * ↑p ^ (-v))
+      (fun p => γ p * (↑p ^ (-s) * ↑p ^ (-v))) d e
+@QuadraticTwists.Exceptions.PairEuler.pairD_summable : ∀ {α α' γ : ℕ → ℂ} {C : ℝ},
+  (∀ (p : ℕ), Nat.Prime p → ‖α p‖ ≤ C / ↑p ∧ ‖α' p‖ ≤ C / ↑p ∧ ‖γ p‖ ≤ C / ↑p) →
+    ∀ {s v : ℂ},
+      0 < s.re →
+        0 < v.re → Summable fun p => ‖α ↑p * ↑↑p ^ (-s)‖ + ‖α' ↑p * ↑↑p ^ (-v)‖ + ‖γ ↑p * (↑↑p ^ (-s) * ↑↑p ^ (-v))‖
+@QuadraticTwists.Exceptions.PairEuler.hasProd_inv : ∀ {ι : Type u_1} {f : ι → ℂ} {a : ℂ},
+  HasProd f a → a ≠ 0 → HasProd (fun i => (f i)⁻¹) a⁻¹
+@QuadraticTwists.Exceptions.PairEuler.cpow_shift : ∀ {p : ℕ}, Nat.Prime p → ∀ (s : ℂ), ↑p ^ (-(1 + s)) = ↑p ^ (-s) / ↑p
+@QuadraticTwists.Exceptions.PairEuler.pair_factorization : ∀ {N : ℕ} [inst : NeZero N] (ψ : DirichletCharacter ℂ N)
+  {α α' γ : ℕ → ℂ} {C : ℝ},
+  (∀ (p : ℕ), Nat.Prime p → ‖α p‖ ≤ C / ↑p ∧ ‖α' p‖ ≤ C / ↑p ∧ ‖γ p‖ ≤ C / ↑p) →
+    ∀ {s v : ℂ},
+      0 < s.re →
+        0 < v.re →
+          ∃ G,
+            HasProd
+                (fun p =>
+                  QuadraticTwists.Exceptions.PairEuler.gfac (↑p) (α ↑p) (α' ↑p) (γ ↑p) (ψ ↑↑p) (↑↑p ^ (-s))
+                    (↑↑p ^ (-v)))
+                G ∧
+              ∑' (x : ℕ × ℕ), QuadraticTwists.Exceptions.PairEuler.pairF α α' γ x.1 x.2 * ↑x.1 ^ (-s) * ↑x.2 ^ (-v) =
+                riemannZeta (1 + s) * riemannZeta (1 + v) * DirichletCharacter.LFunction ψ (1 + s + v) /
+                    (DirichletCharacter.LFunction ψ (1 + s) * DirichletCharacter.LFunction ψ (1 + v)) *
+                  G
+@QuadraticTwists.Exceptions.PairEuler.local_entries : ∀ {p : ℝ},
+  1 < p →
+    ∀ {χ₁ χ₂ : ℝ},
+      χ₁ = 1 ∨ χ₁ = -1 →
+        χ₂ = 1 ∨ χ₂ = -1 →
+          ∀ (Λ : Polynomial ℝ →ₗ[ℝ] ℝ),
+            Λ 1 = 1 →
+              Λ Polynomial.X = χ₁ / √p + χ₂ / √p →
+                Λ (Polynomial.X ^ 2 - 1) = (χ₁ / √p) ^ 2 + χ₁ / √p * (χ₂ / √p) + (χ₂ / √p) ^ 2 →
+                  let d := fun χ => (2 / (p - 1)) • 1 - (χ * √p / (p - 1)) • Polynomial.X;
+                  Λ (d χ₁) = (1 - χ₁ * χ₂) / (p - 1) ∧
+                    Λ (d χ₂) = (1 - χ₁ * χ₂) / (p - 1) ∧ Λ (d χ₁ * d χ₂) = ((p - 2) * (χ₁ * χ₂) + 1) / (p - 1) ^ 2
+@QuadraticTwists.Exceptions.PairEuler.local_entry_ram : ∀ {p : ℝ},
+  1 < p →
+    ∀ {χ : ℝ},
+      χ = 1 ∨ χ = -1 →
+        ∀ (Λ : Polynomial ℝ →ₗ[ℝ] ℝ),
+          Λ 1 = 1 → Λ Polynomial.X = χ / √p → Λ ((2 / (p - 1)) • 1 - (χ * √p / (p - 1)) • Polynomial.X) = 1 / (p - 1)
+QuadraticTwists.Exceptions.PairEuler.gfac_types : ∀ (qi qj : ℕ) (P : Finset ℕ) {p : ℕ} (b x y : ℂ),
+  (p ∣ qi * qj → b = 0) →
+    let E := QuadraticTwists.Exceptions.PairEuler.entries qi qj P b p;
+    QuadraticTwists.Exceptions.PairEuler.gfac p E.1 E.2.1 E.2.2 b x y =
+      if p ∈ P then QuadraticTwists.Exceptions.Ratio.fD (↑p) b x y
+      else
+        if p ∣ qi ∧ p ∣ qj then QuadraticTwists.Exceptions.Ratio.fC (↑p) x y
+        else
+          if p ∣ qi then QuadraticTwists.Exceptions.Ratio.fB (↑p) x y
+          else
+            if p ∣ qj then QuadraticTwists.Exceptions.Ratio.fB (↑p) y x
+            else QuadraticTwists.Exceptions.Ratio.Gloc (↑p) b x y
+@QuadraticTwists.Exceptions.PairEuler.sq_fact : ∀ {d : ℕ},
+  Squarefree d → ∀ (p : ℕ), d.factorization p = if Nat.Prime p ∧ p ∣ d then 1 else 0
+QuadraticTwists.Exceptions.PairEuler.code_ne_zero : ∀ (x : QuadraticTwists.Exceptions.PairEuler.SqPair),
+  QuadraticTwists.Exceptions.PairEuler.code x ≠ 0
+QuadraticTwists.Exceptions.PairEuler.code_fact : ∀ (x : QuadraticTwists.Exceptions.PairEuler.SqPair) (p : ℕ),
+  (QuadraticTwists.Exceptions.PairEuler.code x).factorization p = (↑x).1.factorization p + 2 * (↑x).2.factorization p
+@QuadraticTwists.Exceptions.PairEuler.fact_le_one : ∀ {d : ℕ}, Squarefree d → ∀ (p : ℕ), d.factorization p ≤ 1
+QuadraticTwists.Exceptions.PairEuler.code_injective : Function.Injective QuadraticTwists.Exceptions.PairEuler.code
+QuadraticTwists.Exceptions.PairEuler.gfun_code : ∀ (a a' c : ℕ → ℂ) (x : QuadraticTwists.Exceptions.PairEuler.SqPair),
+  QuadraticTwists.Exceptions.PairEuler.gfun a a' c (QuadraticTwists.Exceptions.PairEuler.code x) =
+    QuadraticTwists.Exceptions.PairEuler.pairF a a' c (↑x).1 (↑x).2
+QuadraticTwists.Exceptions.PairEuler.gfun_not : ∀ (a a' c : ℕ → ℂ) {n : ℕ},
+  (¬∃ x, QuadraticTwists.Exceptions.PairEuler.code x = n) → QuadraticTwists.Exceptions.PairEuler.gfun a a' c n = 0
+QuadraticTwists.Exceptions.PairEuler.pairF_mul : ∀ (a a' c : ℕ → ℂ) {d e d' e' : ℕ},
+  Squarefree d →
+    Squarefree e →
+      Squarefree d' →
+        Squarefree e' →
+          (d * e).Coprime (d' * e') →
+            QuadraticTwists.Exceptions.PairEuler.pairF a a' c (d * d') (e * e') =
+              QuadraticTwists.Exceptions.PairEuler.pairF a a' c d e *
+                QuadraticTwists.Exceptions.PairEuler.pairF a a' c d' e'
+@QuadraticTwists.Exceptions.PairEuler.code_split : ∀ {m n : ℕ},
+  m.Coprime n →
+    ∀ (x : QuadraticTwists.Exceptions.PairEuler.SqPair),
+      QuadraticTwists.Exceptions.PairEuler.code x = m * n → ∃ y, QuadraticTwists.Exceptions.PairEuler.code y = m
+QuadraticTwists.Exceptions.PairEuler.gfun_mul : ∀ (a a' c : ℕ → ℂ) {m n : ℕ},
+  m.Coprime n →
+    QuadraticTwists.Exceptions.PairEuler.gfun a a' c (m * n) =
+      QuadraticTwists.Exceptions.PairEuler.gfun a a' c m * QuadraticTwists.Exceptions.PairEuler.gfun a a' c n
+QuadraticTwists.Exceptions.PairEuler.gfun_one : ∀ (a a' c : ℕ → ℂ),
+  QuadraticTwists.Exceptions.PairEuler.gfun a a' c 1 = 1
+QuadraticTwists.Exceptions.PairEuler.gfun_zero : ∀ (a a' c : ℕ → ℂ),
+  QuadraticTwists.Exceptions.PairEuler.gfun a a' c 0 = 0
+QuadraticTwists.Exceptions.PairEuler.gfun_prime_pow : ∀ (a a' c : ℕ → ℂ) {p : ℕ},
+  Nat.Prime p →
+    ∀ (k : ℕ),
+      QuadraticTwists.Exceptions.PairEuler.gfun a a' c (p ^ k) =
+        if k = 0 then 1 else if k = 1 then a p else if k = 2 then a' p else if k = 3 then c p else 0
+QuadraticTwists.Exceptions.PairEuler.gfun_local : ∀ (a a' c : ℕ → ℂ) {p : ℕ},
+  Nat.Prime p → ∑' (k : ℕ), QuadraticTwists.Exceptions.PairEuler.gfun a a' c (p ^ k) = 1 + a p + a' p + c p
+QuadraticTwists.Exceptions.PairEuler.norm_pairF : ∀ (a a' c : ℕ → ℂ) (d e : ℕ),
+  ↑‖QuadraticTwists.Exceptions.PairEuler.pairF a a' c d e‖ =
+    QuadraticTwists.Exceptions.PairEuler.pairF (fun p => ↑‖a p‖) (fun p => ↑‖a' p‖) (fun p => ↑‖c p‖) d e
+QuadraticTwists.Exceptions.PairEuler.norm_gfun : ∀ (a a' c : ℕ → ℂ) (n : ℕ),
+  ↑‖QuadraticTwists.Exceptions.PairEuler.gfun a a' c n‖ =
+    QuadraticTwists.Exceptions.PairEuler.gfun (fun p => ↑‖a p‖) (fun p => ↑‖a' p‖) (fun p => ↑‖c p‖) n
+QuadraticTwists.Exceptions.PairEuler.gfun_summable : ∀ (a a' c : ℕ → ℂ),
+  (Summable fun p => ‖a ↑p‖ + ‖a' ↑p‖ + ‖c ↑p‖) → Summable fun n => ‖QuadraticTwists.Exceptions.PairEuler.gfun a a' c n‖
+QuadraticTwists.Exceptions.PairEuler.pairF_summable : ∀ (a a' c : ℕ → ℂ),
+  (Summable fun p => ‖a ↑p‖ + ‖a' ↑p‖ + ‖c ↑p‖) →
+    Summable fun x => ‖QuadraticTwists.Exceptions.PairEuler.pairF a a' c x.1 x.2‖
+QuadraticTwists.Exceptions.PairEuler.pair_euler : ∀ (a a' c : ℕ → ℂ),
+  (Summable fun p => ‖a ↑p‖ + ‖a' ↑p‖ + ‖c ↑p‖) →
+    HasProd (fun p => 1 + a ↑p + a' ↑p + c ↑p)
+      (∑' (x : ℕ × ℕ), QuadraticTwists.Exceptions.PairEuler.pairF a a' c x.1 x.2)
 QuadraticTwists.Row.cutoff_comparison : ∀ (r : QuadraticTwists.Row) (s t : Finset (Fin r.n)) {a : ℝ},
   0 ≤ a →
     r.prob a * a ≤
