@@ -3764,3 +3764,4 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.Ratio.zeta_partial
 #check @QuadraticTwists.Exceptions.Ratio.zeta_line
 #check @QuadraticTwists.Exceptions.Ratio.zeta_shift
+#check @QuadraticTwists.Exceptions.Ratio.zeta_pole_uniform

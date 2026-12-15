@@ -3764,3 +3764,4 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.Ratio.zeta_partial
 #print axioms QuadraticTwists.Exceptions.Ratio.zeta_line
 #print axioms QuadraticTwists.Exceptions.Ratio.zeta_shift
+#print axioms QuadraticTwists.Exceptions.Ratio.zeta_pole_uniform

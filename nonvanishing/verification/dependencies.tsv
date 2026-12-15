@@ -3763,3 +3763,4 @@ QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus	Arithmetic.Joint.Int
 QuadraticTwists.Exceptions.Ratio.zeta_partial			
 QuadraticTwists.Exceptions.Ratio.zeta_line	Exceptions.Ratio.zeta_partial	Exceptions.Ratio.zeta_partial	
 QuadraticTwists.Exceptions.Ratio.zeta_shift	Exceptions.Ratio.shift_point Exceptions.Ratio.zeta_line	Exceptions.Ratio.shift_point Exceptions.Ratio.zeta_line Exceptions.Ratio.zeta_partial	
+QuadraticTwists.Exceptions.Ratio.zeta_pole_uniform			

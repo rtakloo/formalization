@@ -118,6 +118,12 @@ double integral uses Mathlib's `integral_tsum_of_summable_integral_norm`, with t
 |F(d,e)|d^{−1/U}e^{−1/U}|ĥ(1+it)||ĥ(1+iu)| (summable by `pairF_summable`, integrable by
 `lap_integrable_line`). Terms with d = 0 or e = 0 vanish since F is supported on squarefree pairs.
 
+## The pole factor (`ZetaPole.lean`)
+
+`zeta_pole_uniform`: for every M and ε > 0 there is U₀ such that for U ≥ U₀ and 0 < ‖z‖ ≤ M,
+‖(z/U)ζ(1+z/U) − 1‖ ≤ ε. This is the ζ part of "the integrand without the transforms converges
+to 1/(zw)" (TeX 3822–3823), from Mathlib's `riemannZeta_residue_one`.
+
 ## Laplace inversion (`LaplaceLine.lean`)
 
 With ĥ(z) = ∫ h(u)e^{zu}du (`lap`, the manuscript's convention, TeX 3809), for smooth compactly

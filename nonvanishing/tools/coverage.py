@@ -517,3 +517,4 @@ check("Exceptions.PairEuler.gratio_bounds", ["Exceptions.PairEuler.gzero", "Exce
 check("Exceptions.PairEuler.listcross_open", ["Exceptions.Laplace.laplace_inversion",
     "Exceptions.Laplace.lap_integrable_line", "Exceptions.PairEuler.pairF_summable",
     "Exceptions.PairEuler.pairD_summable", "Exceptions.PairEuler.pairF_twist"])
+check("Exceptions.Ratio.zeta_pole_uniform", [])

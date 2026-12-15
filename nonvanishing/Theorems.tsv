@@ -3763,3 +3763,4 @@ QuadraticTwists/WindowSurplus.lean	60	QuadraticTwists.Arithmetic.Joint.Intervals
 QuadraticTwists/ZetaLine.lean	19	QuadraticTwists.Exceptions.Ratio.zeta_partial
 QuadraticTwists/ZetaLine.lean	86	QuadraticTwists.Exceptions.Ratio.zeta_line
 QuadraticTwists/ZetaLine.lean	107	QuadraticTwists.Exceptions.Ratio.zeta_shift
+QuadraticTwists/ZetaPole.lean	17	QuadraticTwists.Exceptions.Ratio.zeta_pole_uniform

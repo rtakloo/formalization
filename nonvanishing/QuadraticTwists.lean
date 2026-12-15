@@ -433,3 +433,4 @@ import QuadraticTwists.WindowProjection
 import QuadraticTwists.WindowScale
 import QuadraticTwists.WindowSurplus
 import QuadraticTwists.ZetaLine
+import QuadraticTwists.ZetaPole
