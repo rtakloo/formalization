@@ -514,3 +514,6 @@ check("Exceptions.PairEuler.gzero", ["Exceptions.PairEuler." + name for name in 
 check("Exceptions.PairEuler.gratio_bounds", ["Exceptions.PairEuler.gzero", "Exceptions.PairEuler.gfac_types",
     "Exceptions.Ratio.ram_near_one_split", "Exceptions.Ratio.ram_size", "Exceptions.Ratio.gprod_near_one",
     "Exceptions.Ratio.unram_size", "Exceptions.Ratio.fB_near", "Exceptions.Ratio.fD_near"])
+check("Exceptions.PairEuler.listcross_open", ["Exceptions.Laplace.laplace_inversion",
+    "Exceptions.Laplace.lap_integrable_line", "Exceptions.PairEuler.pairF_summable",
+    "Exceptions.PairEuler.pairD_summable", "Exceptions.PairEuler.pairF_twist"])

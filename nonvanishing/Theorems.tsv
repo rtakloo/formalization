@@ -1402,6 +1402,9 @@ QuadraticTwists/ListCrossLocal.lean	114	QuadraticTwists.Exceptions.PairEuler.gze
 QuadraticTwists/ListCrossLocal.lean	208	QuadraticTwists.Exceptions.PairEuler.hasProd_le
 QuadraticTwists/ListCrossLocal.lean	215	QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le
 QuadraticTwists/ListCrossLocal.lean	228	QuadraticTwists.Exceptions.PairEuler.gratio_bounds
+QuadraticTwists/ListCrossOpen.lean	23	QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
+QuadraticTwists/ListCrossOpen.lean	32	QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
+QuadraticTwists/ListCrossOpen.lean	42	QuadraticTwists.Exceptions.PairEuler.listcross_open
 QuadraticTwists/Lists.lean	26	QuadraticTwists.Lists.pointwise
 QuadraticTwists/Lists.lean	83	QuadraticTwists.Lists.Row.finite_bound
 QuadraticTwists/Lists.lean	117	QuadraticTwists.Lists.few_eventually

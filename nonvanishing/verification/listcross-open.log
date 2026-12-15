@@ -1,0 +1,16 @@
+@listcross_open : ∀ {α α' γ : ℕ → ℂ} {C : ℝ},
+  (∀ (p : ℕ), Nat.Prime p → ‖α p‖ ≤ C / ↑p ∧ ‖α' p‖ ≤ C / ↑p ∧ ‖γ p‖ ≤ C / ↑p) →
+    ∀ {h : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) h →
+        HasCompactSupport h →
+          ∀ {U : ℝ},
+            0 < U →
+              ∑' (x : ℕ × ℕ), pairF α α' γ x.1 x.2 * ↑(h (Real.log ↑x.1 / U)) * ↑(h (Real.log ↑x.2 / U)) =
+                ↑((1 / (2 * Real.pi)) ^ 2) *
+                  ∫ (q : ℝ × ℝ),
+                    QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.1 * Complex.I) *
+                        QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.2 * Complex.I) *
+                      ∑' (x : ℕ × ℕ),
+                        pairF α α' γ x.1 x.2 * ↑x.1 ^ (-((1 + ↑q.1 * Complex.I) / ↑U)) *
+                          ↑x.2 ^ (-((1 + ↑q.2 * Complex.I) / ↑U))
+'QuadraticTwists.Exceptions.PairEuler.listcross_open' depends on axioms: [propext, Classical.choice, Quot.sound]

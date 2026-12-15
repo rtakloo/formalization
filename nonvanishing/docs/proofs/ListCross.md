@@ -109,6 +109,15 @@ but §20.3 needs only *a fixed power* of 1 + B.
   the manuscript's lower bound 𝒢(0,0) ≫ (1+B)^{−2} is not needed, because the size bound is
   proved for the normalized product directly.
 
+## Opening the weights (`ListCrossOpen.lean`)
+
+`listcross_open`: for local entries bounded by C/p, smooth compactly supported real h and U > 0,
+∑_{d,e} F(d,e)h(log d/U)h(log e/U) = (2π)^{−2}∬_{ℝ²} ĥ(1+it)ĥ(1+iu)·∑_{d,e}F(d,e)d^{−(1+it)/U}e^{−(1+iu)/U} dt du.
+This is TeX 3809–3821 before the scalar factors are taken out. The exchange of the sum with the
+double integral uses Mathlib's `integral_tsum_of_summable_integral_norm`, with the majorant
+|F(d,e)|d^{−1/U}e^{−1/U}|ĥ(1+it)||ĥ(1+iu)| (summable by `pairF_summable`, integrable by
+`lap_integrable_line`). Terms with d = 0 or e = 0 vanish since F is supported on squarefree pairs.
+
 ## Laplace inversion (`LaplaceLine.lean`)
 
 With ĥ(z) = ∫ h(u)e^{zu}du (`lap`, the manuscript's convention, TeX 3809), for smooth compactly

@@ -1403,6 +1403,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.PairEuler.hasProd_le
 #print axioms QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le
 #print axioms QuadraticTwists.Exceptions.PairEuler.gratio_bounds
+#print axioms QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
+#print axioms QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
+#print axioms QuadraticTwists.Exceptions.PairEuler.listcross_open
 #print axioms QuadraticTwists.Lists.pointwise
 #print axioms QuadraticTwists.Lists.Row.finite_bound
 #print axioms QuadraticTwists.Lists.few_eventually

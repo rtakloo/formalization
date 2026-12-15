@@ -1403,6 +1403,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.PairEuler.hasProd_le
 #check @QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le
 #check @QuadraticTwists.Exceptions.PairEuler.gratio_bounds
+#check @QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
+#check @QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
+#check @QuadraticTwists.Exceptions.PairEuler.listcross_open
 #check @QuadraticTwists.Lists.pointwise
 #check @QuadraticTwists.Lists.Row.finite_bound
 #check @QuadraticTwists.Lists.few_eventually

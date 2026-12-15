@@ -157,6 +157,7 @@ import QuadraticTwists.Linear
 import QuadraticTwists.LinearGaussian
 import QuadraticTwists.LinearWick
 import QuadraticTwists.ListCrossLocal
+import QuadraticTwists.ListCrossOpen
 import QuadraticTwists.Lists
 import QuadraticTwists.LocalConditions
 import QuadraticTwists.LocalDensity

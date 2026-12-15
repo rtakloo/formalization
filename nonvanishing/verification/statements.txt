@@ -10902,6 +10902,28 @@ QuadraticTwists.Exceptions.PairEuler.listcross_factorization : ∀ (qi qj : ℕ)
                                       3328 * QuadraticTwists.Exceptions.Ratio.zeta32)) -
                                 1 ∧
                             ‖G / G₀‖ ≤ Real.exp 32 * J ^ 256 * Real.exp (1056 * QuadraticTwists.Exceptions.Ratio.zeta32)
+QuadraticTwists.Exceptions.PairEuler.norm_cpow_line : ∀ (d : ℕ) {w w' : ℂ},
+  w.re = w'.re → w.re ≠ 0 → ‖↑d ^ (-w)‖ = ‖↑d ^ (-w')‖
+@QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow : ∀ {d : ℕ},
+  d ≠ 0 → ∀ (z : ℂ) {U : ℝ}, Complex.exp (-z * ↑(Real.log ↑d / U)) = ↑d ^ (-(z / ↑U))
+@QuadraticTwists.Exceptions.PairEuler.listcross_open : ∀ {α α' γ : ℕ → ℂ} {C : ℝ},
+  (∀ (p : ℕ), Nat.Prime p → ‖α p‖ ≤ C / ↑p ∧ ‖α' p‖ ≤ C / ↑p ∧ ‖γ p‖ ≤ C / ↑p) →
+    ∀ {h : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) h →
+        HasCompactSupport h →
+          ∀ {U : ℝ},
+            0 < U →
+              ∑' (x : ℕ × ℕ),
+                  QuadraticTwists.Exceptions.PairEuler.pairF α α' γ x.1 x.2 * ↑(h (Real.log ↑x.1 / U)) *
+                    ↑(h (Real.log ↑x.2 / U)) =
+                ↑((1 / (2 * Real.pi)) ^ 2) *
+                  ∫ (q : ℝ × ℝ),
+                    QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.1 * Complex.I) *
+                        QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.2 * Complex.I) *
+                      ∑' (x : ℕ × ℕ),
+                        QuadraticTwists.Exceptions.PairEuler.pairF α α' γ x.1 x.2 *
+                            ↑x.1 ^ (-((1 + ↑q.1 * Complex.I) / ↑U)) *
+                          ↑x.2 ^ (-((1 + ↑q.2 * Complex.I) / ↑U))
 @QuadraticTwists.Lists.pointwise : ∀ {t : ℕ},
   0 < t →
     ∀ (v : Fin t → ℝ) (s : Finset (Fin t)) {a : ℝ},
