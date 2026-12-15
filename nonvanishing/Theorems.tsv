@@ -365,6 +365,18 @@ QuadraticTwists/Conductor.lean	30	QuadraticTwists.Arithmetic.Sieve.prime_log
 QuadraticTwists/Conductor.lean	41	QuadraticTwists.Arithmetic.Sieve.budget_one
 QuadraticTwists/Conductor.lean	46	QuadraticTwists.Arithmetic.Sieve.budget_bound
 QuadraticTwists/Conductor.lean	52	QuadraticTwists.Arithmetic.Sieve.budget_growth
+QuadraticTwists/ConductorPrimes.lean	24	QuadraticTwists.Exceptions.Ratio.pblock_log
+QuadraticTwists/ConductorPrimes.lean	42	QuadraticTwists.Exceptions.Ratio.log_four
+QuadraticTwists/ConductorPrimes.lean	46	QuadraticTwists.Exceptions.Ratio.pblock_logrecip
+QuadraticTwists/ConductorPrimes.lean	59	QuadraticTwists.Exceptions.Ratio.below_fiber
+QuadraticTwists/ConductorPrimes.lean	78	QuadraticTwists.Exceptions.Ratio.small_logrecip
+QuadraticTwists/ConductorPrimes.lean	86	QuadraticTwists.Exceptions.Ratio.pblock_zero
+QuadraticTwists/ConductorPrimes.lean	95	QuadraticTwists.Exceptions.Ratio.small_recip
+QuadraticTwists/ConductorPrimes.lean	122	QuadraticTwists.Exceptions.Ratio.card_primeFactors_le
+QuadraticTwists/ConductorPrimes.lean	135	QuadraticTwists.Exceptions.Ratio.splitJ_gt
+QuadraticTwists/ConductorPrimes.lean	140	QuadraticTwists.Exceptions.Ratio.primeFactors_logrecip
+QuadraticTwists/ConductorPrimes.lean	177	QuadraticTwists.Exceptions.Ratio.primeFactors_recip
+QuadraticTwists/ConductorPrimes.lean	202	QuadraticTwists.Exceptions.Ratio.primeFactors_euler
 QuadraticTwists/ConductorShape.lean	10	QuadraticTwists.Scaled.no_half_step
 QuadraticTwists/ConductorShape.lean	34	QuadraticTwists.Scaled.no_odd_square
 QuadraticTwists/ConductorShape.lean	52	QuadraticTwists.Scaled.no_sixteen
@@ -3657,3 +3669,6 @@ QuadraticTwists/WindowSurplus.lean	19	QuadraticTwists.Arithmetic.Joint.Intervals
 QuadraticTwists/WindowSurplus.lean	37	QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont
 QuadraticTwists/WindowSurplus.lean	40	QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval
 QuadraticTwists/WindowSurplus.lean	60	QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus
+QuadraticTwists/ZetaLine.lean	19	QuadraticTwists.Exceptions.Ratio.zeta_partial
+QuadraticTwists/ZetaLine.lean	86	QuadraticTwists.Exceptions.Ratio.zeta_line
+QuadraticTwists/ZetaLine.lean	107	QuadraticTwists.Exceptions.Ratio.zeta_shift

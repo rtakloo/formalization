@@ -1,0 +1,8 @@
+primeFactors_logrecip : ∀ (n : ℕ), ∑ p ∈ n.primeFactors, Real.log ↑p / ↑p ≤ 4 * Real.log 2 * ↑(splitJ n) + Real.log 2
+primeFactors_recip : ∀ (n : ℕ), ∑ p ∈ n.primeFactors, 1 / ↑p ≤ 8 * Real.log ↑(splitJ n) + 1
+primeFactors_euler : ∀ (n : ℕ), ∏ p ∈ n.primeFactors, (1 - 1 / ↑p)⁻¹ ≤ Real.exp 2 * ↑(splitJ n) ^ 16
+@zeta_line : ∀ {δ : ℝ}, 0 < δ → ∀ (τ : ℝ), ‖riemannZeta (↑(1 + δ) + ↑τ * Complex.I)‖ ≤ 1 + 1 / (δ * Real.log 2)
+@zeta_shift : ∀ {U : ℝ}, 1 ≤ U → ∀ {z : ℂ}, z.re = 1 → ‖riemannZeta (1 + z / ↑U)‖ ≤ 3 * U
+'QuadraticTwists.Exceptions.Ratio.primeFactors_logrecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.primeFactors_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.zeta_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

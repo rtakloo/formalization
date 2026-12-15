@@ -366,6 +366,18 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Sieve.budget_one
 #print axioms QuadraticTwists.Arithmetic.Sieve.budget_bound
 #print axioms QuadraticTwists.Arithmetic.Sieve.budget_growth
+#print axioms QuadraticTwists.Exceptions.Ratio.pblock_log
+#print axioms QuadraticTwists.Exceptions.Ratio.log_four
+#print axioms QuadraticTwists.Exceptions.Ratio.pblock_logrecip
+#print axioms QuadraticTwists.Exceptions.Ratio.below_fiber
+#print axioms QuadraticTwists.Exceptions.Ratio.small_logrecip
+#print axioms QuadraticTwists.Exceptions.Ratio.pblock_zero
+#print axioms QuadraticTwists.Exceptions.Ratio.small_recip
+#print axioms QuadraticTwists.Exceptions.Ratio.card_primeFactors_le
+#print axioms QuadraticTwists.Exceptions.Ratio.splitJ_gt
+#print axioms QuadraticTwists.Exceptions.Ratio.primeFactors_logrecip
+#print axioms QuadraticTwists.Exceptions.Ratio.primeFactors_recip
+#print axioms QuadraticTwists.Exceptions.Ratio.primeFactors_euler
 #print axioms QuadraticTwists.Scaled.no_half_step
 #print axioms QuadraticTwists.Scaled.no_odd_square
 #print axioms QuadraticTwists.Scaled.no_sixteen
@@ -3658,3 +3670,6 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus
+#print axioms QuadraticTwists.Exceptions.Ratio.zeta_partial
+#print axioms QuadraticTwists.Exceptions.Ratio.zeta_line
+#print axioms QuadraticTwists.Exceptions.Ratio.zeta_shift

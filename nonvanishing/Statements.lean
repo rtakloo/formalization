@@ -366,6 +366,18 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Sieve.budget_one
 #check @QuadraticTwists.Arithmetic.Sieve.budget_bound
 #check @QuadraticTwists.Arithmetic.Sieve.budget_growth
+#check @QuadraticTwists.Exceptions.Ratio.pblock_log
+#check @QuadraticTwists.Exceptions.Ratio.log_four
+#check @QuadraticTwists.Exceptions.Ratio.pblock_logrecip
+#check @QuadraticTwists.Exceptions.Ratio.below_fiber
+#check @QuadraticTwists.Exceptions.Ratio.small_logrecip
+#check @QuadraticTwists.Exceptions.Ratio.pblock_zero
+#check @QuadraticTwists.Exceptions.Ratio.small_recip
+#check @QuadraticTwists.Exceptions.Ratio.card_primeFactors_le
+#check @QuadraticTwists.Exceptions.Ratio.splitJ_gt
+#check @QuadraticTwists.Exceptions.Ratio.primeFactors_logrecip
+#check @QuadraticTwists.Exceptions.Ratio.primeFactors_recip
+#check @QuadraticTwists.Exceptions.Ratio.primeFactors_euler
 #check @QuadraticTwists.Scaled.no_half_step
 #check @QuadraticTwists.Scaled.no_odd_square
 #check @QuadraticTwists.Scaled.no_sixteen
@@ -3658,3 +3670,6 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_cont
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.cubeObs_eval
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus
+#check @QuadraticTwists.Exceptions.Ratio.zeta_partial
+#check @QuadraticTwists.Exceptions.Ratio.zeta_line
+#check @QuadraticTwists.Exceptions.Ratio.zeta_shift

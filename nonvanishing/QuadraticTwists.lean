@@ -43,6 +43,7 @@ import QuadraticTwists.Complement
 import QuadraticTwists.ConditionalProjection
 import QuadraticTwists.ConditionalWindow
 import QuadraticTwists.Conductor
+import QuadraticTwists.ConductorPrimes
 import QuadraticTwists.ConductorShape
 import QuadraticTwists.ConductorSplit
 import QuadraticTwists.ContinuitySet
@@ -424,3 +425,4 @@ import QuadraticTwists.WindowParts
 import QuadraticTwists.WindowProjection
 import QuadraticTwists.WindowScale
 import QuadraticTwists.WindowSurplus
+import QuadraticTwists.ZetaLine

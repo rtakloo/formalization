@@ -464,3 +464,12 @@ check("Exceptions.Ratio.ratio_majorant", ["Exceptions.Ratio." + name for name in
     "ratio_all", "euler_compare", "elog_diff", "prime_sum", "pblock_recip", "weighted_sum",
     "min_le_log_diff", "log_one_sub_diff", "exp_I_sub_one", "cpow_diff", "LFunction_eq_exp",
 )])
+check("Exceptions.Ratio.primeFactors_euler", ["Exceptions.Ratio." + name for name in (
+    "primeFactors_recip", "small_recip", "pblock_recip", "card_primeFactors_le", "below_fiber",
+)])
+check("Exceptions.Ratio.primeFactors_logrecip", ["Exceptions.Ratio." + name for name in (
+    "small_logrecip", "pblock_logrecip", "pblock_log", "sum_log_primeFactors",
+)])
+check("Exceptions.Ratio.zeta_shift", ["Exceptions.Ratio." + name for name in (
+    "zeta_line", "zeta_partial", "shift_point",
+)])

@@ -2984,6 +2984,28 @@ QuadraticTwists.Arithmetic.Sieve.budget_growth : ∀ (J : ℕ → QuadraticTwist
               ∀ᶠ (k : ℕ) in Filter.atTop,
                 QuadraticTwists.Arithmetic.Sieve.budget (J k) P ≤
                   C * Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k))
+QuadraticTwists.Exceptions.Ratio.pblock_log : ∀ (k : ℕ),
+  ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, Real.log ↑p ≤ 2 ^ (k + 1) * Real.log 4
+QuadraticTwists.Exceptions.Ratio.log_four : Real.log 4 = 2 * Real.log 2
+QuadraticTwists.Exceptions.Ratio.pblock_logrecip : ∀ (k : ℕ),
+  ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, Real.log ↑p / ↑p ≤ 4 * Real.log 2
+@QuadraticTwists.Exceptions.Ratio.below_fiber : ∀ {s : Finset ℕ} {J : ℕ},
+  (∀ p ∈ s, Nat.Prime p ∧ p < 2 ^ J) →
+    ∀ (f : ℕ → ℝ),
+      (∀ (p : ℕ), 0 ≤ f p) → ∑ p ∈ s, f p ≤ ∑ k ∈ Finset.range J, ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, f p
+@QuadraticTwists.Exceptions.Ratio.small_logrecip : ∀ {s : Finset ℕ} {J : ℕ},
+  (∀ p ∈ s, Nat.Prime p ∧ p < 2 ^ J) → ∑ p ∈ s, Real.log ↑p / ↑p ≤ 4 * Real.log 2 * ↑J
+QuadraticTwists.Exceptions.Ratio.pblock_zero : QuadraticTwists.Exceptions.Ratio.pblock 0 = ∅
+@QuadraticTwists.Exceptions.Ratio.small_recip : ∀ {s : Finset ℕ} {J : ℕ},
+  (∀ p ∈ s, Nat.Prime p ∧ p < 2 ^ J) → ∑ p ∈ s, 1 / ↑p ≤ 8 * Real.log ↑J
+QuadraticTwists.Exceptions.Ratio.card_primeFactors_le : ∀ (n : ℕ), ↑n.primeFactors.card ≤ ↑(Nat.log 2 n)
+QuadraticTwists.Exceptions.Ratio.splitJ_gt : ∀ (n : ℕ), Nat.log 2 n < 2 ^ QuadraticTwists.Exceptions.Ratio.splitJ n
+QuadraticTwists.Exceptions.Ratio.primeFactors_logrecip : ∀ (n : ℕ),
+  ∑ p ∈ n.primeFactors, Real.log ↑p / ↑p ≤ 4 * Real.log 2 * ↑(QuadraticTwists.Exceptions.Ratio.splitJ n) + Real.log 2
+QuadraticTwists.Exceptions.Ratio.primeFactors_recip : ∀ (n : ℕ),
+  ∑ p ∈ n.primeFactors, 1 / ↑p ≤ 8 * Real.log ↑(QuadraticTwists.Exceptions.Ratio.splitJ n) + 1
+QuadraticTwists.Exceptions.Ratio.primeFactors_euler : ∀ (n : ℕ),
+  ∏ p ∈ n.primeFactors, (1 - 1 / ↑p)⁻¹ ≤ Real.exp 2 * ↑(QuadraticTwists.Exceptions.Ratio.splitJ n) ^ 16
 QuadraticTwists.Scaled.no_half_step : ∀ (D : QuadraticTwists.Arithmetic.Twist) {d : ℕ},
   d ∣ D.q → d < D.q → ∀ (e : ZMod D.q), 2 * e = ↑d → e ^ 2 = 0 → False
 QuadraticTwists.Scaled.no_odd_square : ∀ (D : QuadraticTwists.Arithmetic.Twist) {p : ℕ},
@@ -29652,3 +29674,9 @@ QuadraticTwists.Arithmetic.Joint.Intervals.harmonic_surplus : ∀ (U : ℕ → Q
                                                     QuadraticTwists.Arithmetic.Joint.Intervals.density P hp D G
                                                       (QuadraticTwists.Arithmetic.Joint.left U) k i)
                                             0
+@QuadraticTwists.Exceptions.Ratio.zeta_partial : ∀ {δ : ℝ},
+  0 < δ → ∀ (N : ℕ), ∑ n ∈ Finset.range N, (↑n + 1) ^ (-(1 + δ)) ≤ 1 + 1 / (δ * Real.log 2)
+@QuadraticTwists.Exceptions.Ratio.zeta_line : ∀ {δ : ℝ},
+  0 < δ → ∀ (τ : ℝ), ‖riemannZeta (↑(1 + δ) + ↑τ * Complex.I)‖ ≤ 1 + 1 / (δ * Real.log 2)
+@QuadraticTwists.Exceptions.Ratio.zeta_shift : ∀ {U : ℝ},
+  1 ≤ U → ∀ {z : ℂ}, z.re = 1 → ‖riemannZeta (1 + z / ↑U)‖ ≤ 3 * U
