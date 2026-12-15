@@ -1313,6 +1313,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.Laplace.lap_decay
 #print axioms QuadraticTwists.Exceptions.Laplace.laplace_inversion
 #print axioms QuadraticTwists.Exceptions.Laplace.laplace_recip
+#print axioms QuadraticTwists.Exceptions.Laplace.laplace_recip_sq
 #print axioms QuadraticTwists.Frequency.midCut_continuous
 #print axioms QuadraticTwists.Frequency.midCut_bounds
 #print axioms QuadraticTwists.Frequency.midCut_support
@@ -2200,6 +2201,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.PairData.positive_threshold
 #print axioms QuadraticTwists.PairData.joint_nonzero
 #print axioms QuadraticTwists.PairData.uncondition
+#print axioms QuadraticTwists.Exceptions.pairChar_conductor_prime
+#print axioms QuadraticTwists.Exceptions.pairChar_apply
 #print axioms QuadraticTwists.Exceptions.PairEuler.npow_sqf
 #print axioms QuadraticTwists.Exceptions.PairEuler.pf_filter_left
 #print axioms QuadraticTwists.Exceptions.PairEuler.pf_filter_right

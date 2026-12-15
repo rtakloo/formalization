@@ -1,0 +1,17 @@
+@pairChar_conductor_prime : ∀ {q₁ q₂ : ℕ} (χ₁ : DirichletCharacter ℂ q₁) (χ₂ : DirichletCharacter ℂ q₂) {p : ℕ},
+  Nat.Prime p → p ∣ q₁ * q₂ → (pairChar χ₁ χ₂) ↑p = 0
+@pairChar_apply : ∀ {q₁ q₂ : ℕ} (χ₁ : DirichletCharacter ℂ q₁) (χ₂ : DirichletCharacter ℂ q₂) {n : ℕ},
+  n.Coprime (q₁ * q₂) → (pairChar χ₁ χ₂) ↑n = χ₁ ↑n * χ₂ ↑n
+@laplace_recip_sq : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ {c : ℝ},
+        0 < c →
+          ↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2 =
+            ↑((1 / (2 * Real.pi)) ^ 2) *
+              ∫ (q : ℝ × ℝ),
+                lap h (↑c + ↑q.1 * Complex.I) / (↑c + ↑q.1 * Complex.I) *
+                  (lap h (↑c + ↑q.2 * Complex.I) / (↑c + ↑q.2 * Complex.I))
+'QuadraticTwists.Exceptions.pairChar_conductor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.pairChar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Laplace.laplace_recip_sq' depends on axioms: [propext, Classical.choice, Quot.sound]

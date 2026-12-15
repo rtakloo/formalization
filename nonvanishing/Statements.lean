@@ -1313,6 +1313,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.Laplace.lap_decay
 #check @QuadraticTwists.Exceptions.Laplace.laplace_inversion
 #check @QuadraticTwists.Exceptions.Laplace.laplace_recip
+#check @QuadraticTwists.Exceptions.Laplace.laplace_recip_sq
 #check @QuadraticTwists.Frequency.midCut_continuous
 #check @QuadraticTwists.Frequency.midCut_bounds
 #check @QuadraticTwists.Frequency.midCut_support
@@ -2200,6 +2201,8 @@ import QuadraticTwists
 #check @QuadraticTwists.PairData.positive_threshold
 #check @QuadraticTwists.PairData.joint_nonzero
 #check @QuadraticTwists.PairData.uncondition
+#check @QuadraticTwists.Exceptions.pairChar_conductor_prime
+#check @QuadraticTwists.Exceptions.pairChar_apply
 #check @QuadraticTwists.Exceptions.PairEuler.npow_sqf
 #check @QuadraticTwists.Exceptions.PairEuler.pf_filter_left
 #check @QuadraticTwists.Exceptions.PairEuler.pf_filter_right

@@ -518,3 +518,6 @@ check("Exceptions.PairEuler.listcross_open", ["Exceptions.Laplace.laplace_invers
     "Exceptions.Laplace.lap_integrable_line", "Exceptions.PairEuler.pairF_summable",
     "Exceptions.PairEuler.pairD_summable", "Exceptions.PairEuler.pairF_twist"])
 check("Exceptions.Ratio.zeta_pole_uniform", [])
+check("Exceptions.Laplace.laplace_recip_sq", ["Exceptions.Laplace.laplace_recip"])
+check("Exceptions.pairChar_conductor_prime", [])
+check("Exceptions.pairChar_apply", [])

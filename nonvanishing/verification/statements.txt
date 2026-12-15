@@ -10025,6 +10025,16 @@ QuadraticTwists.Exceptions.Laplace.lap_eq_fourier : ∀ (h : ℝ → ℝ) (c t :
           ↑(∫ (y : ℝ) in Set.Ioi 0, h y) =
             ↑(1 / (2 * Real.pi)) *
               ∫ (t : ℝ), QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑t * Complex.I) / (↑c + ↑t * Complex.I)
+@QuadraticTwists.Exceptions.Laplace.laplace_recip_sq : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ {c : ℝ},
+        0 < c →
+          ↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2 =
+            ↑((1 / (2 * Real.pi)) ^ 2) *
+              ∫ (q : ℝ × ℝ),
+                QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑q.1 * Complex.I) / (↑c + ↑q.1 * Complex.I) *
+                  (QuadraticTwists.Exceptions.Laplace.lap h (↑c + ↑q.2 * Complex.I) / (↑c + ↑q.2 * Complex.I))
 QuadraticTwists.Frequency.midCut_continuous : Continuous QuadraticTwists.Frequency.midCut
 QuadraticTwists.Frequency.midCut_bounds : ∀ (x : ℝ),
   0 ≤ QuadraticTwists.Frequency.midCut x ∧ QuadraticTwists.Frequency.midCut x ≤ 1
@@ -17571,6 +17581,10 @@ QuadraticTwists.Row.expand : ∀ (r : QuadraticTwists.Row),
             ∀ (S : Finset (Fin (R k).n)), (μ k).mass (D k ∩ S) = (μ k).mass (D k) * (R k).law.mass S) →
           (∀ (a : ℝ), 0 < a → Filter.Tendsto (fun k => (μ k).mass ((D k ∩ (R k).good a) \ E k)) Filter.atTop (nhds 0)) →
             z * (1 / 10 ^ 16) ≤ Filter.liminf (fun k => (μ k).mass (E k)) Filter.atTop
+@QuadraticTwists.Exceptions.pairChar_conductor_prime : ∀ {q₁ q₂ : ℕ} (χ₁ : DirichletCharacter ℂ q₁)
+  (χ₂ : DirichletCharacter ℂ q₂) {p : ℕ}, Nat.Prime p → p ∣ q₁ * q₂ → (QuadraticTwists.Exceptions.pairChar χ₁ χ₂) ↑p = 0
+@QuadraticTwists.Exceptions.pairChar_apply : ∀ {q₁ q₂ : ℕ} (χ₁ : DirichletCharacter ℂ q₁) (χ₂ : DirichletCharacter ℂ q₂)
+  {n : ℕ}, n.Coprime (q₁ * q₂) → (QuadraticTwists.Exceptions.pairChar χ₁ χ₂) ↑n = χ₁ ↑n * χ₂ ↑n
 QuadraticTwists.Exceptions.PairEuler.npow_sqf : ∀ (s : ℂ) {d : ℕ},
   Squarefree d → ↑d ^ (-s) = ∏ p ∈ d.primeFactors, ↑p ^ (-s)
 @QuadraticTwists.Exceptions.PairEuler.pf_filter_left : ∀ {d e : ℕ},

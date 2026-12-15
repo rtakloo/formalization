@@ -263,6 +263,7 @@ import QuadraticTwists.OffSeries
 import QuadraticTwists.Original
 import QuadraticTwists.Overlap
 import QuadraticTwists.Pair
+import QuadraticTwists.PairCharacter
 import QuadraticTwists.PairDirichlet
 import QuadraticTwists.PairEuler
 import QuadraticTwists.PairLeakage

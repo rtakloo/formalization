@@ -1312,6 +1312,7 @@ QuadraticTwists/LaplaceLine.lean	79	QuadraticTwists.Exceptions.Laplace.lap_integ
 QuadraticTwists/LaplaceLine.lean	92	QuadraticTwists.Exceptions.Laplace.lap_decay
 QuadraticTwists/LaplaceLine.lean	130	QuadraticTwists.Exceptions.Laplace.laplace_inversion
 QuadraticTwists/LaplaceLine.lean	169	QuadraticTwists.Exceptions.Laplace.laplace_recip
+QuadraticTwists/LaplaceLine.lean	215	QuadraticTwists.Exceptions.Laplace.laplace_recip_sq
 QuadraticTwists/LargeDelta.lean	24	QuadraticTwists.Frequency.midCut_continuous
 QuadraticTwists/LargeDelta.lean	27	QuadraticTwists.Frequency.midCut_bounds
 QuadraticTwists/LargeDelta.lean	34	QuadraticTwists.Frequency.midCut_support
@@ -2199,6 +2200,8 @@ QuadraticTwists/Pair.lean	69	QuadraticTwists.PairData.overlap
 QuadraticTwists/Pair.lean	85	QuadraticTwists.PairData.positive_threshold
 QuadraticTwists/Pair.lean	104	QuadraticTwists.PairData.joint_nonzero
 QuadraticTwists/Pair.lean	128	QuadraticTwists.PairData.uncondition
+QuadraticTwists/PairCharacter.lean	23	QuadraticTwists.Exceptions.pairChar_conductor_prime
+QuadraticTwists/PairCharacter.lean	31	QuadraticTwists.Exceptions.pairChar_apply
 QuadraticTwists/PairDirichlet.lean	41	QuadraticTwists.Exceptions.PairEuler.npow_sqf
 QuadraticTwists/PairDirichlet.lean	47	QuadraticTwists.Exceptions.PairEuler.pf_filter_left
 QuadraticTwists/PairDirichlet.lean	56	QuadraticTwists.Exceptions.PairEuler.pf_filter_right

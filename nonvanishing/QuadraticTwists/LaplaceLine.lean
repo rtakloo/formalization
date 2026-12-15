@@ -210,4 +210,19 @@ theorem laplace_recip {h : ℝ → ℝ} (hd : ContDiff ℝ ∞ h) (hs : HasCompa
   simp_rw [hinner]
   rfl
 
+/-- **The limit value of the double integral** (TeX 3826–3828):
+(∫_0^∞ h)² = (2π)^{-2} ∬_{ℝ²} ĥ(c+it)ĥ(c+iu)/((c+it)(c+iu)) dt du for c > 0. -/
+theorem laplace_recip_sq {h : ℝ → ℝ} (hd : ContDiff ℝ ∞ h) (hs : HasCompactSupport h)
+    {c : ℝ} (hc : 0 < c) :
+    ((∫ y in Set.Ioi (0:ℝ), h y : ℝ) : ℂ)^2 =
+      ((1/(2*π))^2 : ℝ) * ∫ q : ℝ × ℝ, lap h (c + q.1*I) / ((c:ℂ) + q.1*I) *
+        (lap h (c + q.2*I) / ((c:ℂ) + q.2*I)) := by
+  have hprod := integral_prod_mul (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
+    (fun t : ℝ => lap h (c + t*I) / ((c:ℂ) + t*I))
+    (fun t : ℝ => lap h (c + t*I) / ((c:ℂ) + t*I))
+  rw [show (volume : Measure (ℝ × ℝ)) = (volume : Measure ℝ).prod volume from rfl, hprod,
+    laplace_recip hd hs hc]
+  push_cast
+  ring
+
 end QuadraticTwists.Exceptions.Laplace

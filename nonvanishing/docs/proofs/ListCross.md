@@ -118,6 +118,12 @@ double integral uses Mathlib's `integral_tsum_of_summable_integral_norm`, with t
 |F(d,e)|d^{−1/U}e^{−1/U}|ĥ(1+it)||ĥ(1+iu)| (summable by `pairF_summable`, integrable by
 `lap_integrable_line`). Terms with d = 0 or e = 0 vanish since F is supported on squarefree pairs.
 
+## The product character (`PairCharacter.lean`)
+
+`pairChar χ₁ χ₂` = (χ₁ lifted to level q₁q₂)·(χ₂ lifted to level q₁q₂), the imprimitive ψ of
+TeX 3581/3678. `pairChar_conductor_prime`: ψ(p) = 0 for primes p | q₁q₂ (the hypothesis of
+`gzero`, `gratio_bounds`). `pairChar_apply`: ψ(n) = χ₁(n)χ₂(n) for n prime to q₁q₂.
+
 ## The pole factor (`ZetaPole.lean`)
 
 `zeta_pole_uniform`: for every M and ε > 0 there is U₀ such that for U ≥ U₀ and 0 < ‖z‖ ≤ M,
@@ -131,6 +137,8 @@ supported real h:
 - `laplace_inversion`: for every real c and y, h(y) = (1/2π)∫ ĥ(c+it)e^{−(c+it)y} dt.
 - `laplace_recip`: for c > 0, ∫_0^∞ h = (1/2π)∫ ĥ(c+it)/(c+it) dt.
 - `lap_decay`: for each N, ‖ĥ(c+it)‖ ≤ C_N/(1+|t|)^N.
+- `laplace_recip_sq`: (∫_0^∞h)² = (2π)^{−2}∬ ĥ(c+it)ĥ(c+iu)/((c+it)(c+iu)) dt du, the limit value
+  of the normalized double integral (TeX 3826–3828).
 Proved from Mathlib's `Continuous.fourier_inversion` applied to the Schwartz function
 u ↦ h(u)e^{cu}; the 1/z identity integrates the inversion formula over y > 0 (Fubini). No premise.
 
