@@ -1394,6 +1394,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_test
 #print axioms QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_moments
 #print axioms QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_polynomial
+#print axioms QuadraticTwists.Exceptions.PairEuler.natc_sub_one_norm
+#print axioms QuadraticTwists.Exceptions.PairEuler.inv_sub_le
+#print axioms QuadraticTwists.Exceptions.PairEuler.entries_bound
+#print axioms QuadraticTwists.Exceptions.PairEuler.listcross_factorization
+#print axioms QuadraticTwists.Exceptions.PairEuler.gloc_one
+#print axioms QuadraticTwists.Exceptions.PairEuler.gzero
+#print axioms QuadraticTwists.Exceptions.PairEuler.hasProd_le
+#print axioms QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le
+#print axioms QuadraticTwists.Exceptions.PairEuler.gratio_bounds
 #print axioms QuadraticTwists.Lists.pointwise
 #print axioms QuadraticTwists.Lists.Row.finite_bound
 #print axioms QuadraticTwists.Lists.few_eventually

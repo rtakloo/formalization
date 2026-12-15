@@ -1393,6 +1393,15 @@ QuadraticTwists/LinearWick.lean	102	QuadraticTwists.Arithmetic.Joint.LinearGauss
 QuadraticTwists/LinearWick.lean	177	QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_test
 QuadraticTwists/LinearWick.lean	212	QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_moments
 QuadraticTwists/LinearWick.lean	229	QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_polynomial
+QuadraticTwists/ListCrossLocal.lean	24	QuadraticTwists.Exceptions.PairEuler.natc_sub_one_norm
+QuadraticTwists/ListCrossLocal.lean	31	QuadraticTwists.Exceptions.PairEuler.inv_sub_le
+QuadraticTwists/ListCrossLocal.lean	36	QuadraticTwists.Exceptions.PairEuler.entries_bound
+QuadraticTwists/ListCrossLocal.lean	78	QuadraticTwists.Exceptions.PairEuler.listcross_factorization
+QuadraticTwists/ListCrossLocal.lean	92	QuadraticTwists.Exceptions.PairEuler.gloc_one
+QuadraticTwists/ListCrossLocal.lean	114	QuadraticTwists.Exceptions.PairEuler.gzero
+QuadraticTwists/ListCrossLocal.lean	208	QuadraticTwists.Exceptions.PairEuler.hasProd_le
+QuadraticTwists/ListCrossLocal.lean	215	QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le
+QuadraticTwists/ListCrossLocal.lean	228	QuadraticTwists.Exceptions.PairEuler.gratio_bounds
 QuadraticTwists/Lists.lean	26	QuadraticTwists.Lists.pointwise
 QuadraticTwists/Lists.lean	83	QuadraticTwists.Lists.Row.finite_bound
 QuadraticTwists/Lists.lean	117	QuadraticTwists.Lists.few_eventually

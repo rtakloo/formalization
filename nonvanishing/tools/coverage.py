@@ -505,3 +505,12 @@ check("Exceptions.Laplace.laplace_recip", ["Exceptions.Laplace." + name for name
     "laplace_inversion", "lap_eq_fourier", "lap_integrable_line", "lap_continuous_line",
 )])
 check("Exceptions.Laplace.lap_decay", ["Exceptions.Laplace.lap_eq_fourier"])
+check("Exceptions.PairEuler.listcross_factorization", ["Exceptions.PairEuler." + name for name in (
+    "pair_factorization", "entries_bound",
+)])
+check("Exceptions.PairEuler.gzero", ["Exceptions.PairEuler." + name for name in (
+    "gfac_types", "gloc_one",
+)])
+check("Exceptions.PairEuler.gratio_bounds", ["Exceptions.PairEuler.gzero", "Exceptions.PairEuler.gfac_types",
+    "Exceptions.Ratio.ram_near_one_split", "Exceptions.Ratio.ram_size", "Exceptions.Ratio.gprod_near_one",
+    "Exceptions.Ratio.unram_size", "Exceptions.Ratio.fB_near", "Exceptions.Ratio.fD_near"])

@@ -10816,6 +10816,92 @@ QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_polynomial : ∀ (J : ℕ
                                             G
                                               z ∂MeasureTheory.Measure.pi fun x =>
                                               QuadraticTwists.Arithmetic.Transfer.satoTate))
+@QuadraticTwists.Exceptions.PairEuler.natc_sub_one_norm : ∀ {p : ℕ}, 2 ≤ p → ‖↑p - 1‖ = ↑p - 1
+@QuadraticTwists.Exceptions.PairEuler.inv_sub_le : ∀ {p : ℕ}, 2 ≤ p → 1 / (↑p - 1) ≤ 2 / ↑p
+QuadraticTwists.Exceptions.PairEuler.entries_bound : ∀ (qi qj : ℕ) (P : Finset ℕ) {p : ℕ},
+  Nat.Prime p →
+    ∀ {b : ℂ},
+      ‖b‖ ≤ 1 →
+        ‖(QuadraticTwists.Exceptions.PairEuler.entries qi qj P b p).1‖ ≤ 4 / ↑p ∧
+          ‖(QuadraticTwists.Exceptions.PairEuler.entries qi qj P b p).2.1‖ ≤ 4 / ↑p ∧
+            ‖(QuadraticTwists.Exceptions.PairEuler.entries qi qj P b p).2.2‖ ≤ 4 / ↑p
+QuadraticTwists.Exceptions.PairEuler.listcross_factorization : ∀ (qi qj : ℕ) (P : Finset ℕ) {N : ℕ} [inst : NeZero N]
+  (ψ : DirichletCharacter ℂ N) {s v : ℂ},
+  0 < s.re →
+    0 < v.re →
+      ∃ G,
+        HasProd
+            (fun p =>
+              QuadraticTwists.Exceptions.PairEuler.gfac (↑p)
+                (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (ψ ↑↑p) ↑p).1
+                (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (ψ ↑↑p) ↑p).2.1
+                (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (ψ ↑↑p) ↑p).2.2 (ψ ↑↑p) (↑↑p ^ (-s)) (↑↑p ^ (-v)))
+            G ∧
+          ∑' (x : ℕ × ℕ),
+              QuadraticTwists.Exceptions.PairEuler.pairF
+                    (fun p => (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (ψ ↑p) p).1)
+                    (fun p => (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (ψ ↑p) p).2.1)
+                    (fun p => (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (ψ ↑p) p).2.2) x.1 x.2 *
+                  ↑x.1 ^ (-s) *
+                ↑x.2 ^ (-v) =
+            riemannZeta (1 + s) * riemannZeta (1 + v) * DirichletCharacter.LFunction ψ (1 + s + v) /
+                (DirichletCharacter.LFunction ψ (1 + s) * DirichletCharacter.LFunction ψ (1 + v)) *
+              G
+@QuadraticTwists.Exceptions.PairEuler.gloc_one : ∀ {p : ℝ},
+  2 ≤ p → ∀ {b : ℂ}, ‖b‖ ≤ 1 → QuadraticTwists.Exceptions.Ratio.Gloc p b 1 1 = 1
+@QuadraticTwists.Exceptions.PairEuler.gzero : ∀ {qi qj : ℕ},
+  qi ≠ 0 →
+    qj ≠ 0 →
+      ∀ {P : Finset ℕ},
+        (∀ p ∈ P, Nat.Prime p) →
+          ∀ (b : ℕ → ℂ),
+            (∀ (p : ℕ), ‖b p‖ ≤ 1) →
+              (∀ (p : ℕ), p ∣ qi * qj → b p = 0) →
+                HasProd
+                  (fun p =>
+                    QuadraticTwists.Exceptions.PairEuler.gfac (↑p)
+                      (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (b ↑p) ↑p).1
+                      (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (b ↑p) ↑p).2.1
+                      (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (b ↑p) ↑p).2.2 (b ↑p) 1 1)
+                  (QuadraticTwists.Exceptions.PairEuler.cQ (qi.primeFactors ∪ P) *
+                      QuadraticTwists.Exceptions.PairEuler.cQ (qj.primeFactors ∪ P) *
+                    ∏ p ∈ P, (1 - b p / ↑p)⁻¹)
+@QuadraticTwists.Exceptions.PairEuler.hasProd_le : ∀ {ι : Type u_1} {f : ι → ℂ} {G c : ℂ},
+  HasProd f G → ∀ {ε : ℝ} (T : Finset ι), (∀ (S : Finset ι), T ⊆ S → ‖(∏ i ∈ S, f i) * c - 1‖ ≤ ε) → ‖G * c - 1‖ ≤ ε
+@QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le : ∀ {ι : Type u_1} {f : ι → ℂ} {G c : ℂ},
+  HasProd f G → ∀ {ε : ℝ} (T : Finset ι), (∀ (S : Finset ι), T ⊆ S → ‖(∏ i ∈ S, f i) * c‖ ≤ ε) → ‖G * c‖ ≤ ε
+@QuadraticTwists.Exceptions.PairEuler.gratio_bounds : ∀ {qi qj : ℕ},
+  qi ≠ 0 →
+    qj ≠ 0 →
+      ∀ {P : Finset ℕ},
+        (∀ p ∈ P, Nat.Prime p) →
+          ∀ (b : ℕ → ℂ),
+            (∀ (p : ℕ), ‖b p‖ ≤ 1) →
+              (∀ (p : ℕ), p ∣ qi * qj → b p = 0) →
+                ∀ {s v : ℂ},
+                  0 ≤ s.re →
+                    0 ≤ v.re →
+                      ∀ {G : ℂ},
+                        HasProd
+                            (fun p =>
+                              QuadraticTwists.Exceptions.PairEuler.gfac (↑p)
+                                (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (b ↑p) ↑p).1
+                                (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (b ↑p) ↑p).2.1
+                                (QuadraticTwists.Exceptions.PairEuler.entries qi qj P (b ↑p) ↑p).2.2 (b ↑p) (↑↑p ^ (-s))
+                                (↑↑p ^ (-v)))
+                            G →
+                          let G₀ :=
+                            QuadraticTwists.Exceptions.PairEuler.cQ (qi.primeFactors ∪ P) *
+                                QuadraticTwists.Exceptions.PairEuler.cQ (qj.primeFactors ∪ P) *
+                              ∏ p ∈ P, (1 - b p / ↑p)⁻¹;
+                          let J := ↑(QuadraticTwists.Exceptions.Ratio.splitJ (qi * qj * ∏ p ∈ P, p));
+                          ‖G / G₀ - 1‖ ≤
+                              Real.exp
+                                  ((‖s‖ + ‖v‖) *
+                                    (8 * (4 * Real.log 2 * J + Real.log 2) +
+                                      3328 * QuadraticTwists.Exceptions.Ratio.zeta32)) -
+                                1 ∧
+                            ‖G / G₀‖ ≤ Real.exp 32 * J ^ 256 * Real.exp (1056 * QuadraticTwists.Exceptions.Ratio.zeta32)
 @QuadraticTwists.Lists.pointwise : ∀ {t : ℕ},
   0 < t →
     ∀ (v : Fin t → ℝ) (s : Finset (Fin t)) {a : ℝ},

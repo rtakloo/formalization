@@ -1394,6 +1394,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_test
 #check @QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_moments
 #check @QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_polynomial
+#check @QuadraticTwists.Exceptions.PairEuler.natc_sub_one_norm
+#check @QuadraticTwists.Exceptions.PairEuler.inv_sub_le
+#check @QuadraticTwists.Exceptions.PairEuler.entries_bound
+#check @QuadraticTwists.Exceptions.PairEuler.listcross_factorization
+#check @QuadraticTwists.Exceptions.PairEuler.gloc_one
+#check @QuadraticTwists.Exceptions.PairEuler.gzero
+#check @QuadraticTwists.Exceptions.PairEuler.hasProd_le
+#check @QuadraticTwists.Exceptions.PairEuler.hasProd_norm_le
+#check @QuadraticTwists.Exceptions.PairEuler.gratio_bounds
 #check @QuadraticTwists.Lists.pointwise
 #check @QuadraticTwists.Lists.Row.finite_bound
 #check @QuadraticTwists.Lists.few_eventually

@@ -1,0 +1,67 @@
+entries_bound : ∀ (qi qj : ℕ) (P : Finset ℕ) {p : ℕ},
+  Nat.Prime p →
+    ∀ {b : ℂ},
+      ‖b‖ ≤ 1 →
+        ‖(entries qi qj P b p).1‖ ≤ 4 / ↑p ∧ ‖(entries qi qj P b p).2.1‖ ≤ 4 / ↑p ∧ ‖(entries qi qj P b p).2.2‖ ≤ 4 / ↑p
+listcross_factorization : ∀ (qi qj : ℕ) (P : Finset ℕ) {N : ℕ} [inst : NeZero N] (ψ : DirichletCharacter ℂ N) {s v : ℂ},
+  0 < s.re →
+    0 < v.re →
+      ∃ G,
+        HasProd
+            (fun p =>
+              gfac (↑p) (entries qi qj P (ψ ↑↑p) ↑p).1 (entries qi qj P (ψ ↑↑p) ↑p).2.1 (entries qi qj P (ψ ↑↑p) ↑p).2.2
+                (ψ ↑↑p) (↑↑p ^ (-s)) (↑↑p ^ (-v)))
+            G ∧
+          ∑' (x : ℕ × ℕ),
+              pairF (fun p => (entries qi qj P (ψ ↑p) p).1) (fun p => (entries qi qj P (ψ ↑p) p).2.1)
+                    (fun p => (entries qi qj P (ψ ↑p) p).2.2) x.1 x.2 *
+                  ↑x.1 ^ (-s) *
+                ↑x.2 ^ (-v) =
+            riemannZeta (1 + s) * riemannZeta (1 + v) * DirichletCharacter.LFunction ψ (1 + s + v) /
+                (DirichletCharacter.LFunction ψ (1 + s) * DirichletCharacter.LFunction ψ (1 + v)) *
+              G
+@gzero : ∀ {qi qj : ℕ},
+  qi ≠ 0 →
+    qj ≠ 0 →
+      ∀ {P : Finset ℕ},
+        (∀ p ∈ P, Nat.Prime p) →
+          ∀ (b : ℕ → ℂ),
+            (∀ (p : ℕ), ‖b p‖ ≤ 1) →
+              (∀ (p : ℕ), p ∣ qi * qj → b p = 0) →
+                HasProd
+                  (fun p =>
+                    gfac (↑p) (entries qi qj P (b ↑p) ↑p).1 (entries qi qj P (b ↑p) ↑p).2.1
+                      (entries qi qj P (b ↑p) ↑p).2.2 (b ↑p) 1 1)
+                  (cQ (qi.primeFactors ∪ P) * cQ (qj.primeFactors ∪ P) * ∏ p ∈ P, (1 - b p / ↑p)⁻¹)
+@gratio_bounds : ∀ {qi qj : ℕ},
+  qi ≠ 0 →
+    qj ≠ 0 →
+      ∀ {P : Finset ℕ},
+        (∀ p ∈ P, Nat.Prime p) →
+          ∀ (b : ℕ → ℂ),
+            (∀ (p : ℕ), ‖b p‖ ≤ 1) →
+              (∀ (p : ℕ), p ∣ qi * qj → b p = 0) →
+                ∀ {s v : ℂ},
+                  0 ≤ s.re →
+                    0 ≤ v.re →
+                      ∀ {G : ℂ},
+                        HasProd
+                            (fun p =>
+                              gfac (↑p) (entries qi qj P (b ↑p) ↑p).1 (entries qi qj P (b ↑p) ↑p).2.1
+                                (entries qi qj P (b ↑p) ↑p).2.2 (b ↑p) (↑↑p ^ (-s)) (↑↑p ^ (-v)))
+                            G →
+                          let G₀ := cQ (qi.primeFactors ∪ P) * cQ (qj.primeFactors ∪ P) * ∏ p ∈ P, (1 - b p / ↑p)⁻¹;
+                          let J := ↑(QuadraticTwists.Exceptions.Ratio.splitJ (qi * qj * ∏ p ∈ P, p));
+                          ‖G / G₀ - 1‖ ≤
+                              Real.exp
+                                  ((‖s‖ + ‖v‖) *
+                                    (8 * (4 * Real.log 2 * J + Real.log 2) +
+                                      3328 * QuadraticTwists.Exceptions.Ratio.zeta32)) -
+                                1 ∧
+                            ‖G / G₀‖ ≤ Real.exp 32 * J ^ 256 * Real.exp (1056 * QuadraticTwists.Exceptions.Ratio.zeta32)
+'QuadraticTwists.Exceptions.PairEuler.entries_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.listcross_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.gzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.gratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

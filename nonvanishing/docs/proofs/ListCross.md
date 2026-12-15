@@ -89,9 +89,25 @@ but §20.3 needs only *a fixed power* of 1 + B.
   𝒢_p = `gfac` = (1+F(p,1)x+F(1,p)y+F(p,p)xy)(1−x/p)(1−y/p)(1−bxy/p)/((1−bx/p)(1−by/p)).
   L is Mathlib's `DirichletCharacter.LFunction` (imprimitive), as in (20.2). This is TeX
   3786–3791 for Re s, Re v > 0, which is the range used on Re z = Re w = 1.
-- Not yet proved: the formula 𝒢(0,0) = c_{Q_i}c_{Q_j}∏_{p∈P}(1−ψ(p)/p)^{−1} (convergence of the
-  product at s = v = 0 and evaluation; each local value is checked by `gfac_types` together with
-  `gnum_one`), and the instantiated bound |entries| ≤ 4/p feeding `pair_factorization`.
+
+## The two-twist instance, 𝒢(0,0) and the size of 𝒢/𝒢(0,0) (`ListCrossLocal.lean`)
+
+- `entries_bound`: every manuscript entry has norm ≤ 4/p for ‖ψ(p)‖ ≤ 1.
+- `listcross_factorization`: `pair_factorization` for the manuscript's entries and any
+  Dirichlet character ψ (C = 4).
+- `gzero`: if q_i, q_j ≠ 0, P consists of primes and ψ(p) = 0 for p | q_iq_j, the Euler product of
+  the local factors at s = v = 0 converges (only finitely many factors differ from 1; `gloc_one`)
+  and equals c_{Q_i}c_{Q_j}∏_{p∈P}(1−ψ(p)/p)^{−1} with c_Q = ∏_{p|Q}(1−1/p),
+  Q_i = rad(q_i∏_{p∈P}p). This is TeX 3793–3794.
+- `gratio_bounds`: with n = q_iq_j∏_{p∈P}p, J = `splitJ n` ≍ log log n, G the Euler product at
+  (s,v) and G₀ = 𝒢(0,0), for Re s, Re v ≥ 0:
+  ‖G/G₀ − 1‖ ≤ exp((‖s‖+‖v‖)(8(4 log 2·J + log 2) + 3328ζ(3/2))) − 1 and
+  ‖G/G₀‖ ≤ e^{32}J^{256}exp(1056ζ(3/2)). With n ≤ K^{O(1)} and U ≍ log K, the first tends to 0
+  uniformly on ‖s‖+‖v‖ ≤ U^{−1/2}; the second is ≪ (1+B)^{256}. This is TeX 3796–3807. The
+  finite-product bounds pass to the infinite product by closedness (`hasProd_le`,
+  `hasProd_norm_le`). **Deviation of method:** no Mertens premise (dyadic blocks, as before);
+  the manuscript's lower bound 𝒢(0,0) ≫ (1+B)^{−2} is not needed, because the size bound is
+  proved for the normalized product directly.
 
 ## Laplace inversion (`LaplaceLine.lean`)
 
