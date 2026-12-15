@@ -3703,6 +3703,72 @@ QuadraticTwists.Arithmetic.Joint.Cross.remove_pow : ∀ (D : QuadraticTwists.Ari
         QuadraticTwists.Arithmetic.Joint.Cross.residual R j (g j) 0 *
           QuadraticTwists.Arithmetic.Joint.Offset.total
             (QuadraticTwists.MixedSeries.entry (A.p j) (QuadraticTwists.Arithmetic.MixedDiagonal.ψ R ↑j))
+QuadraticTwists.Arithmetic.Sieve.analytic_value : ∀ (R : QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ)
+  (hp : ∀ p ∈ P, Nat.Prime p) (n : ℕ),
+  (QuadraticTwists.Arithmetic.Sieve.analyticPair R P hp).ψ ↑n = ↑(QuadraticTwists.Arithmetic.MixedDiagonal.ψ R n)
+QuadraticTwists.Arithmetic.Sieve.removed_eq : ∀ (R : QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ)
+  (hp : ∀ p ∈ P, Nat.Prime p),
+  (QuadraticTwists.Arithmetic.Sieve.analyticPair R P hp).removed =
+    ↑(∏ p ∈ P, (1 - QuadraticTwists.Arithmetic.Sieve.alpha R.D₁ p * QuadraticTwists.Arithmetic.Sieve.alpha R.D₂ p))
+QuadraticTwists.Arithmetic.Sieve.ordered_eq : QuadraticTwists.Arithmetic.Sieve.OrderedAtOne →
+  ∀ (R : QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+    DirichletCharacter.LFunction (QuadraticTwists.Arithmetic.Sieve.analyticPair R P hp).ψ 1 =
+      ↑(QuadraticTwists.Arithmetic.TraceError.Lproduct R)
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.partial_pos : ∀ {S : Finset ℕ},
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (m : QuadraticTwists.Squarefree.Divisor { x // x ∈ S }) (s : Finset { x // x ∈ S }),
+      0 < QuadraticTwists.Arithmetic.Sieve.CrossPad.partialNum m s
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.partial_coprime : ∀ {S : Finset ℕ},
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (m : QuadraticTwists.Squarefree.Divisor { x // x ∈ S }) {j : { x // x ∈ S }} {s : Finset { x // x ∈ S }},
+      j ∉ s → (↑j).Coprime (QuadraticTwists.Arithmetic.Sieve.CrossPad.partialNum m s)
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.expansion : ∀ {S : Finset ℕ},
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (X Y : QuadraticTwists.Arithmetic.Twist) (m n : QuadraticTwists.Squarefree.Divisor { x // x ∈ S })
+      (s : Finset { x // x ∈ S }),
+      QuadraticTwists.Arithmetic.Sieve.alpha X (QuadraticTwists.Arithmetic.Sieve.CrossPad.partialNum m s) *
+            QuadraticTwists.Arithmetic.Sieve.alpha Y (QuadraticTwists.Arithmetic.Sieve.CrossPad.partialNum n s) *
+          QuadraticTwists.Arithmetic.Sieve.MixedKernel.divisorSum (QuadraticTwists.Arithmetic.Sieve.crossCoeff X Y)
+            (QuadraticTwists.Arithmetic.Sieve.CrossPad.partialNum m s)
+            (QuadraticTwists.Arithmetic.Sieve.CrossPad.partialNum n s) =
+        ∏ j ∈ s,
+          QuadraticTwists.Arithmetic.Sieve.MixedKernel.block (QuadraticTwists.Arithmetic.Sieve.alpha X ↑j)
+            (QuadraticTwists.Arithmetic.Sieve.alpha Y ↑j) (m j) (n j)
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.unit_or_false : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (ha : A.support ⊆ S) (m : QuadraticTwists.Squarefree.Divisor A.Place) (j : { x // x ∈ S }),
+  QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A ha m j = true →
+    QuadraticTwists.Arithmetic.Sieve.alpha A.J.D ↑j ^ 2 = 1 / ↑↑j
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.restricted : ∀ {x y p : ℝ},
+  1 < p →
+    ∀ (m n : Bool),
+      (m = true → x ^ 2 = 1 / p) →
+        (n = true → y ^ 2 = 1 / p) →
+          QuadraticTwists.Arithmetic.Sieve.MixedKernel.block x y m n =
+            QuadraticTwists.Arithmetic.Sieve.MixedKernel.signedBlock p (p * (x * y)) m n
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.common : ∀ {S : Finset ℕ} (R : QuadraticTwists.Arithmetic.Pair)
+  (P : Finset ℕ) (a : ℝ),
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (ha : (QuadraticTwists.Arithmetic.Sieve.box (QuadraticTwists.Arithmetic.Joint.first R) P a).support ⊆ S)
+      (hb : (QuadraticTwists.Arithmetic.Sieve.box (QuadraticTwists.Arithmetic.Joint.second R) P a).support ⊆ S)
+      (w :
+        QuadraticTwists.Squarefree.Divisor
+            (QuadraticTwists.Arithmetic.Sieve.box (QuadraticTwists.Arithmetic.Joint.first R) P a).Place →
+          ℝ)
+      (v :
+        QuadraticTwists.Squarefree.Divisor
+            (QuadraticTwists.Arithmetic.Sieve.box (QuadraticTwists.Arithmetic.Joint.second R) P a).Place →
+          ℝ),
+      let A := QuadraticTwists.Arithmetic.Sieve.box (QuadraticTwists.Arithmetic.Joint.first R) P a;
+      let B := QuadraticTwists.Arithmetic.Sieve.box (QuadraticTwists.Arithmetic.Joint.second R) P a;
+      QuadraticTwists.Arithmetic.Sieve.CrossTransport.paired A B w v
+          (QuadraticTwists.Arithmetic.Sieve.MixedTransport.kernel R) =
+        ∑ m,
+          ∑ n,
+            w m * v n *
+              ∏ j,
+                QuadraticTwists.MixedSeries.entry (↑↑j) (QuadraticTwists.Arithmetic.Sieve.CrossPad.productValue R ↑j)
+                  (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A ha m j)
+                  (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad B hb n j)
 QuadraticTwists.Exceptions.PairEuler.MovingPair.line_re : ∀ (t : ℝ),
   (QuadraticTwists.Exceptions.PairEuler.MovingPair.line t).re = 1
 QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_continuous : ∀
@@ -4249,6 +4315,48 @@ QuadraticTwists.Arithmetic.Sieve.twist_main_limit : ∀ (A B : ℕ → Quadratic
                 (QuadraticTwists.MixedSeries.rect (⇑(QuadraticTwists.Arithmetic.MixedCharacter.signed R))
                     (QuadraticTwists.Arithmetic.MixedDiagonal.ψ R) (T ∪ P) -
                   fun x x => QuadraticTwists.MixedSeries.baseTerm R (T ∪ P) X)
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.pad_lift : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) (m : QuadraticTwists.Squarefree.Divisor A.Place) (j : A.Place),
+  QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h m (QuadraticTwists.Arithmetic.Sieve.CrossPad.lift A h j) = m j
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.pad_inj : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S), Function.Injective (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h)
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.off : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) {m : QuadraticTwists.Squarefree.Divisor { x // x ∈ S }},
+  m ∉ Set.range (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h) → ∃ j, ↑j ∉ A.support ∧ m j = true
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.prod_pad : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) {M : Type} [inst : CommMonoid M] (m n : QuadraticTwists.Squarefree.Divisor A.Place)
+  (f : ℕ → Bool → Bool → M),
+  (∀ (p : ℕ), f p false false = 1) →
+    ∏ j, f (↑j) (m j) (n j) =
+      ∏ j,
+        f (↑j) (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h m j)
+          (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h n j)
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.num_pad : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) (m : QuadraticTwists.Squarefree.Divisor A.Place),
+  QuadraticTwists.Arithmetic.Sieve.CrossPad.num (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h m) =
+    QuadraticTwists.Arithmetic.HarmonicBox.ix A m
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.extend_pad : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) (w : QuadraticTwists.Squarefree.Divisor A.Place → ℝ)
+  (m : QuadraticTwists.Squarefree.Divisor A.Place),
+  QuadraticTwists.Arithmetic.Sieve.CrossPad.extend A h w (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h m) = w m
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.extend_off : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) (w : QuadraticTwists.Squarefree.Divisor A.Place → ℝ)
+  {m : QuadraticTwists.Squarefree.Divisor { x // x ∈ S }},
+  m ∉ Set.range (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h) →
+    QuadraticTwists.Arithmetic.Sieve.CrossPad.extend A h w m = 0
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.pad_coeff : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) (w : QuadraticTwists.Squarefree.Divisor A.Place → ℝ)
+  (m : QuadraticTwists.Squarefree.Divisor A.Place),
+  QuadraticTwists.Squarefree.coeff QuadraticTwists.Arithmetic.Sieve.CrossPad.prime
+      (QuadraticTwists.Arithmetic.Sieve.CrossPad.extend A h w) (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h m) =
+    QuadraticTwists.Squarefree.coeff A.p w m
+@QuadraticTwists.Arithmetic.Sieve.CrossPad.coeff_off : ∀ {S : Finset ℕ} (A : QuadraticTwists.Arithmetic.Sieve.Box)
+  (h : A.support ⊆ S) (w : QuadraticTwists.Squarefree.Divisor A.Place → ℝ)
+  {m : QuadraticTwists.Squarefree.Divisor { x // x ∈ S }},
+  m ∉ Set.range (QuadraticTwists.Arithmetic.Sieve.CrossPad.pad A h) →
+    QuadraticTwists.Squarefree.coeff QuadraticTwists.Arithmetic.Sieve.CrossPad.prime
+        (QuadraticTwists.Arithmetic.Sieve.CrossPad.extend A h w) m =
+      0
 QuadraticTwists.MixedSeries.run_empty : ∀ (M : ℕ → QuadraticTwists.Squarefree.Block)
   (f : QuadraticTwists.MixedSeries.Plane), QuadraticTwists.MixedSeries.runBlocks M ∅ f = f
 QuadraticTwists.MixedSeries.run_insert : ∀ (M : ℕ → QuadraticTwists.Squarefree.Block) (S : Finset ℕ) {p : ℕ},

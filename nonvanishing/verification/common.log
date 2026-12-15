@@ -1,0 +1,20 @@
+@CrossPad.common : ∀ {S : Finset ℕ} (R : QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ) (a : ℝ),
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (ha : (box (QuadraticTwists.Arithmetic.Joint.first R) P a).support ⊆ S)
+      (hb : (box (QuadraticTwists.Arithmetic.Joint.second R) P a).support ⊆ S)
+      (w : QuadraticTwists.Squarefree.Divisor (box (QuadraticTwists.Arithmetic.Joint.first R) P a).Place → ℝ)
+      (v : QuadraticTwists.Squarefree.Divisor (box (QuadraticTwists.Arithmetic.Joint.second R) P a).Place → ℝ),
+      let A := box (QuadraticTwists.Arithmetic.Joint.first R) P a;
+      let B := box (QuadraticTwists.Arithmetic.Joint.second R) P a;
+      CrossTransport.paired A B w v (MixedTransport.kernel R) =
+        ∑ m,
+          ∑ n,
+            w m * v n *
+              ∏ j,
+                QuadraticTwists.MixedSeries.entry (↑↑j) (CrossPad.productValue R ↑j) (CrossPad.pad A ha m j)
+                  (CrossPad.pad B hb n j)
+ordered_eq : OrderedAtOne →
+  ∀ (R : QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+    DirichletCharacter.LFunction (analyticPair R P hp).ψ 1 = ↑(QuadraticTwists.Arithmetic.TraceError.Lproduct R)
+'QuadraticTwists.Arithmetic.Sieve.CrossPad.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.ordered_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

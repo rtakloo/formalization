@@ -236,3 +236,20 @@ on the trace diagonal. CrossTransport.local_remainder leaves the scalar
 product over P only for r = 1. CrossTransport.nonconstant proves the zero
 limit for r ≠ 1 without the Hadamard or zero-free hypotheses. The value of
 the remaining constant diagonal still needs comparison with the F-series.
+
+### Matching conductors and coordinates
+
+CrossCharacter proves equality of character values at every integer, including
+nonunits, and matches the finite product of removed factors. OrderedAtOne is
+an explicit standard external premise for nonprincipal Dirichlet characters.
+The Dirichlet series at 1 uses ordinary increasing partial sums (Dirichlet
+test and Abel continuity from the right), as required by TraceError.Lproduct.
+The hypothesis is not an assertion of absolute convergence.
+
+CrossPad and CrossCommon extend each squarefree divisor by false outside
+its original support. The inversion matrix has zero in the lower left
+corner, so transformed coefficients also vanish off that image. At a
+one-sided ramified prime only the selected character needs its square
+identity. The full signed block can therefore be used on supported pairs
+before applying the tensor congruence. CrossPad.common proves the transformed
+finite diagonal without requiring the two excluded sets to coincide.

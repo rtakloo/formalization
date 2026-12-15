@@ -54,6 +54,8 @@ import QuadraticTwists.Cost
 import QuadraticTwists.CountingWindows
 import QuadraticTwists.CrossAsymptotic
 import QuadraticTwists.CrossCancel
+import QuadraticTwists.CrossCharacter
+import QuadraticTwists.CrossCommon
 import QuadraticTwists.CrossDomination
 import QuadraticTwists.CrossError
 import QuadraticTwists.CrossEstimate
@@ -63,6 +65,7 @@ import QuadraticTwists.CrossLimit
 import QuadraticTwists.CrossMain
 import QuadraticTwists.CrossMass
 import QuadraticTwists.CrossOmit
+import QuadraticTwists.CrossPad
 import QuadraticTwists.CrossPlane
 import QuadraticTwists.CrossRows
 import QuadraticTwists.CrossScale

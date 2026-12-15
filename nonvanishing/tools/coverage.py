@@ -544,3 +544,8 @@ check("Arithmetic.Sieve.CrossTransport.spectral_remainder", ["Arithmetic.Sieve.C
 check("Arithmetic.Sieve.CrossTransport.nonconstant", ["Arithmetic.Sieve.CrossTransport.spectral_remainder",
     "Arithmetic.Sieve.MixedCorrection.moving_expansion", "Arithmetic.Sieve.MixedCorrection.main_insert",
     "Arithmetic.Sieve.MixedCorrection.alpha_range"])
+check("Arithmetic.Sieve.CrossPad.common", ["Arithmetic.Sieve.cross_transform",
+    "Arithmetic.Sieve.CrossPad.restricted", "Arithmetic.Sieve.CrossPad.coeff_off",
+    "Arithmetic.Sieve.CrossPad.expansion"])
+check("Arithmetic.Sieve.ordered_eq", ["Arithmetic.MixedCharacter.converges",
+    "Arithmetic.Sieve.analytic_value", "Arithmetic.Sieve.twist_nonprincipal"])
