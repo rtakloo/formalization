@@ -33,7 +33,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Corollary 20.2](#item-20-2) | 53 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
 | [Theorem 20.3](#item-20-3) | 53 | Partial | Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. VaryProjection.simultaneous_and_plus proves the moving pair and plus-space conclusions. The Gaussian window result remains open. |
 | [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
-| [Theorem 20.5](#item-20-5) | 57 | Conditional | Resonance.theorem20_5 gives the count under truncated sum, prime, weight and moment assumptions. The analytic and Hecke realizations are open. |
+| [Theorem 20.5](#item-20-5) | 57 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
 | [Theorem 21.1](#item-21-1) | 60 | Conditional | Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. CoefficientLimits and arithmetic transfer remain. |
 | [Proposition 21.2](#item-21-2) | 61 | Partial | DerivativeResidue proves the residue calculation and polynomial identities. Differentiated trace asymptotics and coefficient limits are open. |
 | [Theorem 22.1](#item-22-1) | 66 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
@@ -597,7 +597,7 @@ $\gg_{D_1,D_2,u,v,\varepsilon} K^{1-\varepsilon}$.
 
 ## Item 20.5
 
-Theorem 20.5, page 57, TeX lines 4222–4232. **Conditional.** Resonance.theorem20_5 gives the count under truncated sum, prime, weight and moment assumptions. The analytic and Hecke realizations are open.
+Theorem 20.5, page 57, TeX lines 4222–4232. **Relative.** Arithmetic.Large.theorem20_5 proves the full open range by geometric subdivision of the agreement primes.
 
 ```tex
 \begin{theorem}\label{thm:pairlarge}

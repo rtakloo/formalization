@@ -19,3 +19,7 @@ Unverified drafts may be recovered from branch recovery/classical-2026-12-15-121
 ## 12:29 CST integration
 
 546 modules, 4,248 public declarations. VaryProjectionResult now proves the moving simultaneous size and plus-space assertions of 20.3. VaryRows deletes primes of both conductors at negligible covariance cost. VarySquarePair gives the linear and square tests for the resulting rows. Resume with mixed signed tests, conditional projections, then window transfer. ResonatorTransfer reduces 20.5 to the prime construction. DiffTraceOperator and Volterra prove the operator calculation. SimpleZeroFirst and Reduction still require the differentiated diagonal and residual estimates. The external input for projection cancellation is SmallProduct.SW.
+
+## 12:34 CST integration
+
+572 modules, 4,346 public declarations. ResonatorFinal closes 20.5 for fixed twists. VaryEuler, VarySquareSix, VaryProjectionRows and Cutoff reduce the moving window calculation to the remaining signed moment and transfer steps. SimpleZeroPair specifies the aggregate error and diagonal-coefficient obligations of 21.2. Start at mixed_from_coefficients. DiffTraceShift and Laurent cover the contour and local expansions only.

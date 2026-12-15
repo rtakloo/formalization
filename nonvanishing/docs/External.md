@@ -46,3 +46,7 @@ The elaborated signatures in verification/statements.txt govern the precise scop
 * SmallProduct.Siegel is an ineffective primitive real zero-free disk. SmallProduct.SW is reciprocal-weighted Siegel–Walfisz. VariableListResult uses the former and has no Gaussian hypothesis.
 * Arithmetic.Large uses Cubic (Petrow–Young short interval estimate with general-modulus extension and nonnegativity), Weight (Lau–Tsang), and Siegel (ineffective lower bound). The lower bound replaces the Davenport route in 20.4.
 * The gamma jet uses a compact-shift Stirling ratio. Differentiated trace residuals and harmonic moment tests in the SimpleZero modules are open internal goals.
+
+* Large.MertensAP, used in ResonatorMertens, is the first Mertens theorem in fixed progressions in character form. ResonatorWindow, Table, Tune and Rows construct the finite rows of 20.5 internally.
+* SmallProduct.EulerAtOne in VaryEuler is convergence of the ordered Euler product for each real nonprincipal Dirichlet character. The uniform estimate truncated_uniform follows by applying SW beyond the cutoff. No uniform convergence is assumed.
+* DiffTrace.GaussianShift is a contour identity for even Gaussian kernels on bounded strips. Its use in DiffTraceShift supplies the line moves. This step alone gives no arithmetic trace estimate.
