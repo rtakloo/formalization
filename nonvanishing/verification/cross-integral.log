@@ -1,0 +1,27 @@
+@cross_bounds : ∀ {i j : ℕ} (P : Finset ℕ) (ψ : DirichletCharacter ℂ (i * j)) [inst : NeZero (i * j)],
+  (∀ p ∈ P, Nat.Prime p) →
+    ∀ {s v : ℂ},
+      0 < s.re →
+        0 < v.re →
+          let J := QuadraticTwists.Exceptions.Ratio.splitJ (i * j * ∏ p ∈ P, p);
+          ‖crossG P ψ s v / crossBase P ψ - 1‖ ≤
+              Real.exp
+                  ((‖s‖ + ‖v‖) *
+                    (8 * (4 * Real.log 2 * ↑J + Real.log 2) + 3328 * QuadraticTwists.Exceptions.Ratio.zeta32)) -
+                1 ∧
+            ‖crossG P ψ s v / crossBase P ψ‖ ≤
+              Real.exp 32 * ↑J ^ 256 * Real.exp (1056 * QuadraticTwists.Exceptions.Ratio.zeta32)
+@cross_integral : ∀ {i j : ℕ} (P : Finset ℕ) (ψ : DirichletCharacter ℂ (i * j)) [inst : NeZero (i * j)] {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ {U : ℝ},
+        0 < U →
+          DirichletCharacter.LFunction ψ 1 / (↑U ^ 2 * crossBase P ψ) *
+              ∑' (x : ℕ × ℕ), crossCoeff P ψ x.1 x.2 * ↑(h (Real.log ↑x.1 / U)) * ↑(h (Real.log ↑x.2 / U)) =
+            ↑((1 / (2 * Real.pi)) ^ 2) *
+              ∫ (q : ℝ × ℝ),
+                QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.1 * Complex.I) *
+                    QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.2 * Complex.I) *
+                  crossKernel P ψ U (1 + ↑q.1 * Complex.I) (1 + ↑q.2 * Complex.I)
+'QuadraticTwists.Exceptions.PairEuler.cross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.PairEuler.cross_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

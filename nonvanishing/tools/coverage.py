@@ -521,3 +521,7 @@ check("Exceptions.Ratio.zeta_pole_uniform", [])
 check("Exceptions.Laplace.laplace_recip_sq", ["Exceptions.Laplace.laplace_recip"])
 check("Exceptions.pairChar_conductor_prime", [])
 check("Exceptions.pairChar_apply", [])
+check("Exceptions.PairEuler.cross_bounds", ["Exceptions.PairEuler.gratio_bounds",
+    "Exceptions.PairEuler.listcross_factorization"])
+check("Exceptions.PairEuler.cross_integral", ["Exceptions.PairEuler.listcross_open",
+    "Exceptions.PairEuler.cross_factor", "Exceptions.PairEuler.listcross_factorization"])

@@ -10826,6 +10826,46 @@ QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_polynomial : ∀ (J : ℕ
                                             G
                                               z ∂MeasureTheory.Measure.pi fun x =>
                                               QuadraticTwists.Arithmetic.Transfer.satoTate))
+@QuadraticTwists.Exceptions.PairEuler.cross_factor : ∀ {i j : ℕ} (P : Finset ℕ) (ψ : DirichletCharacter ℂ (i * j))
+  [inst : NeZero (i * j)] {s v : ℂ},
+  0 < s.re →
+    0 < v.re →
+      ∑' (x : ℕ × ℕ), QuadraticTwists.Exceptions.PairEuler.crossCoeff P ψ x.1 x.2 * ↑x.1 ^ (-s) * ↑x.2 ^ (-v) =
+        riemannZeta (1 + s) * riemannZeta (1 + v) * DirichletCharacter.LFunction ψ (1 + s + v) /
+            (DirichletCharacter.LFunction ψ (1 + s) * DirichletCharacter.LFunction ψ (1 + v)) *
+          QuadraticTwists.Exceptions.PairEuler.crossG P ψ s v
+@QuadraticTwists.Exceptions.PairEuler.cross_bounds : ∀ {i j : ℕ} (P : Finset ℕ) (ψ : DirichletCharacter ℂ (i * j))
+  [inst : NeZero (i * j)],
+  (∀ p ∈ P, Nat.Prime p) →
+    ∀ {s v : ℂ},
+      0 < s.re →
+        0 < v.re →
+          let J := QuadraticTwists.Exceptions.Ratio.splitJ (i * j * ∏ p ∈ P, p);
+          ‖QuadraticTwists.Exceptions.PairEuler.crossG P ψ s v / QuadraticTwists.Exceptions.PairEuler.crossBase P ψ -
+                  1‖ ≤
+              Real.exp
+                  ((‖s‖ + ‖v‖) *
+                    (8 * (4 * Real.log 2 * ↑J + Real.log 2) + 3328 * QuadraticTwists.Exceptions.Ratio.zeta32)) -
+                1 ∧
+            ‖QuadraticTwists.Exceptions.PairEuler.crossG P ψ s v / QuadraticTwists.Exceptions.PairEuler.crossBase P ψ‖ ≤
+              Real.exp 32 * ↑J ^ 256 * Real.exp (1056 * QuadraticTwists.Exceptions.Ratio.zeta32)
+@QuadraticTwists.Exceptions.PairEuler.shifted_pos : ∀ {U : ℝ},
+  0 < U → ∀ (t : ℝ), 0 < (QuadraticTwists.Exceptions.PairEuler.shifted U t).re
+@QuadraticTwists.Exceptions.PairEuler.cross_integral : ∀ {i j : ℕ} (P : Finset ℕ) (ψ : DirichletCharacter ℂ (i * j))
+  [inst : NeZero (i * j)] {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ {U : ℝ},
+        0 < U →
+          DirichletCharacter.LFunction ψ 1 / (↑U ^ 2 * QuadraticTwists.Exceptions.PairEuler.crossBase P ψ) *
+              ∑' (x : ℕ × ℕ),
+                QuadraticTwists.Exceptions.PairEuler.crossCoeff P ψ x.1 x.2 * ↑(h (Real.log ↑x.1 / U)) *
+                  ↑(h (Real.log ↑x.2 / U)) =
+            ↑((1 / (2 * Real.pi)) ^ 2) *
+              ∫ (q : ℝ × ℝ),
+                QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.1 * Complex.I) *
+                    QuadraticTwists.Exceptions.Laplace.lap h (1 + ↑q.2 * Complex.I) *
+                  QuadraticTwists.Exceptions.PairEuler.crossKernel P ψ U (1 + ↑q.1 * Complex.I) (1 + ↑q.2 * Complex.I)
 @QuadraticTwists.Exceptions.PairEuler.natc_sub_one_norm : ∀ {p : ℕ}, 2 ≤ p → ‖↑p - 1‖ = ↑p - 1
 @QuadraticTwists.Exceptions.PairEuler.inv_sub_le : ∀ {p : ℕ}, 2 ≤ p → 1 / (↑p - 1) ≤ 2 / ↑p
 QuadraticTwists.Exceptions.PairEuler.entries_bound : ∀ (qi qj : ℕ) (P : Finset ℕ) {p : ℕ},
@@ -10866,7 +10906,7 @@ QuadraticTwists.Exceptions.PairEuler.listcross_factorization : ∀ (qi qj : ℕ)
         (∀ p ∈ P, Nat.Prime p) →
           ∀ (b : ℕ → ℂ),
             (∀ (p : ℕ), ‖b p‖ ≤ 1) →
-              (∀ (p : ℕ), p ∣ qi * qj → b p = 0) →
+              (∀ (p : ℕ), Nat.Prime p → p ∣ qi * qj → b p = 0) →
                 HasProd
                   (fun p =>
                     QuadraticTwists.Exceptions.PairEuler.gfac (↑p)
@@ -10887,7 +10927,7 @@ QuadraticTwists.Exceptions.PairEuler.listcross_factorization : ∀ (qi qj : ℕ)
         (∀ p ∈ P, Nat.Prime p) →
           ∀ (b : ℕ → ℂ),
             (∀ (p : ℕ), ‖b p‖ ≤ 1) →
-              (∀ (p : ℕ), p ∣ qi * qj → b p = 0) →
+              (∀ (p : ℕ), Nat.Prime p → p ∣ qi * qj → b p = 0) →
                 ∀ {s v : ℂ},
                   0 ≤ s.re →
                     0 ≤ v.re →

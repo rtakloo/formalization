@@ -113,7 +113,7 @@ def cQ (A : Finset ℕ) : ℂ := ∏ p ∈ A, (1 - 1/(p:ℂ))
 /-- **The value 𝒢(0,0)** (TeX 3793–3794). -/
 theorem gzero {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime) (b : ℕ → ℂ) (hb1 : ∀ p, ‖b p‖ ≤ 1)
-    (hb0 : ∀ p, p ∣ qi * qj → b p = 0) :
+    (hb0 : ∀ p : ℕ, p.Prime → p ∣ qi * qj → b p = 0) :
     HasProd (fun p : Nat.Primes => gfac p (entries qi qj P (b p) p).1
         (entries qi qj P (b p) p).2.1 (entries qi qj P (b p) p).2.2 (b p) 1 1)
       (cQ (qi.primeFactors ∪ P) * cQ (qj.primeFactors ∪ P) * ∏ p ∈ P, (1 - b p/p)⁻¹) := by
@@ -131,7 +131,7 @@ theorem gzero {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finset ℕ}
       else if p ∣ qi ∧ p ∣ qj then Ratio.fC p 1 1
       else if p ∣ qi then Ratio.fB p 1 1
       else if p ∣ qj then Ratio.fB p 1 1
-      else Ratio.Gloc p (b p) 1 1 := fun p _ => gfac_types qi qj P (b p) 1 1 (hb0 p)
+      else Ratio.Gloc p (b p) 1 1 := fun p hp => gfac_types qi qj P (b p) 1 1 (hb0 p hp)
   have hout : ∀ p : Nat.Primes, p ∉ T.subtype Nat.Prime → g p = 1 := by
     intro p hp
     have hpT : (p:ℕ) ∉ T := fun h => hp (Finset.mem_subtype.mpr h)
@@ -227,7 +227,7 @@ and at (0,0). For Re s, Re v ≥ 0:
 * ‖G/G₀‖ ≤ e^{32} J^{256} exp(1056 ζ(3/2)), a fixed power of 1 + log log n. -/
 theorem gratio_bounds {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime) (b : ℕ → ℂ) (hb1 : ∀ p, ‖b p‖ ≤ 1)
-    (hb0 : ∀ p, p ∣ qi * qj → b p = 0) {s v : ℂ} (hs : 0 ≤ s.re) (hv : 0 ≤ v.re) {G : ℂ}
+    (hb0 : ∀ p : ℕ, p.Prime → p ∣ qi * qj → b p = 0) {s v : ℂ} (hs : 0 ≤ s.re) (hv : 0 ≤ v.re) {G : ℂ}
     (hG : HasProd (fun p : Nat.Primes => gfac p (entries qi qj P (b p) p).1
         (entries qi qj P (b p) p).2.1 (entries qi qj P (b p) p).2.2 (b p)
         ((p:ℂ)^(-s)) ((p:ℂ)^(-v))) G) :
@@ -255,7 +255,7 @@ theorem gratio_bounds {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finse
     · exact dvd_mul_of_dvd_left (Nat.dvd_of_mem_primeFactors h) _
     · exact dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem _ h) _
   -- values at (1,1) are nonzero on T, and their product is G₀
-  have htype := fun p x y => gfac_types qi qj P (p := p) (b p) x y (hb0 p)
+  have htype := fun p hp x y => gfac_types qi qj P (p := p) (b p) x y (hb0 p hp)
   have hG0 : ∏ p ∈ T, g p 1 1 = G₀ := by
     have h1 := gzero hqi hqj hP b hb1 hb0
     have hout : ∀ p : Nat.Primes, p ∉ T.subtype Nat.Prime → g p 1 1 = 1 := by
@@ -268,7 +268,7 @@ theorem gratio_bounds {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finse
       have hnj : ¬ (p:ℕ) ∣ qj := fun h => hpT (Finset.mem_union_left _
         (Nat.mem_primeFactors.mpr ⟨p.2, dvd_mul_of_dvd_right h qi, hqq⟩))
       simp only [g]
-      rw [htype, if_neg hnP, if_neg (fun h => hni h.1), if_neg hni, if_neg hnj]
+      rw [htype p p.2, if_neg hnP, if_neg (fun h => hni h.1), if_neg hni, if_neg hnj]
       exact gloc_one (by exact_mod_cast p.2.two_le) (hb1 p)
     have h2 := hasProd_prod_of_ne_finset_one hout
     have := h1.unique h2
@@ -302,7 +302,7 @@ theorem gratio_bounds {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finse
     intro p hp x y hx hy
     have hp2 : (2:ℝ) ≤ p := by exact_mod_cast (hT p hp).two_le
     simp only [ρ, g]
-    rw [htype, htype]
+    rw [htype p (hT p hp), htype p (hT p hp)]
     by_cases hPp : p ∈ P
     · rw [if_pos hPp, if_pos hPp]; exact Ratio.fD_near hp2 (hb1 p) hx hy
     rw [if_neg hPp, if_neg hPp]
@@ -360,7 +360,7 @@ theorem gratio_bounds {qi qj : ℕ} (hqi : qi ≠ 0) (hqj : qj ≠ 0) {P : Finse
       have hnj : ¬ (p:ℕ) ∣ qj := fun h => hpT (Finset.mem_union_left _
         (Nat.mem_primeFactors.mpr ⟨p.2, dvd_mul_of_dvd_right h qi, hqq⟩))
       simp only [g]
-      rw [htype, if_neg hnP, if_neg (fun h => hni h.1), if_neg hni, if_neg hnj]
+      rw [htype p p.2, if_neg hnP, if_neg (fun h => hni h.1), if_neg hni, if_neg hnj]
     rw [Finset.prod_congr rfl hun, hT'T, ← hG0]
     simp only [ρ, Function.Embedding.coe_subtype]
     rw [Finset.prod_div_distrib]

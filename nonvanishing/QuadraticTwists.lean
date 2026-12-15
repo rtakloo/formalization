@@ -156,6 +156,7 @@ import QuadraticTwists.LeadingSums
 import QuadraticTwists.Linear
 import QuadraticTwists.LinearGaussian
 import QuadraticTwists.LinearWick
+import QuadraticTwists.ListCrossIntegral
 import QuadraticTwists.ListCrossLocal
 import QuadraticTwists.ListCrossOpen
 import QuadraticTwists.Lists

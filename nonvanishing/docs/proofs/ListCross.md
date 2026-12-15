@@ -146,3 +146,16 @@ u ↦ h(u)e^{cu}; the 1/z identity integrates the inversion formula over y > 0 (
 3. Dominated convergence for the normalized double integral, split at |z|+|w| = U^{1/2}.
 4. The Hecke expansion with eq:mixed, the total error O(K^{−1/2+ε}√(q_iq_j)X²), and H_i ∼ c_{Q_i}U.
 5. Feeding the result into `Exceptions.Estimates` (the mixed hypothesis).
+
+### Normalized double integral (15 December 2026)
+
+`cross_integral` in ListCrossIntegral.lean (namespace Exceptions.PairEuler) inserts the
+absolutely convergent factorization at the two shifted arguments into listcross_open.
+The normalization is L(1,ψ)/(U² G₀). The two factors ζ/U, the ratio of four
+L-values and the Euler product divided by G₀ are separated in crossKernel.
+The proof uses the totalized division identities without cancelling an unknown
+denominator. cross_bounds supplies both estimates for this actual product at
+positive real parts. In gzero and gratio_bounds the zero condition is now
+restricted to prime divisors. Requiring it for all divisors would force ψ(1)=0.
+The general character at level ij satisfies the corrected condition by vanishing
+on nonunits. This step makes no assertion of convergence as U tends to infinity.
