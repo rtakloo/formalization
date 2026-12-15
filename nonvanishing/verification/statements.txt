@@ -3879,6 +3879,38 @@ QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows : ∀ (U : ℕ → Quadrati
                                                   z ∂MeasureTheory.Measure.pi fun x =>
                                                   QuadraticTwists.Arithmetic.Transfer.satoTate) *
                                               QuadraticTwists.Gaussian.limitMass I ξ))
+@QuadraticTwists.Exceptions.PairEuler.pole_quotient : ∀ {U : ℕ → ℝ},
+  Filter.Tendsto U Filter.atTop Filter.atTop →
+    ∀ {z : ℂ}, z ≠ 0 → Filter.Tendsto (fun k => riemannZeta (1 + z / ↑(U k)) / ↑(U k)) Filter.atTop (nhds z⁻¹)
+QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit : ∀
+  (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {U : ℕ → ℝ},
+  Filter.Tendsto U Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun k => (a k).width / U k) Filter.atTop (nhds 0) →
+      ∀ {z w : ℂ},
+        0 < z.re →
+          0 < w.re →
+            Filter.Tendsto
+              (fun k =>
+                QuadraticTwists.Exceptions.PairEuler.crossG (a k).P (a k).ψ (z / ↑(U k)) (w / ↑(U k)) /
+                  QuadraticTwists.Exceptions.PairEuler.crossBase (a k).P (a k).ψ)
+              Filter.atTop (nhds 1)
+QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit : ∀
+  (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {C θ : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      ∀ {K t : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          Filter.Tendsto t Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                Filter.Tendsto (fun k => (a k).width / (θ * Real.log (K k))) Filter.atTop (nhds 0) →
+                  ∀ {z w : ℂ},
+                    0 < z.re →
+                      0 < w.re →
+                        Filter.Tendsto
+                          (fun k =>
+                            QuadraticTwists.Exceptions.PairEuler.crossKernel (a k).P (a k).ψ (θ * Real.log (K k)) z w)
+                          Filter.atTop (nhds (z⁻¹ * w⁻¹))
 @QuadraticTwists.MixedSeries.uniform_shift : ∀ {p e X A : ℝ} {f : QuadraticTwists.MixedSeries.Plane},
   2 ≤ p →
     |e| ≤ 1 →

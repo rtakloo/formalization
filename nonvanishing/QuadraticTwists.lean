@@ -55,6 +55,7 @@ import QuadraticTwists.CountingWindows
 import QuadraticTwists.CrossCancel
 import QuadraticTwists.CrossEstimate
 import QuadraticTwists.CrossGaussian
+import QuadraticTwists.CrossLimit
 import QuadraticTwists.CrossOmit
 import QuadraticTwists.CrossPlane
 import QuadraticTwists.CrossRows

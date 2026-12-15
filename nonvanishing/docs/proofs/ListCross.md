@@ -159,3 +159,12 @@ positive real parts. In gzero and gratio_bounds the zero condition is now
 restricted to prime divisors. Requiring it for all divisors would force ψ(1)=0.
 The general character at level ij satisfies the corrected condition by vanishing
 on nonunits. This step makes no assertion of convergence as U tends to infinity.
+
+### Pointwise limit for moving pairs
+
+MovingPair.kernel_limit in CrossLimit.lean proves convergence to 1/(zw) at
+each fixed pair of arguments of positive real part. Levels, characters and
+excluded primes may vary. The proof uses Ratio.Hadamard through ratio_all.
+The explicit good condition records nontriviality, level and primitive
+zero exclusion. The width J must satisfy J/U → 0. This limit alone does
+not justify integrating over the two unbounded lines.

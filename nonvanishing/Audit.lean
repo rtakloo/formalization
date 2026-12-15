@@ -434,6 +434,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_moments
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_polynomial
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
+#print axioms QuadraticTwists.Exceptions.PairEuler.pole_quotient
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
 #print axioms QuadraticTwists.MixedSeries.uniform_shift
 #print axioms QuadraticTwists.MixedSeries.uniform_u
 #print axioms QuadraticTwists.MixedSeries.uniform_v

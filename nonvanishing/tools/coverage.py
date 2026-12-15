@@ -525,3 +525,6 @@ check("Exceptions.PairEuler.cross_bounds", ["Exceptions.PairEuler.gratio_bounds"
     "Exceptions.PairEuler.listcross_factorization"])
 check("Exceptions.PairEuler.cross_integral", ["Exceptions.PairEuler.listcross_open",
     "Exceptions.PairEuler.cross_factor", "Exceptions.PairEuler.listcross_factorization"])
+check("Exceptions.PairEuler.MovingPair.kernel_limit", ["Exceptions.Ratio.ratio_all",
+    "Exceptions.Ratio.zeta_pole_uniform", "Exceptions.PairEuler.cross_bounds",
+    "Exceptions.PairEuler.MovingPair.correction_limit"])

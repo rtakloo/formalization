@@ -434,6 +434,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_moments
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_polynomial
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
+#check @QuadraticTwists.Exceptions.PairEuler.pole_quotient
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
 #check @QuadraticTwists.MixedSeries.uniform_shift
 #check @QuadraticTwists.MixedSeries.uniform_u
 #check @QuadraticTwists.MixedSeries.uniform_v

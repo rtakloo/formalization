@@ -433,6 +433,9 @@ QuadraticTwists/CrossGaussian.lean	38	QuadraticTwists.Arithmetic.Joint.Cross.all
 QuadraticTwists/CrossGaussian.lean	44	QuadraticTwists.Arithmetic.Joint.Cross.mixed_moments
 QuadraticTwists/CrossGaussian.lean	51	QuadraticTwists.Arithmetic.Joint.Cross.mixed_polynomial
 QuadraticTwists/CrossGaussian.lean	67	QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
+QuadraticTwists/CrossLimit.lean	9	QuadraticTwists.Exceptions.PairEuler.pole_quotient
+QuadraticTwists/CrossLimit.lean	38	QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
+QuadraticTwists/CrossLimit.lean	61	QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
 QuadraticTwists/CrossOmit.lean	10	QuadraticTwists.MixedSeries.uniform_shift
 QuadraticTwists/CrossOmit.lean	36	QuadraticTwists.MixedSeries.uniform_u
 QuadraticTwists/CrossOmit.lean	41	QuadraticTwists.MixedSeries.uniform_v

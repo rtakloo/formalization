@@ -1,0 +1,19 @@
+kernel_limit : ∀ (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {C θ : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      ∀ {K t : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          Filter.Tendsto t Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                Filter.Tendsto (fun k => (a k).width / (θ * Real.log (K k))) Filter.atTop (nhds 0) →
+                  ∀ {z w : ℂ},
+                    0 < z.re →
+                      0 < w.re →
+                        Filter.Tendsto
+                          (fun k =>
+                            QuadraticTwists.Exceptions.PairEuler.crossKernel (a k).P (a k).ψ (θ * Real.log (K k)) z w)
+                          Filter.atTop (nhds (z⁻¹ * w⁻¹))
+'QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
