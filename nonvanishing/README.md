@@ -1,4 +1,5 @@
 # Nonvanishing of quadratic twists in Lean 4
+**15 December 2026.** See the repository recovery record and updated claim register for current results. Older progress notes below describe earlier checkpoints.
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 

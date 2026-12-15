@@ -16,7 +16,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Theorem 2.1](#item-2-1) | 7 | Relative | [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed. |
 | [Lemma 2.2](#item-2-2) | 8 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
 | [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
-| [Lemma 4.1](#item-4-1) | 10 | Open | The independent untwisted special-function proof of §4 is absent. |
+| [Lemma 4.1](#item-4-1) | 10 | Relative | ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. |
 | [Lemma 6.1](#item-6-1) | 16 | Relative | StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md). |
 | [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
 | [Lemma 10.1](#item-10-1) | 28 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
@@ -29,10 +29,10 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
 | [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
 | [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
-| [Theorem 20.1](#item-20-1) | 49 | Conditional | Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace](proofs/ProductPeriod.md) and the [ratio limit (20.2) and whole-line majorant (20.3)](proofs/DirichletRatio.md) are proved, both uniformly over nonexceptional characters of level at most K, from the explicit Hadamard input. For the mollified cross moment (20.4), the [conductor prime sums, the zeta bound, the local factors of 𝒢, the local entries from §8, the Euler-product factorization of the F-series and Laplace inversion](proofs/ListCross.md) are proved. (20.4) itself, the instantiation of the zero data and the list inputs remain. |
-| [Corollary 20.2](#item-20-2) | 53 | Conditional | Lists.polylog_density_one gives the limiting implication from the list inputs, which remain arithmetic obligations. |
-| [Theorem 20.3](#item-20-3) | 53 | Open | Subpower conductors are allowed in the scalar normalizers. The full moving-pair estimates are open. |
-| [Theorem 20.4](#item-20-4) | 55 | Partial | LargeValues gives the finite surplus and count inequalities. The required uniform analytic estimates and passage to the stated bound are open. |
+| [Theorem 20.1](#item-20-1) | 49 | Relative | Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs. |
+| [Corollary 20.2](#item-20-2) | 53 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
+| [Theorem 20.3](#item-20-3) | 53 | Partial | Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. The moving Gaussian comparison, projection and joint applications are incomplete. |
+| [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
 | [Theorem 20.5](#item-20-5) | 57 | Conditional | Resonance.theorem20_5 gives the count under truncated sum, prime, weight and moment assumptions. The analytic and Hecke realizations are open. |
 | [Theorem 21.1](#item-21-1) | 60 | Conditional | Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. CoefficientLimits and arithmetic transfer remain. |
 | [Proposition 21.2](#item-21-2) | 61 | Partial | DerivativeResidue proves the residue calculation and polynomial identities. Differentiated trace asymptotics and coefficient limits are open. |
@@ -234,7 +234,7 @@ $F(y,x)=\pi/2-F(x,y)$.
 
 ## Item 4.1
 
-Lemma 4.1, page 10, TeX lines 699–719. **Open.** The independent untwisted special-function proof of §4 is absent.
+Lemma 4.1, page 10, TeX lines 699–719. **Relative.** ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data.
 
 ```tex
 \begin{lemma}\label{lem:bkernel}
@@ -523,7 +523,7 @@ gives the stronger count of order $K$ by exhausting the plane.
 
 ## Item 20.1
 
-Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace](proofs/ProductPeriod.md) and the [ratio limit (20.2) and whole-line majorant (20.3)](proofs/DirichletRatio.md) are proved, both uniformly over nonexceptional characters of level at most K, from the explicit Hadamard input. [CrossPad.listcross](proofs/ListCross.md) proves the smooth harmonic mixed moment (20.4) for fixed finite local Hecke expansions with the listed external inputs. CrossPad.sharp_uniform passes to the sharp cutoff for positive weights and both signs admissible. The primitive zero data, counting transfer, and arithmetic realization of the list inputs remain.
+Theorem 20.1, page 49, TeX lines 3563–3575. **Relative.** Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs.
 
 ```tex
 \begin{theorem}\label{thm:lists}
@@ -543,7 +543,7 @@ $\Pr(N_t\ge s(K))\to1$.
 
 ## Item 20.2
 
-Corollary 20.2, page 53, TeX lines 3876–3881. **Conditional.** Lists.polylog_density_one gives the limiting implication from the list inputs, which remain arithmetic obligations.
+Corollary 20.2, page 53, TeX lines 3876–3881. **Relative.** Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family.
 
 ```tex
 \begin{corollary}\label{cor:Xuniform}
@@ -556,7 +556,7 @@ tends to one in both measures.
 
 ## Item 20.3
 
-Theorem 20.3, page 53, TeX lines 3891–3904. **Open.** Subpower conductors are allowed in the scalar normalizers. The full moving-pair estimates are open.
+Theorem 20.3, page 53, TeX lines 3891–3904. **Partial.** Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. The moving Gaussian comparison, projection and joint applications are incomplete.
 
 ```tex
 \begin{theorem}\label{movingpair}
@@ -577,7 +577,7 @@ at most $(\log K)^{2A}$.
 
 ## Item 20.4
 
-Theorem 20.4, page 55, TeX lines 4098–4110. **Partial.** LargeValues gives the finite surplus and count inequalities. The required uniform analytic estimates and passage to the stated bound are open.
+Theorem 20.4, page 55, TeX lines 4098–4110. **Relative.** Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound.
 
 ```tex
 \begin{theorem}\label{thm:pairconstant}

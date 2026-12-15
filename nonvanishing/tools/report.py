@@ -53,7 +53,10 @@ for name in names:
     all_used=visit(name,set())
     definitions=sorted(x for x in all_used-proofs if x.startswith('QuadraticTwists.') and '._' not in x)
     lines.append('\t'.join([name,relative_names(first&declared),relative_names(all_used&declared),relative_names(definitions)]))
-(out/'dependencies.tsv').write_text('\n'.join(lines)+'\n')
+for i in range(4):
+    filename = 'dependencies.tsv' if i == 0 else f'dependencies-{i+1}.tsv'
+    lo,hi = 1+i*len(names)//4,1+(i+1)*len(names)//4
+    (out/filename).write_text('\n'.join([lines[0]] + lines[lo:hi])+'\n')
 status=(f'{len(names)} indexed public theorems present in the kernel environment.\n'
         f'{n} theorem declarations scanned, including private and generated helpers.\n'
         f'Transitive axiom union: {", ".join(sorted(axioms))}.\n'

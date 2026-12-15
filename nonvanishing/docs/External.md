@@ -36,3 +36,13 @@ The [single-twist size proof](proofs/SingleDensity.md) derives `Sieve.Smoothing`
 [Proposition 12.1](proofs/MixedLimit.md) discharges the mixed covariance for fixed twists. The remaining manuscript premises of [Joint.pair_from_formulas](proofs/PairReduction.md) are `DetectorCorrelations` and `DetectorPowers`. The arithmetic Gaussian comparisons, large-value inputs, `CoefficientLimits` and Hilbert estimates also remain internal. The [claim register](Claims.md) distinguishes these reductions from completed results.
 
 The grouped audit follows Lean definitions and proofs through dependencies, including private helpers. It rules out unexpected axioms in the proof terms. It does not check consistency of every possible input bundle or certify completeness of the translation. The original distribution is retained as a historical artifact and is outside the current build.
+
+## Classical additions on 2026-12-15
+
+The elaborated signatures in verification/statements.txt govern the precise scope. These are explicit relative premises. Their correspondence with the primary sources still needs a final independent check.
+
+* ClassicalFour.BalkanovaFrolenkov uses BF (6.1), (6.2) at exponent 1/4, the Legendre equation and midpoint data. Full weight K, kernel index K/2.
+* GrowingTheorem uses the original trace, prime, ordered Euler product, Hadamard, transfer and positivity inputs plus the zero-density bound on primitive characters and central-value nonnegativity. ListCharacters constructs the primitive indices.
+* SmallProduct.Siegel is an ineffective primitive real zero-free disk. SmallProduct.SW is reciprocal-weighted Siegel–Walfisz. VariableListResult uses the former and has no Gaussian hypothesis.
+* Arithmetic.Large uses Cubic (Petrow–Young short interval estimate with general-modulus extension and nonnegativity), Weight (Lau–Tsang), and Siegel (ineffective lower bound). The lower bound replaces the Davenport route in 20.4.
+* The gamma jet uses a compact-shift Stirling ratio. Differentiated trace residuals and harmonic moment tests in the SimpleZero modules are open internal goals.

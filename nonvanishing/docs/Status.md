@@ -1,4 +1,5 @@
 # Scope of the relative proof
+**15 December 2026.** See the repository recovery record and updated claim register for current results. Older progress notes below describe earlier checkpoints.
 
 Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST. See the [38 original statements](Claims.md), [external results](External.md), [elaborated Lean statements](../verification/statements.txt) and [selected input structures](../verification/inspection.log).
 

@@ -10,6 +10,8 @@ base = Path(__file__).resolve().parents[1]
 index = (base / "Theorems.tsv").read_text().splitlines()[1:]
 names = [row.split("\t")[2] for row in index]
 rows = (base / "verification/dependencies.tsv").read_text().splitlines()[1:]
+for i in (2, 3, 4):
+    rows.extend((base / f"verification/dependencies-{i}.tsv").read_text().splitlines()[1:])
 prefix = "QuadraticTwists."
 
 
