@@ -446,6 +446,14 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.PairEuler.pole_quotient
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.density_ne
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.removed_ne
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.restore
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.integral_support
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.main_limit
+#check @QuadraticTwists.Arithmetic.Sieve.cross_mass
+#check @QuadraticTwists.Arithmetic.Sieve.twist_nonprincipal
+#check @QuadraticTwists.Arithmetic.Sieve.twist_main_limit
 #check @QuadraticTwists.MixedSeries.uniform_shift
 #check @QuadraticTwists.MixedSeries.uniform_u
 #check @QuadraticTwists.MixedSeries.uniform_v

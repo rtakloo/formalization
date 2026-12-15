@@ -59,6 +59,8 @@ import QuadraticTwists.CrossEstimate
 import QuadraticTwists.CrossGaussian
 import QuadraticTwists.CrossGrowth
 import QuadraticTwists.CrossLimit
+import QuadraticTwists.CrossMain
+import QuadraticTwists.CrossMass
 import QuadraticTwists.CrossOmit
 import QuadraticTwists.CrossPlane
 import QuadraticTwists.CrossRows

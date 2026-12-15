@@ -3991,6 +3991,97 @@ QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit : ∀
                           (fun k =>
                             QuadraticTwists.Exceptions.PairEuler.crossKernel (a k).P (a k).ψ (θ * Real.log (K k)) z w)
                           Filter.atTop (nhds (z⁻¹ * w⁻¹))
+QuadraticTwists.Exceptions.PairEuler.MovingPair.density_ne : ∀ (a : QuadraticTwists.Exceptions.PairEuler.MovingPair)
+  (q : ℕ), a.density q ≠ 0
+QuadraticTwists.Exceptions.PairEuler.MovingPair.removed_ne : ∀ (a : QuadraticTwists.Exceptions.PairEuler.MovingPair),
+  a.removed ≠ 0
+QuadraticTwists.Exceptions.PairEuler.MovingPair.restore : ∀ (a : QuadraticTwists.Exceptions.PairEuler.MovingPair)
+  {U : ℝ},
+  0 < U →
+    ∀ (h : ℝ → ℝ) (mean H D : ℂ),
+      a.mainTerm U h mean H D = mean * a.weighted U h / (H / (a.density a.i * ↑U) * (D / (a.density a.j * ↑U)))
+@QuadraticTwists.Exceptions.PairEuler.MovingPair.integral_support : ∀ {h : ℝ → ℝ},
+  (∀ (u : ℝ), 1 ≤ u → h u = 0) → ∫ (y : ℝ) in Set.Ioi 0, h y = ∫ (y : ℝ) in Set.Ioc 0 1, h y
+QuadraticTwists.Exceptions.PairEuler.MovingPair.main_limit : ∀ (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair)
+  {C θ : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      ∀ {K t : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          Filter.Tendsto t Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                ∀ {P : Finset ℕ},
+                  (∀ᶠ (k : ℕ) in Filter.atTop, (a k).P = P) →
+                    ∀ {h : ℝ → ℝ},
+                      ContDiff ℝ (↑⊤) h →
+                        HasCompactSupport h →
+                          (∀ (u : ℝ), 1 ≤ u → h u = 0) →
+                            ∀ (mean : ℂ) {H D : ℕ → ℂ},
+                              Filter.Tendsto (fun k => H k / ((a k).density (a k).i * ↑(θ * Real.log (K k))))
+                                  Filter.atTop (nhds 1) →
+                                Filter.Tendsto (fun k => D k / ((a k).density (a k).j * ↑(θ * Real.log (K k))))
+                                    Filter.atTop (nhds 1) →
+                                  Filter.Tendsto (fun k => (a k).mainTerm (θ * Real.log (K k)) h mean (H k) (D k))
+                                    Filter.atTop (nhds (mean * ↑(∫ (y : ℝ) in Set.Ioc 0 1, h y) ^ 2))
+QuadraticTwists.Arithmetic.Sieve.cross_mass : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      ∀ {δ M a : ℝ},
+        0 ≤ δ →
+          0 < M →
+            0 < a →
+              Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+                (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+                  Filter.Tendsto
+                    (fun k =>
+                      ↑(QuadraticTwists.Arithmetic.Sieve.box (J k) P a).normalizer /
+                        (QuadraticTwists.Exceptions.PairEuler.cQ ((J k).D.q.primeFactors ∪ P) *
+                          ↑(a * Real.log (QuadraticTwists.Arithmetic.Sieve.K (J k)))))
+                    Filter.atTop (nhds 1)
+QuadraticTwists.Arithmetic.Sieve.twist_nonprincipal : ∀ (A B : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ)
+  (hp : ∀ p ∈ P, Nat.Prime p), A.D.value ≠ B.D.value → (QuadraticTwists.Arithmetic.Sieve.twistPair A B P hp).ψ ≠ 1
+QuadraticTwists.Arithmetic.Sieve.twist_main_limit : ∀ (A B : ℕ → QuadraticTwists.Arithmetic.Instance),
+  (∀ (k : ℕ), QuadraticTwists.Arithmetic.Sieve.K (B k) = QuadraticTwists.Arithmetic.Sieve.K (A k)) →
+    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+      QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+        ∀ {C : ℝ},
+          QuadraticTwists.Exceptions.Ratio.Hadamard C →
+            ∀ {δ M θ : ℝ},
+              0 ≤ δ →
+                δ < 1 / 2 →
+                  0 < M →
+                    0 < θ →
+                      Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (A k)) Filter.atTop Filter.atTop →
+                        (∀ᶠ (k : ℕ) in Filter.atTop, ↑(A k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (A k) ^ δ) →
+                          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(B k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (A k) ^ δ) →
+                            ∀ {t : ℕ → ℝ},
+                              Filter.Tendsto t Filter.atTop Filter.atTop →
+                                (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ QuadraticTwists.Arithmetic.Sieve.K (A k)) →
+                                  (∀ᶠ (k : ℕ) in Filter.atTop, (A k).D.value ≠ (B k).D.value) →
+                                    (∀ᶠ (k : ℕ) in Filter.atTop,
+                                        ∀ (s : ℂ),
+                                          ‖s - 1‖ ≤
+                                              QuadraticTwists.Exceptions.radius θ
+                                                (QuadraticTwists.Arithmetic.Sieve.K (A k)) (t k) →
+                                            DirichletCharacter.LFunction
+                                                (QuadraticTwists.Arithmetic.Sieve.twistPair (A k) (B k) P
+                                                      hp).ψ.primitiveCharacter
+                                                s ≠
+                                              0) →
+                                      ∀ {h : ℝ → ℝ},
+                                        ContDiff ℝ (↑⊤) h →
+                                          HasCompactSupport h →
+                                            (∀ (u : ℝ), 1 ≤ u → h u = 0) →
+                                              ∀ (mean : ℂ),
+                                                Filter.Tendsto
+                                                  (fun k =>
+                                                    (QuadraticTwists.Arithmetic.Sieve.twistPair (A k) (B k) P
+                                                          hp).mainTerm
+                                                      (θ * Real.log (QuadraticTwists.Arithmetic.Sieve.K (A k))) h mean
+                                                      ↑(QuadraticTwists.Arithmetic.Sieve.box (A k) P θ).normalizer
+                                                      ↑(QuadraticTwists.Arithmetic.Sieve.box (B k) P θ).normalizer)
+                                                  Filter.atTop (nhds (mean * ↑(∫ (y : ℝ) in Set.Ioc 0 1, h y) ^ 2))
 @QuadraticTwists.MixedSeries.uniform_shift : ∀ {p e X A : ℝ} {f : QuadraticTwists.MixedSeries.Plane},
   2 ≤ p →
     |e| ≤ 1 →

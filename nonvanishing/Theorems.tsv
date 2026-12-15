@@ -445,6 +445,14 @@ QuadraticTwists/CrossGrowth.lean	51	QuadraticTwists.Exceptions.PairEuler.MovingP
 QuadraticTwists/CrossLimit.lean	9	QuadraticTwists.Exceptions.PairEuler.pole_quotient
 QuadraticTwists/CrossLimit.lean	38	QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 QuadraticTwists/CrossLimit.lean	61	QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
+QuadraticTwists/CrossMain.lean	12	QuadraticTwists.Exceptions.PairEuler.MovingPair.density_ne
+QuadraticTwists/CrossMain.lean	19	QuadraticTwists.Exceptions.PairEuler.MovingPair.removed_ne
+QuadraticTwists/CrossMain.lean	31	QuadraticTwists.Exceptions.PairEuler.MovingPair.restore
+QuadraticTwists/CrossMain.lean	49	QuadraticTwists.Exceptions.PairEuler.MovingPair.integral_support
+QuadraticTwists/CrossMain.lean	57	QuadraticTwists.Exceptions.PairEuler.MovingPair.main_limit
+QuadraticTwists/CrossMass.lean	11	QuadraticTwists.Arithmetic.Sieve.cross_mass
+QuadraticTwists/CrossMass.lean	74	QuadraticTwists.Arithmetic.Sieve.twist_nonprincipal
+QuadraticTwists/CrossMass.lean	89	QuadraticTwists.Arithmetic.Sieve.twist_main_limit
 QuadraticTwists/CrossOmit.lean	10	QuadraticTwists.MixedSeries.uniform_shift
 QuadraticTwists/CrossOmit.lean	36	QuadraticTwists.MixedSeries.uniform_u
 QuadraticTwists/CrossOmit.lean	41	QuadraticTwists.MixedSeries.uniform_v

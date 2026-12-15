@@ -446,6 +446,14 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.PairEuler.pole_quotient
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.density_ne
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.removed_ne
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.restore
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.integral_support
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.main_limit
+#print axioms QuadraticTwists.Arithmetic.Sieve.cross_mass
+#print axioms QuadraticTwists.Arithmetic.Sieve.twist_nonprincipal
+#print axioms QuadraticTwists.Arithmetic.Sieve.twist_main_limit
 #print axioms QuadraticTwists.MixedSeries.uniform_shift
 #print axioms QuadraticTwists.MixedSeries.uniform_u
 #print axioms QuadraticTwists.MixedSeries.uniform_v

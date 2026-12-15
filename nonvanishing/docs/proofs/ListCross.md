@@ -192,3 +192,19 @@ MovingPair.weighted_uniform then quantifies over every good pair with
 ij ∏_{p∈P} p ≤ K^B. Failure of uniformity would select bad indices
 f(k) ≥ k and a witness at each selected index, contradicting weighted_polynomial.
 No nonemptiness hypothesis on the original rows is necessary.
+
+### Restoring the normalization (TeX lines 3746–3769 and 3790–3828)
+
+CrossMain.restore cancels the product at P against the inverse factors
+in G₀. Both density factors and the product at P are nonzero.
+The main term uses exactly L(1,ψ)/(H_i H_j) times the weighted F-series,
+the mean and the deleted Euler factors. The profile vanishes from 1 onward.
+CrossMass.cross_mass derives H/(c_Q U) → 1 for actual sieve boxes by the
+moving budget bound and harmonic estimate, following BoundaryMass and Growth.
+Sieve.twist_main_limit applies these results to two moving twists of equal
+weight with q_i,q_j ≤ M K^δ, 0 ≤ δ < 1/2. Primitive uniqueness proves
+nontriviality on the product modulus even when conductors overlap.
+The external prime estimates and Hadamard input, distinctness, and the
+primitive zero exclusion are explicit. This theorem identifies the limit
+of the analytic main term. The spectral expectation still requires the
+Hecke expansion, the identification of its diagonal and a vanishing error.

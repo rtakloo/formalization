@@ -534,3 +534,7 @@ check("Exceptions.PairEuler.MovingPair.weighted_limit", ["Exceptions.PairEuler.c
     "Exceptions.Ratio.zeta_shift", "Exceptions.Laplace.lap_decay", "Exceptions.Laplace.laplace_recip_sq"])
 check("Exceptions.PairEuler.MovingPair.weighted_uniform", ["Exceptions.PairEuler.MovingPair.width_bound",
     "Exceptions.PairEuler.MovingPair.weighted_limit", "Exceptions.PairEuler.MovingPair.weighted_polynomial"])
+check("Arithmetic.Sieve.twist_main_limit", ["Arithmetic.Sieve.cross_mass",
+    "Arithmetic.Sieve.twist_nonprincipal", "Arithmetic.MixedCharacter.primitive_unique",
+    "Exceptions.PairEuler.MovingPair.main_limit", "Exceptions.PairEuler.MovingPair.restore",
+    "Exceptions.PairEuler.MovingPair.weighted_polynomial", "Exceptions.product_range"])

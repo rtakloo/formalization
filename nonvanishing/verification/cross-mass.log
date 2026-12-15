@@ -1,0 +1,36 @@
+twist_main_limit : ∀ (A B : ℕ → QuadraticTwists.Arithmetic.Instance),
+  (∀ (k : ℕ), K (B k) = K (A k)) →
+    ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+      PrimeEstimates →
+        ∀ {C : ℝ},
+          QuadraticTwists.Exceptions.Ratio.Hadamard C →
+            ∀ {δ M θ : ℝ},
+              0 ≤ δ →
+                δ < 1 / 2 →
+                  0 < M →
+                    0 < θ →
+                      Filter.Tendsto (fun k => K (A k)) Filter.atTop Filter.atTop →
+                        (∀ᶠ (k : ℕ) in Filter.atTop, ↑(A k).D.q ≤ M * K (A k) ^ δ) →
+                          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(B k).D.q ≤ M * K (A k) ^ δ) →
+                            ∀ {t : ℕ → ℝ},
+                              Filter.Tendsto t Filter.atTop Filter.atTop →
+                                (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K (A k)) →
+                                  (∀ᶠ (k : ℕ) in Filter.atTop, (A k).D.value ≠ (B k).D.value) →
+                                    (∀ᶠ (k : ℕ) in Filter.atTop,
+                                        ∀ (s : ℂ),
+                                          ‖s - 1‖ ≤ QuadraticTwists.Exceptions.radius θ (K (A k)) (t k) →
+                                            DirichletCharacter.LFunction
+                                                (twistPair (A k) (B k) P hp).ψ.primitiveCharacter s ≠
+                                              0) →
+                                      ∀ {h : ℝ → ℝ},
+                                        ContDiff ℝ (↑⊤) h →
+                                          HasCompactSupport h →
+                                            (∀ (u : ℝ), 1 ≤ u → h u = 0) →
+                                              ∀ (mean : ℂ),
+                                                Filter.Tendsto
+                                                  (fun k =>
+                                                    (twistPair (A k) (B k) P hp).mainTerm (θ * Real.log (K (A k))) h
+                                                      mean ↑(box (A k) P θ).normalizer ↑(box (B k) P θ).normalizer)
+                                                  Filter.atTop (nhds (mean * ↑(∫ (y : ℝ) in Set.Ioc 0 1, h y) ^ 2))
+'QuadraticTwists.Arithmetic.Sieve.twist_main_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.cross_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
