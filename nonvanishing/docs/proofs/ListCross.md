@@ -168,3 +168,17 @@ excluded primes may vary. The proof uses Ratio.Hadamard through ratio_all.
 The explicit good condition records nontriviality, level and primitive
 zero exclusion. The width J must satisfy J/U → 0. This limit alone does
 not justify integrating over the two unbounded lines.
+
+### Passing the limit through both lines
+
+MovingPair.weighted_limit gives the normalized F-series limit (∫₀^∞ h)² for
+smooth compactly supported h. Besides the good-pair and Hadamard hypotheses,
+the current endpoint requires J² ≤ U eventually. This implies J/U → 0.
+CrossGrowth splits at ‖z‖+‖w‖ = J. Below J the exponent is bounded by
+40 log 2 + 3328 ζ(3/2) in the project's zeta32 notation. Above J, absorb
+J^256 into the polynomial weight. Combining with the degree 96 bound on the
+Dirichlet ratio gives exponent 352. CrossDomination proves continuity by
+uniform summation on the lines, then uses Laplace decay of order 354 to
+supply an integrable majorant in each coordinate. CrossAsymptotic applies
+dominated convergence and laplace_recip_sq. This concerns the F-series
+before the Hecke error and mollifier normalizations.

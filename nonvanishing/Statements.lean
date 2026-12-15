@@ -416,6 +416,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.ordinary_surplus
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.window_laws
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_limit
 #check @QuadraticTwists.Arithmetic.Joint.Cross.remove_comm
 #check @QuadraticTwists.Arithmetic.Joint.Cross.remove_pow
 #check @QuadraticTwists.Arithmetic.Joint.Cross.denom_pos
@@ -425,6 +426,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.total_scale
 #check @QuadraticTwists.Arithmetic.Joint.Cross.scale_pos
 #check @QuadraticTwists.Arithmetic.Joint.Cross.total_return
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.line_re
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_continuous
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_lap
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
 #check @QuadraticTwists.Arithmetic.Joint.Cross.product_restrict
 #check @QuadraticTwists.Arithmetic.Joint.Cross.allowance_pos
 #check @QuadraticTwists.Arithmetic.Joint.Cross.compare
@@ -434,6 +441,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_moments
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_polynomial
 #check @QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_growth
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_growth
 #check @QuadraticTwists.Exceptions.PairEuler.pole_quotient
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit

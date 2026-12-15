@@ -416,6 +416,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.ordinary_surplus
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.window_laws
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.remove_comm
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.remove_pow
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.denom_pos
@@ -425,6 +426,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.total_scale
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.scale_pos
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.total_return
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.line_re
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_continuous
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_lap
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.product_restrict
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.allowance_pos
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.compare
@@ -434,6 +441,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_moments
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_polynomial
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_growth
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_growth
 #print axioms QuadraticTwists.Exceptions.PairEuler.pole_quotient
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_limit
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_limit

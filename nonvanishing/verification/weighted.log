@@ -1,0 +1,17 @@
+weighted_limit : ∀ (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {C θ : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      ∀ {K t : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          Filter.Tendsto t Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                (∀ᶠ (k : ℕ) in Filter.atTop, (a k).width ^ 2 ≤ θ * Real.log (K k)) →
+                  ∀ {h : ℝ → ℝ},
+                    ContDiff ℝ (↑⊤) h →
+                      HasCompactSupport h →
+                        Filter.Tendsto (fun k => (a k).weighted (θ * Real.log (K k)) h) Filter.atTop
+                          (nhds (↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2))
+'QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

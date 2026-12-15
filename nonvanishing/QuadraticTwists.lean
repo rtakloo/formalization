@@ -52,9 +52,12 @@ import QuadraticTwists.CorrelationWick
 import QuadraticTwists.CorrelationWindow
 import QuadraticTwists.Cost
 import QuadraticTwists.CountingWindows
+import QuadraticTwists.CrossAsymptotic
 import QuadraticTwists.CrossCancel
+import QuadraticTwists.CrossDomination
 import QuadraticTwists.CrossEstimate
 import QuadraticTwists.CrossGaussian
+import QuadraticTwists.CrossGrowth
 import QuadraticTwists.CrossLimit
 import QuadraticTwists.CrossOmit
 import QuadraticTwists.CrossPlane

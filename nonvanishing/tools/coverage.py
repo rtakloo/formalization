@@ -528,3 +528,7 @@ check("Exceptions.PairEuler.cross_integral", ["Exceptions.PairEuler.listcross_op
 check("Exceptions.PairEuler.MovingPair.kernel_limit", ["Exceptions.Ratio.ratio_all",
     "Exceptions.Ratio.zeta_pole_uniform", "Exceptions.PairEuler.cross_bounds",
     "Exceptions.PairEuler.MovingPair.correction_limit"])
+check("Exceptions.PairEuler.MovingPair.weighted_limit", ["Exceptions.PairEuler.cross_integral",
+    "Exceptions.PairEuler.MovingPair.kernel_limit", "Exceptions.PairEuler.MovingPair.kernel_growth",
+    "Exceptions.PairEuler.MovingPair.kernel_continuous", "Exceptions.Ratio.ratio_majorant",
+    "Exceptions.Ratio.zeta_shift", "Exceptions.Laplace.lap_decay", "Exceptions.Laplace.laplace_recip_sq"])

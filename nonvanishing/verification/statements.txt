@@ -3642,6 +3642,21 @@ QuadraticTwists.Arithmetic.Joint.Intervals.theorem_1_2 : ∀ (U : ℕ → Quadra
                                                             (QuadraticTwists.Arithmetic.Transfer.coords P hp D (U k).F
                                                               i))
                                                     Filter.atTop
+QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_limit : ∀
+  (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {C θ : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      ∀ {K t : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          Filter.Tendsto t Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                (∀ᶠ (k : ℕ) in Filter.atTop, (a k).width ^ 2 ≤ θ * Real.log (K k)) →
+                  ∀ {h : ℝ → ℝ},
+                    ContDiff ℝ (↑⊤) h →
+                      HasCompactSupport h →
+                        Filter.Tendsto (fun k => (a k).weighted (θ * Real.log (K k)) h) Filter.atTop
+                          (nhds (↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2))
 QuadraticTwists.Arithmetic.Joint.Cross.remove_comm : ∀ (x : ℝ) (v : ℕ → ℝ),
   QuadraticTwists.Arithmetic.Joint.Cross.removeRow x (QuadraticTwists.Arithmetic.Joint.Offset.nextRow v) =
     QuadraticTwists.Arithmetic.Joint.Offset.nextRow (QuadraticTwists.Arithmetic.Joint.Cross.removeRow x v)
@@ -3688,6 +3703,44 @@ QuadraticTwists.Arithmetic.Joint.Cross.remove_pow : ∀ (D : QuadraticTwists.Ari
         QuadraticTwists.Arithmetic.Joint.Cross.residual R j (g j) 0 *
           QuadraticTwists.Arithmetic.Joint.Offset.total
             (QuadraticTwists.MixedSeries.entry (A.p j) (QuadraticTwists.Arithmetic.MixedDiagonal.ψ R ↑j))
+QuadraticTwists.Exceptions.PairEuler.MovingPair.line_re : ∀ (t : ℝ),
+  (QuadraticTwists.Exceptions.PairEuler.MovingPair.line t).re = 1
+QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_continuous : ∀
+  (a : QuadraticTwists.Exceptions.PairEuler.MovingPair) {U : ℝ},
+  0 < U →
+    Continuous fun q =>
+      QuadraticTwists.Exceptions.PairEuler.crossKernel a.P a.ψ U
+        (QuadraticTwists.Exceptions.PairEuler.MovingPair.line q.1)
+        (QuadraticTwists.Exceptions.PairEuler.MovingPair.line q.2)
+@QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_lap : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    HasCompactSupport h →
+      ∀ (n : ℕ),
+        MeasureTheory.Integrable
+          (fun t =>
+            ‖QuadraticTwists.Exceptions.Laplace.lap h (QuadraticTwists.Exceptions.PairEuler.MovingPair.line t)‖ *
+              (1 + |t|) ^ n)
+          MeasureTheory.volume
+QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound : ∀ (t : ℝ),
+  ‖QuadraticTwists.Exceptions.PairEuler.MovingPair.line t‖ ≤ 1 + |t|
+QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound : ∀
+  (a : QuadraticTwists.Exceptions.PairEuler.MovingPair) (U : ℝ) (h : ℝ → ℝ) {B : ℝ},
+  0 ≤ B →
+    (∀ (z w : ℂ),
+        z.re = 1 →
+          w.re = 1 → ‖QuadraticTwists.Exceptions.PairEuler.crossKernel a.P a.ψ U z w‖ ≤ B * (1 + ‖z‖ + ‖w‖) ^ 352) →
+      ∀ (q : ℝ × ℝ),
+        ‖a.integrand U h q‖ ≤
+          B * 3 ^ 352 *
+            (‖QuadraticTwists.Exceptions.Laplace.lap h (QuadraticTwists.Exceptions.PairEuler.MovingPair.line q.1)‖ *
+                (1 + |q.1|) ^ 352 *
+              (‖QuadraticTwists.Exceptions.Laplace.lap h (QuadraticTwists.Exceptions.PairEuler.MovingPair.line q.2)‖ *
+                (1 + |q.2|) ^ 352))
+QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small : ∀
+  (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {U : ℕ → ℝ},
+  Filter.Tendsto U Filter.atTop Filter.atTop →
+    (∀ᶠ (k : ℕ) in Filter.atTop, (a k).width ^ 2 ≤ U k) →
+      Filter.Tendsto (fun k => (a k).width / U k) Filter.atTop (nhds 0)
 @QuadraticTwists.Arithmetic.Joint.Cross.product_restrict : ∀ {A : QuadraticTwists.Arithmetic.Sieve.Box} {T : Finset ℕ},
   T ⊆ A.support →
     ∀ (F : ℕ → ℝ) (v : A.Place → ℝ),
@@ -3879,6 +3932,33 @@ QuadraticTwists.Arithmetic.Joint.Cross.mixed_windows : ∀ (U : ℕ → Quadrati
                                                   z ∂MeasureTheory.Measure.pi fun x =>
                                                   QuadraticTwists.Arithmetic.Transfer.satoTate) *
                                               QuadraticTwists.Gaussian.limitMass I ξ))
+QuadraticTwists.Exceptions.PairEuler.MovingPair.correction_growth : ∀
+  (a : QuadraticTwists.Exceptions.PairEuler.MovingPair) {U : ℝ},
+  1 ≤ U →
+    a.width ^ 2 ≤ U →
+      ∀ {z w : ℂ},
+        0 < z.re →
+          0 < w.re →
+            ‖QuadraticTwists.Exceptions.PairEuler.crossG a.P a.ψ (z / ↑U) (w / ↑U) /
+                  QuadraticTwists.Exceptions.PairEuler.crossBase a.P a.ψ‖ ≤
+              QuadraticTwists.Exceptions.PairEuler.MovingPair.growthConstant * (1 + ‖z‖ + ‖w‖) ^ 256
+QuadraticTwists.Exceptions.PairEuler.MovingPair.kernel_growth : ∀
+  (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {C θ : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      ∀ {K t : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          Filter.Tendsto t Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+              (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                (∀ᶠ (k : ℕ) in Filter.atTop, (a k).width ^ 2 ≤ θ * Real.log (K k)) →
+                  ∀ᶠ (k : ℕ) in Filter.atTop,
+                    ∀ (z w : ℂ),
+                      z.re = 1 →
+                        w.re = 1 →
+                          ‖QuadraticTwists.Exceptions.PairEuler.crossKernel (a k).P (a k).ψ (θ * Real.log (K k)) z w‖ ≤
+                            3 * 3 * (2 * Real.exp 48) * QuadraticTwists.Exceptions.PairEuler.MovingPair.growthConstant *
+                              (1 + ‖z‖ + ‖w‖) ^ 352
 @QuadraticTwists.Exceptions.PairEuler.pole_quotient : ∀ {U : ℕ → ℝ},
   Filter.Tendsto U Filter.atTop Filter.atTop →
     ∀ {z : ℂ}, z ≠ 0 → Filter.Tendsto (fun k => riemannZeta (1 + z / ↑(U k)) / ↑(U k)) Filter.atTop (nhds z⁻¹)
