@@ -483,6 +483,9 @@ QuadraticTwists/CrossWalk.lean	31	QuadraticTwists.Arithmetic.Joint.Cross.initial
 QuadraticTwists/CrossWalk.lean	43	QuadraticTwists.Arithmetic.Joint.Cross.error_step
 QuadraticTwists/CrossWalk.lean	70	QuadraticTwists.Arithmetic.Joint.Cross.error_iterate
 QuadraticTwists/CrossWalk.lean	77	QuadraticTwists.Arithmetic.Joint.Cross.walk_estimate
+QuadraticTwists/CrossWidth.lean	9	QuadraticTwists.Exceptions.PairEuler.MovingPair.width_bound
+QuadraticTwists/CrossWidth.lean	46	QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_polynomial
+QuadraticTwists/CrossWidth.lean	62	QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_uniform
 QuadraticTwists/CubeAtom.lean	15	QuadraticTwists.Arithmetic.Transfer.chebKernel_continuous
 QuadraticTwists/CubeAtom.lean	22	QuadraticTwists.Arithmetic.Transfer.chebKernel_reproduces
 QuadraticTwists/CubeAtom.lean	33	QuadraticTwists.Arithmetic.Transfer.chebKernel_norm

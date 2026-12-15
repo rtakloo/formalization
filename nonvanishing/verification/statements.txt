@@ -4327,6 +4327,47 @@ QuadraticTwists.MixedSeries.uniform_blocks : ∀ (R : QuadraticTwists.Arithmetic
                             QuadraticTwists.Arithmetic.Joint.Offset.cost S (i + j) ^ (i + j) *
                               (|4 * QuadraticTwists.Arithmetic.TraceError.Lproduct Q| *
                                 QuadraticTwists.MixedSeries.allowance C A.X Y (i + j))
+@QuadraticTwists.Exceptions.PairEuler.MovingPair.width_bound : ∀ {θ B : ℝ},
+  0 < θ →
+    0 < B →
+      ∀ {K : ℕ → ℝ},
+        Filter.Tendsto K Filter.atTop Filter.atTop →
+          ∀ᶠ (k : ℕ) in Filter.atTop,
+            ∀ (n : ℕ), n ≠ 0 → ↑n ≤ K k ^ B → ↑(QuadraticTwists.Exceptions.Ratio.splitJ n) ^ 2 ≤ θ * Real.log (K k)
+QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_polynomial : ∀
+  (a : ℕ → QuadraticTwists.Exceptions.PairEuler.MovingPair) {C θ B : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      0 < B →
+        ∀ {K t : ℕ → ℝ},
+          Filter.Tendsto K Filter.atTop Filter.atTop →
+            Filter.Tendsto t Filter.atTop Filter.atTop →
+              (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+                (∀ᶠ (k : ℕ) in Filter.atTop, (a k).good θ (K k) (t k)) →
+                  (∀ᶠ (k : ℕ) in Filter.atTop, ↑(a k).size ≤ K k ^ B) →
+                    ∀ {h : ℝ → ℝ},
+                      ContDiff ℝ (↑⊤) h →
+                        HasCompactSupport h →
+                          Filter.Tendsto (fun k => (a k).weighted (θ * Real.log (K k)) h) Filter.atTop
+                            (nhds (↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2))
+@QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_uniform : ∀ {C θ B : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      0 < B →
+        ∀ {K t : ℕ → ℝ},
+          Filter.Tendsto K Filter.atTop Filter.atTop →
+            Filter.Tendsto t Filter.atTop Filter.atTop →
+              (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+                ∀ {h : ℝ → ℝ},
+                  ContDiff ℝ (↑⊤) h →
+                    HasCompactSupport h →
+                      ∀ {ε : ℝ},
+                        0 < ε →
+                          ∀ᶠ (k : ℕ) in Filter.atTop,
+                            ∀ (a : QuadraticTwists.Exceptions.PairEuler.MovingPair),
+                              a.good θ (K k) (t k) →
+                                ↑a.size ≤ K k ^ B →
+                                  ‖a.weighted (θ * Real.log (K k)) h - ↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2‖ < ε
 QuadraticTwists.Arithmetic.Transfer.chebKernel_continuous : ∀ (n : ℕ) (x : QuadraticTwists.Arithmetic.Transfer.Segment),
   Continuous (QuadraticTwists.Arithmetic.Transfer.chebKernel n x)
 QuadraticTwists.Arithmetic.Transfer.chebKernel_reproduces : ∀

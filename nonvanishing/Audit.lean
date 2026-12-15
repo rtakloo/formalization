@@ -484,6 +484,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.error_step
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.error_iterate
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.walk_estimate
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.width_bound
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_polynomial
+#print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_uniform
 #print axioms QuadraticTwists.Arithmetic.Transfer.chebKernel_continuous
 #print axioms QuadraticTwists.Arithmetic.Transfer.chebKernel_reproduces
 #print axioms QuadraticTwists.Arithmetic.Transfer.chebKernel_norm

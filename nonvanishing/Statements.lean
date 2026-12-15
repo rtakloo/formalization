@@ -484,6 +484,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.error_step
 #check @QuadraticTwists.Arithmetic.Joint.Cross.error_iterate
 #check @QuadraticTwists.Arithmetic.Joint.Cross.walk_estimate
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.width_bound
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_polynomial
+#check @QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_uniform
 #check @QuadraticTwists.Arithmetic.Transfer.chebKernel_continuous
 #check @QuadraticTwists.Arithmetic.Transfer.chebKernel_reproduces
 #check @QuadraticTwists.Arithmetic.Transfer.chebKernel_norm

@@ -1,7 +1,7 @@
 # The mixed mollified moment (§20.3, equation (20.4)): inputs
 
 Manuscript TeX 3746–3830. **Status: in progress.** Equation (20.4) itself is not yet formalized. Manuscript text checked against the TeX file with SHA-256 0df8d62c… on 14 December 2026, 20:14 CST.
-The analytic inputs below are proved, unconditionally, with explicit constants.
+The conductor estimates are unconditional. The moving-pair limit uses Ratio.Hadamard.
 
 ## Conductor prime sums (`QuadraticTwists/ConductorPrimes.lean`)
 
@@ -143,7 +143,7 @@ Proved from Mathlib's `Continuous.fourier_inversion` applied to the Schwartz fun
 u ↦ h(u)e^{cu}; the 1/z identity integrates the inversion formula over y > 0 (Fubini). No premise.
 
 2. ~~Laplace inversion~~ done (above).
-3. Dominated convergence for the normalized double integral, split at |z|+|w| = U^{1/2}.
+3. Uniform dominated convergence for the normalized integral is proved below.
 4. The Hecke expansion with eq:mixed, the total error O(K^{−1/2+ε}√(q_iq_j)X²), and H_i ∼ c_{Q_i}U.
 5. Feeding the result into `Exceptions.Estimates` (the mixed hypothesis).
 
@@ -182,3 +182,13 @@ uniform summation on the lines, then uses Laplace decay of order 354 to
 supply an integrable majorant in each coordinate. CrossAsymptotic applies
 dominated convergence and laplace_recip_sq. This concerns the F-series
 before the Hecke error and mollifier normalizations.
+
+### Uniformity for polynomial size
+
+CrossWidth.lean proves the eventual width condition simultaneously for all
+positive n ≤ K^B, for each fixed B > 0 and θ > 0. For large J, use
+J²/2^J → 0 and 2^J ≤ 2 log₂ n. Bounded J is absorbed by θ log K.
+MovingPair.weighted_uniform then quantifies over every good pair with
+ij ∏_{p∈P} p ≤ K^B. Failure of uniformity would select bad indices
+f(k) ≥ k and a witness at each selected index, contradicting weighted_polynomial.
+No nonemptiness hypothesis on the original rows is necessary.

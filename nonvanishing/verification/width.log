@@ -1,0 +1,21 @@
+@weighted_uniform : ∀ {C θ B : ℝ},
+  QuadraticTwists.Exceptions.Ratio.Hadamard C →
+    0 < θ →
+      0 < B →
+        ∀ {K t : ℕ → ℝ},
+          Filter.Tendsto K Filter.atTop Filter.atTop →
+            Filter.Tendsto t Filter.atTop Filter.atTop →
+              (∀ᶠ (k : ℕ) in Filter.atTop, t k ≤ K k) →
+                ∀ {h : ℝ → ℝ},
+                  ContDiff ℝ (↑⊤) h →
+                    HasCompactSupport h →
+                      ∀ {ε : ℝ},
+                        0 < ε →
+                          ∀ᶠ (k : ℕ) in Filter.atTop,
+                            ∀ (a : QuadraticTwists.Exceptions.PairEuler.MovingPair),
+                              a.good θ (K k) (t k) →
+                                ↑a.size ≤ K k ^ B →
+                                  ‖a.weighted (θ * Real.log (K k)) h - ↑(∫ (y : ℝ) in Set.Ioi 0, h y) ^ 2‖ < ε
+'QuadraticTwists.Exceptions.PairEuler.MovingPair.weighted_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
