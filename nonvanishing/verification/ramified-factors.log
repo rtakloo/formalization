@@ -1,0 +1,31 @@
+@fB_near : ∀ {p : ℝ}, 2 ≤ p → ∀ {x y : ℂ}, ‖fB p x y / fB p 1 1 - 1‖ ≤ Real.exp (8 * (‖x - 1‖ + ‖y - 1‖) / p) - 1
+@fC_near : ∀ {p : ℝ}, 2 ≤ p → ∀ {x y : ℂ}, ‖fC p x y / fC p 1 1 - 1‖ ≤ Real.exp (8 * (‖x - 1‖ + ‖y - 1‖) / p) - 1
+@fD_near : ∀ {p : ℝ},
+  2 ≤ p →
+    ∀ {b x y : ℂ},
+      ‖b‖ ≤ 1 → ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖fD p b x y / fD p b 1 1 - 1‖ ≤ Real.exp (8 * (‖x - 1‖ + ‖y - 1‖) / p) - 1
+ram_near_one_split : ∀ (n : ℕ),
+  ∀ R ⊆ n.primeFactors,
+    ∀ (ρ : ℕ → ℂ → ℂ → ℂ),
+      (∀ p ∈ R, ∀ (x y : ℂ), ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖ρ p x y - 1‖ ≤ Real.exp (8 * (‖x - 1‖ + ‖y - 1‖) / ↑p) - 1) →
+        ∀ {s v : ℂ},
+          0 ≤ s.re →
+            0 ≤ v.re →
+              ‖∏ p ∈ R, ρ p (↑p ^ (-s)) (↑p ^ (-v)) - 1‖ ≤
+                Real.exp (8 * (‖s‖ + ‖v‖) * (4 * Real.log 2 * ↑(splitJ n) + Real.log 2)) - 1
+ram_size : ∀ (n : ℕ),
+  ∀ R ⊆ n.primeFactors,
+    ∀ (ρ : ℕ → ℂ → ℂ → ℂ),
+      (∀ p ∈ R, ∀ (x y : ℂ), ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖ρ p x y - 1‖ ≤ Real.exp (8 * (‖x - 1‖ + ‖y - 1‖) / ↑p) - 1) →
+        ∀ (x y : ℕ → ℂ),
+          (∀ (p : ℕ), ‖x p‖ ≤ 1) → (∀ (p : ℕ), ‖y p‖ ≤ 1) → ‖∏ p ∈ R, ρ p (x p) (y p)‖ ≤ Real.exp 32 * ↑(splitJ n) ^ 256
+unram_size : ∀ (S : Finset ℕ),
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (b x y : ℕ → ℂ),
+      (∀ (p : ℕ), ‖b p‖ ≤ 1) →
+        (∀ (p : ℕ), ‖x p‖ ≤ 1) →
+          (∀ (p : ℕ), ‖y p‖ ≤ 1) → ‖∏ p ∈ S, Gloc (↑p) (b p) (x p) (y p)‖ ≤ Real.exp (1056 * zeta32)
+'QuadraticTwists.Exceptions.Ratio.ram_near_one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.ram_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.unram_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.fD_near' depends on axioms: [propext, Classical.choice, Quot.sound]

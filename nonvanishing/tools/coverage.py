@@ -480,3 +480,15 @@ check("Exceptions.Ratio.gprod_near_one", ["Exceptions.Ratio." + name for name in
 check("Exceptions.Ratio.gloc_bound", ["Exceptions.Ratio." + name for name in (
     "gnum_bound", "gnum_identity", "list_bound", "gterms_abs", "one_sub_small",
 )])
+check("Exceptions.Ratio.ram_near_one_split", ["Exceptions.Ratio." + name for name in (
+    "ram_near_one", "prod_near", "mul_near", "cpow_near_one", "primeFactors_logrecip",
+)])
+check("Exceptions.Ratio.fD_near", ["Exceptions.Ratio." + name for name in (
+    "fD_ratio", "sr_near", "sr_inv_near", "mono_sub_one_le",
+)])
+check("Exceptions.Ratio.ram_size", ["Exceptions.Ratio." + name for name in (
+    "prod_near", "primeFactors_recip",
+)])
+check("Exceptions.Ratio.unram_size", ["Exceptions.Ratio." + name for name in (
+    "gloc_bound", "prod_near",
+)])

@@ -2,7 +2,7 @@
 
 Relative formalization in progress of Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST, 92 pages. The SHA-256 of the source PDF is `97af9a2a9aa4ede0ae20f226aca04f4a49496a13b44aba4ba7ec8915b33cb4ca`.
 
-**Scope.** The 429 Lean modules contain 3,697 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 20 have relative proofs, 6 have conditional deductions, 5 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
+**Scope.** The 430 Lean modules contain 3,714 indexed public results. Of [38 numbered manuscript statements](docs/Claims.md), 20 have relative proofs, 6 have conditional deductions, 5 have partial proofs and 7 are open. These counts describe coverage and do not measure the work remaining.
 
 **Corollary 1.3.** [Plus eigenlines](docs/proofs/PlusSpace.md) transfers Theorem 1.1 to both half-integral weight spaces using the Kohnen correspondence, the coefficient formulas and the action at index zero.
 

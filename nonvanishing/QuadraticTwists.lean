@@ -315,6 +315,7 @@ import QuadraticTwists.QuadraticWick
 import QuadraticTwists.QuadraticWindow
 import QuadraticTwists.RadialDecay
 import QuadraticTwists.RadialDirect
+import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
 import QuadraticTwists.RankTail
 import QuadraticTwists.RatioMajorant

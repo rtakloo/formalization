@@ -962,3 +962,10 @@ Formal parameters remain premises. See statements.txt and docs/Status.md.
 6483 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.
+
+## 2026-12-14_19-51-20_CST (RamifiedFactors; §20.3)
+430 modules, 3714 public theorem declarations
+3714 indexed public theorems present in the kernel environment.
+6500 theorem declarations scanned, including private and generated helpers.
+Transitive axiom union: Classical.choice, Quot.sound, propext.
+Formal parameters remain premises. See statements.txt and docs/Status.md.

@@ -47,12 +47,22 @@ but §20.3 needs only *a fixed power* of 1 + B.
    - `gprod_near_one`: for every finite set S of primes and Re s, Re v ≥ 0,
      |∏_{p∈S} 𝒢_p − 1| ≤ exp(3328·ζ(3/2)·(|s|+|v|)) − 1. On |s|+|v| ≤ U^{−1/2} this tends to
      0 uniformly in S. This gives "tends uniformly to 1" for the unramified part.
+   - **Ramified factors: proved in Lean** (`QuadraticTwists/RamifiedFactors.lean`). The local
+     factors are `fC` (p divides both conductors), `fB` (p divides one conductor, entry
+     F(1,p) = 1/(p−1)) and `fD` (p ∈ P). `fB_near`, `fC_near`, `fD_near`: each normalized factor
+     f(x,y)/f(1,1) is within exp(8(|x−1|+|y−1|)/p) − 1 of one on the closed polydisk.
+     `ram_near_one_split`: for R ⊆ primeFactors n and Re s, Re v ≥ 0, the normalized ramified
+     product is within exp(8(|s|+|v|)(4 log 2·J + log 2)) − 1 of one, with J = `splitJ n`. For
+     |s|+|v| ≤ U^{−1/2} and n ≪ K this tends to 0. That is where the log log bound is used.
+     `ram_size`: the normalized ramified product is at most e^{32}·J^{256} on the polydisk,
+     i.e. ≪ (1+B)^{256}. `unram_size`: the unramified product is at most exp(1056·ζ(3/2)).
+     Together these give the manuscript's 𝒢/𝒢(0,0) ≪ (1+B)^C on the quadrant, for any finite
+     set of primes.
    - **Not yet formalized:** the derivation of F(p,1), F(p,p) from the matrix before inversion
      (checked by sympy in `tools/listcross_local.py`); the factorization
      ∑F(d,e)d^{−s}e^{−v} = ζζL/(LL)·𝒢 as an identity of Dirichlet series; the passage from
-     finite to infinite products; and the ramified factors (p | q_iq_j or p ∈ P, with entries
-     F(1,p) = 1/(p−1) or constant only). For the ramified factors, `primeFactors_euler` supplies
-     the (1+B)^C bound.
+     finite to infinite products; and the matching of the three ramified types to the primes of
+     q_i, q_j and P from the §8 definitions.
 2. Laplace inversion on Re z = 1 for compactly supported smooth h, and
    (2πi)^{−1}∫ ĥ(z)/z dz = ∫_0^∞ h.
 3. Dominated convergence for the normalized double integral, split at |z|+|w| = U^{1/2}.
