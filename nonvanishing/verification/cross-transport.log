@@ -1,0 +1,55 @@
+CrossTransport.spectral_remainder : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair) (P S : Finset ℕ) (γ : ℕ → ℕ → ℝ)
+  {G : ℝ},
+  0 ≤ G →
+    (∀ᶠ (k : ℕ) in Filter.atTop, ∑ s ∈ S, |γ k s| * √↑s ≤ G) →
+      QuadraticTwists.DoublePoisson.Formula →
+        QuadraticTwists.Arithmetic.FirstMoment.External →
+          QuadraticTwists.Arithmetic.SecondStart.Hecke →
+            QuadraticTwists.Active.Fourier →
+              ∀ {δ M a L : ℝ},
+                0 ≤ δ →
+                  0 < M →
+                    0 < a →
+                      a < (1 - 2 * δ) / 4 →
+                        1 ≤ L →
+                          Filter.Tendsto (fun k => K (QuadraticTwists.Arithmetic.TraceError.left (R k))) Filter.atTop
+                              Filter.atTop →
+                            (∀ᶠ (k : ℕ) in Filter.atTop,
+                                ↑(R k).D₁.q ≤ M * K (QuadraticTwists.Arithmetic.TraceError.left (R k)) ^ δ) →
+                              (∀ᶠ (k : ℕ) in Filter.atTop,
+                                  ↑(R k).D₂.q ≤ M * K (QuadraticTwists.Arithmetic.TraceError.left (R k)) ^ δ) →
+                                ∀
+                                  (w :
+                                    (k : ℕ) →
+                                      QuadraticTwists.Squarefree.Divisor
+                                          (box (QuadraticTwists.Arithmetic.Joint.first (R k)) P a).Place →
+                                        ℝ)
+                                  (v :
+                                    (k : ℕ) →
+                                      QuadraticTwists.Squarefree.Divisor
+                                          (box (QuadraticTwists.Arithmetic.Joint.second (R k)) P a).Place →
+                                        ℝ),
+                                  (∀ (k : ℕ), onBox (box (QuadraticTwists.Arithmetic.Joint.first (R k)) P a) (w k)) →
+                                    (∀ (k : ℕ), onBox (box (QuadraticTwists.Arithmetic.Joint.second (R k)) P a) (v k)) →
+                                      ∀ (g : (k : ℕ) → Fin (R k).F.d → ℝ),
+                                        (∀ s ∈ S, LocalIndex P s ∧ ↑s ≤ L) →
+                                          (∀ (k : ℕ) (i : Fin (R k).F.d),
+                                              g k i * test (QuadraticTwists.Arithmetic.Joint.first (R k)) P i *
+                                                  test (QuadraticTwists.Arithmetic.Joint.second (R k)) P i =
+                                                ∑ s ∈ S, γ k s * eigen (R k).F i s) →
+                                            Filter.Tendsto
+                                              (fun k =>
+                                                let X := box (QuadraticTwists.Arithmetic.Joint.first (R k)) P a;
+                                                let Y := box (QuadraticTwists.Arithmetic.Joint.second (R k)) P a;
+                                                (QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i =>
+                                                    g k i * (X.profileValue (w k) i * Y.profileValue (v k) i)) -
+                                                  (4 * QuadraticTwists.Arithmetic.TraceError.Lproduct (R k) *
+                                                        ∑ s ∈ S, γ k s * crossCoeff (R k).D₁ (R k).D₂ s) *
+                                                      CrossTransport.paired X Y (w k) (v k)
+                                                        (MixedTransport.kernel (R k)) /
+                                                    (4 * X.normalizer * Y.normalizer))
+                                              Filter.atTop (nhds 0)
+'QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Sieve.profile_error_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

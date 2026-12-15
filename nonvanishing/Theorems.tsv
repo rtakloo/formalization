@@ -431,6 +431,9 @@ QuadraticTwists/CrossDomination.lean	49	QuadraticTwists.Exceptions.PairEuler.Mov
 QuadraticTwists/CrossDomination.lean	68	QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
 QuadraticTwists/CrossDomination.lean	73	QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
 QuadraticTwists/CrossDomination.lean	88	QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
+QuadraticTwists/CrossError.lean	10	QuadraticTwists.Arithmetic.Sieve.product_weighted
+QuadraticTwists/CrossError.lean	31	QuadraticTwists.Arithmetic.Sieve.profile_error_bound
+QuadraticTwists/CrossError.lean	71	QuadraticTwists.Arithmetic.Sieve.profile_error_limit
 QuadraticTwists/CrossEstimate.lean	14	QuadraticTwists.Arithmetic.Joint.Cross.product_restrict
 QuadraticTwists/CrossEstimate.lean	27	QuadraticTwists.Arithmetic.Joint.Cross.allowance_pos
 QuadraticTwists/CrossEstimate.lean	33	QuadraticTwists.Arithmetic.Joint.Cross.compare
@@ -485,6 +488,11 @@ QuadraticTwists/CrossTensor.lean	103	QuadraticTwists.Arithmetic.Joint.Cross.tran
 QuadraticTwists/CrossTensor.lean	116	QuadraticTwists.Arithmetic.Joint.Cross.tensor_identity
 QuadraticTwists/CrossTensor.lean	133	QuadraticTwists.Arithmetic.Joint.Cross.good_box
 QuadraticTwists/CrossTensor.lean	138	QuadraticTwists.Arithmetic.Joint.Cross.untouched
+QuadraticTwists/CrossTransport.lean	14	QuadraticTwists.Arithmetic.Sieve.CrossTransport.two
+QuadraticTwists/CrossTransport.lean	38	QuadraticTwists.Arithmetic.Sieve.CrossTransport.paired_eq
+QuadraticTwists/CrossTransport.lean	67	QuadraticTwists.Arithmetic.Sieve.CrossTransport.expand
+QuadraticTwists/CrossTransport.lean	104	QuadraticTwists.Arithmetic.Sieve.CrossTransport.split
+QuadraticTwists/CrossTransport.lean	138	QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder
 QuadraticTwists/CrossUniform.lean	13	QuadraticTwists.MixedSeries.run_end
 QuadraticTwists/CrossUniform.lean	41	QuadraticTwists.MixedSeries.uniform_blocks
 QuadraticTwists/CrossWalk.lean	31	QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate

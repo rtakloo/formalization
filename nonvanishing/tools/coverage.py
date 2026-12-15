@@ -538,3 +538,6 @@ check("Arithmetic.Sieve.twist_main_limit", ["Arithmetic.Sieve.cross_mass",
     "Arithmetic.Sieve.twist_nonprincipal", "Arithmetic.MixedCharacter.primitive_unique",
     "Exceptions.PairEuler.MovingPair.main_limit", "Exceptions.PairEuler.MovingPair.restore",
     "Exceptions.PairEuler.MovingPair.weighted_polynomial", "Exceptions.product_range"])
+check("Arithmetic.Sieve.CrossTransport.spectral_remainder", ["Arithmetic.Sieve.CrossTransport.split",
+    "Arithmetic.Sieve.MixedTransport.entry_eq", "Arithmetic.Sieve.profile_error_limit",
+    "Arithmetic.Sieve.profileSeq_growth", "Arithmetic.ProductTail.mixed_trace"])

@@ -208,3 +208,18 @@ The external prime estimates and Hadamard input, distinctness, and the
 primitive zero exclusion are explicit. This theorem identifies the limit
 of the analytic main term. The spectral expectation still requires the
 Hecke expansion, the identification of its diagonal and a vanishing error.
+
+### Hecke error at moving conductors (TeX lines 3758–3764)
+
+CrossTransport.split uses distinct supports and normalizers for the two
+profiles, adapting MixedTransport.entry_eq and profileSeq_test. The error
+uses the actual grouped coefficients. CrossError.profile_error_limit applies
+ProductTail.mixed_trace with q = max(q₁,q₂) in the range check only. The
+sum of |mixedError(r)|/√r costs at most the radius times the pointwise
+constant C K^(−1/2+t) √(q₁q₂). Grouping contributes four further losses
+of K^t. With t = (1/2−δ−2a)/6 the net exponent is −t. The bound is before
+division by either mass. CrossTransport.spectral_remainder handles profiles
+bounded by the cutoff, and a common finite local support with bounded
+weighted coefficient norm. The local test expansion is an explicit hypothesis.
+Still needed are its uniform realization for varying characters and the
+diagonal comparison with the F-series for different conductor supports.

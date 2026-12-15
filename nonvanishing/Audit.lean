@@ -432,6 +432,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
 #print axioms QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
+#print axioms QuadraticTwists.Arithmetic.Sieve.product_weighted
+#print axioms QuadraticTwists.Arithmetic.Sieve.profile_error_bound
+#print axioms QuadraticTwists.Arithmetic.Sieve.profile_error_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.product_restrict
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.allowance_pos
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.compare
@@ -486,6 +489,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.tensor_identity
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.good_box
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.untouched
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.two
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.paired_eq
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.expand
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.split
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder
 #print axioms QuadraticTwists.MixedSeries.run_end
 #print axioms QuadraticTwists.MixedSeries.uniform_blocks
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate

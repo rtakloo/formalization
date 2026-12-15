@@ -432,6 +432,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.line_bound
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.integrand_bound
 #check @QuadraticTwists.Exceptions.PairEuler.MovingPair.width_small
+#check @QuadraticTwists.Arithmetic.Sieve.product_weighted
+#check @QuadraticTwists.Arithmetic.Sieve.profile_error_bound
+#check @QuadraticTwists.Arithmetic.Sieve.profile_error_limit
 #check @QuadraticTwists.Arithmetic.Joint.Cross.product_restrict
 #check @QuadraticTwists.Arithmetic.Joint.Cross.allowance_pos
 #check @QuadraticTwists.Arithmetic.Joint.Cross.compare
@@ -486,6 +489,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.Cross.tensor_identity
 #check @QuadraticTwists.Arithmetic.Joint.Cross.good_box
 #check @QuadraticTwists.Arithmetic.Joint.Cross.untouched
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.two
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.paired_eq
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.expand
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.split
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder
 #check @QuadraticTwists.MixedSeries.run_end
 #check @QuadraticTwists.MixedSeries.uniform_blocks
 #check @QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate
