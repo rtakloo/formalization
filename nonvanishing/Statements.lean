@@ -1485,6 +1485,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
 #check @QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
 #check @QuadraticTwists.Exceptions.PairEuler.listcross_open
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.weighted_cs
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.profile_taper
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.integral_taper
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.compare
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.approx_limit
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_size
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_mode
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_polynomial
+#check @QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_uniform
 #check @QuadraticTwists.Arithmetic.Sieve.CrossPad.listcross
 #check @QuadraticTwists.Lists.pointwise
 #check @QuadraticTwists.Lists.Row.finite_bound

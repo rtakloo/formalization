@@ -523,7 +523,7 @@ gives the stronger count of order $K$ by exhausting the plane.
 
 ## Item 20.1
 
-Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace](proofs/ProductPeriod.md) and the [ratio limit (20.2) and whole-line majorant (20.3)](proofs/DirichletRatio.md) are proved, both uniformly over nonexceptional characters of level at most K, from the explicit Hadamard input. [CrossPad.listcross](proofs/ListCross.md) proves the smooth harmonic mixed moment (20.4) for fixed finite local Hecke expansions with the listed external inputs. The primitive zero data, sharp and counting transfers, and arithmetic realization of the list inputs remain.
+Theorem 20.1, page 49, TeX lines 3563–3575. **Conditional.** Exceptions.theorem20_1 and Lists give the exceptional-pair and concentration deductions. The [two-period trace](proofs/ProductPeriod.md) and the [ratio limit (20.2) and whole-line majorant (20.3)](proofs/DirichletRatio.md) are proved, both uniformly over nonexceptional characters of level at most K, from the explicit Hadamard input. [CrossPad.listcross](proofs/ListCross.md) proves the smooth harmonic mixed moment (20.4) for fixed finite local Hecke expansions with the listed external inputs. CrossPad.sharp_uniform passes to the sharp cutoff for positive weights and both signs admissible. The primitive zero data, counting transfer, and arithmetic realization of the list inputs remain.
 
 ```tex
 \begin{theorem}\label{thm:lists}

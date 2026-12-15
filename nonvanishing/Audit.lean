@@ -1485,6 +1485,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
 #print axioms QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
 #print axioms QuadraticTwists.Exceptions.PairEuler.listcross_open
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.weighted_cs
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.profile_taper
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.integral_taper
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.compare
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.approx_limit
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_size
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_mode
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_polynomial
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_uniform
 #print axioms QuadraticTwists.Arithmetic.Sieve.CrossPad.listcross
 #print axioms QuadraticTwists.Lists.pointwise
 #print axioms QuadraticTwists.Lists.Row.finite_bound

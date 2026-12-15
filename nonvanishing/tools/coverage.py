@@ -555,3 +555,7 @@ check("Arithmetic.Sieve.CrossPad.listcross", ["Arithmetic.Sieve.CrossPad.polynom
     "Arithmetic.Sieve.CrossPad.local_match", "Arithmetic.Sieve.ordered_eq",
     "Arithmetic.Sieve.CrossTransport.local_remainder", "Arithmetic.Sieve.twist_main_limit",
     "Exceptions.PairEuler.MovingPair.weighted_limit","Arithmetic.ProductTail.mixed_trace"])
+check("Arithmetic.Sieve.CrossPad.sharp_uniform", ["Arithmetic.Sieve.CrossPad.unrestricted",
+    "Arithmetic.Sieve.CrossPad.weighted_cs", "Arithmetic.Sieve.CrossPad.integral_taper",
+    "Arithmetic.Sieve.taper_cost_raw", "Arithmetic.Sieve.local_second",
+    "Arithmetic.Sieve.CrossPad.sharp_polynomial"])

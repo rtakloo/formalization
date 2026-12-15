@@ -176,6 +176,7 @@ import QuadraticTwists.LinearWick
 import QuadraticTwists.ListCrossIntegral
 import QuadraticTwists.ListCrossLocal
 import QuadraticTwists.ListCrossOpen
+import QuadraticTwists.ListCrossSharp
 import QuadraticTwists.ListCrossUniform
 import QuadraticTwists.Lists
 import QuadraticTwists.LocalConditions

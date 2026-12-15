@@ -277,3 +277,16 @@ ListCrossUniform selects a violating sequence to prove simultaneous uniformity.
 The explicit inputs are DoublePoisson.Formula, FirstMoment.External,
 SecondStart.Hecke, Active.Fourier, PrimeEstimates, OrderedAtOne and
 Ratio.Hadamard. No mixed-moment estimate is supplied as a premise.
+
+### Sharp cutoff (TeX lines 3830–3843)
+
+ListCrossSharp.sharp_uniform in the CrossPad namespace gives a threshold uniform
+in both twists. Theorem sharp_mode compares sharp and smooth products by
+writing the difference as two linear corrections minus their product.
+Weighted Cauchy–Schwarz bounds all three terms using taper_cost_raw for
+each twist and local_second for the two sharp second moments. The smoothing
+index is chosen before taking the weight large. The integral of the taper
+tends to 1 by its plateau and support. Transfer.Ramanujan controls each
+fixed local mode. The other additional hypotheses are positive weights,
+admissible signs and the square-trace package. The conclusion still uses
+the harmonic mean, before transfer to the counting law.

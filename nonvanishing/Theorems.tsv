@@ -1484,6 +1484,15 @@ QuadraticTwists/ListCrossLocal.lean	228	QuadraticTwists.Exceptions.PairEuler.gra
 QuadraticTwists/ListCrossOpen.lean	23	QuadraticTwists.Exceptions.PairEuler.norm_cpow_line
 QuadraticTwists/ListCrossOpen.lean	32	QuadraticTwists.Exceptions.PairEuler.exp_eq_cpow
 QuadraticTwists/ListCrossOpen.lean	42	QuadraticTwists.Exceptions.PairEuler.listcross_open
+QuadraticTwists/ListCrossSharp.lean	12	QuadraticTwists.Arithmetic.Sieve.CrossPad.weighted_cs
+QuadraticTwists/ListCrossSharp.lean	34	QuadraticTwists.Arithmetic.Sieve.CrossPad.profile_taper
+QuadraticTwists/ListCrossSharp.lean	47	QuadraticTwists.Arithmetic.Sieve.CrossPad.integral_taper
+QuadraticTwists/ListCrossSharp.lean	77	QuadraticTwists.Arithmetic.Sieve.CrossPad.compare
+QuadraticTwists/ListCrossSharp.lean	95	QuadraticTwists.Arithmetic.Sieve.CrossPad.approx_limit
+QuadraticTwists/ListCrossSharp.lean	108	QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_size
+QuadraticTwists/ListCrossSharp.lean	127	QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_mode
+QuadraticTwists/ListCrossSharp.lean	179	QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_polynomial
+QuadraticTwists/ListCrossSharp.lean	206	QuadraticTwists.Arithmetic.Sieve.CrossPad.sharp_uniform
 QuadraticTwists/ListCrossUniform.lean	12	QuadraticTwists.Arithmetic.Sieve.CrossPad.listcross
 QuadraticTwists/Lists.lean	26	QuadraticTwists.Lists.pointwise
 QuadraticTwists/Lists.lean	83	QuadraticTwists.Lists.Row.finite_bound
