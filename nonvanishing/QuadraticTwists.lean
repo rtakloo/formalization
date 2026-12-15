@@ -69,6 +69,7 @@ import QuadraticTwists.CrossScale
 import QuadraticTwists.CrossTensor
 import QuadraticTwists.CrossTransport
 import QuadraticTwists.CrossUniform
+import QuadraticTwists.CrossUniformLocal
 import QuadraticTwists.CrossWalk
 import QuadraticTwists.CrossWidth
 import QuadraticTwists.CubeAtom

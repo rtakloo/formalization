@@ -541,3 +541,6 @@ check("Arithmetic.Sieve.twist_main_limit", ["Arithmetic.Sieve.cross_mass",
 check("Arithmetic.Sieve.CrossTransport.spectral_remainder", ["Arithmetic.Sieve.CrossTransport.split",
     "Arithmetic.Sieve.MixedTransport.entry_eq", "Arithmetic.Sieve.profile_error_limit",
     "Arithmetic.Sieve.profileSeq_growth", "Arithmetic.ProductTail.mixed_trace"])
+check("Arithmetic.Sieve.CrossTransport.nonconstant", ["Arithmetic.Sieve.CrossTransport.spectral_remainder",
+    "Arithmetic.Sieve.MixedCorrection.moving_expansion", "Arithmetic.Sieve.MixedCorrection.main_insert",
+    "Arithmetic.Sieve.MixedCorrection.alpha_range"])

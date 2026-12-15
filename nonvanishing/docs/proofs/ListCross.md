@@ -223,3 +223,16 @@ bounded by the cutoff, and a common finite local support with bounded
 weighted coefficient norm. The local test expansion is an explicit hypothesis.
 Still needed are its uniform realization for varying characters and the
 diagonal comparison with the F-series for different conductor supports.
+
+### All nonconstant local Hecke modes
+
+CrossUniformLocal.lean removes the uniform expansion hypothesis for
+G = λ(r) with r supported on P. At each p the two values of alpha belong
+to a fixed three-element set, including zero. The resulting operators have
+finite range even when both conductors vary. Choose a representation once
+per operator, extend by zero to the union of supports and sum the finitely
+many absolute costs. The same coefficients work on the eigenvalues and
+on the trace diagonal. CrossTransport.local_remainder leaves the scalar
+product over P only for r = 1. CrossTransport.nonconstant proves the zero
+limit for r ≠ 1 without the Hadamard or zero-free hypotheses. The value of
+the remaining constant diagonal still needs comparison with the F-series.

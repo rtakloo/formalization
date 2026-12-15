@@ -496,6 +496,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder
 #check @QuadraticTwists.MixedSeries.run_end
 #check @QuadraticTwists.MixedSeries.uniform_blocks
+#check @QuadraticTwists.Arithmetic.Sieve.MixedCorrection.alpha_range
+#check @QuadraticTwists.Arithmetic.Sieve.MixedCorrection.finite_act
+#check @QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_operators
+#check @QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_expansion
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.local_remainder
+#check @QuadraticTwists.Arithmetic.Sieve.CrossTransport.nonconstant
 #check @QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate
 #check @QuadraticTwists.Arithmetic.Joint.Cross.error_step
 #check @QuadraticTwists.Arithmetic.Joint.Cross.error_iterate

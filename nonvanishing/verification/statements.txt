@@ -4657,6 +4657,197 @@ QuadraticTwists.MixedSeries.run_end : ∀ (R : QuadraticTwists.Arithmetic.Pair) 
 QuadraticTwists.MixedSeries.uniform_blocks : ∀ (R : QuadraticTwists.Arithmetic.Pair) (P : Finset ℕ),
   (∀ p ∈ P, Nat.Prime p) →
     QuadraticTwists.Arithmetic.MixedInput.Davenport → ∃ C, 0 < C ∧ QuadraticTwists.MixedSeries.Uniform R P C
+QuadraticTwists.Arithmetic.Sieve.MixedCorrection.alpha_range : ∀ (p : ℕ),
+  (Set.range fun X => QuadraticTwists.Arithmetic.Sieve.alpha X p).Finite
+QuadraticTwists.Arithmetic.Sieve.MixedCorrection.finite_act : ∀ (p : ℕ) (X : ℕ → QuadraticTwists.Arithmetic.Twist)
+  {F : ℕ → QuadraticTwists.Arithmetic.Sieve.MixedCorrection.Operator},
+  (Set.range F).Finite → (Set.range fun k f => QuadraticTwists.Arithmetic.Sieve.act (X k) p (F k f)).Finite
+QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_operators : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  {T : Finset ℕ} (P : Finset ℕ),
+  (∀ p ∈ P, Nat.Prime p) →
+    P ⊆ T →
+      QuadraticTwists.Arithmetic.SecondStart.Hecke →
+        ∃ F,
+          (Set.range F).Finite ∧
+            (∀ (k n : ℕ),
+                QuadraticTwists.Arithmetic.Sieve.LocalIndex T n →
+                  QuadraticTwists.Arithmetic.Sieve.MixedCorrection.Fixed T fun f => F k f n) ∧
+              (∀ (k : ℕ) (i : Fin (R k).F.d) (n : ℕ),
+                  0 < n →
+                    F k (QuadraticTwists.Arithmetic.Sieve.eigen (R k).F i) n =
+                      QuadraticTwists.Arithmetic.Sieve.eigen (R k).F i n *
+                          QuadraticTwists.Arithmetic.Sieve.test (QuadraticTwists.Arithmetic.Joint.first (R k)) P i *
+                        QuadraticTwists.Arithmetic.Sieve.test (QuadraticTwists.Arithmetic.Joint.second (R k)) P i) ∧
+                ∀ (k n : ℕ),
+                  0 < n →
+                    F k (QuadraticTwists.Arithmetic.Sieve.crossCoeff (R k).D₁ (R k).D₂) n =
+                      QuadraticTwists.Arithmetic.Sieve.MixedCorrection.surviving (R k).D₁ (R k).D₂ P n *
+                        QuadraticTwists.Arithmetic.Sieve.crossCoeff (R k).D₁ (R k).D₂ n
+QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_expansion : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (P : Finset ℕ),
+  (∀ p ∈ P, Nat.Prime p) →
+    ∀ {r : ℕ},
+      QuadraticTwists.Arithmetic.Sieve.LocalIndex P r →
+        QuadraticTwists.Arithmetic.SecondStart.Hecke →
+          ∃ S γ L G,
+            1 ≤ L ∧
+              0 ≤ G ∧
+                (∀ s ∈ S, QuadraticTwists.Arithmetic.Sieve.LocalIndex P s ∧ ↑s ≤ L) ∧
+                  (∀ (k : ℕ), ∑ s ∈ S, |γ k s| * √↑s ≤ G) ∧
+                    (∀ (k : ℕ) (i : Fin (R k).F.d),
+                        QuadraticTwists.Arithmetic.Sieve.eigen (R k).F i r *
+                              QuadraticTwists.Arithmetic.Sieve.test (QuadraticTwists.Arithmetic.Joint.first (R k)) P i *
+                            QuadraticTwists.Arithmetic.Sieve.test (QuadraticTwists.Arithmetic.Joint.second (R k)) P i =
+                          ∑ s ∈ S, γ k s * QuadraticTwists.Arithmetic.Sieve.eigen (R k).F i s) ∧
+                      ∀ (k : ℕ),
+                        ∑ s ∈ S, γ k s * QuadraticTwists.Arithmetic.Sieve.crossCoeff (R k).D₁ (R k).D₂ s =
+                          if r = 1 then
+                            ∏ p ∈ P,
+                              (1 -
+                                QuadraticTwists.Arithmetic.Sieve.alpha (R k).D₁ p *
+                                  QuadraticTwists.Arithmetic.Sieve.alpha (R k).D₂ p)
+                          else 0
+QuadraticTwists.Arithmetic.Sieve.CrossTransport.local_remainder : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (P : Finset ℕ),
+  (∀ p ∈ P, Nat.Prime p) →
+    ∀ {r : ℕ},
+      QuadraticTwists.Arithmetic.Sieve.LocalIndex P r →
+        QuadraticTwists.DoublePoisson.Formula →
+          QuadraticTwists.Arithmetic.FirstMoment.External →
+            QuadraticTwists.Arithmetic.SecondStart.Hecke →
+              QuadraticTwists.Active.Fourier →
+                ∀ {δ M a : ℝ},
+                  0 ≤ δ →
+                    0 < M →
+                      0 < a →
+                        a < (1 - 2 * δ) / 4 →
+                          Filter.Tendsto
+                              (fun k =>
+                                QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left (R k)))
+                              Filter.atTop Filter.atTop →
+                            (∀ᶠ (k : ℕ) in Filter.atTop,
+                                ↑(R k).D₁.q ≤
+                                  M *
+                                    QuadraticTwists.Arithmetic.Sieve.K
+                                        (QuadraticTwists.Arithmetic.TraceError.left (R k)) ^
+                                      δ) →
+                              (∀ᶠ (k : ℕ) in Filter.atTop,
+                                  ↑(R k).D₂.q ≤
+                                    M *
+                                      QuadraticTwists.Arithmetic.Sieve.K
+                                          (QuadraticTwists.Arithmetic.TraceError.left (R k)) ^
+                                        δ) →
+                                ∀
+                                  (w :
+                                    (k : ℕ) →
+                                      QuadraticTwists.Squarefree.Divisor
+                                          (QuadraticTwists.Arithmetic.Sieve.box
+                                              (QuadraticTwists.Arithmetic.Joint.first (R k)) P a).Place →
+                                        ℝ)
+                                  (v :
+                                    (k : ℕ) →
+                                      QuadraticTwists.Squarefree.Divisor
+                                          (QuadraticTwists.Arithmetic.Sieve.box
+                                              (QuadraticTwists.Arithmetic.Joint.second (R k)) P a).Place →
+                                        ℝ),
+                                  (∀ (k : ℕ),
+                                      QuadraticTwists.Arithmetic.Sieve.onBox
+                                        (QuadraticTwists.Arithmetic.Sieve.box
+                                          (QuadraticTwists.Arithmetic.Joint.first (R k)) P a)
+                                        (w k)) →
+                                    (∀ (k : ℕ),
+                                        QuadraticTwists.Arithmetic.Sieve.onBox
+                                          (QuadraticTwists.Arithmetic.Sieve.box
+                                            (QuadraticTwists.Arithmetic.Joint.second (R k)) P a)
+                                          (v k)) →
+                                      Filter.Tendsto
+                                        (fun k =>
+                                          let X :=
+                                            QuadraticTwists.Arithmetic.Sieve.box
+                                              (QuadraticTwists.Arithmetic.Joint.first (R k)) P a;
+                                          let Y :=
+                                            QuadraticTwists.Arithmetic.Sieve.box
+                                              (QuadraticTwists.Arithmetic.Joint.second (R k)) P a;
+                                          (QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i =>
+                                              QuadraticTwists.Arithmetic.Sieve.eigen (R k).F i r *
+                                                (X.profileValue (w k) i * Y.profileValue (v k) i)) -
+                                            (4 * QuadraticTwists.Arithmetic.TraceError.Lproduct (R k) *
+                                                  if r = 1 then
+                                                    ∏ p ∈ P,
+                                                      (1 -
+                                                        QuadraticTwists.Arithmetic.Sieve.alpha (R k).D₁ p *
+                                                          QuadraticTwists.Arithmetic.Sieve.alpha (R k).D₂ p)
+                                                  else 0) *
+                                                QuadraticTwists.Arithmetic.Sieve.CrossTransport.paired X Y (w k) (v k)
+                                                  (QuadraticTwists.Arithmetic.Sieve.MixedTransport.kernel (R k)) /
+                                              (4 * X.normalizer * Y.normalizer))
+                                        Filter.atTop (nhds 0)
+QuadraticTwists.Arithmetic.Sieve.CrossTransport.nonconstant : ∀ (R : ℕ → QuadraticTwists.Arithmetic.Pair)
+  (P : Finset ℕ),
+  (∀ p ∈ P, Nat.Prime p) →
+    ∀ {r : ℕ},
+      QuadraticTwists.Arithmetic.Sieve.LocalIndex P r →
+        QuadraticTwists.DoublePoisson.Formula →
+          QuadraticTwists.Arithmetic.FirstMoment.External →
+            QuadraticTwists.Arithmetic.SecondStart.Hecke →
+              QuadraticTwists.Active.Fourier →
+                ∀ {δ M a : ℝ},
+                  0 ≤ δ →
+                    0 < M →
+                      0 < a →
+                        a < (1 - 2 * δ) / 4 →
+                          Filter.Tendsto
+                              (fun k =>
+                                QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.TraceError.left (R k)))
+                              Filter.atTop Filter.atTop →
+                            (∀ᶠ (k : ℕ) in Filter.atTop,
+                                ↑(R k).D₁.q ≤
+                                  M *
+                                    QuadraticTwists.Arithmetic.Sieve.K
+                                        (QuadraticTwists.Arithmetic.TraceError.left (R k)) ^
+                                      δ) →
+                              (∀ᶠ (k : ℕ) in Filter.atTop,
+                                  ↑(R k).D₂.q ≤
+                                    M *
+                                      QuadraticTwists.Arithmetic.Sieve.K
+                                          (QuadraticTwists.Arithmetic.TraceError.left (R k)) ^
+                                        δ) →
+                                ∀
+                                  (w :
+                                    (k : ℕ) →
+                                      QuadraticTwists.Squarefree.Divisor
+                                          (QuadraticTwists.Arithmetic.Sieve.box
+                                              (QuadraticTwists.Arithmetic.Joint.first (R k)) P a).Place →
+                                        ℝ)
+                                  (v :
+                                    (k : ℕ) →
+                                      QuadraticTwists.Squarefree.Divisor
+                                          (QuadraticTwists.Arithmetic.Sieve.box
+                                              (QuadraticTwists.Arithmetic.Joint.second (R k)) P a).Place →
+                                        ℝ),
+                                  (∀ (k : ℕ),
+                                      QuadraticTwists.Arithmetic.Sieve.onBox
+                                        (QuadraticTwists.Arithmetic.Sieve.box
+                                          (QuadraticTwists.Arithmetic.Joint.first (R k)) P a)
+                                        (w k)) →
+                                    (∀ (k : ℕ),
+                                        QuadraticTwists.Arithmetic.Sieve.onBox
+                                          (QuadraticTwists.Arithmetic.Sieve.box
+                                            (QuadraticTwists.Arithmetic.Joint.second (R k)) P a)
+                                          (v k)) →
+                                      r ≠ 1 →
+                                        Filter.Tendsto
+                                          (fun k =>
+                                            let X :=
+                                              QuadraticTwists.Arithmetic.Sieve.box
+                                                (QuadraticTwists.Arithmetic.Joint.first (R k)) P a;
+                                            let Y :=
+                                              QuadraticTwists.Arithmetic.Sieve.box
+                                                (QuadraticTwists.Arithmetic.Joint.second (R k)) P a;
+                                            QuadraticTwists.Arithmetic.TraceError.mean (R k).F fun i =>
+                                              QuadraticTwists.Arithmetic.Sieve.eigen (R k).F i r *
+                                                (X.profileValue (w k) i * Y.profileValue (v k) i))
+                                          Filter.atTop (nhds 0)
 @QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate : ∀ {Q : QuadraticTwists.Arithmetic.Pair}
   {A : QuadraticTwists.Arithmetic.Sieve.Box} {P S : Finset ℕ} {C Y : ℝ} {d : ℕ},
   QuadraticTwists.Arithmetic.Joint.Cross.Good Q A →

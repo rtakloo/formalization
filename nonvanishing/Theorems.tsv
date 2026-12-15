@@ -495,6 +495,12 @@ QuadraticTwists/CrossTransport.lean	104	QuadraticTwists.Arithmetic.Sieve.CrossTr
 QuadraticTwists/CrossTransport.lean	138	QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder
 QuadraticTwists/CrossUniform.lean	13	QuadraticTwists.MixedSeries.run_end
 QuadraticTwists/CrossUniform.lean	41	QuadraticTwists.MixedSeries.uniform_blocks
+QuadraticTwists/CrossUniformLocal.lean	9	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.alpha_range
+QuadraticTwists/CrossUniformLocal.lean	21	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.finite_act
+QuadraticTwists/CrossUniformLocal.lean	29	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_operators
+QuadraticTwists/CrossUniformLocal.lean	54	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_expansion
+QuadraticTwists/CrossUniformLocal.lean	102	QuadraticTwists.Arithmetic.Sieve.CrossTransport.local_remainder
+QuadraticTwists/CrossUniformLocal.lean	126	QuadraticTwists.Arithmetic.Sieve.CrossTransport.nonconstant
 QuadraticTwists/CrossWalk.lean	31	QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate
 QuadraticTwists/CrossWalk.lean	43	QuadraticTwists.Arithmetic.Joint.Cross.error_step
 QuadraticTwists/CrossWalk.lean	70	QuadraticTwists.Arithmetic.Joint.Cross.error_iterate

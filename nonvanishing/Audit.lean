@@ -496,6 +496,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.spectral_remainder
 #print axioms QuadraticTwists.MixedSeries.run_end
 #print axioms QuadraticTwists.MixedSeries.uniform_blocks
+#print axioms QuadraticTwists.Arithmetic.Sieve.MixedCorrection.alpha_range
+#print axioms QuadraticTwists.Arithmetic.Sieve.MixedCorrection.finite_act
+#print axioms QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_operators
+#print axioms QuadraticTwists.Arithmetic.Sieve.MixedCorrection.moving_expansion
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.local_remainder
+#print axioms QuadraticTwists.Arithmetic.Sieve.CrossTransport.nonconstant
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.initial_estimate
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.error_step
 #print axioms QuadraticTwists.Arithmetic.Joint.Cross.error_iterate
