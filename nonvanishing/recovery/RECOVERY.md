@@ -1,4 +1,4 @@
-# Classical recovery snapshot 1 • 15 December 2026, Chicago
+# Classical recovery snapshot 2 • 15 December 2026, Chicago
 
 Unverified work in progress. Keep these files outside the Lean source tree until individually checked. Compare with main first. Source manuscript SHA-256 0df8d62c4ac05a088b90b023aab2f1190eb265af470ef0161aa775663ab456d9. Use Lean 4.19.0 and pinned Mathlib. Restore only missing modules from recovery/unchecked, run lake build QuadraticTwists.Module for each dependency in order, regenerate via python3 tools/index.py, bash check.sh --record and python3 tools/coverage.py, then refresh SHA256SUMS.
 

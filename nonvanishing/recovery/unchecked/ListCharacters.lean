@@ -1,5 +1,5 @@
-import QuadraticTwists.CrossCharacter
-import QuadraticTwists.ProductEstimate
+import QuadraticTwists.CrossMass
+import QuadraticTwists.CharacterUnique
 
 /-! Realizing the zero-density indexing by primitive Dirichlet characters. -/
 noncomputable section
@@ -135,10 +135,10 @@ def row : Products zeros Ambient b.count :=
     mul_left_cancel₀ (pow_ne_zero b.F.halfWeight (by norm_num : (-1:ℂ) ≠ 0))
       ((b.admissible i).trans (b.admissible j).symm)
 
-theorem disk_free (i j : Fin b.count) (h : i ≠ j) {u : ℝ}
+theorem disk_free (i j : Fin b.count) {u : ℝ}
     (he : ¬ disk zeros u (b.row.product i j)) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) :
     ∀ s : ℂ, ‖s-1‖ ≤ u →
-      LFunction (analyticPair (b.pair i j h) P hp).ψ.primitiveCharacter s ≠ 0 :=
+      LFunction (twistPair (b.single i) (b.single j) P hp).ψ.primitiveCharacter s ≠ 0 :=
   fun s hs hz => he ⟨s,hz,hs⟩
 
 open Filter Topology

@@ -27,7 +27,7 @@ theorem radius_cost {A a K c q : ℝ} (hA : 0 < A) (ha : 0 < a) (hk : 1 < K)
   have hε : 0 < 1/(4*A) := by positivity
   have hp : q^(1/(4*A)) ≤ (log K)^(1/4:ℝ) := by
     refine (Real.rpow_le_rpow hq hsmall hε.le).trans_eq ?_
-    rw [← Real.rpow_mul hL.le,show A*(1/(4*A)) = 1/4 by field_simp]
+    rw [← Real.rpow_mul hL.le,show A*(1/(4*A)) = 1/4 by field_simp; ring]
   have hq' := (div_le_iff₀ (by positivity : 0 < c*a)).mp hlarge
   unfold radius Exceptions.R
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity),Real.sqrt_eq_rpow]

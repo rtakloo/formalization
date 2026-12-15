@@ -75,14 +75,14 @@ structure Data (X : ℕ → Population) (n : ℕ) where
 
 variable {X : ℕ → Population} {n : ℕ} (U : Data X n)
 
-def Data.atIndex (U : Data X Fin n) (i : Fin n) (k : ℕ) : Instance :=
+def Data.atIndex (U : Data X n) (i : Fin n) (k : ℕ) : Instance :=
   ⟨X k,U.D i k,U.values i k⟩
 
-def Data.pair (U : Data X Fin n) (i l : Fin n) (h : i ≠ l) (k : ℕ) : Pair :=
+def Data.pair (U : Data X n) (i l : Fin n) (h : i ≠ l) (k : ℕ) : Pair :=
   ⟨X k,U.D i k,U.D l k,fun e => h (U.distinct k e),U.admissible i k,U.admissible l k,
     U.values i k,U.values l k⟩
 
-def Data.success (U : Data X Fin n) (h : ℕ → ℝ) (i : Fin n) (k : ℕ) (t : Fin (X k).d) :=
+def Data.success (U : Data X n) (h : ℕ → ℝ) (i : Fin n) (k : ℕ) (t : Fin (X k).d) :=
   (U.atIndex i k).scale (h k) ≤ ‖(U.values i k).central t‖
 
 def Mixed : Prop := ∀ i l (he : i ≠ l) j, 0 < j → ∀ a : ℝ, 0 < a → a < 1/3 →
