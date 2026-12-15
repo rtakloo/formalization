@@ -160,6 +160,7 @@ import QuadraticTwists.LocalConditions
 import QuadraticTwists.LocalDensity
 import QuadraticTwists.LocalEvent
 import QuadraticTwists.LocalExpansion
+import QuadraticTwists.LocalFactor
 import QuadraticTwists.LocalFirst
 import QuadraticTwists.LocalGeometric
 import QuadraticTwists.LocalLog

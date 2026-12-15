@@ -1,0 +1,14 @@
+@gloc_bound : ∀ {p : ℝ}, 2 ≤ p → ∀ {b x y : ℂ}, ‖b‖ ≤ 1 → ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖Gloc p b x y - 1‖ ≤ 264 / (p - 1) ^ 2
+@gloc_lip : ∀ {p : ℝ},
+  2 ≤ p → ∀ {b x y : ℂ}, ‖b‖ ≤ 1 → ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖Gloc p b x y - 1‖ ≤ 416 * (‖x - 1‖ + ‖y - 1‖) / (p - 1) ^ 2
+gprod_near_one : ∀ (S : Finset ℕ),
+  (∀ p ∈ S, Nat.Prime p) →
+    ∀ (b : ℕ → ℂ),
+      (∀ (p : ℕ), ‖b p‖ ≤ 1) →
+        ∀ {s v : ℂ},
+          0 ≤ s.re →
+            0 ≤ v.re →
+              ‖∏ p ∈ S, Gloc (↑p) (b p) (↑p ^ (-s)) (↑p ^ (-v)) - 1‖ ≤ Real.exp (3328 * zeta32 * (‖s‖ + ‖v‖)) - 1
+'QuadraticTwists.Exceptions.Ratio.gloc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.gloc_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Exceptions.Ratio.gprod_near_one' depends on axioms: [propext, Classical.choice, Quot.sound]

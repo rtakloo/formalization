@@ -473,3 +473,10 @@ check("Exceptions.Ratio.primeFactors_logrecip", ["Exceptions.Ratio." + name for 
 check("Exceptions.Ratio.zeta_shift", ["Exceptions.Ratio." + name for name in (
     "zeta_line", "zeta_partial", "shift_point",
 )])
+check("Exceptions.Ratio.gprod_near_one", ["Exceptions.Ratio." + name for name in (
+    "gloc_lip", "gnum_lip", "gnum_identity", "gnum_poly", "gnum_one", "list_bound2", "list_diff",
+    "prod_sub_one_le", "cpow_near_one", "log_div_sq_le", "exp_sub_one_le_of_re",
+)])
+check("Exceptions.Ratio.gloc_bound", ["Exceptions.Ratio." + name for name in (
+    "gnum_bound", "gnum_identity", "list_bound", "gterms_abs", "one_sub_small",
+)])
