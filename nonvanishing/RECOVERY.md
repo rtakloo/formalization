@@ -23,3 +23,9 @@ Unverified drafts may be recovered from branch recovery/classical-2026-12-15-121
 ## 12:34 CST integration
 
 572 modules, 4,346 public declarations. ResonatorFinal closes 20.5 for fixed twists. VaryEuler, VarySquareSix, VaryProjectionRows and Cutoff reduce the moving window calculation to the remaining signed moment and transfer steps. SimpleZeroPair specifies the aggregate error and diagonal-coefficient obligations of 21.2. Start at mixed_from_coefficients. DiffTraceShift and Laurent cover the contour and local expansions only.
+
+## 12:40 CST integration
+
+599 modules, 4486 public declarations. All 26 numbered endpoints through §20 now have relative proofs, pending the final external-input audit. VaryProjectionJoint links the mixed Gaussian tests and counting transfer for arbitrary P after enlarging the auxiliary test set. RankFirstBound proves FirstBound including negative sign. SimpleZeroResults has three explicit internal obligations for 21.1–2. Prove MixedTrace via the differentiated two-variable Poisson expansion, zero and nonzero frequencies, and RankSaddle. Prove FirstCoefficients and MixedCoefficients via RankQuadrature, DiffTraceVolterra and SimpleZeroTensor. Resume from the hypotheses of SimpleZeroResults and SimpleZeroBridge. No implication from those internal obligations is a completion certificate.
+
+The resonance agent is adapting Poisson and the Bessel complement, the derivative agent handles Euler–Maclaurin and the diagonal, moving handles retained boxes, lists handles discarded boxes, classical audit handles quadrature, simple handles tensor recurrences and the coordinator handles the saddle sum and integration.
