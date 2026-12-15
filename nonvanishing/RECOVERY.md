@@ -15,3 +15,7 @@ Unverified drafts may be recovered from branch recovery/classical-2026-12-15-121
 * Resonance — ResonatorCount proves 20.4. For 20.5 the Holder deduction needs its truncated trace and prime inputs proved.
 * Differentiated traces — DiffTrace modules give Laurent, gamma and residue calculations. Prove 21.2 including uniform differentiated residual and main terms.
 * Simple zeros — SimpleZeroTransfer, Counting and Insertion give the transfer and residual reduction. Discharge harmonic moment hypotheses using 21.2 before claiming 21.1.
+
+## 12:29 CST integration
+
+546 modules, 4,248 public declarations. VaryProjectionResult now proves the moving simultaneous size and plus-space assertions of 20.3. VaryRows deletes primes of both conductors at negligible covariance cost. VarySquarePair gives the linear and square tests for the resulting rows. Resume with mixed signed tests, conditional projections, then window transfer. ResonatorTransfer reduces 20.5 to the prime construction. DiffTraceOperator and Volterra prove the operator calculation. SimpleZeroFirst and Reduction still require the differentiated diagonal and residual estimates. The external input for projection cancellation is SmallProduct.SW.

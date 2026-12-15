@@ -31,7 +31,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
 | [Theorem 20.1](#item-20-1) | 49 | Relative | Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs. |
 | [Corollary 20.2](#item-20-2) | 53 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
-| [Theorem 20.3](#item-20-3) | 53 | Partial | Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. The moving Gaussian comparison, projection and joint applications are incomplete. |
+| [Theorem 20.3](#item-20-3) | 53 | Partial | Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. VaryProjection.simultaneous_and_plus proves the moving pair and plus-space conclusions. The Gaussian window result remains open. |
 | [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
 | [Theorem 20.5](#item-20-5) | 57 | Conditional | Resonance.theorem20_5 gives the count under truncated sum, prime, weight and moment assumptions. The analytic and Hecke realizations are open. |
 | [Theorem 21.1](#item-21-1) | 60 | Conditional | Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. CoefficientLimits and arithmetic transfer remain. |
@@ -556,7 +556,7 @@ tends to one in both measures.
 
 ## Item 20.3
 
-Theorem 20.3, page 53, TeX lines 3891–3904. **Partial.** Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. The moving Gaussian comparison, projection and joint applications are incomplete.
+Theorem 20.3, page 53, TeX lines 3891–3904. **Partial.** Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. VaryProjection.simultaneous_and_plus proves the moving pair and plus-space conclusions. The Gaussian window result remains open.
 
 ```tex
 \begin{theorem}\label{movingpair}
