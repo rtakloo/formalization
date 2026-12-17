@@ -646,3 +646,16 @@ check(rankprofile + "regular_uniform_on", [
     rankprofile + "Atoms.bound", rankprofile + "Atoms.Regular.discrepancy"])
 check(rankprofile + "prime_power_uniform", [
     rankprofile + "regular_uniform_on", rankprofile + "prime_regular"])
+check(rankprofile + "antideriv_smooth", [rankprofile + "antideriv_hasDeriv"])
+check(rankprofile + "shiftPow_succ", [rankprofile + "antideriv_hasDeriv"])
+check(rankprofile + "shiftPow_smooth", [
+    rankprofile + "shiftPow_zero", rankprofile + "shiftPow_succ",
+    rankprofile + "antideriv_smooth"])
+check(rankprofile + "nestedInt_smooth", [rankprofile + "shiftPow_smooth"])
+check(rankprofile + "prime_weight_bound", [
+    rankprofile + "coordLog_le", rankprofile + "coordLog_nonneg",
+    rankprofile + "prime_regular", rankprofile + "prime_w_eq"])
+check(rankprofile + "nested_prime_limit", [
+    rankprofile + "prime_power_uniform", rankprofile + "prime_weight_bound",
+    rankprofile + "nestedInt_smooth", rankprofile + "coordLog_le",
+    rankprofile + "coordLog_nonneg"])

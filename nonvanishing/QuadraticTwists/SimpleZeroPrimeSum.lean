@@ -1431,4 +1431,230 @@ theorem prime_power_uniform (ha : 0 < a) {X : Type} [TopologicalSpace X] {S : Se
   rw [heq]
   exact hk x hx
 
+/-- An antiderivative of a continuous function. -/
+def antideriv (F : ℝ → ℝ) (y : ℝ) : ℝ := ∫ u in (0:ℝ)..y, F u
+
+theorem antideriv_hasDeriv {F : ℝ → ℝ} (hF : Continuous F) (y : ℝ) :
+    HasDerivAt (antideriv F) (F y) y :=
+  intervalIntegral.integral_hasDerivAt_right (hF.intervalIntegrable _ _)
+    (hF.stronglyMeasurableAtFilter _ _) hF.continuousAt
+
+theorem antideriv_smooth {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F) : ContDiff ℝ ∞ (antideriv F) := by
+  rw [contDiff_infty_iff_deriv]
+  refine ⟨fun y => (antideriv_hasDeriv hF.continuous y).differentiableAt, ?_⟩
+  have h : deriv (antideriv F) = F :=
+    funext fun y => (antideriv_hasDeriv hF.continuous y).deriv
+  rw [h]
+  exact hF
+
+/-- The shift integral of (21.4): the operator the iterated prime limits
+produce at each level. -/
+def shiftPow (a : ℝ) (m : ℕ) (F : ℝ → ℝ) (x : ℝ) : ℝ := ∫ t in (0:ℝ)..a, t^m * F (x + t)
+
+theorem shiftPow_zero {F : ℝ → ℝ} (hF : Continuous F) (a x : ℝ) :
+    shiftPow a 0 F x = antideriv F (x + a) - antideriv F x := by
+  rw [shiftPow]
+  simp only [pow_zero, one_mul]
+  rw [intervalIntegral.integral_comp_add_left F x, add_zero, antideriv, antideriv,
+    intervalIntegral.integral_interval_sub_left (hF.intervalIntegrable _ _)
+      (hF.intervalIntegrable _ _)]
+
+/-- One integration by parts lowers the weight and raises the function to
+an antiderivative.  This is the recursion that makes the shift integral
+smooth without differentiating under the integral sign. -/
+theorem shiftPow_succ {F : ℝ → ℝ} (hF : Continuous F) (a x : ℝ) (m : ℕ) :
+    shiftPow a (m+1) F x
+      = a^(m+1) * antideriv F (x + a) - ((m:ℝ)+1) * shiftPow a m (antideriv F) x := by
+  have hu : ∀ t ∈ Set.uIcc (0:ℝ) a,
+      HasDerivAt (fun t : ℝ => t^(m+1)) (((m:ℝ)+1) * t^m) t := by
+    intro t _
+    simpa using hasDerivAt_pow (m+1) t
+  have hv : ∀ t ∈ Set.uIcc (0:ℝ) a,
+      HasDerivAt (fun t : ℝ => antideriv F (x + t)) (F (x + t)) t := by
+    intro t _
+    simpa using (antideriv_hasDeriv hF (x + t)).comp t ((hasDerivAt_id t).const_add x)
+  have hu' : IntervalIntegrable (fun t : ℝ => ((m:ℝ)+1) * t^m) MeasureTheory.volume 0 a :=
+    (continuous_const.mul (continuous_pow m)).intervalIntegrable _ _
+  have hv' : IntervalIntegrable (fun t : ℝ => F (x + t)) MeasureTheory.volume 0 a :=
+    (hF.comp (continuous_const.add continuous_id)).intervalIntegrable _ _
+  have hip := intervalIntegral.integral_mul_deriv_eq_deriv_mul hu hv hu' hv'
+  rw [shiftPow, hip, shiftPow, zero_pow (Nat.succ_ne_zero m), zero_mul, sub_zero,
+    ← intervalIntegral.integral_const_mul]
+  congr 1
+  refine intervalIntegral.integral_congr fun t _ => ?_
+  ring
+
+theorem shiftPow_smooth (a : ℝ) : ∀ (m : ℕ) (F : ℝ → ℝ), ContDiff ℝ ∞ F →
+    ContDiff ℝ ∞ (shiftPow a m F) := by
+  intro m
+  induction m with
+  | zero =>
+      intro F hF
+      have h : shiftPow a 0 F = fun x => antideriv F (x + a) - antideriv F x :=
+        funext fun x => shiftPow_zero hF.continuous a x
+      rw [h]
+      exact ((antideriv_smooth hF).comp (contDiff_id.add contDiff_const)).sub
+        (antideriv_smooth hF)
+  | succ m ih =>
+      intro F hF
+      have h : shiftPow a (m+1) F = fun x => a^(m+1) * antideriv F (x + a) -
+          ((m:ℝ)+1) * shiftPow a m (antideriv F) x :=
+        funext fun x => shiftPow_succ hF.continuous a x m
+      rw [h]
+      exact (contDiff_const.mul
+          ((antideriv_smooth hF).comp (contDiff_id.add contDiff_const))).sub
+        (contDiff_const.mul (ih (antideriv F) (antideriv_smooth hF)))
+
+/-- The nested prime sums produced by a tuple of multiplicities. -/
+def nestedPrime (C : Box) : List ℕ → (ℝ → ℝ) → ℝ → ℝ
+  | [], F, x => F x
+  | c :: cs, F, x => ∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+      nestedPrime C cs F (x + coordLog C.J j.val)
+
+/-- Their limit: the iterated shift integrals. -/
+def nestedInt (a : ℝ) : List ℕ → (ℝ → ℝ) → ℝ → ℝ
+  | [], F, x => F x
+  | c :: cs, F, x => shiftPow a c (nestedInt a cs F) x
+
+theorem nestedInt_smooth (a : ℝ) : ∀ (cs : List ℕ) (F : ℝ → ℝ), ContDiff ℝ ∞ F →
+    ContDiff ℝ ∞ (nestedInt a cs F) := by
+  intro cs
+  induction cs with
+  | nil => intro F hF; exact hF
+  | cons c cs ih => intro F hF; exact shiftPow_smooth a c _ (ih F hF)
+
+include E hd hm hw hq in
+/-- The total weight of the prime measure at multiplicity `c+1` is
+eventually bounded, since every coordinate is at most `a`. -/
+theorem prime_weight_bound (ha : 0 < a) (c : ℕ) :
+    ∀ᶠ k in atTop, (∑ j : (boxAt (J k) P a).Place,
+      coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1)) ≤ a^c * (a+1) := by
+  filter_upwards [(prime_regular J P a E hd hm hw hq).mass ha] with k hk
+  have step : ∀ j : (boxAt (J k) P a).Place,
+      coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1)
+        ≤ a^c * (primeAtoms (boxAt (J k) P a)).w j := by
+    intro j
+    have hp1 : (0:ℝ) < (boxAt (J k) P a).p j - 1 := by
+      linarith [(boxAt (J k) P a).prime_gt j]
+    have hl0 := coordLog_nonneg (J k) P a j
+    have h1 : coordLog (J k) j.val ^ (c+1) ≤ a^c * coordLog (J k) j.val := by
+      rw [pow_succ]
+      exact mul_le_mul_of_nonneg_right
+        (pow_le_pow_left₀ hl0 (coordLog_le (J k) P a j) c) hl0
+    rw [prime_w_eq, ← mul_div_assoc]
+    exact div_le_div_of_nonneg_right h1 hp1.le
+  calc (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1))
+      ≤ ∑ j : (boxAt (J k) P a).Place, a^c * (primeAtoms (boxAt (J k) P a)).w j :=
+        sum_le_sum fun j _ => step j
+    _ = a^c * ∑ j : (boxAt (J k) P a).Place, (primeAtoms (boxAt (J k) P a)).w j := by
+        rw [Finset.mul_sum]
+    _ ≤ a^c * (a+1) := mul_le_mul_of_nonneg_left hk (pow_nonneg ha.le c)
+
+include E hd hm hw hq in
+/-- The nested prime sums converge to the iterated shift integrals,
+uniformly on every bounded range of the accumulated shift.  The induction
+is on the tuple of multiplicities: the inner sum is replaced by its limit
+at a cost of the total prime weight, and `prime_power_uniform` turns the
+outer sum into one more shift integral. -/
+theorem nested_prime_limit (ha : 0 < a) :
+    ∀ (cs : List ℕ) (F : ℝ → ℝ), ContDiff ℝ ∞ F → ∀ b : ℝ, ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ k in atTop, ∀ x ∈ Set.Icc (0:ℝ) b,
+        |nestedPrime (boxAt (J k) P a) cs F x - nestedInt a cs F x| ≤ ε := by
+  intro cs
+  induction cs with
+  | nil =>
+      intro F _ b ε hε
+      filter_upwards with k x _
+      show |F x - F x| ≤ ε
+      rw [sub_self, abs_zero]
+      exact hε.le
+  | cons c cs ih =>
+      intro F hF b ε hε
+      have hH : ContDiff ℝ ∞ (nestedInt a cs F) := nestedInt_smooth a cs F hF
+      obtain ⟨hdiff, hderiv⟩ := contDiff_infty_iff_deriv.mp hH
+      have hM : (0:ℝ) < a^c * (a+1) + 1 := by positivity
+      have h1 : (0:ℝ) < ε/(2*(a^c*(a+1)+1)) := by positivity
+      have hcf : Continuous (Function.uncurry
+          fun x t : ℝ => nestedInt a cs F (x + t)) :=
+        hH.continuous.comp (continuous_fst.add continuous_snd)
+      have hcg : Continuous (Function.uncurry
+          fun x t : ℝ => deriv (nestedInt a cs F) (x + t)) :=
+        hderiv.continuous.comp (continuous_fst.add continuous_snd)
+      have hdf : ∀ x t : ℝ, HasDerivAt (fun t => nestedInt a cs F (x + t))
+          (deriv (nestedInt a cs F) (x + t)) t := by
+        intro x t
+        simpa using (hdiff (x + t)).hasDerivAt.comp t ((hasDerivAt_id t).const_add x)
+      filter_upwards [ih F hF (b + a) _ h1,
+        prime_power_uniform J P E hd hm hw hq ha (isCompact_Icc (a := (0:ℝ)) (b := b))
+          hdf hcf hcg c _ (half_pos hε),
+        prime_weight_bound J P E hd hm hw hq ha c] with k hin hout hmass x hx
+      have hshift : ∀ j : (boxAt (J k) P a).Place,
+          x + coordLog (J k) j.val ∈ Set.Icc (0:ℝ) (b + a) := by
+        intro j
+        exact ⟨by linarith [hx.1, coordLog_nonneg (J k) P a j],
+          by linarith [hx.2, coordLog_le (J k) P a j]⟩
+      have hwnn : ∀ j : (boxAt (J k) P a).Place, (0:ℝ) ≤
+          coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) := by
+        intro j
+        have hp1 : (0:ℝ) < (boxAt (J k) P a).p j - 1 := by
+          linarith [(boxAt (J k) P a).prime_gt j]
+        exact div_nonneg (pow_nonneg (coordLog_nonneg (J k) P a j) _) hp1.le
+      have hsplit : |nestedPrime (boxAt (J k) P a) (c :: cs) F x
+            - nestedInt a (c :: cs) F x|
+          ≤ |∑ j : (boxAt (J k) P a).Place,
+                coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+                  (nestedPrime (boxAt (J k) P a) cs F (x + coordLog (J k) j.val)
+                    - nestedInt a cs F (x + coordLog (J k) j.val))|
+            + |(∑ j : (boxAt (J k) P a).Place,
+                  coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+                    nestedInt a cs F (x + coordLog (J k) j.val))
+                - ∫ t in (0:ℝ)..a, t^c * nestedInt a cs F (x + t)| := by
+        have hu : (∑ j : (boxAt (J k) P a).Place,
+              coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+                (nestedPrime (boxAt (J k) P a) cs F (x + coordLog (J k) j.val)
+                  - nestedInt a cs F (x + coordLog (J k) j.val)))
+            = (∑ j : (boxAt (J k) P a).Place,
+                coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+                  nestedPrime (boxAt (J k) P a) cs F (x + coordLog (J k) j.val))
+              - ∑ j : (boxAt (J k) P a).Place,
+                coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+                  nestedInt a cs F (x + coordLog (J k) j.val) := by
+          rw [← Finset.sum_sub_distrib]
+          exact sum_congr rfl fun j _ => by ring
+        refine le_trans (le_of_eq ?_) (abs_add _ _)
+        rw [hu]
+        show |(∑ j : (boxAt (J k) P a).Place,
+            coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+              nestedPrime (boxAt (J k) P a) cs F (x + coordLog (J k) j.val))
+            - shiftPow a c (nestedInt a cs F) x| = _
+        rw [shiftPow]
+        congr 1
+        ring
+      refine hsplit.trans ?_
+      have hA : |∑ j : (boxAt (J k) P a).Place,
+            coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+              (nestedPrime (boxAt (J k) P a) cs F (x + coordLog (J k) j.val)
+                - nestedInt a cs F (x + coordLog (J k) j.val))|
+          ≤ (a^c * (a+1)) * (ε/(2*(a^c*(a+1)+1))) := by
+        refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+        have hstep : ∀ j ∈ (univ : Finset (boxAt (J k) P a).Place),
+            |coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+              (nestedPrime (boxAt (J k) P a) cs F (x + coordLog (J k) j.val)
+                - nestedInt a cs F (x + coordLog (J k) j.val))|
+            ≤ coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1) *
+              (ε/(2*(a^c*(a+1)+1))) := by
+          intro j _
+          rw [abs_mul, abs_of_nonneg (hwnn j)]
+          exact mul_le_mul_of_nonneg_left (hin _ (hshift j)) (hwnn j)
+        refine (sum_le_sum hstep).trans ?_
+        rw [← Finset.sum_mul]
+        exact mul_le_mul_of_nonneg_right hmass h1.le
+      refine le_trans (add_le_add hA (hout x hx)) ?_
+      have hM0 : (0:ℝ) ≤ a^c * (a+1) := by positivity
+      have hle : (a^c * (a+1)) * (ε/(2*(a^c*(a+1)+1))) ≤ ε/2 := by
+        rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by norm_num : (0:ℝ) < 2)]
+        nlinarith [hε.le, hM0]
+      linarith
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

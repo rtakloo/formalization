@@ -3799,6 +3799,14 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.regular_uniform_on
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_uniform
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv_hasDeriv
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv_smooth
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_smooth
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_smooth
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_weight_bound
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_limit
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

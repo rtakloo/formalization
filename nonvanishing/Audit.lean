@@ -3799,6 +3799,14 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.regular_uniform_on
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_uniform
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv_hasDeriv
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv_smooth
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_smooth
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_smooth
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_weight_bound
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

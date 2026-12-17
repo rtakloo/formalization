@@ -1,0 +1,43 @@
+@antideriv_smooth : ∀ {F : ℝ → ℝ}, ContDiff ℝ (↑⊤) F → ContDiff ℝ (↑⊤) (antideriv F)
+@shiftPow_zero : ∀ {F : ℝ → ℝ}, Continuous F → ∀ (a x : ℝ), shiftPow a 0 F x = antideriv F (x + a) - antideriv F x
+@shiftPow_succ : ∀ {F : ℝ → ℝ},
+  Continuous F →
+    ∀ (a x : ℝ) (m : ℕ),
+      shiftPow a (m + 1) F x = a ^ (m + 1) * antideriv F (x + a) - (↑m + 1) * shiftPow a m (antideriv F) x
+shiftPow_smooth : ∀ (a : ℝ) (m : ℕ) (F : ℝ → ℝ), ContDiff ℝ (↑⊤) F → ContDiff ℝ (↑⊤) (shiftPow a m F)
+nestedInt_smooth : ∀ (a : ℝ) (cs : List ℕ) (F : ℝ → ℝ), ContDiff ℝ (↑⊤) F → ContDiff ℝ (↑⊤) (nestedInt a cs F)
+prime_weight_bound : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (c : ℕ),
+                ∀ᶠ (k : ℕ) in Filter.atTop,
+                  ∑ j, coordLog (J k) ↑j ^ (c + 1) / ((boxAt (J k) P a).p j - 1) ≤ a ^ c * (a + 1)
+nested_prime_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (cs : List ℕ) (F : ℝ → ℝ),
+                ContDiff ℝ (↑⊤) F →
+                  ∀ (b ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (k : ℕ) in Filter.atTop,
+                        ∀ x ∈ Set.Icc 0 b, |nestedPrime (boxAt (J k) P a) cs F x - nestedInt a cs F x| ≤ ε
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_weight_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -30583,6 +30583,60 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_uniform : ∀
                                               (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog (J k) ↑j) -
                                         ∫ (t : ℝ) in 0 ..a, t ^ m * f x t| ≤
                                     ε
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv_hasDeriv : ∀ {F : ℝ → ℝ},
+  Continuous F → ∀ (y : ℝ), HasDerivAt (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv F) (F y) y
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv_smooth : ∀ {F : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) F → ContDiff ℝ (↑⊤) (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv F)
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero : ∀ {F : ℝ → ℝ},
+  Continuous F →
+    ∀ (a x : ℝ),
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 F x =
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv F (x + a) -
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv F x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ : ∀ {F : ℝ → ℝ},
+  Continuous F →
+    ∀ (a x : ℝ) (m : ℕ),
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a (m + 1) F x =
+        a ^ (m + 1) * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv F (x + a) -
+          (↑m + 1) *
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a m
+              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.antideriv F) x
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_smooth : ∀ (a : ℝ) (m : ℕ) (F : ℝ → ℝ),
+  ContDiff ℝ (↑⊤) F → ContDiff ℝ (↑⊤) (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a m F)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_smooth : ∀ (a : ℝ) (cs : List ℕ) (F : ℝ → ℝ),
+  ContDiff ℝ (↑⊤) F → ContDiff ℝ (↑⊤) (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a cs F)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_weight_bound : ∀
+  (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (c : ℕ),
+                ∀ᶠ (k : ℕ) in Filter.atTop,
+                  ∑ j,
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog (J k) ↑j ^ (c + 1) /
+                        ((QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a).p j - 1) ≤
+                    a ^ c * (a + 1)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_limit : ∀
+  (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (cs : List ℕ) (F : ℝ → ℝ),
+                ContDiff ℝ (↑⊤) F →
+                  ∀ (b ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (k : ℕ) in Filter.atTop,
+                        ∀ x ∈ Set.Icc 0 b,
+                          |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime
+                                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a) cs F x -
+                                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a cs F x| ≤
+                            ε
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
