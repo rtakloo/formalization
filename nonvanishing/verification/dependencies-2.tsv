@@ -1137,3 +1137,4 @@ QuadraticTwists.Typical.coefficient_prime			Typical.U Typical.U.match_1 Typical.
 QuadraticTwists.Typical.U_step			Typical.U Typical.U.match_1
 QuadraticTwists.Typical.U_product_range	Typical.U_step	Typical.U_step	Typical.U Typical.U.match_1
 QuadraticTwists.Typical.U_product	Typical.U_product_range	Typical.U_product_range Typical.U_step	Typical.U Typical.U.match_1
+QuadraticTwists.Typical.coefficient_on			Typical.U Typical.U.match_1 Typical.coefficient

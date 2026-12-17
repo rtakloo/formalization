@@ -3750,6 +3750,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_one
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pow_tuples
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_ix
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

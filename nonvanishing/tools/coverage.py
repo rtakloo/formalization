@@ -594,3 +594,5 @@ check(rankprofile + "first_coefficient_one", [
     rankprofile + "nested_limit", rankprofile + "corr_tendsto", rankprofile + "share_tendsto",
     rankprofile + "inner_uniform", rankprofile + "shift_integral", rankprofile + "test_bound",
     rankprofile + "corr_le_half", rankprofile + "common_regular", rankprofile + "prime_regular"])
+check(rankprofile + "moment_tuples", [
+    rankprofile + "coordLog_ix", rankprofile + "sum_pow_tuples", rankprofile + "place_pos"])

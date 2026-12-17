@@ -614,4 +614,35 @@ theorem first_coefficient_one (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g
   rw [source_one]
   exact h.congr fun k => (first_split (J k) P ha hg).symm
 
+/-- A power of a finite sum expanded over tuples. -/
+theorem sum_pow_tuples {ι : Type} [Fintype ι] (f : ι → ℝ) (n : ℕ) :
+    (∑ j, f j)^n = ∑ t : Fin n → ι, ∏ i, f (t i) := by
+  have h := Finset.prod_univ_sum (fun _ : Fin n => (univ : Finset ι)) (fun _ (j : ι) => f j)
+  simpa [Finset.prod_const, Fintype.piFinset_univ] using h
+
+/-- The logarithm of a squarefree index splits over its prime places. -/
+theorem coordLog_ix (d : Divisor B.Place) :
+    coordLog B.J (ix B d) = ∑ j : B.Place, if d j then coordLog B.J j.val else 0 := by
+  rw [coordLog, ix_cast, Squarefree.index,
+    Real.log_prod _ _ (fun j _ => by
+      cases hj : d j
+      · simp [hj]
+      · simp only [hj, if_true]
+        exact (place_pos B j).ne'),
+    Finset.sum_div]
+  refine sum_congr rfl fun j _ => ?_
+  cases hj : d j
+  · simp [hj]
+  · simp only [hj, if_true, coordLog]
+    rfl
+
+/-- The `n`-th coefficient of (21.4) expanded over `n`-tuples of prime
+places: the entry point for the coefficients of order two and above. -/
+theorem moment_tuples (w : ℝ → ℝ) (n : ℕ) :
+    singleMoment B w n = ∑ t : Fin n → B.Place, ∑ d : Divisor B.Place,
+      firstWeight B w d * ∏ i, (if d (t i) then coordLog B.J (t i).val else 0) := by
+  rw [singleMoment, Finset.sum_comm]
+  refine sum_congr rfl fun d _ => ?_
+  rw [coordLog_ix, sum_pow_tuples, Finset.mul_sum]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

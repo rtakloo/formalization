@@ -1,0 +1,14 @@
+@sum_pow_tuples : ∀ {ι : Type} [inst : Fintype ι] (f : ι → ℝ) (n : ℕ), (∑ j, f j) ^ n = ∑ t, ∏ i, f (t i)
+coordLog_ix : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (d : QuadraticTwists.Squarefree.Divisor B.Place),
+  coordLog B.J (QuadraticTwists.Arithmetic.HarmonicBox.ix B d) = ∑ j, if d j = true then coordLog B.J ↑j else 0
+moment_tuples : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (w : ℝ → ℝ) (n : ℕ),
+  singleMoment B w n = ∑ t, ∑ d, firstWeight B w d * ∏ i, if d (t i) = true then coordLog B.J ↑(t i) else 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pow_tuples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_ix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

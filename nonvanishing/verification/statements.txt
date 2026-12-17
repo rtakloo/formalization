@@ -30124,6 +30124,19 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_one : ∀
                           (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a)
                           (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension a g) 1)
                       Filter.atTop (nhds (QuadraticTwists.DiffTrace.sourceTest a g 1))
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pow_tuples : ∀ {ι : Type} [inst : Fintype ι] (f : ι → ℝ)
+  (n : ℕ), (∑ j, f j) ^ n = ∑ t, ∏ i, f (t i)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_ix : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (d : QuadraticTwists.Squarefree.Divisor B.Place),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J (QuadraticTwists.Arithmetic.HarmonicBox.ix B d) =
+    ∑ j, if d j = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j else 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (w : ℝ → ℝ) (n : ℕ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleMoment B w n =
+    ∑ t,
+      ∑ d,
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstWeight B w d *
+          ∏ i, if d (t i) = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑(t i) else 0
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
