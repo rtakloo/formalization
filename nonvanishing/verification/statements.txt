@@ -30708,6 +30708,24 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_injective_image : ∀ (
   {s : ℕ} (g : Finset B.Place → ℝ),
   ∑ t ∈ {t | Function.Injective t}, g (Finset.image t Finset.univ) =
     ∑ S ∈ Finset.powersetCard s Finset.univ, ↑s.factorial * g S
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_apply : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s : ℕ}
+  {t : Fin s → B.Place},
+  Function.Injective t →
+    ∀ (c : Fin s → ℕ) (r : Fin s), QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend B t c (t r) = c r
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_zero : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s : ℕ}
+  (t : Fin s → B.Place) (c : Fin s → ℕ) {j : B.Place},
+  j ∉ Finset.image t Finset.univ → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend B t c j = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_reindex : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {s : ℕ} {t : Fin s → B.Place},
+  Function.Injective t →
+    ∀ (k : B.Place → ℕ), Nat.multinomial (Finset.image t Finset.univ) k = Nat.multinomial Finset.univ fun r => k (t r)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_reindex : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {s n : ℕ} {t : Fin s → B.Place},
+  Function.Injective t →
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm B (Finset.image t Finset.univ) n =
+      ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+        ↑(Nat.multinomial Finset.univ c) *
+          ∏ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑(t r) ^ c r
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

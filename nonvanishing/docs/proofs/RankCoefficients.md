@@ -98,9 +98,11 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 **The subset-to-tuple bridge.** `card_injective_fiber` counts the injective tuples lying over a subset S of size s: they are exactly the increasing enumeration `Finset.orderEmbOfFin` of S composed with a permutation of `Fin s`, so there are s! of them. The two inclusions are the content: a permutation gives an injective tuple whose image is S by cardinality, and an injective tuple with image S gives a permutation because `Finset.range_orderEmbOfFin` makes the enumeration surjective onto S, with `Equiv.ofBijective` turning the resulting injective self-map of `Fin s` into a permutation. `sum_injective_image` then fibres a sum over the injective tuples by `t ↦ image t` and reads off the constant on each fibre: a symmetric sum over the subsets of size s is the sum over the injective tuples, divided by s!.
 
+**The composition reindexed.** `multiTerm_reindex` carries the group over the image of an injective tuple to a sum over the compositions of n on `Fin s` with every part positive, which is the shape a `nestedPrime` has. The bijection is `k ↦ k ∘ t` with inverse `extend`, the choice-free extension `extend t c j = Σ_r [t r = j] c r`; `extend_apply` and `extend_zero` give its two values, and `multinomial_reindex` says the multinomial coefficient does not see the reindexing, again by cancelling `Nat.multinomial_spec` against itself.
+
 **What remains.**
 
-1. Reindex the composition on S by one on `Fin s` along the enumeration, so that each group becomes a `nestedPrime` with list (c_r − 1) and its limit comes from `nested_prime_tendsto`; the injective tuples differ from all tuples by the repeats shown negligible above.
+1. Assemble: `moment_grouped`, then `surjSum_multinomial`, then `sum_injective_image` over each size, then `multiTerm_reindex` on each injective tuple, leaves for each composition a sum over the injective tuples, which differs from the `nestedPrime` of `nested_prime_tendsto` by the repeats shown negligible above.
 2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
 3. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
 

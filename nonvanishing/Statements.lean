@@ -3819,6 +3819,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_injective_image
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_apply
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_reindex
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_reindex
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

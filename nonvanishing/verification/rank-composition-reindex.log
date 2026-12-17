@@ -1,0 +1,16 @@
+extend_apply : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s : ℕ} {t : Fin s → B.Place},
+  Function.Injective t → ∀ (c : Fin s → ℕ) (r : Fin s), extend B t c (t r) = c r
+multinomial_reindex : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s : ℕ} {t : Fin s → B.Place},
+  Function.Injective t →
+    ∀ (k : B.Place → ℕ), Nat.multinomial (Finset.image t Finset.univ) k = Nat.multinomial Finset.univ fun r => k (t r)
+multiTerm_reindex : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s n : ℕ} {t : Fin s → B.Place},
+  Function.Injective t →
+    multiTerm B (Finset.image t Finset.univ) n =
+      ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+        ↑(Nat.multinomial Finset.univ c) * ∏ r, coordLog B.J ↑(t r) ^ c r
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1919,4 +1919,90 @@ theorem sum_injective_image {s : ℕ} (g : Finset B.Place → ℝ) :
     rw [(Finset.mem_filter.mp ht).2]
   rw [sum_congr rfl hcongr, Finset.sum_const, card_injective_fiber B hcard, nsmul_eq_mul]
 
+/-- The choice-free extension of a composition on `Fin s` to the places,
+along a tuple. -/
+def extend {s : ℕ} (t : Fin s → B.Place) (c : Fin s → ℕ) : B.Place → ℕ :=
+  fun j => ∑ r : Fin s, if t r = j then c r else 0
+
+theorem extend_apply {s : ℕ} {t : Fin s → B.Place} (ht : Function.Injective t)
+    (c : Fin s → ℕ) (r : Fin s) : extend B t c (t r) = c r := by
+  have h0 : ∀ b ∈ (univ : Finset (Fin s)), b ≠ r → (if t b = t r then c b else 0) = 0 := by
+    intro b _ hb
+    simp only [ite_eq_right_iff]
+    intro h
+    exact absurd (ht h) hb
+  rw [extend, Finset.sum_eq_single r h0 (fun h => absurd (Finset.mem_univ r) h), if_pos rfl]
+
+theorem extend_zero {s : ℕ} (t : Fin s → B.Place) (c : Fin s → ℕ) {j : B.Place}
+    (hj : j ∉ Finset.image t univ) : extend B t c j = 0 := by
+  rw [extend]
+  refine Finset.sum_eq_zero fun r _ => ?_
+  have hne : t r ≠ j := fun h => hj (h ▸ Finset.mem_image_of_mem t (Finset.mem_univ r))
+  exact if_neg hne
+
+/-- A multinomial coefficient is unchanged by reindexing its places along
+an injective tuple. -/
+theorem multinomial_reindex {s : ℕ} {t : Fin s → B.Place} (ht : Function.Injective t)
+    (k : B.Place → ℕ) :
+    Nat.multinomial (Finset.image t univ) k = Nat.multinomial univ (fun r => k (t r)) := by
+  have hfac : ∏ j ∈ Finset.image t univ, Nat.factorial (k j)
+      = ∏ r : Fin s, Nat.factorial (k (t r)) :=
+    Finset.prod_image (fun x _ y _ h => ht h)
+  have hsum : ∑ j ∈ Finset.image t univ, k j = ∑ r : Fin s, k (t r) :=
+    Finset.sum_image (fun x _ y _ h => ht h)
+  have h1 := Nat.multinomial_spec (Finset.image t univ) k
+  have h2 := Nat.multinomial_spec (univ : Finset (Fin s)) (fun r => k (t r))
+  rw [hfac, hsum, ← h2] at h1
+  exact Nat.eq_of_mul_eq_mul_left (Finset.prod_pos fun i _ => Nat.factorial_pos _) h1
+
+/-- The group over the image of an injective tuple, reindexed: the
+compositions supported on the image correspond to the compositions on
+`Fin s` with every part positive.  This is the shape a `nestedPrime`
+has. -/
+theorem multiTerm_reindex {s n : ℕ} {t : Fin s → B.Place} (ht : Function.Injective t) :
+    multiTerm B (Finset.image t univ) n
+      = ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            ∏ r, coordLog B.J (t r).val ^ c r := by
+  rw [multiTerm]
+  refine Finset.sum_nbij' (fun k => fun r => k (t r)) (fun c => extend B t c) ?_ ?_ ?_ ?_ ?_
+  · intro k hk
+    obtain ⟨hk1, hk2⟩ := Finset.mem_filter.mp hk
+    obtain ⟨hsum, -⟩ := Finset.mem_piAntidiag.mp hk1
+    refine Finset.mem_filter.mpr ⟨Finset.mem_piAntidiag.mpr ⟨?_, fun r _ => Finset.mem_univ r⟩,
+      fun r => hk2 (t r) (Finset.mem_image_of_mem t (Finset.mem_univ r))⟩
+    rw [← hsum]
+    exact (Finset.sum_image (fun x _ y _ h => ht h)).symm
+  · intro c hc
+    obtain ⟨hc1, hc2⟩ := Finset.mem_filter.mp hc
+    obtain ⟨hsum, -⟩ := Finset.mem_piAntidiag.mp hc1
+    have hval : ∀ r : Fin s, extend B t c (t r) = c r := extend_apply B ht c
+    refine Finset.mem_filter.mpr ⟨Finset.mem_piAntidiag.mpr ⟨?_, ?_⟩, ?_⟩
+    · rw [Finset.sum_image (fun x _ y _ h => ht h), ← hsum]
+      exact Finset.sum_congr rfl fun r _ => hval r
+    · intro j hj
+      by_contra hc'
+      exact hj (extend_zero B t c hc')
+    · intro j hj
+      obtain ⟨r, -, rfl⟩ := Finset.mem_image.mp hj
+      show extend B t c (t r) ≠ 0
+      rw [hval r]
+      exact hc2 r
+  · intro k hk
+    obtain ⟨hk1, -⟩ := Finset.mem_filter.mp hk
+    obtain ⟨-, hsupp⟩ := Finset.mem_piAntidiag.mp hk1
+    funext j
+    by_cases hj : j ∈ Finset.image t univ
+    · obtain ⟨r, -, rfl⟩ := Finset.mem_image.mp hj
+      exact extend_apply B ht (fun r => k (t r)) r
+    · show extend B t (fun r => k (t r)) j = k j
+      rw [extend_zero B t _ hj]
+      by_contra hc'
+      exact hj (hsupp j (Ne.symm hc'))
+  · intro c _
+    funext r
+    exact extend_apply B ht c r
+  · intro k hk
+    rw [multinomial_reindex B ht k, Finset.prod_image (fun x _ y _ h => ht h)]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

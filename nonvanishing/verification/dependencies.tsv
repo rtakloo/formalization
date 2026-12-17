@@ -1154,3 +1154,4 @@ QuadraticTwists.Exceptions.Products.covered			Exceptions.Products Exceptions.Pro
 QuadraticTwists.Exceptions.R_limit			Exceptions.R
 QuadraticTwists.Exceptions.radius_bounds			Exceptions.R Exceptions.radius
 QuadraticTwists.Exceptions.radius_limit	Exceptions.R_limit Exceptions.radius_bounds	Exceptions.R_limit Exceptions.radius_bounds	Exceptions.R Exceptions.radius
+QuadraticTwists.Exceptions.density_factor			Exceptions.R Exceptions.radius
