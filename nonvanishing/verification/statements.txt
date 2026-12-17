@@ -30667,6 +30667,21 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_defect_le : ∀
                   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑j ^ (c + 1) / (C.p j - 1) *
                     (1 / (C.p j - 1))) *
                 (w ^ cs.length * M)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_tendsto : ∀
+  (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (cs : List ℕ) (F : ℝ → ℝ),
+                ContDiff ℝ (↑⊤) F →
+                  Filter.Tendsto
+                    (fun k =>
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime
+                        (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a) cs F 0)
+                    Filter.atTop (nhds (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a cs F 0))
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

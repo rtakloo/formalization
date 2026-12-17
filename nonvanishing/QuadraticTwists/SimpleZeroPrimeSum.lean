@@ -1732,4 +1732,16 @@ theorem nestedPrime_defect_le (C : Box) {F : ℝ → ℝ} {M w : ℝ} (hF : ∀ 
   refine (sum_le_sum hstep).trans ?_
   rw [← Finset.sum_mul]
 
+include E hd hm hw hq in
+/-- The pointwise form of `nested_prime_limit`, as the assembly needs
+it. -/
+theorem nested_prime_tendsto (ha : 0 < a) (cs : List ℕ) (F : ℝ → ℝ) (hF : ContDiff ℝ ∞ F) :
+    Tendsto (fun k => nestedPrime (boxAt (J k) P a) cs F 0) atTop
+      (𝓝 (nestedInt a cs F 0)) := by
+  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+  filter_upwards [nested_prime_limit J P E hd hm hw hq ha cs F hF 0 (ε/2)
+    (half_pos hε)] with k hk
+  rw [Real.dist_eq]
+  exact lt_of_le_of_lt (hk 0 ⟨le_rfl, le_rfl⟩) (half_lt_self hε)
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

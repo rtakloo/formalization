@@ -94,11 +94,13 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 **The repeated places are negligible.** `nestedPrime_abs_le` bounds a nested prime sum by the product of its levels' total weights times a bound on the test, by induction on the list. `nestedPrime_defect_le` is the same bound with one extra factor 1/(p−1) at the outer level, so its prefactor is the sum of `share_pow_tendsto`, which tends to zero. Together these say that a tuple of places with a repeat contributes nothing in the limit: identifying two levels merges their weights into l_p^{c+c'+2}/(p−1)², and the rest of the nest is bounded.
 
-**What remains.** Only the assembly, which is now pure bookkeeping, but a substantial amount of it:
+**What remains.** Only the assembly, which is now bookkeeping, but the bulk of the work left:
 
-1. Bridge the subsets of `moment_grouped` to the ordered tuples of `nestedPrime`. A subset of size s corresponds to s! injective tuples, and the injective tuples differ from all tuples by the repeats just shown negligible. This is the index-juggling step and is the bulk of the work left.
-2. Expand `surjSum` by inclusion-exclusion from `subset_pow` to read off the multiplicity lists each group contributes.
-3. Discard the correction with `corr_set_le` together with `share_pow_tendsto`.
+1. Bridge the subsets of `moment_grouped` to the ordered tuples of `nestedPrime`. A subset of size s corresponds to s! injective tuples, and injective tuples differ from all tuples by the repeats shown negligible above. `Finset.orderIsoOfFin` and `Fintype.card_perm` give the factorial, through the fibres of t ↦ image t.
+2. Expand `surjSum(S,n)` over the compositions of n into |S| positive parts, with multinomial coefficients, by classifying the surjections by their fibre sizes. That is what turns each group into a `nestedPrime`.
+3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
 4. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
+
+Möbius inversion over the subset lattice is *not* the route for step 2: in `moment_grouped` the shift and the weight depend on S, while an inverted power would depend on R ⊆ S, so the term does not factor. `subset_pow` remains useful as the forward identity.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

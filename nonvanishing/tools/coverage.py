@@ -663,3 +663,4 @@ check(rankprofile + "nestedPrime_abs_le", [
     rankprofile + "coordLog_place_nonneg", rankprofile + "place_sub_pos"])
 check(rankprofile + "nestedPrime_defect_le", [
     rankprofile + "nestedPrime_abs_le", rankprofile + "place_sub_pos"])
+check(rankprofile + "nested_prime_tendsto", [rankprofile + "nested_prime_limit"])
