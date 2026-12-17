@@ -456,6 +456,7 @@ import QuadraticTwists.SimpleZeroLinear
 import QuadraticTwists.SimpleZeroMixed
 import QuadraticTwists.SimpleZeroModes
 import QuadraticTwists.SimpleZeroPair
+import QuadraticTwists.SimpleZeroPrimeSum
 import QuadraticTwists.SimpleZeroProfile
 import QuadraticTwists.SimpleZeroReduction
 import QuadraticTwists.SimpleZeroResults

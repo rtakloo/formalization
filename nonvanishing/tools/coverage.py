@@ -575,3 +575,16 @@ check(rankprofile + "single_first", [
     rankprofile + "gateProd_deriv", rankprofile + "shifted_deriv", rankprofile + "shifted_zero",
     rankprofile + "single_gate_cond", rankprofile + "single_regroup",
     rankprofile + "single_coeff"])
+check(rankprofile + "inner_shifted", [
+    rankprofile + "inner_flip", rankprofile + "sum_flip", rankprofile + "prod_flip",
+    rankprofile + "index_flip", rankprofile + "drop_flip",
+    rankprofile + "profile_flip", rankprofile + "cut_flip_profile",
+    rankprofile + "flipAt_involutive"])
+check(rankprofile + "corr_le", [
+    rankprofile + "mass_with_prime", rankprofile + "cut_flip_le",
+    rankprofile + "weight_flip",
+    rankprofile + "weight_nonneg", rankprofile + "cut_nonneg", rankprofile + "totalMass_inv"])
+check(rankprofile + "share_tendsto", [
+    rankprofile + "share_sum_le", rankprofile + "share_small", rankprofile + "share_large",
+    rankprofile + "place_card_le", rankprofile + "place_two", rankprofile + "T_tendsto",
+    rankprofile + "prime_regular", rankprofile + "Atoms.Regular.mass"])
