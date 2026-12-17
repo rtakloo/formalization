@@ -1217,4 +1217,64 @@ theorem share_pow_tendsto (ha : 0 < a) {n : ℕ} (hn : 1 ≤ n) :
             (1/((boxAt (J k) P a).p j - 1))) := by
           field_simp
 
+/-- The multiplicities of a tuple partition its index set. -/
+theorem mult_sum {n : ℕ} (t : Fin n → B.Place) : ∑ j : B.Place, mult B t j = n := by
+  have h := Finset.card_eq_sum_card_fiberwise
+    (fun (i : Fin n) (_ : i ∈ (univ : Finset (Fin n))) => mem_univ (t i))
+  simpa [mult] using h.symm
+
+/-- A product over the support with multiplicities is a product over the
+tuple. -/
+theorem prod_mult_pow {n : ℕ} (t : Fin n → B.Place) (f : B.Place → ℝ) :
+    (∏ j ∈ support B t, f j ^ mult B t j) = ∏ i, f (t i) := by
+  have h : (∏ i, f (t i)) = ∏ j : B.Place, f j ^ mult B t j := by
+    rw [← Finset.prod_fiberwise_of_maps_to (g := t) (fun i _ => mem_univ (t i))]
+    refine prod_congr rfl fun j _ => ?_
+    have hj : ∀ i ∈ univ.filter (fun i => t i = j), f (t i) = f j :=
+      fun i hi => by rw [(mem_filter.mp hi).2]
+    rw [prod_congr rfl hj, Finset.prod_const]
+    rfl
+  rw [h]
+  exact Finset.prod_subset (Finset.subset_univ _) (fun j _ hj => by
+    rw [show mult B t j = 0 from by simpa [mem_support] using hj, pow_zero])
+
+/-- The prime factor of a tuple: a sign, the product of the coordinates
+along the tuple, and one `1/(p-1)` for each distinct place.  The repeated
+places are not suppressed, which is why the orders above one cancel
+rather than vanish termwise. -/
+theorem primeFactor_eq {n : ℕ} (t : Fin n → B.Place) :
+    (∏ j ∈ support B t, -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)))
+      = (-1:ℝ)^(support B t).card * ((∏ i, coordLog B.J (t i).val) *
+        ∏ j ∈ support B t, 1/(B.p j - 1)) := by
+  have h1 : ∀ j : B.Place, -(coordLog B.J j.val ^ mult B t j / (B.p j - 1))
+      = (-1 : ℝ) * (coordLog B.J j.val ^ mult B t j * (1/(B.p j - 1))) := by
+    intro j
+    ring
+  rw [prod_congr rfl (fun j _ => h1 j), Finset.prod_mul_distrib, Finset.prod_mul_distrib,
+    Finset.prod_const, prod_mult_pow]
+
+set_option maxHeartbeats 1600000 in
+/-- The `n`-th coefficient of (21.4) in limit-ready form: a sum over
+tuples of the prime factor of the tuple's support against the common
+evaluation at the shifted argument, minus the correction from the indices
+that meet the support.  Exact, for every `n`. -/
+theorem moment_shifted (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ}
+    (hg : Rank.Test a g) (n : ℕ) :
+    singleMoment (boxAt I P a) (extension a g) n =
+      ∑ t : Fin n → (boxAt I P a).Place,
+        (∏ j ∈ support (boxAt I P a) t,
+            -(coordLog I j.val ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1))) *
+          ((commonAtoms (boxAt I P a)).eval
+              (fun x => g ((∑ j ∈ support (boxAt I P a) t, coordLog I j.val) + x))
+            - corrSet (boxAt I P a) g
+                (∑ j ∈ support (boxAt I P a) t, coordLog I j.val)
+                (support (boxAt I P a) t)) := by
+  rw [moment_exact]
+  simp only [boxAt_J]
+  refine sum_congr rfl fun t _ => ?_
+  have hdiv := inner_div_set (boxAt I P a) g
+    (∑ j ∈ support (boxAt I P a) t, coordLog I j.val) (support (boxAt I P a) t)
+  rw [boxAt_J] at hdiv
+  rw [inner_shiftedSet I P ha hg t, mul_div_assoc, hdiv]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

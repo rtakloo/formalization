@@ -3788,6 +3788,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_nonneg
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pow_tendsto
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_mult_pow
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.primeFactor_eq
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

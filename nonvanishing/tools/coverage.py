@@ -632,3 +632,8 @@ check(rankprofile + "coordLog_le", [rankprofile + "log_boxAt", rankprofile + "T_
 check(rankprofile + "share_pow_tendsto", [
     rankprofile + "share_tendsto", rankprofile + "coordLog_le",
     rankprofile + "coordLog_nonneg", rankprofile + "prime_w_eq"])
+check(rankprofile + "prod_mult_pow", [rankprofile + "mem_support"])
+check(rankprofile + "primeFactor_eq", [rankprofile + "prod_mult_pow"])
+check(rankprofile + "moment_shifted", [
+    rankprofile + "moment_exact", rankprofile + "inner_shiftedSet",
+    rankprofile + "inner_div_set", rankprofile + "boxAt_J"])

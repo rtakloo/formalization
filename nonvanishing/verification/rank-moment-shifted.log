@@ -1,0 +1,28 @@
+mult_sum : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place), ∑ j, mult B t j = n
+prod_mult_pow : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place) (f : B.Place → ℝ),
+  ∏ j ∈ support B t, f j ^ mult B t j = ∏ i, f (t i)
+primeFactor_eq : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place),
+  ∏ j ∈ support B t, -(coordLog B.J ↑j ^ mult B t j / (B.p j - 1)) =
+    (-1) ^ (support B t).card * ((∏ i, coordLog B.J ↑(t i)) * ∏ j ∈ support B t, 1 / (B.p j - 1))
+moment_shifted : ∀ (I : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (n : ℕ),
+          singleMoment (boxAt I P a) (extension a g) n =
+            ∑ t,
+              (∏ j ∈ support (boxAt I P a) t, -(coordLog I ↑j ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1))) *
+                (((commonAtoms (boxAt I P a)).eval fun x => g (∑ j ∈ support (boxAt I P a) t, coordLog I ↑j + x)) -
+                  corrSet (boxAt I P a) g (∑ j ∈ support (boxAt I P a) t, coordLog I ↑j) (support (boxAt I P a) t))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_mult_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.primeFactor_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
