@@ -32,4 +32,4 @@ and `source_one` computes `DiffTrace.sourceTest a g 1 = −∫₀ᵃ J a g`. Put
 
 which is the order one input of Theorem 21.1.
 
-**What remains.** Every coefficient of order two or more of (21.4) is open: the route is the same, but the m-th derivative of the local factor produces m distinguished primes, so the reindexing is by an m-fold insertion and the correction splits over coincidences among them. All of (21.5) — `MixedCoefficients` and `MixedTrace` — is untouched.
+**What remains.** Every coefficient of order two or more of (21.4) is open. Its target value is zero, since `DiffTrace.sourceTest a g m` vanishes for m ≥ 2, but that vanishing is a cancellation rather than a size estimate: the one-prime terms contribute about a^m/m after the T^{-m} normalization and the terms with two or more shifted primes cancel them. The analytic content is that the limit generating function is affine in s, so the workable route is the generating function identity itself with enough uniformity in s to pass to derivatives, not one coefficient at a time. The 16 December 23:40 handover records the computation. All of (21.5) — `MixedCoefficients` and `MixedTrace` — is untouched.

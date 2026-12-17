@@ -61,15 +61,35 @@ distinguishes m primes, so
   [likely].
 - The target value `DiffTrace.sourceTest a g m` for m ≥ 2 is
   `∫₀ᵃ (0^m g − m·0^(m−1) J a g) = 0`, because both `0^m` and `0^(m−1)`
-  vanish for m ≥ 2. So the whole content at order m ≥ 2 is that the
-  coefficient tends to **zero**, which should be strictly easier than
-  order one: no nested limit is needed, only that the m-fold prime sum
-  Σ l_{p₁}···l_{p_m}/((p₁−1)···(p_m−1)) times the common mass stays
-  bounded while the normalization T^{-m} wins [likely — the agent has
-  not checked the exponent bookkeeping against (21.4)].
+  vanish for m ≥ 2 [certain]. So every coefficient of order two or more
+  has limit **zero**.
 
-That last point is worth checking first: if it holds, orders two and
-above are a single lemma, not m lemmas.
+  The agent first guessed that this makes those orders easy — a termwise
+  bound on the m-fold prime sum — and then checked it. **That guess is
+  wrong**, and the next agent should not spend time on it. The m-th
+  derivative of one shifted factor `(1 − exp(−s·l_p))/(p−1)` at zero is
+  `±l_p^m/(p−1)`, and
+
+      Σ_{p ≤ X} (log p)^m / (p−1) ≈ (log X)^m / m = (aT)^m / m,
+
+  so after the `T^{-m}` normalization the one-prime terms alone
+  contribute about `a^m/m`, which does not vanish [likely]. The terms
+  with two or more shifted primes contribute at the same order with the
+  opposite sign: for m = 2 the one-prime terms give about `−a²/2` and
+  the two-prime terms about `+a²`, and the vanishing of the coefficient
+  is a genuine **cancellation** between them, not a size estimate
+  [likely].
+
+  This is the analytic content of (21.4): the limit of the generating
+  function is affine in s. A workable route is therefore to prove the
+  generating function identity itself — that
+  `singleGenerating B (extension a g) s` converges to `∫₀ᵃ (g + s h)`
+  with enough uniformity in s to pass to derivatives (convergence on a
+  disc plus Cauchy estimates, or the exact combinatorial expansion of the
+  full product summed against the squarefree measure) — rather than to
+  attack each coefficient separately [likely].
+  `DiffTrace.Operator.exponential_eq` is the matching continuous-side
+  tool; the arithmetic side of that expansion has not been written.
 
 ### (21.5)
 
