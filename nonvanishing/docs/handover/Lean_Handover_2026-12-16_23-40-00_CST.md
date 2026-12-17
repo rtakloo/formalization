@@ -186,9 +186,42 @@ So, for each tuple t with support S,
 [likely]. With `moment_tuples` that is the exact n-th coefficient. The
 n = 1 case is `single_first`, which can serve as the sanity check.
 
-What then remains for the limit is the weak convergence of the prime
-measures `l_p^m/(p-1)` to `t^(m-1) dt` on `[0,a]`; `share_tendsto` only
-bounds them, and `Atoms.Regular` is stated for the m = 1 case
-(`primeAtoms`). The natural move is a `primeAtoms` variant of weight
-`l_p^m/(p-1)` with its own `Regular` proof, after which the n ≥ 2
-vanishing is the combinatorial identity recorded above.
+## Addendum, 17 December 2026, 01:55 CST: what is now proved
+
+Everything the two addenda above describe as mechanical has been carried
+out, and one claim in them was wrong.
+
+Proved since: `localFactor_prod` collects the local factors;
+`moment_exact` is the exact n-th Taylor coefficient of (21.4) for every n,
+reached with no derivative anywhere in the chain; `flipSet`,
+`sum_flipSet`, `prod_flipSet`, `index_flipSet`, `weight_flipSet`,
+`log_index_flipSet` and `cut_flipSet_profile` generalize the order one
+insertion argument, cutoff removal included, from one place to a set of
+places. Commits `716ed09`, `61ef555`, `778311b`.
+
+**Correction.** The first addendum said the prime measures of weight
+`l_p^(m+1)/(p-1)` would need a regular family of their own, since
+`Atoms.Regular` asks the counting function to converge to the identity
+while theirs converges to `t^(m+1)/(m+1)`. That is unnecessary: those
+measures are the measure of `primeAtoms` tested against `x^m f x`, so
+`Atoms.Regular.fixed` gives the limit directly. `prime_power_limit`
+proves Σ_p l_p^(m+1)/(p-1)·f(l_p) → ∫₀ᵃ t^m f for every m and every
+smooth f [certain].
+
+What remains for orders two and above, in order:
+
+1. The analogue of `inner_shifted` for a general support: combine
+   `sum_flipSet`, `weight_flipSet` and `cut_flipSet_profile` to turn the
+   gated divisor sum of `moment_exact` into the common evaluation at the
+   shifted argument Σ_{p ∈ S} l_p. At |S| = 1 this is `inner_shifted`,
+   which is the template.
+2. Grouping the tuple sum by the partition of `Fin n` that the tuple
+   induces, so that each group has a fixed support size and fixed
+   multiplicities.
+3. The limit of each group, from `prime_power_limit` together with the
+   nested evaluation of `nested_limit`, as an iterated integral of
+   `Rank.J a g`.
+4. The combinatorial cancellation, checked by hand at n = 2 in
+   `docs/proofs/RankCoefficients.md`.
+
+All of (21.5) — `MixedCoefficients` and `MixedTrace` — is untouched.
