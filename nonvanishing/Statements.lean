@@ -3643,6 +3643,17 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.act_split
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_sum
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.diagonal_pair
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_prod
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.local_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_expansion
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flat_prod
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_regroup
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_mass
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mass_eval
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_zero
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_scale
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_error

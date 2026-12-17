@@ -561,3 +561,12 @@ check("Arithmetic.Sieve.CrossPad.sharp_uniform", ["Arithmetic.Sieve.CrossPad.unr
     "Arithmetic.Sieve.CrossPad.weighted_cs", "Arithmetic.Sieve.CrossPad.integral_taper",
     "Arithmetic.Sieve.taper_cost_raw", "Arithmetic.Sieve.local_second",
     "Arithmetic.Sieve.CrossPad.sharp_polynomial"])
+rankprofile = "Arithmetic.Joint.LogTilt.RankProfile."
+check(rankprofile + "single_regroup", [
+    rankprofile + "prod_split", rankprofile + "pick_prod", rankprofile + "gate",
+    rankprofile + "local_split", rankprofile + "flat_prod",
+    rankprofile + "single_tensor"])
+check(rankprofile + "first_coefficient_zero", [
+    rankprofile + "mass_eval", rankprofile + "single_mass", rankprofile + "flat_prod",
+    rankprofile + "single_tensor", rankprofile + "argument",
+    rankprofile + "common_regular", rankprofile + "Atoms.Regular.fixed"])

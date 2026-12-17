@@ -447,6 +447,7 @@ import QuadraticTwists.SimpleZeroBridge
 import QuadraticTwists.SimpleZeroCost
 import QuadraticTwists.SimpleZeroCounting
 import QuadraticTwists.SimpleZeroDivisors
+import QuadraticTwists.SimpleZeroExpansion
 import QuadraticTwists.SimpleZeroFirst
 import QuadraticTwists.SimpleZeroGenerating
 import QuadraticTwists.SimpleZeroInsertion
