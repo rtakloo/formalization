@@ -3654,6 +3654,16 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_mass
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mass_eval
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_deriv
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gateProd_deriv
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_collapse
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_gate_cond
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_generating_deriv
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_numerator
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_first
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_scale
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_error

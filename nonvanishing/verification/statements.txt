@@ -29237,6 +29237,98 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_zero : �
                           (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a)
                           (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension a g) 0)
                       Filter.atTop (nhds (QuadraticTwists.DiffTrace.sourceTest a g 0))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_deriv : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (j : B.Place) (s : ℝ),
+  HasDerivAt (fun t => QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B t j)
+    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j *
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z B.J s ↑j /
+      (B.p j - 1))
+    s
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z_zero : ∀ (I : QuadraticTwists.Arithmetic.Instance) (r : ℕ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z I 0 r = 1
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_zero : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (j : B.Place), QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B 0 j = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gateProd_deriv : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (e : QuadraticTwists.Squarefree.Divisor B.Place) (s : ℝ),
+  HasDerivAt
+    (fun t => ∏ j, if e j = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B t j else 1)
+    (∑ j,
+      (∏ i ∈ Finset.univ.erase j,
+          if e i = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B s i else 1) *
+        if e j = true then
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j *
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z B.J s ↑j /
+            (B.p j - 1)
+        else 0)
+    s
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_zero : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (c : ℝ)
+  (e : QuadraticTwists.Squarefree.Divisor B.Place) (j : B.Place),
+  ((∏ i ∈ Finset.univ.erase j,
+        if e i = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B 0 i else 1) *
+      if e j = true then c else 0) =
+    if e = fun i => decide (i = j) then c else 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_collapse : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (c : ℝ) (F : QuadraticTwists.Squarefree.Divisor B.Place → ℝ) (j : B.Place),
+  ∑ e,
+      ((∏ i ∈ Finset.univ.erase j,
+            if e i = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B 0 i else 1) *
+          if e j = true then c else 0) *
+        F e =
+    c * F fun i => decide (i = j)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_gate_cond : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (d : QuadraticTwists.Squarefree.Divisor B.Place) (j : B.Place),
+  (∀ (i : B.Place), decide (i = j) = true → d i = true) ↔ d j = true
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_generating_deriv : ∀
+  (B : QuadraticTwists.Arithmetic.Sieve.Box) (w : ℝ → ℝ),
+  HasDerivAt (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleGenerating B w)
+    ((∑ e,
+        (∑ j,
+            (∏ i ∈ Finset.univ.erase j,
+                if e i = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B 0 i else 1) *
+              if e j = true then
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j *
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z B.J 0 ↑j /
+                  (B.p j - 1)
+              else 0) *
+          ∑ d,
+            if ∀ (j : B.Place), e j = true → d j = true then
+              (QuadraticTwists.Squarefree.weight B.p fun j => d j && !e j) * QuadraticTwists.Typical.profileOf B w d
+            else 0) /
+      (QuadraticTwists.Arithmetic.Sieve.factor B.J B.P * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J))
+    0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_numerator : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (w : ℝ → ℝ),
+  (∑ e,
+      (∑ j,
+          (∏ i ∈ Finset.univ.erase j,
+              if e i = true then QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted B 0 i else 1) *
+            if e j = true then
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j *
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z B.J 0 ↑j /
+                (B.p j - 1)
+            else 0) *
+        ∑ d,
+          if ∀ (j : B.Place), e j = true → d j = true then
+            (QuadraticTwists.Squarefree.weight B.p fun j => d j && !e j) * QuadraticTwists.Typical.profileOf B w d
+          else 0) =
+    ∑ j,
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j / (B.p j - 1) *
+        ∑ d,
+          if d j = true then
+            (QuadraticTwists.Squarefree.weight B.p fun i => d i && !decide (i = j)) *
+              QuadraticTwists.Typical.profileOf B w d
+          else 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_first : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (w : ℝ → ℝ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleMoment B w 1 =
+    -((∑ j,
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j / (B.p j - 1) *
+            ∑ d,
+              if d j = true then
+                (QuadraticTwists.Squarefree.weight B.p fun i => d i && !decide (i = j)) *
+                  QuadraticTwists.Typical.profileOf B w d
+              else 0) /
+        (QuadraticTwists.Arithmetic.Sieve.factor B.J B.P * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J))
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_bound : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box),
   1 ≤ B.X →
     ∀ {w : QuadraticTwists.Squarefree.Divisor B.Place → ℝ},

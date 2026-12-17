@@ -3653,6 +3653,16 @@ QuadraticTwists/SimpleZeroExpansion.lean	98	QuadraticTwists.Arithmetic.Joint.Log
 QuadraticTwists/SimpleZeroExpansion.lean	116	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_mass
 QuadraticTwists/SimpleZeroExpansion.lean	137	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mass_eval
 QuadraticTwists/SimpleZeroExpansion.lean	155	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_zero
+QuadraticTwists/SimpleZeroExpansion.lean	165	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_deriv
+QuadraticTwists/SimpleZeroExpansion.lean	173	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z_zero
+QuadraticTwists/SimpleZeroExpansion.lean	176	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shifted_zero
+QuadraticTwists/SimpleZeroExpansion.lean	180	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gateProd_deriv
+QuadraticTwists/SimpleZeroExpansion.lean	194	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_zero
+QuadraticTwists/SimpleZeroExpansion.lean	228	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_collapse
+QuadraticTwists/SimpleZeroExpansion.lean	245	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_gate_cond
+QuadraticTwists/SimpleZeroExpansion.lean	249	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_generating_deriv
+QuadraticTwists/SimpleZeroExpansion.lean	266	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_numerator
+QuadraticTwists/SimpleZeroExpansion.lean	284	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_first
 QuadraticTwists/SimpleZeroFirst.lean	14	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_bound
 QuadraticTwists/SimpleZeroFirst.lean	32	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_scale
 QuadraticTwists/SimpleZeroFirst.lean	47	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_error

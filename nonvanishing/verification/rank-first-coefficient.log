@@ -1,0 +1,39 @@
+gate_collapse : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (c : ℝ)
+  (F : QuadraticTwists.Squarefree.Divisor B.Place → ℝ) (j : B.Place),
+  ∑ e, ((∏ i ∈ Finset.univ.erase j, if e i = true then shifted B 0 i else 1) * if e j = true then c else 0) * F e =
+    c * F fun i => decide (i = j)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+first_numerator : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (w : ℝ → ℝ),
+  (∑ e,
+      (∑ j,
+          (∏ i ∈ Finset.univ.erase j, if e i = true then shifted B 0 i else 1) *
+            if e j = true then coordLog B.J ↑j * z B.J 0 ↑j / (B.p j - 1) else 0) *
+        ∑ d,
+          if ∀ (j : B.Place), e j = true → d j = true then
+            (QuadraticTwists.Squarefree.weight B.p fun j => d j && !e j) * QuadraticTwists.Typical.profileOf B w d
+          else 0) =
+    ∑ j,
+      coordLog B.J ↑j / (B.p j - 1) *
+        ∑ d,
+          if d j = true then
+            (QuadraticTwists.Squarefree.weight B.p fun i => d i && !decide (i = j)) *
+              QuadraticTwists.Typical.profileOf B w d
+          else 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_numerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+single_first : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (w : ℝ → ℝ),
+  singleMoment B w 1 =
+    -((∑ j,
+          coordLog B.J ↑j / (B.p j - 1) *
+            ∑ d,
+              if d j = true then
+                (QuadraticTwists.Squarefree.weight B.p fun i => d i && !decide (i = j)) *
+                  QuadraticTwists.Typical.profileOf B w d
+              else 0) /
+        (QuadraticTwists.Arithmetic.Sieve.factor B.J B.P * T B.J))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

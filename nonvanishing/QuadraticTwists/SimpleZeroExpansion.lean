@@ -162,4 +162,135 @@ theorem first_coefficient_zero (ha : 0 < a) {g : ℝ → ℝ} (hg : ContDiff ℝ
   refine Tendsto.congr (fun k => (mass_eval (J k) P ha g).symm) ?_
   exact ((common_regular J P a E hp hd hm hw hq).fixed ha hg)
 
+theorem shifted_deriv (j : B.Place) (s : ℝ) :
+    HasDerivAt (fun t => shifted B t j)
+      (coordLog B.J j.val * z B.J s j.val / (B.p j - 1)) s := by
+  have h : HasDerivAt (fun t => 1 - exp (-t * coordLog B.J j.val))
+      (coordLog B.J j.val * exp (-s * coordLog B.J j.val)) s := by
+    simpa using (exp_step (coordLog B.J j.val) s).const_sub 1
+  simpa only [shifted, z] using h.div_const (B.p j - 1)
+
+theorem z_zero (I : Instance) (r : ℕ) : z I 0 r = 1 := by
+  rw [z, neg_zero, zero_mul, exp_zero]
+
+theorem shifted_zero (j : B.Place) : shifted B 0 j = 0 := by
+  rw [shifted, z, neg_zero, zero_mul, exp_zero, sub_self, zero_div]
+
+/-- Derivative in the shift of the product over the shifted primes. -/
+theorem gateProd_deriv (e : Divisor B.Place) (s : ℝ) :
+    HasDerivAt (fun t => ∏ j, if e j then shifted B t j else 1)
+      (∑ j, (∏ i ∈ univ.erase j, if e i then shifted B s i else 1) *
+        (if e j then coordLog B.J j.val * z B.J s j.val / (B.p j - 1) else 0)) s := by
+  have h := HasDerivAt.finset_prod (𝕜 := ℝ) (u := (univ : Finset B.Place))
+    (f := fun j t => if e j then shifted B t j else 1)
+    (f' := fun j => if e j then coordLog B.J j.val * z B.J s j.val / (B.p j - 1) else 0)
+    (x := s) (fun j _ => by
+      by_cases he : e j
+      · simpa [he] using shifted_deriv B j s
+      · simpa [he] using hasDerivAt_const s (1:ℝ))
+  simpa only [smul_eq_mul] using h
+
+/-- Only a single shifted prime survives the first derivative at zero. -/
+theorem gate_zero (c : ℝ) (e : Divisor B.Place) (j : B.Place) :
+    (∏ i ∈ univ.erase j, if e i then shifted B 0 i else 1) * (if e j then c else 0) =
+      if e = fun i => decide (i = j) then c else 0 := by
+  simp only [shifted_zero]
+  by_cases hj : e j
+  · rw [if_pos hj]
+    by_cases hall : ∀ i, i ≠ j → e i = false
+    · have he : e = fun i => decide (i = j) := by
+        funext i
+        by_cases hi : i = j
+        · subst hi; simpa using hj
+        · simpa [hi] using hall i hi
+      rw [if_pos he, Finset.prod_eq_one, one_mul]
+      intro i hi
+      rw [hall i (Finset.ne_of_mem_erase hi)]
+      rfl
+    · push_neg at hall
+      obtain ⟨i, hij, hi⟩ := hall
+      have hit : e i = true := by
+        cases h : e i
+        · exact absurd h hi
+        · rfl
+      rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hij, mem_univ i⟩)
+        (by rw [if_pos hit]), zero_mul, eq_comm, if_neg]
+      intro h
+      rw [h] at hit
+      simp [hij] at hit
+  · rw [if_neg hj, mul_zero, eq_comm, if_neg]
+    intro h
+    rw [h] at hj
+    simp at hj
+
+/-- Collapse of the outer sum after one differentiation: only the
+divisor of the single shifted prime contributes. -/
+theorem gate_collapse (c : ℝ) (F : Divisor B.Place → ℝ) (j : B.Place) :
+    (∑ e : Divisor B.Place,
+        (∏ i ∈ univ.erase j, if e i then shifted B 0 i else 1) *
+          (if e j then c else 0) * F e) = c * F (fun i => decide (i = j)) := by
+  have hstep : ∀ e : Divisor B.Place,
+      (∏ i ∈ univ.erase j, if e i then shifted B 0 i else 1) *
+          (if e j then c else 0) * F e =
+        if e = (fun i => decide (i = j)) then c * F e else 0 := by
+    intro e
+    rw [gate_zero B c e j]
+    by_cases he : e = (fun i => decide (i = j))
+    · rw [if_pos he, if_pos he]
+    · rw [if_neg he, if_neg he, zero_mul]
+  rw [sum_congr rfl fun e _ => hstep e]
+  simp
+
+/-- The inner gate of `single_regroup` at a single shifted prime. -/
+theorem single_gate_cond (d : Divisor B.Place) (j : B.Place) :
+    (∀ i, (decide (i = j)) = true → d i = true) ↔ d j = true :=
+  ⟨fun h => h j (by simp), fun h i hi => by rw [of_decide_eq_true hi]; exact h⟩
+
+theorem single_generating_deriv (w : ℝ → ℝ) :
+    HasDerivAt (singleGenerating B w)
+      ((∑ e : Divisor B.Place,
+          (∑ j, (∏ i ∈ univ.erase j, if e i then shifted B 0 i else 1) *
+            (if e j then coordLog B.J j.val * z B.J 0 j.val / (B.p j - 1) else 0)) *
+          ∑ d : Divisor B.Place, (if ∀ j, e j = true → d j = true then
+              Squarefree.weight B.p (fun j => d j && !e j) * profileOf B w d else 0))
+        / (factor B.J B.P * T B.J)) 0 := by
+  have he : singleGenerating B w = fun s =>
+      (∑ e : Divisor B.Place, (∏ j, if e j then shifted B s j else 1) *
+          ∑ d : Divisor B.Place, (if ∀ j, e j = true → d j = true then
+              Squarefree.weight B.p (fun j => d j && !e j) * profileOf B w d else 0))
+        / (factor B.J B.P * T B.J) := funext (single_regroup B w)
+  rw [he]
+  exact (HasDerivAt.sum fun e _ => (gateProd_deriv B e 0).mul_const _).div_const _
+
+/-- The numerator identity behind the first Taylor coefficient. -/
+theorem first_numerator (w : ℝ → ℝ) :
+    (∑ e : Divisor B.Place,
+        (∑ j, (∏ i ∈ univ.erase j, if e i then shifted B 0 i else 1) *
+          (if e j then coordLog B.J j.val * z B.J 0 j.val / (B.p j - 1) else 0)) *
+        ∑ d : Divisor B.Place, (if ∀ j, e j = true → d j = true then
+            Squarefree.weight B.p (fun j => d j && !e j) * profileOf B w d else 0)) =
+      ∑ j : B.Place, coordLog B.J j.val / (B.p j - 1) *
+        ∑ d : Divisor B.Place, (if d j then
+            Squarefree.weight B.p (fun i => d i && !decide (i = j)) * profileOf B w d else 0) := by
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine sum_congr rfl fun j _ => ?_
+  refine (gate_collapse B _ _ j).trans ?_
+  rw [z_zero, mul_one]
+  simp only [single_gate_cond]
+
+/-- (21.4) at the first Taylor coefficient, exactly: only one shifted
+prime survives, and the common squarefree index must contain it. -/
+theorem single_first (w : ℝ → ℝ) :
+    singleMoment B w 1 =
+      -((∑ j : B.Place, coordLog B.J j.val / (B.p j - 1) *
+          ∑ d : Divisor B.Place, (if d j then
+              Squarefree.weight B.p (fun i => d i && !decide (i = j)) * profileOf B w d else 0))
+        / (factor B.J B.P * T B.J)) := by
+  have h0 : singleMoment B w 1 = -(deriv (singleGenerating B w) 0) := by
+    have h := single_coeff B w 1
+    rw [iteratedDeriv_one, pow_one] at h
+    linarith
+  rw [h0, (single_generating_deriv B w).deriv, first_numerator]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

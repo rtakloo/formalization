@@ -570,3 +570,8 @@ check(rankprofile + "first_coefficient_zero", [
     rankprofile + "mass_eval", rankprofile + "single_mass", rankprofile + "flat_prod",
     rankprofile + "single_tensor", rankprofile + "argument",
     rankprofile + "common_regular", rankprofile + "Atoms.Regular.fixed"])
+check(rankprofile + "single_first", [
+    rankprofile + "first_numerator", rankprofile + "gate_collapse", rankprofile + "gate_zero",
+    rankprofile + "gateProd_deriv", rankprofile + "shifted_deriv", rankprofile + "shifted_zero",
+    rankprofile + "single_gate_cond", rankprofile + "single_regroup",
+    rankprofile + "single_coeff"])
