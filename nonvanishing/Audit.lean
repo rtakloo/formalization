@@ -3775,6 +3775,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_le_prod_places
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mem_support
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_gate
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_prod
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.drop_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxX_pos
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

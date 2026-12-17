@@ -613,3 +613,12 @@ check(rankprofile + "prod_flipSet", [rankprofile + "flipSet_mem", rankprofile + 
 check(rankprofile + "cut_flipSet_profile", [
     rankprofile + "log_index_flipSet", rankprofile + "index_flipSet",
     rankprofile + "one_le_prod_places", rankprofile + "index_pos", rankprofile + "place_pos"])
+check(rankprofile + "gate_prod", [rankprofile + "prod_gate", rankprofile + "mem_support"])
+check(rankprofile + "drop_flipSet", [
+    rankprofile + "flipSet_mem", rankprofile + "flipSet_not_mem", rankprofile + "mem_support"])
+check(rankprofile + "profile_flipSet", [
+    rankprofile + "log_index_flipSet", rankprofile + "argument", rankprofile + "boxAt_J"])
+check(rankprofile + "inner_shiftedSet", [
+    rankprofile + "gate_prod", rankprofile + "sum_flipSet", rankprofile + "drop_flipSet",
+    rankprofile + "profile_flipSet", rankprofile + "cut_flipSet_profile",
+    rankprofile + "boxX_pos", rankprofile + "log_boxAt"])

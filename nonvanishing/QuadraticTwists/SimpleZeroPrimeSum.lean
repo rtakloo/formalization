@@ -930,4 +930,132 @@ theorem cut_flipSet_profile {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g)
       exact hz _ (le_of_lt (lt_trans hc0 hgt))
     rw [hzero, mul_zero, mul_zero]
 
+/-- The places a tuple actually touches. -/
+def support {n : ℕ} (t : Fin n → B.Place) : Finset B.Place :=
+  univ.filter (fun j => mult B t j ≠ 0)
+
+theorem mem_support {n : ℕ} (t : Fin n → B.Place) (j : B.Place) :
+    j ∈ support B t ↔ mult B t j ≠ 0 := by
+  rw [support, mem_filter]
+  exact ⟨fun h => h.2, fun h => ⟨mem_univ j, h⟩⟩
+
+/-- A product of gates is the gate of a product. -/
+theorem prod_gate (S : Finset B.Place) (A : B.Place → ℝ) (d : Divisor B.Place) :
+    (∏ j ∈ S, if d j then A j else 0) = if ∀ j ∈ S, d j then ∏ j ∈ S, A j else 0 := by
+  by_cases h : ∀ j ∈ S, d j
+  · rw [if_pos h]
+    exact prod_congr rfl fun j hj => if_pos (h j hj)
+  · rw [if_neg h]
+    push_neg at h
+    obtain ⟨j, hj, hdj⟩ := h
+    exact Finset.prod_eq_zero hj (if_neg hdj)
+
+/-- The local factors of `moment_exact` gate the divisor sum: they vanish
+unless every place the tuple touches divides the index, and there they
+contribute the prime factor of the coefficient. -/
+theorem gate_prod {n : ℕ} (t : Fin n → B.Place) (d : Divisor B.Place) :
+    (∏ j : B.Place, if mult B t j = 0 then 1 else
+        (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0))
+      = if ∀ j ∈ support B t, d j then
+          ∏ j ∈ support B t, -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0 := by
+  have h1 : (∏ j : B.Place, if mult B t j = 0 then 1 else
+        (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0))
+      = ∏ j ∈ support B t, if mult B t j = 0 then 1 else
+        (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0) :=
+    (Finset.prod_subset (Finset.subset_univ (support B t)) (fun j _ hj => by
+      rw [if_pos (by simpa [mem_support] using hj)])).symm
+  have h2 : (∏ j ∈ support B t, if mult B t j = 0 then 1 else
+        (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0))
+      = ∏ j ∈ support B t,
+        (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0) :=
+    prod_congr rfl fun j hj => by rw [if_neg ((mem_support B t j).mp hj)]
+  rw [h1, h2, prod_gate]
+
+/-- Inserting the tuple's support leaves the complementary weight alone. -/
+theorem drop_flipSet {n : ℕ} (t : Fin n → B.Place) {c : Divisor B.Place}
+    (hc : ∀ j ∈ support B t, c j = false) :
+    (fun j => flipSet B (support B t) c j && decide (mult B t j = 0)) = c := by
+  funext j
+  by_cases hj : j ∈ support B t
+  · rw [flipSet_mem B hj, hc j hj, decide_eq_false ((mem_support B t j).mp hj)]
+    simp [hc j hj]
+  · rw [flipSet_not_mem B hj, decide_eq_true (by simpa [mem_support] using hj)]
+    simp
+
+theorem boxX_pos (I : Instance) (P : Finset ℕ) (a : ℝ) : 0 < (boxAt I P a).X :=
+  Real.rpow_pos_of_pos (mul_pos (zero_lt_one.trans (weight_gt I))
+    (zero_lt_one.trans_le (TraceError.conductor_ge I.D))) _
+
+/-- The profile at an index with a whole set of primes inserted. -/
+theorem profile_flipSet (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) (g : ℝ → ℝ)
+    (S : Finset (boxAt I P a).Place) {c : Divisor (boxAt I P a).Place}
+    (hc : ∀ j ∈ S, c j = false) :
+    profileOf (boxAt I P a) (extension a g) (flipSet (boxAt I P a) S c) =
+      Squarefree.cut (boxAt I P a).p (boxAt I P a).X (flipSet (boxAt I P a) S c) *
+        g ((∑ j ∈ S, coordLog I j.val) + log (index (boxAt I P a).p c) / T I) := by
+  have h := log_index_flipSet (boxAt I P a) S hc
+  rw [boxAt_J] at h
+  rw [profileOf, argument I P g ha (ix_one _ _), h]
+
+set_option maxHeartbeats 1600000 in
+/-- The multi-prime analogue of `inner_shifted`: the divisor sum of
+`moment_exact` is the prime factor of the tuple's support times the
+common sum over indices avoiding that support, with the profile
+evaluated at the argument shifted by `Σ_{p ∈ S} l_p`.  As at one place
+the cutoff discrepancy is removed exactly, not estimated. -/
+theorem inner_shiftedSet (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ}
+    (hg : Rank.Test a g) {n : ℕ} (t : Fin n → (boxAt I P a).Place) :
+    (∑ d : Divisor (boxAt I P a).Place,
+        profileOf (boxAt I P a) (extension a g) d *
+          ((∏ j : (boxAt I P a).Place, if mult (boxAt I P a) t j = 0 then 1 else
+              (if d j then -(coordLog I j.val ^ mult (boxAt I P a) t j /
+                ((boxAt I P a).p j - 1)) else 0)) *
+            Squarefree.weight (boxAt I P a).p
+              (fun j => d j && decide (mult (boxAt I P a) t j = 0)))) =
+      (∏ j ∈ support (boxAt I P a) t,
+          -(coordLog I j.val ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1))) *
+        ∑ c : Divisor (boxAt I P a).Place,
+          (if ∀ j ∈ support (boxAt I P a) t, ¬ c j then
+            Squarefree.weight (boxAt I P a).p c *
+              (Squarefree.cut (boxAt I P a).p (boxAt I P a).X c *
+                g ((∑ j ∈ support (boxAt I P a) t, coordLog I j.val) +
+                  log (index (boxAt I P a).p c) / T I)) else 0) := by
+  have hterm : ∀ d : Divisor (boxAt I P a).Place,
+      profileOf (boxAt I P a) (extension a g) d *
+          ((∏ j : (boxAt I P a).Place, if mult (boxAt I P a) t j = 0 then 1 else
+              (if d j then -(coordLog I j.val ^ mult (boxAt I P a) t j /
+                ((boxAt I P a).p j - 1)) else 0)) *
+            Squarefree.weight (boxAt I P a).p
+              (fun j => d j && decide (mult (boxAt I P a) t j = 0)))
+        = (∏ j ∈ support (boxAt I P a) t,
+              -(coordLog I j.val ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1))) *
+          (if ∀ j ∈ support (boxAt I P a) t, d j then
+            profileOf (boxAt I P a) (extension a g) d *
+              Squarefree.weight (boxAt I P a).p
+                (fun j => d j && decide (mult (boxAt I P a) t j = 0)) else 0) := by
+    intro d
+    have h := gate_prod (boxAt I P a) t d
+    rw [boxAt_J] at h
+    rw [h]
+    by_cases hd : ∀ j ∈ support (boxAt I P a) t, d j
+    · rw [if_pos hd, if_pos hd]; ring
+    · rw [if_neg hd, if_neg hd]; ring
+  rw [sum_congr rfl fun d _ => hterm d, ← Finset.mul_sum,
+    sum_flipSet (boxAt I P a) (support (boxAt I P a) t)
+      (fun d => profileOf (boxAt I P a) (extension a g) d *
+        Squarefree.weight (boxAt I P a).p
+          (fun j => d j && decide (mult (boxAt I P a) t j = 0)))]
+  congr 1
+  refine sum_congr rfl fun c _ => ?_
+  by_cases hq : ∀ j ∈ support (boxAt I P a) t, ¬ c j
+  · have hc : ∀ j ∈ support (boxAt I P a) t, c j = false := fun j hj => by
+      simpa using hq j hj
+    have hcut := cut_flipSet_profile (boxAt I P a) hg (log_boxAt I P a) (boxX_pos I P a)
+      (support (boxAt I P a) t) hc
+    rw [boxAt_J] at hcut
+    rw [if_pos hq, if_pos hq, drop_flipSet (boxAt I P a) t hc,
+      profile_flipSet I P ha g _ hc, hcut]
+    ring
+  · rw [if_neg hq, if_neg hq]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

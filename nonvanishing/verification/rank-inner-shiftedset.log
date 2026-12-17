@@ -1,0 +1,54 @@
+prod_gate : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place) (A : B.Place → ℝ)
+  (d : QuadraticTwists.Squarefree.Divisor B.Place),
+  (∏ j ∈ S, if d j = true then A j else 0) = if ∀ j ∈ S, d j = true then ∏ j ∈ S, A j else 0
+gate_prod : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place)
+  (d : QuadraticTwists.Squarefree.Divisor B.Place),
+  (∏ j, if mult B t j = 0 then 1 else if d j = true then -(coordLog B.J ↑j ^ mult B t j / (B.p j - 1)) else 0) =
+    if ∀ j ∈ support B t, d j = true then ∏ j ∈ support B t, -(coordLog B.J ↑j ^ mult B t j / (B.p j - 1)) else 0
+drop_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place)
+  {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ support B t, c j = false) → (fun j => flipSet B (support B t) c j && decide (mult B t j = 0)) = c
+profile_flipSet : ∀ (I : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ (g : ℝ → ℝ) (S : Finset (boxAt I P a).Place) {c : QuadraticTwists.Squarefree.Divisor (boxAt I P a).Place},
+      (∀ j ∈ S, c j = false) →
+        QuadraticTwists.Typical.profileOf (boxAt I P a) (extension a g) (flipSet (boxAt I P a) S c) =
+          QuadraticTwists.Squarefree.cut (boxAt I P a).p (boxAt I P a).X (flipSet (boxAt I P a) S c) *
+            g (∑ j ∈ S, coordLog I ↑j + Real.log (QuadraticTwists.Squarefree.index (boxAt I P a).p c) / T I)
+inner_shiftedSet : ∀ (I : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ {n : ℕ} (t : Fin n → (boxAt I P a).Place),
+          ∑ d,
+              QuadraticTwists.Typical.profileOf (boxAt I P a) (extension a g) d *
+                ((∏ j,
+                    if mult (boxAt I P a) t j = 0 then 1
+                    else
+                      if d j = true then -(coordLog I ↑j ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1)) else 0) *
+                  QuadraticTwists.Squarefree.weight (boxAt I P a).p fun j =>
+                    d j && decide (mult (boxAt I P a) t j = 0)) =
+            (∏ j ∈ support (boxAt I P a) t, -(coordLog I ↑j ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1))) *
+              ∑ c,
+                if ∀ j ∈ support (boxAt I P a) t, ¬c j = true then
+                  QuadraticTwists.Squarefree.weight (boxAt I P a).p c *
+                    (QuadraticTwists.Squarefree.cut (boxAt I P a).p (boxAt I P a).X c *
+                      g
+                        (∑ j ∈ support (boxAt I P a) t, coordLog I ↑j +
+                          Real.log (QuadraticTwists.Squarefree.index (boxAt I P a).p c) / T I))
+                else 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_gate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.drop_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

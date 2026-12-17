@@ -3775,6 +3775,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_le_prod_places
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mem_support
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_gate
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_prod
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.drop_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxX_pos
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

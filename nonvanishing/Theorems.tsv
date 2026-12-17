@@ -3774,6 +3774,13 @@ QuadraticTwists/SimpleZeroPrimeSum.lean	889	QuadraticTwists.Arithmetic.Joint.Log
 QuadraticTwists/SimpleZeroPrimeSum.lean	894	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_le_prod_places
 QuadraticTwists/SimpleZeroPrimeSum.lean	898	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet
 QuadraticTwists/SimpleZeroPrimeSum.lean	910	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile
+QuadraticTwists/SimpleZeroPrimeSum.lean	937	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mem_support
+QuadraticTwists/SimpleZeroPrimeSum.lean	943	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_gate
+QuadraticTwists/SimpleZeroPrimeSum.lean	956	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_prod
+QuadraticTwists/SimpleZeroPrimeSum.lean	975	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.drop_flipSet
+QuadraticTwists/SimpleZeroPrimeSum.lean	985	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxX_pos
+QuadraticTwists/SimpleZeroPrimeSum.lean	990	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_flipSet
+QuadraticTwists/SimpleZeroPrimeSum.lean	1006	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet
 QuadraticTwists/SimpleZeroProfile.lean	26	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 QuadraticTwists/SimpleZeroProfile.lean	30	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 QuadraticTwists/SimpleZeroProfile.lean	68	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass
