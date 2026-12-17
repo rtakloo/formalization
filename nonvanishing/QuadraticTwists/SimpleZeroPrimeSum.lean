@@ -1,17 +1,24 @@
 import QuadraticTwists.SimpleZeroExpansion
 
-/-! §21.1, towards (21.4) at order one.
+/-! §21.1, the coefficients of (21.4).
 
-`single_first` leaves a sum over single primes `p` of `l_p/(p-1)`
-against the common squarefree sum restricted to indices divisible by
-`p`, with `p` removed from the `1/φ` weight.  Here that inner sum is
-reindexed by the involution that inserts or deletes `p`, which turns it
-into the common sum with the profile evaluated at the shifted argument.
-The identities are exact. -/
+At order one, `single_first` leaves a sum over single primes `p` of
+`l_p/(p-1)` against the common squarefree sum restricted to indices
+divisible by `p`, with `p` removed from the `1/φ` weight.  That inner sum
+is reindexed by the involution inserting or deleting `p`, which turns it
+into the common sum with the profile evaluated at the shifted argument,
+and the limit follows; the identities are exact.
+
+At order `n` the same coefficient is reached without any derivative:
+`singleMoment` is by definition a sum of `coordLog (ix d)^n`, which
+splits over tuples of prime places, and the squarefree transform
+factorizes place by place.  `moment_exact` is the resulting exact `n`-th
+coefficient, and `prime_power_limit` supplies the analytic input for
+every multiplicity. -/
 noncomputable section
 namespace QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
 open Sieve Filter Topology Finset Real Squarefree Typical HarmonicBox
-open scoped Classical
+open scoped Classical ContDiff
 
 variable (B : Box)
 
@@ -772,5 +779,57 @@ theorem localFactor_in {n : ℕ} (t : Fin n → B.Place) (j : B.Place) (hc : mul
       if_neg hc]
   all_goals field_simp
   all_goals ring
+
+/-- The product of the local factors splits into the tuple's support and
+the ordinary squarefree weight on the complement. -/
+theorem localFactor_prod {n : ℕ} (t : Fin n → B.Place) (d : Divisor B.Place) :
+    (∏ j : B.Place, localFactor B t j (d j)) =
+      (∏ j : B.Place, if mult B t j = 0 then 1 else
+          (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0)) *
+        Squarefree.weight B.p (fun j => d j && decide (mult B t j = 0)) := by
+  rw [Squarefree.weight, ← Finset.prod_mul_distrib]
+  refine prod_congr rfl fun j _ => ?_
+  by_cases hc : mult B t j = 0
+  · rw [if_pos hc, one_mul, localFactor_out B t j hc]
+    simp [hc]
+  · rw [if_neg hc, localFactor_in B t j hc]
+    simp [hc, Squarefree.mass]
+
+/-- The exact `n`-th Taylor coefficient of (21.4): a sum over `n`-tuples
+of prime places of a gated divisor sum, with the sign and the factors
+`l_p^{c_p}/(p-1)` on the tuple's support and the ordinary squarefree
+weight off it. -/
+theorem moment_exact (w : ℝ → ℝ) (n : ℕ) :
+    singleMoment B w n = ∑ t : Fin n → B.Place,
+      (∑ d : Divisor B.Place, profileOf B w d *
+        ((∏ j : B.Place, if mult B t j = 0 then 1 else
+            (if d j then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0)) *
+          Squarefree.weight B.p (fun j => d j && decide (mult B t j = 0))))
+        / (B.c * T B.J) := by
+  rw [moment_tuples]
+  refine sum_congr rfl fun t _ => ?_
+  rw [moment_separable]
+  congr 1
+  exact sum_congr rfl fun d _ => by rw [localFactor_prod]
+
+include E hd hm hw hq in
+/-- The prime measures of weight `l_p^(m+1)/(p-1)` converge against a
+smooth test to `∫₀ᵃ t^m f`: no new regular family is needed, since they
+are the measure of `primeAtoms` tested against `x^m f x`. -/
+theorem prime_power_limit (ha : 0 < a) {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (m : ℕ) :
+    Tendsto (fun k => ∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1) *
+          f (coordLog (J k) j.val))
+      atTop (𝓝 (∫ t in (0:ℝ)..a, t^m * f t)) := by
+  have hsm : ContDiff ℝ ∞ (fun x : ℝ => x^m * f x) :=
+    ((contDiff_id : ContDiff ℝ ∞ fun x : ℝ => x).pow m).mul hf
+  have hlim := (prime_regular J P a E hd hm hw hq).fixed ha hsm
+  refine hlim.congr fun k => ?_
+  rw [Atoms.eval]
+  refine sum_congr rfl fun j _ => ?_
+  show coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1) *
+      (coordLog (J k) j.val ^ m * f (coordLog (J k) j.val)) = _
+  rw [pow_succ]
+  ring
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

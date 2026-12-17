@@ -602,3 +602,9 @@ check(rankprofile + "moment_separable", [
     "Squarefree.separable"])
 check(rankprofile + "localFactor_out", [rankprofile + "place_pos"])
 check(rankprofile + "localFactor_in", [rankprofile + "place_sub_ne"])
+check(rankprofile + "moment_exact", [
+    rankprofile + "moment_tuples", rankprofile + "moment_separable",
+    rankprofile + "localFactor_prod", rankprofile + "localFactor_out",
+    rankprofile + "localFactor_in", rankprofile + "alpha_sq"])
+check(rankprofile + "prime_power_limit", [
+    rankprofile + "prime_regular", rankprofile + "Atoms.Regular.fixed"])

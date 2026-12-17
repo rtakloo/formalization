@@ -30188,6 +30188,54 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_in : ∀ (B : Q
                 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j /
               (B.p j - 1))
         else 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_prod : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {n : ℕ} (t : Fin n → B.Place) (d : QuadraticTwists.Squarefree.Divisor B.Place),
+  ∏ j, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor B t j (d j) =
+    (∏ j,
+        if QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j = 0 then 1
+        else
+          if d j = true then
+            -(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j /
+                (B.p j - 1))
+          else 0) *
+      QuadraticTwists.Squarefree.weight B.p fun j =>
+        d j && decide (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j = 0)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_exact : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (w : ℝ → ℝ) (n : ℕ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleMoment B w n =
+    ∑ t,
+      (∑ d,
+          QuadraticTwists.Typical.profileOf B w d *
+            ((∏ j,
+                if QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j = 0 then 1
+                else
+                  if d j = true then
+                    -(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j /
+                        (B.p j - 1))
+                  else 0) *
+              QuadraticTwists.Squarefree.weight B.p fun j =>
+                d j && decide (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult B t j = 0))) /
+        (B.c * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {f : ℝ → ℝ},
+                ContDiff ℝ (↑⊤) f →
+                  ∀ (m : ℕ),
+                    Filter.Tendsto
+                      (fun k =>
+                        ∑ j,
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog (J k) ↑j ^ (m + 1) /
+                              ((QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a).p j - 1) *
+                            f (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog (J k) ↑j))
+                      Filter.atTop (nhds (∫ (t : ℝ) in 0 ..a, t ^ m * f t))
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

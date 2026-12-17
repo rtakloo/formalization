@@ -3762,6 +3762,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne'
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_out
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_in
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_prod
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_exact
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass
