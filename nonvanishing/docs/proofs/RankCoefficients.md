@@ -96,11 +96,12 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 **The multinomial expansion of a group.** `surjSum_multinomial` writes `surjSum(S,n)`, the sum over the tuples with support exactly S, as `multiTerm(S,n)`: the sum over the compositions of n into positive parts indexed by S, each weighted by its multinomial coefficient. The route avoids inverting anything over the subset lattice. Mathlib's multinomial theorem `Finset.sum_pow_eq_sum_piAntidiag` expands the power (Σ_{p ∈ S} l_p)^n over all compositions supported anywhere in S; splitting that by the exact support of the composition gives Σ_{R ⊆ S} multiTerm(R,n), while `subset_pow` gives Σ_{R ⊆ S} surjSum(R,n) for the same power. `subset_sum_unique` — two functions on subsets with equal sums over every powerset are equal, by strong induction on the subset — then identifies the terms. `multinomial_restrict` and `prod_restrict` say that neither the multinomial coefficient nor the monomial sees the places where the exponent vanishes, which is what makes the support splitting an identity.
 
+**The subset-to-tuple bridge.** `card_injective_fiber` counts the injective tuples lying over a subset S of size s: they are exactly the increasing enumeration `Finset.orderEmbOfFin` of S composed with a permutation of `Fin s`, so there are s! of them. The two inclusions are the content: a permutation gives an injective tuple whose image is S by cardinality, and an injective tuple with image S gives a permutation because `Finset.range_orderEmbOfFin` makes the enumeration surjective onto S, with `Equiv.ofBijective` turning the resulting injective self-map of `Fin s` into a permutation. `sum_injective_image` then fibres a sum over the injective tuples by `t ↦ image t` and reads off the constant on each fibre: a symmetric sum over the subsets of size s is the sum over the injective tuples, divided by s!.
+
 **What remains.**
 
-1. The subset-to-tuple bridge: a subset of size s corresponds to s! injective tuples, through the fibres of t ↦ image t, with `Finset.orderEmbOfFin` and `Fintype.card_perm` giving the factorial; and injective tuples differ from all tuples by the repeats shown negligible above.
-2. Reindex the composition on S by one on `Fin s` along an enumeration, so that each group becomes a `nestedPrime` with list (c_r − 1) and the limit comes from `nested_prime_tendsto`.
-3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
-4. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
+1. Reindex the composition on S by one on `Fin s` along the enumeration, so that each group becomes a `nestedPrime` with list (c_r − 1) and its limit comes from `nested_prime_tendsto`; the injective tuples differ from all tuples by the repeats shown negligible above.
+2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
+3. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

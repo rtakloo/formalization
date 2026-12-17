@@ -1849,4 +1849,74 @@ theorem surjSum_multinomial (S : Finset B.Place) (n : ℕ) :
   subset_sum_unique (fun R => surjSum B R n) (fun R => multiTerm B R n)
     (fun T => ((subset_pow B T n).symm).trans (multiTerm_sum B T n).symm) S
 
+/-- The injective tuples lying over a subset of size `s` are exactly the
+increasing enumeration of that subset composed with a permutation of
+`Fin s`, so there are `s!` of them. -/
+theorem card_injective_fiber {s : ℕ} {S : Finset B.Place} (hS : S.card = s) :
+    (((univ : Finset (Fin s → B.Place)).filter (fun t => Function.Injective t)).filter
+        (fun t => Finset.image t univ = S)).card = s.factorial := by
+  have hmem : ∀ i : Fin s, S.orderEmbOfFin hS i ∈ S := fun i => S.orderEmbOfFin_mem hS i
+  have hinj : Function.Injective (S.orderEmbOfFin hS) := (S.orderEmbOfFin hS).injective
+  have hPhi : Function.Injective
+      (fun σ : Equiv.Perm (Fin s) => fun i => S.orderEmbOfFin hS (σ i)) := by
+    intro σ σ' h
+    refine Equiv.ext fun i => ?_
+    exact hinj (congrFun h i)
+  have hkey : (((univ : Finset (Fin s → B.Place)).filter (fun t => Function.Injective t)).filter
+      (fun t => Finset.image t univ = S))
+      = Finset.image (fun σ : Equiv.Perm (Fin s) => fun i => S.orderEmbOfFin hS (σ i)) univ := by
+    ext t
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+    constructor
+    · rintro ⟨htinj, htim⟩
+      have hsurj : ∀ i : Fin s, ∃ j : Fin s, S.orderEmbOfFin hS j = t i := by
+        intro i
+        have hx : t i ∈ S := by
+          rw [← htim]
+          exact Finset.mem_image_of_mem t (Finset.mem_univ i)
+        have hx' : t i ∈ (S : Set B.Place) := by exact_mod_cast hx
+        rw [← Finset.range_orderEmbOfFin S hS] at hx'
+        exact hx'
+      choose τ hτ using hsurj
+      have hτinj : Function.Injective τ := by
+        intro i i' h
+        apply htinj
+        rw [← hτ i, ← hτ i', h]
+      refine ⟨Equiv.ofBijective τ (Finite.injective_iff_bijective.mp hτinj), ?_⟩
+      funext i
+      exact hτ i
+    · rintro ⟨σ, rfl⟩
+      have hcomp : Function.Injective (fun i => S.orderEmbOfFin hS (σ i)) :=
+        hinj.comp σ.injective
+      refine ⟨hcomp, ?_⟩
+      apply Finset.eq_of_subset_of_card_le
+      · intro x hx
+        obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx
+        exact hmem (σ i)
+      · rw [Finset.card_image_of_injective _ hcomp, Finset.card_univ, Fintype.card_fin, hS]
+  rw [hkey, Finset.card_image_of_injective _ hPhi, Finset.card_univ, Fintype.card_perm,
+    Fintype.card_fin]
+
+/-- The subset-to-tuple bridge: a symmetric sum over the subsets of size
+`s` is the sum over the injective tuples, divided by `s!`. -/
+theorem sum_injective_image {s : ℕ} (g : Finset B.Place → ℝ) :
+    (∑ t ∈ (univ : Finset (Fin s → B.Place)).filter (fun t => Function.Injective t),
+        g (Finset.image t univ))
+      = ∑ S ∈ Finset.powersetCard s (univ : Finset B.Place), (s.factorial : ℝ) * g S := by
+  have hmaps : ∀ t ∈ (univ : Finset (Fin s → B.Place)).filter (fun t => Function.Injective t),
+      Finset.image t univ ∈ Finset.powersetCard s (univ : Finset B.Place) := by
+    intro t ht
+    refine Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, ?_⟩
+    rw [Finset.card_image_of_injective _ (Finset.mem_filter.mp ht).2, Finset.card_univ,
+      Fintype.card_fin]
+  rw [← Finset.sum_fiberwise_of_maps_to hmaps]
+  refine sum_congr rfl fun S hS => ?_
+  have hcard : S.card = s := (Finset.mem_powersetCard.mp hS).2
+  have hcongr : ∀ t ∈ (((univ : Finset (Fin s → B.Place)).filter
+      (fun t => Function.Injective t)).filter (fun t => Finset.image t univ = S)),
+      g (Finset.image t univ) = g S := by
+    intro t ht
+    rw [(Finset.mem_filter.mp ht).2]
+  rw [sum_congr rfl hcongr, Finset.sum_const, card_injective_fiber B hcard, nsmul_eq_mul]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

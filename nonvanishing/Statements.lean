@@ -3817,6 +3817,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_restrict
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_sum
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_injective_image
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

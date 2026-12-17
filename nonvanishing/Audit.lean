@@ -3817,6 +3817,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_restrict
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_injective_image
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

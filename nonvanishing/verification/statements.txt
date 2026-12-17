@@ -30701,6 +30701,13 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial : ∀ (
   (S : Finset B.Place) (n : ℕ),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum B S n =
     QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm B S n
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {s : ℕ} {S : Finset B.Place},
+  S.card = s → {t ∈ {t | Function.Injective t} | Finset.image t Finset.univ = S}.card = s.factorial
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_injective_image : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {s : ℕ} (g : Finset B.Place → ℝ),
+  ∑ t ∈ {t | Function.Injective t}, g (Finset.image t Finset.univ) =
+    ∑ S ∈ Finset.powersetCard s Finset.univ, ↑s.factorial * g S
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

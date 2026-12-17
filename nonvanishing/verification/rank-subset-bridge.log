@@ -1,0 +1,11 @@
+card_injective_fiber : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s : ℕ} {S : Finset B.Place},
+  S.card = s → {t ∈ {t | Function.Injective t} | Finset.image t Finset.univ = S}.card = s.factorial
+sum_injective_image : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {s : ℕ} (g : Finset B.Place → ℝ),
+  ∑ t ∈ {t | Function.Injective t}, g (Finset.image t Finset.univ) =
+    ∑ S ∈ Finset.powersetCard s Finset.univ, ↑s.factorial * g S
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_injective_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

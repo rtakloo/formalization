@@ -669,3 +669,4 @@ check(rankprofile + "multiTerm_sum", [
 check(rankprofile + "surjSum_multinomial", [
     rankprofile + "subset_sum_unique", rankprofile + "subset_pow",
     rankprofile + "multiTerm_sum"])
+check(rankprofile + "sum_injective_image", [rankprofile + "card_injective_fiber"])
