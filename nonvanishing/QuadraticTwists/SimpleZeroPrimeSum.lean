@@ -1277,4 +1277,61 @@ theorem moment_shifted (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) {g
   rw [boxAt_J] at hdiv
   rw [inner_shiftedSet I P ha hg t, mul_div_assoc, hdiv]
 
+theorem support_card_le {n : ℕ} (t : Fin n → B.Place) : (support B t).card ≤ n := by
+  calc (support B t).card = ∑ _j ∈ support B t, 1 := Finset.card_eq_sum_ones _
+    _ ≤ ∑ j ∈ support B t, mult B t j :=
+        sum_le_sum fun j hj => Nat.one_le_iff_ne_zero.mpr ((mem_support B t j).mp hj)
+    _ ≤ ∑ j : B.Place, mult B t j :=
+        Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+    _ = n := mult_sum B t
+
+/-- The combinatorial weight of a support: the sum of the products of the
+coordinates along the tuples whose support is exactly `S`, that is over
+the surjections of `Fin n` onto `S`. -/
+def surjSum (S : Finset B.Place) (n : ℕ) : ℝ :=
+  ∑ t ∈ (univ : Finset (Fin n → B.Place)).filter (fun t => support B t = S),
+    ∏ i, coordLog B.J (t i).val
+
+set_option maxHeartbeats 1600000 in
+/-- The `n`-th coefficient of (21.4), grouped by the support of the
+tuple.  Each support contributes a sign, one `1/(p-1)` for each of its
+primes, its combinatorial weight, and the common evaluation at the
+argument shifted by `Σ_{p ∈ S} l_p`, less the correction. -/
+theorem moment_grouped (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ}
+    (hg : Rank.Test a g) (n : ℕ) :
+    singleMoment (boxAt I P a) (extension a g) n =
+      ∑ S ∈ (univ : Finset (boxAt I P a).Place).powerset,
+        (-1:ℝ)^S.card * (∏ j ∈ S, 1/((boxAt I P a).p j - 1)) *
+          surjSum (boxAt I P a) S n *
+          ((commonAtoms (boxAt I P a)).eval
+              (fun x => g ((∑ j ∈ S, coordLog I j.val) + x))
+            - corrSet (boxAt I P a) g (∑ j ∈ S, coordLog I j.val) S) := by
+  rw [moment_shifted I P ha hg n,
+    ← Finset.sum_fiberwise_of_maps_to (g := fun t : Fin n → (boxAt I P a).Place =>
+      support (boxAt I P a) t) (fun t _ => Finset.mem_powerset.mpr (Finset.subset_univ _))]
+  refine sum_congr rfl fun S _ => ?_
+  have hterm : ∀ t ∈ (univ : Finset (Fin n → (boxAt I P a).Place)).filter
+      (fun t => support (boxAt I P a) t = S),
+      (∏ j ∈ support (boxAt I P a) t,
+          -(coordLog I j.val ^ mult (boxAt I P a) t j / ((boxAt I P a).p j - 1))) *
+        ((commonAtoms (boxAt I P a)).eval
+            (fun x => g ((∑ j ∈ support (boxAt I P a) t, coordLog I j.val) + x))
+          - corrSet (boxAt I P a) g
+              (∑ j ∈ support (boxAt I P a) t, coordLog I j.val)
+              (support (boxAt I P a) t))
+      = ((-1:ℝ)^S.card * (∏ j ∈ S, 1/((boxAt I P a).p j - 1))) *
+          (∏ i, coordLog I (t i).val) *
+          ((commonAtoms (boxAt I P a)).eval
+              (fun x => g ((∑ j ∈ S, coordLog I j.val) + x))
+            - corrSet (boxAt I P a) g (∑ j ∈ S, coordLog I j.val) S) := by
+    intro t ht
+    have hS : support (boxAt I P a) t = S := (mem_filter.mp ht).2
+    have hpf := primeFactor_eq (boxAt I P a) t
+    rw [boxAt_J] at hpf
+    rw [hS] at hpf
+    rw [hS, hpf]
+    ring
+  rw [sum_congr rfl hterm, ← Finset.sum_mul, ← Finset.mul_sum]
+  rfl
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

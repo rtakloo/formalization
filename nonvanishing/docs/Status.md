@@ -3,6 +3,8 @@
 
 Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, 13 December 2026, 18:02 CST. See the [38 original statements](Claims.md), [external results](External.md), [elaborated Lean statements](../verification/statements.txt) and [selected input structures](../verification/inspection.log).
 
+**Scope, 17 December 2026.** The author has set §§22-30, the Hilbert modular sections, outside the scope of this formalization. Section 21 is the last section in scope. The register entries for §§22-30 are unchanged: they record formal coverage, not intent, and the work listed for them is not being undertaken.
+
 **The relative formalization is incomplete.** A relative proof may use the hypotheses of the statement, general standard facts and the relevant results of other authors. Premises asserting further steps of this article count as unfinished work. A theorem count includes supporting lemmas, alternate formulations and conditional implications. The count gives no completion percentage.
 
 ## What to inspect first

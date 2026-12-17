@@ -3791,6 +3791,8 @@ QuadraticTwists/SimpleZeroPrimeSum.lean	1221	QuadraticTwists.Arithmetic.Joint.Lo
 QuadraticTwists/SimpleZeroPrimeSum.lean	1228	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_mult_pow
 QuadraticTwists/SimpleZeroPrimeSum.lean	1245	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.primeFactor_eq
 QuadraticTwists/SimpleZeroPrimeSum.lean	1261	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted
+QuadraticTwists/SimpleZeroPrimeSum.lean	1280	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_card_le
+QuadraticTwists/SimpleZeroPrimeSum.lean	1300	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped
 QuadraticTwists/SimpleZeroProfile.lean	26	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 QuadraticTwists/SimpleZeroProfile.lean	30	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 QuadraticTwists/SimpleZeroProfile.lean	68	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

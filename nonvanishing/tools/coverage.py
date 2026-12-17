@@ -637,3 +637,6 @@ check(rankprofile + "primeFactor_eq", [rankprofile + "prod_mult_pow"])
 check(rankprofile + "moment_shifted", [
     rankprofile + "moment_exact", rankprofile + "inner_shiftedSet",
     rankprofile + "inner_div_set", rankprofile + "boxAt_J"])
+check(rankprofile + "support_card_le", [rankprofile + "mult_sum", rankprofile + "mem_support"])
+check(rankprofile + "moment_grouped", [
+    rankprofile + "moment_shifted", rankprofile + "primeFactor_eq", rankprofile + "boxAt_J"])

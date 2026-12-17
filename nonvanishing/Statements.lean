@@ -3792,6 +3792,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_mult_pow
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.primeFactor_eq
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_card_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

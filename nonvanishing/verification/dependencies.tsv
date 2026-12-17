@@ -1147,3 +1147,4 @@ QuadraticTwists.Arithmetic.Joint.Majorant.transfer_rows	Arithmetic.Joint.ShortGa
 QuadraticTwists.Exceptions.counted			Exceptions.Zeros Exceptions.Zeros.N Exceptions.Zeros.zero Exceptions.disk
 QuadraticTwists.Exceptions.Products.injective			Exceptions.Products Exceptions.Products.lift Exceptions.Products.original Exceptions.Products.product Exceptions.Zeros
 QuadraticTwists.Exceptions.Products.good			Exceptions.Products Exceptions.Products.bad Exceptions.Products.product Exceptions.Zeros Exceptions.Zeros.zero Exceptions.disk
+QuadraticTwists.Exceptions.Products.row_count	Exceptions.Products.injective Exceptions.counted	Exceptions.Products.injective Exceptions.counted	Exceptions.Products Exceptions.Products.bad Exceptions.Products.lift Exceptions.Products.original Exceptions.Products.product Exceptions.Zeros Exceptions.Zeros.N Exceptions.Zeros.cond Exceptions.Zeros.family Exceptions.Zeros.zero Exceptions.disk

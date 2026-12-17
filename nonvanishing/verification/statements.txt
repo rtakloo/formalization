@@ -30512,6 +30512,28 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted : ∀ (I : Q
                       QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog I ↑j)
                     (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support
                       (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt I P a) t))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_card_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {n : ℕ} (t : Fin n → B.Place), (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B t).card ≤ n
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped : ∀ (I : QuadraticTwists.Arithmetic.Instance)
+  (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (n : ℕ),
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleMoment
+              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt I P a)
+              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension a g) n =
+            ∑ S ∈ Finset.univ.powerset,
+              ((-1) ^ S.card *
+                    ∏ j ∈ S, 1 / ((QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt I P a).p j - 1)) *
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt I P a) S n *
+                (((QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.commonAtoms
+                        (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt I P a)).eval
+                    fun x => g (∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog I ↑j + x)) -
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corrSet
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt I P a) g
+                    (∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog I ↑j) S)
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

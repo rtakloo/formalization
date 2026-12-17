@@ -1,0 +1,18 @@
+support_card_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place), (support B t).card ≤ n
+surjSum : (B : QuadraticTwists.Arithmetic.Sieve.Box) → Finset B.Place → ℕ → ℝ
+moment_grouped : ∀ (I : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (n : ℕ),
+          singleMoment (boxAt I P a) (extension a g) n =
+            ∑ S ∈ Finset.univ.powerset,
+              ((-1) ^ S.card * ∏ j ∈ S, 1 / ((boxAt I P a).p j - 1)) * surjSum (boxAt I P a) S n *
+                (((commonAtoms (boxAt I P a)).eval fun x => g (∑ j ∈ S, coordLog I ↑j + x)) -
+                  corrSet (boxAt I P a) g (∑ j ∈ S, coordLog I ↑j) S)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
