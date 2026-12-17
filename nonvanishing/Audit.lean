@@ -3794,6 +3794,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_card_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mem_support_self
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_subset_of_mem
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.regular_uniform_on
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

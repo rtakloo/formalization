@@ -1334,4 +1334,101 @@ theorem moment_grouped (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) {g
   rw [sum_congr rfl hterm, ← Finset.sum_mul, ← Finset.mul_sum]
   rfl
 
+theorem mem_support_self {n : ℕ} (t : Fin n → B.Place) (i : Fin n) : t i ∈ support B t := by
+  rw [mem_support, mult]
+  exact Finset.card_ne_zero_of_mem (mem_filter.mpr ⟨mem_univ i, rfl⟩)
+
+theorem support_subset_of_mem {n : ℕ} {t : Fin n → B.Place} {S : Finset B.Place}
+    (h : ∀ i, t i ∈ S) : support B t ⊆ S := by
+  intro j hj
+  rw [mem_support, mult] at hj
+  obtain ⟨i, hi⟩ := Finset.card_ne_zero.mp hj
+  rw [← (mem_filter.mp hi).2]
+  exact h i
+
+/-- Every tuple into `S` has its support somewhere in the powerset of
+`S`, so the `n`-th power of the coordinate sum of `S` splits into the
+combinatorial weights of its subsets.  This is the input to the
+inclusion-exclusion for `surjSum`. -/
+theorem subset_pow (S : Finset B.Place) (n : ℕ) :
+    (∑ j ∈ S, coordLog B.J j.val)^n = ∑ R ∈ S.powerset, surjSum B R n := by
+  have h := Finset.prod_univ_sum (fun _ : Fin n => S)
+    (fun (_ : Fin n) (j : B.Place) => coordLog B.J j.val)
+  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h
+  rw [h, ← Finset.sum_fiberwise_of_maps_to (g := fun t : Fin n → B.Place => support B t)
+    (fun t ht => Finset.mem_powerset.mpr
+      (support_subset_of_mem B (fun i => Fintype.mem_piFinset.mp ht i)))]
+  refine sum_congr rfl fun R hR => ?_
+  rw [surjSum]
+  refine Finset.sum_congr ?_ (fun _ _ => rfl)
+  ext t
+  simp only [mem_filter, Fintype.mem_piFinset, mem_univ, true_and]
+  refine ⟨fun h => h.2, fun h => ⟨fun i => ?_, h⟩⟩
+  have hi := mem_support_self B t i
+  rw [h] at hi
+  exact Finset.mem_powerset.mp hR hi
+
+/-- `Atoms.Regular.uniform` with the parameter in an arbitrary compact
+set instead of `Icc 0 a`.  The iterated prime limits need the parameter
+to range over the accumulated shift, which leaves `[0,a]`. -/
+theorem regular_uniform_on {A : ℕ → Atoms} {b : ℝ} (h : Atoms.Regular A b) (hb : 0 < b)
+    {X : Type} [TopologicalSpace X] {S : Set X} (hS : IsCompact S)
+    {f g : X → ℝ → ℝ} (hf : ∀ x t, HasDerivAt (f x) (g x t) t)
+    (hc : Continuous (Function.uncurry f)) (hg : Continuous (Function.uncurry g)) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ S,
+      |(A k).eval (f x) - ∫ t in (0:ℝ)..b, f x t| ≤ ε := by
+  have hi := hS.prod (isCompact_Icc (a := (0:ℝ)) (b := b))
+  obtain ⟨C, hC⟩ := hi.exists_bound_of_continuousOn hg.continuousOn
+  obtain ⟨D, hD⟩ := hi.exists_bound_of_continuousOn hc.continuousOn
+  set W := |C| + |D| + 1 with hW
+  have hpos : 0 < W := by rw [hW]; positivity
+  intro ε hε
+  have he : 0 < ε/(W*(1+b)) := by positivity
+  filter_upwards [h.discrepancy he] with k hk x hx
+  have hcg : Continuous (g x) := hg.comp (continuous_const.prodMk continuous_id)
+  have hd : |f x b| ≤ W := by
+    have hh := hD (x, b) ⟨hx, hb.le, le_rfl⟩
+    rw [Real.norm_eq_abs] at hh
+    exact hh.trans (by rw [hW]; linarith [le_abs_self D, abs_nonneg C])
+  have hu (t : ℝ) (ht : t ∈ Set.Icc 0 b) : |g x t| ≤ W := by
+    have hh := hC (x, t) ⟨hx, ht⟩
+    rw [Real.norm_eq_abs] at hh
+    exact hh.trans (by rw [hW]; linarith [le_abs_self C, abs_nonneg D])
+  apply (Atoms.bound hb (h.1 k) (hf x) hcg hpos.le hd hu hk).trans_eq
+  rw [mul_comm W, mul_assoc, div_mul_cancel₀ _ (by positivity)]
+
+include E hd hm hw hq in
+/-- `prime_power_limit` uniformly in a parameter: the prime measures of
+weight `l_p^(m+1)/(p-1)` test a smooth family against `∫₀ᵃ t^m f x t`
+with an error uniform over any compact parameter set. -/
+theorem prime_power_uniform (ha : 0 < a) {X : Type} [TopologicalSpace X] {S : Set X}
+    (hS : IsCompact S) {f g : X → ℝ → ℝ} (hf : ∀ x t, HasDerivAt (f x) (g x t) t)
+    (hc : Continuous (Function.uncurry f)) (hg : Continuous (Function.uncurry g)) (m : ℕ) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ S,
+      |(∑ j : (boxAt (J k) P a).Place,
+          coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1) *
+            f x (coordLog (J k) j.val))
+        - ∫ t in (0:ℝ)..a, t^m * f x t| ≤ ε := by
+  have key := regular_uniform_on (prime_regular J P a E hd hm hw hq) ha hS
+    (f := fun x t => t^m * f x t)
+    (g := fun x t => (m:ℝ) * t^(m-1) * f x t + t^m * g x t)
+    (fun x t => (hasDerivAt_pow m t).mul (hf x t))
+    ((continuous_snd.pow m).mul hc)
+    (((continuous_const.mul (continuous_snd.pow (m-1))).mul hc).add
+      ((continuous_snd.pow m).mul hg))
+  intro ε hε
+  filter_upwards [key ε hε] with k hk x hx
+  have heq : (∑ j : (boxAt (J k) P a).Place,
+      coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1) *
+        f x (coordLog (J k) j.val))
+      = (primeAtoms (boxAt (J k) P a)).eval (fun t => t^m * f x t) := by
+    rw [Atoms.eval]
+    refine sum_congr rfl fun j _ => ?_
+    show _ = coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1) *
+      (coordLog (J k) j.val ^ m * f x (coordLog (J k) j.val))
+    rw [pow_succ]
+    ring
+  rw [heq]
+  exact hk x hx
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

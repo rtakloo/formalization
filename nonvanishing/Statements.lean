@@ -3794,6 +3794,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_card_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mem_support_self
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_subset_of_mem
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.regular_uniform_on
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

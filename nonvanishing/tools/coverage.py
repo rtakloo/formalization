@@ -640,3 +640,9 @@ check(rankprofile + "moment_shifted", [
 check(rankprofile + "support_card_le", [rankprofile + "mult_sum", rankprofile + "mem_support"])
 check(rankprofile + "moment_grouped", [
     rankprofile + "moment_shifted", rankprofile + "primeFactor_eq", rankprofile + "boxAt_J"])
+check(rankprofile + "subset_pow", [
+    rankprofile + "support_subset_of_mem", rankprofile + "mem_support_self"])
+check(rankprofile + "regular_uniform_on", [
+    rankprofile + "Atoms.bound", rankprofile + "Atoms.Regular.discrepancy"])
+check(rankprofile + "prime_power_uniform", [
+    rankprofile + "regular_uniform_on", rankprofile + "prime_regular"])
