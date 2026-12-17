@@ -622,3 +622,13 @@ check(rankprofile + "inner_shiftedSet", [
     rankprofile + "gate_prod", rankprofile + "sum_flipSet", rankprofile + "drop_flipSet",
     rankprofile + "profile_flipSet", rankprofile + "cut_flipSet_profile",
     rankprofile + "boxX_pos", rankprofile + "log_boxAt"])
+check(rankprofile + "mass_meets_set", [
+    rankprofile + "mass_with_prime", rankprofile + "weight_nonneg", rankprofile + "cut_nonneg"])
+check(rankprofile + "inner_div_set", [rankprofile + "commonAtoms_eval"])
+check(rankprofile + "corr_set_le", [
+    rankprofile + "mass_meets_set", rankprofile + "totalMass_inv",
+    rankprofile + "weight_nonneg", rankprofile + "cut_nonneg"])
+check(rankprofile + "coordLog_le", [rankprofile + "log_boxAt", rankprofile + "T_positive"])
+check(rankprofile + "share_pow_tendsto", [
+    rankprofile + "share_tendsto", rankprofile + "coordLog_le",
+    rankprofile + "coordLog_nonneg", rankprofile + "prime_w_eq"])

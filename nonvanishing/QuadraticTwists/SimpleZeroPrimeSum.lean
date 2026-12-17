@@ -1058,4 +1058,163 @@ theorem inner_shiftedSet (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) 
     ring
   · rw [if_neg hq, if_neg hq]
 
+/-- The mass of the indices meeting a set of primes, bounded by the sum
+of the single-prime shares: a union bound, needed because the summands of
+the correction have no sign. -/
+theorem mass_meets_set (S : Finset B.Place) :
+    (∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+        Squarefree.weight B.p c * Squarefree.cut B.p B.X c)
+      ≤ (∑ j ∈ S, 1/(B.p j - 1)) *
+        ∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c := by
+  have hnn : ∀ (c : Divisor B.Place) (j : B.Place),
+      (0:ℝ) ≤ if c j then Squarefree.weight B.p c * Squarefree.cut B.p B.X c else 0 := by
+    intro c j
+    cases hc : c j
+    · simp [hc]
+    · rw [if_pos (by simp [hc])]
+      exact mul_nonneg (weight_nonneg B c) (cut_nonneg B c)
+  have step : (∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+      Squarefree.weight B.p c * Squarefree.cut B.p B.X c)
+      ≤ ∑ j ∈ S, ∑ c : Divisor B.Place,
+        (if c j then Squarefree.weight B.p c * Squarefree.cut B.p B.X c else 0) := by
+    rw [Finset.sum_comm]
+    refine sum_le_sum fun c _ => ?_
+    by_cases h : ∀ j ∈ S, ¬ c j
+    · rw [if_pos h]
+      exact sum_nonneg fun j _ => hnn c j
+    · rw [if_neg h]
+      push_neg at h
+      obtain ⟨j0, hj0, hcj0⟩ := h
+      refine le_trans (le_of_eq (if_pos hcj0).symm)
+        (Finset.single_le_sum (f := fun j =>
+          (if c j then Squarefree.weight B.p c * Squarefree.cut B.p B.X c else 0))
+          (fun j _ => hnn c j) hj0)
+  refine step.trans ?_
+  rw [Finset.sum_mul]
+  exact sum_le_sum fun j _ => mass_with_prime B j
+
+/-- The correction from the indices meeting a whole set of primes. -/
+def corrSet (g : ℝ → ℝ) (u : ℝ) (S : Finset B.Place) : ℝ :=
+  ∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+    Squarefree.weight B.p c * Squarefree.cut B.p B.X c / (B.c * T B.J) *
+      g (u + log (index B.p c) / T B.J)
+
+/-- The restricted inner sum of `inner_shiftedSet` is the shifted common
+evaluation minus the correction. -/
+theorem inner_div_set (g : ℝ → ℝ) (u : ℝ) (S : Finset B.Place) :
+    (∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then
+        Squarefree.weight B.p c *
+          (Squarefree.cut B.p B.X c * g (u + log (index B.p c) / T B.J)) else 0)
+        / (B.c * T B.J) =
+      (commonAtoms B).eval (fun x => g (u + x)) - corrSet B g u S := by
+  rw [Finset.sum_div, commonAtoms_eval, corrSet, ← Finset.sum_sub_distrib]
+  refine sum_congr rfl fun c _ => ?_
+  by_cases hc : ∀ j ∈ S, ¬ c j
+  · rw [if_pos hc, if_pos hc, sub_zero]
+    show _ = Squarefree.weight B.p c * Squarefree.cut B.p B.X c / (B.c * T B.J) * _
+    ring
+  · rw [if_neg hc, if_neg hc, zero_div]
+    show 0 = Squarefree.weight B.p c * Squarefree.cut B.p B.X c / (B.c * T B.J) * _ - _
+    ring
+
+/-- The correction from a set of primes is at most the sum of their
+`1/(p-1)` shares of the total mass. -/
+theorem corr_set_le (hBc : 0 < B.c * T B.J) {g : ℝ → ℝ} {G : ℝ} (hG : ∀ x, |g x| ≤ G)
+    (u : ℝ) (S : Finset B.Place) :
+    |corrSet B g u S| ≤ G * (∑ j ∈ S, 1/(B.p j - 1)) * totalMass B := by
+  have hG0 : 0 ≤ G := le_trans (abs_nonneg _) (hG 0)
+  have hinv : (0:ℝ) ≤ (B.c * T B.J)⁻¹ := inv_nonneg.mpr hBc.le
+  have key : |corrSet B g u S| ≤ G * ((∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+      Squarefree.weight B.p c * Squarefree.cut B.p B.X c) * (B.c * T B.J)⁻¹) := by
+    rw [corrSet, Finset.sum_mul, Finset.mul_sum]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (sum_le_sum fun c _ => ?_)
+    by_cases hc : ∀ j ∈ S, ¬ c j
+    · rw [if_pos hc, if_pos hc]
+      simp
+    · rw [if_neg hc, if_neg hc, abs_mul,
+        abs_of_nonneg (div_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hBc.le),
+        div_eq_mul_inv, mul_comm G]
+      exact mul_le_mul_of_nonneg_left (hG _)
+        (mul_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hinv)
+  refine key.trans ?_
+  rw [totalMass_inv]
+  calc G * ((∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+          Squarefree.weight B.p c * Squarefree.cut B.p B.X c) * (B.c * T B.J)⁻¹)
+      ≤ G * (((∑ j ∈ S, 1/(B.p j - 1)) *
+          ∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c) *
+          (B.c * T B.J)⁻¹) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right (mass_meets_set B S) hinv) hG0
+    _ = G * (∑ j ∈ S, 1/(B.p j - 1)) *
+          ((∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c) *
+            (B.c * T B.J)⁻¹) := by ring
+
+/-- Every place of the box sits below the cutoff, so its coordinate is at
+most `a`. -/
+theorem coordLog_le (I : Instance) (P : Finset ℕ) (a : ℝ) (j : (boxAt I P a).Place) :
+    coordLog I j.val ≤ a := by
+  have hp := (boxAt I P a).prime_gt j
+  have hu := T_positive I
+  have he := Real.log_le_log (zero_lt_one.trans hp)
+    (show (boxAt I P a).p j ≤ (boxAt I P a).X from
+      (PrimeSum.prime_bounds (mem_sdiff.mp j.property).1).2)
+  rw [log_boxAt I P a] at he
+  rw [coordLog, div_le_iff₀ hu]
+  exact he
+
+theorem coordLog_nonneg (I : Instance) (P : Finset ℕ) (a : ℝ) (j : (boxAt I P a).Place) :
+    0 ≤ coordLog I j.val :=
+  div_nonneg (Real.log_nonneg ((boxAt I P a).prime_gt j).le) (T_positive I).le
+
+include E hd hm hw hq in
+/-- The analytic input for the correction at every multiplicity: one
+extra factor `1/(p-1)` makes the prime sum of `l_p^n/(p-1)` vanish in the
+limit, for every `n ≥ 1`.  The case `n = 1` is `share_tendsto`, and the
+rest follows from `l_p ≤ a`. -/
+theorem share_pow_tendsto (ha : 0 < a) {n : ℕ} (hn : 1 ≤ n) :
+    Tendsto (fun k => ∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ n / ((boxAt (J k) P a).p j - 1) *
+          (1/((boxAt (J k) P a).p j - 1)))
+      atTop (𝓝 0) := by
+  have hlim : Tendsto (fun k => a^(n-1) * ∑ j : (boxAt (J k) P a).Place,
+      (primeAtoms (boxAt (J k) P a)).w j * (1/((boxAt (J k) P a).p j - 1)))
+      atTop (𝓝 0) := by
+    simpa using (share_tendsto J P E hd hm hw hq ha).const_mul (a^(n-1))
+  refine squeeze_zero (fun k => ?_) (fun k => ?_) hlim
+  · refine sum_nonneg fun j _ => ?_
+    have hp1 : (0:ℝ) < (boxAt (J k) P a).p j - 1 := by
+      linarith [(boxAt (J k) P a).prime_gt j]
+    exact mul_nonneg (div_nonneg (pow_nonneg (coordLog_nonneg (J k) P a j) n) hp1.le)
+      (by positivity)
+  · rw [Finset.mul_sum]
+    refine sum_le_sum fun j _ => ?_
+    have hp1 : (0:ℝ) < (boxAt (J k) P a).p j - 1 := by
+      linarith [(boxAt (J k) P a).prime_gt j]
+    have hne : ((boxAt (J k) P a).p j : ℝ) - 1 ≠ 0 := hp1.ne'
+    have hl0 := coordLog_nonneg (J k) P a j
+    have hpow : coordLog (J k) j.val ^ n ≤ a^(n-1) * coordLog (J k) j.val := by
+      calc coordLog (J k) j.val ^ n
+          = coordLog (J k) j.val ^ (n-1) * coordLog (J k) j.val := by
+            rw [← pow_succ]
+            congr 1
+            omega
+        _ ≤ a^(n-1) * coordLog (J k) j.val :=
+            mul_le_mul_of_nonneg_right
+              (pow_le_pow_left₀ hl0 (coordLog_le (J k) P a j) _) hl0
+    have hq2 : (0:ℝ) ≤ 1/((((boxAt (J k) P a).p j : ℝ) - 1) *
+        (((boxAt (J k) P a).p j : ℝ) - 1)) := by positivity
+    rw [prime_w_eq]
+    calc coordLog (J k) j.val ^ n / ((boxAt (J k) P a).p j - 1) *
+          (1/((boxAt (J k) P a).p j - 1))
+        = coordLog (J k) j.val ^ n *
+            (1/((((boxAt (J k) P a).p j : ℝ) - 1) *
+              (((boxAt (J k) P a).p j : ℝ) - 1))) := by field_simp
+      _ ≤ (a^(n-1) * coordLog (J k) j.val) *
+            (1/((((boxAt (J k) P a).p j : ℝ) - 1) *
+              (((boxAt (J k) P a).p j : ℝ) - 1))) :=
+          mul_le_mul_of_nonneg_right hpow hq2
+      _ = a^(n-1) * (coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1) *
+            (1/((boxAt (J k) P a).p j - 1))) := by
+          field_simp
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

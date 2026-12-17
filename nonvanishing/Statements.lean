@@ -3782,6 +3782,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxX_pos
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_flipSet
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mass_meets_set
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_set
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_set_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_nonneg
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pow_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

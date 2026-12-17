@@ -3782,6 +3782,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxX_pos
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_flipSet
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mass_meets_set
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_set
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_set_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_nonneg
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pow_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass
