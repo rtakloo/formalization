@@ -588,3 +588,9 @@ check(rankprofile + "share_tendsto", [
     rankprofile + "share_sum_le", rankprofile + "share_small", rankprofile + "share_large",
     rankprofile + "place_card_le", rankprofile + "place_two", rankprofile + "T_tendsto",
     rankprofile + "prime_regular", rankprofile + "Atoms.Regular.mass"])
+check(rankprofile + "first_coefficient_one", [
+    rankprofile + "first_split", rankprofile + "first_divided", rankprofile + "single_first",
+    rankprofile + "inner_shifted", rankprofile + "inner_div", rankprofile + "source_one",
+    rankprofile + "nested_limit", rankprofile + "corr_tendsto", rankprofile + "share_tendsto",
+    rankprofile + "inner_uniform", rankprofile + "shift_integral", rankprofile + "test_bound",
+    rankprofile + "corr_le_half", rankprofile + "common_regular", rankprofile + "prime_regular"])

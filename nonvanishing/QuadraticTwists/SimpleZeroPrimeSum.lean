@@ -359,6 +359,59 @@ theorem share_sum_le {Z Mm : ℝ} (hZ : 2 ≤ Z) (N : ℕ) (hN : (N:ℝ) = Z)
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
       fun j _ _ => prime_w_nonneg B j
 
+theorem prime_w_eq (j : B.Place) :
+    (primeAtoms B).w j = coordLog B.J j.val / (B.p j - 1) := rfl
+
+/-- `single_first` with the prime weight and the normalization separated. -/
+theorem first_divided (w : ℝ → ℝ) :
+    singleMoment B w 1 = -(∑ j : B.Place, (primeAtoms B).w j *
+      ((∑ d : Divisor B.Place, if d j then
+          Squarefree.weight B.p (fun i => d i && !decide (i = j)) * profileOf B w d else 0)
+        / (B.c * T B.J))) := by
+  rw [single_first, Finset.sum_div]
+  congr 1
+  refine sum_congr rfl fun j _ => ?_
+  rw [prime_w_eq, mul_div_assoc]
+  rfl
+
+/-- The first coefficient of (21.4) as a nested evaluation minus a
+correction. -/
+theorem first_split (I : Instance) (Q : Finset ℕ) {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ}
+    (hg : Rank.Test a g) :
+    singleMoment (boxAt I Q a) (extension a g) 1 =
+      -((primeAtoms (boxAt I Q a)).eval
+          (fun s => (commonAtoms (boxAt I Q a)).eval (fun x => g (s + x))))
+        + ∑ j : (boxAt I Q a).Place, (primeAtoms (boxAt I Q a)).w j *
+            corrAt (boxAt I Q a) g (coordLog I j.val) j := by
+  have hE : (primeAtoms (boxAt I Q a)).eval
+      (fun s => (commonAtoms (boxAt I Q a)).eval (fun x => g (s + x)))
+      = ∑ j : (boxAt I Q a).Place, (primeAtoms (boxAt I Q a)).w j *
+          (commonAtoms (boxAt I Q a)).eval (fun x => g (coordLog I j.val + x)) := rfl
+  have hsum : ∀ j : (boxAt I Q a).Place,
+      (primeAtoms (boxAt I Q a)).w j *
+        ((∑ d : Divisor (boxAt I Q a).Place, if d j then
+            Squarefree.weight (boxAt I Q a).p (fun i => d i && !decide (i = j)) *
+              profileOf (boxAt I Q a) (extension a g) d else 0)
+          / ((boxAt I Q a).c * T (boxAt I Q a).J))
+      = (primeAtoms (boxAt I Q a)).w j *
+        ((commonAtoms (boxAt I Q a)).eval (fun x => g (coordLog I j.val + x))
+          - corrAt (boxAt I Q a) g (coordLog I j.val) j) := by
+    intro j
+    congr 1
+    rw [inner_shifted I Q ha hg j]
+    exact inner_div (boxAt I Q a) g (coordLog I j.val) j
+  rw [first_divided, sum_congr rfl fun j _ => hsum j, hE]
+  simp only [mul_sub]
+  rw [Finset.sum_sub_distrib]
+  ring
+
+/-- The value of the order one source coefficient. -/
+theorem source_one (a : ℝ) (g : ℝ → ℝ) :
+    DiffTrace.sourceTest a g 1 = -∫ x in (0:ℝ)..a, Rank.J a g x := by
+  rw [DiffTrace.sourceTest, ← intervalIntegral.integral_neg]
+  refine intervalIntegral.integral_congr fun x _ => ?_
+  norm_num
+
 theorem T_tendsto (J : ℕ → Instance) (hw : Tendsto (fun k => K (J k)) atTop atTop) :
     Tendsto (fun k => T (J k)) atTop atTop := by
   apply tendsto_log_atTop.comp
@@ -402,5 +455,163 @@ theorem share_tendsto (ha : 0 < a) :
     mul_nonneg (prime_w_nonneg _ j)
       (one_div_nonneg.mpr (by linarith [place_two (boxAt (J k) P a) j])))]
   linarith [hsum, h1, hNε]
+
+/-- Shifting the window: because the test vanishes above a point below
+`a`, the integral of the shifted test over `[0,a]` is `J a g` at the
+shift. -/
+theorem shift_integral {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g) {s : ℝ} (hs : 0 ≤ s) :
+    (∫ y in (0:ℝ)..a, g (s + y)) = Rank.J a g s := by
+  obtain ⟨hsm, c, hc, hz⟩ := hg
+  have hcont : Continuous g := hsm.continuous
+  rw [intervalIntegral.integral_comp_add_left g s, add_zero, Rank.J,
+    ← intervalIntegral.integral_add_adjacent_intervals
+      (hcont.intervalIntegrable s a) (hcont.intervalIntegrable a (s+a))]
+  have hzero : (∫ u in a..(s+a), g u) = 0 := by
+    have hcg : ∀ u ∈ Set.uIcc a (s+a), g u = (0:ℝ) := by
+      intro u hu
+      rw [Set.uIcc_of_le (by linarith)] at hu
+      exact hz u (le_trans hc.le hu.1)
+    rw [intervalIntegral.integral_congr hcg, intervalIntegral.integral_zero]
+  rw [hzero, add_zero]
+
+theorem log_index_nonneg (c : Divisor B.Place) : 0 ≤ log (index B.p c) / T B.J :=
+  div_nonneg (Real.log_nonneg (ix_one B c)) (T_positive B.J).le
+
+/-- A test of `Rank.Test` type is bounded on the half line. -/
+theorem test_bound {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    ∃ G : ℝ, 0 ≤ G ∧ ∀ x, 0 ≤ x → |g x| ≤ G := by
+  obtain ⟨hsm, c, hc, hz⟩ := hg
+  obtain ⟨G, hG⟩ := (isCompact_Icc (a := (0:ℝ)) (b := c)).exists_bound_of_continuousOn
+    hsm.continuous.continuousOn
+  refine ⟨max G 0, le_max_right _ _, fun x hx => ?_⟩
+  by_cases hxc : x ≤ c
+  · exact le_trans (hG x ⟨hx, hxc⟩) (le_max_left _ _)
+  · rw [hz x (le_of_not_le hxc)]
+    simp [le_max_right G 0]
+
+theorem Bc_nonneg : 0 ≤ B.c * T B.J :=
+  mul_nonneg (PrimeSum.c_bounds B).1 (T_positive B.J).le
+
+/-- The correction bound, with the test bounded only on the half line. -/
+theorem corr_le_half {g : ℝ → ℝ} {G : ℝ} (hG0 : 0 ≤ G)
+    (hG : ∀ x, 0 ≤ x → |g x| ≤ G) {u : ℝ} (hu : 0 ≤ u) (j : B.Place) :
+    |corrAt B g u j| ≤ G * (1/(B.p j - 1)) * totalMass B := by
+  have hBc : (0:ℝ) ≤ B.c * T B.J := Bc_nonneg B
+  have hp1 : (0:ℝ) < B.p j - 1 := by linarith [B.prime_gt j]
+  have hinv : (0:ℝ) ≤ (B.c * T B.J)⁻¹ := inv_nonneg.mpr hBc
+  have key : |corrAt B g u j| ≤ G * ((∑ c : Divisor B.Place, if c j then
+      Squarefree.weight B.p c * Squarefree.cut B.p B.X c else 0) * (B.c * T B.J)⁻¹) := by
+    rw [corrAt, Finset.sum_mul, Finset.mul_sum]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (sum_le_sum fun c _ => ?_)
+    cases hc : c j
+    · simp [hc]
+    · rw [if_pos (by simp [hc]), if_pos (by simp [hc]), abs_mul,
+        abs_of_nonneg (div_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hBc),
+        div_eq_mul_inv, mul_comm G]
+      exact mul_le_mul_of_nonneg_left (hG _ (by linarith [log_index_nonneg B c]))
+        (mul_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hinv)
+  refine key.trans ?_
+  rw [totalMass_inv]
+  calc G * ((∑ c : Divisor B.Place, if c j then
+          Squarefree.weight B.p c * Squarefree.cut B.p B.X c else 0) * (B.c * T B.J)⁻¹)
+      ≤ G * ((1/(B.p j - 1) *
+          ∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c) *
+          (B.c * T B.J)⁻¹) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right (mass_with_prime B j) hinv) hG0
+    _ = G * (1/(B.p j - 1)) *
+          ((∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c) *
+            (B.c * T B.J)⁻¹) := by ring
+
+include E hp hd hm hw hq in
+/-- The inner evaluation against the common measure approaches `J a g`
+uniformly in the shift. -/
+theorem inner_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ s ∈ Set.Icc 0 a,
+      |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (s + x)) - Rank.J a g s| ≤ ε := by
+  have hsm := hg.1
+  obtain ⟨hd1, hd2⟩ := contDiff_infty_iff_deriv.mp hsm
+  have hder : ∀ x t : ℝ, HasDerivAt (fun y => g (x + y)) (deriv g (x + t)) t := by
+    intro x t
+    have h1 : HasDerivAt g (deriv g (x+t)) (x+t) := (hd1 (x+t)).hasDerivAt
+    simpa using h1.comp t ((hasDerivAt_id t).const_add x)
+  have hu := (common_regular J P a E hp hd hm hw hq).uniform ha
+    (f := fun s y => g (s + y)) (g := fun s y => deriv g (s + y)) hder
+    (hsm.continuous.comp (continuous_fst.add continuous_snd))
+    (hd2.continuous.comp (continuous_fst.add continuous_snd)) ε hε
+  filter_upwards [hu] with k hk s hs
+  rw [← shift_integral hg hs.1]
+  exact hk s hs
+
+include E hp hd hm hw hq in
+/-- The nested evaluation converges to the double window integral. -/
+theorem nested_limit (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    Tendsto (fun k => (primeAtoms (boxAt (J k) P a)).eval
+        (fun s => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (s + x))))
+      atTop (𝓝 (∫ t in (0:ℝ)..a, Rank.J a g t)) := by
+  have ha1 : (0:ℝ) < a + 1 := by linarith
+  have hreg := prime_regular J P a E hd hm hw hq
+  have hdiff : Tendsto (fun k => (primeAtoms (boxAt (J k) P a)).eval
+      (fun s => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (s + x))) -
+      (primeAtoms (boxAt (J k) P a)).eval (Rank.J a g)) atTop (𝓝 0) := by
+    refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+    have he0 : 0 < ε/(2*(a+1)) := by positivity
+    filter_upwards [inner_uniform J P E hp hd hm hw hq ha hg _ he0, hreg.mass ha] with k hk hmass
+    rw [Real.dist_eq, sub_zero]
+    refine lt_of_le_of_lt (Atoms.perturb (hreg.1 k) hmass he0.le hk) ?_
+    rw [mul_div_assoc']
+    rw [div_lt_iff₀ (by linarith)]
+    nlinarith
+  have hfix := hreg.fixed ha (Rank.j_smooth hg.1 a)
+  simpa using hdiff.add hfix
+
+include E hp hd hm hw hq in
+/-- The coprimality correction vanishes in the limit. -/
+theorem corr_tendsto (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    Tendsto (fun k => ∑ j : (boxAt (J k) P a).Place,
+        (primeAtoms (boxAt (J k) P a)).w j *
+          corrAt (boxAt (J k) P a) g (coordLog (J k) j.val) j) atTop (𝓝 0) := by
+  obtain ⟨G, hG0, hG⟩ := test_bound hg
+  have hlim : Tendsto (fun k => G * (a+1) * ∑ j : (boxAt (J k) P a).Place,
+      (primeAtoms (boxAt (J k) P a)).w j * (1/((boxAt (J k) P a).p j - 1)))
+      atTop (𝓝 0) := by
+    simpa using (share_tendsto J P E hd hm hw hq ha).const_mul (G*(a+1))
+  refine squeeze_zero_norm' ?_ hlim
+  filter_upwards [(common_regular J P a E hp hd hm hw hq).mass ha] with k hmass
+  rw [Real.norm_eq_abs]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine sum_le_sum fun j _ => ?_
+  have h2 := place_two (boxAt (J k) P a) j
+  have hp1 : (0:ℝ) < (boxAt (J k) P a).p j - 1 := by linarith
+  have hu : (0:ℝ) ≤ coordLog (J k) j.val := by
+    show (0:ℝ) ≤ log ((boxAt (J k) P a).p j) / T (J k)
+    exact div_nonneg (Real.log_nonneg (by linarith)) (T_positive (J k)).le
+  have hmt : totalMass (boxAt (J k) P a) ≤ a + 1 := by
+    rw [totalMass_eq]; exact hmass
+  have hc2 : |corrAt (boxAt (J k) P a) g (coordLog (J k) j.val) j|
+      ≤ G * (1/((boxAt (J k) P a).p j - 1)) * (a+1) :=
+    (corr_le_half (boxAt (J k) P a) hG0 hG hu j).trans
+      (mul_le_mul_of_nonneg_left hmt (mul_nonneg hG0 (one_div_nonneg.mpr hp1.le)))
+  rw [abs_mul, abs_of_nonneg (prime_w_nonneg _ j)]
+  calc (primeAtoms (boxAt (J k) P a)).w j *
+        |corrAt (boxAt (J k) P a) g (coordLog (J k) j.val) j|
+      ≤ (primeAtoms (boxAt (J k) P a)).w j *
+        (G * (1/((boxAt (J k) P a).p j - 1)) * (a+1)) :=
+        mul_le_mul_of_nonneg_left hc2 (prime_w_nonneg _ j)
+    _ = G * (a+1) * ((primeAtoms (boxAt (J k) P a)).w j *
+        (1/((boxAt (J k) P a).p j - 1))) := by ring
+
+include E hp hd hm hw hq in
+/-- The first Taylor coefficient of (21.4) converges to the first source
+coefficient: Theorem 21.1's order one input. -/
+theorem first_coefficient_one (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    Tendsto (fun k => singleMoment (boxAt (J k) P a) (extension a g) 1) atTop
+      (𝓝 (DiffTrace.sourceTest a g 1)) := by
+  have h := ((nested_limit J P E hp hd hm hw hq ha hg).neg).add
+    (corr_tendsto J P E hp hd hm hw hq ha hg)
+  rw [add_zero] at h
+  rw [source_one]
+  exact h.congr fun k => (first_split (J k) P ha hg).symm
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

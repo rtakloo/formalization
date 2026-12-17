@@ -1,0 +1,89 @@
+@shift_integral : ∀ {a : ℝ} {g : ℝ → ℝ},
+  QuadraticTwists.Rank.Test a g → ∀ {s : ℝ}, 0 ≤ s → ∫ (y : ℝ) in 0 ..a, g (s + y) = QuadraticTwists.Rank.J a g s
+inner_uniform : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    ∀ (ε : ℝ),
+                      0 < ε →
+                        ∀ᶠ (k : ℕ) in Filter.atTop,
+                          ∀ s ∈ Set.Icc 0 a,
+                            |((commonAtoms (boxAt (J k) P a)).eval fun x => g (s + x)) - QuadraticTwists.Rank.J a g s| ≤
+                              ε
+nested_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    Filter.Tendsto
+                      (fun k =>
+                        (primeAtoms (boxAt (J k) P a)).eval fun s =>
+                          (commonAtoms (boxAt (J k) P a)).eval fun x => g (s + x))
+                      Filter.atTop (nhds (∫ (t : ℝ) in 0 ..a, QuadraticTwists.Rank.J a g t))
+corr_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    Filter.Tendsto
+                      (fun k =>
+                        ∑ j, (primeAtoms (boxAt (J k) P a)).w j * corrAt (boxAt (J k) P a) g (coordLog (J k) ↑j) j)
+                      Filter.atTop (nhds 0)
+first_split : ∀ (I : QuadraticTwists.Arithmetic.Instance) (Q : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        singleMoment (boxAt I Q a) (extension a g) 1 =
+          (-(primeAtoms (boxAt I Q a)).eval fun s => (commonAtoms (boxAt I Q a)).eval fun x => g (s + x)) +
+            ∑ j, (primeAtoms (boxAt I Q a)).w j * corrAt (boxAt I Q a) g (coordLog I ↑j) j
+source_one : ∀ (a : ℝ) (g : ℝ → ℝ),
+  QuadraticTwists.DiffTrace.sourceTest a g 1 = -∫ (x : ℝ) in 0 ..a, QuadraticTwists.Rank.J a g x
+first_coefficient_one : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    Filter.Tendsto (fun k => singleMoment (boxAt (J k) P a) (extension a g) 1) Filter.atTop
+                      (nhds (QuadraticTwists.DiffTrace.sourceTest a g 1))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.source_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
