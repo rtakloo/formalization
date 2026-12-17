@@ -1657,4 +1657,79 @@ theorem nested_prime_limit (ha : 0 < a) :
         nlinarith [hε.le, hM0]
       linarith
 
+theorem coordLog_place_nonneg (C : Box) (j : C.Place) : 0 ≤ coordLog C.J j.val :=
+  div_nonneg (Real.log_nonneg (C.prime_gt j).le) (T_positive C.J).le
+
+theorem place_sub_pos (C : Box) (j : C.Place) : (0:ℝ) < C.p j - 1 := by
+  linarith [C.prime_gt j]
+
+/-- A uniform bound on the nested prime sums: each level contributes its
+total weight.  This is what makes the tuples with a repeated place
+negligible. -/
+theorem nestedPrime_abs_le (C : Box) {F : ℝ → ℝ} {M w : ℝ} (hF : ∀ y, |F y| ≤ M)
+    (hw : 0 ≤ w) :
+    ∀ (cs : List ℕ), (∀ c ∈ cs, (∑ j : C.Place,
+        coordLog C.J j.val ^ (c+1) / (C.p j - 1)) ≤ w) →
+      ∀ x : ℝ, |nestedPrime C cs F x| ≤ w ^ cs.length * M := by
+  have hM : 0 ≤ M := le_trans (abs_nonneg _) (hF 0)
+  intro cs
+  induction cs with
+  | nil =>
+      intro _ x
+      simpa using hF x
+  | cons c cs ih =>
+      intro hlev x
+      have hwnn : ∀ j : C.Place, (0:ℝ) ≤ coordLog C.J j.val ^ (c+1) / (C.p j - 1) :=
+        fun j => div_nonneg (pow_nonneg (coordLog_place_nonneg C j) _) (place_sub_pos C j).le
+      have hrec : ∀ j : C.Place, |nestedPrime C cs F (x + coordLog C.J j.val)|
+          ≤ w ^ cs.length * M :=
+        fun j => ih (fun c' hc' => hlev c' (List.mem_cons_of_mem _ hc')) _
+      show |∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+          nestedPrime C cs F (x + coordLog C.J j.val)| ≤ _
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      have hstep : ∀ j ∈ (univ : Finset C.Place),
+          |coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+            nestedPrime C cs F (x + coordLog C.J j.val)|
+          ≤ coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (w ^ cs.length * M) := by
+        intro j _
+        rw [abs_mul, abs_of_nonneg (hwnn j)]
+        exact mul_le_mul_of_nonneg_left (hrec j) (hwnn j)
+      refine (sum_le_sum hstep).trans ?_
+      rw [← Finset.sum_mul, List.length_cons, pow_succ]
+      calc (∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1)) * (w ^ cs.length * M)
+          ≤ w * (w ^ cs.length * M) :=
+            mul_le_mul_of_nonneg_right (hlev c List.mem_cons_self)
+              (mul_nonneg (pow_nonneg hw _) hM)
+        _ = w ^ cs.length * w * M := by ring
+
+/-- The same bound with one extra factor `1/(p-1)` at the outer level.
+Together with `share_pow_tendsto` this is what sends a repeated place to
+zero. -/
+theorem nestedPrime_defect_le (C : Box) {F : ℝ → ℝ} {M w : ℝ} (hF : ∀ y, |F y| ≤ M)
+    (hw : 0 ≤ w) (cs : List ℕ)
+    (hlev : ∀ c ∈ cs, (∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1)) ≤ w)
+    (c : ℕ) (x : ℝ) :
+    |∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (1/(C.p j - 1)) *
+        nestedPrime C cs F (x + coordLog C.J j.val)|
+      ≤ (∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (1/(C.p j - 1))) *
+        (w ^ cs.length * M) := by
+  have hM : 0 ≤ M := le_trans (abs_nonneg _) (hF 0)
+  have hwnn : ∀ j : C.Place, (0:ℝ) ≤
+      coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (1/(C.p j - 1)) := by
+    intro j
+    exact mul_nonneg
+      (div_nonneg (pow_nonneg (coordLog_place_nonneg C j) _) (place_sub_pos C j).le)
+      (one_div_nonneg.mpr (place_sub_pos C j).le)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have hstep : ∀ j ∈ (univ : Finset C.Place),
+      |coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (1/(C.p j - 1)) *
+        nestedPrime C cs F (x + coordLog C.J j.val)|
+      ≤ coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (1/(C.p j - 1)) *
+        (w ^ cs.length * M) := by
+    intro j _
+    rw [abs_mul, abs_of_nonneg (hwnn j)]
+    exact mul_le_mul_of_nonneg_left (nestedPrime_abs_le C hF hw cs hlev _) (hwnn j)
+  refine (sum_le_sum hstep).trans ?_
+  rw [← Finset.sum_mul]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

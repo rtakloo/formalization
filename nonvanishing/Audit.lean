@@ -3807,6 +3807,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_smooth
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_weight_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_limit
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_place_nonneg
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_pos
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_abs_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_defect_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

@@ -1,0 +1,22 @@
+nestedPrime_abs_le : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box) {F : ℝ → ℝ} {M w : ℝ},
+  (∀ (y : ℝ), |F y| ≤ M) →
+    0 ≤ w →
+      ∀ (cs : List ℕ),
+        (∀ c ∈ cs, ∑ j, coordLog C.J ↑j ^ (c + 1) / (C.p j - 1) ≤ w) →
+          ∀ (x : ℝ), |nestedPrime C cs F x| ≤ w ^ cs.length * M
+nestedPrime_defect_le : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box) {F : ℝ → ℝ} {M w : ℝ},
+  (∀ (y : ℝ), |F y| ≤ M) →
+    0 ≤ w →
+      ∀ (cs : List ℕ),
+        (∀ c ∈ cs, ∑ j, coordLog C.J ↑j ^ (c + 1) / (C.p j - 1) ≤ w) →
+          ∀ (c : ℕ) (x : ℝ),
+            |∑ j,
+                  coordLog C.J ↑j ^ (c + 1) / (C.p j - 1) * (1 / (C.p j - 1)) *
+                    nestedPrime C cs F (x + coordLog C.J ↑j)| ≤
+              (∑ j, coordLog C.J ↑j ^ (c + 1) / (C.p j - 1) * (1 / (C.p j - 1))) * (w ^ cs.length * M)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_defect_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

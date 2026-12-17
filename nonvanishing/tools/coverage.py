@@ -659,3 +659,7 @@ check(rankprofile + "nested_prime_limit", [
     rankprofile + "prime_power_uniform", rankprofile + "prime_weight_bound",
     rankprofile + "nestedInt_smooth", rankprofile + "coordLog_le",
     rankprofile + "coordLog_nonneg"])
+check(rankprofile + "nestedPrime_abs_le", [
+    rankprofile + "coordLog_place_nonneg", rankprofile + "place_sub_pos"])
+check(rankprofile + "nestedPrime_defect_le", [
+    rankprofile + "nestedPrime_abs_le", rankprofile + "place_sub_pos"])
