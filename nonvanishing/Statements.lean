@@ -3812,6 +3812,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_abs_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_defect_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_tendsto
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_sum_unique
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_restrict
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_restrict
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

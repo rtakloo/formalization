@@ -1152,3 +1152,4 @@ QuadraticTwists.Exceptions.Products.list_card			Exceptions.Products Exceptions.P
 QuadraticTwists.Exceptions.product_range			
 QuadraticTwists.Exceptions.Products.covered			Exceptions.Products Exceptions.Products.product Exceptions.Products.q Exceptions.Zeros Exceptions.Zeros.cond
 QuadraticTwists.Exceptions.R_limit			Exceptions.R
+QuadraticTwists.Exceptions.radius_bounds			Exceptions.R Exceptions.radius

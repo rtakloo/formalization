@@ -94,13 +94,13 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 **The repeated places are negligible.** `nestedPrime_abs_le` bounds a nested prime sum by the product of its levels' total weights times a bound on the test, by induction on the list. `nestedPrime_defect_le` is the same bound with one extra factor 1/(p−1) at the outer level, so its prefactor is the sum of `share_pow_tendsto`, which tends to zero. Together these say that a tuple of places with a repeat contributes nothing in the limit: identifying two levels merges their weights into l_p^{c+c'+2}/(p−1)², and the rest of the nest is bounded.
 
-**What remains.** Only the assembly, which is now bookkeeping, but the bulk of the work left:
+**The multinomial expansion of a group.** `surjSum_multinomial` writes `surjSum(S,n)`, the sum over the tuples with support exactly S, as `multiTerm(S,n)`: the sum over the compositions of n into positive parts indexed by S, each weighted by its multinomial coefficient. The route avoids inverting anything over the subset lattice. Mathlib's multinomial theorem `Finset.sum_pow_eq_sum_piAntidiag` expands the power (Σ_{p ∈ S} l_p)^n over all compositions supported anywhere in S; splitting that by the exact support of the composition gives Σ_{R ⊆ S} multiTerm(R,n), while `subset_pow` gives Σ_{R ⊆ S} surjSum(R,n) for the same power. `subset_sum_unique` — two functions on subsets with equal sums over every powerset are equal, by strong induction on the subset — then identifies the terms. `multinomial_restrict` and `prod_restrict` say that neither the multinomial coefficient nor the monomial sees the places where the exponent vanishes, which is what makes the support splitting an identity.
 
-1. Bridge the subsets of `moment_grouped` to the ordered tuples of `nestedPrime`. A subset of size s corresponds to s! injective tuples, and injective tuples differ from all tuples by the repeats shown negligible above. `Finset.orderIsoOfFin` and `Fintype.card_perm` give the factorial, through the fibres of t ↦ image t.
-2. Expand `surjSum(S,n)` over the compositions of n into |S| positive parts, with multinomial coefficients, by classifying the surjections by their fibre sizes. That is what turns each group into a `nestedPrime`.
+**What remains.**
+
+1. The subset-to-tuple bridge: a subset of size s corresponds to s! injective tuples, through the fibres of t ↦ image t, with `Finset.orderEmbOfFin` and `Fintype.card_perm` giving the factorial; and injective tuples differ from all tuples by the repeats shown negligible above.
+2. Reindex the composition on S by one on `Fin s` along an enumeration, so that each group becomes a `nestedPrime` with list (c_r − 1) and the limit comes from `nested_prime_tendsto`.
 3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
 4. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
-
-Möbius inversion over the subset lattice is *not* the route for step 2: in `moment_grouped` the shift and the weight depend on S, while an inverted power would depend on R ⊆ S, so the term does not factor. `subset_pow` remains useful as the forward identity.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

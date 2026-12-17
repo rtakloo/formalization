@@ -30682,6 +30682,25 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_tendsto : ∀
                       QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime
                         (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a) cs F 0)
                     Filter.atTop (nhds (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a cs F 0))
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_sum_unique : ∀ {α : Type} [inst : Fintype α]
+  (A C : Finset α → ℝ), (∀ (S : Finset α), ∑ R ∈ S.powerset, A R = ∑ R ∈ S.powerset, C R) → ∀ (S : Finset α), A S = C S
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_restrict : ∀ {α : Type} {R S : Finset α},
+  R ⊆ S → ∀ (k : α → ℕ), (∀ j ∈ S, k j ≠ 0 → j ∈ R) → Nat.multinomial S k = Nat.multinomial R k
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {R S : Finset B.Place},
+  R ⊆ S →
+    ∀ (k : B.Place → ℕ),
+      (∀ j ∈ S, k j ≠ 0 → j ∈ R) →
+        ∏ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^ k j =
+          ∏ j ∈ R, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^ k j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_sum : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) (n : ℕ),
+  ∑ R ∈ S.powerset, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm B R n =
+    (∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ n
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) (n : ℕ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum B S n =
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm B S n
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

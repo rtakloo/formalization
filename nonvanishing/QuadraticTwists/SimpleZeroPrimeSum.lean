@@ -1744,4 +1744,109 @@ theorem nested_prime_tendsto (ha : 0 < a) (cs : List ℕ) (F : ℝ → ℝ) (hF 
   rw [Real.dist_eq]
   exact lt_of_le_of_lt (hk 0 ⟨le_rfl, le_rfl⟩) (half_lt_self hε)
 
+/-- Two functions on the subsets of a finite type that have equal sums
+over every powerset are equal.  This is the uniqueness that makes the
+multinomial expansion of `surjSum` available without inverting anything
+over the subset lattice. -/
+theorem subset_sum_unique {α : Type} [Fintype α] (A C : Finset α → ℝ)
+    (h : ∀ S : Finset α, ∑ R ∈ S.powerset, A R = ∑ R ∈ S.powerset, C R) :
+    ∀ S : Finset α, A S = C S := by
+  intro S
+  induction S using Finset.strongInduction with
+  | _ S ih =>
+    have hA := h S
+    rw [← Finset.add_sum_erase _ A (Finset.mem_powerset_self S),
+      ← Finset.add_sum_erase _ C (Finset.mem_powerset_self S)] at hA
+    have heq : ∑ R ∈ S.powerset.erase S, A R = ∑ R ∈ S.powerset.erase S, C R := by
+      refine sum_congr rfl fun R hR => ?_
+      exact ih R (Finset.ssubset_iff_subset_ne.mpr
+        ⟨Finset.mem_powerset.mp (Finset.mem_of_mem_erase hR), Finset.ne_of_mem_erase hR⟩)
+    linarith
+
+/-- A multinomial coefficient does not see the places where its exponent
+vanishes. -/
+theorem multinomial_restrict {α : Type} {R S : Finset α} (hRS : R ⊆ S)
+    (k : α → ℕ) (hk : ∀ j ∈ S, k j ≠ 0 → j ∈ R) :
+    Nat.multinomial S k = Nat.multinomial R k := by
+  have hfac : ∏ i ∈ R, Nat.factorial (k i) = ∏ i ∈ S, Nat.factorial (k i) := by
+    refine Finset.prod_subset hRS fun x hx hnx => ?_
+    have hz : k x = 0 := by
+      by_contra hc
+      exact hnx (hk x hx hc)
+    rw [hz, Nat.factorial_zero]
+  have hsum : ∑ i ∈ R, k i = ∑ i ∈ S, k i := by
+    refine Finset.sum_subset hRS fun x hx hnx => ?_
+    by_contra hc
+    exact hnx (hk x hx hc)
+  have h1 := Nat.multinomial_spec S k
+  have h2 := Nat.multinomial_spec R k
+  rw [← hfac, ← hsum, ← h2] at h1
+  exact Nat.eq_of_mul_eq_mul_left (Finset.prod_pos fun i _ => Nat.factorial_pos _) h1
+
+/-- Nor does the monomial. -/
+theorem prod_restrict {R S : Finset B.Place} (hRS : R ⊆ S) (k : B.Place → ℕ)
+    (hk : ∀ j ∈ S, k j ≠ 0 → j ∈ R) :
+    ∏ j ∈ S, coordLog B.J j.val ^ k j = ∏ j ∈ R, coordLog B.J j.val ^ k j := by
+  refine (Finset.prod_subset hRS fun x hx hnx => ?_).symm
+  have hz : k x = 0 := by
+    by_contra hc
+    exact hnx (hk x hx hc)
+  rw [hz, pow_zero]
+
+/-- The compositions of `n` into parts indexed by `S`, all of them
+positive, weighted by their multinomial coefficients.  This is what one
+group of `moment_grouped` contributes. -/
+def multiTerm (S : Finset B.Place) (n : ℕ) : ℝ :=
+  ∑ k ∈ (Finset.piAntidiag S n).filter (fun k => ∀ j ∈ S, k j ≠ 0),
+    (Nat.multinomial S k : ℝ) * ∏ j ∈ S, coordLog B.J j.val ^ k j
+
+/-- Summing `multiTerm` over the subsets of `S` gives back the power, by
+the multinomial theorem: a composition supported anywhere in `S` is a
+composition with positive parts on exactly one subset of `S`. -/
+theorem multiTerm_sum (S : Finset B.Place) (n : ℕ) :
+    ∑ R ∈ S.powerset, multiTerm B R n = (∑ j ∈ S, coordLog B.J j.val) ^ n := by
+  rw [Finset.sum_pow_eq_sum_piAntidiag S (fun j => coordLog B.J j.val) n,
+    ← Finset.sum_fiberwise_of_maps_to (s := Finset.piAntidiag S n) (t := S.powerset)
+      (g := fun k => S.filter (fun j => k j ≠ 0))
+      (fun k _ => Finset.mem_powerset.mpr (Finset.filter_subset _ _))]
+  refine sum_congr rfl fun R hR => ?_
+  have hRS : R ⊆ S := Finset.mem_powerset.mp hR
+  have hset : (Finset.piAntidiag S n).filter (fun k => S.filter (fun j => k j ≠ 0) = R)
+      = (Finset.piAntidiag R n).filter (fun k => ∀ j ∈ R, k j ≠ 0) := by
+    ext k
+    simp only [Finset.mem_filter, Finset.mem_piAntidiag]
+    constructor
+    · rintro ⟨⟨hsum, hsupp⟩, hfil⟩
+      have hk : ∀ j, k j ≠ 0 → j ∈ R := by
+        intro j hj
+        rw [← hfil]
+        exact Finset.mem_filter.mpr ⟨hsupp j hj, hj⟩
+      refine ⟨⟨(Finset.sum_subset hRS fun x _ hnx => ?_).trans hsum, hk⟩, ?_⟩
+      · by_contra hc
+        exact hnx (hk x hc)
+      · intro j hjR
+        rw [← hfil] at hjR
+        exact (Finset.mem_filter.mp hjR).2
+    · rintro ⟨⟨hsum, hsupp⟩, hpos⟩
+      refine ⟨⟨(Finset.sum_subset hRS fun x _ hnx => ?_).symm.trans hsum,
+        fun j hj => hRS (hsupp j hj)⟩, ?_⟩
+      · by_contra hc
+        exact hnx (hsupp x hc)
+      · ext j
+        simp only [Finset.mem_filter]
+        exact ⟨fun hj => hsupp j hj.2, fun hj => ⟨hRS hj, hpos j hj⟩⟩
+  rw [multiTerm, hset]
+  refine sum_congr rfl fun k hk => ?_
+  have hsupp := (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hk).1).2
+  rw [multinomial_restrict hRS k (fun j _ hj => hsupp j hj),
+    prod_restrict B hRS k (fun j _ hj => hsupp j hj)]
+
+/-- The multinomial expansion of a group of `moment_grouped`: the sum over
+the tuples with support exactly `S` is the sum over the compositions of
+`n` into positive parts indexed by `S`. -/
+theorem surjSum_multinomial (S : Finset B.Place) (n : ℕ) :
+    surjSum B S n = multiTerm B S n :=
+  subset_sum_unique (fun R => surjSum B R n) (fun R => multiTerm B R n)
+    (fun T => ((subset_pow B T n).symm).trans (multiTerm_sum B T n).symm) S
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

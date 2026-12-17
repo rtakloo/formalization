@@ -664,3 +664,8 @@ check(rankprofile + "nestedPrime_abs_le", [
 check(rankprofile + "nestedPrime_defect_le", [
     rankprofile + "nestedPrime_abs_le", rankprofile + "place_sub_pos"])
 check(rankprofile + "nested_prime_tendsto", [rankprofile + "nested_prime_limit"])
+check(rankprofile + "multiTerm_sum", [
+    rankprofile + "multinomial_restrict", rankprofile + "prod_restrict"])
+check(rankprofile + "surjSum_multinomial", [
+    rankprofile + "subset_sum_unique", rankprofile + "subset_pow",
+    rankprofile + "multiTerm_sum"])

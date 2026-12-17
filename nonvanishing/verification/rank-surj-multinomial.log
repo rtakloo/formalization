@@ -1,0 +1,17 @@
+@subset_sum_unique : ∀ {α : Type} [inst : Fintype α] (A C : Finset α → ℝ),
+  (∀ (S : Finset α), ∑ R ∈ S.powerset, A R = ∑ R ∈ S.powerset, C R) → ∀ (S : Finset α), A S = C S
+@multinomial_restrict : ∀ {α : Type} {R S : Finset α},
+  R ⊆ S → ∀ (k : α → ℕ), (∀ j ∈ S, k j ≠ 0 → j ∈ R) → Nat.multinomial S k = Nat.multinomial R k
+multiTerm_sum : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place) (n : ℕ),
+  ∑ R ∈ S.powerset, multiTerm B R n = (∑ j ∈ S, coordLog B.J ↑j) ^ n
+surjSum_multinomial : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place) (n : ℕ),
+  surjSum B S n = multiTerm B S n
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_sum_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
