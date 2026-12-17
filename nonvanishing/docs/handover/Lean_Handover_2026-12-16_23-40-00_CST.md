@@ -134,3 +134,61 @@ Unchanged: `tools/index.py`, `PATH="$HOME/.elan/bin:$PATH" bash check.sh
 `tools/index.py --check`, a dated `verification/*.lean` with its log,
 `SHA256SUMS` regenerated from `git ls-files` excluding itself, and
 `shasum -a 256 -c SHA256SUMS`.
+
+## Addendum, 17 December 2026, 00:55 CST: the local factorization
+
+`moment_tuples` is now proved, and the next step is mechanical rather
+than exploratory. For a **fixed** tuple `t : Fin n → places`, let
+`c_j = #{i : t i = j}`. Then
+
+    ∏_i (if m (t i) then l_{t i} else 0) = ∏_j f_j (m j)
+
+with `f_j true = l_j^{c_j}` and `f_j false = (if c_j = 0 then 1 else 0)`
+— the tuple factor is local in the places, which is what makes the whole
+sum factorize [certain].
+
+`firstWeight B w m = Squarefree.coeff B.p (profileOf B w) m ·
+alpha(ix m)² / (c·T)` and `coeff = applyTo (fun i => inv (p i))`, where
+`applyTo A w m = Σ_d tensor A m d · w d` and
+`tensor A m d = ∏ i, A i (m i) (d i)`. So
+
+    Σ_m firstWeight(m) · ∏_j f_j (m j)
+      = (1/(c·T)) · Σ_d profileOf(d) · [Σ_m tensor (inv ∘ p) m d · G m]
+
+with `G m = alpha(ix m)² ∏_j f_j (m j)`, and the inner bracket is
+`applyTo (fun i => transpose (inv (p i))) G d`, because
+`tensor (transpose ∘ A) d m = tensor A m d` [certain]. `Squarefree.separable`
+then turns it into `∏_i Σ_{b : Bool} inv (p i) b (d i) · (local factor at i)`.
+
+Two inputs make `G` multiplicative:
+
+- `alpha (ix B m)² = ∏ j, if m j then 1/B.p j else 1`. This should fall
+  out of `single_product B 0 m univ` together with `z_zero`, since
+  `partialNum B m univ = ix B m` [likely — check the last equality].
+- the tuple factor above.
+
+The local sums are then immediate from the table of `Squarefree.inv`
+(`inv false false = 1`, `inv false true = 2/(p-1)`, `inv true false = 0`,
+`inv true true = -p/(p-1)`):
+
+- `c_j = 0`: the sum is the one `single_mass` already uses, and
+  contributes `Squarefree.mass (p_j) (d_j)`;
+- `c_j ≥ 1`: only `b = true` survives, and the factor is
+  `-[d_j] · l_j^{c_j} / (p_j - 1)`, the `-1/(p-1)` already visible in
+  `single_first`.
+
+So, for each tuple t with support S,
+
+    Σ_m firstWeight(m) ∏_i [t i | m] l_{t i}
+      = (-1)^{|S|} (∏_{j ∈ S} l_j^{c_j}/(p_j-1))
+        · (Σ_{d ⊇ S} weight(d ∖ S) profileOf(d)) / (c·T)
+
+[likely]. With `moment_tuples` that is the exact n-th coefficient. The
+n = 1 case is `single_first`, which can serve as the sanity check.
+
+What then remains for the limit is the weak convergence of the prime
+measures `l_p^m/(p-1)` to `t^(m-1) dt` on `[0,a]`; `share_tendsto` only
+bounds them, and `Atoms.Regular` is stated for the m = 1 case
+(`primeAtoms`). The natural move is a `primeAtoms` variant of weight
+`l_p^m/(p-1)` with its own `Regular` proof, after which the n ≥ 2
+vanishing is the combinatorial identity recorded above.
