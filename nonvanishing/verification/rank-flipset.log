@@ -1,0 +1,49 @@
+sum_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place)
+  (F : QuadraticTwists.Squarefree.Divisor B.Place → ℝ),
+  (∑ d, if ∀ j ∈ S, d j = true then F d else 0) = ∑ c, if ∀ j ∈ S, ¬c j = true then F (flipSet B S c) else 0
+prod_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place) (h : B.Place → Bool → ℝ),
+  (∀ (i : B.Place), h i false = 1) →
+    ∀ {c : QuadraticTwists.Squarefree.Divisor B.Place},
+      (∀ j ∈ S, c j = false) → ∏ i, h i (flipSet B S c i) = (∏ j ∈ S, h j true) * ∏ i, h i (c i)
+index_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place)
+  {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ S, c j = false) →
+    QuadraticTwists.Squarefree.index B.p (flipSet B S c) = (∏ j ∈ S, B.p j) * QuadraticTwists.Squarefree.index B.p c
+weight_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place)
+  {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ S, c j = false) →
+    QuadraticTwists.Squarefree.weight B.p (flipSet B S c) =
+      (∏ j ∈ S, 1 / (B.p j - 1)) * QuadraticTwists.Squarefree.weight B.p c
+log_index_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place)
+  {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ S, c j = false) →
+    ∑ j ∈ S, coordLog B.J ↑j + Real.log (QuadraticTwists.Squarefree.index B.p c) / T B.J =
+      Real.log (QuadraticTwists.Squarefree.index B.p (flipSet B S c)) / T B.J
+cut_flipSet_profile : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {a : ℝ} {g : ℝ → ℝ},
+  QuadraticTwists.Rank.Test a g →
+    Real.log B.X = a * T B.J →
+      0 < B.X →
+        ∀ (S : Finset B.Place) {c : QuadraticTwists.Squarefree.Divisor B.Place},
+          (∀ j ∈ S, c j = false) →
+            QuadraticTwists.Squarefree.cut B.p B.X (flipSet B S c) *
+                g (∑ j ∈ S, coordLog B.J ↑j + Real.log (QuadraticTwists.Squarefree.index B.p c) / T B.J) =
+              QuadraticTwists.Squarefree.cut B.p B.X c *
+                g (∑ j ∈ S, coordLog B.J ↑j + Real.log (QuadraticTwists.Squarefree.index B.p c) / T B.J)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.weight_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

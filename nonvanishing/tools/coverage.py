@@ -608,3 +608,8 @@ check(rankprofile + "moment_exact", [
     rankprofile + "localFactor_in", rankprofile + "alpha_sq"])
 check(rankprofile + "prime_power_limit", [
     rankprofile + "prime_regular", rankprofile + "Atoms.Regular.fixed"])
+check(rankprofile + "sum_flipSet", [rankprofile + "flipSet_involutive", rankprofile + "flipSet_mem"])
+check(rankprofile + "prod_flipSet", [rankprofile + "flipSet_mem", rankprofile + "flipSet_not_mem"])
+check(rankprofile + "cut_flipSet_profile", [
+    rankprofile + "log_index_flipSet", rankprofile + "index_flipSet",
+    rankprofile + "one_le_prod_places", rankprofile + "index_pos", rankprofile + "place_pos"])

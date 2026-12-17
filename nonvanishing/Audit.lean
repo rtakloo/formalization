@@ -3765,6 +3765,16 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_prod
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_exact
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_limit
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_mem
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_not_mem
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_involutive
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.weight_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_le_prod_places
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

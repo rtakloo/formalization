@@ -832,4 +832,102 @@ theorem prime_power_limit (ha : 0 < a) {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
   rw [pow_succ]
   ring
 
+/-- Insert or delete a whole set of primes from a squarefree index. -/
+def flipSet (S : Finset B.Place) (d : Divisor B.Place) : Divisor B.Place :=
+  fun i => if i ∈ S then !d i else d i
+
+theorem flipSet_mem {S : Finset B.Place} {i : B.Place} (h : i ∈ S) (d : Divisor B.Place) :
+    flipSet B S d i = !d i := by rw [flipSet, if_pos h]
+
+theorem flipSet_not_mem {S : Finset B.Place} {i : B.Place} (h : i ∉ S) (d : Divisor B.Place) :
+    flipSet B S d i = d i := by rw [flipSet, if_neg h]
+
+theorem flipSet_involutive (S : Finset B.Place) : Function.Involutive (flipSet B S) := by
+  intro d
+  funext i
+  by_cases h : i ∈ S
+  · rw [flipSet_mem B h, flipSet_mem B h, Bool.not_not]
+  · rw [flipSet_not_mem B h, flipSet_not_mem B h]
+
+/-- Reindexing the divisors containing a set of primes by those avoiding
+it. -/
+theorem sum_flipSet (S : Finset B.Place) (F : Divisor B.Place → ℝ) :
+    (∑ d : Divisor B.Place, if ∀ j ∈ S, d j then F d else 0) =
+      ∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then F (flipSet B S c) else 0 := by
+  refine (Fintype.sum_bijective (flipSet B S) (flipSet_involutive B S).bijective
+    (fun c => if ∀ j ∈ S, ¬ c j then F (flipSet B S c) else 0)
+    (fun d => if ∀ j ∈ S, d j then F d else 0) fun c => ?_).symm
+  have hiff : (∀ j ∈ S, ¬ c j) ↔ (∀ j ∈ S, flipSet B S c j) := by
+    constructor
+    · intro h j hj
+      rw [flipSet_mem B hj]
+      simpa using h j hj
+    · intro h j hj hcj
+      have h2 := h j hj
+      rw [flipSet_mem B hj, hcj] at h2
+      simp at h2
+  exact if_congr hiff rfl rfl
+
+/-- A local product after inserting a set of primes. -/
+theorem prod_flipSet (S : Finset B.Place) (h : B.Place → Bool → ℝ) (h1 : ∀ i, h i false = 1)
+    {c : Divisor B.Place} (hc : ∀ j ∈ S, c j = false) :
+    (∏ i, h i (flipSet B S c i)) = (∏ j ∈ S, h j true) * ∏ i, h i (c i) := by
+  rw [← Finset.prod_mul_prod_compl S (fun i => h i (flipSet B S c i)),
+    ← Finset.prod_mul_prod_compl S (fun i => h i (c i))]
+  have hS : (∏ i ∈ S, h i (flipSet B S c i)) = ∏ j ∈ S, h j true :=
+    prod_congr rfl fun i hi => by rw [flipSet_mem B hi, hc i hi, Bool.not_false]
+  have hS' : (∏ i ∈ S, h i (c i)) = 1 :=
+    (prod_congr rfl fun i hi => by rw [hc i hi, h1 i]).trans (prod_const_one)
+  have hC : (∏ i ∈ Sᶜ, h i (flipSet B S c i)) = ∏ i ∈ Sᶜ, h i (c i) :=
+    prod_congr rfl fun i hi => by rw [flipSet_not_mem B (mem_compl.mp hi)]
+  rw [hS, hS', hC, one_mul]
+
+theorem index_flipSet (S : Finset B.Place) {c : Divisor B.Place} (hc : ∀ j ∈ S, c j = false) :
+    index B.p (flipSet B S c) = (∏ j ∈ S, B.p j) * index B.p c :=
+  prod_flipSet B S (fun i b => if b then B.p i else 1) (fun _ => rfl) hc
+
+theorem weight_flipSet (S : Finset B.Place) {c : Divisor B.Place} (hc : ∀ j ∈ S, c j = false) :
+    Squarefree.weight B.p (flipSet B S c)
+      = (∏ j ∈ S, 1/(B.p j - 1)) * Squarefree.weight B.p c :=
+  prod_flipSet B S (fun i b => Squarefree.mass (B.p i) b) (fun _ => rfl) hc
+
+theorem one_le_prod_places (S : Finset B.Place) : (1:ℝ) ≤ ∏ j ∈ S, B.p j :=
+  Finset.prod_induction _ (fun x => 1 ≤ x) (fun x y hx hy => by nlinarith) le_rfl
+    (fun j _ => by linarith [place_two B j])
+
+theorem log_index_flipSet (S : Finset B.Place) {c : Divisor B.Place}
+    (hc : ∀ j ∈ S, c j = false) :
+    (∑ j ∈ S, coordLog B.J j.val) + log (index B.p c) / T B.J
+      = log (index B.p (flipSet B S c)) / T B.J := by
+  have hprod : (0:ℝ) < ∏ j ∈ S, B.p j := lt_of_lt_of_le zero_lt_one (one_le_prod_places B S)
+  rw [index_flipSet B S hc, Real.log_mul hprod.ne' (index_pos B c).ne', add_div]
+  congr 1
+  rw [Real.log_prod _ _ (fun j _ => (place_pos B j).ne'), Finset.sum_div]
+  rfl
+
+/-- The cutoff discrepancy of a multi-prime insertion is invisible to the
+test: where the cutoff changes, the shifted argument exceeds `a`. -/
+theorem cut_flipSet_profile {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g)
+    (hX : log B.X = a * T B.J) (hX0 : 0 < B.X) (S : Finset B.Place)
+    {c : Divisor B.Place} (hc : ∀ j ∈ S, c j = false) :
+    Squarefree.cut B.p B.X (flipSet B S c) *
+        g ((∑ j ∈ S, coordLog B.J j.val) + log (index B.p c) / T B.J)
+      = Squarefree.cut B.p B.X c *
+        g ((∑ j ∈ S, coordLog B.J j.val) + log (index B.p c) / T B.J) := by
+  obtain ⟨hsm, c0, hc0, hz⟩ := hg
+  have hT := T_positive B.J
+  by_cases hle : index B.p (flipSet B S c) ≤ B.X
+  · have hc' : index B.p c ≤ B.X := by
+      refine le_trans ?_ hle
+      rw [index_flipSet B S hc]
+      nlinarith [one_le_prod_places B S, index_pos B c]
+    simp only [Squarefree.cut, if_pos hle, if_pos hc']
+  · have hgt : a < log (index B.p (flipSet B S c)) / T B.J := by
+      rw [lt_div_iff₀ hT, ← hX]
+      exact Real.log_lt_log hX0 (not_le.mp hle)
+    have hzero : g ((∑ j ∈ S, coordLog B.J j.val) + log (index B.p c) / T B.J) = 0 := by
+      rw [log_index_flipSet B S hc]
+      exact hz _ (le_of_lt (lt_trans hc0 hgt))
+    rw [hzero, mul_zero, mul_zero]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

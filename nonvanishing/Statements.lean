@@ -3765,6 +3765,16 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_prod
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_exact
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_limit
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_mem
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_not_mem
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_involutive
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.weight_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_le_prod_places
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

@@ -30236,6 +30236,67 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_power_limit : ∀ (J 
                               ((QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a).p j - 1) *
                             f (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog (J k) ↑j))
                       Filter.atTop (nhds (∫ (t : ℝ) in 0 ..a, t ^ m * f t))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_mem : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {S : Finset B.Place} {i : B.Place},
+  i ∈ S →
+    ∀ (d : QuadraticTwists.Squarefree.Divisor B.Place),
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S d i = !d i
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_not_mem : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {S : Finset B.Place} {i : B.Place},
+  i ∉ S →
+    ∀ (d : QuadraticTwists.Squarefree.Divisor B.Place),
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S d i = d i
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet_involutive : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place), Function.Involutive (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) (F : QuadraticTwists.Squarefree.Divisor B.Place → ℝ),
+  (∑ d, if ∀ j ∈ S, d j = true then F d else 0) =
+    ∑ c, if ∀ j ∈ S, ¬c j = true then F (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S c) else 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) (h : B.Place → Bool → ℝ),
+  (∀ (i : B.Place), h i false = 1) →
+    ∀ {c : QuadraticTwists.Squarefree.Divisor B.Place},
+      (∀ j ∈ S, c j = false) →
+        ∏ i, h i (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S c i) =
+          (∏ j ∈ S, h j true) * ∏ i, h i (c i)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ S, c j = false) →
+    QuadraticTwists.Squarefree.index B.p (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S c) =
+      (∏ j ∈ S, B.p j) * QuadraticTwists.Squarefree.index B.p c
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.weight_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ S, c j = false) →
+    QuadraticTwists.Squarefree.weight B.p (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S c) =
+      (∏ j ∈ S, 1 / (B.p j - 1)) * QuadraticTwists.Squarefree.weight B.p c
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.one_le_prod_places : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place), 1 ≤ ∏ j ∈ S, B.p j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.log_index_flipSet : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (S : Finset B.Place) {c : QuadraticTwists.Squarefree.Divisor B.Place},
+  (∀ j ∈ S, c j = false) →
+    ∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
+        Real.log (QuadraticTwists.Squarefree.index B.p c) / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J =
+      Real.log
+          (QuadraticTwists.Squarefree.index B.p (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S c)) /
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {a : ℝ} {g : ℝ → ℝ},
+  QuadraticTwists.Rank.Test a g →
+    Real.log B.X = a * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J →
+      0 < B.X →
+        ∀ (S : Finset B.Place) {c : QuadraticTwists.Squarefree.Divisor B.Place},
+          (∀ j ∈ S, c j = false) →
+            QuadraticTwists.Squarefree.cut B.p B.X
+                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flipSet B S c) *
+                g
+                  (∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
+                    Real.log (QuadraticTwists.Squarefree.index B.p c) /
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J) =
+              QuadraticTwists.Squarefree.cut B.p B.X c *
+                g
+                  (∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
+                    Real.log (QuadraticTwists.Squarefree.index B.p c) /
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T B.J)
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
