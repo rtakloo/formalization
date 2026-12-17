@@ -1,0 +1,30 @@
+alpha_sq : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (m : QuadraticTwists.Squarefree.Divisor B.Place),
+  QuadraticTwists.Arithmetic.Sieve.alpha B.J.D (QuadraticTwists.Arithmetic.HarmonicBox.ix B m) ^ 2 =
+    ∏ j, if m j = true then 1 / B.p j else 1
+tuple_local : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place)
+  (m : QuadraticTwists.Squarefree.Divisor B.Place),
+  (∏ i, if m (t i) = true then coordLog B.J ↑(t i) else 0) =
+    ∏ j, if m j = true then coordLog B.J ↑j ^ mult B t j else if mult B t j = 0 then 1 else 0
+moment_separable : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (w : ℝ → ℝ) {n : ℕ} (t : Fin n → B.Place),
+  (∑ m, firstWeight B w m * ∏ i, if m (t i) = true then coordLog B.J ↑(t i) else 0) =
+    (∑ d, QuadraticTwists.Typical.profileOf B w d * ∏ j, localFactor B t j (d j)) / (B.c * T B.J)
+localFactor_out : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place) (j : B.Place),
+  mult B t j = 0 → ∀ (b : Bool), localFactor B t j b = QuadraticTwists.Squarefree.mass (B.p j) b
+localFactor_in : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place) (j : B.Place),
+  mult B t j ≠ 0 →
+    ∀ (b : Bool), localFactor B t j b = if b = true then -(coordLog B.J ↑j ^ mult B t j / (B.p j - 1)) else 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.alpha_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_out' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_in' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

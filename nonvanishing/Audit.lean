@@ -3753,6 +3753,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pow_tuples
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_ix
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.alpha_sq
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_local
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tensorG
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.applyTo_transpose
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_separable
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne'
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_out
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_in
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

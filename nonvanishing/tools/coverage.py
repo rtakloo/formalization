@@ -596,3 +596,9 @@ check(rankprofile + "first_coefficient_one", [
     rankprofile + "corr_le_half", rankprofile + "common_regular", rankprofile + "prime_regular"])
 check(rankprofile + "moment_tuples", [
     rankprofile + "coordLog_ix", rankprofile + "sum_pow_tuples", rankprofile + "place_pos"])
+check(rankprofile + "moment_separable", [
+    rankprofile + "alpha_sq", rankprofile + "tuple_local", rankprofile + "tensorG",
+    rankprofile + "applyTo_transpose", "Arithmetic.Sieve.SharpDiagonal.num_univ",
+    "Squarefree.separable"])
+check(rankprofile + "localFactor_out", [rankprofile + "place_pos"])
+check(rankprofile + "localFactor_in", [rankprofile + "place_sub_ne"])

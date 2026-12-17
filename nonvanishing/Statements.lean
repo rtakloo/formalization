@@ -3753,6 +3753,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pow_tuples
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_ix
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.alpha_sq
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_local
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tensorG
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.applyTo_transpose
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_separable
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne'
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_out
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_in
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

@@ -3752,6 +3752,15 @@ QuadraticTwists/SimpleZeroPrimeSum.lean	608	QuadraticTwists.Arithmetic.Joint.Log
 QuadraticTwists/SimpleZeroPrimeSum.lean	618	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pow_tuples
 QuadraticTwists/SimpleZeroPrimeSum.lean	624	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog_ix
 QuadraticTwists/SimpleZeroPrimeSum.lean	641	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples
+QuadraticTwists/SimpleZeroPrimeSum.lean	650	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.alpha_sq
+QuadraticTwists/SimpleZeroPrimeSum.lean	661	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_local
+QuadraticTwists/SimpleZeroPrimeSum.lean	687	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tensorG
+QuadraticTwists/SimpleZeroPrimeSum.lean	693	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.applyTo_transpose
+QuadraticTwists/SimpleZeroPrimeSum.lean	699	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_separable
+QuadraticTwists/SimpleZeroPrimeSum.lean	739	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne
+QuadraticTwists/SimpleZeroPrimeSum.lean	745	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sub_ne'
+QuadraticTwists/SimpleZeroPrimeSum.lean	752	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_out
+QuadraticTwists/SimpleZeroPrimeSum.lean	763	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.localFactor_in
 QuadraticTwists/SimpleZeroProfile.lean	26	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 QuadraticTwists/SimpleZeroProfile.lean	30	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 QuadraticTwists/SimpleZeroProfile.lean	68	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

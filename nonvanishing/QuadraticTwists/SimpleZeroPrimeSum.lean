@@ -645,4 +645,132 @@ theorem moment_tuples (w : ℝ → ℝ) (n : ℕ) :
   refine sum_congr rfl fun d _ => ?_
   rw [coordLog_ix, sum_pow_tuples, Finset.mul_sum]
 
+/-- The square of the character factor at a squarefree index is itself a
+local product. -/
+theorem alpha_sq (m : Divisor B.Place) :
+    alpha B.J.D (ix B m)^2 = ∏ j : B.Place, if m j then 1/B.p j else 1 := by
+  have h := single_product B 0 m univ
+  simp only [SharpDiagonal.num_univ, z_zero, mul_one] at h
+  exact h
+
+/-- How often a place occurs in a tuple. -/
+def mult {n : ℕ} (t : Fin n → B.Place) (j : B.Place) : ℕ :=
+  (univ.filter (fun i => t i = j)).card
+
+/-- The tuple factor of `moment_tuples` is local in the places. -/
+theorem tuple_local {n : ℕ} (t : Fin n → B.Place) (m : Divisor B.Place) :
+    (∏ i, if m (t i) then coordLog B.J (t i).val else 0) =
+      ∏ j : B.Place, (if m j then coordLog B.J j.val ^ mult B t j
+        else if mult B t j = 0 then 1 else 0) := by
+  rw [← Finset.prod_fiberwise_of_maps_to (g := t) (fun i _ => mem_univ (t i))]
+  refine prod_congr rfl fun j _ => ?_
+  rw [Finset.prod_congr rfl (fun i hi => by rw [(mem_filter.mp hi).2] :
+    ∀ i ∈ univ.filter (fun i => t i = j),
+      (if m (t i) then coordLog B.J (t i).val else 0)
+        = (if m j then coordLog B.J j.val else 0)),
+    Finset.prod_const, ← mult]
+  cases hm : m j
+  · by_cases hc : mult B t j = 0
+    · simp [hm, hc]
+    · simp [hm, hc, zero_pow hc]
+  · simp [hm]
+
+/-- The local factor the tuple contributes at one place. -/
+def tupleF {n : ℕ} (t : Fin n → B.Place) (j : B.Place) (b : Bool) : ℝ :=
+  (if b then 1/B.p j else 1) *
+    (if b then coordLog B.J j.val ^ mult B t j else if mult B t j = 0 then 1 else 0)
+
+/-- The two term local sum left after `Squarefree.separable`. -/
+def localFactor {n : ℕ} (t : Fin n → B.Place) (j : B.Place) (b : Bool) : ℝ :=
+  ∑ a : Bool, Squarefree.inv (B.p j) a b * tupleF B t j a
+
+theorem tensorG {n : ℕ} (t : Fin n → B.Place) (m : Divisor B.Place) :
+    alpha B.J.D (ix B m)^2 * ∏ i, (if m (t i) then coordLog B.J (t i).val else 0)
+      = ∏ j : B.Place, tupleF B t j (m j) := by
+  rw [alpha_sq, tuple_local, ← Finset.prod_mul_distrib]
+  rfl
+
+theorem applyTo_transpose (A : B.Place → Squarefree.Block) (G : Divisor B.Place → ℝ)
+    (d : Divisor B.Place) :
+    (∑ m : Divisor B.Place, Squarefree.tensor A m d * G m)
+      = Squarefree.applyTo (fun i => Squarefree.transpose (A i)) G d := rfl
+
+/-- The tuple sum of `moment_tuples` factorizes over the places. -/
+theorem moment_separable (w : ℝ → ℝ) {n : ℕ} (t : Fin n → B.Place) :
+    (∑ m : Divisor B.Place, firstWeight B w m *
+        ∏ i, (if m (t i) then coordLog B.J (t i).val else 0)) =
+      (∑ d : Divisor B.Place, profileOf B w d *
+        ∏ j : B.Place, localFactor B t j (d j)) / (B.c * T B.J) := by
+  have key : ∀ m : Divisor B.Place, firstWeight B w m *
+      (∏ i, if m (t i) then coordLog B.J (t i).val else 0)
+      = (Squarefree.coeff B.p (profileOf B w) m * ∏ j : B.Place, tupleF B t j (m j))
+        / (B.c * T B.J) := by
+    intro m
+    rw [firstWeight, ← tensorG B t m]
+    show _ = _ / (factor B.J B.P * T B.J)
+    ring
+  have step : ∀ d : Divisor B.Place,
+      (∑ m : Divisor B.Place, Squarefree.tensor (fun i => Squarefree.inv (B.p i)) m d *
+        ∏ j : B.Place, tupleF B t j (m j))
+      = ∏ j : B.Place, localFactor B t j (d j) := by
+    intro d
+    rw [applyTo_transpose, Squarefree.separable]
+    rfl
+  rw [sum_congr rfl fun m _ => key m, ← Finset.sum_div]
+  congr 1
+  calc (∑ m : Divisor B.Place, Squarefree.coeff B.p (profileOf B w) m *
+        ∏ j : B.Place, tupleF B t j (m j))
+      = ∑ m : Divisor B.Place, ∑ d : Divisor B.Place,
+          Squarefree.tensor (fun i => Squarefree.inv (B.p i)) m d * profileOf B w d *
+            ∏ j : B.Place, tupleF B t j (m j) := by
+        refine sum_congr rfl fun m _ => ?_
+        show Squarefree.applyTo (fun i => Squarefree.inv (B.p i)) (profileOf B w) m * _ = _
+        rw [Squarefree.applyTo, Finset.sum_mul]
+    _ = ∑ d : Divisor B.Place, profileOf B w d *
+          ∑ m : Divisor B.Place, Squarefree.tensor (fun i => Squarefree.inv (B.p i)) m d *
+            ∏ j : B.Place, tupleF B t j (m j) := by
+        rw [Finset.sum_comm]
+        refine sum_congr rfl fun d _ => ?_
+        rw [Finset.mul_sum]
+        exact sum_congr rfl fun m _ => by ring
+    _ = ∑ d : Divisor B.Place, profileOf B w d * ∏ j : B.Place, localFactor B t j (d j) :=
+        sum_congr rfl fun d _ => by rw [step d]
+
+theorem place_sub_ne (j : B.Place) : B.p j - 1 ≠ 0 := by
+  have := B.prime_gt j
+  intro h
+  rw [sub_eq_zero] at h
+  linarith
+
+theorem place_sub_ne' (j : B.Place) : -1 + B.p j ≠ 0 := by
+  have := B.prime_gt j
+  intro h
+  linarith
+
+/-- At a place outside the tuple's support the local factor is the
+ordinary squarefree mass. -/
+theorem localFactor_out {n : ℕ} (t : Fin n → B.Place) (j : B.Place) (hc : mult B t j = 0)
+    (b : Bool) : localFactor B t j b = Squarefree.mass (B.p j) b := by
+  have hp : B.p j ≠ 0 := (place_pos B j).ne'
+  have hpp : B.p j * (B.p j)⁻¹ = 1 := mul_inv_cancel₀ hp
+  cases b <;>
+    simp only [localFactor, tupleF, hc, Squarefree.inv, Squarefree.mass, Fintype.sum_bool,
+      Bool.false_eq_true, reduceIte, pow_zero, mul_one, zero_mul, one_mul, add_zero, zero_add]
+  linear_combination (-(B.p j - 1)⁻¹) * hpp
+
+/-- At a place inside the tuple's support the local factor carries the
+sign of the manuscript's `-1/(p-1)`. -/
+theorem localFactor_in {n : ℕ} (t : Fin n → B.Place) (j : B.Place) (hc : mult B t j ≠ 0)
+    (b : Bool) :
+    localFactor B t j b =
+      if b then -(coordLog B.J j.val ^ mult B t j / (B.p j - 1)) else 0 := by
+  have hp : B.p j ≠ 0 := (place_pos B j).ne'
+  have hp1 : B.p j - 1 ≠ 0 := place_sub_ne B j
+  have hp2 : -1 + B.p j ≠ 0 := place_sub_ne' B j
+  cases b <;>
+    simp only [localFactor, tupleF, hc, Squarefree.inv, Fintype.sum_bool, if_true, if_false,
+      if_neg hc]
+  all_goals field_simp
+  all_goals ring
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
