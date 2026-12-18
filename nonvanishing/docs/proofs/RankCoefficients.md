@@ -102,11 +102,14 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 **The nested sum as a tuple sum.** `nestedPrime_tuple` writes a nested prime sum, indexed by the composition `c : Fin s → ℕ` through `List.ofFn c`, as one sum over the tuples `t : Fin s → Place` of the product of the levels' weights against `F` at the accumulated shift. The induction peels the head with `List.ofFn_succ` on one side and the `consEquiv` of this file on the other; `Fin.prod_univ_succ` and `Fin.sum_univ_succ` then match the two. This is the form in which the injective tuples left by the assembly can be compared with the nested sum, whose limit `nested_prime_tendsto` gives.
 
+**The constrained product-sum.** `tuple_prod_sum` is the plain identity: a sum over tuples of a product over the coordinates is the product of the coordinates' own sums. `sum_tuple_remove` splits a tuple at one coordinate, through the `removeEquiv` built here from `Fin.insertNth` and `Fin.removeNth`, and `pinned_prod_sum` is the identity with one coordinate pinned: the pinned level contributes its own weight, the others their sums. `pair_prod_bound` is the piece the negligibility of repeats needs: with two coordinates forced to agree, the sum is at most (Σ_j w_r' j · w_r j) · W^s, where W bounds every level's total. The trick that gets it from one pinning rather than two is to absorb the second constraint into the weights: for a fixed value j at the repeated place, replacing the weight at r by its restriction to j turns the indicator into a product, after which `pinned_prod_sum` applies at r' and `Fin.exists_succAbove_eq` locates the surviving r-level in the remaining product.
+
+For our prime weights the factor Σ_j w_r' j · w_r j carries the double 1/(p−1), so `share_pow_tendsto` sends it to zero while `nestedPrime_abs_le` keeps the rest bounded.
+
 **What remains.**
 
-1. The non-injective tuples are negligible. A tuple with t r = t r' for some r < r' contributes a sum that factorises: the levels away from r and r' give their total weights, and the two merged levels give Σ_p l_p^{c_r + c_r' + 2}/(p−1)², which `share_pow_tendsto` sends to zero. The bound on the factors is `nestedPrime_abs_le`. In tuple form this needs the factorisation of a constrained product-sum over `Fin s`, which is the piece not yet written.
-2. Put the chain together: `moment_grouped`, `surjSum_multinomial`, `sum_injective_image` over each size, `multiTerm_reindex` on each injective tuple, then `nestedPrime_tuple` and `nested_prime_tendsto` with the non-injective tuples discarded by step 1.
-3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
-4. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
+1. Assemble: `moment_grouped`, then `surjSum_multinomial`, then `sum_injective_image` over each size, then `multiTerm_reindex` on each injective tuple, then `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `pair_prod_bound`.
+2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
+3. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

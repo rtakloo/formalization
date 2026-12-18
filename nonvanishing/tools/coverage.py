@@ -676,3 +676,7 @@ check(rankprofile + "multiTerm_reindex", [
     rankprofile + "multinomial_reindex"])
 check(rankprofile + "sum_tuple_succ", [])
 check(rankprofile + "nestedPrime_tuple", [rankprofile + "sum_tuple_succ"])
+check(rankprofile + "tuple_prod_sum", [])
+check(rankprofile + "pinned_prod_sum", [
+    rankprofile + "sum_tuple_remove", rankprofile + "tuple_prod_sum"])
+check(rankprofile + "pair_prod_bound", [rankprofile + "pinned_prod_sum"])

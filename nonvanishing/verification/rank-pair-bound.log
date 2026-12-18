@@ -1,0 +1,19 @@
+@sum_tuple_remove : ∀ {α : Type} [inst : Fintype α] {s : ℕ} (q : Fin (s + 1)) (f : (Fin (s + 1) → α) → ℝ),
+  ∑ t, f t = ∑ a, ∑ t', f (q.insertNth a t')
+@tuple_prod_sum : ∀ {α : Type} [inst : Fintype α] {s : ℕ} (w : Fin s → α → ℝ), ∑ t, ∏ q, w q (t q) = ∏ q, ∑ j, w q j
+@pinned_prod_sum : ∀ {α : Type} [inst : Fintype α] {s : ℕ} (q : Fin (s + 1)) (w : Fin (s + 1) → α → ℝ) (j : α),
+  (∑ t, if t q = j then ∏ r, w r (t r) else 0) = w q j * ∏ m, ∑ x, w (q.succAbove m) x
+@pair_prod_bound : ∀ {α : Type} [inst : Fintype α] {s : ℕ} (w : Fin (s + 2) → α → ℝ),
+  (∀ (q : Fin (s + 2)) (x : α), 0 ≤ w q x) →
+    ∀ {W : ℝ},
+      (∀ (q : Fin (s + 2)), ∑ x, w q x ≤ W) →
+        ∀ {r r' : Fin (s + 2)}, r ≠ r' → (∑ t, if t r = t r' then ∏ q, w q (t q) else 0) ≤ (∑ j, w r' j * w r j) * W ^ s
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_prod_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pinned_prod_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_prod_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

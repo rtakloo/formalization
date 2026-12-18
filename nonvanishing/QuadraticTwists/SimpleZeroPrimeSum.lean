@@ -2048,4 +2048,134 @@ theorem nestedPrime_tuple (C : Box) (F : ℝ → ℝ) : ∀ (s : ℕ) (c : Fin s
       rw [← add_assoc]
       ring
 
+/-- Splitting a tuple at one of its coordinates. -/
+def removeEquiv (α : Type) {s : ℕ} (q : Fin (s+1)) : (Fin (s+1) → α) ≃ α × (Fin s → α) where
+  toFun f := (f q, Fin.removeNth q f)
+  invFun p := q.insertNth p.1 p.2
+  left_inv f := Fin.insertNth_self_removeNth q f
+  right_inv p := by simp
+
+theorem sum_tuple_remove {α : Type} [Fintype α] {s : ℕ} (q : Fin (s+1))
+    (f : (Fin (s+1) → α) → ℝ) :
+    ∑ t : Fin (s+1) → α, f t = ∑ a : α, ∑ t' : Fin s → α, f (q.insertNth a t') := by
+  have h1 : ∑ t : Fin (s+1) → α, f t = ∑ p : α × (Fin s → α), f (q.insertNth p.1 p.2) := by
+    refine Fintype.sum_equiv (removeEquiv α q) _ _ fun t => ?_
+    show f t = f (q.insertNth (t q) (Fin.removeNth q t))
+    rw [Fin.insertNth_self_removeNth]
+  rw [h1, Fintype.sum_prod_type]
+
+/-- A sum over tuples of a product over the coordinates is the product of
+the coordinates' own sums. -/
+theorem tuple_prod_sum {α : Type} [Fintype α] {s : ℕ} (w : Fin s → α → ℝ) :
+    ∑ t : Fin s → α, ∏ q, w q (t q) = ∏ q, ∑ j : α, w q j := by
+  rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
+
+/-- The same with one coordinate pinned: the pinned coordinate
+contributes its own weight, the others their sums. -/
+theorem pinned_prod_sum {α : Type} [Fintype α] {s : ℕ} (q : Fin (s+1))
+    (w : Fin (s+1) → α → ℝ) (j : α) :
+    ∑ t : Fin (s+1) → α, (if t q = j then ∏ r, w r (t r) else 0)
+      = w q j * ∏ m : Fin s, ∑ x : α, w (q.succAbove m) x := by
+  rw [sum_tuple_remove q]
+  have hterm : ∀ a : α, (∑ t' : Fin s → α,
+      (if (q.insertNth a t' : Fin (s+1) → α) q = j then
+        ∏ r, w r ((q.insertNth a t' : Fin (s+1) → α) r) else 0))
+      = (if a = j then w q a * ∏ m : Fin s, ∑ x : α, w (q.succAbove m) x else 0) := by
+    intro a
+    by_cases ha : a = j
+    · have hL : ∀ t' : Fin s → α,
+          (if (q.insertNth a t' : Fin (s+1) → α) q = j then
+            ∏ r, w r ((q.insertNth a t' : Fin (s+1) → α) r) else 0)
+          = w q a * ∏ m : Fin s, w (q.succAbove m) (t' m) := by
+        intro t'
+        simp only [Fin.insertNth_apply_same]
+        rw [if_pos ha, Fin.prod_univ_succAbove _ q]
+        simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
+      rw [Finset.sum_congr rfl (fun t' _ => hL t'), ← Finset.mul_sum,
+        tuple_prod_sum (fun m => w (q.succAbove m)), if_pos ha]
+    · have hL : ∀ t' : Fin s → α,
+          (if (q.insertNth a t' : Fin (s+1) → α) q = j then
+            ∏ r, w r ((q.insertNth a t' : Fin (s+1) → α) r) else 0) = 0 := by
+        intro t'
+        simp only [Fin.insertNth_apply_same]
+        rw [if_neg ha]
+      rw [Finset.sum_congr rfl (fun t' _ => hL t'), Finset.sum_const_zero, if_neg ha]
+  rw [Finset.sum_congr rfl (fun a _ => hterm a)]
+  simp
+
+/-- Two coordinates forced to agree: the merged level contributes the sum
+of the two weights' product, and every other level at most its bound.
+This is what makes a tuple of places with a repeat negligible. -/
+theorem pair_prod_bound {α : Type} [Fintype α] {s : ℕ} (w : Fin (s+2) → α → ℝ)
+    (hw : ∀ q x, 0 ≤ w q x) {W : ℝ} (hW : ∀ q, ∑ x : α, w q x ≤ W)
+    {r r' : Fin (s+2)} (hne : r ≠ r') :
+    ∑ t : Fin (s+2) → α, (if t r = t r' then ∏ q, w q (t q) else 0)
+      ≤ (∑ j : α, w r' j * w r j) * W ^ s := by
+  have hW0 : 0 ≤ W := (Finset.sum_nonneg fun x _ => hw r x).trans (hW r)
+  obtain ⟨m₀, hm₀⟩ := Fin.exists_succAbove_eq hne
+  have hstep : ∀ j : α,
+      (∑ t : Fin (s+2) → α, (if t r' = j then (if t r = j then ∏ q, w q (t q) else 0) else 0))
+        ≤ w r' j * (w r j * W ^ s) := by
+    intro j
+    set v : Fin (s+2) → α → ℝ :=
+      fun q x => if q = r then (if x = j then w q x else 0) else w q x with hvdef
+    have hvnn : ∀ q x, 0 ≤ v q x := by
+      intro q x
+      simp only [hvdef]
+      split
+      · split
+        · exact hw q x
+        · exact le_rfl
+      · exact hw q x
+    have hv : ∀ t : Fin (s+2) → α,
+        (if t r = j then ∏ q, w q (t q) else 0) = ∏ q, v q (t q) := by
+      intro t
+      by_cases htr : t r = j
+      · rw [if_pos htr]
+        refine Finset.prod_congr rfl fun q _ => ?_
+        by_cases hq : q = r
+        · subst hq
+          simp only [hvdef, if_pos rfl, if_pos htr]
+        · simp only [hvdef, if_neg hq]
+      · rw [if_neg htr]
+        refine (Finset.prod_eq_zero (Finset.mem_univ r) ?_).symm
+        simp only [hvdef, if_pos rfl, if_neg htr]
+    rw [Finset.sum_congr rfl (fun t _ => by rw [hv t]), pinned_prod_sum r' v j]
+    have hvr' : v r' j = w r' j := by
+      simp only [hvdef, if_neg (Ne.symm hne)]
+    have hg0 : ∑ x : α, v (r'.succAbove m₀) x = w r j := by
+      rw [hm₀]
+      simp [hvdef]
+    have hgle : ∀ m ∈ (univ : Finset (Fin (s+1))).erase m₀,
+        ∑ x : α, v (r'.succAbove m) x ≤ W := by
+      intro m hm
+      have hmne : r'.succAbove m ≠ r := by
+        rw [← hm₀]
+        exact fun hc => (Finset.ne_of_mem_erase hm) (Fin.succAbove_right_injective hc)
+      have hvv : ∑ x : α, v (r'.succAbove m) x = ∑ x : α, w (r'.succAbove m) x := by
+        refine Finset.sum_congr rfl fun x _ => ?_
+        simp only [hvdef, if_neg hmne]
+      rw [hvv]
+      exact hW _
+    have hprod : ∏ m : Fin (s+1), ∑ x : α, v (r'.succAbove m) x ≤ w r j * W ^ s := by
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ m₀), hg0]
+      refine mul_le_mul_of_nonneg_left ?_ (hw r j)
+      calc ∏ m ∈ (univ : Finset (Fin (s+1))).erase m₀, ∑ x : α, v (r'.succAbove m) x
+          ≤ ∏ _m ∈ (univ : Finset (Fin (s+1))).erase m₀, W :=
+            Finset.prod_le_prod (fun m _ => Finset.sum_nonneg fun x _ => hvnn _ x) hgle
+        _ = W ^ s := by
+            rw [Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ m₀),
+              Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel]
+    rw [hvr']
+    exact mul_le_mul_of_nonneg_left hprod (hw r' j)
+  have hsplit : ∑ t : Fin (s+2) → α, (if t r = t r' then ∏ q, w q (t q) else 0)
+      = ∑ j : α, ∑ t : Fin (s+2) → α,
+          (if t r' = j then (if t r = j then ∏ q, w q (t q) else 0) else 0) := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    simp
+  rw [hsplit, Finset.sum_mul]
+  refine Finset.sum_le_sum fun j _ => ?_
+  exact (hstep j).trans_eq (by ring)
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

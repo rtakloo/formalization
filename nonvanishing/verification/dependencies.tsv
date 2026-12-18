@@ -1155,3 +1155,4 @@ QuadraticTwists.Exceptions.R_limit			Exceptions.R
 QuadraticTwists.Exceptions.radius_bounds			Exceptions.R Exceptions.radius
 QuadraticTwists.Exceptions.radius_limit	Exceptions.R_limit Exceptions.radius_bounds	Exceptions.R_limit Exceptions.radius_bounds	Exceptions.R Exceptions.radius
 QuadraticTwists.Exceptions.density_factor			Exceptions.R Exceptions.radius
+QuadraticTwists.Exceptions.Products.total_bad	Exceptions.Products.row_count	Exceptions.Products.injective Exceptions.Products.row_count Exceptions.counted	Exceptions.Products Exceptions.Products.bad Exceptions.Products.lift Exceptions.Products.original Exceptions.Products.product Exceptions.Zeros Exceptions.Zeros.N Exceptions.Zeros.cond Exceptions.Zeros.family Exceptions.Zeros.zero Exceptions.disk

@@ -3825,6 +3825,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_reindex
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_succ
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_tuple
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_remove
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_prod_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pinned_prod_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_prod_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass
