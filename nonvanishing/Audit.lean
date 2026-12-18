@@ -3839,6 +3839,17 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_smul
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_vanishPast
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_eq_zero
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_zero_zero
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.comp_peel_at
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.comp_mul
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_zero_right
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_range
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_zero
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_mul
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_one
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancel_partial
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_eq
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

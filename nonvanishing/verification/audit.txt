@@ -1,4 +1,4 @@
-4641 indexed public theorems present in the kernel environment.
-8052 theorem declarations scanned, including private and generated helpers.
+4652 indexed public theorems present in the kernel environment.
+8084 theorem declarations scanned, including private and generated helpers.
 Transitive axiom union: Classical.choice, Quot.sound, propext.
 Formal parameters remain premises. See statements.txt and docs/Status.md.

@@ -124,10 +124,26 @@ So every composition of n into positive parts lands on the *same* n-fold average
 
 which is 1 at n = 0, −1 at n = 1 and **zero at every n ≥ 2** — exactly `sourceTest`. The cancellation at n = 2 checked by hand above is this identity's first nontrivial case, and the n = 3 case (−2 + 3 − 1 = 0) was checked by hand too.
 
+**The cancellation, proved.** `compSum s n` is the sum over compositions of n into s positive parts of the product of the reciprocals of the parts. Two facts settle it:
+
+* `comp_peel_at` peels one coordinate of a composition: the part removed is free between 1 and n, and the rest is a composition of what is left. The index set is reorganized as a sigma over that free part, by an explicit bijection with `Fin.insertNth` and `Fin.removeNth`.
+* `comp_mul` multiplies by n. Since n is the sum of the parts, the factor can be distributed over the coordinates, each coordinate's own reciprocal cancels against it, and `comp_peel_at` applies at every coordinate at once:
+
+      n · compSum (s+1) n = (s+1) · Σ_{j < n} compSum s j.
+
+The `(s+1)` is what matters: in the alternating sum `cancelSeq n = Σ_s ((−1)^s/s!)·compSum s n` it cancels the `1/(s+1)!` down to `1/s!`, and `cancelSeq_mul` gets
+
+      n · cancelSeq n = − Σ_{j < n} cancelSeq j,
+
+the coefficient form of the differential equation satisfied by exp(log(1−x)). With `cancelSeq 0 = 1` the induction `cancelSeq_eq` closes:
+
+      cancelSeq n = 1 (n = 0), −1 (n = 1), 0 (n ≥ 2),
+
+which is exactly `DiffTrace.sourceTest a g n` read against `Jg(0)` and `J²g(0)`. No premise was added: this is a theorem about numbers, proved from the definitions.
+
 **What remains.**
 
-1. The combinatorial identity above, in the form of the recurrence (n+1)b_{n+1} = −Σ_{j ≤ n} b_j that `exp(log(1−x)) = 1−x` encodes.
-2. Assemble: `moment_grouped`, `surjSum_multinomial`, `sum_injective_image`, `multiTerm_reindex`, `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `non_injective_bound`, the sum over subset sizes finite because a tuple of length n has support of size at most n (`support_card_le`).
-3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
+1. Assemble: `moment_grouped`, `surjSum_multinomial`, `sum_injective_image`, `multiTerm_reindex`, `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `non_injective_bound`, the sum over subset sizes finite because a tuple of length n has support of size at most n (`support_card_le`), each group's limit evaluated by `nestedInt_factorial` and the total by `cancelSeq_eq`.
+2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

@@ -3839,6 +3839,17 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_smul
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_vanishPast
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_eq_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_zero_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.comp_peel_at
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.comp_mul
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_zero_right
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_range
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_zero
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_mul
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_one
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancel_partial
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_eq
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

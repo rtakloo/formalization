@@ -2418,4 +2418,230 @@ theorem nestedInt_factorial {a : ℝ} (ha : 0 < a) : ∀ (cs : List ℕ),
         List.map_cons, List.prod_cons]
       ring
 
+/-- The compositions of `n` into `s` positive parts, weighted by the
+reciprocals of the parts.  This is the number that multiplies the common
+iterated average. -/
+def compSum (s n : ℕ) : ℝ :=
+  ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+    ∏ r, (1 / (c r : ℝ))
+
+theorem compSum_eq_zero {s n : ℕ} (h : n < s) : compSum s n = 0 := by
+  rw [compSum]
+  refine Finset.sum_eq_zero fun c hc => ?_
+  exfalso
+  obtain ⟨hc1, hc2⟩ := Finset.mem_filter.mp hc
+  have hsum : ∑ r : Fin s, c r = n := (Finset.mem_piAntidiag.mp hc1).1
+  have hge : s ≤ ∑ r : Fin s, c r := by
+    calc s = ∑ _r : Fin s, 1 := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]; ring
+      _ ≤ ∑ r : Fin s, c r :=
+          Finset.sum_le_sum fun r _ => Nat.one_le_iff_ne_zero.mpr (hc2 r)
+  omega
+
+theorem compSum_zero_zero : compSum 0 0 = 1 := by
+  rw [compSum]
+  have hset : (Finset.piAntidiag (univ : Finset (Fin 0)) 0).filter (fun c => ∀ r, c r ≠ 0)
+      = {fun _ => 0} := by
+    ext c
+    simp only [Finset.mem_filter, Finset.mem_piAntidiag, Finset.mem_singleton]
+    constructor
+    · intro _
+      funext r
+      exact absurd r.2 (by omega)
+    · intro h
+      refine ⟨⟨by simp, fun i _ => Finset.mem_univ i⟩, fun r => absurd r.2 (by omega)⟩
+  rw [hset, Finset.sum_singleton]
+  simp
+
+/-- Peeling one coordinate of a composition: the part removed is free
+between 1 and `n`, and the rest is a composition of what is left. -/
+theorem comp_peel_at {s n : ℕ} (q : Fin (s+1)) :
+    ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin (s+1))) n).filter (fun c => ∀ r, c r ≠ 0),
+        ∏ m : Fin s, (1 / ((c (q.succAbove m) : ℕ) : ℝ))
+      = ∑ j ∈ Finset.range n, compSum s j := by
+  rw [show (∑ j ∈ Finset.range n, compSum s j) = _ from
+    Finset.sum_congr rfl (fun j _ => by rw [compSum]),
+    Finset.sum_sigma' (Finset.range n)
+      (fun j => (Finset.piAntidiag (univ : Finset (Fin s)) j).filter (fun c' => ∀ r, c' r ≠ 0))
+      (fun _ c' => ∏ r, (1 / (c' r : ℝ)))]
+  refine Finset.sum_nbij'
+    (i := fun c => (⟨∑ m : Fin s, c (q.succAbove m), fun m => c (q.succAbove m)⟩ :
+      (_ : ℕ) × (Fin s → ℕ)))
+    (j := fun p => q.insertNth (n - p.1) p.2) ?_ ?_ ?_ ?_ ?_
+  · intro c hc
+    obtain ⟨hc1, hc2⟩ := Finset.mem_filter.mp hc
+    have hsum : ∑ r : Fin (s+1), c r = n := (Finset.mem_piAntidiag.mp hc1).1
+    have hsplit : ∑ r : Fin (s+1), c r = c q + ∑ m : Fin s, c (q.succAbove m) :=
+      Fin.sum_univ_succAbove (fun r => c r) q
+    have hq1 : 1 ≤ c q := Nat.one_le_iff_ne_zero.mpr (hc2 q)
+    refine Finset.mem_sigma.mpr ⟨Finset.mem_range.mpr ?_, ?_⟩
+    · show ∑ m : Fin s, c (q.succAbove m) < n
+      omega
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_piAntidiag.mpr ⟨rfl, fun i _ => Finset.mem_univ i⟩,
+        fun m => hc2 _⟩
+  · intro p hp
+    obtain ⟨hp1, hp2⟩ := Finset.mem_sigma.mp hp
+    obtain ⟨hp3, hp4⟩ := Finset.mem_filter.mp hp2
+    have hj : p.1 < n := Finset.mem_range.mp hp1
+    have hsum : ∑ r : Fin s, p.2 r = p.1 := (Finset.mem_piAntidiag.mp hp3).1
+    refine Finset.mem_filter.mpr ⟨Finset.mem_piAntidiag.mpr ⟨?_, fun i _ => Finset.mem_univ i⟩, ?_⟩
+    · have hsplit : ∑ r : Fin (s+1), (q.insertNth (n - p.1) p.2 : Fin (s+1) → ℕ) r
+          = (q.insertNth (n - p.1) p.2 : Fin (s+1) → ℕ) q
+            + ∑ m : Fin s, (q.insertNth (n - p.1) p.2 : Fin (s+1) → ℕ) (q.succAbove m) :=
+        Fin.sum_univ_succAbove _ q
+      rw [hsplit]
+      simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
+      omega
+    · intro r
+      by_cases hr : r = q
+      · subst hr
+        simp only [Fin.insertNth_apply_same]
+        omega
+      · obtain ⟨m, rfl⟩ := Fin.exists_succAbove_eq hr
+        simp only [Fin.insertNth_apply_succAbove]
+        exact hp4 m
+  · intro c hc
+    obtain ⟨hc1, hc2⟩ := Finset.mem_filter.mp hc
+    have hsum : ∑ r : Fin (s+1), c r = n := (Finset.mem_piAntidiag.mp hc1).1
+    have hsplit : ∑ r : Fin (s+1), c r = c q + ∑ m : Fin s, c (q.succAbove m) :=
+      Fin.sum_univ_succAbove (fun r => c r) q
+    show q.insertNth (n - ∑ m : Fin s, c (q.succAbove m)) (fun m => c (q.succAbove m)) = c
+    have hcq : n - ∑ m : Fin s, c (q.succAbove m) = c q := by omega
+    rw [hcq]
+    exact Fin.insertNth_self_removeNth q c
+  · intro p hp
+    obtain ⟨hp1, hp2⟩ := Finset.mem_sigma.mp hp
+    have hsum : ∑ r : Fin s, p.2 r = p.1 :=
+      (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hp2).1).1
+    show (⟨∑ m : Fin s, (q.insertNth (n - p.1) p.2 : Fin (s+1) → ℕ) (q.succAbove m),
+      fun m => (q.insertNth (n - p.1) p.2 : Fin (s+1) → ℕ) (q.succAbove m)⟩ :
+        (_ : ℕ) × (Fin s → ℕ)) = p
+    simp only [Fin.insertNth_apply_succAbove, hsum]
+  · intro c _
+    rfl
+
+/-- Multiplying by `n` lets one part be peeled off every composition at
+once, and the `s` that appears cancels the `1/s!` in the alternating sum.
+This is the coefficient form of the differential equation satisfied by
+`exp(log(1-x))`. -/
+theorem comp_mul (s n : ℕ) :
+    (n : ℝ) * compSum (s+1) n = ((s:ℝ)+1) * ∑ j ∈ Finset.range n, compSum s j := by
+  have hterm : ∀ c ∈ (Finset.piAntidiag (univ : Finset (Fin (s+1))) n).filter
+      (fun c => ∀ r, c r ≠ 0),
+      (n : ℝ) * ∏ r, (1 / (c r : ℝ))
+        = ∑ q : Fin (s+1), ∏ m : Fin s, (1 / ((c (q.succAbove m) : ℕ) : ℝ)) := by
+    intro c hc
+    obtain ⟨hc1, hc2⟩ := Finset.mem_filter.mp hc
+    have hsum : ∑ r : Fin (s+1), c r = n := (Finset.mem_piAntidiag.mp hc1).1
+    have hstep : ∀ q : Fin (s+1), ((c q : ℝ)) * ∏ r, (1 / (c r : ℝ))
+        = ∏ m : Fin s, (1 / ((c (q.succAbove m) : ℕ) : ℝ)) := by
+      intro q
+      rw [Fin.prod_univ_succAbove (fun r => (1 / (c r : ℝ))) q, ← mul_assoc]
+      have hq : ((c q : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr (hc2 q)
+      rw [mul_one_div, div_self hq, one_mul]
+    rw [← hsum]
+    push_cast
+    rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun q _ => hstep q
+  rw [compSum, Finset.mul_sum, Finset.sum_congr rfl hterm, Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun q (_ : q ∈ (univ : Finset (Fin (s+1)))) => comp_peel_at q),
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  push_cast
+  ring
+
+theorem compSum_zero_right {n : ℕ} (h : 0 < n) : compSum 0 n = 0 := by
+  rw [compSum]
+  refine Finset.sum_eq_zero fun c hc => ?_
+  exfalso
+  have hsum : ∑ r : Fin 0, c r = n :=
+    (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hc).1).1
+  simp only [Finset.univ_eq_empty, Finset.sum_empty] at hsum
+  omega
+
+/-- The alternating sum over the number of parts.  This is the number by
+which the common iterated average is multiplied in the limit of the
+`n`-th moment. -/
+def cancelSeq (n : ℕ) : ℝ :=
+  ∑ s ∈ Finset.range (n+1), ((-1:ℝ)^s / s.factorial) * compSum s n
+
+theorem cancelSeq_range {N n : ℕ} (h : n + 1 ≤ N) :
+    ∑ s ∈ Finset.range N, ((-1:ℝ)^s / s.factorial) * compSum s n = cancelSeq n := by
+  rw [cancelSeq]
+  refine (Finset.sum_subset (Finset.range_subset.mpr h) fun s hs hs' => ?_).symm
+  rw [compSum_eq_zero (by simpa using Nat.lt_of_succ_le (by simpa using hs')), mul_zero]
+
+theorem cancelSeq_zero : cancelSeq 0 = 1 := by
+  rw [cancelSeq, Finset.sum_range_one, compSum_zero_zero]
+  norm_num
+
+theorem cancelSeq_mul (n : ℕ) :
+    (n : ℝ) * cancelSeq n = - ∑ j ∈ Finset.range n, cancelSeq j := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  rw [cancelSeq, Finset.mul_sum,
+    Finset.sum_range_succ' (fun s => (n:ℝ) * (((-1:ℝ)^s / (s.factorial : ℕ)) * compSum s n)) n,
+    compSum_zero_right hn]
+  have hterm : ∀ s' ∈ Finset.range n,
+      (n:ℝ) * (((-1:ℝ)^(s'+1) / ((s'+1).factorial : ℕ)) * compSum (s'+1) n)
+        = (-1) * (((-1:ℝ)^s' / (s'.factorial : ℕ)) * ∑ j ∈ Finset.range n, compSum s' j) := by
+    intro s' _
+    have h1 : (n:ℝ) * compSum (s'+1) n = ((s':ℝ)+1) * ∑ j ∈ Finset.range n, compSum s' j :=
+      comp_mul s' n
+    have hf : ((s'.factorial : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr s'.factorial_ne_zero
+    have hs : ((s':ℝ)+1) ≠ 0 := by positivity
+    calc (n:ℝ) * (((-1:ℝ)^(s'+1) / ((s'+1).factorial : ℕ)) * compSum (s'+1) n)
+        = ((-1:ℝ)^(s'+1) / ((s'+1).factorial : ℕ)) * ((n:ℝ) * compSum (s'+1) n) := by ring
+      _ = ((-1:ℝ)^(s'+1) / ((s'+1).factorial : ℕ)) *
+            (((s':ℝ)+1) * ∑ j ∈ Finset.range n, compSum s' j) := by rw [h1]
+      _ = (-1) * (((-1:ℝ)^s' / (s'.factorial : ℕ)) * ∑ j ∈ Finset.range n, compSum s' j) := by
+            rw [Nat.factorial_succ, pow_succ]
+            push_cast
+            field_simp
+            ring
+  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, neg_one_mul]
+  have hzero : (n:ℝ) * (((-1:ℝ)^0 / ((Nat.factorial 0 : ℕ) : ℝ)) * 0) = 0 := by norm_num
+  rw [hzero, add_zero, neg_inj]
+  rw [Finset.sum_congr rfl (fun s' (_ : s' ∈ Finset.range n) =>
+    Finset.mul_sum (Finset.range n) (fun j => compSum s' j) ((-1:ℝ)^s' / (s'.factorial : ℕ))),
+    Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j hj =>
+    cancelSeq_range (Nat.succ_le_of_lt (Finset.mem_range.mp hj))
+
+theorem cancelSeq_one : cancelSeq 1 = -1 := by
+  have h := cancelSeq_mul 1
+  rw [Finset.sum_range_one, cancelSeq_zero] at h
+  simpa using h
+
+theorem cancel_partial {n : ℕ} (h : 2 ≤ n) (F : ℕ → ℝ) (h0 : F 0 = 1) (h1 : F 1 = -1)
+    (hz : ∀ j, 2 ≤ j → j < n → F j = 0) : ∑ j ∈ Finset.range n, F j = 0 := by
+  induction n, h using Nat.le_induction with
+  | base => rw [Finset.sum_range_succ, Finset.sum_range_one, h0, h1]; ring
+  | succ m hm ih =>
+      rw [Finset.sum_range_succ, ih (fun j hj2 hjm => hz j hj2 (by omega)),
+        hz m (by omega) (by omega)]
+      ring
+
+/-- The cancellation: the alternating sum over the number of parts is the
+coefficient sequence of `exp(log(1-x)) = 1-x`.  It is one at the order
+zero, minus one at the order one, and zero at every higher order -- which
+is exactly `DiffTrace.sourceTest`. -/
+theorem cancelSeq_eq (n : ℕ) :
+    cancelSeq n = if n = 0 then 1 else if n = 1 then -1 else 0 := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 => simpa using cancelSeq_zero
+    | 1 => simpa using cancelSeq_one
+    | (m+2) =>
+        have hsum : ∑ j ∈ Finset.range (m+2), cancelSeq j = 0 := by
+          refine cancel_partial (by omega) cancelSeq cancelSeq_zero cancelSeq_one ?_
+          intro j h2 hj
+          rw [ih j hj, if_neg (by omega : j ≠ 0), if_neg (by omega : j ≠ 1)]
+        have hmul := cancelSeq_mul (m+2)
+        rw [hsum, neg_zero] at hmul
+        have hne : (((m+2 : ℕ)) : ℝ) ≠ 0 := by
+          push_cast
+          positivity
+        rw [if_neg (by omega : m+2 ≠ 0), if_neg (by omega : m+2 ≠ 1)]
+        exact (mul_eq_zero.mp hmul).resolve_left hne
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

@@ -30820,6 +30820,36 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_smul : ∀ (a C : �
                   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a (List.map (fun c => c - 1) cs) F x =
                     (List.map (fun c => ↑(c - 1).factorial) cs).prod *
                       QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a cs.sum F x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_eq_zero : ∀ {s n : ℕ},
+  n < s → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum s n = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_zero_zero : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum
+    0 0 =
+  1
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.comp_peel_at : ∀ {s n : ℕ} (q : Fin (s + 1)),
+  ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin (s + 1)), c r ≠ 0}, ∏ m, 1 / ↑(c (q.succAbove m)) =
+    ∑ j ∈ Finset.range n, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum s j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.comp_mul : ∀ (s n : ℕ),
+  ↑n * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum (s + 1) n =
+    (↑s + 1) * ∑ j ∈ Finset.range n, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum s j
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum_zero_right : ∀ {n : ℕ},
+  0 < n → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum 0 n = 0
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_range : ∀ {N n : ℕ},
+  n + 1 ≤ N →
+    ∑ s ∈ Finset.range N, (-1) ^ s / ↑s.factorial * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum s n =
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq n
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_zero : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq
+    0 =
+  1
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_mul : ∀ (n : ℕ),
+  ↑n * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq n =
+    -∑ j ∈ Finset.range n, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_one : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq
+    1 =
+  -1
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancel_partial : ∀ {n : ℕ},
+  2 ≤ n → ∀ (F : ℕ → ℝ), F 0 = 1 → F 1 = -1 → (∀ (j : ℕ), 2 ≤ j → j < n → F j = 0) → ∑ j ∈ Finset.range n, F j = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_eq : ∀ (n : ℕ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq n = if n = 0 then 1 else if n = 1 then -1 else 0
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

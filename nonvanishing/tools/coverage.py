@@ -692,3 +692,12 @@ check(rankprofile + "nestedInt_factorial", [
     rankprofile + "shiftPow_eq_iterAvg", rankprofile + "iterAvg_congr",
     rankprofile + "iterAvg_smul", rankprofile + "iterAvg_add",
     rankprofile + "nestedInt_vanishPast"])
+check(rankprofile + "compSum_eq_zero", [])
+check(rankprofile + "comp_peel_at", [])
+check(rankprofile + "comp_mul", [rankprofile + "comp_peel_at"])
+check(rankprofile + "cancelSeq_mul", [
+    rankprofile + "comp_mul", rankprofile + "cancelSeq_range",
+    rankprofile + "compSum_zero_right"])
+check(rankprofile + "cancelSeq_eq", [
+    rankprofile + "cancelSeq_mul", rankprofile + "cancelSeq_zero",
+    rankprofile + "cancelSeq_one", rankprofile + "cancel_partial"])
