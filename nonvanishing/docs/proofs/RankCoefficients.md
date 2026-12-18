@@ -110,10 +110,24 @@ For our prime weights the factor Σ_j w_r' j · w_r j carries the double 1/(p−
 
 For our prime weights D is the sum of `share_pow_tendsto`, which tends to zero, and W the bound of `prime_weight_bound`, so the whole non-injective contribution vanishes in the limit while the number of pairs stays fixed.
 
+**The shape of the cancellation.** Reading §21 of the manuscript settled what the orders two and above must come to, and the formalization now has the first half of it.
+
+`shiftPow_succ_avg` is one integration by parts: with `VanishPast a F` saying that F vanishes from a on, a power weight at a level costs one more plain average and a factor, the boundary term vanishing because `shiftPow_vanishPast` carries the vanishing through an average. Iterating, `shiftPow_eq_iterAvg` says a power weight t^c is exactly c! times c+1 plain averages, and `nestedInt_factorial` lifts this to a whole composition: for cs with every part positive,
+
+  nestedInt a (cs.map (·−1)) F x = (∏_{c ∈ cs} (c−1)!) · iterAvg a (Σ cs) F x   (x ≥ 0).
+
+So every composition of n into positive parts lands on the *same* n-fold average, whatever its shape; only the factorials tell the compositions apart. The limit of the n-th moment is therefore that one average times a pure number,
+
+  Σ_{s} ((−1)^s/s!) Σ_{c compositions of n into s positive parts} (n!/∏ c_r!)·∏_r (c_r−1)!
+    = n! · [x^n] Σ_s ((−1)^s/s!)(Σ_{m ≥ 1} x^m/m)^s
+    = n! · [x^n] exp(log(1−x)) = n! · [x^n] (1−x),
+
+which is 1 at n = 0, −1 at n = 1 and **zero at every n ≥ 2** — exactly `sourceTest`. The cancellation at n = 2 checked by hand above is this identity's first nontrivial case, and the n = 3 case (−2 + 3 − 1 = 0) was checked by hand too.
+
 **What remains.**
 
-1. Assemble: `moment_grouped`, then `surjSum_multinomial`, then `sum_injective_image` over each size, then `multiTerm_reindex` on each injective tuple, then `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `non_injective_bound`.
-2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
-3. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
+1. The combinatorial identity above, in the form of the recurrence (n+1)b_{n+1} = −Σ_{j ≤ n} b_j that `exp(log(1−x)) = 1−x` encodes.
+2. Assemble: `moment_grouped`, `surjSum_multinomial`, `sum_injective_image`, `multiTerm_reindex`, `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `non_injective_bound`, the sum over subset sizes finite because a tuple of length n has support of size at most n (`support_card_le`).
+3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

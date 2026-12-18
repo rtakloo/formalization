@@ -3830,6 +3830,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pinned_prod_sum
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_prod_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_bound
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_vanishPast
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_shift
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ_avg
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_eq_iterAvg
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_add
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_congr
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_smul
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_vanishPast
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

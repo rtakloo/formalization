@@ -681,3 +681,14 @@ check(rankprofile + "pinned_prod_sum", [
     rankprofile + "sum_tuple_remove", rankprofile + "tuple_prod_sum"])
 check(rankprofile + "pair_prod_bound", [rankprofile + "pinned_prod_sum"])
 check(rankprofile + "non_injective_bound", [rankprofile + "pair_prod_bound"])
+check(rankprofile + "shiftPow_vanishPast", [])
+check(rankprofile + "shiftPow_succ_avg", [
+    rankprofile + "shiftPow_zero", rankprofile + "antideriv_hasDeriv",
+    rankprofile + "shiftPow_vanishPast"])
+check(rankprofile + "shiftPow_eq_iterAvg", [
+    rankprofile + "shiftPow_succ_avg", rankprofile + "iterAvg_shift",
+    rankprofile + "shiftPow_smooth"])
+check(rankprofile + "nestedInt_factorial", [
+    rankprofile + "shiftPow_eq_iterAvg", rankprofile + "iterAvg_congr",
+    rankprofile + "iterAvg_smul", rankprofile + "iterAvg_add",
+    rankprofile + "nestedInt_vanishPast"])

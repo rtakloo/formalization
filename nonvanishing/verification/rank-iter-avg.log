@@ -1,0 +1,30 @@
+@shiftPow_vanishPast : ∀ {a : ℝ}, 0 < a → ∀ {F : ℝ → ℝ}, VanishPast a F → ∀ (c : ℕ), VanishPast a (shiftPow a c F)
+@shiftPow_succ_avg : ∀ {a : ℝ},
+  0 < a →
+    ∀ {F : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) F →
+        VanishPast a F → ∀ (c : ℕ) {x : ℝ}, 0 ≤ x → shiftPow a (c + 1) F x = (↑c + 1) * shiftPow a c (shiftPow a 0 F) x
+@shiftPow_eq_iterAvg : ∀ {a : ℝ},
+  0 < a →
+    ∀ (c : ℕ) (F : ℝ → ℝ),
+      ContDiff ℝ (↑⊤) F → VanishPast a F → ∀ (x : ℝ), 0 ≤ x → shiftPow a c F x = ↑c.factorial * iterAvg a (c + 1) F x
+@nestedInt_factorial : ∀ {a : ℝ},
+  0 < a →
+    ∀ (cs : List ℕ),
+      (∀ c ∈ cs, 1 ≤ c) →
+        ∀ (F : ℝ → ℝ),
+          ContDiff ℝ (↑⊤) F →
+            VanishPast a F →
+              ∀ (x : ℝ),
+                0 ≤ x →
+                  nestedInt a (List.map (fun c => c - 1) cs) F x =
+                    (List.map (fun c => ↑(c - 1).factorial) cs).prod * iterAvg a cs.sum F x
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ_avg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_eq_iterAvg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

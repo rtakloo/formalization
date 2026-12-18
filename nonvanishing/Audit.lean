@@ -3830,6 +3830,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pinned_prod_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_prod_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_bound
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_vanishPast
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_shift
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ_avg
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_eq_iterAvg
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_add
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_congr
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_smul
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_vanishPast
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

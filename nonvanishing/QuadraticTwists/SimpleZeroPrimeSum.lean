@@ -2239,4 +2239,183 @@ theorem non_injective_bound {α : Type} [Fintype α] {s : ℕ}
                 rw [Finset.card_univ, Fintype.card_prod, Fintype.card_fin]
         exact_mod_cast hcard
 
+/-- A test vanishing from `a` on.  `Rank.Test` gives this for `Rank.J a g`. -/
+def VanishPast (a : ℝ) (F : ℝ → ℝ) : Prop := ∀ x, a ≤ x → F x = 0
+
+theorem shiftPow_vanishPast {a : ℝ} (ha : 0 < a) {F : ℝ → ℝ}
+    (hF : VanishPast a F) (c : ℕ) : VanishPast a (shiftPow a c F) := by
+  intro x hx
+  have hz : ∀ t ∈ Set.uIcc (0:ℝ) a, t^c * F (x + t) = 0 := by
+    intro t ht
+    rw [Set.uIcc_of_le ha.le] at ht
+    rw [hF (x + t) (hx.trans (le_add_of_nonneg_right ht.1)), mul_zero]
+  rw [shiftPow, intervalIntegral.integral_congr hz, intervalIntegral.integral_zero]
+
+/-- The iterated shift average. -/
+def iterAvg (a : ℝ) : ℕ → (ℝ → ℝ) → (ℝ → ℝ)
+  | 0, F => F
+  | (j+1), F => shiftPow a 0 (iterAvg a j F)
+
+theorem iterAvg_shift (a : ℝ) : ∀ (j : ℕ) (F : ℝ → ℝ),
+    iterAvg a j (shiftPow a 0 F) = iterAvg a (j+1) F := by
+  intro j
+  induction j with
+  | zero => intro F; rfl
+  | succ j ih =>
+      intro F
+      show shiftPow a 0 (iterAvg a j (shiftPow a 0 F)) = shiftPow a 0 (iterAvg a (j+1) F)
+      rw [ih F]
+
+/-- One integration by parts: a power weight at a level costs one more
+average and a factor.  The boundary term vanishes because the average of
+a test vanishing from `a` on again vanishes from `a` on. -/
+theorem shiftPow_succ_avg {a : ℝ} (ha : 0 < a) {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
+    (hV : VanishPast a F) (c : ℕ) {x : ℝ} (hx : 0 ≤ x) :
+    shiftPow a (c+1) F x = ((c:ℝ)+1) * shiftPow a c (shiftPow a 0 F) x := by
+  have hc : Continuous F := hF.continuous
+  have hd : ∀ y : ℝ, HasDerivAt (shiftPow a 0 F) (F (y + a) - F y) y := by
+    intro y
+    have he : shiftPow a 0 F = fun z => antideriv F (z + a) - antideriv F z :=
+      funext fun z => shiftPow_zero hc a z
+    rw [he]
+    simpa using ((antideriv_hasDeriv hc (y + a)).comp y
+      ((hasDerivAt_id y).add_const a)).sub (antideriv_hasDeriv hc y)
+  have hu : ∀ t ∈ Set.uIcc (0:ℝ) a,
+      HasDerivAt (fun t : ℝ => t^(c+1)) (((c:ℝ)+1) * t^c) t := by
+    intro t _
+    simpa using hasDerivAt_pow (c+1) t
+  have hv : ∀ t ∈ Set.uIcc (0:ℝ) a,
+      HasDerivAt (fun t : ℝ => -shiftPow a 0 F (x + t)) (F (x + t)) t := by
+    intro t ht
+    rw [Set.uIcc_of_le ha.le] at ht
+    have hxt : (0:ℝ) ≤ x + t := add_nonneg hx ht.1
+    have hzero : F (x + t + a) = 0 := hV _ (by linarith)
+    have hstep := ((hd (x + t)).comp t ((hasDerivAt_id t).const_add x)).neg
+    simp only [hzero, zero_sub, neg_neg, mul_one] at hstep
+    exact hstep
+  have hu' : IntervalIntegrable (fun t : ℝ => ((c:ℝ)+1) * t^c) MeasureTheory.volume 0 a :=
+    (continuous_const.mul (continuous_pow c)).intervalIntegrable _ _
+  have hv' : IntervalIntegrable (fun t : ℝ => F (x + t)) MeasureTheory.volume 0 a :=
+    (hc.comp (continuous_const.add continuous_id)).intervalIntegrable _ _
+  have hip := intervalIntegral.integral_mul_deriv_eq_deriv_mul hu hv hu' hv'
+  have hbd : shiftPow a 0 F (x + a) = 0 :=
+    shiftPow_vanishPast ha hV 0 (x + a) (by linarith)
+  rw [shiftPow]
+  rw [hip, hbd, zero_pow (Nat.succ_ne_zero c)]
+  simp only [neg_zero, mul_zero, zero_mul, sub_zero, zero_sub]
+  rw [shiftPow, ← intervalIntegral.integral_neg, ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun t _ => ?_
+  show -(((c:ℝ)+1) * t^c * -shiftPow a 0 F (x + t))
+    = ((c:ℝ)+1) * (t^c * shiftPow a 0 F (x + t))
+  ring
+
+/-- A power weight at a level is a factorial times that many averages. -/
+theorem shiftPow_eq_iterAvg {a : ℝ} (ha : 0 < a) : ∀ (c : ℕ) (F : ℝ → ℝ),
+    ContDiff ℝ ∞ F → VanishPast a F → ∀ x : ℝ, 0 ≤ x →
+      shiftPow a c F x = (c.factorial : ℝ) * iterAvg a (c+1) F x := by
+  intro c
+  induction c with
+  | zero =>
+      intro F _ _ x _
+      show shiftPow a 0 F x = _
+      rw [Nat.factorial_zero, Nat.cast_one, one_mul]
+      rfl
+  | succ c ih =>
+      intro F hF hV x hx
+      rw [shiftPow_succ_avg ha hF hV c hx,
+        ih (shiftPow a 0 F) (shiftPow_smooth a 0 F hF) (shiftPow_vanishPast ha hV 0) x hx,
+        iterAvg_shift a (c+1) F, Nat.factorial_succ]
+      push_cast
+      ring
+
+theorem iterAvg_add (a : ℝ) : ∀ (i j : ℕ) (F : ℝ → ℝ),
+    iterAvg a i (iterAvg a j F) = iterAvg a (i+j) F := by
+  intro i
+  induction i with
+  | zero =>
+      intro j F
+      rw [Nat.zero_add]
+      rfl
+  | succ i ih =>
+      intro j F
+      rw [Nat.succ_add]
+      show shiftPow a 0 (iterAvg a i (iterAvg a j F)) = shiftPow a 0 (iterAvg a (i+j) F)
+      rw [ih j F]
+
+theorem iterAvg_congr {a : ℝ} (ha : 0 < a) : ∀ (j : ℕ) {H₁ H₂ : ℝ → ℝ},
+    (∀ y, 0 ≤ y → H₁ y = H₂ y) → ∀ x : ℝ, 0 ≤ x →
+      iterAvg a j H₁ x = iterAvg a j H₂ x := by
+  intro j
+  induction j with
+  | zero => intro H₁ H₂ h x hx; exact h x hx
+  | succ j ih =>
+      intro H₁ H₂ h x hx
+      show shiftPow a 0 (iterAvg a j H₁) x = shiftPow a 0 (iterAvg a j H₂) x
+      rw [shiftPow, shiftPow]
+      refine intervalIntegral.integral_congr fun t ht => ?_
+      rw [Set.uIcc_of_le ha.le] at ht
+      show t^0 * iterAvg a j H₁ (x+t) = t^0 * iterAvg a j H₂ (x+t)
+      rw [ih h (x+t) (add_nonneg hx ht.1)]
+
+theorem iterAvg_smul (a C : ℝ) : ∀ (j : ℕ) (H : ℝ → ℝ) (x : ℝ),
+    iterAvg a j (fun y => C * H y) x = C * iterAvg a j H x := by
+  intro j
+  induction j with
+  | zero => intro H x; rfl
+  | succ j ih =>
+      intro H x
+      show shiftPow a 0 (iterAvg a j (fun y => C * H y)) x
+        = C * shiftPow a 0 (iterAvg a j H) x
+      rw [shiftPow, shiftPow, ← intervalIntegral.integral_const_mul]
+      refine intervalIntegral.integral_congr fun t _ => ?_
+      show t^0 * iterAvg a j (fun y => C * H y) (x+t) = C * (t^0 * iterAvg a j H (x+t))
+      rw [ih H (x+t)]
+      ring
+
+theorem nestedInt_vanishPast {a : ℝ} (ha : 0 < a) {F : ℝ → ℝ} (hV : VanishPast a F) :
+    ∀ cs : List ℕ, VanishPast a (nestedInt a cs F) := by
+  intro cs
+  induction cs with
+  | nil => exact hV
+  | cons c cs ih => exact shiftPow_vanishPast ha ih c
+
+/-- The iterated shift integral of a composition is a product of
+factorials times that many plain averages.  Every power weight is traded
+for averages by `shiftPow_eq_iterAvg`, so a composition of `n` into
+positive parts always lands on the same `n`-fold average, with only the
+factorials telling the compositions apart.  This is what makes the
+cancellation at the orders two and above a statement about numbers. -/
+theorem nestedInt_factorial {a : ℝ} (ha : 0 < a) : ∀ (cs : List ℕ),
+    (∀ c ∈ cs, 1 ≤ c) → ∀ (F : ℝ → ℝ), ContDiff ℝ ∞ F → VanishPast a F →
+      ∀ x : ℝ, 0 ≤ x →
+        nestedInt a (cs.map (fun c => c - 1)) F x
+          = (cs.map (fun c => (((c-1).factorial : ℕ) : ℝ))).prod * iterAvg a cs.sum F x := by
+  intro cs
+  induction cs with
+  | nil =>
+      intro _ F _ _ x _
+      show F x = (List.map (fun c => (((c-1).factorial : ℕ) : ℝ)) []).prod *
+        iterAvg a (List.sum []) F x
+      simp only [List.map_nil, List.prod_nil, List.sum_nil, one_mul]
+      rfl
+  | cons c cs ih =>
+      intro hpos F hF hV x hx
+      have hc1 : 1 ≤ c := hpos c (List.mem_cons_self)
+      have hH : ContDiff ℝ ∞ (nestedInt a (cs.map (fun c => c - 1)) F) :=
+        nestedInt_smooth a _ F hF
+      have hHV : VanishPast a (nestedInt a (cs.map (fun c => c - 1)) F) :=
+        nestedInt_vanishPast ha hV _
+      have hstep : nestedInt a ((c :: cs).map (fun c => c - 1)) F x
+          = shiftPow a (c-1) (nestedInt a (cs.map (fun c => c - 1)) F) x := rfl
+      rw [hstep, shiftPow_eq_iterAvg ha (c-1) _ hH hHV x hx,
+        Nat.sub_add_cancel hc1]
+      have hcong : iterAvg a c (nestedInt a (cs.map (fun c => c - 1)) F) x
+          = iterAvg a c (fun y => (cs.map (fun c => (((c-1).factorial : ℕ) : ℝ))).prod *
+              iterAvg a cs.sum F y) x := by
+        refine iterAvg_congr ha c (fun y hy => ?_) x hx
+        exact ih (fun d hd => hpos d (List.mem_cons_of_mem _ hd)) F hF hV y hy
+      rw [hcong, iterAvg_smul a _ c _ x, iterAvg_add a c cs.sum F, List.sum_cons,
+        List.map_cons, List.prod_cons]
+      ring
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

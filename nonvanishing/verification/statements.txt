@@ -30755,6 +30755,71 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_tuple : ∀ (C 
         ∀ {D : ℝ},
           (∀ (q q' : Fin (s + 2)), ∑ j, w q' j * w q j ≤ D) →
             ∑ t ∈ {t | ¬Function.Injective t}, ∏ q, w q (t q) ≤ ↑((s + 2) * (s + 2)) * (D * W ^ s)
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_vanishPast : ∀ {a : ℝ},
+  0 < a →
+    ∀ {F : ℝ → ℝ},
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+        ∀ (c : ℕ),
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a
+            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a c F)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_shift : ∀ (a : ℝ) (j : ℕ) (F : ℝ → ℝ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a j
+      (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 F) =
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a (j + 1) F
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_succ_avg : ∀ {a : ℝ},
+  0 < a →
+    ∀ {F : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) F →
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+          ∀ (c : ℕ) {x : ℝ},
+            0 ≤ x →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a (c + 1) F x =
+                (↑c + 1) *
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a c
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 F) x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_eq_iterAvg : ∀ {a : ℝ},
+  0 < a →
+    ∀ (c : ℕ) (F : ℝ → ℝ),
+      ContDiff ℝ (↑⊤) F →
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+          ∀ (x : ℝ),
+            0 ≤ x →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a c F x =
+                ↑c.factorial * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a (c + 1) F x
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_add : ∀ (a : ℝ) (i j : ℕ) (F : ℝ → ℝ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a i
+      (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a j F) =
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a (i + j) F
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_congr : ∀ {a : ℝ},
+  0 < a →
+    ∀ (j : ℕ) {H₁ H₂ : ℝ → ℝ},
+      (∀ (y : ℝ), 0 ≤ y → H₁ y = H₂ y) →
+        ∀ (x : ℝ),
+          0 ≤ x →
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a j H₁ x =
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a j H₂ x
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_smul : ∀ (a C : ℝ) (j : ℕ) (H : ℝ → ℝ) (x : ℝ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a j (fun y => C * H y) x =
+    C * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a j H x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_vanishPast : ∀ {a : ℝ},
+  0 < a →
+    ∀ {F : ℝ → ℝ},
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+        ∀ (cs : List ℕ),
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a
+            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a cs F)
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial : ∀ {a : ℝ},
+  0 < a →
+    ∀ (cs : List ℕ),
+      (∀ c ∈ cs, 1 ≤ c) →
+        ∀ (F : ℝ → ℝ),
+          ContDiff ℝ (↑⊤) F →
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+              ∀ (x : ℝ),
+                0 ≤ x →
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a (List.map (fun c => c - 1) cs) F x =
+                    (List.map (fun c => ↑(c - 1).factorial) cs).prod *
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg a cs.sum F x
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
