@@ -1164,3 +1164,4 @@ QuadraticTwists.Exceptions.mixed_difference
 QuadraticTwists.Exceptions.ratio			Exceptions.LogData
 QuadraticTwists.Exceptions.ratio_limit	Exceptions.mixed_difference Exceptions.ratio	Exceptions.mixed_difference Exceptions.ratio	Exceptions.LogData
 QuadraticTwists.Exceptions.inv_sqrt_sum			
+QuadraticTwists.Exceptions.inverse_quarter			

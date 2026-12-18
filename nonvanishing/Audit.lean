@@ -3858,6 +3858,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_factorial_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_term_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.group_to_nested
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_tendsto
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_group_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_inner
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small

@@ -1,0 +1,44 @@
+non_injective_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {G : ℝ},
+                0 ≤ G →
+                  ∀ {s : ℕ} (c : Fin (s + 2) → ℕ),
+                    (∀ (r : Fin (s + 2)), c r ≠ 0) →
+                      ∀ (Fk : ℕ → ℝ → ℝ),
+                        (∀ (k : ℕ) (y : ℝ), |Fk k y| ≤ G) →
+                          Filter.Tendsto
+                            (fun k =>
+                              ∑ t ∈ {t | ¬Function.Injective t},
+                                (∏ r, coordLog (J k) ↑(t r) ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+                                  Fk k (∑ r, coordLog (J k) ↑(t r)))
+                            Filter.atTop (nhds 0)
+non_injective_group_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {G : ℝ},
+                0 ≤ G →
+                  ∀ (s n : ℕ) (Fk : ℕ → ℝ → ℝ),
+                    (∀ (k : ℕ) (y : ℝ), |Fk k y| ≤ G) →
+                      Filter.Tendsto
+                        (fun k =>
+                          ∑ t ∈ {t | ¬Function.Injective t},
+                            ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+                              ↑(Nat.multinomial Finset.univ c) *
+                                ((∏ r, coordLog (J k) ↑(t r) ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+                                  Fk k (∑ r, coordLog (J k) ↑(t r))))
+                        Filter.atTop (nhds 0)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_group_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

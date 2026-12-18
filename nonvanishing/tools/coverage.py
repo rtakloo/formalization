@@ -717,3 +717,8 @@ check(rankprofile + "tuple_term_sum", [rankprofile + "nestedPrime_tuple"])
 check(rankprofile + "group_to_nested", [
     rankprofile + "multiTerm_reindex", rankprofile + "sum_injective_image",
     rankprofile + "tuple_term_sum"])
+check(rankprofile + "non_injective_tendsto", [
+    rankprofile + "non_injective_bound", rankprofile + "share_pow_tendsto",
+    rankprofile + "prime_weight_bound"])
+check(rankprofile + "non_injective_group_tendsto", [
+    rankprofile + "non_injective_tendsto"])

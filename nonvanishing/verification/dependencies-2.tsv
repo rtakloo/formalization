@@ -1,5 +1,4 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
-QuadraticTwists.Exceptions.inverse_quarter			
 QuadraticTwists.Exceptions.frequency_sum	Exceptions.inv_sqrt_sum Exceptions.inverse_quarter	Exceptions.inv_sqrt_sum Exceptions.inverse_quarter	
 QuadraticTwists.Exceptions.scaled_frequencies	Exceptions.frequency_sum	Exceptions.frequency_sum Exceptions.inv_sqrt_sum Exceptions.inverse_quarter	
 QuadraticTwists.Exceptions.local_remainder			
@@ -1165,3 +1164,4 @@ QuadraticTwists.Moments.Family.simple_zero_constant	Moments.Family.first_derivat
 QuadraticTwists.Moments.Family.rank_tail	Moments.Family.rank_fraction	Moments.Family.from_moments Moments.Family.from_positive_second Moments.Family.rank_fraction Moments.Family.tangent Moments.lower_of_limit	Moments.Family Moments.Family.Bounds Moments.Family.Event Moments.Family.RankProfiles Moments.Family.Stat Moments.Family.leakage Moments.Family.mass Moments.Family.mean Moments.Family.second Moments.Family.size Moments.Family.total Moments.Family.w Moments.Lower
 QuadraticTwists.Moments.Family.leakage_tendsto_zero	Moments.Family.cauchy Moments.Family.mass_nonneg	Moments.Family.cauchy Moments.Family.mass_nonneg Moments.Family.tangent	Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.leakage Moments.Family.mass Moments.Family.mean Moments.Family.second Moments.Family.size Moments.Family.total Moments.Family.w
 QuadraticTwists.Moments.Family.fixed_list_of_pairs	Moments.Family.fixed_list	Moments.Family.fixed_list Moments.Family.from_moments Moments.Family.profile_bound Moments.Family.tangent Moments.lower_of_limit	Moments.Family Moments.Family.Bounds Moments.Family.Event Moments.Family.Profile Moments.Family.Stat Moments.Family.leakage Moments.Family.mass Moments.Family.mean Moments.Family.second Moments.Family.size Moments.Family.w Moments.Lower
+QuadraticTwists.Moments.Family.failed_blocks			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.total Moments.Family.w

@@ -1,5 +1,4 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
-QuadraticTwists.Moments.Family.failed_blocks			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.total Moments.Family.w
 QuadraticTwists.Moments.Family.growing_prefix	Moments.Family.failed_blocks Moments.Family.mass_le_total	Moments.Family.failed_blocks Moments.Family.mass_le_total	Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.total Moments.Family.w Moments.Lower
 QuadraticTwists.Moments.Family.tested_constant			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.count Moments.Family.leakage Moments.Family.mean Moments.Family.size Moments.Family.tested Moments.Family.w
 QuadraticTwists.Moments.Family.tested_sub			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.leakage Moments.Family.mean Moments.Family.size Moments.Family.tested Moments.Family.w
@@ -1164,3 +1163,5 @@ QuadraticTwists.Separation.ramified_quotient			Separation.Quad Separation.Quad.v
 QuadraticTwists.Separation.outside	Separation.Quad.bound Separation.atom	Separation.Quad.bound Separation.atom	Separation.Quad Separation.Quad.val Separation.Split
 QuadraticTwists.Separation.lift_permutation			
 QuadraticTwists.Separation.dyadic			Separation.Split
+QuadraticTwists.Separation.scaled			
+QuadraticTwists.Separation.first_congruence			
