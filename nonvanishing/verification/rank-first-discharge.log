@@ -1,0 +1,11 @@
+first_coefficients_hold : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    ∀ {δ m : ℝ},
+      0 ≤ δ →
+        0 < m →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              FirstCoefficients J δ
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

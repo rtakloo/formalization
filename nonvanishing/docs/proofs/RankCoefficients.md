@@ -141,9 +141,49 @@ the coefficient form of the differential equation satisfied by exp(log(1−x)). 
 
 which is exactly `DiffTrace.sourceTest a g n` read against `Jg(0)` and `J²g(0)`. No premise was added: this is a theorem about numbers, proved from the definitions.
 
-**What remains.**
+**The first coefficients, proved.** `first_coefficients_limit` is the whole
+`FirstCoefficients` obligation of Theorem 21.1: for every order n, every
+finite set P of excluded primes and every test g of `Rank.Test` type, the
+n-th coefficient of (21.4) converges to `DiffTrace.sourceTest a g n`.
+`first_coefficients_hold` in `SimpleZeroResults` discharges the obligation
+itself; the bridge's cutoff `a < Residue.length δ` is not needed.
 
-1. Assemble: `moment_grouped`, `surjSum_multinomial`, `sum_injective_image`, `multiTerm_reindex`, `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `non_injective_bound`, the sum over subset sizes finite because a tuple of length n has support of size at most n (`support_card_le`), each group's limit evaluated by `nestedInt_factorial` and the total by `cancelSeq_eq`.
-2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
+The assembly from `moment_grouped`:
 
-Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.
+* `powerset_to_sizes` cuts the sum over all supports down to the sizes
+  s ≤ n. A support of more than n places carries no composition of n with
+  every part positive, so `multiTerm_eq_zero_of_card_lt` kills it; the
+  sizes above the number of places are empty.
+* `group_to_nested` rewrites one size as nested prime sums over the
+  compositions of n, up to the tuples that repeat a place.
+* `nested_prime_inner` replaces the moving inner average by its iterated
+  integral, `non_injective_group_tendsto` discards the repeated places,
+  and `nestedInt_factorial` evaluates every composition as the same
+  n-fold average. This is `main_group_tendsto`: the size s contributes
+  n!·compSum s n times the average.
+* `corr_group_tendsto` kills the correction of that size (below).
+* Summing the sizes, `cancelSeq_range` turns the numbers into
+  `cancelSeq n`, and `source_value` identifies n!·cancelSeq n times the
+  n-fold average of `J a g` with the source jet: the average of g at
+  n = 0, minus the average of `J a g` at n = 1, and zero at every n ≥ 2.
+
+**The correction.** `corr_set_le_half` bounds the correction at a support
+S by a 1/(p−1) share of the total mass -- the half-line form of
+`corr_set_le`, since a test of `Rank.Test` type is bounded only from 0 on.
+`corr_group_to_tuples` then reads the subsets of size s as tuples: an
+identity on the injective ones, where the s! copies of a subset are its
+enumerations, and an inequality on the rest, every term being
+nonnegative. `pinned_defect_bound` factors the resulting tuple sum so
+that one distinguished coordinate carries the extra factor 1/(p−1) and
+the others only contribute their mass, and `share_pow_tendsto` sends that
+coordinate to zero. Nothing of the paper's estimate is weakened: the
+bound holds at every k past the point where the mass and the level sums
+are under control, and the limit is zero at every order and every size.
+
+**A deviation in the formalization's favour.** Where the manuscript
+estimates the cutoff discrepancy of a prime insertion, the Lean proof
+eliminates it identically: where `cut` changes, the shifted argument
+exceeds a and `Rank.Test` makes the test vanish.
+
+**What remains.** (21.5): `MixedCoefficients` and `MixedTrace`. Sections
+22-30 are outside the scope of this formalization.

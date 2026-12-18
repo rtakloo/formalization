@@ -745,3 +745,5 @@ check(rankprofile + "source_value", [
     rankprofile + "cancelSeq_eq", rankprofile + "source_one"])
 check(rankprofile + "first_coefficients_limit", [
     rankprofile + "moment_limit", rankprofile + "source_value"])
+check(rankprofile + "first_coefficients_hold", [
+    rankprofile + "first_coefficients_limit"])

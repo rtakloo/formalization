@@ -1,3 +1,4 @@
+import QuadraticTwists.SimpleZeroPrimeSum
 import QuadraticTwists.SimpleZeroBridge
 import QuadraticTwists.RankFirstBound
 
@@ -24,6 +25,14 @@ variable (J : ℕ → Instance) (R : Transfer.Inputs (fun k => (J k).F))
     {δ m : ℝ} (hd : 0 ≤ δ) (hm : 0 < m)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (hq : ∀ᶠ k in atTop, ((J k).D.q:ℝ) ≤ m*K (J k)^δ)
+
+include E hd hm hw hq in
+/-- The first coefficient limits (21.4) of Theorem 21.1 are proved, not
+assumed: `first_coefficients_limit` gives the limit of every coefficient
+of the prime sum, for every finite set of excluded primes and every test
+of `Rank.Test` type.  The cutoff `a < Residue.length δ` is not needed. -/
+theorem first_coefficients_hold : FirstCoefficients J δ :=
+  fun P hp a ha _ g hg n => first_coefficients_limit J P E hp hd hm hw hq ha hg n
 
 include H L hs hc hw
 

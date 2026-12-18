@@ -31377,6 +31377,15 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes : ∀ (J : ℕ 
                                         c
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_parity : ∀ {n j : ℕ},
   j ∈ QuadraticTwists.Rank.indices n → (-1) ^ n = (-1) ^ j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold : ∀
+  (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    ∀ {δ m : ℝ},
+      0 ≤ δ →
+        0 < m →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.FirstCoefficients J δ
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_all : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
   QuadraticTwists.Arithmetic.Petersson.Inputs →
     QuadraticTwists.Arithmetic.RankFirst.Lau →

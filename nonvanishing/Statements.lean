@@ -3885,6 +3885,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.denominator
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_parity
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_all
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clips_from_three
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_lower_upper
