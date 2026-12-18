@@ -3038,6 +3038,306 @@ theorem jay_bound {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g) :
   · rw [jay_vanishPast hg y (le_of_not_le hya), abs_zero]
     exact le_max_right _ _
 
+/-- The correction bound of `corr_set_le`, with the test bounded only on
+the half line -- which is all a test of `Rank.Test` type gives. -/
+theorem corr_set_le_half {g : ℝ → ℝ} {G : ℝ} (hG0 : 0 ≤ G)
+    (hG : ∀ x, 0 ≤ x → |g x| ≤ G) {u : ℝ} (hu : 0 ≤ u) (S : Finset B.Place) :
+    |corrSet B g u S| ≤ G * (∑ j ∈ S, 1/(B.p j - 1)) * totalMass B := by
+  have hBc : (0:ℝ) ≤ B.c * T B.J := Bc_nonneg B
+  have hinv : (0:ℝ) ≤ (B.c * T B.J)⁻¹ := inv_nonneg.mpr hBc
+  have key : |corrSet B g u S| ≤ G * ((∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+      Squarefree.weight B.p c * Squarefree.cut B.p B.X c) * (B.c * T B.J)⁻¹) := by
+    rw [corrSet, Finset.sum_mul, Finset.mul_sum]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (sum_le_sum fun c _ => ?_)
+    by_cases hc : ∀ j ∈ S, ¬ c j
+    · rw [if_pos hc, if_pos hc]
+      simp
+    · rw [if_neg hc, if_neg hc, abs_mul,
+        abs_of_nonneg (div_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hBc),
+        div_eq_mul_inv, mul_comm G]
+      exact mul_le_mul_of_nonneg_left (hG _ (by linarith [log_index_nonneg B c]))
+        (mul_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hinv)
+  refine key.trans ?_
+  rw [totalMass_inv]
+  calc G * ((∑ c : Divisor B.Place, if ∀ j ∈ S, ¬ c j then 0 else
+          Squarefree.weight B.p c * Squarefree.cut B.p B.X c) * (B.c * T B.J)⁻¹)
+      ≤ G * (((∑ j ∈ S, 1/(B.p j - 1)) *
+          ∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c) *
+          (B.c * T B.J)⁻¹) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right (mass_meets_set B S) hinv) hG0
+    _ = G * (∑ j ∈ S, 1/(B.p j - 1)) *
+          ((∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c) *
+            (B.c * T B.J)⁻¹) := by ring
+
+theorem multiTerm_nonneg (C : Box) (S : Finset C.Place) (n : ℕ) :
+    0 ≤ multiTerm C S n := by
+  rw [multiTerm]
+  refine Finset.sum_nonneg fun k _ => ?_
+  refine mul_nonneg (Nat.cast_nonneg _) (Finset.prod_nonneg fun j _ => ?_)
+  exact pow_nonneg (coordLog_place_nonneg C j) _
+
+/-- A product of per-coordinate weights with one extra factor at a
+distinguished coordinate, summed over all tuples: the distinguished
+coordinate carries the extra factor and the others contribute their mass.
+This is the shape the correction takes once the subsets are read as
+tuples. -/
+theorem pinned_defect_bound {α : Type} [Fintype α] {s : ℕ} (w : Fin s → α → ℝ)
+    (v : α → ℝ) (hw : ∀ q x, 0 ≤ w q x) (hv : ∀ x, 0 ≤ v x)
+    {W Dq : ℝ} (hW : ∀ q, ∑ x : α, w q x ≤ W) (hW0 : 0 ≤ W) (q₀ : Fin s)
+    (hD : ∑ x : α, w q₀ x * v x ≤ Dq) (hD0 : 0 ≤ Dq) :
+    ∑ t : Fin s → α, (∏ q, w q (t q)) * v (t q₀) ≤ Dq * W ^ (s - 1) := by
+  classical
+  set v' : Fin s → α → ℝ := fun q x => if q = q₀ then w q x * v x else w q x with hv'def
+  have hvnn : ∀ q x, 0 ≤ v' q x := by
+    intro q x
+    rw [hv'def]
+    by_cases hq : q = q₀
+    · simp only [if_pos hq]
+      exact mul_nonneg (hw q x) (hv x)
+    · simp only [if_neg hq]
+      exact hw q x
+  have hterm : ∀ t : Fin s → α, (∏ q, w q (t q)) * v (t q₀) = ∏ q, v' q (t q) := by
+    intro t
+    rw [← Finset.mul_prod_erase (univ : Finset (Fin s)) (fun q => v' q (t q))
+        (Finset.mem_univ q₀),
+      ← Finset.mul_prod_erase (univ : Finset (Fin s)) (fun q => w q (t q))
+        (Finset.mem_univ q₀)]
+    have h1 : v' q₀ (t q₀) = w q₀ (t q₀) * v (t q₀) := by
+      simp [hv'def]
+    have h2 : ∏ q ∈ (univ : Finset (Fin s)).erase q₀, v' q (t q)
+        = ∏ q ∈ (univ : Finset (Fin s)).erase q₀, w q (t q) := by
+      refine Finset.prod_congr rfl fun q hq => ?_
+      simp [hv'def, Finset.ne_of_mem_erase hq]
+    rw [h1, h2]
+    ring
+  rw [Finset.sum_congr rfl (fun t (_ : t ∈ (univ : Finset (Fin s → α))) => hterm t),
+    tuple_prod_sum v']
+  have hq0 : ∑ x : α, v' q₀ x ≤ Dq := by
+    refine le_trans (le_of_eq ?_) hD
+    refine Finset.sum_congr rfl fun x _ => ?_
+    simp [hv'def]
+  have hrest : ∀ q ∈ (univ : Finset (Fin s)).erase q₀, ∑ x : α, v' q x ≤ W := by
+    intro q hq
+    refine le_trans (le_of_eq ?_) (hW q)
+    refine Finset.sum_congr rfl fun x _ => ?_
+    simp [hv'def, Finset.ne_of_mem_erase hq]
+  rw [← Finset.mul_prod_erase (univ : Finset (Fin s)) (fun q => ∑ x : α, v' q x)
+    (Finset.mem_univ q₀)]
+  have hprod : ∏ q ∈ (univ : Finset (Fin s)).erase q₀, (∑ x : α, v' q x) ≤ W ^ (s - 1) := by
+    refine le_trans (Finset.prod_le_prod (fun q _ => Finset.sum_nonneg fun x _ => hvnn q x)
+      hrest) (le_of_eq ?_)
+    rw [Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ q₀),
+      Finset.card_univ, Fintype.card_fin]
+  refine mul_le_mul hq0 hprod (Finset.prod_nonneg fun q _ =>
+    Finset.sum_nonneg fun x _ => hvnn q x) hD0
+
+/-- One size of the correction, read as a sum over tuples.  On the
+injective tuples this is an identity -- the subsets of size s are their
+images, counted s! times -- and the tuples that repeat a place only add
+nonnegative terms. -/
+theorem corr_group_to_tuples (C : Box) {K : ℝ} (hK : 0 ≤ K) (s n : ℕ) :
+    (s.factorial : ℝ) * ∑ S ∈ Finset.powersetCard s (univ : Finset C.Place),
+        ((∏ j ∈ S, 1/(C.p j - 1)) * multiTerm C S n * (K * (∑ j ∈ S, 1/(C.p j - 1))))
+      ≤ ∑ t : Fin s → C.Place,
+          (K * ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+              (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) * ∑ r₀ : Fin s,
+              ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+                (1/(C.p (t r₀) - 1)))) := by
+  classical
+  have hinvnn : ∀ j : C.Place, (0:ℝ) ≤ 1/(C.p j - 1) :=
+    fun j => one_div_nonneg.mpr (place_sub_pos C j).le
+  have hwnn : ∀ (m : ℕ) (j : C.Place),
+      (0:ℝ) ≤ coordLog C.J j.val ^ m / (C.p j - 1) :=
+    fun m j => div_nonneg (pow_nonneg (coordLog_place_nonneg C j) _)
+      (place_sub_pos C j).le
+  have hPsinn : ∀ t : Fin s → C.Place, (0:ℝ) ≤
+      (K * ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+          (fun c => ∀ r, c r ≠ 0),
+        (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) * ∑ r₀ : Fin s,
+          ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+            (1/(C.p (t r₀) - 1)))) := by
+    intro t
+    refine mul_nonneg hK (Finset.sum_nonneg fun c _ => ?_)
+    refine mul_nonneg (Nat.cast_nonneg _) (Finset.sum_nonneg fun r₀ _ => ?_)
+    exact mul_nonneg (Finset.prod_nonneg fun r _ => hwnn _ (t r)) (hinvnn _)
+  have hinj : ∀ t ∈ (univ : Finset (Fin s → C.Place)).filter
+      (fun t => Function.Injective t),
+      ((∏ j ∈ Finset.image t univ, 1/(C.p j - 1)) * multiTerm C (Finset.image t univ) n *
+        (K * (∑ j ∈ Finset.image t univ, 1/(C.p j - 1))))
+      = (K * ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+            (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) * ∑ r₀ : Fin s,
+            ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+              (1/(C.p (t r₀) - 1)))) := by
+    intro t ht
+    have hti : Function.Injective t := (Finset.mem_filter.mp ht).2
+    rw [multiTerm_reindex C hti,
+      Finset.prod_image (fun x _ y _ h => hti h),
+      Finset.sum_image (fun x _ y _ h => hti h)]
+    have hQ : ∀ c : Fin s → ℕ, ∑ r₀ : Fin s,
+        ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) * (1/(C.p (t r₀) - 1)))
+        = ((∏ r, coordLog C.J (t r).val ^ c r) * ∏ r, (1:ℝ)/(C.p (t r) - 1)) *
+          (∑ r₀ : Fin s, 1/(C.p (t r₀) - 1)) := by
+      intro c
+      rw [← Finset.mul_sum]
+      congr 1
+      rw [← Finset.prod_mul_distrib]
+      exact Finset.prod_congr rfl fun r _ => by rw [div_eq_mul_one_div]
+    have hR : ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+          (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            (((∏ r, coordLog C.J (t r).val ^ c r) * ∏ r, (1:ℝ)/(C.p (t r) - 1)) *
+              (∑ r₀ : Fin s, 1/(C.p (t r₀) - 1)))
+        = (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+              (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              ∏ r, coordLog C.J (t r).val ^ c r) *
+          ((∏ r, (1:ℝ)/(C.p (t r) - 1)) * (∑ r₀ : Fin s, 1/(C.p (t r₀) - 1))) := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun c _ => by ring
+    simp only [hQ]
+    rw [hR]
+    ring
+  rw [Finset.mul_sum, ← sum_injective_image C
+    (fun S => (∏ j ∈ S, 1/(C.p j - 1)) * multiTerm C S n *
+      (K * (∑ j ∈ S, 1/(C.p j - 1)))), Finset.sum_congr rfl hinj]
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+    (fun t _ _ => hPsinn t)
+
+/-- Moving a sum over tuples past a weighted sum over compositions. -/
+theorem sum_swap_three {α β γ : Type} [Fintype α] [Fintype β] [DecidableEq γ]
+    (comps : Finset γ) (K : ℝ) (m : γ → ℝ) (g : γ → β → α → ℝ) :
+    ∑ t : α, (K * ∑ c ∈ comps, m c * ∑ r : β, g c r t)
+      = K * ∑ c ∈ comps, m c * ∑ r : β, ∑ t : α, g c r t := by
+  rw [← Finset.mul_sum]
+  congr 1
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [← Finset.mul_sum]
+  congr 1
+  rw [Finset.sum_comm]
+
+include E hp hd hm hw hq in
+/-- One size of the correction vanishes in the limit.  The correction at a
+subset `S` is at most a `1/(p-1)` share of the mass for the places of `S`,
+so after the subsets are read as tuples one coordinate carries an extra
+factor `1/(p-1)`; `pinned_defect_bound` factors the tuple sum and
+`share_pow_tendsto` sends that coordinate to zero. -/
+theorem corr_group_tendsto (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n s : ℕ) :
+    Tendsto (fun k => (s.factorial : ℝ) *
+        ∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+          ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+            corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) j.val) S))
+      atTop (𝓝 0) := by
+  classical
+  obtain ⟨G, hG0, hG⟩ := test_bound hg
+  set K : ℝ := G * (a + 1) with hKdef
+  have hK0 : 0 ≤ K := mul_nonneg hG0 (by linarith)
+  set comps := (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+    (fun c => ∀ r, c r ≠ 0) with hcompsdef
+  have hmemc : ∀ c ∈ comps, ∀ r : Fin s, c r ≠ 0 := by
+    intro c hc r
+    rw [hcompsdef] at hc
+    exact (Finset.mem_filter.mp hc).2 r
+  set Bd : ℕ → ℝ := fun k => K * ∑ c ∈ comps,
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        ∑ r₀ : Fin s, ((∑ j : (boxAt (J k) P a).Place,
+            coordLog (J k) j.val ^ c r₀ / ((boxAt (J k) P a).p j - 1) *
+              (1/((boxAt (J k) P a).p j - 1))) *
+          (∑ r : Fin s, a ^ (c r - 1) * (a + 1)) ^ (s - 1)) with hBddef
+  have hBd : Tendsto Bd atTop (𝓝 0) := by
+    have h1 : ∀ c ∈ comps, Tendsto (fun k =>
+        (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          ∑ r₀ : Fin s, ((∑ j : (boxAt (J k) P a).Place,
+              coordLog (J k) j.val ^ c r₀ / ((boxAt (J k) P a).p j - 1) *
+                (1/((boxAt (J k) P a).p j - 1))) *
+            (∑ r : Fin s, a ^ (c r - 1) * (a + 1)) ^ (s - 1))) atTop (𝓝 0) := by
+      intro c hc
+      have h2 : ∀ r₀ : Fin s, Tendsto (fun k => (∑ j : (boxAt (J k) P a).Place,
+          coordLog (J k) j.val ^ c r₀ / ((boxAt (J k) P a).p j - 1) *
+            (1/((boxAt (J k) P a).p j - 1))) *
+          (∑ r : Fin s, a ^ (c r - 1) * (a + 1)) ^ (s - 1)) atTop (𝓝 0) := by
+        intro r₀
+        have hone : 1 ≤ c r₀ := Nat.one_le_iff_ne_zero.mpr (hmemc c hc r₀)
+        have := (share_pow_tendsto J P E hd hm hw hq ha hone).mul_const
+          ((∑ r : Fin s, a ^ (c r - 1) * (a + 1)) ^ (s - 1))
+        rw [zero_mul] at this
+        exact this
+      have h3 := tendsto_finset_sum (univ : Finset (Fin s)) (fun r₀ _ => h2 r₀)
+      rw [Finset.sum_const_zero] at h3
+      have h4 := h3.const_mul ((Nat.multinomial (univ : Finset (Fin s)) c : ℝ))
+      rw [mul_zero] at h4
+      exact h4
+    have h5 := tendsto_finset_sum comps h1
+    rw [Finset.sum_const_zero] at h5
+    have h6 := h5.const_mul K
+    rw [mul_zero] at h6
+    exact h6
+  have hlevels : ∀ᶠ k in atTop, ∀ c ∈ comps, ∀ q : Fin s,
+      (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ c q / ((boxAt (J k) P a).p j - 1))
+        ≤ ∑ r : Fin s, a ^ (c r - 1) * (a + 1) := by
+    refine Filter.eventually_all_finset comps |>.mpr fun c hc => ?_
+    refine Filter.eventually_all.mpr fun q => ?_
+    filter_upwards [prime_weight_bound J P E hd hm hw hq ha (c q - 1)] with k hk
+    have hone : 1 ≤ c q := Nat.one_le_iff_ne_zero.mpr (hmemc c hc q)
+    rw [Nat.sub_add_cancel hone] at hk
+    refine hk.trans (Finset.single_le_sum (f := fun r : Fin s => a ^ (c r - 1) * (a + 1))
+      (fun r _ => mul_nonneg (pow_nonneg ha.le _) (by linarith)) (Finset.mem_univ q))
+  refine squeeze_zero_norm' ?_ hBd
+  filter_upwards [(common_regular J P a E hp hd hm hw hq).mass ha, hlevels] with k hmass hlev
+  rw [Real.norm_eq_abs]
+  have hmt : totalMass (boxAt (J k) P a) ≤ a + 1 := by
+    rw [totalMass_eq]; exact hmass
+  have hfac0 : (0:ℝ) ≤ (s.factorial : ℝ) := Nat.cast_nonneg _
+  have hstep1 : |(s.factorial : ℝ) *
+      ∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+        ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+          corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) j.val) S)|
+      ≤ (s.factorial : ℝ) *
+        ∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+          ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+            (K * (∑ j ∈ S, 1/((boxAt (J k) P a).p j - 1)))) := by
+    rw [abs_mul, abs_of_nonneg hfac0]
+    refine mul_le_mul_of_nonneg_left ?_ hfac0
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (sum_le_sum fun S _ => ?_)
+    have hpnn : (0:ℝ) ≤ ∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1) :=
+      Finset.prod_nonneg fun j _ => one_div_nonneg.mpr (place_sub_pos _ j).le
+    have hmnn := multiTerm_nonneg (boxAt (J k) P a) S n
+    have hsnn : (0:ℝ) ≤ ∑ j ∈ S, 1/((boxAt (J k) P a).p j - 1) :=
+      Finset.sum_nonneg fun j _ => one_div_nonneg.mpr (place_sub_pos _ j).le
+    have hu : (0:ℝ) ≤ ∑ j ∈ S, coordLog (J k) j.val :=
+      Finset.sum_nonneg fun j _ => coordLog_nonneg (J k) P a j
+    rw [abs_mul, abs_of_nonneg (mul_nonneg hpnn hmnn)]
+    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg hpnn hmnn)
+    refine (corr_set_le_half (boxAt (J k) P a) hG0 hG hu S).trans ?_
+    refine (mul_le_mul_of_nonneg_left hmt (mul_nonneg hG0 hsnn)).trans (le_of_eq ?_)
+    rw [hKdef]; ring
+  refine hstep1.trans ((corr_group_to_tuples (boxAt (J k) P a) hK0 s n).trans ?_)
+  simp only [boxAt_J]
+  rw [← hcompsdef, sum_swap_three comps K
+    (fun c => (Nat.multinomial (univ : Finset (Fin s)) c : ℝ))
+    (fun c (r₀ : Fin s) (t : Fin s → (boxAt (J k) P a).Place) =>
+      (∏ r, coordLog (J k) (t r).val ^ c r /
+        ((boxAt (J k) P a).p (t r) - 1)) * (1/((boxAt (J k) P a).p (t r₀) - 1))),
+    hBddef]
+  refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun c hc => ?_) hK0
+  refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun r₀ _ => ?_) (Nat.cast_nonneg _)
+  refine pinned_defect_bound
+    (fun r j => coordLog (J k) j.val ^ c r / ((boxAt (J k) P a).p j - 1))
+    (fun j => 1/((boxAt (J k) P a).p j - 1))
+    (fun r j => div_nonneg (pow_nonneg (coordLog_nonneg (J k) P a j) _)
+      (place_sub_pos _ j).le)
+    (fun j => one_div_nonneg.mpr (place_sub_pos _ j).le)
+    (fun q => hlev c hc q)
+    (Finset.sum_nonneg fun r _ => mul_nonneg (pow_nonneg ha.le _) (by linarith))
+    r₀ (le_refl _)
+    (Finset.sum_nonneg fun j _ => mul_nonneg
+      (div_nonneg (pow_nonneg (coordLog_nonneg (J k) P a j) _) (place_sub_pos _ j).le)
+      (one_div_nonneg.mpr (place_sub_pos _ j).le))
+
 include E hp hd hm hw hq in
 theorem inner_global (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ y, 0 ≤ y →
@@ -3241,5 +3541,143 @@ theorem main_group_tendsto (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (
   have := hmain.sub hrest
   rw [sub_zero] at this
   exact this
+
+/-- A sum over all subsets, cut down to the sizes that can carry a
+composition of `n`: a subset of more than `n` places contributes
+nothing. -/
+theorem powerset_to_sizes (C : Box) (n : ℕ) (F : Finset C.Place → ℝ)
+    (hF : ∀ S : Finset C.Place, n < S.card → F S = 0) :
+    ∑ S ∈ (univ : Finset C.Place).powerset, F S
+      = ∑ s ∈ Finset.range (n+1),
+          ∑ S ∈ Finset.powersetCard s (univ : Finset C.Place), F S := by
+  classical
+  have hT : ∀ s, n < s →
+      (∑ S ∈ Finset.powersetCard s (univ : Finset C.Place), F S) = 0 := by
+    intro s hs
+    refine Finset.sum_eq_zero fun S hS => hF S ?_
+    rw [(Finset.mem_powersetCard.mp hS).2]
+    exact hs
+  have hE : ∀ s, (univ : Finset C.Place).card < s →
+      (∑ S ∈ Finset.powersetCard s (univ : Finset C.Place), F S) = 0 := by
+    intro s hs
+    refine Finset.sum_eq_zero fun S hS => ?_
+    obtain ⟨hsub, hcard⟩ := Finset.mem_powersetCard.mp hS
+    have h1 := Finset.card_le_card hsub
+    rw [hcard] at h1
+    exact absurd h1 (by omega)
+  rw [Finset.sum_powerset]
+  rcases le_total ((univ : Finset C.Place).card) n with h | h
+  · refine Finset.sum_subset (Finset.range_subset.mpr (by omega)) fun s hs hs' => hE s ?_
+    simp only [Finset.mem_range, not_lt] at hs hs'
+    omega
+  · refine (Finset.sum_subset (Finset.range_subset.mpr (by omega))
+      fun s hs hs' => hT s ?_).symm
+    simp only [Finset.mem_range, not_lt] at hs hs'
+    omega
+
+include E hp hd hm hw hq in
+/-- The `n`-th coefficient of (21.4) in the limit: the sizes contribute
+`n!` times the numbers of `cancelSeq` against one and the same `n`-fold
+average of `J a g`. -/
+theorem moment_limit (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : ℕ) :
+    Tendsto (fun k => singleMoment (boxAt (J k) P a) (extension a g) n) atTop
+      (𝓝 ((Nat.factorial n : ℝ) * cancelSeq n * iterAvg a n (Rank.J a g) 0)) := by
+  classical
+  have hsize : ∀ s ∈ Finset.range (n+1), Tendsto (fun k =>
+      ∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+        ((-1:ℝ)^S.card * (∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) *
+          multiTerm (boxAt (J k) P a) S n *
+          ((commonAtoms (boxAt (J k) P a)).eval
+              (fun x => g ((∑ j ∈ S, coordLog (J k) j.val) + x))
+            - corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) j.val) S))) atTop
+      (𝓝 (((-1:ℝ)^s / (Nat.factorial s : ℝ)) * ((Nat.factorial n : ℝ) * compSum s n *
+        iterAvg a n (Rank.J a g) 0))) := by
+    intro s _
+    have hs : ((Nat.factorial s : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero s)
+    have hmain := main_group_tendsto J P E hp hd hm hw hq ha hg n s
+    have hcorr := corr_group_tendsto J P E hp hd hm hw hq ha hg n s
+    have hlim := (hmain.sub hcorr).const_mul ((-1:ℝ)^s / (Nat.factorial s : ℝ))
+    rw [sub_zero] at hlim
+    refine hlim.congr fun k => ?_
+    have hA : ∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+        ((-1:ℝ)^S.card * (∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) *
+          multiTerm (boxAt (J k) P a) S n *
+          ((commonAtoms (boxAt (J k) P a)).eval
+              (fun x => g ((∑ j ∈ S, coordLog (J k) j.val) + x))
+            - corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) j.val) S))
+        = (-1:ℝ)^s *
+            ((∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+              ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+                (commonAtoms (boxAt (J k) P a)).eval
+                  (fun x => g ((∑ j ∈ S, coordLog (J k) j.val) + x))))
+            - (∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+              ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+                corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) j.val) S))) := by
+      rw [mul_sub, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun S hS => ?_
+      rw [(Finset.mem_powersetCard.mp hS).2]
+      ring
+    rw [hA]
+    field_simp
+    ring
+  have hsum := tendsto_finset_sum (Finset.range (n+1)) hsize
+  have hval : ∑ s ∈ Finset.range (n+1), ((-1:ℝ)^s / (Nat.factorial s : ℝ)) *
+      ((Nat.factorial n : ℝ) * compSum s n * iterAvg a n (Rank.J a g) 0)
+      = (Nat.factorial n : ℝ) * cancelSeq n * iterAvg a n (Rank.J a g) 0 := by
+    have hfactor : (Nat.factorial n : ℝ) *
+        (∑ s ∈ Finset.range (n+1), ((-1:ℝ)^s / (Nat.factorial s : ℝ)) * compSum s n) *
+          iterAvg a n (Rank.J a g) 0
+        = ∑ s ∈ Finset.range (n+1), ((-1:ℝ)^s / (Nat.factorial s : ℝ)) *
+            ((Nat.factorial n : ℝ) * compSum s n * iterAvg a n (Rank.J a g) 0) := by
+      rw [Finset.mul_sum, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun s _ => by ring
+    rw [← cancelSeq_range (le_refl (n+1)), ← hfactor]
+  rw [hval] at hsum
+  refine hsum.congr fun k => ?_
+  rw [moment_grouped (J k) P ha hg n]
+  refine ((powerset_to_sizes (boxAt (J k) P a) n
+    (fun S => ((-1:ℝ)^S.card * (∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) *
+      surjSum (boxAt (J k) P a) S n *
+      ((commonAtoms (boxAt (J k) P a)).eval
+          (fun x => g ((∑ j ∈ S, coordLog (J k) j.val) + x))
+        - corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) j.val) S))) ?_).trans ?_).symm
+  · intro S hS
+    simp only [surjSum_multinomial, multiTerm_eq_zero_of_card_lt _ S hS, mul_zero, zero_mul]
+  · refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun S _ => ?_
+    simp only [surjSum_multinomial]
+
+/-- The limit value of `moment_limit` is the source jet of the paper: the
+average of `g`, minus the average of `J a g`, and nothing beyond. -/
+theorem source_value {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : ℕ) :
+    (Nat.factorial n : ℝ) * cancelSeq n * iterAvg a n (Rank.J a g) 0
+      = DiffTrace.sourceTest a g n := by
+  rcases n with _ | n
+  · have h0 : (Nat.factorial 0 : ℝ) * cancelSeq 0 * iterAvg a 0 (Rank.J a g) 0
+        = Rank.J a g 0 := by
+      rw [cancelSeq_zero]
+      simp [iterAvg]
+    rw [h0, Rank.J, DiffTrace.sourceTest]
+    refine intervalIntegral.integral_congr fun x _ => ?_
+    norm_num
+  · rcases n with _ | m
+    · have h1 : (Nat.factorial 1 : ℝ) * cancelSeq 1 * iterAvg a 1 (Rank.J a g) 0
+          = -(shiftPow a 0 (Rank.J a g) 0) := by
+        rw [cancelSeq_one]
+        simp [iterAvg]
+      rw [h1, source_one, shiftPow]
+      simp only [pow_zero, one_mul, zero_add]
+    · have hz2 : cancelSeq (m+1+1) = 0 := by rw [cancelSeq_eq]; norm_num
+      rw [hz2, mul_zero, zero_mul, DiffTrace.sourceTest]
+      simp
+
+include E hp hd hm hw hq in
+/-- Theorem 21.1's first coefficients, in the limit: the jet of (21.4)
+converges to the source jet. -/
+theorem first_coefficients_limit (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : ℕ) :
+    Tendsto (fun k => singleMoment (boxAt (J k) P a) (extension a g) n) atTop
+      (𝓝 (DiffTrace.sourceTest a g n)) := by
+  rw [← source_value ha hg n]
+  exact moment_limit J P E hp hd hm hw hq ha hg n
+
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

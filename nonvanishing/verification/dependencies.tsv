@@ -1165,3 +1165,6 @@ QuadraticTwists.Exceptions.ratio			Exceptions.LogData
 QuadraticTwists.Exceptions.ratio_limit	Exceptions.mixed_difference Exceptions.ratio	Exceptions.mixed_difference Exceptions.ratio	Exceptions.LogData
 QuadraticTwists.Exceptions.inv_sqrt_sum			
 QuadraticTwists.Exceptions.inverse_quarter			
+QuadraticTwists.Exceptions.frequency_sum	Exceptions.inv_sqrt_sum Exceptions.inverse_quarter	Exceptions.inv_sqrt_sum Exceptions.inverse_quarter	
+QuadraticTwists.Exceptions.scaled_frequencies	Exceptions.frequency_sum	Exceptions.frequency_sum Exceptions.inv_sqrt_sum Exceptions.inverse_quarter	
+QuadraticTwists.Exceptions.local_remainder			

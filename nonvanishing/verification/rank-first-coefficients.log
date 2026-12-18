@@ -1,0 +1,60 @@
+corr_group_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    ∀ (n s : ℕ),
+                      Filter.Tendsto
+                        (fun k =>
+                          ↑s.factorial *
+                            ∑ S ∈ Finset.powersetCard s Finset.univ,
+                              (∏ j ∈ S, 1 / ((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+                                corrSet (boxAt (J k) P a) g (∑ j ∈ S, coordLog (J k) ↑j) S)
+                        Filter.atTop (nhds 0)
+moment_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    ∀ (n : ℕ),
+                      Filter.Tendsto (fun k => singleMoment (boxAt (J k) P a) (extension a g) n) Filter.atTop
+                        (nhds (↑n.factorial * cancelSeq n * iterAvg a n (QuadraticTwists.Rank.J a g) 0))
+@source_value : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (n : ℕ),
+          ↑n.factorial * cancelSeq n * iterAvg a n (QuadraticTwists.Rank.J a g) 0 =
+            QuadraticTwists.DiffTrace.sourceTest a g n
+first_coefficients_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    ∀ (n : ℕ),
+                      Filter.Tendsto (fun k => singleMoment (boxAt (J k) P a) (extension a g) n) Filter.atTop
+                        (nhds (QuadraticTwists.DiffTrace.sourceTest a g n))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_group_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

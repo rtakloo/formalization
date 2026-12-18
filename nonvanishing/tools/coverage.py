@@ -729,3 +729,19 @@ check(rankprofile + "main_group_tendsto", [
     rankprofile + "group_to_nested", rankprofile + "nested_prime_inner",
     rankprofile + "non_injective_group_tendsto", rankprofile + "nestedInt_factorial",
     rankprofile + "multinomial_factorial_sum", rankprofile + "inner_bounded"])
+check(rankprofile + "corr_set_le_half", [rankprofile + "mass_meets_set"])
+check(rankprofile + "pinned_defect_bound", [rankprofile + "tuple_prod_sum"])
+check(rankprofile + "corr_group_to_tuples", [
+    rankprofile + "multiTerm_reindex", rankprofile + "sum_injective_image"])
+check(rankprofile + "corr_group_tendsto", [
+    rankprofile + "corr_set_le_half", rankprofile + "corr_group_to_tuples",
+    rankprofile + "pinned_defect_bound", rankprofile + "share_pow_tendsto",
+    rankprofile + "prime_weight_bound", rankprofile + "multiTerm_nonneg"])
+check(rankprofile + "moment_limit", [
+    rankprofile + "moment_grouped", rankprofile + "surjSum_multinomial",
+    rankprofile + "powerset_to_sizes", rankprofile + "main_group_tendsto",
+    rankprofile + "corr_group_tendsto", rankprofile + "cancelSeq_range"])
+check(rankprofile + "source_value", [
+    rankprofile + "cancelSeq_eq", rankprofile + "source_one"])
+check(rankprofile + "first_coefficients_limit", [
+    rankprofile + "moment_limit", rankprofile + "source_value"])
