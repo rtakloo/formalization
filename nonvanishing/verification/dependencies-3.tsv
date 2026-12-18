@@ -1,5 +1,4 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
-QuadraticTwists.Moments.Family.growing_prefix	Moments.Family.failed_blocks Moments.Family.mass_le_total	Moments.Family.failed_blocks Moments.Family.mass_le_total	Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.total Moments.Family.w Moments.Lower
 QuadraticTwists.Moments.Family.tested_constant			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.count Moments.Family.leakage Moments.Family.mean Moments.Family.size Moments.Family.tested Moments.Family.w
 QuadraticTwists.Moments.Family.tested_sub			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.leakage Moments.Family.mean Moments.Family.size Moments.Family.tested Moments.Family.w
 QuadraticTwists.Moments.Family.local_to_global	Moments.Family.cauchy Moments.Family.mass_le_total Moments.Family.mass_nonneg Moments.Family.tested_sub Moments.lower_transfer	Moments.Family.cauchy Moments.Family.mass_le_total Moments.Family.mass_nonneg Moments.Family.tangent Moments.Family.tested_sub Moments.lower_of_limit Moments.lower_transfer	Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.leakage Moments.Family.mass Moments.Family.mean Moments.Family.second Moments.Family.size Moments.Family.tested Moments.Family.total Moments.Family.w Moments.Lower
@@ -1165,3 +1164,5 @@ QuadraticTwists.Separation.lift_permutation
 QuadraticTwists.Separation.dyadic			Separation.Split
 QuadraticTwists.Separation.scaled			
 QuadraticTwists.Separation.first_congruence			
+QuadraticTwists.Separation.odd_lifts	Separation.plain_quotient Separation.ramified_quotient	Separation.plain_quotient Separation.ramified_quotient	Separation.Quad Separation.Quad.val Separation.plain Separation.ramified
+QuadraticTwists.Separation.crt_expansion			

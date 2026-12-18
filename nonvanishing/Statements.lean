@@ -3860,8 +3860,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.group_to_nested
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_group_tendsto
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jay_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_inner
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_bounded
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_group_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

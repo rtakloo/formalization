@@ -3860,8 +3860,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.group_to_nested
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_group_tendsto
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jay_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_inner
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_bounded
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_group_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

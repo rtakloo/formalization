@@ -722,3 +722,10 @@ check(rankprofile + "non_injective_tendsto", [
     rankprofile + "prime_weight_bound"])
 check(rankprofile + "non_injective_group_tendsto", [
     rankprofile + "non_injective_tendsto"])
+check(rankprofile + "jay_bound", [rankprofile + "jay_vanishPast"])
+check(rankprofile + "inner_bounded", [
+    rankprofile + "jay_bound", rankprofile + "inner_global"])
+check(rankprofile + "main_group_tendsto", [
+    rankprofile + "group_to_nested", rankprofile + "nested_prime_inner",
+    rankprofile + "non_injective_group_tendsto", rankprofile + "nestedInt_factorial",
+    rankprofile + "multinomial_factorial_sum", rankprofile + "inner_bounded"])

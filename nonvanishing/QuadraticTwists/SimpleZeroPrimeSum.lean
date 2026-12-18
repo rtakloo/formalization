@@ -3028,6 +3028,16 @@ theorem non_injective_group_tendsto (ha : 0 < a) {G : ℝ} (hG : 0 ≤ G) (s n :
       rw [Finset.sum_congr rfl (fun c (_ : c ∈ (Finset.piAntidiag (univ : Finset (Fin (m+2))) n).filter
           (fun c => ∀ r, c r ≠ 0)) => Finset.mul_sum _ _ _), Finset.sum_comm]
 
+theorem jay_bound {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    ∃ G : ℝ, 0 ≤ G ∧ ∀ y, 0 ≤ y → |Rank.J a g y| ≤ G := by
+  obtain ⟨G, hG⟩ := (isCompact_Icc (a := (0:ℝ)) (b := a)).exists_bound_of_continuousOn
+    (Rank.j_smooth hg.1 a).continuous.continuousOn
+  refine ⟨max G 0, le_max_right _ _, fun y hy => ?_⟩
+  by_cases hya : y ≤ a
+  · exact le_trans (hG y ⟨hy, hya⟩) (le_max_left _ _)
+  · rw [jay_vanishPast hg y (le_of_not_le hya), abs_zero]
+    exact le_max_right _ _
+
 include E hp hd hm hw hq in
 theorem inner_global (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ y, 0 ≤ y →
@@ -3099,5 +3109,137 @@ theorem nested_prime_inner (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (
     rw [mul_div_assoc', div_le_iff₀ hden]
     nlinarith [hε.le]
   linarith
+
+include E hp hd hm hw hq in
+/-- The moving inner average is bounded from zero on, uniformly in k once
+k is large: it is within one of its limit, which is bounded. -/
+theorem inner_bounded (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    ∃ G : ℝ, 0 ≤ G ∧ ∀ᶠ k in atTop, ∀ y, 0 ≤ y →
+      |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))| ≤ G := by
+  obtain ⟨G, hG0, hG⟩ := jay_bound hg
+  refine ⟨G + 1, by linarith, ?_⟩
+  filter_upwards [inner_global J P E hp hd hm hw hq ha hg 1 one_pos] with k hk y hy
+  have h1 := hk y hy
+  have h2 := hG y hy
+  have h3 : |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))|
+      ≤ |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x)) - Rank.J a g y|
+        + |Rank.J a g y| := by
+    simpa using abs_add ((commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))
+      - Rank.J a g y) (Rank.J a g y)
+  linarith
+
+include E hp hd hm hw hq in
+/-- The limit of one size of the main term.  `group_to_nested` turns the
+subsets of that size into nested prime sums over compositions,
+`nested_prime_inner` sends each of those to its integral,
+`non_injective_group_tendsto` discards the repeated places, and
+`nestedInt_factorial` evaluates every composition as the same n-fold
+average -- so only the numbers of `compSum` are left. -/
+theorem main_group_tendsto (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n s : ℕ) :
+    Tendsto (fun k => (s.factorial : ℝ) *
+        ∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+          ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+            (commonAtoms (boxAt (J k) P a)).eval
+              (fun x => g ((∑ j ∈ S, coordLog (J k) j.val) + x))))
+      atTop (𝓝 ((n.factorial : ℝ) * compSum s n * iterAvg a n (Rank.J a g) 0)) := by
+  classical
+  have hJ : ContDiff ℝ ∞ (Rank.J a g) := Rank.j_smooth hg.1 a
+  have hJV : VanishPast a (Rank.J a g) := jay_vanishPast hg
+  obtain ⟨G, hG0, hGk⟩ := inner_bounded J P E hp hd hm hw hq ha hg
+  -- the inner average, cut off below zero and switched off where the bound fails
+  set Fk : ℕ → ℝ → ℝ := fun k y =>
+    if (∀ z, 0 ≤ z → |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (z + x))| ≤ G)
+      then (commonAtoms (boxAt (J k) P a)).eval (fun x => g (max y 0 + x)) else 0 with hFkdef
+  have hFkb : ∀ k y, |Fk k y| ≤ G := by
+    intro k y
+    rw [hFkdef]
+    by_cases hb : (∀ z, 0 ≤ z →
+        |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (z + x))| ≤ G)
+    · simp only [if_pos hb]
+      exact hb (max y 0) (le_max_right _ _)
+    · simp only [if_neg hb, abs_zero]
+      exact hG0
+  -- the main term of one size, as a nested prime sum minus the repeated places
+  have hterm : ∀ k, (s.factorial : ℝ) *
+      (∑ S ∈ Finset.powersetCard s (univ : Finset (boxAt (J k) P a).Place),
+        ((∏ j ∈ S, 1/((boxAt (J k) P a).p j - 1)) * multiTerm (boxAt (J k) P a) S n *
+          (commonAtoms (boxAt (J k) P a)).eval
+            (fun x => g ((∑ j ∈ S, coordLog (J k) j.val) + x))))
+      = (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              nestedPrime (boxAt (J k) P a) (List.ofFn (fun r => c r - 1))
+                (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))) 0)
+        - ∑ t ∈ (univ : Finset (Fin s → (boxAt (J k) P a).Place)).filter
+            (fun t => ¬ Function.Injective t),
+            (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+                (fun c => ∀ r, c r ≠ 0),
+              (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                ((∏ r, coordLog (J k) (t r).val ^ c r /
+                    ((boxAt (J k) P a).p (t r) - 1)) *
+                  (commonAtoms (boxAt (J k) P a)).eval
+                    (fun x => g ((∑ r, coordLog (J k) (t r).val) + x)))) := by
+    intro k
+    have h := group_to_nested (boxAt (J k) P a)
+      (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))) s n
+    simpa only [boxAt_J] using h
+  rw [tendsto_congr hterm]
+  -- the nested prime sums converge to the iterated integrals
+  have hmain : Tendsto (fun k =>
+      ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+        (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          nestedPrime (boxAt (J k) P a) (List.ofFn (fun r => c r - 1))
+            (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))) 0)
+      atTop (𝓝 (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+          (fun c => ∀ r, c r ≠ 0),
+        (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          nestedInt a (List.ofFn (fun r => c r - 1)) (Rank.J a g) 0)) :=
+    tendsto_finset_sum _ fun c _ =>
+      (nested_prime_inner J P E hp hd hm hw hq ha hg (List.ofFn (fun r => c r - 1))).const_mul _
+  -- the repeated places are negligible
+  have hrest : Tendsto (fun k =>
+      ∑ t ∈ (univ : Finset (Fin s → (boxAt (J k) P a).Place)).filter
+        (fun t => ¬ Function.Injective t),
+        (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            ((∏ r, coordLog (J k) (t r).val ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+              (commonAtoms (boxAt (J k) P a)).eval
+                (fun x => g ((∑ r, coordLog (J k) (t r).val) + x))))) atTop (𝓝 0) := by
+    have hz := non_injective_group_tendsto J P E hd hm hw hq ha hG0 s n Fk hFkb
+    refine hz.congr' ?_
+    filter_upwards [hGk] with k hk
+    refine Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun c _ => ?_
+    have hsum0 : (0:ℝ) ≤ ∑ r, coordLog (J k) (t r).val :=
+      Finset.sum_nonneg fun r _ => coordLog_place_nonneg _ (t r)
+    have : Fk k (∑ r, coordLog (J k) (t r).val)
+        = (commonAtoms (boxAt (J k) P a)).eval
+            (fun x => g ((∑ r, coordLog (J k) (t r).val) + x)) := by
+      rw [hFkdef]
+      simp only [if_pos hk, max_eq_left hsum0]
+    rw [this]
+  -- the limit value
+  have hval : (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+        (fun c => ∀ r, c r ≠ 0),
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        nestedInt a (List.ofFn (fun r => c r - 1)) (Rank.J a g) 0)
+      = (n.factorial : ℝ) * compSum s n * iterAvg a n (Rank.J a g) 0 := by
+    rw [← multinomial_factorial_sum s n, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    have hpos : ∀ d ∈ List.ofFn c, 1 ≤ d := by
+      intro d hd
+      obtain ⟨r, rfl⟩ := List.mem_ofFn.mp hd
+      exact Nat.one_le_iff_ne_zero.mpr ((Finset.mem_filter.mp hc).2 r)
+    have hsum : ∑ r : Fin s, c r = n := (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hc).1).1
+    have hmap : (List.ofFn c).map (fun d => d - 1) = List.ofFn (fun r => c r - 1) := by
+      rw [List.map_ofFn]
+      rfl
+    have hfac := nestedInt_factorial ha (List.ofFn c) hpos (Rank.J a g) hJ hJV 0 le_rfl
+    rw [hmap] at hfac
+    rw [hfac, List.map_ofFn, List.prod_ofFn, List.sum_ofFn, hsum]
+    simp only [Function.comp_apply]
+    ring
+  rw [← hval]
+  have := hmain.sub hrest
+  rw [sub_zero] at this
+  exact this
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
