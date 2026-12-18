@@ -30871,6 +30871,34 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_abs_le_nonneg :
   {A : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms} {a : ℝ},
   A.On a →
     ∀ {g : ℝ → ℝ} {c : ℝ}, c < a → (∀ (x : ℝ), c ≤ x → g x = 0) → ∀ {y : ℝ}, a ≤ y → (A.eval fun x => g (y + x)) = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_eq_zero_of_card_lt : ∀
+  (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place) {n : ℕ},
+  n < S.card → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm B S n = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_factorial_sum : ∀ (s n : ℕ),
+  ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+      ↑(Nat.multinomial Finset.univ c) * ∏ r, ↑(c r - 1).factorial =
+    ↑n.factorial * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.compSum s n
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_term_sum : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box)
+  (F : ℝ → ℝ) {s : ℕ} (c : Fin s → ℕ),
+  (∀ (r : Fin s), c r ≠ 0) →
+    ∑ t,
+        (∏ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑(t r) ^ c r / (C.p (t r) - 1)) *
+          F (∑ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑(t r)) =
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime C (List.ofFn fun r => c r - 1) F 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.group_to_nested : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box)
+  (F : ℝ → ℝ) (s n : ℕ),
+  ↑s.factorial *
+      ∑ S ∈ Finset.powersetCard s Finset.univ,
+        (∏ j ∈ S, 1 / (C.p j - 1)) * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm C S n *
+          F (∑ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑j) =
+    ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+        ↑(Nat.multinomial Finset.univ c) *
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime C (List.ofFn fun r => c r - 1) F 0 -
+      ∑ t ∈ {t | ¬Function.Injective t},
+        ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+          ↑(Nat.multinomial Finset.univ c) *
+            ((∏ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑(t r) ^ c r / (C.p (t r) - 1)) *
+              F (∑ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑(t r)))
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
   (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

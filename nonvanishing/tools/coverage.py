@@ -711,3 +711,9 @@ check(rankprofile + "nested_prime_inner", [
     rankprofile + "inner_global", rankprofile + "nested_prime_limit",
     rankprofile + "nestedPrime_sub", rankprofile + "nestedPrime_abs_le_nonneg",
     rankprofile + "prime_weight_bound"])
+check(rankprofile + "multiTerm_eq_zero_of_card_lt", [])
+check(rankprofile + "multinomial_factorial_sum", [])
+check(rankprofile + "tuple_term_sum", [rankprofile + "nestedPrime_tuple"])
+check(rankprofile + "group_to_nested", [
+    rankprofile + "multiTerm_reindex", rankprofile + "sum_injective_image",
+    rankprofile + "tuple_term_sum"])

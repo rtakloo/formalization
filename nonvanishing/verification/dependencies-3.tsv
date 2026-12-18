@@ -1,6 +1,4 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
-QuadraticTwists.Moments.Family.leakage_tendsto_zero	Moments.Family.cauchy Moments.Family.mass_nonneg	Moments.Family.cauchy Moments.Family.mass_nonneg Moments.Family.tangent	Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.leakage Moments.Family.mass Moments.Family.mean Moments.Family.second Moments.Family.size Moments.Family.total Moments.Family.w
-QuadraticTwists.Moments.Family.fixed_list_of_pairs	Moments.Family.fixed_list	Moments.Family.fixed_list Moments.Family.from_moments Moments.Family.profile_bound Moments.Family.tangent Moments.lower_of_limit	Moments.Family Moments.Family.Bounds Moments.Family.Event Moments.Family.Profile Moments.Family.Stat Moments.Family.leakage Moments.Family.mass Moments.Family.mean Moments.Family.second Moments.Family.size Moments.Family.w Moments.Lower
 QuadraticTwists.Moments.Family.failed_blocks			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.total Moments.Family.w
 QuadraticTwists.Moments.Family.growing_prefix	Moments.Family.failed_blocks Moments.Family.mass_le_total	Moments.Family.failed_blocks Moments.Family.mass_le_total	Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.total Moments.Family.w Moments.Lower
 QuadraticTwists.Moments.Family.tested_constant			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.count Moments.Family.leakage Moments.Family.mean Moments.Family.size Moments.Family.tested Moments.Family.w
@@ -1163,3 +1161,6 @@ QuadraticTwists.Separation.ramified_split	Separation.Quad.bound Separation.bit_e
 QuadraticTwists.Separation.odd_split	Separation.Split.add Separation.plain_split Separation.ramified_split	Separation.Quad.bound Separation.Split.add Separation.bit_eq Separation.plain_split Separation.ramified_split Separation.scale_ne Separation.split_reindex	Separation.Quad Separation.Quad.val Separation.Split Separation.bit Separation.flag Separation.plain Separation.ramified Separation.scale
 QuadraticTwists.Separation.plain_quotient			Separation.Quad Separation.Quad.val
 QuadraticTwists.Separation.ramified_quotient			Separation.Quad Separation.Quad.val
+QuadraticTwists.Separation.outside	Separation.Quad.bound Separation.atom	Separation.Quad.bound Separation.atom	Separation.Quad Separation.Quad.val Separation.Split
+QuadraticTwists.Separation.lift_permutation			
+QuadraticTwists.Separation.dyadic			Separation.Split

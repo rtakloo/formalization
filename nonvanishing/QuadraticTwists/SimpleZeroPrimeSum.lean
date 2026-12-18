@@ -2724,6 +2724,136 @@ theorem eval_vanish_of_on {A : Atoms} {a : ℝ} (hA : A.On a) {g : ℝ → ℝ} 
   · have hu := (hA i).2 hwi
     rw [hz (y + A.u i) (by linarith [hu.1]), mul_zero]
 
+/-- A tuple of length `n` has support of size at most `n`, so a subset
+larger than `n` carries no term at all. -/
+theorem multiTerm_eq_zero_of_card_lt (S : Finset B.Place) {n : ℕ} (h : n < S.card) :
+    multiTerm B S n = 0 := by
+  rw [multiTerm]
+  refine Finset.sum_eq_zero fun k hk => ?_
+  exfalso
+  obtain ⟨hk1, hk2⟩ := Finset.mem_filter.mp hk
+  have hsum : ∑ j ∈ S, k j = n := (Finset.mem_piAntidiag.mp hk1).1
+  have hge : S.card ≤ ∑ j ∈ S, k j := by
+    calc S.card = ∑ _j ∈ S, 1 := by rw [Finset.sum_const, smul_eq_mul, mul_one]
+      _ ≤ ∑ j ∈ S, k j := Finset.sum_le_sum fun j hj => Nat.one_le_iff_ne_zero.mpr (hk2 j hj)
+  omega
+
+/-- The multinomial weight of a composition, cut down by the factorials
+that `nestedInt_factorial` leaves behind, is `n!` times the reciprocal
+product.  This is where the numbers of `compSum` enter. -/
+theorem multinomial_factorial_sum (s n : ℕ) :
+    ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+        (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          ∏ r, (((c r - 1).factorial : ℕ) : ℝ)
+      = (n.factorial : ℝ) * compSum s n := by
+  rw [compSum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c hc => ?_
+  obtain ⟨hc1, hc2⟩ := Finset.mem_filter.mp hc
+  have hsum : ∑ r : Fin s, c r = n := (Finset.mem_piAntidiag.mp hc1).1
+  have hspec := Nat.multinomial_spec (univ : Finset (Fin s)) c
+  rw [hsum] at hspec
+  have hcast : (∏ r : Fin s, ((c r).factorial : ℝ)) *
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) = (n.factorial : ℝ) := by
+    have := congrArg (fun m : ℕ => (m : ℝ)) hspec
+    push_cast at this
+    exact this
+  have hprod : ∏ r : Fin s, (((c r - 1).factorial : ℕ) : ℝ)
+      = (∏ r : Fin s, ((c r).factorial : ℝ)) * ∏ r : Fin s, (1 / (c r : ℝ)) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun r _ => ?_
+    have hcr : c r ≠ 0 := hc2 r
+    have hne : ((c r : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr hcr
+    have hfac : ((c r).factorial : ℝ) = (c r : ℝ) * (((c r - 1).factorial : ℕ) : ℝ) := by
+      have : (c r).factorial = (c r) * (c r - 1).factorial := by
+        obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hcr
+        rw [hm, Nat.factorial_succ, Nat.succ_sub_one]
+      exact_mod_cast congrArg (fun m : ℕ => (m : ℝ)) this
+    rw [hfac]
+    field_simp
+  rw [hprod, ← mul_assoc]
+  rw [show (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+      ∏ r : Fin s, ((c r).factorial : ℝ)
+    = (∏ r : Fin s, ((c r).factorial : ℝ)) *
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) from by ring, hcast]
+
+/-- A composition read as a tuple sum: the nested prime sum of a
+composition is the sum over all tuples of that length. -/
+theorem tuple_term_sum (C : Box) (F : ℝ → ℝ) {s : ℕ}
+    (c : Fin s → ℕ) (hc : ∀ r, c r ≠ 0) :
+    ∑ t : Fin s → C.Place,
+        (∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+          F (∑ r, coordLog C.J (t r).val)
+      = nestedPrime C (List.ofFn (fun r => c r - 1)) F 0 := by
+  rw [nestedPrime_tuple C F s (fun r => c r - 1) 0]
+  refine Finset.sum_congr rfl fun t _ => ?_
+  have hpow : ∀ r : Fin s, c r - 1 + 1 = c r :=
+    fun r => Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr (hc r))
+  simp only [hpow, zero_add]
+
+/-- One size of the expansion, from subsets to the nested prime sum.  The
+`s!` counts the orderings of a subset, `multiTerm_reindex` turns the
+multinomial expansion on a subset into one on a tuple, and
+`tuple_term_sum` recognizes the result as a nested prime sum -- at the
+cost of the tuples that are not injective, which are subtracted off. -/
+theorem group_to_nested (C : Box) (F : ℝ → ℝ) (s n : ℕ) :
+    (s.factorial : ℝ) * ∑ S ∈ Finset.powersetCard s (univ : Finset C.Place),
+        ((∏ j ∈ S, 1/(C.p j - 1)) * multiTerm C S n *
+          F (∑ j ∈ S, coordLog C.J j.val))
+      = (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              nestedPrime C (List.ofFn (fun r => c r - 1)) F 0)
+        - ∑ t ∈ (univ : Finset (Fin s → C.Place)).filter (fun t => ¬ Function.Injective t),
+            (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+                (fun c => ∀ r, c r ≠ 0),
+              (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+                  F (∑ r, coordLog C.J (t r).val))) := by
+  have hinj : ∀ t ∈ (univ : Finset (Fin s → C.Place)).filter (fun t => Function.Injective t),
+      ((∏ j ∈ Finset.image t univ, 1/(C.p j - 1)) * multiTerm C (Finset.image t univ) n *
+        F (∑ j ∈ Finset.image t univ, coordLog C.J j.val))
+      = ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+              F (∑ r, coordLog C.J (t r).val)) := by
+    intro t ht
+    have hti : Function.Injective t := (Finset.mem_filter.mp ht).2
+    rw [multiTerm_reindex C hti,
+      Finset.prod_image (fun x _ y _ h => hti h),
+      Finset.sum_image (fun x _ y _ h => hti h),
+      Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    have hsplit : ∏ r, (coordLog C.J (t r).val ^ c r / (C.p (t r) - 1))
+        = (∏ r, coordLog C.J (t r).val ^ c r) * ∏ r, (1/(C.p (t r) - 1)) := by
+      rw [← Finset.prod_mul_distrib]
+      exact Finset.prod_congr rfl fun r _ => by rw [div_eq_mul_one_div]
+    rw [hsplit]
+    ring
+  have hall : ∑ t : Fin s → C.Place,
+      (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+        (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+            F (∑ r, coordLog C.J (t r).val)))
+      = ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            nestedPrime C (List.ofFn (fun r => c r - 1)) F 0 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    rw [← Finset.mul_sum,
+      tuple_term_sum C F c (fun r => (Finset.mem_filter.mp hc).2 r)]
+  have hsplit2 := Finset.sum_filter_add_sum_filter_not
+    (univ : Finset (Fin s → C.Place)) (fun t => Function.Injective t)
+    (fun t => ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+        (fun c => ∀ r, c r ≠ 0),
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        ((∏ r, coordLog C.J (t r).val ^ c r / (C.p (t r) - 1)) *
+          F (∑ r, coordLog C.J (t r).val)))
+  rw [hall] at hsplit2
+  rw [Finset.mul_sum, ← sum_injective_image C
+    (fun S => (∏ j ∈ S, 1/(C.p j - 1)) * multiTerm C S n *
+      F (∑ j ∈ S, coordLog C.J j.val)),
+    Finset.sum_congr rfl hinj]
+  linarith [hsplit2]
+
 include E hp hd hm hw hq in
 theorem inner_global (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ y, 0 ≤ y →

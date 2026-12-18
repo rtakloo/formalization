@@ -1,0 +1,22 @@
+multiTerm_eq_zero_of_card_lt : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place) {n : ℕ},
+  n < S.card → multiTerm B S n = 0
+multinomial_factorial_sum : ∀ (s n : ℕ),
+  ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+      ↑(Nat.multinomial Finset.univ c) * ∏ r, ↑(c r - 1).factorial =
+    ↑n.factorial * compSum s n
+group_to_nested : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box) (F : ℝ → ℝ) (s n : ℕ),
+  ↑s.factorial *
+      ∑ S ∈ Finset.powersetCard s Finset.univ,
+        (∏ j ∈ S, 1 / (C.p j - 1)) * multiTerm C S n * F (∑ j ∈ S, coordLog C.J ↑j) =
+    ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+        ↑(Nat.multinomial Finset.univ c) * nestedPrime C (List.ofFn fun r => c r - 1) F 0 -
+      ∑ t ∈ {t | ¬Function.Injective t},
+        ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+          ↑(Nat.multinomial Finset.univ c) *
+            ((∏ r, coordLog C.J ↑(t r) ^ c r / (C.p (t r) - 1)) * F (∑ r, coordLog C.J ↑(t r)))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_factorial_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.group_to_nested' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

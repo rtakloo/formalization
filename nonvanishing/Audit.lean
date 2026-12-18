@@ -3854,6 +3854,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_abs_le_nonneg
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jay_vanishPast
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_vanish_of_on
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_eq_zero_of_card_lt
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_factorial_sum
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_term_sum
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.group_to_nested
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_inner
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
