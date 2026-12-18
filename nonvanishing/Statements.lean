@@ -3823,6 +3823,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_zero
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_reindex
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_reindex
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_succ
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_tuple
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

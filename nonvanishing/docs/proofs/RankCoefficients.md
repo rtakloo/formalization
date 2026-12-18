@@ -100,10 +100,13 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 **The composition reindexed.** `multiTerm_reindex` carries the group over the image of an injective tuple to a sum over the compositions of n on `Fin s` with every part positive, which is the shape a `nestedPrime` has. The bijection is `k ↦ k ∘ t` with inverse `extend`, the choice-free extension `extend t c j = Σ_r [t r = j] c r`; `extend_apply` and `extend_zero` give its two values, and `multinomial_reindex` says the multinomial coefficient does not see the reindexing, again by cancelling `Nat.multinomial_spec` against itself.
 
+**The nested sum as a tuple sum.** `nestedPrime_tuple` writes a nested prime sum, indexed by the composition `c : Fin s → ℕ` through `List.ofFn c`, as one sum over the tuples `t : Fin s → Place` of the product of the levels' weights against `F` at the accumulated shift. The induction peels the head with `List.ofFn_succ` on one side and the `consEquiv` of this file on the other; `Fin.prod_univ_succ` and `Fin.sum_univ_succ` then match the two. This is the form in which the injective tuples left by the assembly can be compared with the nested sum, whose limit `nested_prime_tendsto` gives.
+
 **What remains.**
 
-1. Assemble: `moment_grouped`, then `surjSum_multinomial`, then `sum_injective_image` over each size, then `multiTerm_reindex` on each injective tuple, leaves for each composition a sum over the injective tuples, which differs from the `nestedPrime` of `nested_prime_tendsto` by the repeats shown negligible above.
-2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
-3. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
+1. The non-injective tuples are negligible. A tuple with t r = t r' for some r < r' contributes a sum that factorises: the levels away from r and r' give their total weights, and the two merged levels give Σ_p l_p^{c_r + c_r' + 2}/(p−1)², which `share_pow_tendsto` sends to zero. The bound on the factors is `nestedPrime_abs_le`. In tuple form this needs the factorisation of a constrained product-sum over `Fin s`, which is the piece not yet written.
+2. Put the chain together: `moment_grouped`, `surjSum_multinomial`, `sum_injective_image` over each size, `multiTerm_reindex` on each injective tuple, then `nestedPrime_tuple` and `nested_prime_tendsto` with the non-injective tuples discarded by step 1.
+3. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
+4. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
 
 Then (21.5): `MixedCoefficients` and `MixedTrace`. Sections 22-30 are outside the scope of this formalization.

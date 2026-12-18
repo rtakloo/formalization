@@ -674,3 +674,5 @@ check(rankprofile + "extend_apply", [])
 check(rankprofile + "multiTerm_reindex", [
     rankprofile + "extend_apply", rankprofile + "extend_zero",
     rankprofile + "multinomial_reindex"])
+check(rankprofile + "sum_tuple_succ", [])
+check(rankprofile + "nestedPrime_tuple", [rankprofile + "sum_tuple_succ"])

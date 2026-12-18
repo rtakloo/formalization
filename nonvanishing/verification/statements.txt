@@ -30726,6 +30726,14 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multiTerm_reindex : ∀ (B 
       ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
         ↑(Nat.multinomial Finset.univ c) *
           ∏ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑(t r) ^ c r
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_succ : ∀ {α : Type} [inst : Fintype α] {n : ℕ}
+  (f : (Fin (n + 1) → α) → ℝ), ∑ t, f t = ∑ a, ∑ t', f (Fin.cons a t')
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_tuple : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box)
+  (F : ℝ → ℝ) (s : ℕ) (c : Fin s → ℕ) (x : ℝ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime C (List.ofFn c) F x =
+    ∑ t,
+      (∏ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑(t r) ^ (c r + 1) / (C.p (t r) - 1)) *
+        F (x + ∑ r, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog C.J ↑(t r))
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small : ∀ {a δ : ℝ},
   0 ≤ δ → 0 < a → a < QuadraticTwists.Residue.length δ → a < 1 / 3
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)

@@ -1155,3 +1155,4 @@ QuadraticTwists.Arithmetic.Sieve.mollifier_norm	Arithmetic.Sieve.sharp_mix_norm	
 QuadraticTwists.Moments.lower_of_limit			Moments.Lower
 QuadraticTwists.Moments.lower_transfer	Moments.lower_of_limit	Moments.lower_of_limit	Moments.Lower
 QuadraticTwists.Moments.lower_ratio			Moments.Lower
+QuadraticTwists.Moments.Family.mass_nonneg			Moments.Family Moments.Family.Event Moments.Family.Stat Moments.Family.mass Moments.Family.mean Moments.Family.size Moments.Family.w

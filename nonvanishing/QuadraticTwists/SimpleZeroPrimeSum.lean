@@ -2005,4 +2005,47 @@ theorem multiTerm_reindex {s n : ℕ} {t : Fin s → B.Place} (ht : Function.Inj
   · intro k hk
     rw [multinomial_reindex B ht k, Finset.prod_image (fun x _ y _ h => ht h)]
 
+/-- Splitting a tuple into its head and its tail. -/
+def consEquiv (α : Type) (n : ℕ) : (Fin (n+1) → α) ≃ α × (Fin n → α) where
+  toFun f := (f 0, Fin.tail f)
+  invFun p := Fin.cons p.1 p.2
+  left_inv f := Fin.cons_self_tail f
+  right_inv p := by simp
+
+theorem sum_tuple_succ {α : Type} [Fintype α] {n : ℕ} (f : (Fin (n+1) → α) → ℝ) :
+    ∑ t : Fin (n+1) → α, f t = ∑ a : α, ∑ t' : Fin n → α, f (Fin.cons a t') := by
+  have h1 : ∑ t : Fin (n+1) → α, f t = ∑ p : α × (Fin n → α), f (Fin.cons p.1 p.2) := by
+    refine Fintype.sum_equiv (consEquiv α n) _ _ fun t => ?_
+    show f t = f (Fin.cons (t 0) (Fin.tail t))
+    rw [Fin.cons_self_tail]
+  rw [h1, Fintype.sum_prod_type]
+
+/-- A nested prime sum written as one sum over tuples of places.  This is
+the form in which the injective tuples of the assembly can be compared
+with it. -/
+theorem nestedPrime_tuple (C : Box) (F : ℝ → ℝ) : ∀ (s : ℕ) (c : Fin s → ℕ) (x : ℝ),
+    nestedPrime C (List.ofFn c) F x
+      = ∑ t : Fin s → C.Place,
+          (∏ r, coordLog C.J (t r).val ^ (c r + 1) / (C.p (t r) - 1)) *
+            F (x + ∑ r, coordLog C.J (t r).val) := by
+  intro s
+  induction s with
+  | zero =>
+      intro c x
+      rw [List.ofFn_zero]
+      simp [nestedPrime]
+  | succ s ih =>
+      intro c x
+      rw [List.ofFn_succ]
+      show ∑ j : C.Place, coordLog C.J j.val ^ (c 0 + 1) / (C.p j - 1) *
+          nestedPrime C (List.ofFn (fun r => c r.succ)) F (x + coordLog C.J j.val) = _
+      rw [sum_tuple_succ]
+      refine sum_congr rfl fun j _ => ?_
+      rw [ih (fun r => c r.succ), Finset.mul_sum]
+      refine sum_congr rfl fun t' _ => ?_
+      rw [Fin.prod_univ_succ, Fin.sum_univ_succ]
+      simp only [Fin.cons_zero, Fin.cons_succ]
+      rw [← add_assoc]
+      ring
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

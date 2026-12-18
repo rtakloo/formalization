@@ -1,0 +1,11 @@
+@sum_tuple_succ : ∀ {α : Type} [inst : Fintype α] {n : ℕ} (f : (Fin (n + 1) → α) → ℝ),
+  ∑ t, f t = ∑ a, ∑ t', f (Fin.cons a t')
+nestedPrime_tuple : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box) (F : ℝ → ℝ) (s : ℕ) (c : Fin s → ℕ) (x : ℝ),
+  nestedPrime C (List.ofFn c) F x =
+    ∑ t, (∏ r, coordLog C.J ↑(t r) ^ (c r + 1) / (C.p (t r) - 1)) * F (x + ∑ r, coordLog C.J ↑(t r))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
