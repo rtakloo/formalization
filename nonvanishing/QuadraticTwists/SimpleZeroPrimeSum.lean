@@ -2644,4 +2644,156 @@ theorem cancelSeq_eq (n : ℕ) :
         rw [if_neg (by omega : m+2 ≠ 0), if_neg (by omega : m+2 ≠ 1)]
         exact (mul_eq_zero.mp hmul).resolve_left hne
 
+theorem nestedPrime_sub (C : Box) (F₁ F₂ : ℝ → ℝ) : ∀ (cs : List ℕ) (x : ℝ),
+    nestedPrime C cs (fun y => F₁ y - F₂ y) x
+      = nestedPrime C cs F₁ x - nestedPrime C cs F₂ x := by
+  intro cs
+  induction cs with
+  | nil => intro x; rfl
+  | cons c cs ih =>
+      intro x
+      show (∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+            nestedPrime C cs (fun y => F₁ y - F₂ y) (x + coordLog C.J j.val))
+        = (∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+            nestedPrime C cs F₁ (x + coordLog C.J j.val))
+          - ∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+            nestedPrime C cs F₂ (x + coordLog C.J j.val)
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun j _ => by
+        rw [ih (x + coordLog C.J j.val)]; ring
+
+/-- The bound of `nestedPrime_abs_le` needing control only from zero on,
+which is all the shifted arguments ever reach. -/
+theorem nestedPrime_abs_le_nonneg (C : Box) {F : ℝ → ℝ} {M w : ℝ}
+    (hF : ∀ y, 0 ≤ y → |F y| ≤ M) (hw : 0 ≤ w) :
+    ∀ (cs : List ℕ), (∀ c ∈ cs, (∑ j : C.Place,
+        coordLog C.J j.val ^ (c+1) / (C.p j - 1)) ≤ w) →
+      ∀ x : ℝ, 0 ≤ x → |nestedPrime C cs F x| ≤ w ^ cs.length * M := by
+  have hM : 0 ≤ M := le_trans (abs_nonneg _) (hF 0 le_rfl)
+  intro cs
+  induction cs with
+  | nil =>
+      intro _ x hx
+      simpa using hF x hx
+  | cons c cs ih =>
+      intro hlev x hx
+      have hwnn : ∀ j : C.Place, (0:ℝ) ≤ coordLog C.J j.val ^ (c+1) / (C.p j - 1) :=
+        fun j => div_nonneg (pow_nonneg (coordLog_place_nonneg C j) _) (place_sub_pos C j).le
+      have hrec : ∀ j : C.Place, |nestedPrime C cs F (x + coordLog C.J j.val)|
+          ≤ w ^ cs.length * M :=
+        fun j => ih (fun c' hc' => hlev c' (List.mem_cons_of_mem _ hc')) _
+          (add_nonneg hx (coordLog_place_nonneg C j))
+      show |∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+          nestedPrime C cs F (x + coordLog C.J j.val)| ≤ _
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      have hstep : ∀ j ∈ (univ : Finset C.Place),
+          |coordLog C.J j.val ^ (c+1) / (C.p j - 1) *
+            nestedPrime C cs F (x + coordLog C.J j.val)|
+          ≤ coordLog C.J j.val ^ (c+1) / (C.p j - 1) * (w ^ cs.length * M) := by
+        intro j _
+        rw [abs_mul, abs_of_nonneg (hwnn j)]
+        exact mul_le_mul_of_nonneg_left (hrec j) (hwnn j)
+      refine (sum_le_sum hstep).trans ?_
+      rw [← Finset.sum_mul, List.length_cons, pow_succ]
+      calc (∑ j : C.Place, coordLog C.J j.val ^ (c+1) / (C.p j - 1)) * (w ^ cs.length * M)
+          ≤ w * (w ^ cs.length * M) :=
+            mul_le_mul_of_nonneg_right (hlev c List.mem_cons_self)
+              (mul_nonneg (pow_nonneg hw _) hM)
+        _ = w ^ cs.length * w * M := by ring
+
+theorem jay_vanishPast {a : ℝ} {g : ℝ → ℝ} (hg : Rank.Test a g) :
+    VanishPast a (Rank.J a g) := by
+  intro x hx
+  obtain ⟨-, c, hc, hz⟩ := hg
+  show (∫ y in x..a, g y) = 0
+  have hzero : ∀ t ∈ Set.uIcc x a, g t = 0 := by
+    intro t ht
+    rw [Set.uIcc_of_ge hx] at ht
+    exact hz t (le_trans hc.le ht.1)
+  rw [intervalIntegral.integral_congr hzero, intervalIntegral.integral_zero]
+
+/-- Past `a` the shifted test is already zero on every atom, so the inner
+average vanishes there too. -/
+theorem eval_vanish_of_on {A : Atoms} {a : ℝ} (hA : A.On a) {g : ℝ → ℝ} {c : ℝ}
+    (hc : c < a) (hz : ∀ x, c ≤ x → g x = 0) {y : ℝ} (hy : a ≤ y) :
+    A.eval (fun x => g (y + x)) = 0 := by
+  rw [Atoms.eval]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  by_cases hwi : A.w i = 0
+  · rw [hwi, zero_mul]
+  · have hu := (hA i).2 hwi
+    rw [hz (y + A.u i) (by linarith [hu.1]), mul_zero]
+
+include E hp hd hm hw hq in
+theorem inner_global (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ y, 0 ≤ y →
+      |(commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x)) - Rank.J a g y| ≤ ε := by
+  have hJv := jay_vanishPast hg
+  filter_upwards [inner_uniform J P E hp hd hm hw hq ha hg ε hε] with k hk y hy
+  by_cases hya : y ≤ a
+  · exact hk y ⟨hy, hya⟩
+  · obtain ⟨-, c, hc, hz⟩ := hg
+    rw [eval_vanish_of_on ((common_regular J P a E hp hd hm hw hq).1 k) hc hz
+        (le_of_not_le hya),
+      hJv y (le_of_not_le hya), sub_self, abs_zero]
+    exact hε.le
+
+include E hp hd hm hw hq in
+/-- The nested prime sum with the moving inner average in place of its
+limit.  The difference is linear in the inner function, so the uniform
+bound of `inner_global` is carried through the nest by
+`nestedPrime_abs_le_nonneg`, and what is left is `nested_prime_limit`
+for the fixed test `Rank.J a g`. -/
+theorem nested_prime_inner (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (cs : List ℕ) :
+    Tendsto (fun k => nestedPrime (boxAt (J k) P a) cs
+        (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))) 0) atTop
+      (𝓝 (nestedInt a cs (Rank.J a g) 0)) := by
+  have hJ : ContDiff ℝ ∞ (Rank.J a g) := Rank.j_smooth hg.1 a
+  have hnn : ∀ x ∈ cs.map (fun c => a^c * (a+1)), (0:ℝ) ≤ x := by
+    intro x hx
+    obtain ⟨c, -, rfl⟩ := List.mem_map.mp hx
+    positivity
+  set W : ℝ := (cs.map (fun c => a^c * (a+1))).sum with hWdef
+  have hWnn : 0 ≤ W := List.sum_nonneg hnn
+  have hlev : ∀ᶠ k in atTop, ∀ c ∈ cs.toFinset,
+      (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ (c+1) / ((boxAt (J k) P a).p j - 1)) ≤ W := by
+    rw [Filter.eventually_all_finset]
+    intro c hc
+    filter_upwards [prime_weight_bound J P E hd hm hw hq ha c] with k hk
+    exact hk.trans (List.single_le_sum hnn _
+      (List.mem_map_of_mem (List.mem_toFinset.mp hc)))
+  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+  have hden : (0:ℝ) < W ^ cs.length + 1 := by positivity
+  have hη0 : 0 < (ε/2) / (W ^ cs.length + 1) := by positivity
+  filter_upwards [inner_global J P E hp hd hm hw hq ha hg _ hη0,
+    nested_prime_limit J P E hd hm hw hq ha cs (Rank.J a g) hJ 0 (ε/4) (by positivity),
+    hlev] with k hk hk2 hk3
+  rw [Real.dist_eq]
+  have hsplit : nestedPrime (boxAt (J k) P a) cs
+        (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))) 0
+      - nestedInt a cs (Rank.J a g) 0
+      = nestedPrime (boxAt (J k) P a) cs
+          (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))
+            - Rank.J a g y) 0
+        + (nestedPrime (boxAt (J k) P a) cs (Rank.J a g) 0
+            - nestedInt a cs (Rank.J a g) 0) := by
+    rw [nestedPrime_sub]
+    ring
+  rw [hsplit]
+  refine lt_of_le_of_lt (abs_add _ _) ?_
+  have h1 : |nestedPrime (boxAt (J k) P a) cs
+      (fun y => (commonAtoms (boxAt (J k) P a)).eval (fun x => g (y + x))
+        - Rank.J a g y) 0|
+      ≤ W ^ cs.length * ((ε/2) / (W ^ cs.length + 1)) :=
+    nestedPrime_abs_le_nonneg _ (fun y hy => hk y hy) hWnn cs
+      (fun c hc => hk3 c (List.mem_toFinset.mpr hc)) 0 le_rfl
+  have h2 : |nestedPrime (boxAt (J k) P a) cs (Rank.J a g) 0
+      - nestedInt a cs (Rank.J a g) 0| ≤ ε/4 := hk2 0 ⟨le_rfl, le_rfl⟩
+  have hWL : (0:ℝ) ≤ W ^ cs.length := pow_nonneg hWnn _
+  have h3 : W ^ cs.length * ((ε/2) / (W ^ cs.length + 1)) ≤ ε/2 := by
+    rw [mul_div_assoc', div_le_iff₀ hden]
+    nlinarith [hε.le]
+  linarith
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

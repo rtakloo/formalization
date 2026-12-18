@@ -3850,6 +3850,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_one
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancel_partial
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cancelSeq_eq
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_sub
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_abs_le_nonneg
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jay_vanishPast
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_vanish_of_on
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_inner
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass

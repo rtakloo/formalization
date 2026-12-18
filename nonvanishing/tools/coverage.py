@@ -701,3 +701,13 @@ check(rankprofile + "cancelSeq_mul", [
 check(rankprofile + "cancelSeq_eq", [
     rankprofile + "cancelSeq_mul", rankprofile + "cancelSeq_zero",
     rankprofile + "cancelSeq_one", rankprofile + "cancel_partial"])
+check(rankprofile + "nestedPrime_sub", [])
+check(rankprofile + "nestedPrime_abs_le_nonneg", [rankprofile + "coordLog_place_nonneg"])
+check(rankprofile + "jay_vanishPast", [])
+check(rankprofile + "inner_global", [
+    rankprofile + "inner_uniform", rankprofile + "common_regular",
+    rankprofile + "eval_vanish_of_on", rankprofile + "jay_vanishPast"])
+check(rankprofile + "nested_prime_inner", [
+    rankprofile + "inner_global", rankprofile + "nested_prime_limit",
+    rankprofile + "nestedPrime_sub", rankprofile + "nestedPrime_abs_le_nonneg",
+    rankprofile + "prime_weight_bound"])

@@ -1,0 +1,45 @@
+nestedPrime_sub : ∀ (C : QuadraticTwists.Arithmetic.Sieve.Box) (F₁ F₂ : ℝ → ℝ) (cs : List ℕ) (x : ℝ),
+  nestedPrime C cs (fun y => F₁ y - F₂ y) x = nestedPrime C cs F₁ x - nestedPrime C cs F₂ x
+inner_global : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    ∀ (ε : ℝ),
+                      0 < ε →
+                        ∀ᶠ (k : ℕ) in Filter.atTop,
+                          ∀ (y : ℝ),
+                            0 ≤ y →
+                              |((commonAtoms (boxAt (J k) P a)).eval fun x => g (y + x)) -
+                                    QuadraticTwists.Rank.J a g y| ≤
+                                ε
+nested_prime_inner : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    ∀ (cs : List ℕ),
+                      Filter.Tendsto
+                        (fun k =>
+                          nestedPrime (boxAt (J k) P a) cs
+                            (fun y => (commonAtoms (boxAt (J k) P a)).eval fun x => g (y + x)) 0)
+                        Filter.atTop (nhds (nestedInt a cs (QuadraticTwists.Rank.J a g) 0))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nested_prime_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
