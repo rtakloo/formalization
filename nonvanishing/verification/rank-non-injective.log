@@ -1,0 +1,10 @@
+@non_injective_bound : ∀ {α : Type} [inst : Fintype α] {s : ℕ} (w : Fin (s + 2) → α → ℝ),
+  (∀ (q : Fin (s + 2)) (x : α), 0 ≤ w q x) →
+    ∀ {W : ℝ},
+      (∀ (q : Fin (s + 2)), ∑ x, w q x ≤ W) →
+        ∀ {D : ℝ},
+          (∀ (q q' : Fin (s + 2)), ∑ j, w q' j * w q j ≤ D) →
+            ∑ t ∈ {t | ¬Function.Injective t}, ∏ q, w q (t q) ≤ ↑((s + 2) * (s + 2)) * (D * W ^ s)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

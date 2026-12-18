@@ -106,9 +106,13 @@ by induction on the list. The step replaces the inner sum by its limit, at a cos
 
 For our prime weights the factor Σ_j w_r' j · w_r j carries the double 1/(p−1), so `share_pow_tendsto` sends it to zero while `nestedPrime_abs_le` keeps the rest bounded.
 
+**The non-injective tuples.** `non_injective_bound` collects the previous paragraph into the statement the assembly uses: the tuples that repeat a coordinate contribute at most the number of pairs of coordinates times D·W^s, where D bounds every merged level's sum and W every single level's. Each non-injective tuple is counted by at least one pair, through `Function.not_injective_iff` and `Finset.single_le_sum`, and the sum over pairs is then bounded term by term by `pair_prod_bound`.
+
+For our prime weights D is the sum of `share_pow_tendsto`, which tends to zero, and W the bound of `prime_weight_bound`, so the whole non-injective contribution vanishes in the limit while the number of pairs stays fixed.
+
 **What remains.**
 
-1. Assemble: `moment_grouped`, then `surjSum_multinomial`, then `sum_injective_image` over each size, then `multiTerm_reindex` on each injective tuple, then `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `pair_prod_bound`.
+1. Assemble: `moment_grouped`, then `surjSum_multinomial`, then `sum_injective_image` over each size, then `multiTerm_reindex` on each injective tuple, then `nestedPrime_tuple` and `nested_prime_tendsto`, with the non-injective tuples discarded by `non_injective_bound`.
 2. Discard the correction with `corr_set_le` and `share_pow_tendsto`.
 3. Check the combinatorial cancellation that makes the total vanish for n ≥ 2, verified by hand above at n = 2.
 

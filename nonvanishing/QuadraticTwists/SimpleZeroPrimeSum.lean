@@ -2178,4 +2178,65 @@ theorem pair_prod_bound {α : Type} [Fintype α] {s : ℕ} (w : Fin (s+2) → α
   refine Finset.sum_le_sum fun j _ => ?_
   exact (hstep j).trans_eq (by ring)
 
+/-- The tuples that repeat a coordinate contribute at most the number of
+pairs times the merged level's sum: each non-injective tuple is counted
+by at least one pair of coordinates forced to agree. -/
+theorem non_injective_bound {α : Type} [Fintype α] {s : ℕ}
+    (w : Fin (s+2) → α → ℝ) (hw : ∀ q x, 0 ≤ w q x) {W : ℝ} (hW : ∀ q, ∑ x : α, w q x ≤ W)
+    {D : ℝ} (hD : ∀ q q' : Fin (s+2), ∑ j : α, w q' j * w q j ≤ D) :
+    ∑ t ∈ (univ : Finset (Fin (s+2) → α)).filter (fun t => ¬ Function.Injective t),
+        ∏ q, w q (t q)
+      ≤ (((s+2) * (s+2) : ℕ) : ℝ) * (D * W ^ s) := by
+  have hW0 : 0 ≤ W := (Finset.sum_nonneg fun x _ => hw 0 x).trans (hW 0)
+  have hD0 : 0 ≤ D :=
+    (Finset.sum_nonneg fun j _ => mul_nonneg (hw 0 j) (hw 0 j)).trans (hD 0 0)
+  set pairs : Finset (Fin (s+2) × Fin (s+2)) := univ.filter (fun p => p.1 ≠ p.2) with hpairs
+  have hnn : ∀ (t : Fin (s+2) → α) (p : Fin (s+2) × Fin (s+2)),
+      0 ≤ (if t p.1 = t p.2 then ∏ q, w q (t q) else 0) := by
+    intro t p
+    by_cases hp : t p.1 = t p.2
+    · rw [if_pos hp]
+      exact Finset.prod_nonneg fun q _ => hw q (t q)
+    · rw [if_neg hp]
+  have hstepA : ∀ t ∈ (univ : Finset (Fin (s+2) → α)).filter
+      (fun t => ¬ Function.Injective t),
+      ∏ q, w q (t q) ≤ ∑ p ∈ pairs, (if t p.1 = t p.2 then ∏ q, w q (t q) else 0) := by
+    intro t ht
+    obtain ⟨r, r', heq, hne⟩ := Function.not_injective_iff.mp (Finset.mem_filter.mp ht).2
+    have hmem : (r, r') ∈ pairs := by
+      rw [hpairs]
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩
+    have hle := Finset.single_le_sum
+      (f := fun p : Fin (s+2) × Fin (s+2) => if t p.1 = t p.2 then ∏ q, w q (t q) else 0)
+      (fun p _ => hnn t p) hmem
+    have hle2 : (if t r = t r' then ∏ q, w q (t q) else 0)
+        ≤ ∑ p ∈ pairs, (if t p.1 = t p.2 then ∏ q, w q (t q) else 0) := hle
+    rwa [if_pos heq] at hle2
+  calc ∑ t ∈ (univ : Finset (Fin (s+2) → α)).filter (fun t => ¬ Function.Injective t),
+        ∏ q, w q (t q)
+      ≤ ∑ t ∈ (univ : Finset (Fin (s+2) → α)).filter (fun t => ¬ Function.Injective t),
+          ∑ p ∈ pairs, (if t p.1 = t p.2 then ∏ q, w q (t q) else 0) :=
+        Finset.sum_le_sum hstepA
+    _ ≤ ∑ t : Fin (s+2) → α, ∑ p ∈ pairs, (if t p.1 = t p.2 then ∏ q, w q (t q) else 0) :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+          (fun t _ _ => Finset.sum_nonneg fun p _ => hnn t p)
+    _ = ∑ p ∈ pairs, ∑ t : Fin (s+2) → α, (if t p.1 = t p.2 then ∏ q, w q (t q) else 0) :=
+        Finset.sum_comm
+    _ ≤ ∑ _p ∈ pairs, D * W ^ s := by
+        refine Finset.sum_le_sum fun p hp => ?_
+        have hne : p.1 ≠ p.2 := by
+          rw [hpairs] at hp
+          exact (Finset.mem_filter.mp hp).2
+        exact (pair_prod_bound w hw hW hne).trans
+          (mul_le_mul_of_nonneg_right (hD p.1 p.2) (pow_nonneg hW0 s))
+    _ = (pairs.card : ℝ) * (D * W ^ s) := by rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ (((s+2) * (s+2) : ℕ) : ℝ) * (D * W ^ s) := by
+        refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg hD0 (pow_nonneg hW0 s))
+        have hcard : pairs.card ≤ (s+2) * (s+2) := by
+          calc pairs.card ≤ (univ : Finset (Fin (s+2) × Fin (s+2))).card :=
+                Finset.card_filter_le _ _
+            _ = (s+2) * (s+2) := by
+                rw [Finset.card_univ, Fintype.card_prod, Fintype.card_fin]
+        exact_mod_cast hcard
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

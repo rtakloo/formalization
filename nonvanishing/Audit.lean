@@ -3829,6 +3829,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_prod_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pinned_prod_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_prod_bound
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_injective_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.a_small
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_second
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass
