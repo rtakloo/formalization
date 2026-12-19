@@ -1611,6 +1611,42 @@ theorem size_diff_bound {A T R I ε : ℝ} (hA : |A| ≤ 1) (hT : |T - I| ≤ ε
   refine (mul_le_mul hA h2 (abs_nonneg _) zero_le_one).trans (le_of_eq ?_)
   ring
 
+/-- The sum over pairs of tuples of the pure products, grouped by the
+two supports separately.  The `s`-levels and the `t`-levels stay apart,
+which is what the factors `(1+sJ)` and `(1+tJ)` of the manuscript
+require. -/
+theorem pure_pair_grouped {M N : ℕ} (F : ℝ → ℝ) :
+    (∑ q : (Fin M → B.Place) × (Fin N → B.Place),
+        pureProd B q.1 * pureProd B q.2 * F (shiftOf B q.1 + shiftOf B q.2))
+      = (-1:ℝ)^(M+N) * ∑ S₁ ∈ (univ : Finset B.Place).powerset,
+          ∑ S₂ ∈ (univ : Finset B.Place).powerset,
+            ((-1:ℝ)^(S₁.card + S₂.card) * ((∏ j ∈ S₁, 1/(B.p j - 1)) *
+              (∏ j ∈ S₂, 1/(B.p j - 1))) * (surjSum B S₁ M * surjSum B S₂ N) *
+              F ((∑ j ∈ S₁, coordLog B.J j.val) + ∑ j ∈ S₂, coordLog B.J j.val)) := by
+  classical
+  rw [Fintype.sum_prod_type]
+  have hinner : ∀ c : Fin M → B.Place,
+      (∑ e : Fin N → B.Place,
+          pureProd B c * pureProd B e * F (shiftOf B c + shiftOf B e))
+        = (-1:ℝ)^N * (pureProd B c * ∑ S₂ ∈ (univ : Finset B.Place).powerset,
+            (-1:ℝ)^S₂.card * (∏ j ∈ S₂, 1/(B.p j - 1)) * surjSum B S₂ N *
+              F (shiftOf B c + ∑ j ∈ S₂, coordLog B.J j.val)) := by
+    intro c
+    have h1 : (∑ e : Fin N → B.Place,
+          pureProd B c * pureProd B e * F (shiftOf B c + shiftOf B e))
+        = pureProd B c * ∑ e : Fin N → B.Place,
+            pureProd B e * F (shiftOf B c + shiftOf B e) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun e _ => by ring
+    rw [h1, pure_tuple_grouped B (fun u => F (shiftOf B c + u))]
+    ring
+  refine Eq.trans (Finset.sum_congr rfl fun c _ => hinner c) ?_
+  rw [← Finset.mul_sum, pure_tuple_grouped B (fun u => ∑ S₂ ∈
+    (univ : Finset B.Place).powerset, (-1:ℝ)^S₂.card * (∏ j ∈ S₂, 1/(B.p j - 1)) *
+      surjSum B S₂ N * F (u + ∑ j ∈ S₂, coordLog B.J j.val))]
+  simp only [Finset.mul_sum, Finset.sum_mul, pow_add]
+  exact Finset.sum_congr rfl fun S₁ _ => Finset.sum_congr rfl fun S₂ _ => by ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -1749,6 +1785,7 @@ theorem tuple_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : �
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   refine le_of_eq ?_
   have hne : ((n:ℝ) + 1) ≠ 0 := by positivity
-  field_simp <;> ring
+  field_simp
+  ring
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

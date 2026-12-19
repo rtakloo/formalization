@@ -474,6 +474,23 @@ what the product of the two indices needs, since the common evaluation
 can then be moved from the two converging objects to their limits at the
 cost of the total mass.
 
+### The double grouping
+
+`pure_pair_grouped` is the grouping the gated index object needs: the
+sum over pairs of tuples of the pure products, grouped by the support of
+each tuple separately.  It is `pure_tuple_grouped` applied twice, once
+inside the other, the inner application carrying the outer shift in its
+function -- which is legitimate because that grouping holds for an
+arbitrary function of the shift.  The result is a double sum over the
+two supports, each with its own sign, its own inverse factors and its
+own combinatorial weight, and the test function at the sum of the two
+shifts.  The `s`-levels and the `t`-levels are thereby kept apart, so
+the limit will split into independent sums over the two support sizes,
+which is the shape of the factors `(1+sJ)` and `(1+tJ)` of the
+manuscript.  The configurations where a prime appears in both supports
+carry an inverse factor from each and vanish, so the gate costs nothing
+in the limit.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

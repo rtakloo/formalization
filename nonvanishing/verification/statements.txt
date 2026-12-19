@@ -30260,6 +30260,23 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_inj_abs_le : ∀ (B : Q
                       1)
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_diff_bound : ∀ {A T R I ε : ℝ},
   |A| ≤ 1 → |T - I| ≤ ε → |R| ≤ ε → |A * (T - R) - A * I| ≤ 2 * ε
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_pair_grouped : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M N : ℕ} (F : ℝ → ℝ),
+  ∑ q,
+      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B q.1 *
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B q.2 *
+        F
+          (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B q.1 +
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B q.2) =
+    (-1) ^ (M + N) *
+      ∑ S₁ ∈ Finset.univ.powerset,
+        ∑ S₂ ∈ Finset.univ.powerset,
+          (-1) ^ (S₁.card + S₂.card) * ((∏ j ∈ S₁, 1 / (B.p j - 1)) * ∏ j ∈ S₂, 1 / (B.p j - 1)) *
+              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum B S₁ M *
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum B S₂ N) *
+            F
+              (∑ j ∈ S₁, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
+                ∑ j ∈ S₂, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j)
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

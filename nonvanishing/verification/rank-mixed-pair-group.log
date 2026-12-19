@@ -1,0 +1,11 @@
+pure_pair_grouped : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M N : ℕ} (F : ℝ → ℝ),
+  ∑ q, pureProd B q.1 * pureProd B q.2 * F (shiftOf B q.1 + shiftOf B q.2) =
+    (-1) ^ (M + N) *
+      ∑ S₁ ∈ Finset.univ.powerset,
+        ∑ S₂ ∈ Finset.univ.powerset,
+          (-1) ^ (S₁.card + S₂.card) * ((∏ j ∈ S₁, 1 / (B.p j - 1)) * ∏ j ∈ S₂, 1 / (B.p j - 1)) *
+              (surjSum B S₁ M * surjSum B S₂ N) *
+            F (∑ j ∈ S₁, coordLog B.J ↑j + ∑ j ∈ S₂, coordLog B.J ↑j)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_pair_grouped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
