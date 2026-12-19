@@ -397,8 +397,35 @@ one index are interchangeable, which is where the factors `(1+sJ)` and
 `(1+tJ)` of the manuscript come from.  `sum_append` reindexes the sum
 and `side_eq_tuple` concludes: one index of (21.5) is the object of
 (21.4) at the total order, up to the pairs of tuples that share a place.
-Those remaining pairs carry two inverse factors at one prime and vanish
-in the limit, by the same bound as the overlap configurations.
+
+**A correction.**  An earlier version of this section claimed that the
+pairs sharing a place vanish in the limit, and that is wrong.  The
+remainder of `side_eq_tuple` is a difference of two sums over those
+pairs.  The first, with the pure products of the two tuples multiplied,
+does vanish: the shared prime contributes an inverse factor from each
+tuple, two at one prime, which is the configuration `share_pow_tendsto`
+kills.  The second, with the pure product of the concatenation, keeps
+only one inverse factor at that prime, and it does not vanish: already
+for one `s`-derivative and one `t`-derivative at the same prime the sum
+is `Σ_p l_p^2/(p-1)`, whose limit is `∫_0^a y g(y+x) dy`, not zero.  So
+the object of one index is the object of (21.4) at the total order less
+that diagonal part, and `side_eq_tuple` is an identity, not a limit
+statement.  What the surviving configurations of (21.5) actually
+require is the gated object, where the places of the `s`-derivatives and
+of the `t`-derivatives of one index are kept apart -- which `mixed_exact`
+and `pair_main_value` already guarantee, a place hit by both tuples
+surviving only in the overlap configurations, which do vanish.  The
+clean route to its limit is therefore the double grouping, by the
+support of each of the two tuples separately: the `s`-levels and the
+`t`-levels stay apart, coincidences across the two groups carry two
+inverse factors at one prime and vanish, and the limit splits into
+independent sums over the two support sizes -- which is exactly the
+shape of the factors `(1+sJ)` and `(1+tJ)` of the manuscript.
+`tuple_nested` and `tuple_uniform` remain correct as statements about
+the object of (21.4) at the total order, and the remainder they control
+is the one of `group_to_nested`, where every level carries its own
+inverse factor; it is only the passage from one index of (21.5) to that
+object which the diagonal part obstructs.
 
 ### The nested prime sums of (21.5)
 
