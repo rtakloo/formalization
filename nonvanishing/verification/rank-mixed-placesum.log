@@ -1,0 +1,25 @@
+place_sum_weight_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {a w : ℝ},
+  0 ≤ w →
+    0 ≤ a →
+      ∀ (nn : ℕ),
+        (∀ m ≤ nn, ∑ j, coordLog B.J ↑j ^ (m + 1) / (B.p j - 1) ≤ w) →
+          (∀ (j : B.Place), coordLog B.J ↑j ≤ a) →
+            ∑ t, |pureProd B t| * ∑ j ∈ support B t, 1 / (B.p j - 1) ≤
+              (∑ j, coordLog B.J ↑j / (B.p j - 1) * (1 / (B.p j - 1))) * placeWeightConst a w nn
+place_sum_weight_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (nn : ℕ),
+                Filter.Tendsto
+                  (fun k =>
+                    ∑ t,
+                      |pureProd (boxAt (J k) P a) t| *
+                        ∑ j ∈ support (boxAt (J k) P a) t, 1 / ((boxAt (J k) P a).p j - 1))
+                  Filter.atTop (nhds 0)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sum_weight_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

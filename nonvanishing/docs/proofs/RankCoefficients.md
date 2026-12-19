@@ -691,6 +691,16 @@ orders having at most `2^M 2^N` configurations, and
 `nonpure_config_tendsto` sends the whole of it to zero by
 `share_pair_tendsto`.
 
+### The tuples charged the inverse factors of their own places
+
+The overlap configurations of (21.5) -- those where a prime lies in both
+subsets -- carry one inverse factor beyond the one their place already
+has.  `place_sum_weight_le` charges the place rather than the tuple: by
+`place_weight_le` each place pays one inverse factor and one logarithm,
+so what is left is the logarithm against the square of the inverse
+factor, and `place_sum_weight_tendsto` sends that to zero by
+`share_pow_tendsto`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

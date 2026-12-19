@@ -887,3 +887,5 @@ check(rankprofile + "nonpure_config_le", [])
 check(rankprofile + "nonpure_config_tendsto", [rankprofile + "nonpure_config_le",
                                               rankprofile + "share_pair_tendsto",
                                               rankprofile + "shift_eval_bound"])
+check(rankprofile + "place_sum_weight_le", [rankprofile + "place_weight_le"])
+check(rankprofile + "place_sum_weight_tendsto", [rankprofile + "place_sum_weight_le"])

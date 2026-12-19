@@ -2870,6 +2870,43 @@ theorem nonpure_config_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (m
         mul_le_mul_of_nonneg_left hinner (by positivity)
     _ = (2^m * 2^n * C) * (|pureProd B c| * |pureProd B e|) := by ring
 
+/-- **The weight of the tuples, each charged the inverse factors of its
+own places.**  Charging the place instead of the tuple, `place_weight_le`
+gives each place one inverse factor and one logarithm, so what is left is
+the inverse factor squared against the logarithm. -/
+theorem place_sum_weight_le {w : ℝ} (hw : 0 ≤ w) (ha : 0 ≤ a) (nn : ℕ)
+    (hlev : ∀ m, m ≤ nn → (∑ j : B.Place,
+      coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w)
+    (hla : ∀ j : B.Place, coordLog B.J j.val ≤ a) :
+    (∑ t : Fin nn → B.Place, |pureProd B t| * ∑ j ∈ support B t, 1/(B.p j - 1))
+      ≤ (∑ j : B.Place, coordLog B.J j.val / (B.p j - 1) * (1/(B.p j - 1))) *
+        placeWeightConst a w nn := by
+  classical
+  have hexp : ∀ t : Fin nn → B.Place,
+      |pureProd B t| * (∑ j ∈ support B t, 1/(B.p j - 1))
+      = ∑ j : B.Place, (if j ∈ support B t then
+          |pureProd B t| * (1/(B.p j - 1)) else 0) := by
+    intro t
+    rw [Finset.mul_sum, ← Finset.sum_filter]
+    refine Finset.sum_congr ?_ fun _ _ => rfl
+    ext j
+    simp
+  rw [Finset.sum_congr rfl fun t _ => hexp t, Finset.sum_comm, Finset.sum_mul]
+  refine Finset.sum_le_sum fun j _ => ?_
+  have hpj : (0:ℝ) < B.p j - 1 := place_sub_pos B j
+  have hinv : (0:ℝ) ≤ 1/(B.p j - 1) := by positivity
+  have hpw := place_weight_le B hw ha nn hlev hla j
+  calc (∑ t : Fin nn → B.Place, (if j ∈ support B t then
+        |pureProd B t| * (1/(B.p j - 1)) else 0))
+      = (∑ t ∈ (univ : Finset (Fin nn → B.Place)).filter
+          (fun t => j ∈ support B t), |pureProd B t|) * (1/(B.p j - 1)) := by
+        rw [Finset.sum_filter, Finset.sum_mul]
+        exact Finset.sum_congr rfl fun t _ => by split <;> simp
+    _ ≤ (coordLog B.J j.val / (B.p j - 1) * placeWeightConst a w nn) *
+        (1/(B.p j - 1)) := mul_le_mul_of_nonneg_right hpw hinv
+    _ = coordLog B.J j.val / (B.p j - 1) * (1/(B.p j - 1)) *
+        placeWeightConst a w nn := by ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -3556,5 +3593,64 @@ theorem nonpure_config_tendsto (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test 
     (fun u v => (commonAtoms (boxAt (J k) P a)).eval
       (fun x => g (u + x) * f (v + x))) m n
     (fun u v hu hv => hCkk u v hu hv)
+
+
+include E hd hm hw hq in
+/-- **The weight of the tuples, charged the inverse factors of their own
+places, vanishes in the limit.**  This is the estimate the overlap
+configurations of (21.5) need: a prime lying in both subsets carries an
+inverse factor beyond the one its place already has, and
+`share_pow_tendsto` sends the square of the share to zero. -/
+theorem place_sum_weight_tendsto (ha : 0 < a) (nn : ℕ) :
+    Tendsto (fun k => ∑ t : Fin nn → (boxAt (J k) P a).Place,
+      |pureProd (boxAt (J k) P a) t| *
+        ∑ j ∈ support (boxAt (J k) P a) t, 1/((boxAt (J k) P a).p j - 1))
+      atTop (𝓝 0) := by
+  classical
+  set W : ℝ := (a^nn+1)*(a+1) with hW
+  have hWnn : (0:ℝ) ≤ W := by
+    rw [hW]
+    exact mul_nonneg (by nlinarith [pow_nonneg ha.le nn]) (by linarith [ha.le])
+  have hlev : ∀ᶠ k in atTop, ∀ m ∈ Finset.range (nn+1),
+      (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1)) ≤ W := by
+    refine (Filter.eventually_all_finset _).mpr fun m hmem => ?_
+    filter_upwards [prime_weight_bound J P E hd hm hw hq ha m] with k hk
+    refine hk.trans ?_
+    have hmn : m ≤ nn := Nat.lt_succ_iff.mp (Finset.mem_range.mp hmem)
+    have h3 : (0:ℝ) ≤ a^nn := pow_nonneg ha.le nn
+    have hpow : a^m ≤ a^nn + 1 := by
+      rcases le_or_lt 1 a with h1 | h1
+      · have := pow_le_pow_right₀ h1 hmn
+        linarith
+      · have h2 : a^m ≤ 1 := pow_le_one₀ ha.le h1.le
+        linarith
+    rw [hW]
+    exact mul_le_mul_of_nonneg_right hpow (by linarith [ha.le])
+  have hzero : Tendsto (fun k => (∑ j : (boxAt (J k) P a).Place,
+      coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1) *
+        (1/((boxAt (J k) P a).p j - 1))) * placeWeightConst a W nn)
+      atTop (𝓝 0) := by
+    have h := (share_pow_tendsto J P E hd hm hw hq ha (n := 1) le_rfl).mul_const
+      (placeWeightConst a W nn)
+    rw [zero_mul] at h
+    refine h.congr fun k => ?_
+    have hsum : (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ 1 / ((boxAt (J k) P a).p j - 1) *
+          (1/((boxAt (J k) P a).p j - 1)))
+        = ∑ j : (boxAt (J k) P a).Place,
+          coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1) *
+            (1/((boxAt (J k) P a).p j - 1)) :=
+      Finset.sum_congr rfl fun j _ => by rw [pow_one]
+    rw [hsum]
+  refine squeeze_zero' (Filter.Eventually.of_forall fun k => ?_) ?_ hzero
+  · refine Finset.sum_nonneg fun t _ => mul_nonneg (abs_nonneg _) ?_
+    exact Finset.sum_nonneg fun j _ => by
+      have := place_sub_pos (boxAt (J k) P a) j
+      positivity
+  · filter_upwards [hlev] with k hk
+    exact place_sum_weight_le (boxAt (J k) P a) hWnn ha.le nn
+      (fun m hmn => hk m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
+      (fun j => coordLog_le (J k) P a j)
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
