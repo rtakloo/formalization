@@ -2792,6 +2792,25 @@ theorem pair_abs_total_le {w : ℝ} (hw : 0 ≤ w) (m₁ m₂ : ℕ)
     _ ≤ absWeightBound w m₁ * absWeightBound w m₂ :=
         mul_le_mul h1 h2 hn2 (absWeightBound_nonneg hw m₁)
 
+/-- A sum over the subsets of a finite index set whose summand depends
+only on the size collapses into binomial coefficients. -/
+theorem sum_card_choose {m : ℕ} (F : ℕ → ℝ) :
+    (∑ K : Finset (Fin m), F K.card)
+      = ∑ s ∈ Finset.range (m+1), (m.choose s : ℝ) * F s := by
+  classical
+  have h1 : (∑ K : Finset (Fin m), F K.card)
+      = ∑ K ∈ (univ : Finset (Fin m)).powerset, F K.card := by
+    refine Finset.sum_congr ?_ fun _ _ => rfl
+    ext K
+    simp [Finset.mem_powerset]
+  rw [h1, Finset.sum_powerset_apply_card, Finset.card_univ, Fintype.card_fin]
+  exact Finset.sum_congr rfl fun s _ => by rw [nsmul_eq_mul]
+
+/-- The size of the complement of a subset. -/
+theorem card_sdiff_univ {m : ℕ} (K : Finset (Fin m)) :
+    (univ \ K).card = m - K.card := by
+  rw [Finset.card_sdiff (Finset.subset_univ K), Finset.card_univ, Fintype.card_fin]
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -3384,5 +3403,56 @@ theorem gate_block_limit (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
     linarith
   have hsum := hdiff.add hfree
   simpa using hsum
+
+
+set_option maxHeartbeats 1600000 in
+include E hp hd hm hw hq in
+/-- **The configurations of (21.5) converge, the blocks collapsing into
+binomial coefficients.**  Each block converges by `gate_block_limit`, and
+a finite sum of convergent sequences converges to the sum of the limits;
+the limit of a block depends on its two subsets only through their sizes,
+so `sum_card_choose` turns the two sums over subsets into the binomial
+counts of the manuscript. -/
+theorem config_limit (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (Mn Nn : ℕ) :
+    Tendsto (fun k => ∑ K₁ : Finset (Fin Mn), ∑ K₂ : Finset (Fin Nn),
+      ∑ p₁ ∈ (univ : Finset ((Fin K₁.card → (boxAt (J k) P a).Place) ×
+          (Fin (univ \ K₁).card → (boxAt (J k) P a).Place))).filter
+            (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+        ∑ p₂ ∈ (univ : Finset ((Fin K₂.card → (boxAt (J k) P a).Place) ×
+            (Fin (univ \ K₂).card → (boxAt (J k) P a).Place))).filter
+              (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+          (pureProd (boxAt (J k) P a) p₁.1 * pureProd (boxAt (J k) P a) p₂.1) *
+            (pureProd (boxAt (J k) P a) p₁.2 * pureProd (boxAt (J k) P a) p₂.2) *
+            (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+              g (shiftOf (boxAt (J k) P a) p₁.1 +
+                shiftOf (boxAt (J k) P a) p₂.1 + x) *
+              f (shiftOf (boxAt (J k) P a) p₁.2 +
+                shiftOf (boxAt (J k) P a) p₂.2 + x)))
+      atTop (𝓝 (∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+        (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+          ∫ x in (0:ℝ)..a, tupleInt a s (tupleInt a t g) x *
+            tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x)) := by
+  classical
+  have h2 : (∑ K₁ : Finset (Fin Mn), ∑ K₂ : Finset (Fin Nn),
+        ∫ x in (0:ℝ)..a, tupleInt a K₁.card (tupleInt a K₂.card g) x *
+          tupleInt a (univ \ K₁).card (tupleInt a (univ \ K₂).card f) x)
+      = ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+        (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+          ∫ x in (0:ℝ)..a, tupleInt a s (tupleInt a t g) x *
+            tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x := by
+    simp only [card_sdiff_univ]
+    rw [sum_card_choose (m := Mn) (F := fun s => ∑ K₂ : Finset (Fin Nn),
+      ∫ x in (0:ℝ)..a, tupleInt a s (tupleInt a K₂.card g) x *
+        tupleInt a (Mn - s) (tupleInt a (Nn - K₂.card) f) x)]
+    refine Finset.sum_congr rfl fun s _ => ?_
+    rw [sum_card_choose (m := Nn) (F := fun t =>
+        ∫ x in (0:ℝ)..a, tupleInt a s (tupleInt a t g) x *
+          tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x), Finset.mul_sum]
+    exact Finset.sum_congr rfl fun t _ => by ring
+  rw [← h2]
+  exact tendsto_finset_sum _ fun K₁ _ => tendsto_finset_sum _ fun K₂ _ =>
+    gate_block_limit J P E hp hd hm hw hq ha hg hf K₁.card (univ \ K₁).card
+      K₂.card (univ \ K₂).card
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

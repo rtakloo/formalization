@@ -1,0 +1,35 @@
+@sum_card_choose : ∀ {m : ℕ} (F : ℕ → ℝ), ∑ K, F K.card = ∑ s ∈ Finset.range (m + 1), ↑(m.choose s) * F s
+@card_sdiff_univ : ∀ {m : ℕ} (K : Finset (Fin m)), (Finset.univ \ K).card = m - K.card
+config_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g f : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    QuadraticTwists.Rank.Test a f →
+                      ∀ (Mn Nn : ℕ),
+                        Filter.Tendsto
+                          (fun k =>
+                            ∑ K₁,
+                              ∑ K₂,
+                                ∑ p₁ ∈ {p | ∀ (r : Fin K₁.card) (r' : Fin (Finset.univ \ K₁).card), p.1 r ≠ p.2 r'},
+                                  ∑ p₂ ∈ {p | ∀ (r : Fin K₂.card) (r' : Fin (Finset.univ \ K₂).card), p.1 r ≠ p.2 r'},
+                                    pureProd (boxAt (J k) P a) p₁.1 * pureProd (boxAt (J k) P a) p₂.1 *
+                                        (pureProd (boxAt (J k) P a) p₁.2 * pureProd (boxAt (J k) P a) p₂.2) *
+                                      (commonAtoms (boxAt (J k) P a)).eval fun x =>
+                                        g (shiftOf (boxAt (J k) P a) p₁.1 + shiftOf (boxAt (J k) P a) p₂.1 + x) *
+                                          f (shiftOf (boxAt (J k) P a) p₁.2 + shiftOf (boxAt (J k) P a) p₂.2 + x))
+                          Filter.atTop
+                          (nhds
+                            (∑ s ∈ Finset.range (Mn + 1),
+                              ∑ t ∈ Finset.range (Nn + 1),
+                                ↑(Mn.choose s) * ↑(Nn.choose t) *
+                                  ∫ (x : ℝ) in 0 ..a,
+                                    tupleInt a s (tupleInt a t g) x * tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

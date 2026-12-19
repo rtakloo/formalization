@@ -878,3 +878,8 @@ check(rankprofile + "gate_block_limit", [rankprofile + "gate_four_le",
                                         rankprofile + "pair_abs_total_le",
                                         rankprofile + "shift_eval_bound",
                                         rankprofile + "side_eval_limit"])
+check(rankprofile + "sum_card_choose", [])
+check(rankprofile + "card_sdiff_univ", [])
+check(rankprofile + "config_limit", [rankprofile + "gate_block_limit",
+                                    rankprofile + "sum_card_choose",
+                                    rankprofile + "card_sdiff_univ"])

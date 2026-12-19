@@ -665,6 +665,20 @@ two orders, converges to the window integral of the product of the two
 limiting objects -- the object of (21.4) at the orders of that block
 applied to `g`, times the one applied to `f`.
 
+### The blocks collapse into binomial counts
+
+`sum_card_choose` records that a sum over the subsets of a finite index
+set whose summand depends only on the size collapses into binomial
+coefficients, and `card_sdiff_univ` gives the size of a complement.
+`config_limit` uses them: each block of configurations converges by
+`gate_block_limit`, a finite sum of convergent sequences converges to the
+sum of the limits, and the limit of a block depends on its two subsets
+only through their sizes, so the two sums over subsets become the
+binomial counts of the manuscript.  What is left for (21.5) is the
+passage from the coefficient itself to these configurations -- the
+overlap configurations and the correction of `mixed_exact` -- and the
+identification of the limit with `coeffTest`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

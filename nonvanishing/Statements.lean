@@ -3803,6 +3803,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_four_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_abs_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_abs_total_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_card_choose
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_sdiff_univ
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
@@ -3815,6 +3817,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_prod_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eval_limit
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_block_limit
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_limit
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
