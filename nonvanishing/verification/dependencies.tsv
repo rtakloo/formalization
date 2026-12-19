@@ -1190,3 +1190,4 @@ QuadraticTwists.Law.mass_mono			Law Law.mass Law.w
 QuadraticTwists.Law.mass_le_one	Law.mass_mono	Law.mass_mono	Law Law.mass Law.w
 QuadraticTwists.Law.sq_nonneg'			Law Law.sq Law.w
 QuadraticTwists.Law.norm_nonneg			Law Law.norm Law.sq Law.w
+QuadraticTwists.Law.norm_sq	Law.sq_nonneg'	Law.sq_nonneg'	Law Law.norm Law.sq Law.w

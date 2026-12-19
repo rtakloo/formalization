@@ -3758,6 +3758,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf_append
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_append
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_shift
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_shift
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_nested
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

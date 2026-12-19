@@ -1,0 +1,24 @@
+nestedPrime_shift : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (cs : List ℕ) (F : ℝ → ℝ) (x y : ℝ),
+  nestedPrime B cs (fun u => F (u + x)) y = nestedPrime B cs F (y + x)
+nestedInt_shift : ∀ (a : ℝ) (cs : List ℕ) (F : ℝ → ℝ) (x y : ℝ),
+  nestedInt a cs (fun u => F (u + x)) y = nestedInt a cs F (y + x)
+tuple_nested : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (n : ℕ) (g : ℝ → ℝ) (x : ℝ),
+  tupleFun B n g x =
+    (-1) ^ n *
+      ∑ s ∈ Finset.range (n + 1),
+        (-1) ^ s / ↑s.factorial *
+          (∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+              ↑(Nat.multinomial Finset.univ c) * nestedPrime B (List.ofFn fun r => c r - 1) g x -
+            ∑ t ∈ {t | ¬Function.Injective t},
+              ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+                ↑(Nat.multinomial Finset.univ c) *
+                  ((∏ r, coordLog B.J ↑(t r) ^ c r / (B.p (t r) - 1)) * g (∑ r, coordLog B.J ↑(t r) + x)))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_nested' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -400,6 +400,22 @@ and `side_eq_tuple` concludes: one index of (21.5) is the object of
 Those remaining pairs carry two inverse factors at one prime and vanish
 in the limit, by the same bound as the overlap configurations.
 
+### The nested prime sums of (21.5)
+
+`nestedPrime_shift` and `nestedInt_shift` say that shifting the function
+of a nested sum is the same as shifting its base point, which is what
+lets the external argument of (21.5) be carried as the base point of the
+nested sums of (21.4) -- and the limit of those is uniform in the base
+point, by `nested_prime_limit`.  `tuple_nested` carries out
+`group_to_nested` at every support size: the object of one index of
+(21.5) is, at base point `x`, the alternating sum over support sizes of
+the nested prime sums over the compositions, less the tuples with a
+repeated place.  Each nested sum converges, uniformly in `x` on a
+window, to the iterated shift integral, and the repeated places are
+bounded by the same sums with the function replaced by one, which tend
+to zero; so the convergence of one index is uniform in `x`, which is
+what the product of the two indices needs.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

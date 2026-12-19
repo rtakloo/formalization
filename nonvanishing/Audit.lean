@@ -3758,6 +3758,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf_append
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_append
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_shift
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_shift
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_nested
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

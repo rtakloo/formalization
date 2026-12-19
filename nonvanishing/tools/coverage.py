@@ -813,3 +813,7 @@ check(rankprofile + "pureProd_append", [rankprofile + "support_append"])
 check(rankprofile + "side_eq_tuple", [
     rankprofile + "sum_append", rankprofile + "pureProd_append",
     rankprofile + "shiftOf_append"])
+check(rankprofile + "nestedPrime_shift", [])
+check(rankprofile + "nestedInt_shift", [])
+check(rankprofile + "tuple_nested", [
+    rankprofile + "pure_tuple_grouped", rankprofile + "nestedPrime_shift"])

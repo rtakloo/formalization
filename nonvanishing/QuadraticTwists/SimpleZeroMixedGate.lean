@@ -1484,4 +1484,69 @@ theorem side_eq_tuple (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) :
   rw [hsplitA, hsplitC, hA, Finset.sum_sub_distrib]
   ring
 
+/-- Shifting the function of a nested prime sum shifts its base point. -/
+theorem nestedPrime_shift : ∀ (cs : List ℕ) (F : ℝ → ℝ) (x y : ℝ),
+    nestedPrime B cs (fun u => F (u + x)) y = nestedPrime B cs F (y + x) := by
+  intro cs
+  induction cs with
+  | nil => intro F x y; rfl
+  | cons c cs ih =>
+    intro F x y
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [ih F x (y + coordLog B.J j.val),
+      show y + coordLog B.J j.val + x = y + x + coordLog B.J j.val from by ring]
+
+/-- The same for the iterated shift integrals. -/
+theorem nestedInt_shift (a : ℝ) : ∀ (cs : List ℕ) (F : ℝ → ℝ) (x y : ℝ),
+    nestedInt a cs (fun u => F (u + x)) y = nestedInt a cs F (y + x) := by
+  intro cs
+  induction cs with
+  | nil => intro F x y; rfl
+  | cons c cs ih =>
+    intro F x y
+    have hpt : ∀ t : ℝ, t^c * nestedInt a cs (fun u => F (u + x)) (y + t)
+        = t^c * nestedInt a cs F (y + x + t) := by
+      intro t
+      rw [ih F x (y + t), show y + t + x = y + x + t from by ring]
+    show shiftPow a c (nestedInt a cs (fun u => F (u + x))) y
+      = shiftPow a c (nestedInt a cs F) (y + x)
+    simp only [shiftPow, hpt]
+
+/-- The object of one index of (21.5), written as nested prime sums at
+the base point `x`, less the tuples with a repeated place.  This is
+`group_to_nested` carried out at every support size. -/
+theorem tuple_nested (n : ℕ) (g : ℝ → ℝ) (x : ℝ) :
+    tupleFun B n g x
+      = (-1:ℝ)^n * ∑ s ∈ Finset.range (n+1), ((-1:ℝ)^s / (s.factorial : ℝ)) *
+          ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+              (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                nestedPrime B (List.ofFn (fun r => c r - 1)) g x)
+            - ∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+                (fun t => ¬ Function.Injective t),
+              (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+                  (fun c => ∀ r, c r ≠ 0),
+                (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                  ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) *
+                    g ((∑ r, coordLog B.J (t r).val) + x)))) := by
+  classical
+  have hzero : ∀ S : Finset B.Place, n < S.card →
+      (-1:ℝ)^S.card * (∏ j ∈ S, 1/(B.p j - 1)) * surjSum B S n *
+        (fun u => g (u + x)) (∑ j ∈ S, coordLog B.J j.val) = 0 := by
+    intro S hS
+    simp only [surjSum_multinomial, multiTerm_eq_zero_of_card_lt B S hS, mul_zero, zero_mul]
+  rw [tupleFun]
+  rw [show (∑ t : Fin n → B.Place, pureProd B t * g (shiftOf B t + x))
+      = ∑ t : Fin n → B.Place, pureProd B t * (fun u => g (u + x)) (shiftOf B t) from rfl,
+    pure_tuple_grouped B (fun u => g (u + x)), powerset_to_sizes B n _ hzero]
+  refine congrArg (fun z => (-1:ℝ)^n * z) (Finset.sum_congr rfl fun s _ => ?_)
+  have hs : ((s.factorial : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero s)
+  have hgn := group_to_nested B (fun u => g (u + x)) s n
+  simp only [nestedPrime_shift, zero_add] at hgn
+  have hcan : ((-1:ℝ)^s / (s.factorial : ℝ)) * (s.factorial : ℝ) = (-1:ℝ)^s := by
+    field_simp
+  rw [← hgn, ← mul_assoc, hcan, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun S hS => ?_
+  rw [(Finset.mem_powersetCard.mp hS).2, surjSum_multinomial]
+  ring
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
