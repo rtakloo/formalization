@@ -507,6 +507,28 @@ cost that vanishes, and the fixed limit function, smooth by
 `nestedInt_smooth`, is then a legitimate argument for
 `nested_prime_limit`.
 
+### The object of (21.4) as an operator
+
+Three lemmas make the outer object of `side_eq_tuple_base` usable.
+`tupleFun_sub` is its linearity in the function.  `tuple_weight_le`
+bounds the total weight of the tuples of one size by `w^s`, where `w`
+bounds the weight of each level: it is `tuple_term_sum` read through
+`nestedPrime_abs_le_nonneg` with the constant function one.
+`tuple_size_abs_le` then bounds one size of the expansion by twice that
+weight times the supremum of the function -- the main part through
+`nestedPrime_abs_le_nonneg`, the part with a repeated place through
+`non_inj_abs_le` and the weight bound.  Summing the sizes,
+`tuple_abs_le` gives a constant `C`, depending only on the order, the
+window and the shape of the expansion, with
+
+  `|tupleFun_k n F x| ≤ C · sup |F|`
+
+for every function and every base point, once `k` is large: the level
+weights are eventually bounded by `(a^n+1)(a+1)` by `prime_weight_bound`,
+and nothing else about the function is used.  This is the operator bound
+that lets the inner object of one index be replaced by its limit at a
+cost that vanishes.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

@@ -1661,6 +1661,162 @@ theorem side_eq_tuple_tuple (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) :
   rw [show shiftOf B e + (shiftOf B c + 0 + x) = shiftOf B c + shiftOf B e + x from by ring]
   ring
 
+/-- One index of (21.5) with the base point carried by the outer object:
+the cleanest form, since the inner function no longer depends on it. -/
+theorem side_eq_tuple_base (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) :
+    sideFun B M N g x = tupleFun B M (tupleFun B N g) x := by
+  rw [sideFun_nested, tupleFun]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [tupleFun, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [show shiftOf B e + (shiftOf B c + x) = shiftOf B c + shiftOf B e + x from by ring]
+  ring
+
+/-- The object of (21.4) is linear in its function. -/
+theorem tupleFun_sub (n : ℕ) (F₁ F₂ : ℝ → ℝ) (x : ℝ) :
+    tupleFun B n (fun y => F₁ y - F₂ y) x = tupleFun B n F₁ x - tupleFun B n F₂ x := by
+  rw [tupleFun, tupleFun, tupleFun, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun t _ => by ring
+
+/-- The total weight of one size of the expansion: with every level of
+total weight at most `w`, the tuples of that size weigh at most `w^s`.
+This is `tuple_term_sum` read through `nestedPrime_abs_le_nonneg`. -/
+theorem tuple_weight_le {w : ℝ} (hw : 0 ≤ w) {s : ℕ} (c : Fin s → ℕ) (hc : ∀ r, c r ≠ 0)
+    (hlev : ∀ r : Fin s, (∑ j : B.Place,
+      coordLog B.J j.val ^ (c r) / (B.p j - 1)) ≤ w) :
+    (∑ t : Fin s → B.Place,
+      (∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) * 1) ≤ w^s := by
+  rw [tuple_term_sum B (fun _ => (1:ℝ)) c hc]
+  refine le_trans (le_abs_self _) ?_
+  have hlen : (List.ofFn (fun r : Fin s => c r - 1)).length = s := List.length_ofFn
+  have hone : ∀ y : ℝ, 0 ≤ y → |(1:ℝ)| ≤ 1 := fun _ _ => by simp
+  have hcs : ∀ m ∈ List.ofFn (fun r : Fin s => c r - 1),
+      (∑ j : B.Place, coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w := by
+    intro m hmem
+    obtain ⟨r, hr⟩ := List.mem_ofFn.mp hmem
+    have hm1 : m + 1 = c r := by
+      rw [← hr]
+      exact Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr (hc r))
+    rw [hm1]
+    exact hlev r
+  have h := nestedPrime_abs_le_nonneg B (F := fun _ => (1:ℝ)) (M := 1) (w := w)
+    hone hw (List.ofFn (fun r : Fin s => c r - 1)) hcs 0 le_rfl
+  rwa [hlen, mul_one] at h
+
+/-- One size of the expansion of the object of (21.4) is bounded by the
+total weight of its levels times the supremum of the function: the main
+part by `nestedPrime_abs_le_nonneg`, the part with a repeated place by
+`non_inj_abs_le` and `tuple_weight_le`. -/
+theorem tuple_size_abs_le {w G : ℝ} (hw : 0 ≤ w) (hG0 : 0 ≤ G) {F : ℝ → ℝ}
+    (hF : ∀ y, 0 ≤ y → |F y| ≤ G) {x : ℝ} (hx : 0 ≤ x) (s n : ℕ)
+    (hlev : ∀ m, m ≤ n → (∑ j : B.Place,
+      coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w) :
+    |(∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          nestedPrime B (List.ofFn (fun r => c r - 1)) F x)
+        - ∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+            (fun t => ¬ Function.Injective t),
+            (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) *
+                F ((∑ r, coordLog B.J (t r).val) + x)))|
+      ≤ 2 * ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s) * G := by
+  classical
+  have hcr : ∀ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), ∀ r : Fin s, c r ≤ n ∧ c r ≠ 0 := by
+    intro c hc r
+    have h2 := (Finset.mem_filter.mp hc).2
+    have h1 := (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hc).1).1
+    refine ⟨?_, h2 r⟩
+    calc c r ≤ ∑ i : Fin s, c i :=
+          Finset.single_le_sum (f := c) (fun i _ => Nat.zero_le _) (mem_univ r)
+      _ = n := h1
+  have hcs : ∀ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+      ∀ m ∈ List.ofFn (fun r : Fin s => c r - 1),
+        (∑ j : B.Place, coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w := by
+    intro c hc m hmem
+    obtain ⟨r, hr⟩ := List.mem_ofFn.mp hmem
+    obtain ⟨hle, _⟩ := hcr c hc r
+    have hr' : c r - 1 = m := hr
+    exact hlev m (by omega)
+  have hP : |∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+      nestedPrime B (List.ofFn (fun r => c r - 1)) F x|
+      ≤ (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s * G := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    have hstep : ∀ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+        |(Nat.multinomial (univ : Finset (Fin s)) c : ℝ) * nestedPrime B (List.ofFn (fun r => c r - 1)) F x|
+          ≤ (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) * (w^s * G) := by
+      intro c hc
+      rw [abs_mul, Nat.abs_cast]
+      refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+      have h := nestedPrime_abs_le_nonneg B hF hw
+        (List.ofFn (fun r : Fin s => c r - 1)) (hcs c hc) x hx
+      rwa [List.length_ofFn] at h
+    refine (Finset.sum_le_sum hstep).trans ?_
+    rw [← Finset.sum_mul]
+    exact le_of_eq (by ring)
+  have hR : |∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+        (fun t => ¬ Function.Injective t),
+        (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) *
+            F ((∑ r, coordLog B.J (t r).val) + x)))|
+      ≤ (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s * G := by
+    refine (non_inj_abs_le B s n hG0 hF hx).trans ?_
+    have hmass : (∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+          (fun t => ¬ Function.Injective t),
+          (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) * 1)))
+        ≤ (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s := by
+      have hsub : (∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+            (fun t => ¬ Function.Injective t),
+            (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) * 1)))
+          ≤ ∑ t : Fin s → B.Place,
+              (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) * 1)) := by
+        refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) ?_
+        intro t _ _
+        refine Finset.sum_nonneg fun c _ => ?_
+        have : (0:ℝ) ≤ ∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1) :=
+          Finset.prod_nonneg fun r _ =>
+            div_nonneg (pow_nonneg (coordLog_place_nonneg B (t r)) _)
+              (place_sub_pos B (t r)).le
+        positivity
+      refine hsub.trans ?_
+      rw [Finset.sum_comm]
+      refine (Finset.sum_le_sum ?_).trans_eq (Finset.sum_mul _ _ _).symm
+      intro c hc
+      rw [← Finset.mul_sum]
+      refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+      exact tuple_weight_le B hw c (fun r => (hcr c hc r).2)
+        (fun r => by
+          have hle := (hcr c hc r).1
+          have h0 := (hcr c hc r).2
+          have hstep := hlev (c r - 1) (by omega)
+          rwa [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr h0)] at hstep)
+    calc G * (∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+          (fun t => ¬ Function.Injective t),
+          (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) * 1)))
+        ≤ G * ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s) :=
+          mul_le_mul_of_nonneg_left hmass hG0
+      _ = (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s * G := by ring
+  calc |(∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+          nestedPrime B (List.ofFn (fun r => c r - 1)) F x)
+        - ∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+            (fun t => ¬ Function.Injective t),
+            (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) *
+                F ((∑ r, coordLog B.J (t r).val) + x)))|
+      ≤ |∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            nestedPrime B (List.ofFn (fun r => c r - 1)) F x|
+          + |∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+              (fun t => ¬ Function.Injective t),
+              (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) *
+                  F ((∑ r, coordLog B.J (t r).val) + x)))| := abs_sub _ _
+    _ ≤ 2 * ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s) * G := by
+        have := hP
+        have := hR
+        linarith
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -1801,5 +1957,53 @@ theorem tuple_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : �
   have hne : ((n:ℝ) + 1) ≠ 0 := by positivity
   field_simp
   ring
+
+include E hd hm hw hq in
+/-- The object of (21.4) is eventually bounded by a constant times the
+supremum of its function, uniformly in the function and in the base
+point.  This is what lets the inner object of one index of (21.5) be
+replaced by its limit. -/
+theorem tuple_abs_le (ha : 0 < a) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ k in atTop, ∀ (F : ℝ → ℝ) (G : ℝ), 0 ≤ G →
+      (∀ y, 0 ≤ y → |F y| ≤ G) → ∀ x : ℝ, 0 ≤ x →
+        |tupleFun (boxAt (J k) P a) n F x| ≤ C * G := by
+  classical
+  have hWnn : (0:ℝ) ≤ (a^n+1)*(a+1) :=
+    mul_nonneg (by nlinarith [pow_nonneg ha.le n]) (by linarith [ha.le])
+  refine ⟨∑ s ∈ Finset.range (n+1), (1/(s.factorial:ℝ)) *
+      (2 * ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * ((a^n+1)*(a+1))^s)), ?_, ?_⟩
+  · refine Finset.sum_nonneg fun s _ => ?_
+    have hAs : (0:ℝ) ≤ ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) :=
+      Finset.sum_nonneg fun c _ => by positivity
+    exact mul_nonneg (by positivity)
+      (mul_nonneg (by norm_num) (mul_nonneg hAs (pow_nonneg hWnn s)))
+  · have hlev : ∀ᶠ k in atTop, ∀ m ∈ Finset.range (n+1),
+        (∑ j : (boxAt (J k) P a).Place,
+          coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1))
+            ≤ (a^n+1)*(a+1) := by
+      refine (Filter.eventually_all_finset _).mpr fun m hmem => ?_
+      filter_upwards [prime_weight_bound J P E hd hm hw hq ha m] with k hk
+      refine hk.trans ?_
+      have hmn : m ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hmem)
+      have h3 : (0:ℝ) ≤ a^n := pow_nonneg ha.le n
+      have hpow : a^m ≤ a^n + 1 := by
+        rcases le_or_lt 1 a with h1 | h1
+        · have := pow_le_pow_right₀ h1 hmn
+          linarith
+        · have h2 : a^m ≤ 1 := pow_le_one₀ ha.le h1.le
+          linarith
+      exact mul_le_mul_of_nonneg_right hpow (by linarith [ha.le])
+    filter_upwards [hlev] with k hklev
+    intro F G hG0 hFG x hx
+    rw [tuple_nested, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
+      Finset.sum_mul]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun s _ => ?_)
+    rw [abs_mul]
+    have hfac : |(-1:ℝ)^s / (s.factorial:ℝ)| = 1/(s.factorial:ℝ) := by
+      rw [abs_div, abs_pow, abs_neg, abs_one, one_pow, Nat.abs_cast]
+    rw [hfac, mul_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+    exact tuple_size_abs_le (boxAt (J k) P a) hWnn hG0 hFG hx s n
+      (fun m hmn => hklev m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

@@ -3765,10 +3765,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_diff_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_pair_grouped
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple_tuple
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple_base
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun_sub
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_weight_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_size_abs_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_uniform
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_abs_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

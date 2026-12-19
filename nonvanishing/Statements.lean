@@ -3765,10 +3765,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_diff_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_pair_grouped
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple_tuple
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple_base
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun_sub
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_weight_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_size_abs_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_uniform
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_abs_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

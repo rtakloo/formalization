@@ -828,3 +828,8 @@ check(rankprofile + "tuple_uniform", [
     rankprofile + "size_rest_uniform", rankprofile + "size_diff_bound"])
 check(rankprofile + "pure_pair_grouped", [rankprofile + "pure_tuple_grouped"])
 check(rankprofile + "side_eq_tuple_tuple", [rankprofile + "sideFun_nested"])
+check(rankprofile + "side_eq_tuple_base", [rankprofile + "sideFun_nested"])
+check(rankprofile + "tupleFun_sub", [])
+check(rankprofile + "tuple_weight_le", [rankprofile + "tuple_term_sum"])
+check(rankprofile + "tuple_size_abs_le", [rankprofile + "tuple_weight_le", rankprofile + "non_inj_abs_le"])
+check(rankprofile + "tuple_abs_le", [rankprofile + "tuple_size_abs_le", rankprofile + "tuple_nested"])
