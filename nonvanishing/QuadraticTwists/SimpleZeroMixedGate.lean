@@ -3233,6 +3233,56 @@ theorem tupleInt_two_le {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 2 ≤ n) {F : ℝ
   · omega
   · norm_num
 
+/-- The second derivative of the power basis in the first variable. -/
+theorem xx_pow (m n : ℕ) (u v : ℝ) :
+    DiffTrace.X (DiffTrace.X DiffTrace.power) m n u v
+      = (m:ℝ)*(((m-1:ℕ):ℝ)*u^(m-2))*v^n := by
+  change -deriv (fun t => DiffTrace.X DiffTrace.power m n t v) u = _
+  simp [DiffTrace.x_pow, deriv_mul_const, Nat.sub_sub]
+
+/-- Two derivatives in the first variable and one in the second. -/
+theorem xxy_pow (m n : ℕ) (u v : ℝ) :
+    DiffTrace.X (DiffTrace.X (DiffTrace.Y DiffTrace.power)) m n u v
+      = -((m:ℝ)*(((m-1:ℕ):ℝ)*u^(m-2))*((n:ℝ)*v^(n-1))) := by
+  change -deriv (fun t => DiffTrace.X (DiffTrace.Y DiffTrace.power) m n t v) u = _
+  simp [DiffTrace.xy_pow, deriv_mul_const, Nat.sub_sub]
+
+/-- Two derivatives in each variable. -/
+theorem xxyy_pow (m n : ℕ) (u v : ℝ) :
+    DiffTrace.X (DiffTrace.X (DiffTrace.Y (DiffTrace.Y DiffTrace.power))) m n u v
+      = (m:ℝ)*(((m-1:ℕ):ℝ)*u^(m-2))*((n:ℝ)*(((n-1:ℕ):ℝ)*v^(n-2))) := by
+  change -deriv (fun t => DiffTrace.X (DiffTrace.Y (DiffTrace.Y DiffTrace.power)) m n t v) u = _
+  simp [DiffTrace.xyy_pow, deriv_mul_const, Nat.sub_sub]
+
+/-- **The residue pairing against a monomial of the power basis.**  Each
+of the eight derivatives of `Bi.pair` is read off the power basis at the
+origin; a monomial of degree three or more in either variable therefore
+pairs to nothing. -/
+theorem pair_power_eval (Bi : QuadraticTwists.Residue.Bi) (m n : ℕ) :
+    Bi.pair (DiffTrace.power m n)
+      = Bi.a * ((0:ℝ)^m * 0^n)
+        + Bi.b * (-((m:ℝ)*(0:ℝ)^(m-1)*0^n) + -((0:ℝ)^m*((n:ℝ)*(0:ℝ)^(n-1))))
+        + Bi.c * ((m:ℝ)*(((m-1:ℕ):ℝ)*(0:ℝ)^(m-2))*0^n
+            + (0:ℝ)^m*((n:ℝ)*(((n-1:ℕ):ℝ)*(0:ℝ)^(n-2))))
+        + Bi.d * ((m:ℝ)*(0:ℝ)^(m-1)*((n:ℝ)*(0:ℝ)^(n-1)))
+        + Bi.e * (-((m:ℝ)*(((m-1:ℕ):ℝ)*(0:ℝ)^(m-2))*((n:ℝ)*(0:ℝ)^(n-1)))
+            + -((m:ℝ)*(0:ℝ)^(m-1)*((n:ℝ)*(((n-1:ℕ):ℝ)*(0:ℝ)^(n-2)))))
+        + Bi.f * ((m:ℝ)*(((m-1:ℕ):ℝ)*(0:ℝ)^(m-2))*((n:ℝ)*(((n-1:ℕ):ℝ)*(0:ℝ)^(n-2)))) := by
+  show Bi.a * DiffTrace.power m n 0 0
+      + Bi.b * (DiffTrace.X DiffTrace.power m n 0 0
+          + DiffTrace.Y DiffTrace.power m n 0 0)
+      + Bi.c * (DiffTrace.X (DiffTrace.X DiffTrace.power) m n 0 0
+          + DiffTrace.Y (DiffTrace.Y DiffTrace.power) m n 0 0)
+      + Bi.d * DiffTrace.X (DiffTrace.Y DiffTrace.power) m n 0 0
+      + Bi.e * (DiffTrace.X (DiffTrace.X (DiffTrace.Y DiffTrace.power)) m n 0 0
+          + DiffTrace.X (DiffTrace.Y (DiffTrace.Y DiffTrace.power)) m n 0 0)
+      + Bi.f * DiffTrace.X (DiffTrace.X (DiffTrace.Y (DiffTrace.Y DiffTrace.power))) m n 0 0
+    = _
+  rw [DiffTrace.x_pow, DiffTrace.y_pow, xx_pow, DiffTrace.yy_pow, DiffTrace.xy_pow,
+    xxy_pow, DiffTrace.xyy_pow, xxyy_pow]
+  have hpow : DiffTrace.power m n 0 0 = (0:ℝ)^m * 0^n := rfl
+  rw [hpow]
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

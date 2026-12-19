@@ -30779,6 +30779,28 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_config_le : ∀ (B : Q
           ContDiff ℝ (↑⊤) F →
             QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
               ∀ {x : ℝ}, 0 ≤ x → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a n F x = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xx_pow : ∀ (m n : ℕ) (u v : ℝ),
+  QuadraticTwists.DiffTrace.X (QuadraticTwists.DiffTrace.X QuadraticTwists.DiffTrace.power) m n u v =
+    ↑m * (↑(m - 1) * u ^ (m - 2)) * v ^ n
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xxy_pow : ∀ (m n : ℕ) (u v : ℝ),
+  QuadraticTwists.DiffTrace.X
+      (QuadraticTwists.DiffTrace.X (QuadraticTwists.DiffTrace.Y QuadraticTwists.DiffTrace.power)) m n u v =
+    -(↑m * (↑(m - 1) * u ^ (m - 2)) * (↑n * v ^ (n - 1)))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xxyy_pow : ∀ (m n : ℕ) (u v : ℝ),
+  QuadraticTwists.DiffTrace.X
+      (QuadraticTwists.DiffTrace.X
+        (QuadraticTwists.DiffTrace.Y (QuadraticTwists.DiffTrace.Y QuadraticTwists.DiffTrace.power)))
+      m n u v =
+    ↑m * (↑(m - 1) * u ^ (m - 2)) * (↑n * (↑(n - 1) * v ^ (n - 2)))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_eval : ∀ (Bi : QuadraticTwists.Residue.Bi) (m n : ℕ),
+  Bi.pair (QuadraticTwists.DiffTrace.power m n) =
+    Bi.a * (0 ^ m * 0 ^ n) + Bi.b * (-(↑m * 0 ^ (m - 1) * 0 ^ n) + -(0 ^ m * (↑n * 0 ^ (n - 1)))) +
+            Bi.c * (↑m * (↑(m - 1) * 0 ^ (m - 2)) * 0 ^ n + 0 ^ m * (↑n * (↑(n - 1) * 0 ^ (n - 2)))) +
+          Bi.d * (↑m * 0 ^ (m - 1) * (↑n * 0 ^ (n - 1))) +
+        Bi.e *
+          (-(↑m * (↑(m - 1) * 0 ^ (m - 2)) * (↑n * 0 ^ (n - 1))) +
+            -(↑m * 0 ^ (m - 1) * (↑n * (↑(n - 1) * 0 ^ (n - 2))))) +
+      Bi.f * (↑m * (↑(m - 1) * 0 ^ (m - 2)) * (↑n * (↑(n - 1) * 0 ^ (n - 2))))
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

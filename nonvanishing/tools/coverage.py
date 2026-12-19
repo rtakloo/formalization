@@ -911,3 +911,9 @@ check(rankprofile + "tupleInt_collapse", [])
 check(rankprofile + "tupleInt_zero_eq", [rankprofile + "tupleInt_collapse"])
 check(rankprofile + "tupleInt_one_eq", [rankprofile + "tupleInt_collapse"])
 check(rankprofile + "tupleInt_two_le", [rankprofile + "tupleInt_collapse"])
+check(rankprofile + "xx_pow", [])
+check(rankprofile + "xxy_pow", [])
+check(rankprofile + "xxyy_pow", [])
+check(rankprofile + "pair_power_eval", [rankprofile + "xx_pow",
+                                       rankprofile + "xxy_pow",
+                                       rankprofile + "xxyy_pow"])

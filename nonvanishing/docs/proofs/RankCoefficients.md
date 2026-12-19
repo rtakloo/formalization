@@ -748,6 +748,18 @@ in the coefficients of (21.5): in the limit of `config_limit` a block
 contributes only when both of its orders, and both of their complements,
 are zero or one.
 
+### The residue pairing against a monomial
+
+`xx_pow`, `xxy_pow` and `xxyy_pow` complete the derivatives of the power
+basis that `Bi.pair` calls for, and `pair_power_eval` reads all eight of
+them off at the origin.  Each is a power of zero, so a monomial of degree
+three or more in either variable pairs to nothing: the coefficient
+`coeffTest a g f M N` vanishes once `M` or `N` exceeds two, matching the
+vanishing of the object of (21.4) beyond order one.  What is left for
+(21.5) is the assembly of `mixed_exact` -- main configurations against
+the three error terms -- and the comparison of the surviving nine cases
+with this pairing.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

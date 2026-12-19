@@ -3817,6 +3817,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_zero_eq
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_one_eq
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_two_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xx_pow
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xxy_pow
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xxyy_pow
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_eval
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
