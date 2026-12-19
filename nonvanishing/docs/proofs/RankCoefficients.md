@@ -569,6 +569,21 @@ fixed smooth function, the product of the two limit objects, and
 `nested_limit` in the single case, with the product of two indices in
 place of one inner average.
 
+### One configuration, split into its four groups
+
+`config_split` is the algebraic heart of the passage from the surviving
+configurations to the two indices.  For one pair of tuples it turns the
+division of the two supports between the two indices into a division of
+the coordinates of the two tuples: `split_tuple_subsets` twice, then
+`pureProd_coords` for each tuple, with `shiftOf_restrict` and
+`support_sdiff_image` matching the shifts.  The result is a double sum
+over separated sets of coordinates, each term the product of the pure
+products of four tuples -- the `s`- and `t`-derivatives of each of the
+two indices -- at the two shifts they produce.  The gate, which keeps the
+two halves of one tuple from sharing a place, is what makes the inverse
+factors split evenly; the configurations it excludes carry two inverse
+factors at one prime, as elsewhere in (21.5).
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

@@ -1877,6 +1877,79 @@ theorem tupleInt_test (a : ℝ) (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a
   obtain ⟨hsm, c, hca, hvan⟩ := hg
   exact ⟨tupleInt_smooth a n hsm, c, hca, fun x hx => tupleInt_vanish a ha hvan n x hx⟩
 
+/-- The pure product of a tuple splits along a separated set of
+coordinates, in the packaging of `pureProd`. -/
+theorem pureProd_coords {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') :
+    pureProd B c
+      = pureProd B (fun r : Fin K.card => c (K.equivFin.symm r).val) *
+        pureProd B (fun r : Fin (univ \ K).card => c ((univ \ K).equivFin.symm r).val) := by
+  rw [pureProd, pureProd, pureProd]
+  exact pure_prod_coords B K c K.equivFin (univ \ K).equivFin hsep
+
+/-- The shift of a restricted tuple is the shift of the places its
+coordinates occupy. -/
+theorem shiftOf_restrict {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place) :
+    shiftOf B (fun r : Fin K.card => c (K.equivFin.symm r).val)
+      = ∑ j ∈ Finset.image c K, coordLog B.J j.val := by
+  rw [shiftOf, support_restrict B K c K.equivFin]
+
+/-- What the complementary coordinates occupy is what the support loses
+to the chosen ones. -/
+theorem support_sdiff_image {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') :
+    support B c \ Finset.image c K = Finset.image c (univ \ K) := by
+  rw [support_union_split B K c]
+  exact Finset.union_sdiff_cancel_left (images_disjoint B K c hsep)
+
+/-- **One configuration of (21.5), split into its four groups.**  The
+division of the two supports between the two indices becomes a division
+of the coordinates of the two tuples, and the pure product of each tuple
+becomes the product of the pure products of its halves.  The gate keeps
+the halves of one tuple from sharing a place, which is what makes the
+inverse factors split evenly. -/
+theorem config_split {Mn Nn : ℕ} (c : Fin Mn → B.Place) (e : Fin Nn → B.Place)
+    (Φ : ℝ → ℝ → ℝ) :
+    pureProd B c * pureProd B e *
+        (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+          Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+            ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+              + ∑ j ∈ support B e \ T₂, coordLog B.J j.val))
+      = ∑ K₁ ∈ (univ : Finset (Finset (Fin Mn))).filter
+            (fun K => ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r'),
+          ∑ K₂ ∈ (univ : Finset (Finset (Fin Nn))).filter
+            (fun K => ∀ r ∈ K, ∀ r' ∉ K, e r ≠ e r'),
+            (pureProd B (fun r : Fin K₁.card => c (K₁.equivFin.symm r).val) *
+                pureProd B (fun r : Fin K₂.card => e (K₂.equivFin.symm r).val)) *
+              (pureProd B (fun r : Fin (univ \ K₁).card =>
+                    c ((univ \ K₁).equivFin.symm r).val) *
+                pureProd B (fun r : Fin (univ \ K₂).card =>
+                    e ((univ \ K₂).equivFin.symm r).val)) *
+              Φ (shiftOf B (fun r : Fin K₁.card => c (K₁.equivFin.symm r).val)
+                  + shiftOf B (fun r : Fin K₂.card => e (K₂.equivFin.symm r).val))
+                (shiftOf B (fun r : Fin (univ \ K₁).card =>
+                    c ((univ \ K₁).equivFin.symm r).val)
+                  + shiftOf B (fun r : Fin (univ \ K₂).card =>
+                    e ((univ \ K₂).equivFin.symm r).val)) := by
+  classical
+  rw [split_tuple_subsets B c (fun T₁ => ∑ T₂ ∈ (support B e).powerset,
+      Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+        ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+          + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun K₁ hK₁ => ?_
+  have hsep₁ : ∀ r ∈ K₁, ∀ r' ∉ K₁, c r ≠ c r' := (Finset.mem_filter.mp hK₁).2
+  rw [split_tuple_subsets B e (fun T₂ =>
+      Φ ((∑ j ∈ Finset.image c K₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+        ((∑ j ∈ support B c \ Finset.image c K₁, coordLog B.J j.val)
+          + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun K₂ hK₂ => ?_
+  have hsep₂ : ∀ r ∈ K₂, ∀ r' ∉ K₂, e r ≠ e r' := (Finset.mem_filter.mp hK₂).2
+  rw [pureProd_coords B K₁ c hsep₁, pureProd_coords B K₂ e hsep₂,
+    shiftOf_restrict B K₁ c, shiftOf_restrict B K₂ e,
+    shiftOf_restrict B (univ \ K₁) c, shiftOf_restrict B (univ \ K₂) e,
+    support_sdiff_image B K₁ c hsep₁, support_sdiff_image B K₂ e hsep₂]
+  ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

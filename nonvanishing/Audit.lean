@@ -3775,6 +3775,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_smooth
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_vanish
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_test
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_coords
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf_restrict
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_sdiff_image
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_split
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

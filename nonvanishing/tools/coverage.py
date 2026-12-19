@@ -843,3 +843,7 @@ check(rankprofile + "side_uniform", [rankprofile + "tuple_abs_le", rankprofile +
 check(rankprofile + "side_bounded", [rankprofile + "side_uniform", rankprofile + "tupleInt_smooth"])
 check(rankprofile + "side_prod_uniform", [rankprofile + "side_bounded", rankprofile + "side_uniform"])
 check(rankprofile + "side_eval_limit", [rankprofile + "side_prod_uniform"])
+check(rankprofile + "pureProd_coords", [rankprofile + "pure_prod_coords"])
+check(rankprofile + "shiftOf_restrict", [rankprofile + "support_restrict"])
+check(rankprofile + "support_sdiff_image", [rankprofile + "support_union_split", rankprofile + "images_disjoint"])
+check(rankprofile + "config_split", [rankprofile + "pureProd_coords", rankprofile + "split_tuple_subsets", rankprofile + "support_sdiff_image"])
