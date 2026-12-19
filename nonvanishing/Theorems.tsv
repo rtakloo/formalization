@@ -3713,6 +3713,10 @@ QuadraticTwists/SimpleZeroMixedGate.lean	324	QuadraticTwists.Arithmetic.Joint.Lo
 QuadraticTwists/SimpleZeroMixedGate.lean	352	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_pair
 QuadraticTwists/SimpleZeroMixedGate.lean	373	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.not_mem_jointSupport
 QuadraticTwists/SimpleZeroMixedGate.lean	391	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_exact
+QuadraticTwists/SimpleZeroMixedGate.lean	484	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pair_le
+QuadraticTwists/SimpleZeroMixedGate.lean	534	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_pure
+QuadraticTwists/SimpleZeroMixedGate.lean	549	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_cross
+QuadraticTwists/SimpleZeroMixedGate.lean	562	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound
 QuadraticTwists/SimpleZeroMixedTuples.lean	47	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 QuadraticTwists/SimpleZeroMixedTuples.lean	49	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 QuadraticTwists/SimpleZeroMixedTuples.lean	51	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

@@ -263,6 +263,24 @@ index sum is the common evaluation of the product of the two shifted
 tests minus the correction (`inner_div_pair`).  Nothing is estimated
 here; the identity holds at every order and for every box.
 
+### The configurations that survive
+
+The block table is packaged for the limit in three statements.  At a
+place whose derivatives all come from one side, carried by exactly one
+of the two indices, the block is `-(-l)^(A+C)/(p-1)` and does not depend
+on which index carries it (`blockVal_pure`): the mixed kernel
+`2 - b - d` is a sum, so the place contributes either an `s`-derivative
+or a `t`-derivative in either index state.  This is the main
+configuration, and it is the reason the manuscript's
+`log(1+sJ) + log(1+tJ)` exponentiates to `(1+sJ)(1+tJ)` on each index
+separately.  A place hit by both tuples contributes nothing unless both
+indices are split there (`blockVal_cross`), and a place where both
+indices are split carries two inverse factors, with
+`|blockVal| <= ((2|l|)^(A+C) + 3|l|^(A+C))/(p-1)^2`
+(`blockVal_tt_bound`).  The two-sided correction obeys the same bound as
+at one index: `corr_pair_le` makes it at most
+`G*F*(sum of 1/(p-1) over S)*totalMass`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

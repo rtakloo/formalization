@@ -765,3 +765,13 @@ check(rankprofile + "pair_profiles", [
 check(rankprofile + "mixed_exact", [
     rankprofile + "pair_power_tuples", rankprofile + "pair_decompose",
     rankprofile + "pair_profiles", rankprofile + "inner_div_pair"])
+check(rankprofile + "corr_pair_le", [
+    rankprofile + "mass_meets_set", rankprofile + "totalMass_inv"])
+check(rankprofile + "blockVal_pure", [
+    rankprofile + "blockVal_left_pure", rankprofile + "blockVal_right_pure"])
+check(rankprofile + "blockVal_cross", [
+    rankprofile + "blockVal_left_mixed", rankprofile + "blockVal_right_mixed",
+    rankprofile + "blockVal_none"])
+check(rankprofile + "blockVal_tt_bound", [
+    rankprofile + "blockVal_both_mixed", rankprofile + "blockVal_both_left",
+    rankprofile + "blockVal_both_right"])

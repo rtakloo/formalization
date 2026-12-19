@@ -479,4 +479,121 @@ theorem mixed_exact (I : Instance) (P : Finset ℕ) {a : ℝ} (ha : 0 < a) {g f 
   exact congrArg (fun z => _ * z) (inner_div_pair B g f (∑ j ∈ Tu, coordLog I j.val)
     (∑ j ∈ Tv, coordLog I j.val) S)
 
+/-- The two-sided correction is bounded by the mass of the indices that
+meet the set of places carrying derivatives, exactly as at one index. -/
+theorem corr_pair_le {g f : ℝ → ℝ} {G F : ℝ} (hG0 : 0 ≤ G) (hF0 : 0 ≤ F)
+    (hG : ∀ x, 0 ≤ x → |g x| ≤ G) (hF : ∀ x, 0 ≤ x → |f x| ≤ F)
+    {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (S : Finset B.Place) :
+    |corrPairSet B g f u v S| ≤ (G * F) * (∑ j ∈ S, 1/(B.p j - 1)) * totalMass B := by
+  have hBc : (0:ℝ) ≤ B.c * T B.J := Bc_nonneg B
+  have hinv : (0:ℝ) ≤ (B.c * T B.J)⁻¹ := inv_nonneg.mpr hBc
+  have hgate : ∀ c : Divisor B.Place,
+      (if ∀ j ∈ S, c j = false then (0:ℝ) else
+        Squarefree.weight B.p c * Squarefree.cut B.p B.X c)
+      = (if ∀ j ∈ S, ¬ c j then (0:ℝ) else
+        Squarefree.weight B.p c * Squarefree.cut B.p B.X c) := by
+    intro c
+    refine if_congr ?_ rfl rfl
+    constructor
+    · intro h j hj
+      simp [h j hj]
+    · intro h j hj
+      simpa using h j hj
+  have key : |corrPairSet B g f u v S| ≤ (G * F) * ((∑ c : Divisor B.Place,
+      if ∀ j ∈ S, c j = false then 0 else
+        Squarefree.weight B.p c * Squarefree.cut B.p B.X c) * (B.c * T B.J)⁻¹) := by
+    rw [corrPairSet, Finset.sum_mul, Finset.mul_sum]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (sum_le_sum fun c _ => ?_)
+    by_cases hc : ∀ j ∈ S, c j = false
+    · rw [if_pos hc, if_pos hc]
+      simp
+    · rw [if_neg hc, if_neg hc, abs_mul,
+        abs_of_nonneg (div_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hBc),
+        div_eq_mul_inv, mul_comm (G * F)]
+      refine mul_le_mul_of_nonneg_left ?_
+        (mul_nonneg (mul_nonneg (weight_nonneg B c) (cut_nonneg B c)) hinv)
+      rw [abs_mul]
+      exact mul_le_mul (hG _ (by linarith [log_index_nonneg B c]))
+        (hF _ (by linarith [log_index_nonneg B c])) (abs_nonneg _) hG0
+  refine key.trans ?_
+  have hmass : (∑ c : Divisor B.Place,
+      if ∀ j ∈ S, c j = false then (0:ℝ) else
+        Squarefree.weight B.p c * Squarefree.cut B.p B.X c)
+      ≤ (∑ j ∈ S, 1/(B.p j - 1)) *
+        ∑ c : Divisor B.Place, Squarefree.weight B.p c * Squarefree.cut B.p B.X c :=
+    le_trans (le_of_eq (Finset.sum_congr rfl fun c _ => hgate c)) (mass_meets_set B S)
+  refine le_trans (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right hmass hinv) (mul_nonneg hG0 hF0)) (le_of_eq ?_)
+  rw [totalMass_inv]
+  ring
+
+/-- A place whose derivatives come from one side only, carried by one of
+the two indices: the main configuration, with a single `1/(p-1)`.  The
+value does not depend on which index carries the place, because the
+mixed kernel `2 - b - d` is a sum. -/
+theorem blockVal_pure (l p : ℝ) {A C : ℕ} (h : ¬(A = 0 ∧ C = 0)) (hAC : A = 0 ∨ C = 0)
+    {u v : Bool} (huv : (u != v) = true) :
+    blockVal l p A C u v = -((-l)^(A+C)/(p-1)) := by
+  cases u with
+  | false =>
+      cases v with
+      | false => simp at huv
+      | true => exact blockVal_right_pure l p h hAC
+  | true =>
+      cases v with
+      | false => exact blockVal_left_pure l p h hAC
+      | true => simp at huv
+
+/-- A place hit by both tuples contributes nothing unless both indices
+are split there. -/
+theorem blockVal_cross (l p : ℝ) {A C : ℕ} (hA : A ≠ 0) (hC : C ≠ 0) {u v : Bool}
+    (huv : (u && v) = false) : blockVal l p A C u v = 0 := by
+  cases u with
+  | false =>
+      cases v with
+      | false => exact blockVal_none l p (fun hc => hA hc.1)
+      | true => exact blockVal_right_mixed l p hA hC
+  | true =>
+      cases v with
+      | false => exact blockVal_left_mixed l p hA hC
+      | true => simp at huv
+
+/-- A place where both indices are split carries two inverse factors. -/
+theorem blockVal_tt_bound (l : ℝ) {p : ℝ} (hp : 1 < p) {A C : ℕ} (h : ¬(A = 0 ∧ C = 0)) :
+    |blockVal l p A C true true| ≤ ((2*|l|)^(A+C) + 3*|l|^(A+C))/(p-1)^2 := by
+  have hp1 : (0:ℝ) < p - 1 := by linarith
+  have hsq : (0:ℝ) < (p-1)^2 := by positivity
+  have habs : ∀ n : ℕ, |(-l)^n| = |l|^n := by
+    intro n
+    rw [abs_pow, abs_neg]
+  have e1 : ∀ n : ℕ, |(-(2*l))^n| = (2*|l|)^n := by
+    intro n
+    rw [abs_pow, abs_neg, abs_mul]
+    norm_num
+  have e2 : ∀ n : ℕ, |3*(-l)^n| = 3*|l|^n := by
+    intro n
+    rw [abs_mul, habs]
+    norm_num
+  by_cases hA : A = 0
+  · subst hA
+    by_cases hC : C = 0
+    · exact absurd ⟨rfl, hC⟩ h
+    · rw [blockVal_both_right l p hC, abs_div, abs_of_pos hsq, zero_add]
+      refine div_le_div_of_nonneg_right ?_ hsq.le
+      calc |(-(2*l))^C - 3*(-l)^C| ≤ |(-(2*l))^C| + |3*(-l)^C| := abs_sub _ _
+        _ = (2*|l|)^C + 3*|l|^C := by rw [e1 C, e2 C]
+  · by_cases hC : C = 0
+    · subst hC
+      rw [blockVal_both_left l p hA, abs_div, abs_of_pos hsq, add_zero]
+      refine div_le_div_of_nonneg_right ?_ hsq.le
+      calc |(-(2*l))^A - 3*(-l)^A| ≤ |(-(2*l))^A| + |3*(-l)^A| := abs_sub _ _
+        _ = (2*|l|)^A + 3*|l|^A := by rw [e1 A, e2 A]
+    · rw [blockVal_both_mixed l p hA hC, abs_div, abs_of_pos hsq]
+      refine div_le_div_of_nonneg_right ?_ hsq.le
+      rw [habs]
+      have h1 : |l|^(A+C) ≤ (2*|l|)^(A+C) :=
+        pow_le_pow_left₀ (abs_nonneg l) (by linarith [abs_nonneg l]) _
+      have h2 : (0:ℝ) ≤ 3*|l|^(A+C) := by positivity
+      linarith
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

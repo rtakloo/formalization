@@ -3714,6 +3714,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_pair
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.not_mem_jointSupport
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_exact
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pair_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_pure
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_cross
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

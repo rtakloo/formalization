@@ -3714,6 +3714,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_pair
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.not_mem_jointSupport
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_exact
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pair_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_pure
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_cross
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

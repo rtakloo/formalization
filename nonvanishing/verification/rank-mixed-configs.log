@@ -1,0 +1,29 @@
+corr_pair_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {g f : ℝ → ℝ} {G F : ℝ},
+  0 ≤ G →
+    0 ≤ F →
+      (∀ (x : ℝ), 0 ≤ x → |g x| ≤ G) →
+        (∀ (x : ℝ), 0 ≤ x → |f x| ≤ F) →
+          ∀ {u v : ℝ},
+            0 ≤ u →
+              0 ≤ v →
+                ∀ (S : Finset B.Place), |corrPairSet B g f u v S| ≤ (G * F * ∑ j ∈ S, 1 / (B.p j - 1)) * totalMass B
+blockVal_pure : ∀ (l p : ℝ) {A C : ℕ},
+  ¬(A = 0 ∧ C = 0) →
+    A = 0 ∨ C = 0 → ∀ {u v : Bool}, (u != v) = true → blockVal l p A C u v = -((-l) ^ (A + C) / (p - 1))
+blockVal_cross : ∀ (l p : ℝ) {A C : ℕ}, A ≠ 0 → C ≠ 0 → ∀ {u v : Bool}, (u && v) = false → blockVal l p A C u v = 0
+blockVal_tt_bound : ∀ (l : ℝ) {p : ℝ},
+  1 < p →
+    ∀ {A C : ℕ},
+      ¬(A = 0 ∧ C = 0) → |blockVal l p A C true true| ≤ ((2 * |l|) ^ (A + C) + 3 * |l| ^ (A + C)) / (p - 1) ^ 2
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pair_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_pure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
