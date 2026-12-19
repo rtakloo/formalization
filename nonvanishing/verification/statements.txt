@@ -30059,6 +30059,20 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_factored : ∀ (B
               F (T₁ ∪ T₂)
                 (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c \ T₁ ∪
                   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e \ T₂)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_split_tuple : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {n : ℕ} (K : Finset (Fin n)) (F : (Fin n → B.Place) → ℝ),
+  ∑ c, F c = ∑ c₁, ∑ c₂, F fun r => if h : r ∈ K then c₁ ⟨r, h⟩ else c₂ ⟨r, h⟩
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exists_of_mem_support : ∀
+  (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place) {j : B.Place},
+  j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B t → ∃ r, t r = j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_tuple_subsets : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (c : Fin M → B.Place) (Φ : Finset B.Place → ℝ),
+  ∑ T ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c).powerset, Φ T =
+    ∑ K ∈ {K | ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r'}, Φ (Finset.image c K)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_subsets_swap : ∀
+  (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (Ψ : (Fin M → B.Place) → Finset B.Place → ℝ),
+  ∑ c, ∑ T ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c).powerset, Ψ c T =
+    ∑ K, ∑ c, if ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r' then Ψ c (Finset.image c K) else 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left : ∀ (a b : ℕ),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne (a + 1) b = 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right : ∀ (a b : ℕ),

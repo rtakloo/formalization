@@ -327,6 +327,21 @@ form the grouping needs: a sign `(-1)^(n + |S|)`, the inverse factors of
 the places, and the powers of their logarithms; the sign is the source
 of the cancellation, exactly as at (21.4).
 
+### From places to coordinates
+
+The last reindexing turns the splitting of the support into a splitting
+of the coordinates.  `sum_split_tuple` reads a tuple as a pair of
+tuples once its coordinates are divided in two.
+`split_tuple_subsets` is the bijection behind it: for a fixed tuple, the
+subsets of its support correspond exactly to the sets of coordinates
+whose places are kept apart from the places of the rest -- a subset `T`
+gives the coordinates landing in `T`, a separated set `K` of coordinates
+gives the places it covers.  `sum_tuple_subsets_swap` puts the sum in
+that form, over splittings of the coordinates with the separation
+condition carried as a gate.  What the gate excludes, a place shared by
+the two halves, is a configuration with two inverse factors at one
+prime, the same remainder that `block_prod_overlap` controls.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

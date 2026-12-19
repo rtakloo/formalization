@@ -791,3 +791,5 @@ check(rankprofile + "pure_prod_split", [rankprofile + "supports_disjoint"])
 check(rankprofile + "pair_main_factored", [
     rankprofile + "pure_prod_split", rankprofile + "split_subsets_disjoint",
     rankprofile + "sdiff_union_split"])
+check(rankprofile + "split_tuple_subsets", [rankprofile + "exists_of_mem_support"])
+check(rankprofile + "sum_tuple_subsets_swap", [rankprofile + "split_tuple_subsets"])

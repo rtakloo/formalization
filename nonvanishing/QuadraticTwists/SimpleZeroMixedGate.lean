@@ -1067,4 +1067,97 @@ theorem pair_main_factored {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.
   refine Finset.sum_congr rfl fun T₁ hT₁ => Finset.sum_congr rfl fun T₂ hT₂ => ?_
   rw [sdiff_union_split B hd (Finset.mem_powerset.mp hT₁) (Finset.mem_powerset.mp hT₂)]
 
+/-- A tuple is a pair of tuples once its coordinates are split in two:
+the coordinates inside a set and those outside it. -/
+theorem sum_split_tuple {n : ℕ} (K : Finset (Fin n)) (F : (Fin n → B.Place) → ℝ) :
+    (∑ c : Fin n → B.Place, F c)
+      = ∑ c₁ : {r : Fin n // r ∈ K} → B.Place, ∑ c₂ : {r : Fin n // r ∉ K} → B.Place,
+          F (fun r => if h : r ∈ K then c₁ ⟨r, h⟩ else c₂ ⟨r, h⟩) := by
+  classical
+  have h1 : (∑ c : Fin n → B.Place, F c)
+      = ∑ q : ({r : Fin n // r ∈ K} → B.Place) × ({r : Fin n // r ∉ K} → B.Place),
+          F (fun r => if h : r ∈ K then q.1 ⟨r, h⟩ else q.2 ⟨r, h⟩) := by
+    refine Fintype.sum_equiv (Equiv.piEquivPiSubtypeProd (fun r : Fin n => r ∈ K)
+      (fun _ => B.Place)) _ _ fun c => ?_
+    refine congrArg F (funext fun r => ?_)
+    by_cases h : r ∈ K
+    · rw [dif_pos h]
+      rfl
+    · rw [dif_neg h]
+      rfl
+  rw [h1, Fintype.sum_prod_type]
+
+/-- A place of the support is the place of some coordinate. -/
+theorem exists_of_mem_support {n : ℕ} (t : Fin n → B.Place) {j : B.Place}
+    (hj : j ∈ support B t) : ∃ r, t r = j := by
+  have h := (mem_support B t j).mp hj
+  rw [mult_eq_multi, multi] at h
+  obtain ⟨r, hr⟩ := Finset.card_ne_zero.mp h
+  exact ⟨r, (Finset.mem_filter.mp hr).2⟩
+
+/-- Splitting the support of one tuple between the two indices is the
+same as splitting its coordinates, as long as no place is shared by the
+two halves. -/
+theorem split_tuple_subsets {M : ℕ} (c : Fin M → B.Place) (Φ : Finset B.Place → ℝ) :
+    (∑ T ∈ (support B c).powerset, Φ T)
+      = ∑ K ∈ (univ : Finset (Finset (Fin M))).filter
+          (fun K => ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r'), Φ (Finset.image c K) := by
+  classical
+  refine Finset.sum_nbij' (fun T => univ.filter (fun r => c r ∈ T))
+    (fun K => Finset.image c K) ?_ ?_ ?_ ?_ ?_
+  · intro T _
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun r hr r' hr' => ?_⟩
+    have h1 : c r ∈ T := (Finset.mem_filter.mp hr).2
+    have h2 : c r' ∉ T := fun hc => hr' (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hc⟩)
+    exact fun hc => h2 (hc ▸ h1)
+  · intro K _
+    refine Finset.mem_powerset.mpr fun j hj => ?_
+    obtain ⟨r, _, hr⟩ := Finset.mem_image.mp hj
+    exact hr ▸ mem_support_self B c r
+  · intro T hT
+    have hTS : T ⊆ support B c := Finset.mem_powerset.mp hT
+    ext j
+    constructor
+    · intro hj
+      obtain ⟨r, hr, hrj⟩ := Finset.mem_image.mp hj
+      exact hrj ▸ (Finset.mem_filter.mp hr).2
+    · intro hj
+      obtain ⟨r, hr⟩ := exists_of_mem_support B c (hTS hj)
+      exact Finset.mem_image.mpr ⟨r, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr ▸ hj⟩, hr⟩
+  · intro K hK
+    have hsep := (Finset.mem_filter.mp hK).2
+    ext r
+    constructor
+    · intro hr
+      obtain ⟨r'', hr'', hr''r⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hr).2
+      by_contra hrK
+      exact hsep r'' hr'' r hrK hr''r
+    · intro hr
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        Finset.mem_image.mpr ⟨r, hr, rfl⟩⟩
+  · intro T hT
+    have hTS : T ⊆ support B c := Finset.mem_powerset.mp hT
+    have himg : Finset.image c (univ.filter (fun r => c r ∈ T)) = T := by
+      ext j
+      constructor
+      · intro hj
+        obtain ⟨r, hr, hrj⟩ := Finset.mem_image.mp hj
+        exact hrj ▸ (Finset.mem_filter.mp hr).2
+      · intro hj
+        obtain ⟨r, hr⟩ := exists_of_mem_support B c (hTS hj)
+        exact Finset.mem_image.mpr ⟨r, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr ▸ hj⟩, hr⟩
+    rw [himg]
+
+/-- The sum over tuples and splittings of their support, read as a sum
+over splittings of the coordinates with the places of the two halves
+kept apart. -/
+theorem sum_tuple_subsets_swap {M : ℕ} (Ψ : (Fin M → B.Place) → Finset B.Place → ℝ) :
+    (∑ c : Fin M → B.Place, ∑ T ∈ (support B c).powerset, Ψ c T)
+      = ∑ K : Finset (Fin M), ∑ c : Fin M → B.Place,
+          (if ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r' then Ψ c (Finset.image c K) else 0) := by
+  classical
+  refine Eq.trans (Finset.sum_congr rfl fun c _ =>
+    (split_tuple_subsets B c (Ψ c)).trans (Finset.sum_filter _ _)) ?_
+  exact Finset.sum_comm
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

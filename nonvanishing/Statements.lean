@@ -3734,6 +3734,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_subsets_disjoint
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sdiff_union_split
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_factored
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_split_tuple
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exists_of_mem_support
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_tuple_subsets
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_subsets_swap
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
