@@ -2811,6 +2811,65 @@ theorem card_sdiff_univ {m : ℕ} (K : Finset (Fin m)) :
     (univ \ K).card = m - K.card := by
   rw [Finset.card_sdiff (Finset.subset_univ K), Finset.card_univ, Fintype.card_fin]
 
+/-- **The pairs of (21.5) whose supports meet contribute no more than
+their weight.**  Each configuration of such a pair is bounded by the
+evaluation's own bound, and a pair of orders has at most `2^M 2^N`
+configurations. -/
+theorem nonpure_config_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (m n : ℕ)
+    (hΦ : ∀ u v : ℝ, 0 ≤ u → 0 ≤ v → |Φ u v| ≤ C) :
+    |∑ c : Fin m → B.Place, ∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+        (fun e => ¬ Disjoint (support B c) (support B e)),
+        pureProd B c * pureProd B e *
+          (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+            Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+              ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                + ∑ j ∈ support B e \ T₂, coordLog B.J j.val))|
+      ≤ (2^m * 2^n * C) * ∑ c : Fin m → B.Place,
+          ∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+            (fun e => ¬ Disjoint (support B c) (support B e)),
+          |pureProd B c| * |pureProd B e| := by
+  classical
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun c _ => ?_
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun e _ => ?_
+  have hinner : |∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+      Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+        ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+          + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)|
+      ≤ 2^m * 2^n * C := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    have hrow : ∀ T₁ ∈ (support B c).powerset,
+        |∑ T₂ ∈ (support B e).powerset,
+          Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+            ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+              + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)| ≤ 2^n * C := by
+      intro T₁ _
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_sum (fun T₂ _ => hΦ _ _
+        (add_nonneg (Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j)
+          (Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j))
+        (add_nonneg (Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j)
+          (Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j)))).trans ?_
+      rw [Finset.sum_const, Finset.card_powerset, nsmul_eq_mul]
+      refine mul_le_mul_of_nonneg_right ?_ hC
+      exact_mod_cast Nat.pow_le_pow_right (by norm_num) (support_card_le B e)
+    refine (Finset.sum_le_sum hrow).trans ?_
+    rw [Finset.sum_const, Finset.card_powerset, nsmul_eq_mul, ← mul_assoc]
+    refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (by positivity)) hC
+    exact_mod_cast Nat.pow_le_pow_right (by norm_num) (support_card_le B c)
+  rw [abs_mul, abs_mul]
+  calc |pureProd B c| * |pureProd B e| *
+        |∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+          Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+            ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+              + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)|
+      ≤ |pureProd B c| * |pureProd B e| * (2^m * 2^n * C) :=
+        mul_le_mul_of_nonneg_left hinner (by positivity)
+    _ = (2^m * 2^n * C) * (|pureProd B c| * |pureProd B e|) := by ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -3454,5 +3513,48 @@ theorem config_limit (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
   exact tendsto_finset_sum _ fun K₁ _ => tendsto_finset_sum _ fun K₂ _ =>
     gate_block_limit J P E hp hd hm hw hq ha hg hf K₁.card (univ \ K₁).card
       K₂.card (univ \ K₂).card
+
+
+include E hp hd hm hw hq in
+/-- **The pairs of (21.5) whose supports meet vanish in the limit.**
+These are the configurations the main term of `mixed_exact` discards:
+only the pairs with disjoint supports -- those where each prime carries
+derivatives of one factor alone -- survive `pair_main_cross_zero`.  Their
+weight is bounded by `nonpure_config_le` and sent to zero by
+`share_pair_tendsto`. -/
+theorem nonpure_config_tendsto (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (m n : ℕ) :
+    Tendsto (fun k => ∑ c : Fin m → (boxAt (J k) P a).Place,
+      ∑ e ∈ (univ : Finset (Fin n → (boxAt (J k) P a).Place)).filter
+        (fun e => ¬ Disjoint (support (boxAt (J k) P a) c)
+          (support (boxAt (J k) P a) e)),
+        pureProd (boxAt (J k) P a) c * pureProd (boxAt (J k) P a) e *
+          (∑ T₁ ∈ (support (boxAt (J k) P a) c).powerset,
+            ∑ T₂ ∈ (support (boxAt (J k) P a) e).powerset,
+              (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+                g (((∑ j ∈ T₁, coordLog (J k) j.val) +
+                  ∑ j ∈ T₂, coordLog (J k) j.val) + x) *
+                f (((∑ j ∈ support (boxAt (J k) P a) c \ T₁, coordLog (J k) j.val) +
+                  ∑ j ∈ support (boxAt (J k) P a) e \ T₂, coordLog (J k) j.val) + x))))
+      atTop (𝓝 0) := by
+  classical
+  obtain ⟨C, hC0, hCk⟩ := shift_eval_bound J P E hp hd hm hw hq ha hg hf
+  have hb : Tendsto (fun k => (2^m * 2^n * C) *
+      ∑ c : Fin m → (boxAt (J k) P a).Place,
+        ∑ e ∈ (univ : Finset (Fin n → (boxAt (J k) P a).Place)).filter
+          (fun e => ¬ Disjoint (support (boxAt (J k) P a) c)
+            (support (boxAt (J k) P a) e)),
+          |pureProd (boxAt (J k) P a) c| * |pureProd (boxAt (J k) P a) e|)
+      atTop (𝓝 0) := by
+    have t1 := (share_pair_tendsto J P E hd hm hw hq ha m n).const_mul
+      ((2:ℝ)^m * 2^n * C)
+    simpa using t1
+  refine squeeze_zero_norm' ?_ hb
+  filter_upwards [hCk] with k hCkk
+  rw [Real.norm_eq_abs]
+  exact nonpure_config_le (boxAt (J k) P a) hC0
+    (fun u v => (commonAtoms (boxAt (J k) P a)).eval
+      (fun x => g (u + x) * f (v + x))) m n
+    (fun u v hu hv => hCkk u v hu hv)
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

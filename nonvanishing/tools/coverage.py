@@ -883,3 +883,7 @@ check(rankprofile + "card_sdiff_univ", [])
 check(rankprofile + "config_limit", [rankprofile + "gate_block_limit",
                                     rankprofile + "sum_card_choose",
                                     rankprofile + "card_sdiff_univ"])
+check(rankprofile + "nonpure_config_le", [])
+check(rankprofile + "nonpure_config_tendsto", [rankprofile + "nonpure_config_le",
+                                              rankprofile + "share_pair_tendsto",
+                                              rankprofile + "shift_eval_bound"])

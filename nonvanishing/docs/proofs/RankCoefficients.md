@@ -679,6 +679,18 @@ passage from the coefficient itself to these configurations -- the
 overlap configurations and the correction of `mixed_exact` -- and the
 identification of the limit with `coeffTest`.
 
+### The pairs whose supports meet
+
+The main term of `mixed_exact` keeps only the pairs with disjoint
+supports -- those where each prime carries derivatives of one factor
+alone -- the others being killed by `pair_main_cross_zero`; but the
+configuration sum of `config_sum_split` runs over all pairs.  The
+difference is the pairs whose supports meet.  `nonpure_config_le` bounds
+one such pair by its weight times the evaluation's bound, a pair of
+orders having at most `2^M 2^N` configurations, and
+`nonpure_config_tendsto` sends the whole of it to zero by
+`share_pair_tendsto`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

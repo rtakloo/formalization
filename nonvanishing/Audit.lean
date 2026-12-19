@@ -3805,6 +3805,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_abs_total_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_card_choose
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_sdiff_univ
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nonpure_config_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
@@ -3818,6 +3819,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eval_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_block_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_limit
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nonpure_config_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
