@@ -3738,6 +3738,14 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exists_of_mem_support
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_tuple_subsets
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_subsets_swap
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_restrict
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_restrict
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_union_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.images_disjoint
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_restrict
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sep_compl
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_coords
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

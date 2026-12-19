@@ -3738,6 +3738,14 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exists_of_mem_support
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_tuple_subsets
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_subsets_swap
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_restrict
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_restrict
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_split
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_union_split
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.images_disjoint
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_restrict
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sep_compl
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_coords
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

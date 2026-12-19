@@ -1,0 +1,40 @@
+multi_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+  (e : { r // r ∈ K } ≃ Fin K.card) (j : B.Place),
+  QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j = {r ∈ K | c r = j}.card
+support_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+  (e : { r // r ∈ K } ≃ Fin K.card), (support B fun r => c ↑(e.symm r)) = Finset.image c K
+multi_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+  (e : { r // r ∈ K } ≃ Fin K.card),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') →
+    ∀ {j : B.Place},
+      j ∈ Finset.image c K →
+        QuadraticTwists.Leibniz.multi c j = QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j
+support_union_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place),
+  support B c = Finset.image c K ∪ Finset.image c (Finset.univ \ K)
+images_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') → Disjoint (Finset.image c K) (Finset.image c (Finset.univ \ K))
+sep_compl : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} {K : Finset (Fin M)} {c : Fin M → B.Place},
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') → ∀ r ∈ Finset.univ \ K, ∀ r' ∉ Finset.univ \ K, c r ≠ c r'
+pure_prod_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+  (e : { r // r ∈ K } ≃ Fin K.card),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') →
+    ∏ j ∈ Finset.image c K, -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi c j / (B.p j - 1)) =
+      ∏ j ∈ support B fun r => c ↑(e.symm r),
+        -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j / (B.p j - 1))
+pure_prod_coords : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+  (e : { r // r ∈ K } ≃ Fin K.card) (e' : { r // r ∈ Finset.univ \ K } ≃ Fin (Finset.univ \ K).card),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') →
+    ∏ j ∈ support B c, -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi c j / (B.p j - 1)) =
+      (∏ j ∈ support B fun r => c ↑(e.symm r),
+          -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j / (B.p j - 1))) *
+        ∏ j ∈ support B fun r => c ↑(e'.symm r),
+          -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi (fun r => c ↑(e'.symm r)) j / (B.p j - 1))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_coords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

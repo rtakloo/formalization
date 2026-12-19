@@ -793,3 +793,11 @@ check(rankprofile + "pair_main_factored", [
     rankprofile + "sdiff_union_split"])
 check(rankprofile + "split_tuple_subsets", [rankprofile + "exists_of_mem_support"])
 check(rankprofile + "sum_tuple_subsets_swap", [rankprofile + "split_tuple_subsets"])
+check(rankprofile + "multi_restrict", [])
+check(rankprofile + "support_restrict", [rankprofile + "multi_restrict"])
+check(rankprofile + "multi_split", [])
+check(rankprofile + "pure_prod_restrict", [
+    rankprofile + "support_restrict", rankprofile + "multi_split"])
+check(rankprofile + "pure_prod_coords", [
+    rankprofile + "pure_prod_restrict", rankprofile + "support_union_split",
+    rankprofile + "images_disjoint", rankprofile + "sep_compl"])

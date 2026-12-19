@@ -30073,6 +30073,52 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_tuple_subsets_swap : �
   (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ} (Ψ : (Fin M → B.Place) → Finset B.Place → ℝ),
   ∑ c, ∑ T ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c).powerset, Ψ c T =
     ∑ K, ∑ c, if ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r' then Ψ c (Finset.image c K) else 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place) (e : { r // r ∈ K } ≃ Fin K.card) (j : B.Place),
+  QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j = {r ∈ K | c r = j}.card
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place) (e : { r // r ∈ K } ≃ Fin K.card),
+  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B fun r => c ↑(e.symm r)) = Finset.image c K
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ}
+  (K : Finset (Fin M)) (c : Fin M → B.Place) (e : { r // r ∈ K } ≃ Fin K.card),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') →
+    ∀ {j : B.Place},
+      j ∈ Finset.image c K →
+        QuadraticTwists.Leibniz.multi c j = QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_union_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c = Finset.image c K ∪ Finset.image c (Finset.univ \ K)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.images_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') → Disjoint (Finset.image c K) (Finset.image c (Finset.univ \ K))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_restrict : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place) (e : { r // r ∈ K } ≃ Fin K.card),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') →
+    ∏ j ∈ Finset.image c K,
+        -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi c j /
+            (B.p j - 1)) =
+      ∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B fun r => c ↑(e.symm r),
+        -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+              QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j /
+            (B.p j - 1))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sep_compl : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M : ℕ}
+  {K : Finset (Fin M)} {c : Fin M → B.Place},
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') → ∀ r ∈ Finset.univ \ K, ∀ r' ∉ Finset.univ \ K, c r ≠ c r'
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_coords : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place) (e : { r // r ∈ K } ≃ Fin K.card)
+  (e' : { r // r ∈ Finset.univ \ K } ≃ Fin (Finset.univ \ K).card),
+  (∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') →
+    ∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c,
+        -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi c j /
+            (B.p j - 1)) =
+      (∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B fun r => c ↑(e.symm r),
+          -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                QuadraticTwists.Leibniz.multi (fun r => c ↑(e.symm r)) j /
+              (B.p j - 1))) *
+        ∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B fun r => c ↑(e'.symm r),
+          -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                QuadraticTwists.Leibniz.multi (fun r => c ↑(e'.symm r)) j /
+              (B.p j - 1))
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left : ∀ (a b : ℕ),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne (a + 1) b = 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right : ∀ (a b : ℕ),

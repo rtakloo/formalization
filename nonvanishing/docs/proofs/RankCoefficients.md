@@ -342,6 +342,23 @@ condition carried as a gate.  What the gate excludes, a place shared by
 the two halves, is a configuration with two inverse factors at one
 prime, the same remainder that `block_prod_overlap` controls.
 
+### The two halves as tuples of their own
+
+Each half of the coordinates is a tuple in its own right, and the
+factors of (21.5) are read off from it.  `multi_restrict` computes the
+multiplicities of that tuple: the number of coordinates of the half that
+carry a given place.  `support_restrict` identifies its support with the
+places the half covers.  `multi_split` says that at a place covered by a
+separated half the multiplicity of the whole tuple is already the
+multiplicity of that half, since no coordinate outside it reaches that
+place.  `support_union_split` and `images_disjoint` cut the support of
+the tuple into the two halves' places, disjointly, and
+`pure_prod_coords` concludes: the pure product of a tuple is the product
+of the pure products of the two tuples its coordinates form.  With
+`pair_main_factored` this writes the main term of (21.5) as a product of
+objects of one index each, which is where the single case of (21.4)
+takes over.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

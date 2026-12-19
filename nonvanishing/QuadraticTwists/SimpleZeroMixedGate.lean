@@ -1160,4 +1160,134 @@ theorem sum_tuple_subsets_swap {M : ℕ} (Ψ : (Fin M → B.Place) → Finset B.
     (split_tuple_subsets B c (Ψ c)).trans (Finset.sum_filter _ _)) ?_
   exact Finset.sum_comm
 
+/-- The multiplicities of the tuple cut out by a set of coordinates. -/
+theorem multi_restrict {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (e : {r : Fin M // r ∈ K} ≃ Fin K.card) (j : B.Place) :
+    multi (fun r : Fin K.card => c (e.symm r).val) j
+      = (K.filter (fun r => c r = j)).card := by
+  classical
+  rw [multi]
+  refine Finset.card_bij (fun r _ => (e.symm r).val) ?_ ?_ ?_
+  · intro r hr
+    exact Finset.mem_filter.mpr ⟨(e.symm r).2, (Finset.mem_filter.mp hr).2⟩
+  · intro r1 h1 r2 h2 heq
+    have h : e.symm r1 = e.symm r2 := Subtype.ext heq
+    simpa using congrArg e h
+  · intro b hb
+    obtain ⟨hbK, hbj⟩ := Finset.mem_filter.mp hb
+    refine ⟨e ⟨b, hbK⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, ?_⟩
+    · simpa using hbj
+    · simp
+
+/-- Its support is the set of places that those coordinates cover. -/
+theorem support_restrict {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (e : {r : Fin M // r ∈ K} ≃ Fin K.card) :
+    support B (fun r : Fin K.card => c (e.symm r).val) = Finset.image c K := by
+  classical
+  ext j
+  rw [mem_support, mult_eq_multi, multi_restrict B K c e j]
+  constructor
+  · intro h
+    obtain ⟨r, hr⟩ := Finset.card_ne_zero.mp h
+    obtain ⟨hrK, hrj⟩ := Finset.mem_filter.mp hr
+    exact Finset.mem_image.mpr ⟨r, hrK, hrj⟩
+  · intro h
+    obtain ⟨r, hrK, hrj⟩ := Finset.mem_image.mp h
+    exact Finset.card_ne_zero.mpr ⟨r, Finset.mem_filter.mpr ⟨hrK, hrj⟩⟩
+
+/-- Away from the places covered by a separated set of coordinates, the
+multiplicities of the tuple are those of the other half. -/
+theorem multi_split {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (e : {r : Fin M // r ∈ K} ≃ Fin K.card)
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') {j : B.Place} (hj : j ∈ Finset.image c K) :
+    multi c j = multi (fun r : Fin K.card => c (e.symm r).val) j := by
+  classical
+  obtain ⟨r₀, hr₀K, hr₀j⟩ := Finset.mem_image.mp hj
+  rw [multi, multi_restrict B K c e j]
+  refine congrArg Finset.card (Finset.ext fun r => ?_)
+  constructor
+  · intro hr
+    have hrj : c r = j := (Finset.mem_filter.mp hr).2
+    refine Finset.mem_filter.mpr ⟨?_, hrj⟩
+    by_contra hrK
+    exact hsep r₀ hr₀K r hrK (hr₀j.trans hrj.symm)
+  · intro hr
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hr).2⟩
+
+/-- The support of a tuple is covered by the places of the two halves of
+its coordinates. -/
+theorem support_union_split {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place) :
+    support B c = Finset.image c K ∪ Finset.image c (univ \ K) := by
+  classical
+  ext j
+  constructor
+  · intro hj
+    obtain ⟨r, hr⟩ := exists_of_mem_support B c hj
+    by_cases hrK : r ∈ K
+    · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨r, hrK, hr⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_image.mpr
+        ⟨r, Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hrK⟩, hr⟩)
+  · intro hj
+    rcases Finset.mem_union.mp hj with h | h
+    · obtain ⟨r, _, hr⟩ := Finset.mem_image.mp h
+      exact hr ▸ mem_support_self B c r
+    · obtain ⟨r, _, hr⟩ := Finset.mem_image.mp h
+      exact hr ▸ mem_support_self B c r
+
+/-- A separated set of coordinates covers places of its own. -/
+theorem images_disjoint {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') :
+    Disjoint (Finset.image c K) (Finset.image c (univ \ K)) := by
+  classical
+  rw [Finset.disjoint_left]
+  intro j hj1 hj2
+  obtain ⟨r, hrK, hr⟩ := Finset.mem_image.mp hj1
+  obtain ⟨r', hr', hr'j⟩ := Finset.mem_image.mp hj2
+  exact hsep r hrK r' (Finset.mem_sdiff.mp hr').2 (hr.trans hr'j.symm)
+
+/-- The pure product over the places of one half of the coordinates is
+the pure product of the tuple those coordinates form. -/
+theorem pure_prod_restrict {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (e : {r : Fin M // r ∈ K} ≃ Fin K.card)
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') :
+    (∏ j ∈ Finset.image c K, -((-coordLog B.J j.val)^(multi c j)/(B.p j - 1)))
+      = ∏ j ∈ support B (fun r : Fin K.card => c (e.symm r).val),
+          -((-coordLog B.J j.val)^(multi (fun r : Fin K.card => c (e.symm r).val) j) /
+            (B.p j - 1)) := by
+  classical
+  rw [support_restrict B K c e]
+  refine Finset.prod_congr rfl fun j hj => ?_
+  rw [multi_split B K c e hsep hj]
+
+/-- The separation condition seen from the other half. -/
+theorem sep_compl {M : ℕ} {K : Finset (Fin M)} {c : Fin M → B.Place}
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') :
+    ∀ r ∈ univ \ K, ∀ r' ∉ univ \ K, c r ≠ c r' := by
+  classical
+  intro r hr r' hr'
+  have h1 : r ∉ K := (Finset.mem_sdiff.mp hr).2
+  have h2 : r' ∈ K := by
+    by_contra hc
+    exact hr' (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hc⟩)
+  exact fun hc => hsep r' h2 r h1 hc.symm
+
+/-- The pure product of a tuple is the product of the pure products of
+the two tuples its coordinates form, as long as the halves keep their
+places apart. -/
+theorem pure_prod_coords {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
+    (e : {r : Fin M // r ∈ K} ≃ Fin K.card)
+    (e' : {r : Fin M // r ∈ univ \ K} ≃ Fin (univ \ K).card)
+    (hsep : ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r') :
+    (∏ j ∈ support B c, -((-coordLog B.J j.val)^(multi c j)/(B.p j - 1)))
+      = (∏ j ∈ support B (fun r : Fin K.card => c (e.symm r).val),
+            -((-coordLog B.J j.val)^(multi (fun r : Fin K.card => c (e.symm r).val) j) /
+              (B.p j - 1))) *
+        ∏ j ∈ support B (fun r : Fin (univ \ K).card => c (e'.symm r).val),
+            -((-coordLog B.J j.val)^
+              (multi (fun r : Fin (univ \ K).card => c (e'.symm r).val) j) / (B.p j - 1)) := by
+  classical
+  rw [support_union_split B K c, Finset.prod_union (images_disjoint B K c hsep),
+    pure_prod_restrict B K c e hsep]
+  exact congrArg₂ (· * ·) rfl (pure_prod_restrict B (univ \ K) c e' (sep_compl B hsep))
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
