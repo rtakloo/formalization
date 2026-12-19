@@ -715,6 +715,25 @@ support, and a pair of subsets of the joint support has at most
 bound over the pairs, which `place_sum_weight_tendsto` sends to zero, the
 same majorant serving for the correction of `mixed_exact`.
 
+### The overlap configurations and the correction vanish
+
+`corr_config_le` bounds the correction of `mixed_exact` at a pair: the
+correction is already small at each configuration (`corr_pair_le`: the
+sum of the inverse factors over the joint support, against the mass of
+the box), the block product is the weight of the concatenated tuple up to
+a bounded factor, and there are at most `4^(M+N)` configurations.  Both
+this and `overlap_config_le` leave the same majorant -- the weight of the
+pairs, each charged the inverse factors of the primes of its joint
+support -- which `pair_place_sum_tendsto` identifies, through
+`sum_append`, with the tuples of length `M+N` and sends to zero.
+`overlap_tendsto` and `corr_pairs_tendsto` are the two limits.
+
+What is left of (21.5) is the assembly: the inner sum of `mixed_exact`
+splits into the main configurations of the pure pairs, which
+`config_sum_split` and `config_limit` carry to the binomial counts, and
+the three error terms above, together with the identification of the
+limit with `coeffTest`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

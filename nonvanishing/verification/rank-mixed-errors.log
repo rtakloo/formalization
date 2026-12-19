@@ -1,0 +1,93 @@
+corr_config_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {a : ℝ} {g f : ℝ → ℝ} {G Fb : ℝ},
+  0 ≤ G →
+    0 ≤ Fb →
+      (∀ (x : ℝ), 0 ≤ x → |g x| ≤ G) →
+        (∀ (x : ℝ), 0 ≤ x → |f x| ≤ Fb) →
+          0 ≤ a →
+            totalMass B ≤ a + 1 →
+              ∀ {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+                |∑ q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset,
+                      (∏ j ∈ jointSupport B c e,
+                          blockVal (coordLog B.J ↑j) (B.p j) (QuadraticTwists.Leibniz.multi c j)
+                            (QuadraticTwists.Leibniz.multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                        corrPairSet B g f (∑ j ∈ q.1, coordLog B.J ↑j) (∑ j ∈ q.2, coordLog B.J ↑j)
+                          (jointSupport B c e)| ≤
+                  4 ^ (m + n) * 8 ^ (m + n) * (G * Fb * (a + 1)) *
+                    (|pureProd B (Fin.append c e)| * ∑ j ∈ jointSupport B c e, 1 / (B.p j - 1))
+pair_place_sum_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ (m n : ℕ),
+                Filter.Tendsto
+                  (fun k =>
+                    ∑ c,
+                      ∑ e,
+                        |pureProd (boxAt (J k) P a) (Fin.append c e)| *
+                          ∑ j ∈ jointSupport (boxAt (J k) P a) c e, 1 / ((boxAt (J k) P a).p j - 1))
+                  Filter.atTop (nhds 0)
+overlap_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g f : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    QuadraticTwists.Rank.Test a f →
+                      ∀ (m n : ℕ),
+                        Filter.Tendsto
+                          (fun k =>
+                            ∑ c,
+                              ∑ e,
+                                ∑
+                                  q ∈
+                                    {q ∈
+                                        (jointSupport (boxAt (J k) P a) c e).powerset ×ˢ
+                                          (jointSupport (boxAt (J k) P a) c e).powerset |
+                                      ∃ j ∈ jointSupport (boxAt (J k) P a) c e, j ∈ q.1 ∧ j ∈ q.2},
+                                  (∏ j ∈ jointSupport (boxAt (J k) P a) c e,
+                                      blockVal (coordLog (J k) ↑j) ((boxAt (J k) P a).p j)
+                                        (QuadraticTwists.Leibniz.multi c j) (QuadraticTwists.Leibniz.multi e j)
+                                        (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                                    (commonAtoms (boxAt (J k) P a)).eval fun x =>
+                                      g (∑ j ∈ q.1, coordLog (J k) ↑j + x) * f (∑ j ∈ q.2, coordLog (J k) ↑j + x))
+                          Filter.atTop (nhds 0)
+corr_pairs_tendsto : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g f : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    QuadraticTwists.Rank.Test a f →
+                      ∀ (m n : ℕ),
+                        Filter.Tendsto
+                          (fun k =>
+                            ∑ c,
+                              ∑ e,
+                                ∑
+                                  q ∈
+                                    (jointSupport (boxAt (J k) P a) c e).powerset ×ˢ
+                                      (jointSupport (boxAt (J k) P a) c e).powerset,
+                                  (∏ j ∈ jointSupport (boxAt (J k) P a) c e,
+                                      blockVal (coordLog (J k) ↑j) ((boxAt (J k) P a).p j)
+                                        (QuadraticTwists.Leibniz.multi c j) (QuadraticTwists.Leibniz.multi e j)
+                                        (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                                    corrPairSet (boxAt (J k) P a) g f (∑ j ∈ q.1, coordLog (J k) ↑j)
+                                      (∑ j ∈ q.2, coordLog (J k) ↑j) (jointSupport (boxAt (J k) P a) c e))
+                          Filter.atTop (nhds 0)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.overlap_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pairs_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

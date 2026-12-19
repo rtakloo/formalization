@@ -3071,6 +3071,87 @@ theorem overlap_config_le {C : ℝ} (hC : 0 ≤ C) {m n : ℕ}
         mul_le_mul_of_nonneg_right hcard hK0
     _ = (4^(m+n) * 8^(m+n) * C) * (|pureProd B (Fin.append c e)| * Inv) := by ring
 
+/-- **What the correction of (21.5) costs.**  The correction of
+`mixed_exact` is already small at each configuration (`corr_pair_le`:
+the sum of the inverse factors over the joint support, against the mass
+of the box), the block product is the weight of the concatenated tuple up
+to a bounded factor, and a pair of subsets of the joint support has at
+most `4^(m+n)` configurations. -/
+theorem corr_config_le {g f : ℝ → ℝ} {G Fb : ℝ} (hG0 : 0 ≤ G) (hF0 : 0 ≤ Fb)
+    (hG : ∀ x, 0 ≤ x → |g x| ≤ G) (hF : ∀ x, 0 ≤ x → |f x| ≤ Fb)
+    (ha : 0 ≤ a) (hmt : totalMass B ≤ a + 1) {m n : ℕ}
+    (c : Fin m → B.Place) (e : Fin n → B.Place) :
+    |∑ q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset,
+      (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+          (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+        corrPairSet B g f (∑ j ∈ q.1, coordLog B.J j.val)
+          (∑ j ∈ q.2, coordLog B.J j.val) (jointSupport B c e)|
+      ≤ (4^(m+n) * 8^(m+n) * (G * Fb * (a+1))) *
+        (|pureProd B (Fin.append c e)| * ∑ j ∈ jointSupport B c e, 1/(B.p j - 1)) := by
+  classical
+  set S : Finset B.Place := jointSupport B c e with hSdef
+  set Inv : ℝ := ∑ j ∈ S, 1/(B.p j - 1) with hInv
+  have hInv0 : 0 ≤ Inv := by
+    refine Finset.sum_nonneg fun j _ => ?_
+    have := place_sub_pos B j
+    positivity
+  have hS := jointSupport_mult B c e
+  have hwt := block_weight_le B c e
+  have hwt0 : (0:ℝ) ≤ ∏ j ∈ S, ((2*coordLog B.J j.val)^(multi c j + multi e j) +
+      3*coordLog B.J j.val^(multi c j + multi e j))/(B.p j - 1) := by
+    refine Finset.prod_nonneg fun j _ => ?_
+    have hp := place_sub_pos B j
+    have hl := coordLog_place_nonneg B j
+    positivity
+  have hterm : ∀ q ∈ S.powerset ×ˢ S.powerset,
+      |(∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j)
+          (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+        corrPairSet B g f (∑ j ∈ q.1, coordLog B.J j.val)
+          (∑ j ∈ q.2, coordLog B.J j.val) S|
+        ≤ (8^(m+n) * |pureProd B (Fin.append c e)|) * ((G * Fb) * Inv * (a+1)) := by
+    intro q _
+    rw [abs_mul]
+    have hb : |∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j)
+        (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))|
+          ≤ 8^(m+n) * |pureProd B (Fin.append c e)| :=
+      (block_prod_bound B (multi c) (multi e) S hS _ _).trans hwt
+    have hu : (0:ℝ) ≤ ∑ j ∈ q.1, coordLog B.J j.val :=
+      Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j
+    have hv : (0:ℝ) ≤ ∑ j ∈ q.2, coordLog B.J j.val :=
+      Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j
+    have hc1 := corr_pair_le B hG0 hF0 hG hF hu hv S
+    have hc2 : |corrPairSet B g f (∑ j ∈ q.1, coordLog B.J j.val)
+        (∑ j ∈ q.2, coordLog B.J j.val) S| ≤ (G * Fb) * Inv * (a+1) := by
+      refine hc1.trans ?_
+      exact mul_le_mul_of_nonneg_left hmt (mul_nonneg (mul_nonneg hG0 hF0) hInv0)
+    exact mul_le_mul hb hc2 (abs_nonneg _)
+      (mul_nonneg (by positivity) (abs_nonneg _))
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  refine (Finset.sum_le_sum hterm).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  have hsc : S.card ≤ m + n := by
+    have hSe : S = support B (Fin.append c e) := by
+      simp only [hSdef, jointSupport, support_append]
+    rw [hSe]
+    exact support_card_le B (Fin.append c e)
+  have hcard : ((S.powerset ×ˢ S.powerset).card : ℝ) ≤ 4^(m+n) := by
+    have hc1 : (S.powerset ×ˢ S.powerset).card ≤ 4^(m+n) := by
+      calc (S.powerset ×ˢ S.powerset).card = 2^S.card * 2^S.card := by
+            rw [Finset.card_product, Finset.card_powerset]
+        _ = 4^S.card := by rw [← mul_pow]; norm_num
+        _ ≤ 4^(m+n) := Nat.pow_le_pow_right (by norm_num) hsc
+    exact_mod_cast hc1
+  have hK0 : (0:ℝ) ≤ (8^(m+n) * |pureProd B (Fin.append c e)|) *
+      ((G * Fb) * Inv * (a+1)) := by
+    refine mul_nonneg (mul_nonneg (by positivity) (abs_nonneg _)) ?_
+    exact mul_nonneg (mul_nonneg (mul_nonneg hG0 hF0) hInv0) (by linarith)
+  calc ((S.powerset ×ˢ S.powerset).card : ℝ) *
+        ((8^(m+n) * |pureProd B (Fin.append c e)|) * ((G * Fb) * Inv * (a+1)))
+      ≤ 4^(m+n) * ((8^(m+n) * |pureProd B (Fin.append c e)|) *
+          ((G * Fb) * Inv * (a+1))) := mul_le_mul_of_nonneg_right hcard hK0
+    _ = (4^(m+n) * 8^(m+n) * (G * Fb * (a+1))) *
+        (|pureProd B (Fin.append c e)| * Inv) := by ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -3816,5 +3897,116 @@ theorem place_sum_weight_tendsto (ha : 0 < a) (nn : ℕ) :
     exact place_sum_weight_le (boxAt (J k) P a) hWnn ha.le nn
       (fun m hmn => hk m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
       (fun j => coordLog_le (J k) P a j)
+
+
+include E hd hm hw hq in
+/-- The majorant the overlap configurations and the correction of (21.5)
+share: the weight of the pairs, each charged the inverse factors of the
+primes of its joint support. -/
+theorem pair_place_sum_tendsto (ha : 0 < a) (m n : ℕ) :
+    Tendsto (fun k => ∑ c : Fin m → (boxAt (J k) P a).Place,
+      ∑ e : Fin n → (boxAt (J k) P a).Place,
+        |pureProd (boxAt (J k) P a) (Fin.append c e)| *
+          ∑ j ∈ jointSupport (boxAt (J k) P a) c e,
+            1/((boxAt (J k) P a).p j - 1)) atTop (𝓝 0) := by
+  classical
+  refine (place_sum_weight_tendsto J P E hd hm hw hq ha (m+n)).congr fun k => ?_
+  rw [sum_append (B := boxAt (J k) P a)
+    (F := fun t => |pureProd (boxAt (J k) P a) t| *
+      ∑ j ∈ support (boxAt (J k) P a) t, 1/((boxAt (J k) P a).p j - 1)),
+    Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun e _ => ?_
+  simp only [jointSupport, support_append]
+
+
+include E hp hd hm hw hq in
+/-- **The overlap configurations of (21.5) vanish in the limit.**  Bound
+each pair by `overlap_config_le` and sum: the majorant is the weight of
+the pairs charged the inverse factors of their primes, which
+`pair_place_sum_tendsto` sends to zero. -/
+theorem overlap_tendsto (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (m n : ℕ) :
+    Tendsto (fun k => ∑ c : Fin m → (boxAt (J k) P a).Place,
+      ∑ e : Fin n → (boxAt (J k) P a).Place,
+        ∑ q ∈ ((jointSupport (boxAt (J k) P a) c e).powerset ×ˢ
+            (jointSupport (boxAt (J k) P a) c e).powerset).filter
+              (fun q => ∃ j ∈ jointSupport (boxAt (J k) P a) c e,
+                j ∈ q.1 ∧ j ∈ q.2),
+          (∏ j ∈ jointSupport (boxAt (J k) P a) c e,
+              blockVal (coordLog (J k) j.val) ((boxAt (J k) P a).p j)
+                (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+              g ((∑ j ∈ q.1, coordLog (J k) j.val) + x) *
+              f ((∑ j ∈ q.2, coordLog (J k) j.val) + x)))
+      atTop (𝓝 0) := by
+  classical
+  obtain ⟨C, hC0, hCk⟩ := shift_eval_bound J P E hp hd hm hw hq ha hg hf
+  have hb : Tendsto (fun k => (4^(m+n) * 8^(m+n) * C) *
+      ∑ c : Fin m → (boxAt (J k) P a).Place,
+        ∑ e : Fin n → (boxAt (J k) P a).Place,
+          |pureProd (boxAt (J k) P a) (Fin.append c e)| *
+            ∑ j ∈ jointSupport (boxAt (J k) P a) c e,
+              1/((boxAt (J k) P a).p j - 1)) atTop (𝓝 0) := by
+    simpa using (pair_place_sum_tendsto J P E hd hm hw hq ha m n).const_mul
+      ((4:ℝ)^(m+n) * 8^(m+n) * C)
+  refine squeeze_zero_norm' ?_ hb
+  filter_upwards [hCk] with k hCkk
+  rw [Real.norm_eq_abs]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun c _ => ?_
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun e _ => ?_
+  exact overlap_config_le (boxAt (J k) P a) hC0 c e
+    (fun Tu Tv => (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+      g ((∑ j ∈ Tu, coordLog (J k) j.val) + x) *
+      f ((∑ j ∈ Tv, coordLog (J k) j.val) + x)))
+    (fun Tu Tv => hCkk _ _
+      (Finset.sum_nonneg fun j _ => coordLog_place_nonneg (boxAt (J k) P a) j)
+      (Finset.sum_nonneg fun j _ => coordLog_place_nonneg (boxAt (J k) P a) j))
+
+include E hp hd hm hw hq in
+/-- **The correction of (21.5) vanishes in the limit.**  The correction of
+`mixed_exact` is bounded at each configuration by `corr_config_le`, and
+summing over the pairs gives the same majorant as the overlap
+configurations. -/
+theorem corr_pairs_tendsto (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (m n : ℕ) :
+    Tendsto (fun k => ∑ c : Fin m → (boxAt (J k) P a).Place,
+      ∑ e : Fin n → (boxAt (J k) P a).Place,
+        ∑ q ∈ (jointSupport (boxAt (J k) P a) c e).powerset ×ˢ
+            (jointSupport (boxAt (J k) P a) c e).powerset,
+          (∏ j ∈ jointSupport (boxAt (J k) P a) c e,
+              blockVal (coordLog (J k) j.val) ((boxAt (J k) P a).p j)
+                (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            corrPairSet (boxAt (J k) P a) g f
+              (∑ j ∈ q.1, coordLog (J k) j.val)
+              (∑ j ∈ q.2, coordLog (J k) j.val)
+              (jointSupport (boxAt (J k) P a) c e))
+      atTop (𝓝 0) := by
+  classical
+  obtain ⟨G, hG0, hG⟩ := test_bound hg
+  obtain ⟨Fb, hF0, hF⟩ := test_bound hf
+  have hb : Tendsto (fun k => (4^(m+n) * 8^(m+n) * (G * Fb * (a+1))) *
+      ∑ c : Fin m → (boxAt (J k) P a).Place,
+        ∑ e : Fin n → (boxAt (J k) P a).Place,
+          |pureProd (boxAt (J k) P a) (Fin.append c e)| *
+            ∑ j ∈ jointSupport (boxAt (J k) P a) c e,
+              1/((boxAt (J k) P a).p j - 1)) atTop (𝓝 0) := by
+    simpa using (pair_place_sum_tendsto J P E hd hm hw hq ha m n).const_mul
+      ((4:ℝ)^(m+n) * 8^(m+n) * (G * Fb * (a+1)))
+  refine squeeze_zero_norm' ?_ hb
+  filter_upwards [(common_regular J P a E hp hd hm hw hq).mass ha] with k hmass
+  have hmt : totalMass (boxAt (J k) P a) ≤ a + 1 := by
+    rw [totalMass_eq]; exact hmass
+  rw [Real.norm_eq_abs]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun c _ => ?_
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun e _ => ?_
+  exact corr_config_le (boxAt (J k) P a) hG0 hF0 hG hF ha.le hmt c e
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

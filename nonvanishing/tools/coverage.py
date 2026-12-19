@@ -897,3 +897,13 @@ check(rankprofile + "jointSupport_mult", [])
 check(rankprofile + "overlap_config_le", [rankprofile + "block_prod_overlap",
                                          rankprofile + "block_weight_le",
                                          rankprofile + "jointSupport_mult"])
+check(rankprofile + "corr_config_le", [rankprofile + "corr_pair_le",
+                                      rankprofile + "block_prod_bound",
+                                      rankprofile + "block_weight_le"])
+check(rankprofile + "pair_place_sum_tendsto", [rankprofile + "place_sum_weight_tendsto",
+                                              rankprofile + "sum_append"])
+check(rankprofile + "overlap_tendsto", [rankprofile + "overlap_config_le",
+                                       rankprofile + "pair_place_sum_tendsto",
+                                       rankprofile + "shift_eval_bound"])
+check(rankprofile + "corr_pairs_tendsto", [rankprofile + "corr_config_le",
+                                          rankprofile + "pair_place_sum_tendsto"])
