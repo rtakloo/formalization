@@ -2170,6 +2170,339 @@ theorem pure_abs_sum_le {w : ℝ} (hw : 0 ≤ w) (n : ℕ)
     le_div_iff₀ hfac, mul_comm, hrw, hgn]
   linarith
 
+/-- The coordinates of a tuple that land on a given place, cut away: a
+tuple whose fibre over `j` is `R` is a tuple on the other coordinates
+that avoids `j`. -/
+theorem tuple_fiber_split {n : ℕ} (j : B.Place) (R : Finset (Fin n))
+    (F : (Fin (univ \ R).card → B.Place) → ℝ) :
+    (∑ c ∈ (univ : Finset (Fin n → B.Place)).filter
+        (fun c => (univ : Finset (Fin n)).filter (fun r => c r = j) = R),
+        F (fun r : Fin (univ \ R).card => c ((univ \ R).equivFin.symm r).val))
+      = ∑ c' ∈ (univ : Finset (Fin (univ \ R).card → B.Place)).filter
+          (fun c' => ∀ r, c' r ≠ j), F c' := by
+  classical
+  refine Finset.sum_nbij'
+    (fun c => (fun r : Fin (univ \ R).card => c ((univ \ R).equivFin.symm r).val))
+    (fun c' => fun r => if h : r ∈ R then j
+      else c' ((univ \ R).equivFin ⟨r, Finset.mem_sdiff.mpr ⟨Finset.mem_univ r, h⟩⟩))
+    ?_ ?_ ?_ ?_ ?_
+  · intro c hc
+    have hfib := (Finset.mem_filter.mp hc).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun r => ?_⟩
+    intro hcj
+    have hmem : (((univ \ R).equivFin.symm r : {x // x ∈ univ \ R}) : Fin n)
+        ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcj⟩
+    rw [hfib] at hmem
+    exact (Finset.mem_sdiff.mp ((univ \ R).equivFin.symm r).property).2 hmem
+  · intro c' hc'
+    have hne := (Finset.mem_filter.mp hc').2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    ext r
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro hr
+      by_cases h : r ∈ R
+      · exact h
+      · rw [dif_neg h] at hr
+        exact absurd hr (hne _)
+    · intro hr
+      rw [dif_pos hr]
+  · intro c hc
+    have hfib := (Finset.mem_filter.mp hc).2
+    funext r
+    dsimp only
+    by_cases h : r ∈ R
+    · have : c r = j := by
+        have : r ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) := by rw [hfib]; exact h
+        exact (Finset.mem_filter.mp this).2
+      rw [dif_pos h, this]
+    · rw [dif_neg h]
+      exact congrArg c (congrArg Subtype.val
+        ((univ \ R).equivFin.symm_apply_apply ⟨r, Finset.mem_sdiff.mpr ⟨Finset.mem_univ r, h⟩⟩))
+  · intro c' _
+    funext r
+    have h : ((((univ \ R).equivFin.symm r) : {x // x ∈ univ \ R}) : Fin n) ∉ R :=
+      (Finset.mem_sdiff.mp ((univ \ R).equivFin.symm r).property).2
+    show (if h'' : ((((univ \ R).equivFin.symm r) : {x // x ∈ univ \ R}) : Fin n) ∈ R then j
+        else c' ((univ \ R).equivFin ⟨_, _⟩)) = c' r
+    rw [dif_neg h]
+    refine congrArg c' ?_
+    have : (⟨((((univ \ R).equivFin.symm r) : {x // x ∈ univ \ R}) : Fin n),
+        Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, h⟩⟩ : {x // x ∈ univ \ R})
+        = (univ \ R).equivFin.symm r := Subtype.ext rfl
+    rw [this, Equiv.apply_symm_apply]
+  · intro c _
+    rfl
+
+/-- The places the coordinates of one fibre occupy: just the one. -/
+theorem image_fiber_eq {n : ℕ} (j : B.Place) (c : Fin n → B.Place) {R : Finset (Fin n)}
+    (hfib : (univ : Finset (Fin n)).filter (fun r => c r = j) = R) (hR : R.Nonempty) :
+    Finset.image c R = {j} := by
+  classical
+  ext x
+  simp only [Finset.mem_image, Finset.mem_singleton]
+  constructor
+  · rintro ⟨r, hr, rfl⟩
+    have h : r ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) := by
+      rw [hfib]; exact hr
+    exact (Finset.mem_filter.mp h).2
+  · intro hx
+    obtain ⟨r, hr⟩ := hR
+    have h : r ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) := by
+      rw [hfib]; exact hr
+    refine ⟨r, hr, ?_⟩
+    rw [(Finset.mem_filter.mp h).2]
+    exact hx.symm
+
+/-- The other coordinates avoid the place of the fibre. -/
+theorem fiber_compl_ne {n : ℕ} (j : B.Place) (c : Fin n → B.Place) {R : Finset (Fin n)}
+    (hfib : (univ : Finset (Fin n)).filter (fun r => c r = j) = R) :
+    j ∉ Finset.image c (univ \ R) := by
+  classical
+  intro hj
+  obtain ⟨r, hr, hrj⟩ := Finset.mem_image.mp hj
+  have h : r ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hrj⟩
+  rw [hfib] at h
+  exact (Finset.mem_sdiff.mp hr).2 h
+
+/-- A product over the coordinates splits at the fibre over one place. -/
+theorem prod_coords_fiber {n : ℕ} (j : B.Place) (c : Fin n → B.Place) {R : Finset (Fin n)}
+    (hfib : (univ : Finset (Fin n)).filter (fun r => c r = j) = R) (f : B.Place → ℝ) :
+    (∏ i, f (c i))
+      = f j ^ R.card * ∏ i : Fin (univ \ R).card, f (c ((univ \ R).equivFin.symm i).val) := by
+  classical
+  have h1 : (∏ i, f (c i)) = (∏ r ∈ R, f (c r)) * ∏ r ∈ univ \ R, f (c r) := by
+    rw [← Finset.prod_union Finset.disjoint_sdiff,
+      Finset.union_sdiff_of_subset (Finset.subset_univ R)]
+  have h2 : (∏ r ∈ R, f (c r)) = f j ^ R.card := by
+    have hc : ∀ r ∈ R, f (c r) = f j := by
+      intro r hr
+      have h : r ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) := by
+        rw [hfib]; exact hr
+      rw [(Finset.mem_filter.mp h).2]
+    rw [Finset.prod_congr rfl hc, Finset.prod_const]
+  have h3 : (∏ r ∈ univ \ R, f (c r))
+      = ∏ i : Fin (univ \ R).card, f (c ((univ \ R).equivFin.symm i).val) := by
+    rw [← Finset.prod_coe_sort (univ \ R) (fun r => f (c r))]
+    exact Fintype.prod_equiv (univ \ R).equivFin _ _
+      (fun x => by rw [Equiv.symm_apply_apply])
+  rw [h1, h2, h3]
+
+/-- The pure product of a tuple splits at the fibre over one place: the
+place takes one inverse factor and a power of its logarithm, and the
+other coordinates form a tuple that avoids it. -/
+theorem pureProd_fiber {n : ℕ} (j : B.Place) (c : Fin n → B.Place) {R : Finset (Fin n)}
+    (hfib : (univ : Finset (Fin n)).filter (fun r => c r = j) = R) (hR : R.Nonempty) :
+    |pureProd B c|
+      = (coordLog B.J j.val ^ R.card / (B.p j - 1)) *
+        |pureProd B (fun r : Fin (univ \ R).card => c ((univ \ R).equivFin.symm r).val)| := by
+  classical
+  have hout : j ∉ Finset.image c (univ \ R) := fiber_compl_ne B j c hfib
+  rw [pureProd_abs, pureProd_abs, support_restrict B (univ \ R) c (univ \ R).equivFin,
+    support_union_split B R c, image_fiber_eq B j c hfib hR,
+    Finset.prod_union (Finset.disjoint_singleton_left.mpr hout), Finset.prod_singleton,
+    prod_coords_fiber B j c hfib (fun x => coordLog B.J x.val)]
+  ring
+
+/-- The bound of `pure_abs_sum_le`, named for reuse. -/
+def absWeightBound (w : ℝ) (m : ℕ) : ℝ :=
+  ∑ s ∈ Finset.range (m+1), (1/(s.factorial:ℝ)) *
+    ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) m).filter (fun c => ∀ r, c r ≠ 0),
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s)
+
+theorem absWeightBound_nonneg {w : ℝ} (hw : 0 ≤ w) (m : ℕ) : 0 ≤ absWeightBound w m := by
+  refine Finset.sum_nonneg fun s _ => mul_nonneg (by positivity) (mul_nonneg ?_ (by positivity))
+  exact Finset.sum_nonneg fun c _ => Nat.cast_nonneg _
+
+/-- `pure_abs_sum_le` with its bound named. -/
+theorem pure_abs_sum_le' {w : ℝ} (hw : 0 ≤ w) (m : ℕ)
+    (hlev : ∀ i, i ≤ m → (∑ j : B.Place,
+      coordLog B.J j.val ^ (i+1) / (B.p j - 1)) ≤ w) :
+    (∑ t : Fin m → B.Place, |pureProd B t|) ≤ absWeightBound w m :=
+  pure_abs_sum_le B hw m hlev
+
+/-- The constant of `place_weight_le`. -/
+def placeWeightConst (a w : ℝ) (n : ℕ) : ℝ :=
+  ∑ R ∈ (univ : Finset (Finset (Fin n))).filter (fun R => R.Nonempty),
+    a^(R.card - 1) * absWeightBound w (univ \ R).card
+
+theorem placeWeightConst_nonneg {a w : ℝ} (ha : 0 ≤ a) (hw : 0 ≤ w) (n : ℕ) :
+    0 ≤ placeWeightConst a w n :=
+  Finset.sum_nonneg fun R _ => mul_nonneg (pow_nonneg ha _) (absWeightBound_nonneg hw _)
+
+/-- **The tuples that meet one place weigh no more than its own inverse
+factor.**  Cutting away the coordinates that land on the place leaves a
+tuple avoiding it, whose weight is bounded by `pure_abs_sum_le`, while
+the place itself contributes one inverse factor and one logarithm; the
+higher powers of the logarithm are absorbed into the constant. -/
+theorem place_weight_le {w : ℝ} (hw : 0 ≤ w) (ha : 0 ≤ a) (n : ℕ)
+    (hlev : ∀ m, m ≤ n → (∑ j : B.Place,
+      coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w)
+    (hla : ∀ j : B.Place, coordLog B.J j.val ≤ a) (j : B.Place) :
+    (∑ c ∈ (univ : Finset (Fin n → B.Place)).filter (fun c => j ∈ support B c),
+        |pureProd B c|)
+      ≤ (coordLog B.J j.val / (B.p j - 1)) * placeWeightConst a w n := by
+  classical
+  have hpj : (0:ℝ) < B.p j - 1 := place_sub_pos B j
+  have hlj : (0:ℝ) ≤ coordLog B.J j.val := coordLog_place_nonneg B j
+  have hfibsum : (∑ c ∈ (univ : Finset (Fin n → B.Place)).filter
+        (fun c => j ∈ support B c), |pureProd B c|)
+      = ∑ R ∈ (univ : Finset (Finset (Fin n))).filter (fun R => R.Nonempty),
+          ∑ c ∈ ((univ : Finset (Fin n → B.Place)).filter
+            (fun c => j ∈ support B c)).filter
+            (fun c => (univ : Finset (Fin n)).filter (fun r => c r = j) = R),
+            |pureProd B c| := by
+    refine (Finset.sum_fiberwise_of_maps_to ?_ _).symm
+    intro c hc
+    obtain ⟨r, hr⟩ := exists_of_mem_support B c (Finset.mem_filter.mp hc).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      ⟨r, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr⟩⟩⟩
+  rw [hfibsum, placeWeightConst, Finset.mul_sum]
+  refine Finset.sum_le_sum fun R hR => ?_
+  have hRne : R.Nonempty := (Finset.mem_filter.mp hR).2
+  have hRpos : 0 < R.card := Finset.card_pos.mpr hRne
+  have hcard : (univ \ R).card ≤ n := by
+    have h := Finset.card_le_card (Finset.subset_univ (univ \ R))
+    simpa using h
+  have hset : ((univ : Finset (Fin n → B.Place)).filter (fun c => j ∈ support B c)).filter
+      (fun c => (univ : Finset (Fin n)).filter (fun r => c r = j) = R)
+      = (univ : Finset (Fin n → B.Place)).filter
+        (fun c => (univ : Finset (Fin n)).filter (fun r => c r = j) = R) := by
+    ext c
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨-, h⟩
+      exact h
+    · intro h
+      refine ⟨?_, h⟩
+      obtain ⟨r, hr⟩ := hRne
+      have hr' : r ∈ (univ : Finset (Fin n)).filter (fun r => c r = j) := by
+        rw [h]; exact hr
+      have hcr : c r = j := (Finset.mem_filter.mp hr').2
+      rw [← hcr]
+      exact mem_support_self B c r
+  have hterm : ∀ c ∈ (univ : Finset (Fin n → B.Place)).filter
+      (fun c => (univ : Finset (Fin n)).filter (fun r => c r = j) = R),
+      |pureProd B c| = (coordLog B.J j.val ^ R.card / (B.p j - 1)) *
+        |pureProd B (fun r : Fin (univ \ R).card =>
+          c ((univ \ R).equivFin.symm r).val)| :=
+    fun c hc => pureProd_fiber B j c (Finset.mem_filter.mp hc).2 hRne
+  rw [hset, Finset.sum_congr rfl hterm, ← Finset.mul_sum,
+    tuple_fiber_split B j R (fun c' => |pureProd B c'|)]
+  have hC : (0:ℝ) ≤ absWeightBound w (univ \ R).card := absWeightBound_nonneg hw _
+  have hrest : (∑ c' ∈ (univ : Finset (Fin (univ \ R).card → B.Place)).filter
+      (fun c' => ∀ r, c' r ≠ j), |pureProd B c'|)
+      ≤ absWeightBound w (univ \ R).card := by
+    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun c' _ _ => abs_nonneg _)) ?_
+    exact pure_abs_sum_le' B hw _ (fun i hi => hlev i (hi.trans hcard))
+  have hpow : coordLog B.J j.val ^ R.card
+      ≤ coordLog B.J j.val * a ^ (R.card - 1) := by
+    obtain ⟨m, hm⟩ : ∃ m, R.card = m + 1 := ⟨R.card - 1, by omega⟩
+    rw [hm, Nat.add_sub_cancel, pow_succ]
+    calc coordLog B.J j.val ^ m * coordLog B.J j.val
+        ≤ a ^ m * coordLog B.J j.val :=
+          mul_le_mul_of_nonneg_right (pow_le_pow_left hlj (hla j) m) hlj
+      _ = coordLog B.J j.val * a ^ m := by ring
+  have h1 : coordLog B.J j.val ^ R.card * absWeightBound w (univ \ R).card
+      ≤ coordLog B.J j.val * a ^ (R.card - 1) * absWeightBound w (univ \ R).card :=
+    mul_le_mul_of_nonneg_right hpow hC
+  have hinv : (0:ℝ) ≤ 1/(B.p j - 1) := by positivity
+  calc coordLog B.J j.val ^ R.card / (B.p j - 1) *
+        (∑ c' ∈ (univ : Finset (Fin (univ \ R).card → B.Place)).filter
+          (fun c' => ∀ r, c' r ≠ j), |pureProd B c'|)
+      ≤ coordLog B.J j.val ^ R.card / (B.p j - 1) *
+          absWeightBound w (univ \ R).card := by
+        refine mul_le_mul_of_nonneg_left hrest ?_
+        positivity
+    _ = (1/(B.p j - 1)) * (coordLog B.J j.val ^ R.card *
+          absWeightBound w (univ \ R).card) := by ring
+    _ ≤ (1/(B.p j - 1)) * (coordLog B.J j.val * a ^ (R.card - 1) *
+          absWeightBound w (univ \ R).card) := mul_le_mul_of_nonneg_left h1 hinv
+    _ = coordLog B.J j.val / (B.p j - 1) *
+          (a ^ (R.card - 1) * absWeightBound w (univ \ R).card) := by ring
+
+/-- **Pairs of tuples that share a place weigh what the shared place
+weighs twice.**  Each such pair is counted at one of its shared places,
+where `place_weight_le` gives each half one inverse factor and one
+logarithm of that place; what is left is the square of the share. -/
+theorem share_pair_le {w : ℝ} (hw : 0 ≤ w) (ha : 0 ≤ a) (m₁ m₂ : ℕ)
+    (hlev : ∀ m, m ≤ max m₁ m₂ → (∑ j : B.Place,
+      coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w)
+    (hla : ∀ j : B.Place, coordLog B.J j.val ≤ a) :
+    (∑ c₁ : Fin m₁ → B.Place, ∑ c₂ ∈ (univ : Finset (Fin m₂ → B.Place)).filter
+        (fun c₂ => ¬ Disjoint (support B c₁) (support B c₂)),
+        |pureProd B c₁| * |pureProd B c₂|)
+      ≤ (∑ j : B.Place, (coordLog B.J j.val / (B.p j - 1))^2) *
+        (placeWeightConst a w m₁ * placeWeightConst a w m₂) := by
+  classical
+  have hstep : ∀ c₁ : Fin m₁ → B.Place,
+      (∑ c₂ ∈ (univ : Finset (Fin m₂ → B.Place)).filter
+        (fun c₂ => ¬ Disjoint (support B c₁) (support B c₂)),
+        |pureProd B c₁| * |pureProd B c₂|)
+      ≤ ∑ c₂ : Fin m₂ → B.Place, ∑ j : B.Place,
+          (if j ∈ support B c₁ ∧ j ∈ support B c₂ then
+            |pureProd B c₁| * |pureProd B c₂| else 0) := by
+    intro c₁
+    refine le_trans (Finset.sum_le_sum (fun c₂ hc₂ => ?_))
+      (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+        (fun c₂ _ _ => Finset.sum_nonneg fun j _ => by positivity))
+    have hnd := (Finset.mem_filter.mp hc₂).2
+    obtain ⟨j₀, hj₀⟩ := Finset.not_disjoint_iff.mp hnd
+    rw [← Finset.sum_filter]
+    exact Finset.single_le_sum (f := fun _ : B.Place => |pureProd B c₁| * |pureProd B c₂|)
+      (fun _ _ => by positivity)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ j₀, hj₀⟩)
+  refine le_trans (Finset.sum_le_sum fun c₁ _ => hstep c₁) ?_
+  have hswap : (∑ c₁ : Fin m₁ → B.Place, ∑ c₂ : Fin m₂ → B.Place, ∑ j : B.Place,
+        (if j ∈ support B c₁ ∧ j ∈ support B c₂ then
+          |pureProd B c₁| * |pureProd B c₂| else 0))
+      = ∑ j : B.Place,
+          (∑ c₁ ∈ (univ : Finset (Fin m₁ → B.Place)).filter
+            (fun c₁ => j ∈ support B c₁), |pureProd B c₁|) *
+          (∑ c₂ ∈ (univ : Finset (Fin m₂ → B.Place)).filter
+            (fun c₂ => j ∈ support B c₂), |pureProd B c₂|) := by
+    have step1 : (∑ c₁ : Fin m₁ → B.Place, ∑ c₂ : Fin m₂ → B.Place, ∑ j : B.Place,
+          (if j ∈ support B c₁ ∧ j ∈ support B c₂ then
+            |pureProd B c₁| * |pureProd B c₂| else 0))
+        = ∑ c₁ : Fin m₁ → B.Place, ∑ j : B.Place, ∑ c₂ : Fin m₂ → B.Place,
+          (if j ∈ support B c₁ ∧ j ∈ support B c₂ then
+            |pureProd B c₁| * |pureProd B c₂| else 0) :=
+      Finset.sum_congr rfl fun c₁ _ => Finset.sum_comm
+    refine step1.trans (Finset.sum_comm.trans ?_)
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.sum_filter, Finset.sum_filter, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl fun c₁ _ => Finset.sum_congr rfl fun c₂ _ => ?_
+    by_cases h1 : j ∈ support B c₁ <;> by_cases h2 : j ∈ support B c₂ <;>
+      simp [h1, h2]
+  rw [hswap, Finset.sum_mul]
+  refine Finset.sum_le_sum fun j _ => ?_
+  have h1 := place_weight_le B hw ha m₁
+    (fun m hmn => hlev m (hmn.trans (le_max_left _ _))) hla j
+  have h2 := place_weight_le B hw ha m₂
+    (fun m hmn => hlev m (hmn.trans (le_max_right _ _))) hla j
+  have hn1 : (0:ℝ) ≤ ∑ c₁ ∈ (univ : Finset (Fin m₁ → B.Place)).filter
+      (fun c₁ => j ∈ support B c₁), |pureProd B c₁| :=
+    Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have hn2 : (0:ℝ) ≤ ∑ c₂ ∈ (univ : Finset (Fin m₂ → B.Place)).filter
+      (fun c₂ => j ∈ support B c₂), |pureProd B c₂| :=
+    Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have hK1 : (0:ℝ) ≤ placeWeightConst a w m₁ := placeWeightConst_nonneg ha hw m₁
+  have hK2 : (0:ℝ) ≤ placeWeightConst a w m₂ := placeWeightConst_nonneg ha hw m₂
+  have hdj : (0:ℝ) ≤ coordLog B.J j.val / (B.p j - 1) :=
+    div_nonneg (coordLog_place_nonneg B j) (place_sub_pos B j).le
+  calc (∑ c₁ ∈ (univ : Finset (Fin m₁ → B.Place)).filter
+        (fun c₁ => j ∈ support B c₁), |pureProd B c₁|) *
+        (∑ c₂ ∈ (univ : Finset (Fin m₂ → B.Place)).filter
+          (fun c₂ => j ∈ support B c₂), |pureProd B c₂|)
+      ≤ (coordLog B.J j.val / (B.p j - 1) * placeWeightConst a w m₁) *
+        (coordLog B.J j.val / (B.p j - 1) * placeWeightConst a w m₂) :=
+        mul_le_mul h1 h2 hn2 (mul_nonneg hdj hK1)
+    _ = (coordLog B.J j.val / (B.p j - 1))^2 *
+        (placeWeightConst a w m₁ * placeWeightConst a w m₂) := by ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -2358,6 +2691,62 @@ theorem tuple_abs_le (ha : 0 < a) (n : ℕ) :
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     exact tuple_size_abs_le (boxAt (J k) P a) hWnn hG0 hFG hx s n
       (fun m hmn => hklev m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
+
+include E hd hm hw hq in
+/-- **The pairs of tuples that share a place vanish in the limit.**  By
+`share_pair_le` their weight is the square of the share of one place,
+summed over the places, times a constant; that sum tends to zero by
+`share_pow_tendsto`, the shared place carrying one inverse factor from
+each half of the pair.  This is what lets the gate of `config_sum_split`
+be removed. -/
+theorem share_pair_tendsto (ha : 0 < a) (m₁ m₂ : ℕ) :
+    Tendsto (fun k => ∑ c₁ : Fin m₁ → (boxAt (J k) P a).Place,
+      ∑ c₂ ∈ (univ : Finset (Fin m₂ → (boxAt (J k) P a).Place)).filter
+        (fun c₂ => ¬ Disjoint (support (boxAt (J k) P a) c₁)
+          (support (boxAt (J k) P a) c₂)),
+        |pureProd (boxAt (J k) P a) c₁| * |pureProd (boxAt (J k) P a) c₂|)
+      atTop (𝓝 0) := by
+  classical
+  set N := max m₁ m₂ with hN
+  set W : ℝ := (a^N+1)*(a+1) with hW
+  have hWnn : (0:ℝ) ≤ W := by
+    rw [hW]
+    exact mul_nonneg (by nlinarith [pow_nonneg ha.le N]) (by linarith [ha.le])
+  set K : ℝ := placeWeightConst a W m₁ * placeWeightConst a W m₂ with hK
+  have hlev : ∀ᶠ k in atTop, ∀ m ∈ Finset.range (N+1),
+      (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1)) ≤ W := by
+    refine (Filter.eventually_all_finset _).mpr fun m hmem => ?_
+    filter_upwards [prime_weight_bound J P E hd hm hw hq ha m] with k hk
+    refine hk.trans ?_
+    have hmn : m ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hmem)
+    have h3 : (0:ℝ) ≤ a^N := pow_nonneg ha.le N
+    have hpow : a^m ≤ a^N + 1 := by
+      rcases le_or_lt 1 a with h1 | h1
+      · have := pow_le_pow_right₀ h1 hmn
+        linarith
+      · have h2 : a^m ≤ 1 := pow_le_one₀ ha.le h1.le
+        linarith
+    rw [hW]
+    exact mul_le_mul_of_nonneg_right hpow (by linarith [ha.le])
+  have hzero : Tendsto (fun k => (∑ j : (boxAt (J k) P a).Place,
+      (coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1))^2) * K) atTop (𝓝 0) := by
+    have h := (share_pow_tendsto J P E hd hm hw hq ha (n := 2) (by norm_num)).mul_const K
+    rw [zero_mul] at h
+    refine h.congr fun k => ?_
+    have hsum : (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ 2 / ((boxAt (J k) P a).p j - 1) *
+          (1/((boxAt (J k) P a).p j - 1)))
+        = ∑ j : (boxAt (J k) P a).Place,
+          (coordLog (J k) j.val / ((boxAt (J k) P a).p j - 1))^2 :=
+      Finset.sum_congr rfl fun j _ => by ring
+    rw [hsum]
+  refine squeeze_zero' (Filter.Eventually.of_forall fun k => ?_) ?_ hzero
+  · exact Finset.sum_nonneg fun c₁ _ => Finset.sum_nonneg fun c₂ _ => by positivity
+  · filter_upwards [hlev] with k hk
+    exact share_pair_le (boxAt (J k) P a) hWnn ha.le m₁ m₂
+      (fun m hmn => hk m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
+      (fun j => coordLog_le (J k) P a j)
 
 include E hd hm hw hq in
 /-- **One index of (21.5) converges, uniformly in the base point.**  The

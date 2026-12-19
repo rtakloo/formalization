@@ -617,6 +617,24 @@ two of the four groups, and there the weight of the remaining groups is
 what has to be bounded while the shared prime supplies two inverse
 factors.
 
+### The pairs that share a prime
+
+The gate of `config_sum_split` keeps the two halves of each index on
+disjoint sets of primes, while `side_prod_eval` has no such restriction;
+the difference is the pairs of tuples with a prime in common.
+`tuple_fiber_split` cuts away the coordinates of a tuple that land on a
+given place, leaving a tuple on the other coordinates that avoids it, and
+`pureProd_fiber` factors the weight accordingly: the place takes one
+inverse factor and a power of its logarithm.  `place_weight_le` sums
+this over the tuples that meet the place: the higher powers of the
+logarithm go into a constant (`placeWeightConst`), the weight of what is
+left is bounded by `pure_abs_sum_le`, and one factor of the logarithm
+over `p-1` survives.  Counting each pair at one of its shared places,
+`share_pair_le` bounds the whole shared sum by the square of that share,
+summed over the places, times a constant; `share_pair_tendsto` then sends
+it to zero, the shared prime carrying one inverse factor from each half,
+which is exactly the hypothesis of `share_pow_tendsto`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

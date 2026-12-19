@@ -853,3 +853,10 @@ check(rankprofile + "config_sum_split", [rankprofile + "config_split", rankprofi
 check(rankprofile + "pureProd_abs", [rankprofile + "pure_prod_sign"])
 check(rankprofile + "pure_abs_grouped", [rankprofile + "pureProd_abs"])
 check(rankprofile + "pure_abs_sum_le", [rankprofile + "pure_abs_grouped"])
+check(rankprofile + "tuple_fiber_split", [])
+check(rankprofile + "pureProd_fiber", [rankprofile + "pureProd_abs"])
+check(rankprofile + "place_weight_le", [rankprofile + "pureProd_fiber",
+                                       rankprofile + "tuple_fiber_split",
+                                       rankprofile + "pure_abs_sum_le"])
+check(rankprofile + "share_pair_le", [rankprofile + "place_weight_le"])
+check(rankprofile + "share_pair_tendsto", [rankprofile + "share_pair_le"])
