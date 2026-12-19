@@ -860,3 +860,9 @@ check(rankprofile + "place_weight_le", [rankprofile + "pureProd_fiber",
                                        rankprofile + "pure_abs_sum_le"])
 check(rankprofile + "share_pair_le", [rankprofile + "place_weight_le"])
 check(rankprofile + "share_pair_tendsto", [rankprofile + "share_pair_le"])
+check(rankprofile + "sum_pair_factor", [])
+check(rankprofile + "sum_pair_factor'", [])
+check(rankprofile + "gate_iff_disjoint", [rankprofile + "exists_of_mem_support"])
+check(rankprofile + "gate_four_le", [rankprofile + "gate_iff_disjoint",
+                                    rankprofile + "sum_pair_factor",
+                                    rankprofile + "sum_pair_factor'"])

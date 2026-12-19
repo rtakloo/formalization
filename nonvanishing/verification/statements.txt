@@ -30520,6 +30520,80 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pair_le : ∀ (B : Qu
               (∑ j, (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j / (B.p j - 1)) ^ 2) *
                 (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.placeWeightConst a w m₁ *
                   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.placeWeightConst a w m₂)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_iff_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {m₁ m₂ : ℕ} (A : Fin m₁ → B.Place) (A' : Fin m₂ → B.Place),
+  (∀ (r : Fin m₁) (r' : Fin m₂), A r ≠ A' r') ↔
+    Disjoint (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B A)
+      (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B A')
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor : ∀ {α β γ ι : Type} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : Fintype γ] [inst_3 : Fintype ι] (C : ℝ) (u : α → β → ℝ) (v : γ → ι → ℝ)
+  (p : α → β → Prop) [inst_4 : (x : α) → (y : β) → Decidable (p x y)],
+  (∑ x, ∑ y, ∑ z, ∑ t, if p x y then C * (u x y * v z t) else 0) =
+    C * ((∑ x, ∑ y ∈ {y | p x y}, u x y) * ∑ z, ∑ t, v z t)
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor' : ∀ {α β γ ι : Type} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : Fintype γ] [inst_3 : Fintype ι] (C : ℝ) (u : α → β → ℝ) (v : γ → ι → ℝ)
+  (q : γ → ι → Prop) [inst_4 : (z : γ) → (t : ι) → Decidable (q z t)],
+  (∑ x, ∑ y, ∑ z, ∑ t, if q z t then C * (u x y * v z t) else 0) =
+    C * ((∑ x, ∑ y, u x y) * ∑ z, ∑ t ∈ {t | q z t}, v z t)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_four_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {C : ℝ},
+  0 ≤ C →
+    ∀ (Φ : ℝ → ℝ → ℝ),
+      (∀ (u v : ℝ), |Φ u v| ≤ C) →
+        ∀ (m₁ m₂ n₁ n₂ : ℕ),
+          |(∑ A,
+                  ∑ A',
+                    ∑ D,
+                      ∑ D',
+                        if (∀ (r : Fin m₁) (r' : Fin m₂), A r ≠ A' r') ∧ ∀ (r : Fin n₁) (r' : Fin n₂), D r ≠ D' r' then
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A *
+                                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D *
+                              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A' *
+                                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D') *
+                            Φ
+                              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B A +
+                                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B D)
+                              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B A' +
+                                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B D')
+                        else 0) -
+                ∑ A,
+                  ∑ A',
+                    ∑ D,
+                      ∑ D',
+                        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A *
+                              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D *
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A' *
+                              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D') *
+                          Φ
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B A +
+                              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B D)
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B A' +
+                              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B D')| ≤
+            C *
+              ((∑ A,
+                    ∑
+                      A' ∈
+                        {A' |
+                          ¬Disjoint (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B A)
+                              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B A')},
+                      |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A| *
+                        |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A'|) *
+                  ∑ D,
+                    ∑ D',
+                      |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D| *
+                        |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D'| +
+                (∑ A,
+                    ∑ A',
+                      |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A| *
+                        |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B A'|) *
+                  ∑ D,
+                    ∑
+                      D' ∈
+                        {D' |
+                          ¬Disjoint (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B D)
+                              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B D')},
+                      |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D| *
+                        |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B D'|)
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

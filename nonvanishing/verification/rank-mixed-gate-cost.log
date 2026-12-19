@@ -1,0 +1,37 @@
+@sum_pair_factor : ∀ {α β γ ι : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ] [inst_3 : Fintype ι]
+  (C : ℝ) (u : α → β → ℝ) (v : γ → ι → ℝ) (p : α → β → Prop) [inst_4 : (x : α) → (y : β) → Decidable (p x y)],
+  (∑ x, ∑ y, ∑ z, ∑ t, if p x y then C * (u x y * v z t) else 0) =
+    C * ((∑ x, ∑ y ∈ {y | p x y}, u x y) * ∑ z, ∑ t, v z t)
+@sum_pair_factor' : ∀ {α β γ ι : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ] [inst_3 : Fintype ι]
+  (C : ℝ) (u : α → β → ℝ) (v : γ → ι → ℝ) (q : γ → ι → Prop) [inst_4 : (z : γ) → (t : ι) → Decidable (q z t)],
+  (∑ x, ∑ y, ∑ z, ∑ t, if q z t then C * (u x y * v z t) else 0) =
+    C * ((∑ x, ∑ y, u x y) * ∑ z, ∑ t ∈ {t | q z t}, v z t)
+gate_iff_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m₁ m₂ : ℕ} (A : Fin m₁ → B.Place)
+  (A' : Fin m₂ → B.Place), (∀ (r : Fin m₁) (r' : Fin m₂), A r ≠ A' r') ↔ Disjoint (support B A) (support B A')
+gate_four_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {C : ℝ},
+  0 ≤ C →
+    ∀ (Φ : ℝ → ℝ → ℝ),
+      (∀ (u v : ℝ), |Φ u v| ≤ C) →
+        ∀ (m₁ m₂ n₁ n₂ : ℕ),
+          |(∑ A,
+                  ∑ A',
+                    ∑ D,
+                      ∑ D',
+                        if (∀ (r : Fin m₁) (r' : Fin m₂), A r ≠ A' r') ∧ ∀ (r : Fin n₁) (r' : Fin n₂), D r ≠ D' r' then
+                          pureProd B A * pureProd B D * (pureProd B A' * pureProd B D') *
+                            Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')
+                        else 0) -
+                ∑ A,
+                  ∑ A',
+                    ∑ D,
+                      ∑ D',
+                        pureProd B A * pureProd B D * (pureProd B A' * pureProd B D') *
+                          Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')| ≤
+            C *
+              ((∑ A, ∑ A' ∈ {A' | ¬Disjoint (support B A) (support B A')}, |pureProd B A| * |pureProd B A'|) *
+                  ∑ D, ∑ D', |pureProd B D| * |pureProd B D'| +
+                (∑ A, ∑ A', |pureProd B A| * |pureProd B A'|) *
+                  ∑ D, ∑ D' ∈ {D' | ¬Disjoint (support B D) (support B D')}, |pureProd B D| * |pureProd B D'|)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

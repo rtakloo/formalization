@@ -635,6 +635,20 @@ summed over the places, times a constant; `share_pair_tendsto` then sends
 it to zero, the shared prime carrying one inverse factor from each half,
 which is exactly the hypothesis of `share_pow_tendsto`.
 
+### What the gate costs
+
+`gate_iff_disjoint` records that the gate of `config_sum_split` says
+exactly that the two halves of a tuple occupy disjoint sets of places.
+`gate_four_le` then measures what dropping it costs: the gated and the
+free sum over the four groups differ only in the configurations where one
+of the two tuples meets its partner, and there the other pair contributes
+no more than its whole weight, so the difference is at most the weight of
+the sharing pairs of one side times the total weight of the other, in
+either order, times a bound for the evaluation.  The factoring is
+`sum_pair_factor` and `sum_pair_factor'`, stated for any gated or free
+pair of double sums.  With `share_pair_tendsto` for the sharing pairs and
+`pure_abs_sum_le` for the totals, this bound tends to zero.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

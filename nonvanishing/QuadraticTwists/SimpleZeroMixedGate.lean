@@ -2503,6 +2503,222 @@ theorem share_pair_le {w : ℝ} (hw : 0 ≤ w) (ha : 0 ≤ a) (m₁ m₂ : ℕ)
     _ = (coordLog B.J j.val / (B.p j - 1))^2 *
         (placeWeightConst a w m₁ * placeWeightConst a w m₂) := by ring
 
+/-- The gate of `config_sum_split` says exactly that the two halves of a
+tuple occupy disjoint sets of places. -/
+theorem gate_iff_disjoint {m₁ m₂ : ℕ} (A : Fin m₁ → B.Place) (A' : Fin m₂ → B.Place) :
+    (∀ r r', A r ≠ A' r') ↔ Disjoint (support B A) (support B A') := by
+  classical
+  constructor
+  · intro h
+    refine Finset.disjoint_left.mpr fun j hj hj' => ?_
+    obtain ⟨r, hr⟩ := exists_of_mem_support B A hj
+    obtain ⟨r', hr'⟩ := exists_of_mem_support B A' hj'
+    exact h r r' (hr.trans hr'.symm)
+  · intro h r r' hrr'
+    refine Finset.disjoint_left.mp h (mem_support_self B A r) ?_
+    rw [hrr']
+    exact mem_support_self B A' r'
+
+/-- A gated double sum times a free double sum factors. -/
+theorem sum_pair_factor {α β γ ι : Type} [Fintype α] [Fintype β] [Fintype γ] [Fintype ι]
+    (C : ℝ) (u : α → β → ℝ) (v : γ → ι → ℝ) (p : α → β → Prop)
+    [∀ x y, Decidable (p x y)] :
+    (∑ x : α, ∑ y : β, ∑ z : γ, ∑ t : ι, (if p x y then C * (u x y * v z t) else 0))
+      = C * ((∑ x : α, ∑ y ∈ (univ : Finset β).filter (fun y => p x y), u x y) *
+        (∑ z : γ, ∑ t : ι, v z t)) := by
+  classical
+  have hV : ∀ x : α, ∀ y : β,
+      (∑ z : γ, ∑ t : ι, (if p x y then C * (u x y * v z t) else 0))
+      = (if p x y then C * u x y else 0) * (∑ z : γ, ∑ t : ι, v z t) := by
+    intro x y
+    by_cases h : p x y
+    · simp only [if_pos h]
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun z _ => ?_
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun t _ => by ring
+    · rw [if_neg h, zero_mul]
+      exact Finset.sum_eq_zero fun z _ => Finset.sum_eq_zero fun t _ => if_neg h
+  have hC : (∑ x : α, ∑ y : β, (if p x y then C * u x y else 0))
+      = C * ∑ x : α, ∑ y ∈ (univ : Finset β).filter (fun y => p x y), u x y := by
+    simp only [Finset.sum_filter, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+    by_cases h : p x y
+    · rw [if_pos h, if_pos h]
+    · rw [if_neg h, if_neg h, mul_zero]
+  calc (∑ x : α, ∑ y : β, ∑ z : γ, ∑ t : ι, (if p x y then C * (u x y * v z t) else 0))
+      = ∑ x : α, ∑ y : β, ((if p x y then C * u x y else 0) *
+          (∑ z : γ, ∑ t : ι, v z t)) :=
+        Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => hV x y
+    _ = (∑ x : α, ∑ y : β, (if p x y then C * u x y else 0)) *
+        (∑ z : γ, ∑ t : ι, v z t) := by
+        rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun x _ => (Finset.sum_mul _ _ _).symm
+    _ = C * ((∑ x : α, ∑ y ∈ (univ : Finset β).filter (fun y => p x y), u x y) *
+        (∑ z : γ, ∑ t : ι, v z t)) := by rw [hC]; ring
+
+/-- A free double sum times a gated double sum factors. -/
+theorem sum_pair_factor' {α β γ ι : Type} [Fintype α] [Fintype β] [Fintype γ] [Fintype ι]
+    (C : ℝ) (u : α → β → ℝ) (v : γ → ι → ℝ) (q : γ → ι → Prop)
+    [∀ z t, Decidable (q z t)] :
+    (∑ x : α, ∑ y : β, ∑ z : γ, ∑ t : ι, (if q z t then C * (u x y * v z t) else 0))
+      = C * ((∑ x : α, ∑ y : β, u x y) *
+        (∑ z : γ, ∑ t ∈ (univ : Finset ι).filter (fun t => q z t), v z t)) := by
+  classical
+  have hV : ∀ x : α, ∀ y : β,
+      (∑ z : γ, ∑ t : ι, (if q z t then C * (u x y * v z t) else 0))
+      = C * u x y * (∑ z : γ, ∑ t ∈ (univ : Finset ι).filter (fun t => q z t), v z t) := by
+    intro x y
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun z _ => ?_
+    rw [Finset.sum_filter, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    by_cases h : q z t
+    · rw [if_pos h, if_pos h]
+      ring
+    · rw [if_neg h, if_neg h, mul_zero]
+  have hC2 : (∑ x : α, ∑ y : β, C * u x y) = C * ∑ x : α, ∑ y : β, u x y := by
+    simp only [Finset.mul_sum]
+  calc (∑ x : α, ∑ y : β, ∑ z : γ, ∑ t : ι, (if q z t then C * (u x y * v z t) else 0))
+      = ∑ x : α, ∑ y : β, (C * u x y *
+          (∑ z : γ, ∑ t ∈ (univ : Finset ι).filter (fun t => q z t), v z t)) :=
+        Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => hV x y
+    _ = (∑ x : α, ∑ y : β, C * u x y) *
+        (∑ z : γ, ∑ t ∈ (univ : Finset ι).filter (fun t => q z t), v z t) := by
+        rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun x _ => (Finset.sum_mul _ _ _).symm
+    _ = C * ((∑ x : α, ∑ y : β, u x y) *
+        (∑ z : γ, ∑ t ∈ (univ : Finset ι).filter (fun t => q z t), v z t)) := by
+        rw [hC2]; ring
+
+/-- **Dropping the gate costs no more than the weight of the pairs that
+share a place.**  The gated sum and the free sum differ by the
+configurations where one of the two tuples meets its partner, and there
+the other pair contributes no more than its whole weight. -/
+theorem gate_four_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (hΦ : ∀ u v, |Φ u v| ≤ C)
+    (m₁ m₂ n₁ n₂ : ℕ) :
+    |(∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+        ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+        (if (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r') then
+          (pureProd B A * pureProd B D) * (pureProd B A' * pureProd B D') *
+            Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D') else 0))
+      - (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+          ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+          (pureProd B A * pureProd B D) * (pureProd B A' * pureProd B D') *
+            Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D'))|
+      ≤ C * ((∑ A : Fin m₁ → B.Place, ∑ A' ∈ (univ : Finset (Fin m₂ → B.Place)).filter
+            (fun A' => ¬ Disjoint (support B A) (support B A')),
+            |pureProd B A| * |pureProd B A'|) *
+          (∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+            |pureProd B D| * |pureProd B D'|)
+        + (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+            |pureProd B A| * |pureProd B A'|) *
+          (∑ D : Fin n₁ → B.Place, ∑ D' ∈ (univ : Finset (Fin n₂ → B.Place)).filter
+            (fun D' => ¬ Disjoint (support B D) (support B D')),
+            |pureProd B D| * |pureProd B D'|)) := by
+  classical
+  set S : (Fin m₁ → B.Place) → (Fin m₂ → B.Place) → (Fin n₁ → B.Place) →
+      (Fin n₂ → B.Place) → ℝ :=
+    fun A A' D D' => (pureProd B A * pureProd B D) * (pureProd B A' * pureProd B D') *
+      Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D') with hS
+  have hsub : (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+      ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+      ((if (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r') then S A A' D D' else 0)
+        - S A A' D D'))
+      = (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+          ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+          (if (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r') then S A A' D D' else 0))
+        - (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+            ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place, S A A' D D') := by
+    simp only [Finset.sum_sub_distrib]
+  have habs : |(∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+        ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+        (if (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r') then S A A' D D' else 0))
+      - (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+          ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place, S A A' D D')|
+      ≤ ∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+        ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+        ((if ¬ Disjoint (support B A) (support B A') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|)) else 0)
+          + (if ¬ Disjoint (support B D) (support B D') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|))
+              else 0)) := by
+    rw [← hsub]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun A _ => ?_)
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun A' _ => ?_)
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun D _ => ?_)
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun D' _ => ?_)
+    have hSbound : |S A A' D D'|
+        ≤ C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|)) := by
+      rw [hS]
+      simp only [abs_mul]
+      have h1 : |Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')| ≤ C :=
+        hΦ _ _
+      calc |pureProd B A| * |pureProd B D| * (|pureProd B A'| * |pureProd B D'|) *
+            |Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')|
+          ≤ |pureProd B A| * |pureProd B D| * (|pureProd B A'| * |pureProd B D'|) * C :=
+            mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|)) := by
+            ring
+    by_cases hg : (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r')
+    · rw [if_pos hg, sub_self, abs_zero]
+      positivity
+    · have hbad : ¬ Disjoint (support B A) (support B A') ∨
+          ¬ Disjoint (support B D) (support B D') := by
+        by_contra hcon
+        push_neg at hcon
+        exact hg ⟨(gate_iff_disjoint B A A').mpr hcon.1,
+          (gate_iff_disjoint B D D').mpr hcon.2⟩
+      rw [if_neg hg, zero_sub, abs_neg]
+      rcases hbad with h | h
+      · rw [if_pos h]
+        have h2 : (0:ℝ) ≤ (if ¬ Disjoint (support B D) (support B D') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|))
+              else 0) := by
+          by_cases h3 : ¬ Disjoint (support B D) (support B D')
+          · rw [if_pos h3]; positivity
+          · rw [if_neg h3]
+        linarith [hSbound]
+      · rw [if_pos h]
+        have h2 : (0:ℝ) ≤ (if ¬ Disjoint (support B A) (support B A') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|))
+              else 0) := by
+          by_cases h3 : ¬ Disjoint (support B A) (support B A')
+          · rw [if_pos h3]; positivity
+          · rw [if_neg h3]
+        linarith [hSbound]
+  refine habs.trans (le_of_eq ?_)
+  have hadd : (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+        ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+        ((if ¬ Disjoint (support B A) (support B A') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|)) else 0)
+          + (if ¬ Disjoint (support B D) (support B D') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|))
+              else 0)))
+      = (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+          ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+          (if ¬ Disjoint (support B A) (support B A') then
+            C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|))
+              else 0))
+        + (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+            ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+            (if ¬ Disjoint (support B D) (support B D') then
+              C * (|pureProd B A| * |pureProd B A'| * (|pureProd B D| * |pureProd B D'|))
+                else 0)) := by
+    simp only [Finset.sum_add_distrib]
+  rw [hadd,
+    sum_pair_factor (α := Fin m₁ → B.Place) (β := Fin m₂ → B.Place)
+      (γ := Fin n₁ → B.Place) (ι := Fin n₂ → B.Place) C
+      (fun A A' => |pureProd B A| * |pureProd B A'|)
+      (fun D D' => |pureProd B D| * |pureProd B D'|)
+      (fun A A' => ¬ Disjoint (support B A) (support B A')),
+    sum_pair_factor' (α := Fin m₁ → B.Place) (β := Fin m₂ → B.Place)
+      (γ := Fin n₁ → B.Place) (ι := Fin n₂ → B.Place) C
+      (fun A A' => |pureProd B A| * |pureProd B A'|)
+      (fun D D' => |pureProd B D| * |pureProd B D'|)
+      (fun D D' => ¬ Disjoint (support B D) (support B D'))]
+  ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

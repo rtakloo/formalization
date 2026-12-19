@@ -3795,6 +3795,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.placeWeightConst_nonneg
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_weight_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pair_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_iff_disjoint
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor'
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_four_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

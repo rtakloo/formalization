@@ -3795,6 +3795,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.placeWeightConst_nonneg
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_weight_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pair_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_iff_disjoint
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor'
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_four_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
