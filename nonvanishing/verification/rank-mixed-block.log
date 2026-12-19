@@ -1,0 +1,64 @@
+gate_pair_to_four : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m₁ m₂ n₁ n₂ : ℕ}
+  (F : (Fin m₁ → B.Place) → (Fin m₂ → B.Place) → (Fin n₁ → B.Place) → (Fin n₂ → B.Place) → ℝ),
+  ∑ p₁ ∈ {p | ∀ (r : Fin m₁) (r' : Fin m₂), p.1 r ≠ p.2 r'},
+      ∑ p₂ ∈ {p | ∀ (r : Fin n₁) (r' : Fin n₂), p.1 r ≠ p.2 r'}, F p₁.1 p₁.2 p₂.1 p₂.2 =
+    ∑ A,
+      ∑ A',
+        ∑ D,
+          ∑ D',
+            if (∀ (r : Fin m₁) (r' : Fin m₂), A r ≠ A' r') ∧ ∀ (r : Fin n₁) (r' : Fin n₂), D r ≠ D' r' then F A A' D D'
+            else 0
+side_pair_to_four : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m₁ m₂ n₁ n₂ : ℕ}
+  (F : (Fin m₁ → B.Place) → (Fin m₂ → B.Place) → (Fin n₁ → B.Place) → (Fin n₂ → B.Place) → ℝ),
+  ∑ q₁, ∑ q₂, F q₁.1 q₂.1 q₁.2 q₂.2 = ∑ A, ∑ A', ∑ D, ∑ D', F A A' D D'
+@eval_abs_le : ∀ {A : Atoms} {a : ℝ},
+  A.On a →
+    ∑ i, A.w i ≤ a + 1 → ∀ {e : ℝ}, 0 ≤ e → ∀ {u : ℝ → ℝ}, (∀ t ∈ Set.Icc 0 a, |u t| ≤ e) → |A.eval u| ≤ (a + 1) * e
+pair_abs_total_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {w : ℝ},
+  0 ≤ w →
+    ∀ (m₁ m₂ : ℕ),
+      (∀ m ≤ max m₁ m₂, ∑ j, coordLog B.J ↑j ^ (m + 1) / (B.p j - 1) ≤ w) →
+        ∑ A, ∑ A', |pureProd B A| * |pureProd B A'| ≤ absWeightBound w m₁ * absWeightBound w m₂
+shift_eval_bound : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g f : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    QuadraticTwists.Rank.Test a f →
+                      ∃ C,
+                        0 ≤ C ∧
+                          ∀ᶠ (k : ℕ) in Filter.atTop,
+                            ∀ (u v : ℝ),
+                              0 ≤ u → 0 ≤ v → |(commonAtoms (boxAt (J k) P a)).eval fun x => g (u + x) * f (v + x)| ≤ C
+gate_block_limit : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    (∀ p ∈ P, Nat.Prime p) →
+      0 ≤ δ →
+        0 < M →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+              0 < a →
+                ∀ {g f : ℝ → ℝ},
+                  QuadraticTwists.Rank.Test a g →
+                    QuadraticTwists.Rank.Test a f →
+                      ∀ (m₁ m₂ n₁ n₂ : ℕ),
+                        Filter.Tendsto
+                          (fun k =>
+                            ∑ p₁ ∈ {p | ∀ (r : Fin m₁) (r' : Fin m₂), p.1 r ≠ p.2 r'},
+                              ∑ p₂ ∈ {p | ∀ (r : Fin n₁) (r' : Fin n₂), p.1 r ≠ p.2 r'},
+                                pureProd (boxAt (J k) P a) p₁.1 * pureProd (boxAt (J k) P a) p₂.1 *
+                                    (pureProd (boxAt (J k) P a) p₁.2 * pureProd (boxAt (J k) P a) p₂.2) *
+                                  (commonAtoms (boxAt (J k) P a)).eval fun x =>
+                                    g (shiftOf (boxAt (J k) P a) p₁.1 + shiftOf (boxAt (J k) P a) p₂.1 + x) *
+                                      f (shiftOf (boxAt (J k) P a) p₁.2 + shiftOf (boxAt (J k) P a) p₂.2 + x))
+                          Filter.atTop
+                          (nhds
+                            (∫ (x : ℝ) in 0 ..a, tupleInt a m₁ (tupleInt a n₁ g) x * tupleInt a m₂ (tupleInt a n₂ f) x))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_block_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

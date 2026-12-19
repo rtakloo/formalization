@@ -649,6 +649,22 @@ either order, times a bound for the evaluation.  The factoring is
 pair of double sums.  With `share_pair_tendsto` for the sharing pairs and
 `pure_abs_sum_le` for the totals, this bound tends to zero.
 
+### One block of configurations converges
+
+`gate_pair_to_four` and `side_pair_to_four` write the gated sum of
+`config_sum_split` and the free sum of `side_prod_eval` as the same
+four-fold sum over the four tuples -- grouped by tuple in the first,
+by index in the second -- so that `gate_four_le` applies to their
+difference.  `shift_eval_bound` supplies the uniform bound for the
+evaluation (`eval_abs_le` against the bounded mass of the common measure
+and `test_bound` for each test function), `share_pair_tendsto` sends the
+sharing pairs to zero, and `pair_abs_total_le` keeps the whole weight of
+the other side bounded.  `gate_block_limit` puts these together: one
+block of the configurations of (21.5), that is one pair of subsets of the
+two orders, converges to the window integral of the product of the two
+limiting objects -- the object of (21.4) at the orders of that block
+applied to `g`, times the one applied to `f`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

@@ -2503,6 +2503,46 @@ theorem share_pair_le {w : ℝ} (hw : 0 ≤ w) (ha : 0 ≤ a) (m₁ m₂ : ℕ)
     _ = (coordLog B.J j.val / (B.p j - 1))^2 *
         (placeWeightConst a w m₁ * placeWeightConst a w m₂) := by ring
 
+/-- The gated double sum of `config_sum_split`, over pairs of tuples,
+written as a four-fold sum with the gate as a condition. -/
+theorem gate_pair_to_four {m₁ m₂ n₁ n₂ : ℕ} (F : (Fin m₁ → B.Place) → (Fin m₂ → B.Place) →
+    (Fin n₁ → B.Place) → (Fin n₂ → B.Place) → ℝ) :
+    (∑ p₁ ∈ (univ : Finset ((Fin m₁ → B.Place) × (Fin m₂ → B.Place))).filter
+        (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+      ∑ p₂ ∈ (univ : Finset ((Fin n₁ → B.Place) × (Fin n₂ → B.Place))).filter
+        (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+        F p₁.1 p₁.2 p₂.1 p₂.2)
+      = ∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+          ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
+          (if (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r') then F A A' D D' else 0) := by
+  classical
+  simp only [Finset.sum_filter, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun A' _ => ?_
+  by_cases h1 : ∀ r r', A r ≠ A' r'
+  · simp only [if_pos h1]
+    refine Finset.sum_congr rfl fun D _ => Finset.sum_congr rfl fun D' _ => ?_
+    by_cases h2 : ∀ r r', D r ≠ D' r'
+    · rw [if_pos h2, if_pos ⟨h1, h2⟩]
+    · rw [if_neg h2, if_neg (fun h => h2 h.2)]
+  · simp only [if_neg h1]
+    refine (Finset.sum_eq_zero fun D _ => Finset.sum_eq_zero fun D' _ => ?_).symm
+    exact if_neg (fun h => h1 h.1)
+
+/-- The free double sum of `side_prod_eval`, over the two indices,
+written as the same four-fold sum: the four tuples are grouped by index
+there and by tuple here. -/
+theorem side_pair_to_four {m₁ m₂ n₁ n₂ : ℕ} (F : (Fin m₁ → B.Place) → (Fin m₂ → B.Place) →
+    (Fin n₁ → B.Place) → (Fin n₂ → B.Place) → ℝ) :
+    (∑ q₁ : (Fin m₁ → B.Place) × (Fin n₁ → B.Place),
+      ∑ q₂ : (Fin m₂ → B.Place) × (Fin n₂ → B.Place),
+        F q₁.1 q₂.1 q₁.2 q₂.2)
+      = ∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+          ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place, F A A' D D' := by
+  classical
+  simp only [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun A _ => ?_
+  rw [Finset.sum_comm]
+
 /-- The gate of `config_sum_split` says exactly that the two halves of a
 tuple occupy disjoint sets of places. -/
 theorem gate_iff_disjoint {m₁ m₂ : ℕ} (A : Fin m₁ → B.Place) (A' : Fin m₂ → B.Place) :
@@ -2595,8 +2635,10 @@ theorem sum_pair_factor' {α β γ ι : Type} [Fintype α] [Fintype β] [Fintype
 share a place.**  The gated sum and the free sum differ by the
 configurations where one of the two tuples meets its partner, and there
 the other pair contributes no more than its whole weight. -/
-theorem gate_four_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (hΦ : ∀ u v, |Φ u v| ≤ C)
-    (m₁ m₂ n₁ n₂ : ℕ) :
+theorem gate_four_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (m₁ m₂ n₁ n₂ : ℕ)
+    (hΦ : ∀ (A : Fin m₁ → B.Place) (A' : Fin m₂ → B.Place) (D : Fin n₁ → B.Place)
+      (D' : Fin n₂ → B.Place),
+      |Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')| ≤ C) :
     |(∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
         ∑ D : Fin n₁ → B.Place, ∑ D' : Fin n₂ → B.Place,
         (if (∀ r r', A r ≠ A' r') ∧ (∀ r r', D r ≠ D' r') then
@@ -2653,7 +2695,7 @@ theorem gate_four_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (hΦ : 
       rw [hS]
       simp only [abs_mul]
       have h1 : |Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')| ≤ C :=
-        hΦ _ _
+        hΦ A A' D D'
       calc |pureProd B A| * |pureProd B D| * (|pureProd B A'| * |pureProd B D'|) *
             |Φ (shiftOf B A + shiftOf B D) (shiftOf B A' + shiftOf B D')|
           ≤ |pureProd B A| * |pureProd B D| * (|pureProd B A'| * |pureProd B D'|) * C :=
@@ -2718,6 +2760,37 @@ theorem gate_four_le {C : ℝ} (hC : 0 ≤ C) (Φ : ℝ → ℝ → ℝ) (hΦ : 
       (fun D D' => |pureProd B D| * |pureProd B D'|)
       (fun D D' => ¬ Disjoint (support B D) (support B D'))]
   ring
+
+/-- A bounded function has bounded evaluation against atoms of bounded
+mass: `Atoms.perturb` against the zero function. -/
+theorem eval_abs_le {A : Atoms} {a : ℝ} (h : A.On a) (hm : ∑ i, A.w i ≤ a+1) {e : ℝ}
+    (he : 0 ≤ e) {u : ℝ → ℝ} (hu : ∀ t ∈ Set.Icc (0:ℝ) a, |u t| ≤ e) :
+    |A.eval u| ≤ (a+1)*e := by
+  have h0 : A.eval (fun _ => (0:ℝ)) = 0 := by
+    rw [Atoms.eval]
+    exact Finset.sum_eq_zero fun i _ => by ring
+  have hp := Atoms.perturb h hm he (u := u) (v := fun _ => (0:ℝ)) (by simpa using hu)
+  rwa [h0, sub_zero] at hp
+
+/-- The whole weight of a pair of tuples, bounded by the two orders'
+weights. -/
+theorem pair_abs_total_le {w : ℝ} (hw : 0 ≤ w) (m₁ m₂ : ℕ)
+    (hlev : ∀ m, m ≤ max m₁ m₂ → (∑ j : B.Place,
+      coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w) :
+    (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+        |pureProd B A| * |pureProd B A'|)
+      ≤ absWeightBound w m₁ * absWeightBound w m₂ := by
+  classical
+  have h1 := pure_abs_sum_le' B hw m₁ (fun i hi => hlev i (hi.trans (le_max_left _ _)))
+  have h2 := pure_abs_sum_le' B hw m₂ (fun i hi => hlev i (hi.trans (le_max_right _ _)))
+  have hn2 : (0:ℝ) ≤ ∑ A' : Fin m₂ → B.Place, |pureProd B A'| :=
+    Finset.sum_nonneg fun _ _ => abs_nonneg _
+  calc (∑ A : Fin m₁ → B.Place, ∑ A' : Fin m₂ → B.Place,
+        |pureProd B A| * |pureProd B A'|)
+      = (∑ A : Fin m₁ → B.Place, |pureProd B A|) *
+        (∑ A' : Fin m₂ → B.Place, |pureProd B A'|) := (Finset.sum_mul_sum _ _ _ _).symm
+    _ ≤ absWeightBound w m₁ * absWeightBound w m₂ :=
+        mul_le_mul h1 h2 hn2 (absWeightBound_nonneg hw m₁)
 
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
@@ -2907,6 +2980,29 @@ theorem tuple_abs_le (ha : 0 < a) (n : ℕ) :
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     exact tuple_size_abs_le (boxAt (J k) P a) hWnn hG0 hFG hx s n
       (fun m hmn => hklev m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
+
+include E hp hd hm hw hq in
+/-- The evaluation of the shifted product of two test functions is
+bounded, uniformly in the shifts and in the instance: the mass of the
+common measure is bounded and each test function is bounded on the
+half-line. -/
+theorem shift_eval_bound (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ k in atTop, ∀ u v : ℝ, 0 ≤ u → 0 ≤ v →
+      |(commonAtoms (boxAt (J k) P a)).eval
+        (fun x => g (u + x) * f (v + x))| ≤ C := by
+  obtain ⟨G, hG0, hG⟩ := test_bound hg
+  obtain ⟨F, hF0, hF⟩ := test_bound hf
+  have hreg := common_regular J P a E hp hd hm hw hq
+  have ha1 : (0:ℝ) ≤ a + 1 := by linarith [ha.le]
+  refine ⟨(a+1)*(G*F), mul_nonneg ha1 (mul_nonneg hG0 hF0), ?_⟩
+  filter_upwards [hreg.mass ha] with k hmass
+  intro u v hu hv
+  refine eval_abs_le (hreg.1 k) hmass (mul_nonneg hG0 hF0) ?_
+  intro t ht
+  rw [abs_mul]
+  exact mul_le_mul (hG _ (by linarith [ht.1])) (hF _ (by linarith [ht.1]))
+    (abs_nonneg _) hG0
 
 include E hd hm hw hq in
 /-- **The pairs of tuples that share a place vanish in the limit.**  By
@@ -3130,5 +3226,163 @@ theorem side_eval_limit (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
     nlinarith
   have hfix := hreg.fixed ha hsm
   simpa using hdiff.add hfix
+
+
+set_option maxHeartbeats 1600000 in
+include E hp hd hm hw hq in
+/-- **One block of the configurations of (21.5) converges to the window
+integral.**  The gated sum over the four groups is the free sum of
+`side_prod_eval` up to the configurations where a tuple meets its
+partner, which `gate_four_le` bounds by the weight of the sharing pairs
+times the whole weight of the other side; `share_pair_tendsto` sends that
+to zero and `pair_abs_total_le` keeps the other factor bounded.  The free
+sum is the common evaluation of the two indices, whose limit is
+`side_eval_limit`. -/
+theorem gate_block_limit (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (m₁ m₂ n₁ n₂ : ℕ) :
+    Tendsto (fun k =>
+      ∑ p₁ ∈ (univ : Finset ((Fin m₁ → (boxAt (J k) P a).Place) ×
+          (Fin m₂ → (boxAt (J k) P a).Place))).filter
+            (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+        ∑ p₂ ∈ (univ : Finset ((Fin n₁ → (boxAt (J k) P a).Place) ×
+            (Fin n₂ → (boxAt (J k) P a).Place))).filter
+              (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+          (pureProd (boxAt (J k) P a) p₁.1 * pureProd (boxAt (J k) P a) p₂.1) *
+            (pureProd (boxAt (J k) P a) p₁.2 * pureProd (boxAt (J k) P a) p₂.2) *
+            (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+              g (shiftOf (boxAt (J k) P a) p₁.1 +
+                shiftOf (boxAt (J k) P a) p₂.1 + x) *
+              f (shiftOf (boxAt (J k) P a) p₁.2 +
+                shiftOf (boxAt (J k) P a) p₂.2 + x)))
+      atTop (𝓝 (∫ x in (0:ℝ)..a, tupleInt a m₁ (tupleInt a n₁ g) x *
+        tupleInt a m₂ (tupleInt a n₂ f) x)) := by
+  classical
+  obtain ⟨C, hC0, hCk⟩ := shift_eval_bound J P E hp hd hm hw hq ha hg hf
+  set N := max (max m₁ m₂) (max n₁ n₂) with hN
+  set W : ℝ := (a^N+1)*(a+1) with hW
+  have hWnn : (0:ℝ) ≤ W := by
+    rw [hW]
+    exact mul_nonneg (by nlinarith [pow_nonneg ha.le N]) (by linarith [ha.le])
+  have hK1 : (0:ℝ) ≤ absWeightBound W m₁ * absWeightBound W m₂ :=
+    mul_nonneg (absWeightBound_nonneg hWnn _) (absWeightBound_nonneg hWnn _)
+  have hK2 : (0:ℝ) ≤ absWeightBound W n₁ * absWeightBound W n₂ :=
+    mul_nonneg (absWeightBound_nonneg hWnn _) (absWeightBound_nonneg hWnn _)
+  have hlev : ∀ᶠ k in atTop, ∀ m ∈ Finset.range (N+1),
+      (∑ j : (boxAt (J k) P a).Place,
+        coordLog (J k) j.val ^ (m+1) / ((boxAt (J k) P a).p j - 1)) ≤ W := by
+    refine (Filter.eventually_all_finset _).mpr fun m hmem => ?_
+    filter_upwards [prime_weight_bound J P E hd hm hw hq ha m] with k hk
+    refine hk.trans ?_
+    have hmn : m ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hmem)
+    have h3 : (0:ℝ) ≤ a^N := pow_nonneg ha.le N
+    have hpow : a^m ≤ a^N + 1 := by
+      rcases le_or_lt 1 a with h1 | h1
+      · have := pow_le_pow_right₀ h1 hmn
+        linarith
+      · have h2 : a^m ≤ 1 := pow_le_one₀ ha.le h1.le
+        linarith
+    rw [hW]
+    exact mul_le_mul_of_nonneg_right hpow (by linarith [ha.le])
+  have hfree := side_eval_limit J P E hp hd hm hw hq ha hg hf m₁ n₁ m₂ n₂
+  have hb : Tendsto (fun k => C *
+      ((∑ c₁ : Fin m₁ → (boxAt (J k) P a).Place,
+          ∑ c₂ ∈ (univ : Finset (Fin m₂ → (boxAt (J k) P a).Place)).filter
+            (fun c₂ => ¬ Disjoint (support (boxAt (J k) P a) c₁)
+              (support (boxAt (J k) P a) c₂)),
+            |pureProd (boxAt (J k) P a) c₁| * |pureProd (boxAt (J k) P a) c₂|) *
+        (absWeightBound W n₁ * absWeightBound W n₂)
+      + (absWeightBound W m₁ * absWeightBound W m₂) *
+        (∑ c₁ : Fin n₁ → (boxAt (J k) P a).Place,
+          ∑ c₂ ∈ (univ : Finset (Fin n₂ → (boxAt (J k) P a).Place)).filter
+            (fun c₂ => ¬ Disjoint (support (boxAt (J k) P a) c₁)
+              (support (boxAt (J k) P a) c₂)),
+            |pureProd (boxAt (J k) P a) c₁| * |pureProd (boxAt (J k) P a) c₂|)))
+      atTop (𝓝 0) := by
+    have t1 := (share_pair_tendsto J P E hd hm hw hq ha m₁ m₂).mul_const
+      (absWeightBound W n₁ * absWeightBound W n₂)
+    have t2 := (share_pair_tendsto J P E hd hm hw hq ha n₁ n₂).const_mul
+      (absWeightBound W m₁ * absWeightBound W m₂)
+    have t3 := (t1.add t2).const_mul C
+    simpa using t3
+  have hdiff : Tendsto (fun k =>
+      (∑ p₁ ∈ (univ : Finset ((Fin m₁ → (boxAt (J k) P a).Place) ×
+          (Fin m₂ → (boxAt (J k) P a).Place))).filter
+            (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+        ∑ p₂ ∈ (univ : Finset ((Fin n₁ → (boxAt (J k) P a).Place) ×
+            (Fin n₂ → (boxAt (J k) P a).Place))).filter
+              (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+          (pureProd (boxAt (J k) P a) p₁.1 * pureProd (boxAt (J k) P a) p₂.1) *
+            (pureProd (boxAt (J k) P a) p₁.2 * pureProd (boxAt (J k) P a) p₂.2) *
+            (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+              g (shiftOf (boxAt (J k) P a) p₁.1 +
+                shiftOf (boxAt (J k) P a) p₂.1 + x) *
+              f (shiftOf (boxAt (J k) P a) p₁.2 +
+                shiftOf (boxAt (J k) P a) p₂.2 + x)))
+      - (commonAtoms (boxAt (J k) P a)).eval
+          (fun x => sideFun (boxAt (J k) P a) m₁ n₁ g x *
+            sideFun (boxAt (J k) P a) m₂ n₂ f x)) atTop (𝓝 0) := by
+    refine squeeze_zero_norm' ?_ hb
+    filter_upwards [hCk, hlev] with k hCkk hlevk
+    rw [Real.norm_eq_abs]
+    have hΦ : ∀ (A : Fin m₁ → (boxAt (J k) P a).Place)
+        (A' : Fin m₂ → (boxAt (J k) P a).Place)
+        (D : Fin n₁ → (boxAt (J k) P a).Place)
+        (D' : Fin n₂ → (boxAt (J k) P a).Place),
+        |(commonAtoms (boxAt (J k) P a)).eval (fun x =>
+          g (shiftOf (boxAt (J k) P a) A + shiftOf (boxAt (J k) P a) D + x) *
+          f (shiftOf (boxAt (J k) P a) A' + shiftOf (boxAt (J k) P a) D' + x))| ≤ C :=
+      fun A A' D D' => hCkk _ _
+        (add_nonneg (shiftOf_nonneg _ _) (shiftOf_nonneg _ _))
+        (add_nonneg (shiftOf_nonneg _ _) (shiftOf_nonneg _ _))
+    have hG2 := gate_pair_to_four (boxAt (J k) P a)
+      (F := fun (A : Fin m₁ → (boxAt (J k) P a).Place)
+        (A' : Fin m₂ → (boxAt (J k) P a).Place)
+        (D : Fin n₁ → (boxAt (J k) P a).Place)
+        (D' : Fin n₂ → (boxAt (J k) P a).Place) =>
+        (pureProd (boxAt (J k) P a) A * pureProd (boxAt (J k) P a) D) *
+          (pureProd (boxAt (J k) P a) A' * pureProd (boxAt (J k) P a) D') *
+          (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+            g (shiftOf (boxAt (J k) P a) A + shiftOf (boxAt (J k) P a) D + x) *
+            f (shiftOf (boxAt (J k) P a) A' + shiftOf (boxAt (J k) P a) D' + x)))
+    have hF1 := side_prod_eval (boxAt (J k) P a) (commonAtoms (boxAt (J k) P a))
+      m₁ n₁ m₂ n₂ g f
+    have hF2 := side_pair_to_four (boxAt (J k) P a)
+      (F := fun (A : Fin m₁ → (boxAt (J k) P a).Place)
+        (A' : Fin m₂ → (boxAt (J k) P a).Place)
+        (D : Fin n₁ → (boxAt (J k) P a).Place)
+        (D' : Fin n₂ → (boxAt (J k) P a).Place) =>
+        (pureProd (boxAt (J k) P a) A * pureProd (boxAt (J k) P a) D) *
+          (pureProd (boxAt (J k) P a) A' * pureProd (boxAt (J k) P a) D') *
+          (commonAtoms (boxAt (J k) P a)).eval (fun x =>
+            g (shiftOf (boxAt (J k) P a) A + shiftOf (boxAt (J k) P a) D + x) *
+            f (shiftOf (boxAt (J k) P a) A' + shiftOf (boxAt (J k) P a) D' + x)))
+    rw [hG2, hF1, hF2]
+    refine le_trans (gate_four_le (boxAt (J k) P a) hC0
+      (fun u v => (commonAtoms (boxAt (J k) P a)).eval
+        (fun x => g (u + x) * f (v + x))) m₁ m₂ n₁ n₂ hΦ) ?_
+    have hTot1 := pair_abs_total_le (boxAt (J k) P a) hWnn m₁ m₂
+      (fun m hmn => hlevk m (Finset.mem_range.mpr (Nat.lt_succ_of_le
+        (hmn.trans (le_max_left _ _)))))
+    have hTot2 := pair_abs_total_le (boxAt (J k) P a) hWnn n₁ n₂
+      (fun m hmn => hlevk m (Finset.mem_range.mpr (Nat.lt_succ_of_le
+        (hmn.trans (le_max_right _ _)))))
+    have hSh1 : (0:ℝ) ≤ ∑ c₁ : Fin m₁ → (boxAt (J k) P a).Place,
+        ∑ c₂ ∈ (univ : Finset (Fin m₂ → (boxAt (J k) P a).Place)).filter
+          (fun c₂ => ¬ Disjoint (support (boxAt (J k) P a) c₁)
+            (support (boxAt (J k) P a) c₂)),
+          |pureProd (boxAt (J k) P a) c₁| * |pureProd (boxAt (J k) P a) c₂| :=
+      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => by positivity
+    have hSh2 : (0:ℝ) ≤ ∑ c₁ : Fin n₁ → (boxAt (J k) P a).Place,
+        ∑ c₂ ∈ (univ : Finset (Fin n₂ → (boxAt (J k) P a).Place)).filter
+          (fun c₂ => ¬ Disjoint (support (boxAt (J k) P a) c₁)
+            (support (boxAt (J k) P a) c₂)),
+          |pureProd (boxAt (J k) P a) c₁| * |pureProd (boxAt (J k) P a) c₂| :=
+      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => by positivity
+    refine mul_le_mul_of_nonneg_left ?_ hC0
+    have e1 := mul_le_mul_of_nonneg_left hTot2 hSh1
+    have e2 := mul_le_mul_of_nonneg_right hTot1 hSh2
+    linarith
+  have hsum := hdiff.add hfree
+  simpa using hsum
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

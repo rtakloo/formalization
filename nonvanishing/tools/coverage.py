@@ -866,3 +866,15 @@ check(rankprofile + "gate_iff_disjoint", [rankprofile + "exists_of_mem_support"]
 check(rankprofile + "gate_four_le", [rankprofile + "gate_iff_disjoint",
                                     rankprofile + "sum_pair_factor",
                                     rankprofile + "sum_pair_factor'"])
+check(rankprofile + "gate_pair_to_four", [])
+check(rankprofile + "side_pair_to_four", [])
+check(rankprofile + "eval_abs_le", [])
+check(rankprofile + "pair_abs_total_le", [rankprofile + "pure_abs_sum_le'"])
+check(rankprofile + "shift_eval_bound", [rankprofile + "eval_abs_le"])
+check(rankprofile + "gate_block_limit", [rankprofile + "gate_four_le",
+                                        rankprofile + "gate_pair_to_four",
+                                        rankprofile + "side_pair_to_four",
+                                        rankprofile + "share_pair_tendsto",
+                                        rankprofile + "pair_abs_total_le",
+                                        rankprofile + "shift_eval_bound",
+                                        rankprofile + "side_eval_limit"])
