@@ -416,6 +416,23 @@ bounded by the same sums with the function replaced by one, which tend
 to zero; so the convergence of one index is uniform in `x`, which is
 what the product of the two indices needs.
 
+### The limit of one index, uniformly in the base point
+
+Three statements make the convergence of one index uniform in the
+external argument.  `non_inj_abs_le` bounds the tuples with a repeated
+place by the same sums with the test function replaced by its bound,
+which no longer depends on the base point -- the bound on a test
+function being `test_bound`, and the arguments staying non-negative
+because the logarithms and the base point are.
+`rest_dominating_tendsto` is the limit of those bounding sums: zero, by
+`non_injective_group_tendsto` with the constant function one.
+`size_nested_uniform` is the nested part at one support size: finitely
+many compositions, each converging uniformly on a window by
+`nested_prime_limit`, so their weighted sum converges uniformly as
+well.  Together they give the convergence of one index of (21.5),
+uniformly in the base point, which is what the product of the two
+indices needs.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

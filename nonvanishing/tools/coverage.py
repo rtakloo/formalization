@@ -817,3 +817,6 @@ check(rankprofile + "nestedPrime_shift", [])
 check(rankprofile + "nestedInt_shift", [])
 check(rankprofile + "tuple_nested", [
     rankprofile + "pure_tuple_grouped", rankprofile + "nestedPrime_shift"])
+check(rankprofile + "non_inj_abs_le", [])
+check(rankprofile + "rest_dominating_tendsto", [])
+check(rankprofile + "size_nested_uniform", [])

@@ -3761,6 +3761,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_shift
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_shift
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_nested
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_inj_abs_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
