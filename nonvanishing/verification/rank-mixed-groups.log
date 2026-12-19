@@ -1,0 +1,40 @@
+pure_prod_sign : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (n : B.Place → ℕ) (S : Finset B.Place),
+  ∏ j ∈ S, -((-coordLog B.J ↑j) ^ n j / (B.p j - 1)) =
+    (-1) ^ (∑ j ∈ S, n j + S.card) * ((∏ j ∈ S, 1 / (B.p j - 1)) * ∏ j ∈ S, coordLog B.J ↑j ^ n j)
+supports_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place),
+  (∀ j ∈ jointSupport B c e, QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0) →
+    Disjoint (support B c) (support B e)
+pure_prod_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place),
+  (∀ j ∈ jointSupport B c e, QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0) →
+    ∏ j ∈ jointSupport B c e,
+        -((-coordLog B.J ↑j) ^ (QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j) / (B.p j - 1)) =
+      (∏ j ∈ support B c, -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi c j / (B.p j - 1))) *
+        ∏ j ∈ support B e, -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi e j / (B.p j - 1))
+split_subsets_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S₁ S₂ : Finset B.Place),
+  Disjoint S₁ S₂ →
+    ∀ (F : Finset B.Place → ℝ), ∑ T ∈ (S₁ ∪ S₂).powerset, F T = ∑ T₁ ∈ S₁.powerset, ∑ T₂ ∈ S₂.powerset, F (T₁ ∪ T₂)
+sdiff_union_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {S₁ S₂ T₁ T₂ : Finset B.Place},
+  Disjoint S₁ S₂ → T₁ ⊆ S₁ → T₂ ⊆ S₂ → (S₁ ∪ S₂) \ (T₁ ∪ T₂) = S₁ \ T₁ ∪ S₂ \ T₂
+pair_main_factored : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place),
+  (∀ j ∈ jointSupport B c e, QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0) →
+    ∀ (F : Finset B.Place → Finset B.Place → ℝ),
+      (∏ j ∈ jointSupport B c e,
+            -((-coordLog B.J ↑j) ^ (QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j) /
+                (B.p j - 1))) *
+          ∑ T ∈ (jointSupport B c e).powerset, F T (jointSupport B c e \ T) =
+        ((∏ j ∈ support B c, -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi c j / (B.p j - 1))) *
+            ∏ j ∈ support B e, -((-coordLog B.J ↑j) ^ QuadraticTwists.Leibniz.multi e j / (B.p j - 1))) *
+          ∑ T₁ ∈ (support B c).powerset,
+            ∑ T₂ ∈ (support B e).powerset, F (T₁ ∪ T₂) (support B c \ T₁ ∪ support B e \ T₂)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_subsets_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_factored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

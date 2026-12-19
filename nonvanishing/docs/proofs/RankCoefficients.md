@@ -311,6 +311,22 @@ of the index sets is `main_pairs_reindex`: the main configurations are
 exactly the ways of splitting the joint support between the two indices,
 a sum over subsets `T` of `S` with the second index carrying `S \ T`.
 
+### The four groups of places
+
+With the supports disjoint, both halves of the main term factor over the
+two tuples.  `pure_prod_split` splits the pure product: each place
+carries the multiplicity of the tuple that touches it.
+`split_subsets_disjoint` splits the sum over the ways of dividing the
+joint support between the two indices into independent choices inside
+each support, and `sdiff_union_split` says the complement splits too.
+`pair_main_factored` combines them: the main term for one pair of tuples
+is a sum over four groups of places -- the `s`-derivatives and the
+`t`-derivatives of each index -- with the product of the pure factors of
+the two tuples in front.  `pure_prod_sign` puts each pure product in the
+form the grouping needs: a sign `(-1)^(n + |S|)`, the inverse factors of
+the places, and the powers of their logarithms; the sign is the source
+of the cancellation, exactly as at (21.4).
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

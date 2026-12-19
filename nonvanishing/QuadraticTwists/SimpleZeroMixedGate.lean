@@ -883,4 +883,188 @@ theorem main_pairs_reindex (S : Finset B.Place) (F : Finset B.Place → Finset B
   · intro q hq
     rw [hkey q hq]
 
+/-- The pure product in the form the grouping needs: a sign, the inverse
+factors of the places, and the powers of their logarithms. -/
+theorem pure_prod_sign (n : B.Place → ℕ) (S : Finset B.Place) :
+    (∏ j ∈ S, -((-coordLog B.J j.val)^(n j)/(B.p j - 1)))
+      = (-1:ℝ)^((∑ j ∈ S, n j) + S.card) *
+        ((∏ j ∈ S, 1/(B.p j - 1)) * ∏ j ∈ S, coordLog B.J j.val^(n j)) := by
+  have hfac : ∀ j : B.Place, -((-coordLog B.J j.val)^(n j)/(B.p j - 1))
+      = (-1:ℝ)^(n j + 1) * (coordLog B.J j.val^(n j) * (1/(B.p j - 1))) := by
+    intro j
+    rw [neg_pow, pow_succ]
+    ring
+  have hcard : (∑ j ∈ S, (n j + 1)) = (∑ j ∈ S, n j) + S.card := by
+    rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_one]
+  simp only [hfac]
+  rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finset.prod_mul_distrib, hcard]
+  ring
+
+/-- In the main configuration the two tuples have disjoint supports. -/
+theorem supports_disjoint {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place)
+    (hpure : ∀ j ∈ jointSupport B c e, multi c j = 0 ∨ multi e j = 0) :
+    Disjoint (support B c) (support B e) := by
+  rw [Finset.disjoint_left]
+  intro j hj1 hj2
+  have h1 : multi c j ≠ 0 := by
+    have := (mem_support B c j).mp hj1
+    rwa [mult_eq_multi] at this
+  have h2 : multi e j ≠ 0 := by
+    have := (mem_support B e j).mp hj2
+    rwa [mult_eq_multi] at this
+  rcases hpure j (Finset.mem_union_left _ hj1) with h | h
+  · exact h1 h
+  · exact h2 h
+
+/-- With disjoint supports the pure product factors over the two tuples,
+each place carrying the multiplicity of the tuple that touches it. -/
+theorem pure_prod_split {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place)
+    (hpure : ∀ j ∈ jointSupport B c e, multi c j = 0 ∨ multi e j = 0) :
+    (∏ j ∈ jointSupport B c e,
+        -((-coordLog B.J j.val)^(multi c j + multi e j)/(B.p j - 1)))
+      = (∏ j ∈ support B c, -((-coordLog B.J j.val)^(multi c j)/(B.p j - 1))) *
+        ∏ j ∈ support B e, -((-coordLog B.J j.val)^(multi e j)/(B.p j - 1)) := by
+  rw [jointSupport, Finset.prod_union (supports_disjoint B c e hpure)]
+  refine congrArg₂ (· * ·) (Finset.prod_congr rfl fun j hj => ?_)
+    (Finset.prod_congr rfl fun j hj => ?_)
+  · have h2 : multi e j = 0 := by
+      by_contra hc
+      exact (mem_support B c j).mp hj (by
+        rw [mult_eq_multi]
+        rcases hpure j (Finset.mem_union_left _ hj) with h | h
+        · exact h
+        · exact absurd h hc)
+    rw [h2, add_zero]
+  · have h1 : multi c j = 0 := by
+      by_contra hc
+      rcases hpure j (Finset.mem_union_right _ hj) with h | h
+      · exact hc h
+      · exact absurd h (by
+          have := (mem_support B e j).mp hj
+          rwa [mult_eq_multi] at this)
+    rw [h1, zero_add]
+
+/-- Splitting the joint support between the two indices, when the two
+tuples have disjoint supports, is splitting each support separately. -/
+theorem split_subsets_disjoint (S₁ S₂ : Finset B.Place) (hd : Disjoint S₁ S₂)
+    (F : Finset B.Place → ℝ) :
+    (∑ T ∈ (S₁ ∪ S₂).powerset, F T)
+      = ∑ T₁ ∈ S₁.powerset, ∑ T₂ ∈ S₂.powerset, F (T₁ ∪ T₂) := by
+  classical
+  rw [← Finset.sum_product' S₁.powerset S₂.powerset (fun T₁ T₂ => F (T₁ ∪ T₂))]
+  refine Finset.sum_nbij' (fun T => (T ∩ S₁, T ∩ S₂)) (fun q => q.1 ∪ q.2) ?_ ?_ ?_ ?_ ?_
+  · intro T _
+    exact Finset.mem_product.mpr ⟨Finset.mem_powerset.mpr Finset.inter_subset_right,
+      Finset.mem_powerset.mpr Finset.inter_subset_right⟩
+  · intro q hq
+    obtain ⟨h1, h2⟩ := Finset.mem_product.mp hq
+    refine Finset.mem_powerset.mpr (Finset.union_subset ?_ ?_)
+    · exact (Finset.mem_powerset.mp h1).trans Finset.subset_union_left
+    · exact (Finset.mem_powerset.mp h2).trans Finset.subset_union_right
+  · intro T hT
+    have hTS : T ⊆ S₁ ∪ S₂ := Finset.mem_powerset.mp hT
+    dsimp only
+    ext j
+    constructor
+    · intro hj
+      rcases Finset.mem_union.mp hj with h | h
+      · exact (Finset.mem_inter.mp h).1
+      · exact (Finset.mem_inter.mp h).1
+    · intro hj
+      rcases Finset.mem_union.mp (hTS hj) with h | h
+      · exact Finset.mem_union_left _ (Finset.mem_inter.mpr ⟨hj, h⟩)
+      · exact Finset.mem_union_right _ (Finset.mem_inter.mpr ⟨hj, h⟩)
+  · intro q hq
+    obtain ⟨h1, h2⟩ := Finset.mem_product.mp hq
+    have hq1 : q.1 ⊆ S₁ := Finset.mem_powerset.mp h1
+    have hq2 : q.2 ⊆ S₂ := Finset.mem_powerset.mp h2
+    dsimp only
+    refine Prod.ext_iff.mpr ⟨?_, ?_⟩
+    · ext j
+      constructor
+      · intro hj
+        obtain ⟨hju, hj1⟩ := Finset.mem_inter.mp hj
+        rcases Finset.mem_union.mp hju with h | h
+        · exact h
+        · exact absurd hj1 (Finset.disjoint_right.mp hd (hq2 h))
+      · intro hj
+        exact Finset.mem_inter.mpr ⟨Finset.mem_union_left _ hj, hq1 hj⟩
+    · ext j
+      constructor
+      · intro hj
+        obtain ⟨hju, hj2⟩ := Finset.mem_inter.mp hj
+        rcases Finset.mem_union.mp hju with h | h
+        · exact absurd hj2 (Finset.disjoint_left.mp hd (hq1 h))
+        · exact h
+      · intro hj
+        exact Finset.mem_inter.mpr ⟨Finset.mem_union_right _ hj, hq2 hj⟩
+  · intro T hT
+    have hTS : T ⊆ S₁ ∪ S₂ := Finset.mem_powerset.mp hT
+    have hun : T ∩ S₁ ∪ T ∩ S₂ = T := by
+      ext j
+      constructor
+      · intro hj
+        rcases Finset.mem_union.mp hj with h | h
+        · exact (Finset.mem_inter.mp h).1
+        · exact (Finset.mem_inter.mp h).1
+      · intro hj
+        rcases Finset.mem_union.mp (hTS hj) with h | h
+        · exact Finset.mem_union_left _ (Finset.mem_inter.mpr ⟨hj, h⟩)
+        · exact Finset.mem_union_right _ (Finset.mem_inter.mpr ⟨hj, h⟩)
+    dsimp only
+    rw [hun]
+
+/-- The complement of a split of a disjoint union splits as well. -/
+theorem sdiff_union_split {S₁ S₂ T₁ T₂ : Finset B.Place} (hd : Disjoint S₁ S₂)
+    (h1 : T₁ ⊆ S₁) (h2 : T₂ ⊆ S₂) :
+    (S₁ ∪ S₂) \ (T₁ ∪ T₂) = (S₁ \ T₁) ∪ (S₂ \ T₂) := by
+  classical
+  ext j
+  constructor
+  · intro hj
+    obtain ⟨hju, hjt⟩ := Finset.mem_sdiff.mp hj
+    rcases Finset.mem_union.mp hju with h | h
+    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr
+        ⟨h, fun hc => hjt (Finset.mem_union_left _ hc)⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr
+        ⟨h, fun hc => hjt (Finset.mem_union_right _ hc)⟩)
+  · intro hj
+    rcases Finset.mem_union.mp hj with h | h
+    · obtain ⟨hjS, hjT⟩ := Finset.mem_sdiff.mp h
+      refine Finset.mem_sdiff.mpr ⟨Finset.mem_union_left _ hjS, ?_⟩
+      intro hc
+      rcases Finset.mem_union.mp hc with h' | h'
+      · exact hjT h'
+      · exact Finset.disjoint_left.mp hd hjS (h2 h')
+    · obtain ⟨hjS, hjT⟩ := Finset.mem_sdiff.mp h
+      refine Finset.mem_sdiff.mpr ⟨Finset.mem_union_right _ hjS, ?_⟩
+      intro hc
+      rcases Finset.mem_union.mp hc with h' | h'
+      · exact Finset.disjoint_right.mp hd hjS (h1 h')
+      · exact hjT h'
+
+/-- The main configuration of (21.5) for one pair of tuples: with
+disjoint supports both the product and the splitting of the joint
+support factor over the two tuples, which gives the four groups of
+places -- the `s`-derivatives and the `t`-derivatives of each index. -/
+theorem pair_main_factored {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place)
+    (hpure : ∀ j ∈ jointSupport B c e, multi c j = 0 ∨ multi e j = 0)
+    (F : Finset B.Place → Finset B.Place → ℝ) :
+    (∏ j ∈ jointSupport B c e,
+        -((-coordLog B.J j.val)^(multi c j + multi e j)/(B.p j - 1))) *
+      (∑ T ∈ (jointSupport B c e).powerset, F T (jointSupport B c e \ T))
+      = ((∏ j ∈ support B c, -((-coordLog B.J j.val)^(multi c j)/(B.p j - 1))) *
+          ∏ j ∈ support B e, -((-coordLog B.J j.val)^(multi e j)/(B.p j - 1))) *
+        ∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+          F (T₁ ∪ T₂) ((support B c \ T₁) ∪ (support B e \ T₂)) := by
+  classical
+  have hd := supports_disjoint B c e hpure
+  rw [pure_prod_split B c e hpure]
+  refine congrArg₂ (· * ·) rfl ?_
+  rw [show jointSupport B c e = support B c ∪ support B e from rfl,
+    split_subsets_disjoint B (support B c) (support B e) hd
+      (fun T => F T ((support B c ∪ support B e) \ T))]
+  refine Finset.sum_congr rfl fun T₁ hT₁ => Finset.sum_congr rfl fun T₂ hT₂ => ?_
+  rw [sdiff_union_split B hd (Finset.mem_powerset.mp hT₁) (Finset.mem_powerset.mp hT₂)]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

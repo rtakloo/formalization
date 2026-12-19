@@ -3728,6 +3728,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_cross_zero
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_value
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_pairs_reindex
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_sign
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.supports_disjoint
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_subsets_disjoint
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sdiff_union_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_factored
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

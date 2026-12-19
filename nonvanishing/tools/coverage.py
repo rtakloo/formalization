@@ -787,3 +787,7 @@ check(rankprofile + "block_prod_main", [rankprofile + "blockVal_pure"])
 check(rankprofile + "pair_inner_split", [rankprofile + "block_prod_gate"])
 check(rankprofile + "pair_main_cross_zero", [rankprofile + "block_prod_cross"])
 check(rankprofile + "pair_main_value", [rankprofile + "block_prod_main"])
+check(rankprofile + "pure_prod_split", [rankprofile + "supports_disjoint"])
+check(rankprofile + "pair_main_factored", [
+    rankprofile + "pure_prod_split", rankprofile + "split_subsets_disjoint",
+    rankprofile + "sdiff_union_split"])

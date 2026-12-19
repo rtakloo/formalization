@@ -30002,6 +30002,63 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_pairs_reindex : ∀ (B
   (S : Finset B.Place) (F : Finset B.Place → Finset B.Place → ℝ),
   ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | (¬∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2}, F q.1 q.2 =
     ∑ T ∈ S.powerset, F T (S \ T)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_sign : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (n : B.Place → ℕ) (S : Finset B.Place),
+  ∏ j ∈ S, -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ n j / (B.p j - 1)) =
+    (-1) ^ (∑ j ∈ S, n j + S.card) *
+      ((∏ j ∈ S, 1 / (B.p j - 1)) * ∏ j ∈ S, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^ n j)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.supports_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place),
+  (∀ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e,
+      QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0) →
+    Disjoint (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c)
+      (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place),
+  (∀ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e,
+      QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0) →
+    ∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e,
+        -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+              (QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j) /
+            (B.p j - 1)) =
+      (∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c,
+          -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                QuadraticTwists.Leibniz.multi c j /
+              (B.p j - 1))) *
+        ∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e,
+          -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                QuadraticTwists.Leibniz.multi e j /
+              (B.p j - 1))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_subsets_disjoint : ∀
+  (B : QuadraticTwists.Arithmetic.Sieve.Box) (S₁ S₂ : Finset B.Place),
+  Disjoint S₁ S₂ →
+    ∀ (F : Finset B.Place → ℝ), ∑ T ∈ (S₁ ∪ S₂).powerset, F T = ∑ T₁ ∈ S₁.powerset, ∑ T₂ ∈ S₂.powerset, F (T₁ ∪ T₂)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sdiff_union_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {S₁ S₂ T₁ T₂ : Finset B.Place}, Disjoint S₁ S₂ → T₁ ⊆ S₁ → T₂ ⊆ S₂ → (S₁ ∪ S₂) \ (T₁ ∪ T₂) = S₁ \ T₁ ∪ S₂ \ T₂
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_factored : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {M N : ℕ} (c : Fin M → B.Place) (e : Fin N → B.Place),
+  (∀ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e,
+      QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0) →
+    ∀ (F : Finset B.Place → Finset B.Place → ℝ),
+      (∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e,
+            -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                  (QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j) /
+                (B.p j - 1))) *
+          ∑ T ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e).powerset,
+            F T (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport B c e \ T) =
+        ((∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c,
+              -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                    QuadraticTwists.Leibniz.multi c j /
+                  (B.p j - 1))) *
+            ∏ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e,
+              -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^
+                    QuadraticTwists.Leibniz.multi e j /
+                  (B.p j - 1))) *
+          ∑ T₁ ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c).powerset,
+            ∑ T₂ ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e).powerset,
+              F (T₁ ∪ T₂)
+                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c \ T₁ ∪
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e \ T₂)
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left : ∀ (a b : ℕ),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne (a + 1) b = 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right : ∀ (a b : ℕ),
