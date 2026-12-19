@@ -701,6 +701,20 @@ so what is left is the logarithm against the square of the inverse
 factor, and `place_sum_weight_tendsto` sends that to zero by
 `share_pow_tendsto`.
 
+### What the overlap configurations cost
+
+`pureProd_abs_multi` writes the weight of a tuple place by place, and
+`multi_support_sum` gives its total multiplicity, so `block_weight_le`
+identifies the block weight of `block_prod_overlap` with the weight of
+the concatenated tuple up to a bounded combinatorial factor.
+`overlap_config_le` then bounds a whole overlap sum: a configuration
+whose two subsets share a prime loses an inverse factor there, that
+factor is no larger than the sum of the inverse factors over the joint
+support, and a pair of subsets of the joint support has at most
+`4^(M+N)` configurations.  What is left of (21.5) is the sum of this
+bound over the pairs, which `place_sum_weight_tendsto` sends to zero, the
+same majorant serving for the correction of `mixed_exact`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

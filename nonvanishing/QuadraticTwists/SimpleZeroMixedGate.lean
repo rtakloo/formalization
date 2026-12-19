@@ -2907,6 +2907,170 @@ theorem place_sum_weight_le {w : ℝ} (hw : 0 ≤ w) (ha : 0 ≤ a) (nn : ℕ)
     _ = coordLog B.J j.val / (B.p j - 1) * (1/(B.p j - 1)) *
         placeWeightConst a w nn := by ring
 
+/-- The weight of a tuple, place by place. -/
+theorem pureProd_abs_multi {n : ℕ} (t : Fin n → B.Place) :
+    |pureProd B t|
+      = ∏ j ∈ support B t, coordLog B.J j.val ^ multi t j / (B.p j - 1) := by
+  classical
+  rw [pureProd_abs B t, ← prod_mult_pow B t (fun j => coordLog B.J j.val),
+    ← Finset.prod_mul_distrib]
+  exact Finset.prod_congr rfl fun j _ => by rw [mult_eq_multi B t j]; ring
+
+/-- The total multiplicity of a tuple over its own support. -/
+theorem multi_support_sum {n : ℕ} (t : Fin n → B.Place) :
+    (∑ j ∈ support B t, multi t j) = n := by
+  classical
+  refine Eq.trans ?_ (mult_sum B t)
+  exact Finset.sum_subset (Finset.subset_univ _) fun j _ hj => by
+    simpa [mem_support, mult_eq_multi] using hj
+
+/-- **The weight of a block of (21.5) against the weight of the
+concatenated tuple.**  The block weight of `block_prod_overlap` carries,
+at each prime, the logarithm to the joint multiplicity over the inverse
+factor -- which is the weight of the concatenation -- together with a
+bounded combinatorial factor. -/
+theorem block_weight_le {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place) :
+    (∏ j ∈ jointSupport B c e,
+        ((2*coordLog B.J j.val)^(multi c j + multi e j) +
+          3*coordLog B.J j.val^(multi c j + multi e j))/(B.p j - 1))
+      ≤ 8^(m+n) * |pureProd B (Fin.append c e)| := by
+  classical
+  have hsupp : jointSupport B c e = support B (Fin.append c e) :=
+    (support_append B c e).symm
+  have hk : ∀ j : B.Place, multi (Fin.append c e) j = multi c j + multi e j :=
+    multi_append B c e
+  have hfac : ∀ j ∈ support B (Fin.append c e),
+      ((2*coordLog B.J j.val)^(multi (Fin.append c e) j) +
+          3*coordLog B.J j.val^(multi (Fin.append c e) j))/(B.p j - 1)
+        = (2^(multi (Fin.append c e) j) + 3) *
+          (coordLog B.J j.val ^ (multi (Fin.append c e) j) / (B.p j - 1)) := by
+    intro j _
+    rw [mul_pow]
+    ring
+  have hrw : (∏ j ∈ jointSupport B c e,
+      ((2*coordLog B.J j.val)^(multi c j + multi e j) +
+        3*coordLog B.J j.val^(multi c j + multi e j))/(B.p j - 1))
+      = (∏ j ∈ support B (Fin.append c e),
+          ((2:ℝ)^(multi (Fin.append c e) j) + 3)) * |pureProd B (Fin.append c e)| := by
+    rw [pureProd_abs_multi B (Fin.append c e), ← Finset.prod_mul_distrib, hsupp]
+    refine Finset.prod_congr rfl fun j hj => ?_
+    rw [← hk j]
+    exact hfac j hj
+  rw [hrw]
+  refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
+  have hcard := support_card_le B (Fin.append c e)
+  have hsum := multi_support_sum B (Fin.append c e)
+  calc (∏ j ∈ support B (Fin.append c e),
+        ((2:ℝ)^(multi (Fin.append c e) j) + 3))
+      ≤ ∏ j ∈ support B (Fin.append c e),
+          (4 * (2:ℝ)^(multi (Fin.append c e) j)) := by
+        refine Finset.prod_le_prod (fun j _ => by positivity) fun j _ => ?_
+        have h1 : (1:ℝ) ≤ 2^(multi (Fin.append c e) j) :=
+          one_le_pow₀ (by norm_num)
+        linarith
+    _ = 4^(support B (Fin.append c e)).card * (2:ℝ)^(m+n) := by
+        rw [Finset.prod_mul_distrib, Finset.prod_const,
+          Finset.prod_pow_eq_pow_sum, hsum]
+    _ ≤ 4^(m+n) * (2:ℝ)^(m+n) := by
+        refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+        exact pow_le_pow_right₀ (by norm_num) hcard
+    _ = 8^(m+n) := by rw [← mul_pow]; norm_num
+
+/-- Every prime of the joint support carries a derivative. -/
+theorem jointSupport_mult {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place) :
+    ∀ j ∈ jointSupport B c e, ¬(multi c j = 0 ∧ multi e j = 0) := by
+  classical
+  intro j hj hcon
+  simp only [jointSupport] at hj
+  rcases Finset.mem_union.mp hj with h | h
+  · simp [mem_support, mult_eq_multi, hcon.1] at h
+  · simp [mem_support, mult_eq_multi, hcon.2] at h
+
+/-- **What the overlap configurations of (21.5) cost.**  A configuration
+whose two subsets share a prime loses an inverse factor at that prime
+(`block_prod_overlap`); the inverse factor is no larger than the sum of
+the inverse factors over the joint support, the block weight is the
+weight of the concatenated tuple up to a bounded factor
+(`block_weight_le`), and a pair of subsets of the joint support has at
+most `4^(m+n)` configurations. -/
+theorem overlap_config_le {C : ℝ} (hC : 0 ≤ C) {m n : ℕ}
+    (c : Fin m → B.Place) (e : Fin n → B.Place)
+    (F : Finset B.Place → Finset B.Place → ℝ) (hF : ∀ Tu Tv, |F Tu Tv| ≤ C) :
+    |∑ q ∈ ((jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset).filter
+        (fun q => ∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2),
+      (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+          (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2|
+      ≤ (4^(m+n) * 8^(m+n) * C) *
+        (|pureProd B (Fin.append c e)| * ∑ j ∈ jointSupport B c e, 1/(B.p j - 1)) := by
+  classical
+  set S : Finset B.Place := jointSupport B c e with hSdef
+  set Inv : ℝ := ∑ j ∈ S, 1/(B.p j - 1) with hInv
+  have hInv0 : 0 ≤ Inv := by
+    refine Finset.sum_nonneg fun j _ => ?_
+    have := place_sub_pos B j
+    positivity
+  have hS := jointSupport_mult B c e
+  have hwt := block_weight_le B c e
+  have hterm : ∀ q ∈ (S.powerset ×ˢ S.powerset).filter
+      (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2),
+      |(∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j)
+          (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2|
+        ≤ (8^(m+n) * |pureProd B (Fin.append c e)|) * Inv * C := by
+    intro q hq
+    obtain ⟨j₀, hj₀, hu, hv⟩ := (Finset.mem_filter.mp hq).2
+    rw [abs_mul]
+    have h1 := block_prod_overlap B (multi c) (multi e) S hS q.1 q.2 hj₀ hu hv
+    have h2 : 1/(B.p j₀ - 1) ≤ Inv := by
+      refine Finset.single_le_sum (f := fun j => 1/(B.p j - 1)) (fun j _ => ?_) hj₀
+      have := place_sub_pos B j
+      positivity
+    have hwt0 : (0:ℝ) ≤ ∏ j ∈ S, ((2*coordLog B.J j.val)^(multi c j + multi e j) +
+        3*coordLog B.J j.val^(multi c j + multi e j))/(B.p j - 1) := by
+      refine Finset.prod_nonneg fun j _ => ?_
+      have hp := place_sub_pos B j
+      have hl := coordLog_place_nonneg B j
+      positivity
+    have hblock : |∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j)
+        (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))|
+          ≤ (8^(m+n) * |pureProd B (Fin.append c e)|) * Inv := by
+      refine h1.trans ?_
+      have hstep : (∏ j ∈ S, ((2*coordLog B.J j.val)^(multi c j + multi e j) +
+          3*coordLog B.J j.val^(multi c j + multi e j))/(B.p j - 1)) * (1/(B.p j₀ - 1))
+          ≤ (∏ j ∈ S, ((2*coordLog B.J j.val)^(multi c j + multi e j) +
+            3*coordLog B.J j.val^(multi c j + multi e j))/(B.p j - 1)) * Inv :=
+        mul_le_mul_of_nonneg_left h2 hwt0
+      refine hstep.trans ?_
+      exact mul_le_mul_of_nonneg_right hwt hInv0
+    exact mul_le_mul hblock (hF q.1 q.2) (abs_nonneg _)
+      (mul_nonneg (mul_nonneg (by positivity) (abs_nonneg _)) hInv0)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  refine (Finset.sum_le_sum hterm).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  have hcard : (((S.powerset ×ˢ S.powerset).filter
+      (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2)).card : ℝ) ≤ 4^(m+n) := by
+    have hc1 : ((S.powerset ×ˢ S.powerset).filter
+        (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2)).card ≤ 4^(m+n) := by
+      have hsc : S.card ≤ m + n := by
+        have hSe : S = support B (Fin.append c e) := by
+          simp only [hSdef, jointSupport, support_append]
+        rw [hSe]
+        exact support_card_le B (Fin.append c e)
+      calc ((S.powerset ×ˢ S.powerset).filter
+            (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2)).card
+          ≤ (S.powerset ×ˢ S.powerset).card := Finset.card_filter_le _ _
+        _ = 2^S.card * 2^S.card := by rw [Finset.card_product, Finset.card_powerset]
+        _ = 4^S.card := by rw [← mul_pow]; norm_num
+        _ ≤ 4^(m+n) := Nat.pow_le_pow_right (by norm_num) hsc
+    exact_mod_cast hc1
+  have hK0 : (0:ℝ) ≤ (8^(m+n) * |pureProd B (Fin.append c e)|) * Inv * C :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (abs_nonneg _)) hInv0) hC
+  calc (((S.powerset ×ˢ S.powerset).filter
+        (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2)).card : ℝ) *
+          ((8^(m+n) * |pureProd B (Fin.append c e)|) * Inv * C)
+      ≤ 4^(m+n) * ((8^(m+n) * |pureProd B (Fin.append c e)|) * Inv * C) :=
+        mul_le_mul_of_nonneg_right hcard hK0
+    _ = (4^(m+n) * 8^(m+n) * C) * (|pureProd B (Fin.append c e)| * Inv) := by ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

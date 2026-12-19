@@ -889,3 +889,11 @@ check(rankprofile + "nonpure_config_tendsto", [rankprofile + "nonpure_config_le"
                                               rankprofile + "shift_eval_bound"])
 check(rankprofile + "place_sum_weight_le", [rankprofile + "place_weight_le"])
 check(rankprofile + "place_sum_weight_tendsto", [rankprofile + "place_sum_weight_le"])
+check(rankprofile + "pureProd_abs_multi", [rankprofile + "pureProd_abs"])
+check(rankprofile + "multi_support_sum", [])
+check(rankprofile + "block_weight_le", [rankprofile + "pureProd_abs_multi",
+                                       rankprofile + "multi_support_sum"])
+check(rankprofile + "jointSupport_mult", [])
+check(rankprofile + "overlap_config_le", [rankprofile + "block_prod_overlap",
+                                         rankprofile + "block_weight_le",
+                                         rankprofile + "jointSupport_mult"])

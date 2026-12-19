@@ -3807,6 +3807,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_sdiff_univ
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nonpure_config_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sum_weight_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_abs_multi
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_support_sum
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_weight_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport_mult
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.overlap_config_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

@@ -1,0 +1,28 @@
+pureProd_abs_multi : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place),
+  |pureProd B t| = ∏ j ∈ support B t, coordLog B.J ↑j ^ QuadraticTwists.Leibniz.multi t j / (B.p j - 1)
+multi_support_sum : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place),
+  ∑ j ∈ support B t, QuadraticTwists.Leibniz.multi t j = n
+block_weight_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+  ∏ j ∈ jointSupport B c e,
+      ((2 * coordLog B.J ↑j) ^ (QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j) +
+          3 * coordLog B.J ↑j ^ (QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j)) /
+        (B.p j - 1) ≤
+    8 ^ (m + n) * |pureProd B (Fin.append c e)|
+jointSupport_mult : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+  ∀ j ∈ jointSupport B c e, ¬(QuadraticTwists.Leibniz.multi c j = 0 ∧ QuadraticTwists.Leibniz.multi e j = 0)
+overlap_config_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {C : ℝ},
+  0 ≤ C →
+    ∀ {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place) (F : Finset B.Place → Finset B.Place → ℝ),
+      (∀ (Tu Tv : Finset B.Place), |F Tu Tv| ≤ C) →
+        |∑
+              q ∈
+                {q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset |
+                  ∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2},
+              (∏ j ∈ jointSupport B c e,
+                  blockVal (coordLog B.J ↑j) (B.p j) (QuadraticTwists.Leibniz.multi c j)
+                    (QuadraticTwists.Leibniz.multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                F q.1 q.2| ≤
+          4 ^ (m + n) * 8 ^ (m + n) * C * (|pureProd B (Fin.append c e)| * ∑ j ∈ jointSupport B c e, 1 / (B.p j - 1))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.overlap_config_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

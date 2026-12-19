@@ -3807,6 +3807,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_sdiff_univ
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nonpure_config_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.place_sum_weight_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_abs_multi
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_support_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_weight_le
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.jointSupport_mult
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.overlap_config_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
