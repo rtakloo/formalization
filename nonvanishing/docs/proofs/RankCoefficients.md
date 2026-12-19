@@ -557,6 +557,18 @@ and by continuity of the limit.  The product is what the common
 evaluation averages, one base point at a time, so this is the last step
 before the evaluation itself is passed to the limit.
 
+### The common evaluation passes to the integral
+
+`side_eval_limit` is the analytic end of one configuration of (21.5):
+the common evaluation of the product of the two indices converges to the
+window integral of the product of their limits.  The evaluation is moved
+to the limit by `Atoms.perturb`, which costs the mass of the common
+measure times the uniform error of `side_prod_uniform`; what remains is a
+fixed smooth function, the product of the two limit objects, and
+`Atoms.Regular.fixed` integrates it.  This is the same route as
+`nested_limit` in the single case, with the product of two indices in
+place of one inner average.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

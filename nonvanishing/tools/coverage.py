@@ -842,3 +842,4 @@ check(rankprofile + "tupleInt_test", [rankprofile + "tupleInt_smooth", rankprofi
 check(rankprofile + "side_uniform", [rankprofile + "tuple_abs_le", rankprofile + "tuple_uniform", rankprofile + "side_eq_tuple_base"])
 check(rankprofile + "side_bounded", [rankprofile + "side_uniform", rankprofile + "tupleInt_smooth"])
 check(rankprofile + "side_prod_uniform", [rankprofile + "side_bounded", rankprofile + "side_uniform"])
+check(rankprofile + "side_eval_limit", [rankprofile + "side_prod_uniform"])

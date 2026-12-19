@@ -2198,4 +2198,39 @@ theorem side_prod_uniform (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
     nlinarith [hε.le, hS0, abs_nonneg R0]
   linarith
 
+include E hp hd hm hw hq in
+/-- **The common evaluation of the two indices converges to the window
+integral of the product of their limits.**  The evaluation is moved to
+the limit by `Atoms.perturb`, using the uniform convergence of the
+product and the bounded mass of the common measure; the fixed product of
+the limits is then integrated by `Atoms.Regular.fixed`. -/
+theorem side_eval_limit (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (M₁ N₁ M₂ N₂ : ℕ) :
+    Tendsto (fun k => (commonAtoms (boxAt (J k) P a)).eval
+        (fun x => sideFun (boxAt (J k) P a) M₁ N₁ g x *
+          sideFun (boxAt (J k) P a) M₂ N₂ f x)) atTop
+      (𝓝 (∫ x in (0:ℝ)..a, tupleInt a M₁ (tupleInt a N₁ g) x *
+        tupleInt a M₂ (tupleInt a N₂ f) x)) := by
+  have hreg := common_regular J P a E hp hd hm hw hq
+  have hsm : ContDiff ℝ ∞ (fun x => tupleInt a M₁ (tupleInt a N₁ g) x *
+      tupleInt a M₂ (tupleInt a N₂ f) x) :=
+    (tupleInt_smooth a M₁ (tupleInt_smooth a N₁ hg.1)).mul
+      (tupleInt_smooth a M₂ (tupleInt_smooth a N₂ hf.1))
+  have hdiff : Tendsto (fun k => (commonAtoms (boxAt (J k) P a)).eval
+      (fun x => sideFun (boxAt (J k) P a) M₁ N₁ g x *
+        sideFun (boxAt (J k) P a) M₂ N₂ f x)
+      - (commonAtoms (boxAt (J k) P a)).eval
+        (fun x => tupleInt a M₁ (tupleInt a N₁ g) x *
+          tupleInt a M₂ (tupleInt a N₂ f) x)) atTop (𝓝 0) := by
+    refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+    have he0 : 0 < ε/(2*(a+1)) := by positivity
+    filter_upwards [side_prod_uniform J P E hd hm hw hq ha hg hf M₁ N₁ M₂ N₂ a _ he0,
+      hreg.mass ha] with k hk hmass
+    rw [Real.dist_eq, sub_zero]
+    refine lt_of_le_of_lt (Atoms.perturb (hreg.1 k) hmass he0.le hk) ?_
+    rw [mul_div_assoc', div_lt_iff₀ (by linarith)]
+    nlinarith
+  have hfix := hreg.fixed ha hsm
+  simpa using hdiff.add hfix
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
