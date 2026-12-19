@@ -584,6 +584,22 @@ two halves of one tuple from sharing a place, is what makes the inverse
 factors split evenly; the configurations it excludes carry two inverse
 factors at one prime, as elsewhere in (21.5).
 
+### The configurations gathered into the four groups
+
+`tuple_gate_split` says that a tuple separated along a set of its
+coordinates is the same thing as a pair of tuples, one on each part,
+with no place in common; the bijection is the obvious restriction, and
+its inverse glues two tuples by the membership test.
+`sum_filter_comm` swaps a sum with a sum gated by a condition on both
+indices.  With these, `config_sum_split` sums `config_split` over the
+two tuples and moves the sums over the divisions of the coordinates
+outside: each division of the coordinates of the `s`-tuple and of the
+`t`-tuple contributes the pure products of four tuples, two for each
+index, gated so that the two halves of one tuple keep their places
+apart.  The summand is already the summand of `side_prod_eval`, which is
+the evaluation of the product of the two indices; what separates them is
+exactly that gate.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

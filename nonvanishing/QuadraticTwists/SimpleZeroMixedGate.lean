@@ -1950,6 +1950,124 @@ theorem config_split {Mn Nn : ℕ} (c : Fin Mn → B.Place) (e : Fin Nn → B.Pl
     support_sdiff_image B K₁ c hsep₁, support_sdiff_image B K₂ e hsep₂]
   ring
 
+/-- A tuple separated along a set of coordinates is the same thing as a
+pair of tuples, one on each part, with no place in common. -/
+theorem tuple_gate_split {Mn : ℕ} (K : Finset (Fin Mn))
+    (F : (Fin K.card → B.Place) → (Fin (univ \ K).card → B.Place) → ℝ) :
+    (∑ c ∈ (univ : Finset (Fin Mn → B.Place)).filter
+        (fun c => ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r'),
+        F (fun r : Fin K.card => c (K.equivFin.symm r).val)
+          (fun r : Fin (univ \ K).card => c ((univ \ K).equivFin.symm r).val))
+      = ∑ p ∈ (univ : Finset ((Fin K.card → B.Place) ×
+            (Fin (univ \ K).card → B.Place))).filter
+          (fun p => ∀ r r', p.1 r ≠ p.2 r'), F p.1 p.2 := by
+  classical
+  refine Finset.sum_nbij'
+    (fun c => ((fun r : Fin K.card => c (K.equivFin.symm r).val),
+      (fun r : Fin (univ \ K).card => c ((univ \ K).equivFin.symm r).val)))
+    (fun p => fun r => if h : r ∈ K then p.1 (K.equivFin ⟨r, h⟩)
+      else p.2 ((univ \ K).equivFin ⟨r, Finset.mem_sdiff.mpr ⟨Finset.mem_univ r, h⟩⟩))
+    ?_ ?_ ?_ ?_ ?_
+  · intro c hc
+    have hsep := (Finset.mem_filter.mp hc).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun r r' => ?_⟩
+    refine hsep (K.equivFin.symm r).val (K.equivFin.symm r).property
+      ((univ \ K).equivFin.symm r').val ?_
+    have h := ((univ \ K).equivFin.symm r').property
+    exact (Finset.mem_sdiff.mp h).2
+  · intro p hp
+    have hgate := (Finset.mem_filter.mp hp).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun r hr r' hr' => ?_⟩
+    dsimp only
+    rw [dif_pos hr, dif_neg hr']
+    exact hgate _ _
+  · intro c _
+    funext r
+    dsimp only
+    by_cases h : r ∈ K
+    · rw [dif_pos h]
+      exact congrArg c (congrArg Subtype.val (K.equivFin.symm_apply_apply ⟨r, h⟩))
+    · rw [dif_neg h]
+      exact congrArg c (congrArg Subtype.val
+        ((univ \ K).equivFin.symm_apply_apply ⟨r, Finset.mem_sdiff.mpr ⟨Finset.mem_univ r, h⟩⟩))
+  · intro p _
+    refine Prod.ext (funext fun r => ?_) (funext fun r => ?_)
+    · have h : ((K.equivFin.symm r : {x // x ∈ K}) : Fin Mn) ∈ K :=
+        (K.equivFin.symm r).property
+      show (if h' : ((K.equivFin.symm r : {x // x ∈ K}) : Fin Mn) ∈ K then
+          p.1 (K.equivFin ⟨_, h'⟩) else _) = p.1 r
+      rw [dif_pos h]
+      refine congrArg p.1 ?_
+      have : (⟨((K.equivFin.symm r : {x // x ∈ K}) : Fin Mn), h⟩ : {x // x ∈ K})
+          = K.equivFin.symm r := Subtype.ext rfl
+      rw [this, Equiv.apply_symm_apply]
+    · have h : (((univ \ K).equivFin.symm r : {x // x ∈ univ \ K}) : Fin Mn) ∈ univ \ K :=
+        ((univ \ K).equivFin.symm r).property
+      have h' : (((univ \ K).equivFin.symm r : {x // x ∈ univ \ K}) : Fin Mn) ∉ K :=
+        (Finset.mem_sdiff.mp h).2
+      show (if h'' : (((univ \ K).equivFin.symm r : {x // x ∈ univ \ K}) : Fin Mn) ∈ K then
+          _ else p.2 ((univ \ K).equivFin ⟨_, _⟩)) = p.2 r
+      rw [dif_neg h']
+      refine congrArg p.2 ?_
+      have : (⟨(((univ \ K).equivFin.symm r : {x // x ∈ univ \ K}) : Fin Mn),
+          Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, h'⟩⟩ : {x // x ∈ univ \ K})
+          = (univ \ K).equivFin.symm r := Subtype.ext rfl
+      rw [this, Equiv.apply_symm_apply]
+  · intro c _
+    rfl
+
+/-- Swapping a sum with a sum gated by a condition on both indices. -/
+theorem sum_filter_comm {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+    (p : α → β → Prop) [∀ x y, Decidable (p x y)] (f : α → β → ℝ) :
+    (∑ x : α, ∑ y ∈ (univ : Finset β).filter (fun y => p x y), f x y)
+      = ∑ y : β, ∑ x ∈ (univ : Finset α).filter (fun x => p x y), f x y := by
+  classical
+  simp only [Finset.sum_filter]
+  exact Finset.sum_comm
+
+/-- **The surviving configurations of (21.5), gathered into the four
+groups.**  Summing `config_split` over the two tuples and moving the
+sums over the divisions of the coordinates outside, each division
+contributes the pure products of four tuples, two for each index, gated
+so that the two halves of one tuple keep their places apart. -/
+theorem config_sum_split {Mn Nn : ℕ} (Φ : ℝ → ℝ → ℝ) :
+    (∑ c : Fin Mn → B.Place, ∑ e : Fin Nn → B.Place,
+        pureProd B c * pureProd B e *
+          (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+            Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+              ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)))
+      = ∑ K₁ : Finset (Fin Mn), ∑ K₂ : Finset (Fin Nn),
+          ∑ p₁ ∈ (univ : Finset ((Fin K₁.card → B.Place) ×
+              (Fin (univ \ K₁).card → B.Place))).filter
+                (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+            ∑ p₂ ∈ (univ : Finset ((Fin K₂.card → B.Place) ×
+                (Fin (univ \ K₂).card → B.Place))).filter
+                  (fun p => ∀ r r', p.1 r ≠ p.2 r'),
+              (pureProd B p₁.1 * pureProd B p₂.1) * (pureProd B p₁.2 * pureProd B p₂.2) *
+                Φ (shiftOf B p₁.1 + shiftOf B p₂.1)
+                  (shiftOf B p₁.2 + shiftOf B p₂.2) := by
+  classical
+  refine Eq.trans (Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun e _ =>
+    config_split B c e Φ) ?_
+  refine Eq.trans (Finset.sum_congr rfl fun c _ => Finset.sum_comm) ?_
+  refine Eq.trans (sum_filter_comm _ _) ?_
+  refine Eq.trans (Finset.sum_congr rfl fun K₁ _ => Finset.sum_congr rfl fun c _ =>
+    sum_filter_comm _ _) ?_
+  refine Eq.trans (Finset.sum_congr rfl fun K₁ _ => Finset.sum_comm) ?_
+  refine Finset.sum_congr rfl fun K₁ _ => Finset.sum_congr rfl fun K₂ _ => ?_
+  refine Eq.trans (tuple_gate_split B K₁ (fun c₁ c₂ =>
+    ∑ e ∈ (univ : Finset (Fin Nn → B.Place)).filter
+        (fun e => ∀ r ∈ K₂, ∀ r' ∉ K₂, e r ≠ e r'),
+      (fun e₁ e₂ => (pureProd B c₁ * pureProd B e₁) * (pureProd B c₂ * pureProd B e₂) *
+                Φ (shiftOf B c₁ + shiftOf B e₁) (shiftOf B c₂ + shiftOf B e₂))
+        (fun r : Fin K₂.card => e (K₂.equivFin.symm r).val)
+        (fun r : Fin (univ \ K₂).card => e ((univ \ K₂).equivFin.symm r).val))) ?_
+  exact Finset.sum_congr rfl fun p₁ _ =>
+    tuple_gate_split B K₂ (fun e₁ e₂ =>
+      (fun c₁ c₂ => (pureProd B c₁ * pureProd B e₁) * (pureProd B c₂ * pureProd B e₂) *
+                Φ (shiftOf B c₁ + shiftOf B e₁) (shiftOf B c₂ + shiftOf B e₂)) p₁.1 p₁.2)
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

@@ -30399,6 +30399,43 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_split : ∀ (B : Qua
                 c ↑((Finset.univ \ K₁).equivFin.symm r)) +
               QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B fun r =>
                 e ↑((Finset.univ \ K₂).equivFin.symm r))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_gate_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {Mn : ℕ} (K : Finset (Fin Mn)) (F : (Fin K.card → B.Place) → (Fin (Finset.univ \ K).card → B.Place) → ℝ),
+  (∑ c ∈ {c | ∀ r ∈ K, ∀ r' ∉ K, c r ≠ c r'},
+      F (fun r => c ↑(K.equivFin.symm r)) fun r => c ↑((Finset.univ \ K).equivFin.symm r)) =
+    ∑ p ∈ {p | ∀ (r : Fin K.card) (r' : Fin (Finset.univ \ K).card), p.1 r ≠ p.2 r'}, F p.1 p.2
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_filter_comm : ∀ {α β : Type} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : DecidableEq α] [inst_3 : DecidableEq β] (p : α → β → Prop)
+  [inst_4 : (x : α) → (y : β) → Decidable (p x y)] (f : α → β → ℝ),
+  ∑ x, ∑ y ∈ {y | p x y}, f x y = ∑ y, ∑ x ∈ {x | p x y}, f x y
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_sum_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {Mn Nn : ℕ} (Φ : ℝ → ℝ → ℝ),
+  ∑ c,
+      ∑ e,
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B c *
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B e *
+          ∑ T₁ ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c).powerset,
+            ∑ T₂ ∈ (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e).powerset,
+              Φ
+                (∑ j ∈ T₁, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
+                  ∑ j ∈ T₂, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j)
+                (∑ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B c \ T₁,
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
+                  ∑ j ∈ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support B e \ T₂,
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) =
+    ∑ K₁,
+      ∑ K₂,
+        ∑ p₁ ∈ {p | ∀ (r : Fin K₁.card) (r' : Fin (Finset.univ \ K₁).card), p.1 r ≠ p.2 r'},
+          ∑ p₂ ∈ {p | ∀ (r : Fin K₂.card) (r' : Fin (Finset.univ \ K₂).card), p.1 r ≠ p.2 r'},
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B p₁.1 *
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B p₂.1 *
+                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B p₁.2 *
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd B p₂.2) *
+              Φ
+                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B p₁.1 +
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B p₂.1)
+                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B p₁.2 +
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B p₂.2)
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

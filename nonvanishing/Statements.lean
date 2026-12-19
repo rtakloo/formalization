@@ -3779,6 +3779,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf_restrict
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_sdiff_image
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_gate_split
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_filter_comm
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_sum_split
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
