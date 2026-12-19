@@ -185,5 +185,63 @@ estimates the cutoff discrepancy of a prime insertion, the Lean proof
 eliminates it identically: where `cut` changes, the shifted argument
 exceeds a and `Rank.Test` makes the test vanish.
 
-**What remains.** (21.5): `MixedCoefficients` and `MixedTrace`. Sections
-22-30 are outside the scope of this formalization.
+**The mixed coefficients (21.5): the exact expansion.** The second
+obligation is a Taylor coefficient in *two* shifts of the pair generating
+function F_{g,G}, and the route taken is not the one of (21.4). Each
+local block of the pair form depends on the two shifts only through
+b_p = e^{-s l_p} and d_p = e^{-t l_p}, so every partial derivative of a
+block is again an explicit combination of exponentials.
+
+`SimpleZeroLeibniz.lean` proves the combinatorial half.
+`iteratedDeriv_sum_prod` differentiates a finite linear combination of
+products over the places any number of times, expanding the result over
+tuples of places: the tuple records which place each derivative hits, and
+`multi` counts the hits. The induction step is the finite product rule
+`hasDerivAt_prod` followed by the head-tail reindexing `sum_tuple_succ`
+of the tuples, with `multi_cons` matching the multiplicities.
+`iteratedDeriv_sum_prod₂` applies this twice, once in each shift, and
+gives a pair of tuples: one for each shift. Both are stated for an
+arbitrary finite index type and an arbitrary derivative family, so no
+smoothness side conditions enter.
+
+`SimpleZeroMixedTuples.lean` supplies the analytic half. `dOne`, `dS`,
+`dT` and `dST` are the partial derivatives of the four kinds of term that
+occur in a block, and `blockD` assembles them into the (a,b)-th partial
+derivative of the local block at the four index patterns of
+`after`. `blockD_derivS` and `blockD_derivT` verify the two derivative
+recursions, and `blockD_zero` identifies the order (0,0) member with
+`after` itself. `mixed_generating_blocks` then rewrites `pair_tensor` as
+a sum over pairs of squarefree indices of a product of local blocks, and
+`pair_power_tuples` concludes:
+
+  pairFunctional B w v (power M N) = (−1)^{M+N} Σ_{(u,v)} profiles ·
+      Σ_{c,e} ∏_p blockVal(multi c p, multi e p)(u_p, v_p),
+
+an exact identity at every order, for every profile and every box. This
+is the mixed analogue of `moment_exact`, reached through the generating
+function rather than through a second combinatorial expansion of the
+divisor sums.
+
+**The mixed block table.** `blockVal` is the block at zero shifts.
+`blockVal_none` and `blockVal_none_zero`: a place in neither index
+contributes only when no derivative hits it. `blockVal_left_zero` and
+`blockVal_right_zero`: with no derivative the off-diagonal blocks
+*vanish*, which is the structural difference with (21.4), where the entry
+at exponent one has the constant term 1/(p−1). `blockVal_both_zero`: with
+no derivative the diagonal block is the squarefree mass 1/(p−1), so the
+places carrying no derivative form the common squarefree index exactly as
+in the manuscript. `blockVal_left_pure` and `blockVal_right_pure`: a
+place of one index hit in one shift only contributes −(−l_p)^{a+b}/(p−1);
+`blockVal_left_mixed` and `blockVal_right_mixed`: hit in both shifts it
+contributes zero. `blockVal_both_mixed`, `blockVal_both_left` and
+`blockVal_both_right` give the diagonal corrections, all of them with the
+smaller factor 1/(p−1)^2, which is the manuscript's O(l_p/p^2).
+
+**What remains for (21.5).** The assembly: the gate separating the common
+squarefree index from the places carrying derivatives, the two-sided
+nested prime sums with their cancellation -- the mixed kernel
+(2 − e^{−su} − e^{−tu})/u exponentiates to (1+sJ)(1+tJ) on each index
+separately, so each side carries its own copy of the (21.4)
+cancellation -- and the corrections, which are the terms with a diagonal
+block of positive order. Then `MixedTrace`. Sections 22-30 are outside
+the scope of this formalization.

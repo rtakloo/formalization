@@ -747,3 +747,12 @@ check(rankprofile + "first_coefficients_limit", [
     rankprofile + "moment_limit", rankprofile + "source_value"])
 check(rankprofile + "first_coefficients_hold", [
     rankprofile + "first_coefficients_limit"])
+leibniz = "Leibniz."
+check(leibniz + "iteratedDeriv_sum_prod", [
+    leibniz + "hasDerivAt_prod", leibniz + "sum_tuple_succ", leibniz + "multi_cons"])
+check(leibniz + "iteratedDeriv_sum_prod₂", [leibniz + "iteratedDeriv_sum_prod"])
+check(rankprofile + "mixed_generating_blocks", [
+    rankprofile + "pair_tensor", rankprofile + "blockD_zero"])
+check(rankprofile + "pair_power_tuples", [
+    rankprofile + "mixed_coeff", rankprofile + "mixed_generating_blocks",
+    leibniz + "iteratedDeriv_sum_prod₂"])

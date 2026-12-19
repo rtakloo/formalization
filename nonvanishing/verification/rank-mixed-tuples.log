@@ -1,0 +1,18 @@
+@iteratedDeriv_sum_prod₂ : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {κ : Type} [inst_2 : Fintype κ]
+  (c : κ → ℝ) (A : κ → ℕ → ℕ → ι → ℝ → ℝ → ℝ),
+  (∀ (k : κ) (a b : ℕ) (j : ι) (y x : ℝ), HasDerivAt (fun z => A k a b j z y) (A k (a + 1) b j x y) x) →
+    (∀ (k : κ) (a b : ℕ) (j : ι) (x y : ℝ), HasDerivAt (A k a b j x) (A k a (b + 1) j x y) y) →
+      ∀ (M N : ℕ) (x y : ℝ),
+        iteratedDeriv M (fun z => iteratedDeriv N (fun u => ∑ k, c k * ∏ j, A k 0 0 j z u) y) x =
+          ∑ k, c k * ∑ t, ∑ r, ∏ j, A k (multi t j) (multi r j) j x y
+pair_power_tuples : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (w v : ℝ → ℝ) (M N : ℕ),
+  (pairFunctional B w v) (QuadraticTwists.DiffTrace.power M N) =
+    (-1) ^ (M + N) *
+      ∑ k,
+        QuadraticTwists.Typical.profileOf B w k.1 * QuadraticTwists.Typical.profileOf B v k.2 /
+            (QuadraticTwists.Arithmetic.Sieve.factor B.J B.P * T B.J) *
+          ∑ c, ∑ e, ∏ j, blockD (coordLog B.J ↑j) (B.p j) (multi c j) (multi e j) (k.1 j) (k.2 j) 0 0
+'QuadraticTwists.Leibniz.iteratedDeriv_sum_prod₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_tuples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -451,9 +451,11 @@ import QuadraticTwists.SimpleZeroExpansion
 import QuadraticTwists.SimpleZeroFirst
 import QuadraticTwists.SimpleZeroGenerating
 import QuadraticTwists.SimpleZeroInsertion
+import QuadraticTwists.SimpleZeroLeibniz
 import QuadraticTwists.SimpleZeroLength
 import QuadraticTwists.SimpleZeroLinear
 import QuadraticTwists.SimpleZeroMixed
+import QuadraticTwists.SimpleZeroMixedTuples
 import QuadraticTwists.SimpleZeroModes
 import QuadraticTwists.SimpleZeroPair
 import QuadraticTwists.SimpleZeroPrimeSum
