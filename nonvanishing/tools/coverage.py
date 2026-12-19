@@ -756,3 +756,12 @@ check(rankprofile + "mixed_generating_blocks", [
 check(rankprofile + "pair_power_tuples", [
     rankprofile + "mixed_coeff", rankprofile + "mixed_generating_blocks",
     leibniz + "iteratedDeriv_sum_prod₂"])
+check(rankprofile + "pair_decompose", [
+    rankprofile + "block_split", rankprofile + "block_off",
+    rankprofile + "gated_divisor", rankprofile + "split_flip"])
+check(rankprofile + "pair_profiles", [
+    rankprofile + "profile_flipSet", rankprofile + "cut_flipSet_profile",
+    rankprofile + "cut_idem"])
+check(rankprofile + "mixed_exact", [
+    rankprofile + "pair_power_tuples", rankprofile + "pair_decompose",
+    rankprofile + "pair_profiles", rankprofile + "inner_div_pair"])

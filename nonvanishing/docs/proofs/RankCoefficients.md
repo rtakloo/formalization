@@ -237,11 +237,41 @@ contributes zero. `blockVal_both_mixed`, `blockVal_both_left` and
 `blockVal_both_right` give the diagonal corrections, all of them with the
 smaller factor 1/(p−1)^2, which is the manuscript's O(l_p/p^2).
 
-**What remains for (21.5).** The assembly: the gate separating the common
-squarefree index from the places carrying derivatives, the two-sided
-nested prime sums with their cancellation -- the mixed kernel
-(2 − e^{−su} − e^{−tu})/u exponentiates to (1+sJ)(1+tJ) on each index
+### The decomposition of (21.5)
+
+`mixed_exact` puts the exact coefficient of `pair_power_tuples` into the
+shape the limit needs.  Fix a pair of tuples `c : Fin M -> Place`,
+`e : Fin N -> Place` and let `S = jointSupport c e` be the places either
+tuple touches.  Away from `S` both local orders are zero, so the local
+block is exactly the squarefree weight of the common index
+(`block_off`); inside `S` the block vanishes unless both indices are
+split there (`block_gate`).  The sum over the two divisors therefore
+splits -- `split_divisor`, `gated_divisor` and `split_flip` -- into a
+subset `Tu` of `S` carried by the first index, a subset `Tv` of `S`
+carried by the second, and a common squarefree index `D` avoiding `S`
+(`pair_decompose`).  Writing `sigma_T` for the sum of `l_p` over `T`:
+
+    pairFunctional B (ext g) (ext f) (power M N)
+      = (-1)^(M+N) * sum over c, e, Tu subset S, Tv subset S of
+          (prod over j in S of blockVal ...) *
+            (eval_B (x |-> g (sigma_Tu + x) * f (sigma_Tv + x))
+              - corrPairSet B g f sigma_Tu sigma_Tv S)
+
+The two profiles are evaluated by `pair_profiles`: both cutoff
+discrepancies are removed exactly, as at one place, and the normalized
+index sum is the common evaluation of the product of the two shifted
+tests minus the correction (`inner_div_pair`).  Nothing is estimated
+here; the identity holds at every order and for every box.
+
+**What remains for (21.5).** Four steps.  The corrections `corrPairSet`
+vanish in the limit, as in the single case.  The pairs of tuples that
+repeat a place, or that put both indices on one place, are negligible,
+so the two sides separate.  Each side is then a one-variable nested
+prime sum, and `nested_prime_limit` applies inside the common evaluation
+because the evaluation is linear and the test is a product of two
+one-variable nested sums.  Finally the cancellation: the mixed kernel
+(2 - e^{-su} - e^{-tu})/u exponentiates to (1+sJ)(1+tJ) on each index
 separately, so each side carries its own copy of the (21.4)
-cancellation -- and the corrections, which are the terms with a diagonal
-block of positive order. Then `MixedTrace`. Sections 22-30 are outside
-the scope of this formalization.
+cancellation, and the result is identified with `coeffTest`.  Then
+`MixedTrace`.  Sections 22-30 are outside the scope of this
+formalization.

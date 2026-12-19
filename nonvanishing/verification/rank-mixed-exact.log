@@ -1,0 +1,71 @@
+pair_decompose : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∉ S, A j = 0 ∧ C j = 0) →
+    ∀ (W V : QuadraticTwists.Squarefree.Divisor B.Place → ℝ),
+      ∑ k, W k.1 * V k.2 * ∏ j, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (k.1 j) (k.2 j) =
+        ∑ Tu ∈ S.powerset,
+          ∑ Tv ∈ S.powerset,
+            ∑ D,
+              if ∀ j ∈ S, D j = false then
+                (∏ j ∈ S, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+                  (QuadraticTwists.Squarefree.weight B.p D * (W (flipSet B Tu D) * V (flipSet B Tv D)))
+              else 0
+pair_profiles : ∀ (I : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g f : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        QuadraticTwists.Rank.Test a f →
+          ∀ {S Tu Tv : Finset (boxAt I P a).Place},
+            Tu ⊆ S →
+              Tv ⊆ S →
+                ∀ {D : QuadraticTwists.Squarefree.Divisor (boxAt I P a).Place},
+                  (∀ j ∈ S, D j = false) →
+                    QuadraticTwists.Typical.profileOf (boxAt I P a) (extension a g) (flipSet (boxAt I P a) Tu D) *
+                        QuadraticTwists.Typical.profileOf (boxAt I P a) (extension a f) (flipSet (boxAt I P a) Tv D) =
+                      QuadraticTwists.Squarefree.cut (boxAt I P a).p (boxAt I P a).X D *
+                        (g
+                            (∑ j ∈ Tu, coordLog I ↑j +
+                              Real.log (QuadraticTwists.Squarefree.index (boxAt I P a).p D) / T I) *
+                          f
+                            (∑ j ∈ Tv, coordLog I ↑j +
+                              Real.log (QuadraticTwists.Squarefree.index (boxAt I P a).p D) / T I))
+inner_div_pair : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (g f : ℝ → ℝ) (u v : ℝ) (S : Finset B.Place),
+  (∑ c,
+        if ∀ j ∈ S, c j = false then
+          QuadraticTwists.Squarefree.weight B.p c *
+            (QuadraticTwists.Squarefree.cut B.p B.X c *
+              (g (u + Real.log (QuadraticTwists.Squarefree.index B.p c) / T B.J) *
+                f (v + Real.log (QuadraticTwists.Squarefree.index B.p c) / T B.J)))
+        else 0) /
+      (B.c * T B.J) =
+    ((commonAtoms B).eval fun x => g (u + x) * f (v + x)) - corrPairSet B g f u v S
+mixed_exact : ∀ (I : QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a : ℝ},
+  0 < a →
+    ∀ {g f : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        QuadraticTwists.Rank.Test a f →
+          ∀ (M N : ℕ),
+            (pairFunctional (boxAt I P a) (extension a g) (extension a f)) (QuadraticTwists.DiffTrace.power M N) =
+              (-1) ^ (M + N) *
+                ∑ c,
+                  ∑ e,
+                    ∑ Tu ∈ (jointSupport (boxAt I P a) c e).powerset,
+                      ∑ Tv ∈ (jointSupport (boxAt I P a) c e).powerset,
+                        (∏ j ∈ jointSupport (boxAt I P a) c e,
+                            blockVal (coordLog I ↑j) ((boxAt I P a).p j) (QuadraticTwists.Leibniz.multi c j)
+                              (QuadraticTwists.Leibniz.multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+                          (((commonAtoms (boxAt I P a)).eval fun x =>
+                              g (∑ j ∈ Tu, coordLog I ↑j + x) * f (∑ j ∈ Tv, coordLog I ↑j + x)) -
+                            corrPairSet (boxAt I P a) g f (∑ j ∈ Tu, coordLog I ↑j) (∑ j ∈ Tv, coordLog I ↑j)
+                              (jointSupport (boxAt I P a) c e))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_decompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

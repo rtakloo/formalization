@@ -455,6 +455,7 @@ import QuadraticTwists.SimpleZeroLeibniz
 import QuadraticTwists.SimpleZeroLength
 import QuadraticTwists.SimpleZeroLinear
 import QuadraticTwists.SimpleZeroMixed
+import QuadraticTwists.SimpleZeroMixedGate
 import QuadraticTwists.SimpleZeroMixedTuples
 import QuadraticTwists.SimpleZeroModes
 import QuadraticTwists.SimpleZeroPair
