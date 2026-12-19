@@ -3718,6 +3718,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_pure
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_cross
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_bound
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_bound
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_gate
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_overlap
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_cross
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_main
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

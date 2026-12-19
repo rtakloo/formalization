@@ -29881,6 +29881,75 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound : ∀ (l 
       ¬(A = 0 ∧ C = 0) →
         |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal l p A C true true| ≤
           ((2 * |l|) ^ (A + C) + 3 * |l| ^ (A + C)) / (p - 1) ^ 2
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_bound : ∀ {l p : ℝ},
+  0 ≤ l →
+    2 ≤ p →
+      ∀ {A C : ℕ},
+        ¬(A = 0 ∧ C = 0) →
+          ∀ (u v : Bool),
+            |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal l p A C u v| ≤
+              ((2 * l) ^ (A + C) + 3 * l ^ (A + C)) / (p - 1)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_bound : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) →
+    ∀ (u v : QuadraticTwists.Squarefree.Divisor B.Place),
+      |∏ j ∈ S,
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal
+              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) (B.p j) (A j) (C j) (u j) (v j)| ≤
+        ∏ j ∈ S,
+          ((2 * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ (A j + C j) +
+              3 * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^ (A j + C j)) /
+            (B.p j - 1)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_gate : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) →
+    ∀ (Tu Tv : Finset B.Place),
+      ¬S ⊆ Tu ∪ Tv →
+        ∏ j ∈ S,
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal
+              (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) (B.p j) (A j) (C j)
+              (decide (j ∈ Tu)) (decide (j ∈ Tv)) =
+          0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_overlap : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) →
+    ∀ (Tu Tv : Finset B.Place) {j₀ : B.Place},
+      j₀ ∈ S →
+        j₀ ∈ Tu →
+          j₀ ∈ Tv →
+            |∏ j ∈ S,
+                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) (B.p j) (A j) (C j)
+                    (decide (j ∈ Tu)) (decide (j ∈ Tv))| ≤
+              (∏ j ∈ S,
+                  ((2 * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ (A j + C j) +
+                      3 * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j ^ (A j + C j)) /
+                    (B.p j - 1)) *
+                (1 / (B.p j₀ - 1))
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_cross : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (A C : B.Place → ℕ) (S Tu Tv : Finset B.Place) {j₀ : B.Place},
+  j₀ ∈ S →
+    A j₀ ≠ 0 →
+      C j₀ ≠ 0 →
+        ¬(j₀ ∈ Tu ∧ j₀ ∈ Tv) →
+          ∏ j ∈ S,
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal
+                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) (B.p j) (A j) (C j)
+                (decide (j ∈ Tu)) (decide (j ∈ Tv)) =
+            0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_main : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) →
+    ∀ (Tu Tv : Finset B.Place),
+      S ⊆ Tu ∪ Tv →
+        (∀ j ∈ S, ¬(j ∈ Tu ∧ j ∈ Tv)) →
+          (∀ j ∈ S, A j = 0 ∨ C j = 0) →
+            ∏ j ∈ S,
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal
+                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) (B.p j) (A j) (C j)
+                  (decide (j ∈ Tu)) (decide (j ∈ Tv)) =
+              ∏ j ∈ S,
+                -((-QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j) ^ (A j + C j) / (B.p j - 1))
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left : ∀ (a b : ℕ),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne (a + 1) b = 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right : ∀ (a b : ℕ),

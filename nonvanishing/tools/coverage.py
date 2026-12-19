@@ -775,3 +775,12 @@ check(rankprofile + "blockVal_cross", [
 check(rankprofile + "blockVal_tt_bound", [
     rankprofile + "blockVal_both_mixed", rankprofile + "blockVal_both_left",
     rankprofile + "blockVal_both_right"])
+check(rankprofile + "blockVal_bound", [
+    rankprofile + "blockVal_tt_bound", rankprofile + "blockVal_left_pure",
+    rankprofile + "blockVal_none"])
+check(rankprofile + "block_prod_bound", [rankprofile + "blockVal_bound"])
+check(rankprofile + "block_prod_gate", [rankprofile + "block_gate"])
+check(rankprofile + "block_prod_overlap", [
+    rankprofile + "block_prod_bound", rankprofile + "blockVal_tt_bound"])
+check(rankprofile + "block_prod_cross", [rankprofile + "blockVal_cross"])
+check(rankprofile + "block_prod_main", [rankprofile + "blockVal_pure"])

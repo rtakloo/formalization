@@ -281,6 +281,22 @@ indices are split carries two inverse factors, with
 at one index: `corr_pair_le` makes it at most
 `G*F*(sum of 1/(p-1) over S)*totalMass`.
 
+### The configurations, place by place
+
+For the limit the product over the joint support is read off
+configuration by configuration.  `block_prod_gate`: a pair of index sets
+that leaves a place of the support untouched contributes nothing.
+`block_prod_cross`: a place hit by both tuples and split in only one
+index contributes nothing.  `block_prod_overlap`: a place where both
+indices are split costs one further `1/(p-1)`, which is what sends the
+overlapping configurations to zero.  `block_prod_main`: in the remaining
+configuration -- every place hit by one tuple only and carried by
+exactly one index -- the product is the pure value at every place,
+`prod -(-l)^(A+C)/(p-1)`.  Throughout, `blockVal_bound` and
+`block_prod_bound` give the one uniform bound
+`((2l)^(A+C) + 3 l^(A+C))/(p-1)` per place, valid in every
+configuration, since `1/(p-1) <= 1`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

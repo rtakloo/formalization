@@ -596,4 +596,169 @@ theorem blockVal_tt_bound (l : ℝ) {p : ℝ} (hp : 1 < p) {A C : ℕ} (h : ¬(A
       have h2 : (0:ℝ) ≤ 3*|l|^(A+C) := by positivity
       linarith
 
+/-- One uniform bound for every configuration at a place carrying a
+derivative: a single inverse factor, since `1/(p-1) <= 1`. -/
+theorem blockVal_bound {l p : ℝ} (hl : 0 ≤ l) (hp : 2 ≤ p) {A C : ℕ}
+    (h : ¬(A = 0 ∧ C = 0)) (u v : Bool) :
+    |blockVal l p A C u v| ≤ ((2*l)^(A+C) + 3*l^(A+C))/(p-1) := by
+  have hp1 : (1:ℝ) ≤ p - 1 := by linarith
+  have hp0 : (0:ℝ) < p - 1 := by linarith
+  have hX : (0:ℝ) ≤ (2*l)^(A+C) + 3*l^(A+C) := by positivity
+  have hRnn : (0:ℝ) ≤ ((2*l)^(A+C) + 3*l^(A+C))/(p-1) := div_nonneg hX hp0.le
+  have hpure : l^(A+C)/(p-1) ≤ ((2*l)^(A+C) + 3*l^(A+C))/(p-1) := by
+    refine div_le_div_of_nonneg_right ?_ hp0.le
+    have h1 : l^(A+C) ≤ (2*l)^(A+C) := pow_le_pow_left₀ hl (by linarith) _
+    have h2 : (0:ℝ) ≤ 3*l^(A+C) := by positivity
+    linarith
+  have habs : |(-l)^(A+C)| = l^(A+C) := by
+    rw [abs_pow, abs_neg, abs_of_nonneg hl]
+  cases u with
+  | false =>
+      cases v with
+      | false =>
+          rw [blockVal_none l p h, abs_zero]
+          exact hRnn
+      | true =>
+          by_cases hA : A = 0
+          · rw [blockVal_right_pure l p h (Or.inl hA), abs_neg, abs_div,
+              abs_of_pos hp0, habs]
+            exact hpure
+          · by_cases hC : C = 0
+            · rw [blockVal_right_pure l p h (Or.inr hC), abs_neg, abs_div,
+                abs_of_pos hp0, habs]
+              exact hpure
+            · rw [blockVal_right_mixed l p hA hC, abs_zero]
+              exact hRnn
+  | true =>
+      cases v with
+      | false =>
+          by_cases hA : A = 0
+          · rw [blockVal_left_pure l p h (Or.inl hA), abs_neg, abs_div,
+              abs_of_pos hp0, habs]
+            exact hpure
+          · by_cases hC : C = 0
+            · rw [blockVal_left_pure l p h (Or.inr hC), abs_neg, abs_div,
+                abs_of_pos hp0, habs]
+              exact hpure
+            · rw [blockVal_left_mixed l p hA hC, abs_zero]
+              exact hRnn
+      | true =>
+          refine (blockVal_tt_bound l (by linarith : (1:ℝ) < p) h).trans ?_
+          rw [abs_of_nonneg hl]
+          rw [div_le_div_iff₀ (by positivity) hp0]
+          exact mul_le_mul_of_nonneg_left (by nlinarith : p - 1 ≤ (p-1)^2) hX
+
+/-- The same bound over the whole joint support. -/
+theorem block_prod_bound (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hS : ∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) (u v : Divisor B.Place) :
+    |∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j) (u j) (v j)|
+      ≤ ∏ j ∈ S, ((2*coordLog B.J j.val)^(A j + C j) +
+          3*coordLog B.J j.val^(A j + C j))/(B.p j - 1) := by
+  rw [Finset.abs_prod]
+  refine Finset.prod_le_prod (fun j _ => abs_nonneg _) fun j hj => ?_
+  exact blockVal_bound (coordLog_place_nonneg B j) (place_two B j) (hS j hj) (u j) (v j)
+
+/-- A pair of index sets that leaves a place of the joint support
+untouched contributes nothing. -/
+theorem block_prod_gate (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hS : ∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) (Tu Tv : Finset B.Place)
+    (h : ¬ (S ⊆ Tu ∪ Tv)) :
+    (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+        (decide (j ∈ Tu)) (decide (j ∈ Tv))) = 0 := by
+  refine block_gate B A C S hS (fun j => decide (j ∈ Tu)) (fun j => decide (j ∈ Tv)) ?_
+  intro hall
+  refine h fun j hj => ?_
+  rcases hall j hj with hu | hv
+  · exact Finset.mem_union_left _ (by simpa using hu)
+  · exact Finset.mem_union_right _ (by simpa using hv)
+
+/-- A place where both indices are split costs one further `1/(p-1)`:
+this is what sends the overlapping configurations to zero. -/
+theorem block_prod_overlap (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hS : ∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) (Tu Tv : Finset B.Place)
+    {j₀ : B.Place} (hj₀ : j₀ ∈ S) (hu : j₀ ∈ Tu) (hv : j₀ ∈ Tv) :
+    |∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+        (decide (j ∈ Tu)) (decide (j ∈ Tv))|
+      ≤ (∏ j ∈ S, ((2*coordLog B.J j.val)^(A j + C j) +
+          3*coordLog B.J j.val^(A j + C j))/(B.p j - 1)) * (1/(B.p j₀ - 1)) := by
+  have hp2 := place_two B j₀
+  have hp0 : (0:ℝ) < B.p j₀ - 1 := by linarith
+  have hl0 := coordLog_place_nonneg B j₀
+  have hX0 : (0:ℝ) ≤ (2*coordLog B.J j₀.val)^(A j₀ + C j₀) +
+      3*coordLog B.J j₀.val^(A j₀ + C j₀) := by positivity
+  have hone := Finset.mul_prod_erase S (fun j =>
+    blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+      (decide (j ∈ Tu)) (decide (j ∈ Tv))) hj₀
+  have htwo := Finset.mul_prod_erase S (fun j =>
+    ((2*coordLog B.J j.val)^(A j + C j) +
+      3*coordLog B.J j.val^(A j + C j))/(B.p j - 1)) hj₀
+  have h1 : |blockVal (coordLog B.J j₀.val) (B.p j₀) (A j₀) (C j₀)
+      (decide (j₀ ∈ Tu)) (decide (j₀ ∈ Tv))|
+      ≤ ((2*coordLog B.J j₀.val)^(A j₀ + C j₀) +
+          3*coordLog B.J j₀.val^(A j₀ + C j₀))/(B.p j₀ - 1)^2 := by
+    rw [decide_eq_true hu, decide_eq_true hv]
+    have := blockVal_tt_bound (coordLog B.J j₀.val) (by linarith : (1:ℝ) < B.p j₀)
+      (hS j₀ hj₀)
+    rwa [abs_of_nonneg hl0] at this
+  have h2 : |∏ j ∈ S.erase j₀, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+      (decide (j ∈ Tu)) (decide (j ∈ Tv))|
+      ≤ ∏ j ∈ S.erase j₀, ((2*coordLog B.J j.val)^(A j + C j) +
+          3*coordLog B.J j.val^(A j + C j))/(B.p j - 1) :=
+    block_prod_bound B A C (S.erase j₀)
+      (fun j hj => hS j (Finset.mem_of_mem_erase hj)) _ _
+  have hprodnn : (0:ℝ) ≤ ∏ j ∈ S.erase j₀, ((2*coordLog B.J j.val)^(A j + C j) +
+      3*coordLog B.J j.val^(A j + C j))/(B.p j - 1) := by
+    refine Finset.prod_nonneg fun j _ => ?_
+    have hpj := place_two B j
+    have hlj := coordLog_place_nonneg B j
+    have : (0:ℝ) < B.p j - 1 := by linarith
+    positivity
+  rw [← hone, ← htwo, abs_mul]
+  calc |blockVal (coordLog B.J j₀.val) (B.p j₀) (A j₀) (C j₀)
+          (decide (j₀ ∈ Tu)) (decide (j₀ ∈ Tv))| *
+        |∏ j ∈ S.erase j₀, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+          (decide (j ∈ Tu)) (decide (j ∈ Tv))|
+      ≤ (((2*coordLog B.J j₀.val)^(A j₀ + C j₀) +
+            3*coordLog B.J j₀.val^(A j₀ + C j₀))/(B.p j₀ - 1)^2) *
+          ∏ j ∈ S.erase j₀, ((2*coordLog B.J j.val)^(A j + C j) +
+            3*coordLog B.J j.val^(A j + C j))/(B.p j - 1) :=
+        mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
+    _ = (((2*coordLog B.J j₀.val)^(A j₀ + C j₀) +
+            3*coordLog B.J j₀.val^(A j₀ + C j₀))/(B.p j₀ - 1) *
+          ∏ j ∈ S.erase j₀, ((2*coordLog B.J j.val)^(A j + C j) +
+            3*coordLog B.J j.val^(A j + C j))/(B.p j - 1)) * (1/(B.p j₀ - 1)) := by
+        field_simp
+        ring
+
+/-- A place hit by both tuples and split in only one index contributes
+nothing. -/
+theorem block_prod_cross (A C : B.Place → ℕ) (S : Finset B.Place) (Tu Tv : Finset B.Place)
+    {j₀ : B.Place} (hj₀ : j₀ ∈ S) (hA : A j₀ ≠ 0) (hC : C j₀ ≠ 0)
+    (h : ¬(j₀ ∈ Tu ∧ j₀ ∈ Tv)) :
+    (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+        (decide (j ∈ Tu)) (decide (j ∈ Tv))) = 0 := by
+  refine Finset.prod_eq_zero hj₀ (blockVal_cross _ _ hA hC ?_)
+  by_cases hu : j₀ ∈ Tu
+  · have hv : j₀ ∉ Tv := fun hc => h ⟨hu, hc⟩
+    simp [hu, hv]
+  · simp [hu]
+
+/-- The main configuration: every place of the joint support is hit by
+one tuple only and carried by exactly one index.  There the block is the
+pure value at every place. -/
+theorem block_prod_main (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hS : ∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) (Tu Tv : Finset B.Place)
+    (hcover : S ⊆ Tu ∪ Tv) (hdisj : ∀ j ∈ S, ¬(j ∈ Tu ∧ j ∈ Tv))
+    (hpure : ∀ j ∈ S, A j = 0 ∨ C j = 0) :
+    (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+        (decide (j ∈ Tu)) (decide (j ∈ Tv)))
+      = ∏ j ∈ S, -((-coordLog B.J j.val)^(A j + C j)/(B.p j - 1)) := by
+  refine Finset.prod_congr rfl fun j hj => ?_
+  refine blockVal_pure _ _ (hS j hj) (hpure j hj) ?_
+  rcases Finset.mem_union.mp (hcover hj) with h | h
+  · have hv : j ∉ Tv := fun hc => hdisj j hj ⟨h, hc⟩
+    simp [h, hv]
+  · have hu : j ∉ Tu := fun hc => hdisj j hj ⟨hc, h⟩
+    simp [h, hu]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

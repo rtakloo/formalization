@@ -3718,6 +3718,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_pure
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_cross
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_tt_bound
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.blockVal_bound
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_bound
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_gate
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_overlap
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_cross
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.block_prod_main
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
