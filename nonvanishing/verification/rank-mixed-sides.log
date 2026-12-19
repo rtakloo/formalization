@@ -1,0 +1,23 @@
+pureProd : (B : QuadraticTwists.Arithmetic.Sieve.Box) → {M : ℕ} → (Fin M → B.Place) → ℝ
+shiftOf : (B : QuadraticTwists.Arithmetic.Sieve.Box) → {M : ℕ} → (Fin M → B.Place) → ℝ
+sideFun : QuadraticTwists.Arithmetic.Sieve.Box → ℕ → ℕ → (ℝ → ℝ) → ℝ → ℝ
+sideFun_nested : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (M N : ℕ) (g : ℝ → ℝ) (x : ℝ),
+  sideFun B M N g x = ∑ c, ∑ e, pureProd B c * pureProd B e * g (shiftOf B c + shiftOf B e + x)
+@eval_sum : ∀ {α : Type} (A : Atoms) (s : Finset α) (F : α → ℝ → ℝ),
+  (A.eval fun x => ∑ k ∈ s, F k x) = ∑ k ∈ s, A.eval (F k)
+eval_const_mul : ∀ (A : Atoms) (r : ℝ) (F : ℝ → ℝ), (A.eval fun x => r * F x) = r * A.eval F
+side_prod_eval : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (A : Atoms) (M₁ N₁ M₂ N₂ : ℕ) (g f : ℝ → ℝ),
+  (A.eval fun x => sideFun B M₁ N₁ g x * sideFun B M₂ N₂ f x) =
+    ∑ q₁,
+      ∑ q₂,
+        pureProd B q₁.1 * pureProd B q₁.2 * (pureProd B q₂.1 * pureProd B q₂.2) *
+          A.eval fun x => g (shiftOf B q₁.1 + shiftOf B q₁.2 + x) * f (shiftOf B q₂.1 + shiftOf B q₂.2 + x)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sideFun_nested' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_prod_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

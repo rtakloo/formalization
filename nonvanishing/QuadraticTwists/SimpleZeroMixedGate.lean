@@ -1290,4 +1290,69 @@ theorem pure_prod_coords {M : ℕ} (K : Finset (Fin M)) (c : Fin M → B.Place)
     pure_prod_restrict B K c e hsep]
   exact congrArg₂ (· * ·) rfl (pure_prod_restrict B (univ \ K) c e' (sep_compl B hsep))
 
+/-- The pure product of a tuple: an inverse factor and a power of the
+logarithm at each place of its support. -/
+noncomputable def pureProd {M : ℕ} (c : Fin M → B.Place) : ℝ :=
+  ∏ j ∈ support B c, -((-coordLog B.J j.val)^(multi c j)/(B.p j - 1))
+
+/-- The shift a tuple contributes: the sum of the logarithms of the
+places of its support. -/
+noncomputable def shiftOf {M : ℕ} (c : Fin M → B.Place) : ℝ :=
+  ∑ j ∈ support B c, coordLog B.J j.val
+
+/-- One index of (21.5): the tuples of its `s`-derivatives and of its
+`t`-derivatives, each place carrying its pure factor, and the test
+function at the shift they produce. -/
+noncomputable def sideFun (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) : ℝ :=
+  ∑ q : (Fin M → B.Place) × (Fin N → B.Place),
+    pureProd B q.1 * pureProd B q.2 * g (shiftOf B q.1 + shiftOf B q.2 + x)
+
+theorem sideFun_nested (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) :
+    sideFun B M N g x
+      = ∑ c : Fin M → B.Place, ∑ e : Fin N → B.Place,
+          pureProd B c * pureProd B e * g (shiftOf B c + shiftOf B e + x) := by
+  rw [sideFun, Fintype.sum_prod_type]
+
+/-- The atoms evaluate a finite sum term by term. -/
+theorem eval_sum {α : Type} (A : Atoms) (s : Finset α) (F : α → ℝ → ℝ) :
+    A.eval (fun x => ∑ k ∈ s, F k x) = ∑ k ∈ s, A.eval (F k) := by
+  simp only [Atoms.eval, Finset.mul_sum]
+  exact Finset.sum_comm
+
+theorem eval_const_mul (A : Atoms) (r : ℝ) (F : ℝ → ℝ) :
+    A.eval (fun x => r * F x) = r * A.eval F := by
+  simp only [Atoms.eval, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem eval_sum_univ {α : Type} [Fintype α] (A : Atoms) (F : α → ℝ → ℝ) :
+    A.eval (fun x => ∑ k, F k x) = ∑ k, A.eval (F k) :=
+  eval_sum A univ F
+
+/-- The product of the two indices of (21.5), evaluated at the common
+indices: the four groups of places appear as four tuples, two for each
+index. -/
+theorem side_prod_eval (A : Atoms) (M₁ N₁ M₂ N₂ : ℕ) (g f : ℝ → ℝ) :
+    A.eval (fun x => sideFun B M₁ N₁ g x * sideFun B M₂ N₂ f x)
+      = ∑ q₁ : (Fin M₁ → B.Place) × (Fin N₁ → B.Place),
+        ∑ q₂ : (Fin M₂ → B.Place) × (Fin N₂ → B.Place),
+          (pureProd B q₁.1 * pureProd B q₁.2) * (pureProd B q₂.1 * pureProd B q₂.2) *
+            A.eval (fun x => g (shiftOf B q₁.1 + shiftOf B q₁.2 + x) *
+              f (shiftOf B q₂.1 + shiftOf B q₂.2 + x)) := by
+  classical
+  have hpt : ∀ x : ℝ, sideFun B M₁ N₁ g x * sideFun B M₂ N₂ f x
+      = ∑ q₁ : (Fin M₁ → B.Place) × (Fin N₁ → B.Place),
+        ∑ q₂ : (Fin M₂ → B.Place) × (Fin N₂ → B.Place),
+          ((pureProd B q₁.1 * pureProd B q₁.2) * (pureProd B q₂.1 * pureProd B q₂.2)) *
+            (g (shiftOf B q₁.1 + shiftOf B q₁.2 + x) *
+              f (shiftOf B q₂.1 + shiftOf B q₂.2 + x)) := by
+    intro x
+    simp only [sideFun]
+    rw [Finset.sum_mul_sum]
+    exact Finset.sum_congr rfl fun q₁ _ => Finset.sum_congr rfl fun q₂ _ => by ring
+  refine (congrArg A.eval (funext hpt)).trans ?_
+  rw [eval_sum_univ]
+  refine Finset.sum_congr rfl fun q₁ _ => ?_
+  rw [eval_sum_univ]
+  exact Finset.sum_congr rfl fun q₂ _ => eval_const_mul A _ _
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

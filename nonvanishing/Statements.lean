@@ -3746,6 +3746,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_restrict
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sep_compl
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_prod_coords
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sideFun_nested
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_const_mul
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_sum_univ
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_prod_eval
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

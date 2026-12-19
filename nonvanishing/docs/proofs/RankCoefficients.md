@@ -359,6 +359,24 @@ of the pure products of the two tuples its coordinates form.  With
 objects of one index each, which is where the single case of (21.4)
 takes over.
 
+### One index at a time
+
+`pureProd` and `shiftOf` name the two things a tuple contributes: the
+product of its pure factors and the shift its places add to the
+argument of the test function.  `sideFun` is one index of (21.5): the
+sum over a tuple of `s`-derivatives and a tuple of `t`-derivatives of
+the pure factors times the test function at their joint shift; its
+nested form is `sideFun_nested`.  `eval_sum` and `eval_const_mul` are the
+linearity of the common evaluation -- it is a finite sum of point
+evaluations, so it passes through finite sums and constants -- and
+`side_prod_eval` is the identity the factorization aims at: the common
+evaluation of the product of the two indices is exactly the sum over the
+four groups of places of the four pure products times the common
+evaluation of the product of the two shifted test functions.  Read from
+right to left it assembles the main term of (21.5); read from left to
+right it is the point where the limit of each index can be taken
+separately, by the machinery of the single case.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

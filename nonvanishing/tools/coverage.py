@@ -801,3 +801,8 @@ check(rankprofile + "pure_prod_restrict", [
 check(rankprofile + "pure_prod_coords", [
     rankprofile + "pure_prod_restrict", rankprofile + "support_union_split",
     rankprofile + "images_disjoint", rankprofile + "sep_compl"])
+check(rankprofile + "eval_sum", [])
+check(rankprofile + "eval_const_mul", [])
+check(rankprofile + "sideFun_nested", [])
+check(rankprofile + "side_prod_eval", [
+    rankprofile + "eval_sum_univ", rankprofile + "eval_const_mul"])
