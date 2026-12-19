@@ -784,3 +784,6 @@ check(rankprofile + "block_prod_overlap", [
     rankprofile + "block_prod_bound", rankprofile + "blockVal_tt_bound"])
 check(rankprofile + "block_prod_cross", [rankprofile + "blockVal_cross"])
 check(rankprofile + "block_prod_main", [rankprofile + "blockVal_pure"])
+check(rankprofile + "pair_inner_split", [rankprofile + "block_prod_gate"])
+check(rankprofile + "pair_main_cross_zero", [rankprofile + "block_prod_cross"])
+check(rankprofile + "pair_main_value", [rankprofile + "block_prod_main"])

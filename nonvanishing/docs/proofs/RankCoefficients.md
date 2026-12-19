@@ -297,6 +297,20 @@ exactly one index -- the product is the pure value at every place,
 `((2l)^(A+C) + 3 l^(A+C))/(p-1)` per place, valid in every
 configuration, since `1/(p-1) <= 1`.
 
+### The main configuration isolated
+
+`pair_inner_split` splits the sum over the two index sets into the main
+configuration -- no place of the joint support split in both indices,
+every place covered -- and the overlapping one, the pairs that leave a
+place untouched contributing nothing.  On the main part,
+`pair_main_cross_zero` kills every pair of tuples whose supports meet,
+so only disjoint supports contribute, and `pair_main_value` replaces the
+block product by the pure product `prod -(-l)^(A+C)/(p-1)`, which no
+longer depends on the index sets and comes out of the sum.  What is left
+of the index sets is `main_pairs_reindex`: the main configurations are
+exactly the ways of splitting the joint support between the two indices,
+a sum over subsets `T` of `S` with the second index carrying `S \ T`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

@@ -761,4 +761,126 @@ theorem block_prod_main (A C : B.Place → ℕ) (S : Finset B.Place)
   · have hu : j ∉ Tu := fun hc => hdisj j hj ⟨hc, h⟩
     simp [h, hu]
 
+/-- The sum over the two index sets splits into the main configuration
+and the overlapping one: the pairs that leave a place of the joint
+support untouched contribute nothing. -/
+theorem pair_inner_split (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hS : ∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) (F : Finset B.Place → Finset B.Place → ℝ) :
+    (∑ Tu ∈ S.powerset, ∑ Tv ∈ S.powerset,
+        (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+            (decide (j ∈ Tu)) (decide (j ∈ Tv))) * F Tu Tv)
+      = (∑ q ∈ (S.powerset ×ˢ S.powerset).filter
+            (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2),
+          (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+              (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2)
+        + ∑ q ∈ (S.powerset ×ˢ S.powerset).filter (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2),
+            (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+                (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2 := by
+  classical
+  set G : Finset B.Place × Finset B.Place → ℝ := fun q =>
+    (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+        (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2 with hG
+  set P := S.powerset ×ˢ S.powerset with hP
+  have hsum : (∑ Tu ∈ S.powerset, ∑ Tv ∈ S.powerset,
+      (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+          (decide (j ∈ Tu)) (decide (j ∈ Tv))) * F Tu Tv) = ∑ q ∈ P, G q :=
+    (Finset.sum_product' S.powerset S.powerset (fun Tu Tv =>
+      (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+          (decide (j ∈ Tu)) (decide (j ∈ Tv))) * F Tu Tv)).symm
+  have split1 := Finset.sum_filter_add_sum_filter_not P
+    (fun q => ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) G
+  have split2 := Finset.sum_filter_add_sum_filter_not
+    (P.filter (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2)))
+    (fun q => S ⊆ q.1 ∪ q.2) G
+  have hzero : (∑ q ∈ (P.filter (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2))).filter
+      (fun q => ¬ (S ⊆ q.1 ∪ q.2)), G q) = 0 := by
+    refine Finset.sum_eq_zero fun q hq => ?_
+    have hq2 := (Finset.mem_filter.mp hq).2
+    rw [hG]
+    simp only
+    rw [block_prod_gate B A C S hS q.1 q.2 hq2, zero_mul]
+  have hmerge : (P.filter (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2))).filter
+      (fun q => S ⊆ q.1 ∪ q.2)
+      = P.filter (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2) := by
+    rw [Finset.filter_filter]
+  rw [hmerge, hzero, add_zero] at split2
+  rw [hsum, ← split1, ← split2]
+  ring
+
+/-- In the main configuration a place hit by both tuples kills the term,
+so only pairs of tuples with disjoint supports contribute. -/
+theorem pair_main_cross_zero (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hcross : ¬ ∀ j ∈ S, A j = 0 ∨ C j = 0) (F : Finset B.Place → Finset B.Place → ℝ) :
+    (∑ q ∈ (S.powerset ×ˢ S.powerset).filter
+        (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2),
+      (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+          (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2) = 0 := by
+  classical
+  push_neg at hcross
+  obtain ⟨j₀, hj₀, hA, hC⟩ := hcross
+  refine Finset.sum_eq_zero fun q hq => ?_
+  have hno := (Finset.mem_filter.mp hq).2.1
+  have hq12 : ¬(j₀ ∈ q.1 ∧ j₀ ∈ q.2) := fun hc => hno ⟨j₀, hj₀, hc.1, hc.2⟩
+  rw [block_prod_cross B A C S q.1 q.2 hj₀ hA hC hq12, zero_mul]
+
+/-- In the main configuration, with the supports disjoint, the block
+product is the pure product and comes out of the sum. -/
+theorem pair_main_value (A C : B.Place → ℕ) (S : Finset B.Place)
+    (hS : ∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) (hpure : ∀ j ∈ S, A j = 0 ∨ C j = 0)
+    (F : Finset B.Place → Finset B.Place → ℝ) :
+    (∑ q ∈ (S.powerset ×ˢ S.powerset).filter
+        (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2),
+      (∏ j ∈ S, blockVal (coordLog B.J j.val) (B.p j) (A j) (C j)
+          (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2)
+      = (∏ j ∈ S, -((-coordLog B.J j.val)^(A j + C j)/(B.p j - 1))) *
+        ∑ q ∈ (S.powerset ×ˢ S.powerset).filter
+          (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2), F q.1 q.2 := by
+  classical
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun q hq => ?_
+  obtain ⟨hno, hcov⟩ := (Finset.mem_filter.mp hq).2
+  have hdisj : ∀ j ∈ S, ¬(j ∈ q.1 ∧ j ∈ q.2) := fun j hj hc => hno ⟨j, hj, hc.1, hc.2⟩
+  rw [block_prod_main B A C S hS q.1 q.2 hcov hdisj hpure]
+
+/-- The main configurations are the ways of splitting the joint support
+between the two indices. -/
+theorem main_pairs_reindex (S : Finset B.Place) (F : Finset B.Place → Finset B.Place → ℝ) :
+    (∑ q ∈ (S.powerset ×ˢ S.powerset).filter
+        (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2), F q.1 q.2)
+      = ∑ T ∈ S.powerset, F T (S \ T) := by
+  classical
+  have hkey : ∀ q ∈ (S.powerset ×ˢ S.powerset).filter
+      (fun q => ¬ (∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2), q.2 = S \ q.1 := by
+    intro q hq
+    obtain ⟨hmem, hno, hcov⟩ := Finset.mem_filter.mp hq
+    have h2 : q.2 ⊆ S := Finset.mem_powerset.mp (Finset.mem_product.mp hmem).2
+    ext j
+    constructor
+    · intro hj
+      exact Finset.mem_sdiff.mpr ⟨h2 hj, fun hc => hno ⟨j, h2 hj, hc, hj⟩⟩
+    · intro hj
+      obtain ⟨hjS, hj1⟩ := Finset.mem_sdiff.mp hj
+      rcases Finset.mem_union.mp (hcov hjS) with h | h
+      · exact absurd h hj1
+      · exact h
+  refine Finset.sum_nbij' (fun q => q.1) (fun T => (T, S \ T)) ?_ ?_ ?_ ?_ ?_
+  · intro q hq
+    exact (Finset.mem_product.mp (Finset.mem_filter.mp hq).1).1
+  · intro T hT
+    have hTS : T ⊆ S := Finset.mem_powerset.mp hT
+    refine Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hT, ?_⟩, ?_, ?_⟩
+    · exact Finset.mem_powerset.mpr (Finset.sdiff_subset)
+    · rintro ⟨j, _, hj1, hj2⟩
+      exact (Finset.mem_sdiff.mp hj2).2 hj1
+    · intro j hj
+      by_cases hjT : j ∈ T
+      · exact Finset.mem_union_left _ hjT
+      · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨hj, hjT⟩)
+  · intro q hq
+    exact Prod.ext_iff.mpr ⟨rfl, (hkey q hq).symm⟩
+  · intro T _
+    rfl
+  · intro q hq
+    rw [hkey q hq]
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

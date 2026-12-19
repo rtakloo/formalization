@@ -1,0 +1,42 @@
+pair_inner_split : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) →
+    ∀ (F : Finset B.Place → Finset B.Place → ℝ),
+      ∑ Tu ∈ S.powerset,
+          ∑ Tv ∈ S.powerset,
+            (∏ j ∈ S, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) * F Tu Tv =
+        ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | (¬∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2},
+            (∏ j ∈ S, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+              F q.1 q.2 +
+          ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | ∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2},
+            (∏ j ∈ S, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2
+pair_main_cross_zero : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (A C : B.Place → ℕ) (S : Finset B.Place),
+  (¬∀ j ∈ S, A j = 0 ∨ C j = 0) →
+    ∀ (F : Finset B.Place → Finset B.Place → ℝ),
+      ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | (¬∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2},
+          (∏ j ∈ S, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) * F q.1 q.2 =
+        0
+pair_main_value : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (A C : B.Place → ℕ) (S : Finset B.Place),
+  (∀ j ∈ S, ¬(A j = 0 ∧ C j = 0)) →
+    (∀ j ∈ S, A j = 0 ∨ C j = 0) →
+      ∀ (F : Finset B.Place → Finset B.Place → ℝ),
+        ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | (¬∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2},
+            (∏ j ∈ S, blockVal (coordLog B.J ↑j) (B.p j) (A j) (C j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+              F q.1 q.2 =
+          (∏ j ∈ S, -((-coordLog B.J ↑j) ^ (A j + C j) / (B.p j - 1))) *
+            ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | (¬∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2}, F q.1 q.2
+main_pairs_reindex : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (S : Finset B.Place)
+  (F : Finset B.Place → Finset B.Place → ℝ),
+  ∑ q ∈ {q ∈ S.powerset ×ˢ S.powerset | (¬∃ j ∈ S, j ∈ q.1 ∧ j ∈ q.2) ∧ S ⊆ q.1 ∪ q.2}, F q.1 q.2 =
+    ∑ T ∈ S.powerset, F T (S \ T)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_inner_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_cross_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_main_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_pairs_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
