@@ -1,0 +1,33 @@
+pure_tuple_grouped : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (F : ℝ → ℝ),
+  ∑ t, pureProd B t * F (shiftOf B t) =
+    (-1) ^ n *
+      ∑ S ∈ Finset.univ.powerset,
+        ((-1) ^ S.card * ∏ j ∈ S, 1 / (B.p j - 1)) * surjSum B S n * F (∑ j ∈ S, coordLog B.J ↑j)
+sum_append : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (F : (Fin (m + n) → B.Place) → ℝ),
+  ∑ t, F t = ∑ q, F (Fin.append q.1 q.2)
+multi_append : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place)
+  (j : B.Place),
+  QuadraticTwists.Leibniz.multi (Fin.append c e) j =
+    QuadraticTwists.Leibniz.multi c j + QuadraticTwists.Leibniz.multi e j
+support_append : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+  support B (Fin.append c e) = support B c ∪ support B e
+shiftOf_append : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+  support B c ∩ support B e = ∅ → shiftOf B (Fin.append c e) = shiftOf B c + shiftOf B e
+pureProd_append : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+  support B c ∩ support B e = ∅ → pureProd B (Fin.append c e) = pureProd B c * pureProd B e
+tupleFun : QuadraticTwists.Arithmetic.Sieve.Box → ℕ → (ℝ → ℝ) → ℝ → ℝ
+side_eq_tuple : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (M N : ℕ) (g : ℝ → ℝ) (x : ℝ),
+  sideFun B M N g x =
+    tupleFun B (M + N) g x +
+      ∑ q ∈ {q | ¬support B q.1 ∩ support B q.2 = ∅},
+        (pureProd B q.1 * pureProd B q.2 * g (shiftOf B q.1 + shiftOf B q.2 + x) -
+          pureProd B (Fin.append q.1 q.2) * g (shiftOf B (Fin.append q.1 q.2) + x))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_tuple_grouped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

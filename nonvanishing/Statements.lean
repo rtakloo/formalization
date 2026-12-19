@@ -3751,6 +3751,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_const_mul
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.eval_sum_univ
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_prod_eval
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_tuple_grouped
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_append
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_append
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_append
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf_append
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_append
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

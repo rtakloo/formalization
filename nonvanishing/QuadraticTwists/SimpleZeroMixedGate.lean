@@ -1355,4 +1355,133 @@ theorem side_prod_eval (A : Atoms) (M₁ N₁ M₂ N₂ : ℕ) (g f : ℝ → �
   rw [eval_sum_univ]
   exact Finset.sum_congr rfl fun q₂ _ => eval_const_mul A _ _
 
+/-- The sum over tuples of the pure products, grouped by the support:
+each support contributes a sign, one inverse factor for each of its
+primes, the combinatorial weight of the tuples it carries, and the test
+function at the shift it produces.  This is the tuple form of the
+grouping behind (21.4), now for an arbitrary function of the shift. -/
+theorem pure_tuple_grouped {n : ℕ} (F : ℝ → ℝ) :
+    (∑ t : Fin n → B.Place, pureProd B t * F (shiftOf B t))
+      = (-1:ℝ)^n * ∑ S ∈ (univ : Finset B.Place).powerset,
+          (-1:ℝ)^S.card * (∏ j ∈ S, 1/(B.p j - 1)) * surjSum B S n *
+            F (∑ j ∈ S, coordLog B.J j.val) := by
+  classical
+  rw [← Finset.sum_fiberwise_of_maps_to
+      (t := (univ : Finset B.Place).powerset) (g := fun t : Fin n → B.Place => support B t)
+      (fun t _ => Finset.mem_powerset.mpr (Finset.subset_univ _)), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  have hfib : ∀ t ∈ (univ : Finset (Fin n → B.Place)).filter
+      (fun t => support B t = S),
+      pureProd B t * F (shiftOf B t)
+        = ((-1:ℝ)^n * (-1:ℝ)^S.card * (∏ j ∈ S, 1/(B.p j - 1)) *
+            F (∑ j ∈ S, coordLog B.J j.val)) * (∏ i, coordLog B.J (t i).val) := by
+    intro t ht
+    have hS : support B t = S := (Finset.mem_filter.mp ht).2
+    have hsum : (∑ j ∈ S, multi t j) = n := by
+      rw [← hS]
+      refine Eq.trans ?_ (mult_sum B t)
+      exact Finset.sum_subset (Finset.subset_univ _) fun j _ hj => by
+        simpa [mem_support, mult_eq_multi] using hj
+    have hprod : (∏ j ∈ S, coordLog B.J j.val ^ multi t j)
+        = ∏ i, coordLog B.J (t i).val := by
+      rw [← hS]
+      exact prod_mult_pow B t (fun j => coordLog B.J j.val)
+    rw [pureProd, shiftOf, hS, pure_prod_sign B (multi t) S, hsum, hprod]
+    ring
+  refine (Finset.sum_congr rfl hfib).trans ?_
+  rw [← Finset.mul_sum, surjSum]
+  ring
+
+/-- A sum over tuples of length `m+n` is a sum over pairs of tuples. -/
+theorem sum_append {m n : ℕ} (F : (Fin (m+n) → B.Place) → ℝ) :
+    (∑ t : Fin (m+n) → B.Place, F t)
+      = ∑ q : (Fin m → B.Place) × (Fin n → B.Place), F (Fin.append q.1 q.2) :=
+  (Fintype.sum_equiv (Fin.appendEquiv m n) (fun q => F (Fin.append q.1 q.2)) F
+    (fun _ => rfl)).symm
+
+/-- The multiplicities of a concatenation add. -/
+theorem multi_append {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place) (j : B.Place) :
+    multi (Fin.append c e) j = multi c j + multi e j := by
+  classical
+  simp only [multi, Finset.card_filter]
+  rw [Fin.sum_univ_add]
+  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_)
+    (Finset.sum_congr rfl fun i _ => ?_)
+  · rw [Fin.append_left]
+  · rw [Fin.append_right]
+
+/-- The support of a concatenation is the union of the supports. -/
+theorem support_append {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place) :
+    support B (Fin.append c e) = support B c ∪ support B e := by
+  classical
+  ext j
+  simp only [mem_support, mult_eq_multi, multi_append, Finset.mem_union, ne_eq,
+    Nat.add_eq_zero, not_and_or]
+
+/-- With disjoint supports the shift of a concatenation is the sum of
+the shifts. -/
+theorem shiftOf_append {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place)
+    (hd : support B c ∩ support B e = ∅) :
+    shiftOf B (Fin.append c e) = shiftOf B c + shiftOf B e := by
+  classical
+  rw [shiftOf, shiftOf, shiftOf, support_append,
+    Finset.sum_union (Finset.disjoint_iff_inter_eq_empty.mpr hd)]
+
+/-- With disjoint supports the pure product of a concatenation is the
+product of the pure products. -/
+theorem pureProd_append {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place)
+    (hd : support B c ∩ support B e = ∅) :
+    pureProd B (Fin.append c e) = pureProd B c * pureProd B e := by
+  classical
+  have hdis := Finset.disjoint_iff_inter_eq_empty.mpr hd
+  rw [pureProd, pureProd, pureProd, support_append, Finset.prod_union hdis]
+  refine congrArg₂ (· * ·) (Finset.prod_congr rfl fun j hj => ?_)
+    (Finset.prod_congr rfl fun j hj => ?_)
+  · have h0 : multi e j = 0 := by
+      by_contra hc
+      exact (Finset.disjoint_left.mp hdis hj) ((mem_support B e j).mpr
+        (by simpa [mult_eq_multi] using hc))
+    rw [multi_append, h0, Nat.add_zero]
+  · have h0 : multi c j = 0 := by
+      by_contra hc
+      exact (Finset.disjoint_right.mp hdis hj) ((mem_support B c j).mpr
+        (by simpa [mult_eq_multi] using hc))
+    rw [multi_append, h0, Nat.zero_add]
+
+/-- One index of (21.5) read as a single tuple: the object of (21.4) at
+the total order. -/
+noncomputable def tupleFun (n : ℕ) (g : ℝ → ℝ) (x : ℝ) : ℝ :=
+  ∑ t : Fin n → B.Place, pureProd B t * g (shiftOf B t + x)
+
+/-- One index of (21.5) is the object of (21.4) at the total order, up
+to the pairs of tuples that share a place. -/
+theorem side_eq_tuple (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) :
+    sideFun B M N g x
+      = tupleFun B (M+N) g x
+        + ∑ q ∈ (univ : Finset ((Fin M → B.Place) × (Fin N → B.Place))).filter
+            (fun q => ¬ (support B q.1 ∩ support B q.2 = ∅)),
+            (pureProd B q.1 * pureProd B q.2 * g (shiftOf B q.1 + shiftOf B q.2 + x)
+              - pureProd B (Fin.append q.1 q.2) * g (shiftOf B (Fin.append q.1 q.2) + x)) := by
+  classical
+  rw [sideFun, tupleFun, sum_append B (fun t => pureProd B t * g (shiftOf B t + x))]
+  set A : (Fin M → B.Place) × (Fin N → B.Place) → ℝ := fun q =>
+    pureProd B q.1 * pureProd B q.2 * g (shiftOf B q.1 + shiftOf B q.2 + x) with hAdef
+  set C : (Fin M → B.Place) × (Fin N → B.Place) → ℝ := fun q =>
+    pureProd B (Fin.append q.1 q.2) * g (shiftOf B (Fin.append q.1 q.2) + x) with hCdef
+  have hA : ∑ q ∈ univ.filter (fun q => support B q.1 ∩ support B q.2 = ∅), A q
+      = ∑ q ∈ univ.filter (fun q => support B q.1 ∩ support B q.2 = ∅), C q :=
+    Finset.sum_congr rfl fun q hq => by
+      have hd := (Finset.mem_filter.mp hq).2
+      rw [hAdef, hCdef]
+      dsimp only
+      rw [pureProd_append B q.1 q.2 hd, shiftOf_append B q.1 q.2 hd]
+  have hsplitA := (Finset.sum_filter_add_sum_filter_not
+    (univ : Finset ((Fin M → B.Place) × (Fin N → B.Place)))
+    (fun q => support B q.1 ∩ support B q.2 = ∅) A).symm
+  have hsplitC := (Finset.sum_filter_add_sum_filter_not
+    (univ : Finset ((Fin M → B.Place) × (Fin N → B.Place)))
+    (fun q => support B q.1 ∩ support B q.2 = ∅) C).symm
+  rw [hsplitA, hsplitC, hA, Finset.sum_sub_distrib]
+  ring
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

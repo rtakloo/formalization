@@ -806,3 +806,10 @@ check(rankprofile + "eval_const_mul", [])
 check(rankprofile + "sideFun_nested", [])
 check(rankprofile + "side_prod_eval", [
     rankprofile + "eval_sum_univ", rankprofile + "eval_const_mul"])
+check(rankprofile + "pure_tuple_grouped", [rankprofile + "pure_prod_sign"])
+check(rankprofile + "multi_append", [])
+check(rankprofile + "support_append", [rankprofile + "multi_append"])
+check(rankprofile + "pureProd_append", [rankprofile + "support_append"])
+check(rankprofile + "side_eq_tuple", [
+    rankprofile + "sum_append", rankprofile + "pureProd_append",
+    rankprofile + "shiftOf_append"])

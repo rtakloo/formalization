@@ -377,6 +377,29 @@ right to left it assembles the main term of (21.5); read from left to
 right it is the point where the limit of each index can be taken
 separately, by the machinery of the single case.
 
+### Each index is an object of (21.4)
+
+`pure_tuple_grouped` is the grouping of (21.4) in tuple form and for an
+arbitrary function of the shift: summing the pure products of all tuples
+of length `n` and grouping by the support gives the sign `(-1)^n`, and
+for each support the sign of its cardinality, one inverse factor for
+each of its primes, the combinatorial weight `surjSum` of the tuples it
+carries, and the function at the shift the support produces.  Comparing
+it with `moment_grouped` identifies the object of one index with the
+coefficient of (21.4) at the total order, up to that sign.
+
+The two tuples inside one index are then read as one.
+`multi_append` and `support_append` say that concatenation adds the
+multiplicities and unites the supports, and with disjoint supports
+`shiftOf_append` and `pureProd_append` say that the shifts add and the
+pure products multiply -- the reason the `s`- and `t`-derivatives inside
+one index are interchangeable, which is where the factors `(1+sJ)` and
+`(1+tJ)` of the manuscript come from.  `sum_append` reindexes the sum
+and `side_eq_tuple` concludes: one index of (21.5) is the object of
+(21.4) at the total order, up to the pairs of tuples that share a place.
+Those remaining pairs carry two inverse factors at one prime and vanish
+in the limit, by the same bound as the overlap configurations.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,
