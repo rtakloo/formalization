@@ -1,0 +1,22 @@
+tupleFun_vanish : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} {g : ℝ → ℝ} {c : ℝ},
+  (∀ (y : ℝ), c ≤ y → g y = 0) → ∀ (x : ℝ), c ≤ x → tupleFun B n g x = 0
+nestedInt_vanish : ∀ (a : ℝ),
+  0 < a → ∀ {F : ℝ → ℝ} {c : ℝ}, (∀ (y : ℝ), c ≤ y → F y = 0) → ∀ (cs : List ℕ) (x : ℝ), c ≤ x → nestedInt a cs F x = 0
+tupleInt_test : ∀ (a : ℝ),
+  0 < a → ∀ {g : ℝ → ℝ}, QuadraticTwists.Rank.Test a g → ∀ (n : ℕ), QuadraticTwists.Rank.Test a (tupleInt a n g)
+side_uniform : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {g : ℝ → ℝ},
+                QuadraticTwists.Rank.Test a g →
+                  ∀ (Ms Ns : ℕ) (b ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (k : ℕ) in Filter.atTop,
+                        ∀ x ∈ Set.Icc 0 b, |sideFun (boxAt (J k) P a) Ms Ns g x - tupleInt a Ms (tupleInt a Ns g) x| ≤ ε
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

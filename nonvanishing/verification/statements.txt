@@ -30333,6 +30333,29 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_size_abs_le : ∀ (B 
                             ↑(Nat.multinomial Finset.univ c)) *
                           w ^ s) *
                       G
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf_nonneg : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {n : ℕ} (t : Fin n → B.Place), 0 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftOf B t
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun_vanish : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  {n : ℕ} {g : ℝ → ℝ} {c : ℝ},
+  (∀ (y : ℝ), c ≤ y → g y = 0) →
+    ∀ (x : ℝ), c ≤ x → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun B n g x = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_vanish : ∀ (a : ℝ),
+  0 < a →
+    ∀ {F : ℝ → ℝ} {c : ℝ},
+      (∀ (y : ℝ), c ≤ y → F y = 0) →
+        ∀ (cs : List ℕ) (x : ℝ), c ≤ x → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt a cs F x = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_smooth : ∀ (a : ℝ) (n : ℕ) {g : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) g → ContDiff ℝ (↑⊤) (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a n g)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_vanish : ∀ (a : ℝ),
+  0 < a →
+    ∀ {g : ℝ → ℝ} {c : ℝ},
+      (∀ (y : ℝ), c ≤ y → g y = 0) →
+        ∀ (n : ℕ) (x : ℝ), c ≤ x → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a n g x = 0
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_test : ∀ (a : ℝ),
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (n : ℕ), QuadraticTwists.Rank.Test a (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a n g)
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
@@ -30442,6 +30465,25 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_abs_le : ∀ (J : ℕ
                                 |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun
                                       (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a) n F x| ≤
                                   C * G
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_uniform : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance)
+  (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {g : ℝ → ℝ},
+                QuadraticTwists.Rank.Test a g →
+                  ∀ (Ms Ns : ℕ) (b ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (k : ℕ) in Filter.atTop,
+                        ∀ x ∈ Set.Icc 0 b,
+                          |QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sideFun
+                                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt (J k) P a) Ms Ns g x -
+                                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a Ms
+                                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a Ns g) x| ≤
+                            ε
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left : ∀ (a b : ℕ),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne (a + 1) b = 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right : ∀ (a b : ℕ),

@@ -529,6 +529,22 @@ and nothing else about the function is used.  This is the operator bound
 that lets the inner object of one index be replaced by its limit at a
 cost that vanishes.
 
+### One index of (21.5) converges
+
+`side_uniform` is the limit of one index, uniformly in the base point on
+any window: the object of (21.4) at the order of the `s`-derivatives
+applied to the object at the order of the `t`-derivatives, which is the
+pair of factors the manuscript writes as `(1+sJ)` and `(1+tJ)`.  The
+proof splits the difference in two.  The inner object is replaced by its
+limit; the cost is the operator bound `tuple_abs_le` times the uniform
+error of `tuple_uniform`, and the window needed for that error is only
+the support of the test function, because beyond it both the object and
+its limit vanish -- `tupleFun_vanish` since every shift is nonnegative,
+`tupleInt_vanish` since the integration variable only moves the point up.
+What is left is `tuple_uniform` once more, for the limit function, which
+`tupleInt_test` shows to be a test function on the same window: smooth
+by `nestedInt_smooth` and supported where the original is.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

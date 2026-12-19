@@ -14,7 +14,7 @@ noncomputable section
 namespace QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
 open Sieve TraceError Filter Topology Finset Real Squarefree Typical HarmonicBox
 open QuadraticTwists.Leibniz
-open scoped Classical
+open scoped Classical ContDiff
 
 /-- The multiplicity of a place in a tuple, as counted in (21.4) and in
 the Leibniz expansion of (21.5), is the same count. -/
@@ -1817,6 +1817,66 @@ theorem tuple_size_abs_le {w G : ℝ} (hw : 0 ≤ w) (hG0 : 0 ≤ G) {F : ℝ �
         have := hR
         linarith
 
+/-- The shift of a tuple is nonnegative. -/
+theorem shiftOf_nonneg {n : ℕ} (t : Fin n → B.Place) : 0 ≤ shiftOf B t :=
+  Finset.sum_nonneg fun j _ => coordLog_place_nonneg B j
+
+/-- A test function vanishing from `c` on makes the object of (21.4)
+vanish from `c` on: every shift is nonnegative. -/
+theorem tupleFun_vanish {n : ℕ} {g : ℝ → ℝ} {c : ℝ} (hg : ∀ y, c ≤ y → g y = 0)
+    (x : ℝ) (hx : c ≤ x) : tupleFun B n g x = 0 := by
+  rw [tupleFun]
+  refine Finset.sum_eq_zero fun t _ => ?_
+  rw [hg (shiftOf B t + x) (by linarith [shiftOf_nonneg B t])]
+  ring
+
+/-- A function vanishing from `c` on makes every nested integral vanish
+from `c` on: the integration variable only moves the point up. -/
+theorem nestedInt_vanish (a : ℝ) (ha : 0 < a) {F : ℝ → ℝ} {c : ℝ}
+    (hF : ∀ y, c ≤ y → F y = 0) :
+    ∀ (cs : List ℕ) (x : ℝ), c ≤ x → nestedInt a cs F x = 0 := by
+  intro cs
+  induction cs with
+  | nil => intro x hx; exact hF x hx
+  | cons m cs ih =>
+    intro x hx
+    rw [nestedInt, shiftPow]
+    have hzero : Set.EqOn (fun t => t^m * nestedInt a cs F (x + t))
+        (fun _ => (0:ℝ)) (Set.uIcc (0:ℝ) a) := by
+      intro t ht
+      have ht' : t ∈ Set.Icc (0:ℝ) a := by rwa [Set.uIcc_of_le ha.le] at ht
+      show t^m * nestedInt a cs F (x + t) = 0
+      rw [ih (x + t) (by linarith [ht'.1])]
+      ring
+    rw [intervalIntegral.integral_congr hzero]
+    simp
+
+/-- The limit object of (21.4) is smooth. -/
+theorem tupleInt_smooth (a : ℝ) (n : ℕ) {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) :
+    ContDiff ℝ ∞ (tupleInt a n g) := by
+  have h : ∀ cs : List ℕ, ContDiff ℝ ∞ (fun x => nestedInt a cs g x) :=
+    fun cs => nestedInt_smooth a cs g hg
+  unfold tupleInt
+  exact contDiff_const.mul (ContDiff.sum fun s _ => contDiff_const.mul
+    (ContDiff.sum fun c _ => contDiff_const.mul (h _)))
+
+/-- The limit object of (21.4) vanishes where the test function does. -/
+theorem tupleInt_vanish (a : ℝ) (ha : 0 < a) {g : ℝ → ℝ} {c : ℝ}
+    (hg : ∀ y, c ≤ y → g y = 0) (n : ℕ) (x : ℝ) (hx : c ≤ x) :
+    tupleInt a n g x = 0 := by
+  rw [tupleInt]
+  refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun s _ => ?_)
+  refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun cc _ => ?_)
+  rw [nestedInt_vanish a ha hg _ x hx]
+  ring
+
+/-- The limit object of (21.4) is itself a test function on the same
+window, so it may be fed to the outer object of one index of (21.5). -/
+theorem tupleInt_test (a : ℝ) (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : ℕ) :
+    Rank.Test a (tupleInt a n g) := by
+  obtain ⟨hsm, c, hca, hvan⟩ := hg
+  exact ⟨tupleInt_smooth a n hsm, c, hca, fun x hx => tupleInt_vanish a ha hvan n x hx⟩
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -2005,5 +2065,60 @@ theorem tuple_abs_le (ha : 0 < a) (n : ℕ) :
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     exact tuple_size_abs_le (boxAt (J k) P a) hWnn hG0 hFG hx s n
       (fun m hmn => hklev m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn)))
+
+include E hd hm hw hq in
+/-- **One index of (21.5) converges, uniformly in the base point.**  The
+limit is the object of (21.4) at the order of the `s`-derivatives applied
+to the object at the order of the `t`-derivatives: the two factors of the
+manuscript, each with its own levels.  The inner object is replaced by
+its limit at a cost bounded by `tuple_abs_le` times the uniform error of
+`tuple_uniform`, which needs the window only up to the support of the
+test function, since beyond it both objects vanish; the outer object is
+then `tuple_uniform` again, for the limit function, a test function on
+the same window by `tupleInt_test`. -/
+theorem side_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g)
+    (Ms Ns : ℕ) (b : ℝ) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ x ∈ Set.Icc (0:ℝ) b,
+      |sideFun (boxAt (J k) P a) Ms Ns g x
+        - tupleInt a Ms (tupleInt a Ns g) x| ≤ ε := by
+  classical
+  obtain ⟨hsm, c, hca, hvan⟩ := hg
+  obtain ⟨C, hC0, hCk⟩ := tuple_abs_le J P E hd hm hw hq ha Ms
+  have hden : (0:ℝ) < 2*(C+1) := by linarith
+  have hε' : 0 < ε/(2*(C+1)) := by positivity
+  have h1 := tuple_uniform J P E hd hm hw hq ha ⟨hsm, c, hca, hvan⟩ Ns (max b c)
+    (ε/(2*(C+1))) hε'
+  have h2 := tuple_uniform J P E hd hm hw hq ha
+    (tupleInt_test a ha ⟨hsm, c, hca, hvan⟩ Ns) Ms b (ε/2) (by positivity)
+  filter_upwards [hCk, h1, h2] with k hk hk1 hk2
+  intro x hx
+  rw [side_eq_tuple_base (boxAt (J k) P a) Ms Ns g x]
+  have hsplit : tupleFun (boxAt (J k) P a) Ms
+          (tupleFun (boxAt (J k) P a) Ns g) x
+        - tupleInt a Ms (tupleInt a Ns g) x
+      = tupleFun (boxAt (J k) P a) Ms
+          (fun y => tupleFun (boxAt (J k) P a) Ns g y - tupleInt a Ns g y) x
+        + (tupleFun (boxAt (J k) P a) Ms (tupleInt a Ns g) x
+            - tupleInt a Ms (tupleInt a Ns g) x) := by
+    rw [tupleFun_sub]
+    ring
+  rw [hsplit]
+  refine (abs_add _ _).trans ?_
+  have hA : |tupleFun (boxAt (J k) P a) Ms
+      (fun y => tupleFun (boxAt (J k) P a) Ns g y - tupleInt a Ns g y) x|
+      ≤ C * (ε/(2*(C+1))) := by
+    refine hk _ (ε/(2*(C+1))) hε'.le ?_ x hx.1
+    intro y hy
+    rcases le_or_lt y c with hyc | hyc
+    · exact hk1 y ⟨hy, le_trans hyc (le_max_right _ _)⟩
+    · rw [tupleFun_vanish (boxAt (J k) P a) hvan y hyc.le,
+        tupleInt_vanish a ha hvan Ns y hyc.le, sub_zero, abs_zero]
+      exact hε'.le
+  have hB : |tupleFun (boxAt (J k) P a) Ms (tupleInt a Ns g) x
+      - tupleInt a Ms (tupleInt a Ns g) x| ≤ ε/2 := hk2 x hx
+  have hC : C * (ε/(2*(C+1))) ≤ ε/2 := by
+    rw [mul_div_assoc', div_le_iff₀ hden]
+    nlinarith [hε.le, hC0]
+  linarith
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile
