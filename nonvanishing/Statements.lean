@@ -3781,6 +3781,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_abs_le
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_uniform
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_bounded
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_prod_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

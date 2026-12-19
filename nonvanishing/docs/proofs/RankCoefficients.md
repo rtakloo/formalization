@@ -545,6 +545,18 @@ What is left is `tuple_uniform` once more, for the limit function, which
 `tupleInt_test` shows to be a test function on the same window: smooth
 by `nestedInt_smooth` and supported where the original is.
 
+### The two indices together
+
+`side_bounded` records that one index is eventually bounded on a window:
+it is within one of its limit, and that limit is continuous, so bounded
+on the compact window.  `side_prod_uniform` then has the product of the
+two indices converge to the product of the limits, uniformly in the base
+point: write the difference as `(A_k-A)·B_k + A·(B_k-B)`, bound the first
+factor of each term by `side_uniform` and the second by `side_bounded`
+and by continuity of the limit.  The product is what the common
+evaluation averages, one base point at a time, so this is the last step
+before the evaluation itself is passed to the limit.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

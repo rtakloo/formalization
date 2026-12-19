@@ -3780,6 +3780,8 @@ QuadraticTwists/SimpleZeroMixedGate.lean	1941	QuadraticTwists.Arithmetic.Joint.L
 QuadraticTwists/SimpleZeroMixedGate.lean	1963	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_uniform
 QuadraticTwists/SimpleZeroMixedGate.lean	2026	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_abs_le
 QuadraticTwists/SimpleZeroMixedGate.lean	2079	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_uniform
+QuadraticTwists/SimpleZeroMixedGate.lean	2127	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_bounded
+QuadraticTwists/SimpleZeroMixedGate.lean	2152	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_prod_uniform
 QuadraticTwists/SimpleZeroMixedTuples.lean	47	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 QuadraticTwists/SimpleZeroMixedTuples.lean	49	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 QuadraticTwists/SimpleZeroMixedTuples.lean	51	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

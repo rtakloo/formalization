@@ -2121,4 +2121,81 @@ theorem side_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g)
     nlinarith [hε.le, hC0]
   linarith
 
+include E hd hm hw hq in
+/-- One index of (21.5) is eventually bounded on a window, since it is
+within one of its limit and that limit is continuous. -/
+theorem side_bounded (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g)
+    (Ms Ns : ℕ) (b : ℝ) :
+    ∃ S : ℝ, 0 ≤ S ∧ ∀ᶠ k in atTop, ∀ x ∈ Set.Icc (0:ℝ) b,
+      |sideFun (boxAt (J k) P a) Ms Ns g x| ≤ S := by
+  have hcont : Continuous (tupleInt a Ms (tupleInt a Ns g)) :=
+    (tupleInt_smooth a Ms (tupleInt_smooth a Ns hg.1)).continuous
+  obtain ⟨S0, hS0⟩ := (isCompact_Icc (a := (0:ℝ)) (b := b)).exists_bound_of_continuousOn
+    hcont.continuousOn
+  refine ⟨|S0| + 1, by positivity, ?_⟩
+  filter_upwards [side_uniform J P E hd hm hw hq ha hg Ms Ns b 1 one_pos] with k hk
+  intro x hx
+  have h1 := hk x hx
+  have h2 : |tupleInt a Ms (tupleInt a Ns g) x| ≤ S0 := by
+    have := hS0 x hx
+    rwa [Real.norm_eq_abs] at this
+  have h3 := abs_sub_abs_le_abs_sub (sideFun (boxAt (J k) P a) Ms Ns g x)
+    (tupleInt a Ms (tupleInt a Ns g) x)
+  have h4 : S0 ≤ |S0| := le_abs_self S0
+  linarith
+
+include E hd hm hw hq in
+/-- **The two indices of (21.5) converge together, uniformly in the base
+point.**  Their product is what the common evaluation averages, one base
+point at a time, so this is the last step before the evaluation itself
+is passed to the limit. -/
+theorem side_prod_uniform (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
+    (hf : Rank.Test a f) (M₁ N₁ M₂ N₂ : ℕ) (b ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ x ∈ Set.Icc (0:ℝ) b,
+      |sideFun (boxAt (J k) P a) M₁ N₁ g x * sideFun (boxAt (J k) P a) M₂ N₂ f x
+        - tupleInt a M₁ (tupleInt a N₁ g) x * tupleInt a M₂ (tupleInt a N₂ f) x|
+          ≤ ε := by
+  obtain ⟨S, hS0, hSk⟩ := side_bounded J P E hd hm hw hq ha hf M₂ N₂ b
+  have hcont : Continuous (tupleInt a M₁ (tupleInt a N₁ g)) :=
+    (tupleInt_smooth a M₁ (tupleInt_smooth a N₁ hg.1)).continuous
+  obtain ⟨R0, hR0⟩ := (isCompact_Icc (a := (0:ℝ)) (b := b)).exists_bound_of_continuousOn
+    hcont.continuousOn
+  have hden : (0:ℝ) < 2*(S + |R0| + 1) := by positivity
+  have hη : 0 < ε/(2*(S + |R0| + 1)) := by positivity
+  filter_upwards [hSk, side_uniform J P E hd hm hw hq ha hg M₁ N₁ b _ hη,
+    side_uniform J P E hd hm hw hq ha hf M₂ N₂ b _ hη] with k h1 h2 h3
+  intro x hx
+  have e1 := h2 x hx
+  have e2 := h3 x hx
+  have e3 := h1 x hx
+  have hR : |tupleInt a M₁ (tupleInt a N₁ g) x| ≤ |R0| := by
+    have := hR0 x hx
+    rw [Real.norm_eq_abs] at this
+    exact this.trans (le_abs_self R0)
+  have key : sideFun (boxAt (J k) P a) M₁ N₁ g x *
+        sideFun (boxAt (J k) P a) M₂ N₂ f x
+      - tupleInt a M₁ (tupleInt a N₁ g) x * tupleInt a M₂ (tupleInt a N₂ f) x
+      = (sideFun (boxAt (J k) P a) M₁ N₁ g x
+            - tupleInt a M₁ (tupleInt a N₁ g) x) *
+          sideFun (boxAt (J k) P a) M₂ N₂ f x
+        + tupleInt a M₁ (tupleInt a N₁ g) x *
+          (sideFun (boxAt (J k) P a) M₂ N₂ f x
+            - tupleInt a M₂ (tupleInt a N₂ f) x) := by ring
+  rw [key]
+  refine (abs_add _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  have b1 : |sideFun (boxAt (J k) P a) M₁ N₁ g x
+        - tupleInt a M₁ (tupleInt a N₁ g) x| *
+      |sideFun (boxAt (J k) P a) M₂ N₂ f x| ≤ (ε/(2*(S + |R0| + 1))) * S :=
+    mul_le_mul e1 e3 (abs_nonneg _) hη.le
+  have b2 : |tupleInt a M₁ (tupleInt a N₁ g) x| *
+      |sideFun (boxAt (J k) P a) M₂ N₂ f x
+        - tupleInt a M₂ (tupleInt a N₂ f) x|
+      ≤ |R0| * (ε/(2*(S + |R0| + 1))) :=
+    mul_le_mul hR e2 (abs_nonneg _) (abs_nonneg _)
+  have b3 : (ε/(2*(S + |R0| + 1))) * S + |R0| * (ε/(2*(S + |R0| + 1))) ≤ ε := by
+    rw [div_mul_eq_mul_div, mul_div_assoc', div_add_div_same, div_le_iff₀ hden]
+    nlinarith [hε.le, hS0, abs_nonneg R0]
+  linarith
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

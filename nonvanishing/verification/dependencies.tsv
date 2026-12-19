@@ -1196,3 +1196,4 @@ QuadraticTwists.Law.moment_nonneg			Law Law.avg Law.moment Law.w
 QuadraticTwists.Law.restricted_moment_le			Law Law.avg Law.moment Law.w
 QuadraticTwists.Law.cross_sq			Law Law.sq Law.w
 QuadraticTwists.Law.norm_triangle	Law.cross_sq Law.norm_nonneg Law.norm_sq Law.sq_nonneg'	Law.cross_sq Law.norm_nonneg Law.norm_sq Law.sq_nonneg'	Law Law.norm Law.sq Law.w
+QuadraticTwists.Law.norm_const_two			Law Law.mass Law.norm Law.sq Law.w
