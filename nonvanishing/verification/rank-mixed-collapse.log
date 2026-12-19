@@ -1,0 +1,17 @@
+@tupleInt_collapse : ∀ {a : ℝ},
+  0 < a →
+    ∀ (n : ℕ) {F : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) F →
+        VanishPast a F → ∀ {x : ℝ}, 0 ≤ x → tupleInt a n F x = (-1) ^ n * (↑n.factorial * cancelSeq n) * iterAvg a n F x
+@tupleInt_zero_eq : ∀ {a : ℝ},
+  0 < a → ∀ {F : ℝ → ℝ}, ContDiff ℝ (↑⊤) F → VanishPast a F → ∀ {x : ℝ}, 0 ≤ x → tupleInt a 0 F x = F x
+@tupleInt_one_eq : ∀ {a : ℝ},
+  0 < a → ∀ {F : ℝ → ℝ}, ContDiff ℝ (↑⊤) F → VanishPast a F → ∀ {x : ℝ}, 0 ≤ x → tupleInt a 1 F x = shiftPow a 0 F x
+@tupleInt_two_le : ∀ {a : ℝ},
+  0 < a → ∀ {n : ℕ}, 2 ≤ n → ∀ {F : ℝ → ℝ}, ContDiff ℝ (↑⊤) F → VanishPast a F → ∀ {x : ℝ}, 0 ≤ x → tupleInt a n F x = 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

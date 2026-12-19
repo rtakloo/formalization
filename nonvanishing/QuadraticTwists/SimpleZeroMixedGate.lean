@@ -3152,6 +3152,87 @@ theorem corr_config_le {g f : ℝ → ℝ} {G Fb : ℝ} (hG0 : 0 ≤ G) (hF0 : 0
     _ = (4^(m+n) * 8^(m+n) * (G * Fb * (a+1))) *
         (|pureProd B (Fin.append c e)| * Inv) := by ring
 
+/-- **The object of (21.4) collapses.**  Every composition of `n` into
+positive parts lands on one and the same `n`-fold average
+(`nestedInt_factorial`), the factorials telling the compositions apart,
+so the whole object is that average against the numbers of `cancelSeq`. -/
+theorem tupleInt_collapse {a : ℝ} (ha : 0 < a) (n : ℕ) {F : ℝ → ℝ}
+    (hF : ContDiff ℝ ∞ F) (hV : VanishPast a F) {x : ℝ} (hx : 0 ≤ x) :
+    tupleInt a n F x
+      = (-1:ℝ)^n * ((n.factorial : ℝ) * cancelSeq n) * iterAvg a n F x := by
+  classical
+  have hval : ∀ s : ℕ, (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+        (fun c => ∀ r, c r ≠ 0),
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        nestedInt a (List.ofFn (fun r => c r - 1)) F x)
+      = (n.factorial : ℝ) * compSum s n * iterAvg a n F x := by
+    intro s
+    rw [← multinomial_factorial_sum s n, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    have hpos : ∀ d ∈ List.ofFn c, 1 ≤ d := by
+      intro d hd
+      obtain ⟨r, rfl⟩ := List.mem_ofFn.mp hd
+      exact Nat.one_le_iff_ne_zero.mpr ((Finset.mem_filter.mp hc).2 r)
+    have hsum : ∑ r : Fin s, c r = n :=
+      (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hc).1).1
+    have hmap : (List.ofFn c).map (fun d => d - 1) = List.ofFn (fun r => c r - 1) := by
+      rw [List.map_ofFn]
+      rfl
+    have hfac := nestedInt_factorial ha (List.ofFn c) hpos F hF hV x hx
+    rw [hmap] at hfac
+    rw [hfac, List.map_ofFn, List.prod_ofFn, List.sum_ofFn, hsum]
+    simp only [Function.comp_apply]
+    ring
+  have hstep : ∀ s ∈ Finset.range (n+1),
+      ((-1:ℝ)^s / (s.factorial : ℝ)) *
+          ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+            (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              nestedInt a (List.ofFn (fun r => c r - 1)) F x
+        = ((-1:ℝ)^s / (s.factorial : ℝ)) * ((n.factorial : ℝ) * compSum s n) *
+          iterAvg a n F x := by
+    intro s _
+    rw [hval s]
+    ring
+  rw [tupleInt, Finset.sum_congr rfl hstep, ← Finset.sum_mul]
+  have hc : (∑ s ∈ Finset.range (n+1),
+      ((-1:ℝ)^s / (s.factorial : ℝ)) * ((n.factorial : ℝ) * compSum s n))
+      = (n.factorial : ℝ) * cancelSeq n := by
+    rw [cancelSeq, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun s _ => by ring
+  rw [hc]
+  ring
+
+/-- At order zero the object of (21.4) is the test itself. -/
+theorem tupleInt_zero_eq {a : ℝ} (ha : 0 < a) {F : ℝ → ℝ}
+    (hF : ContDiff ℝ ∞ F) (hV : VanishPast a F) {x : ℝ} (hx : 0 ≤ x) :
+    tupleInt a 0 F x = F x := by
+  rw [tupleInt_collapse ha 0 hF hV hx, cancelSeq_zero]
+  show (-1:ℝ)^(0:ℕ) * (((Nat.factorial 0 : ℕ) : ℝ) * 1) * F x = F x
+  norm_num
+
+/-- At order one it is the average of the test over the window. -/
+theorem tupleInt_one_eq {a : ℝ} (ha : 0 < a) {F : ℝ → ℝ}
+    (hF : ContDiff ℝ ∞ F) (hV : VanishPast a F) {x : ℝ} (hx : 0 ≤ x) :
+    tupleInt a 1 F x = shiftPow a 0 F x := by
+  rw [tupleInt_collapse ha 1 hF hV hx, cancelSeq_one]
+  show (-1:ℝ)^(1:ℕ) * (((Nat.factorial 1 : ℕ) : ℝ) * (-1)) * shiftPow a 0 F x
+    = shiftPow a 0 F x
+  norm_num
+
+/-- **Beyond order one the object of (21.4) vanishes.**  This is the
+cancellation of `cancelSeq`: the orders two and above contribute
+nothing, which is why only the first two derivatives survive in the
+coefficients of (21.5). -/
+theorem tupleInt_two_le {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 2 ≤ n) {F : ℝ → ℝ}
+    (hF : ContDiff ℝ ∞ F) (hV : VanishPast a F) {x : ℝ} (hx : 0 ≤ x) :
+    tupleInt a n F x = 0 := by
+  rw [tupleInt_collapse ha n hF hV hx, cancelSeq_eq]
+  rcases n with _ | _ | m
+  · omega
+  · omega
+  · norm_num
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

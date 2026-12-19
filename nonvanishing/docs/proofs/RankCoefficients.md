@@ -734,6 +734,20 @@ splits into the main configurations of the pure pairs, which
 the three error terms above, together with the identification of the
 limit with `coeffTest`.
 
+### The object of (21.4) collapses, and so do the binomial counts
+
+Every composition of an order into positive parts lands on one and the
+same iterated average (`nestedInt_factorial` of the first coefficients),
+the factorials telling the compositions apart, so `tupleInt_collapse`
+writes the object of (21.4) as that average against the numbers of
+`cancelSeq`.  Since `cancelSeq` is `1, -1, 0, 0, ...`, the object is the
+test itself at order zero (`tupleInt_zero_eq`), its average over the
+window at order one (`tupleInt_one_eq`), and nothing at all beyond
+(`tupleInt_two_le`).  This is why only the first two derivatives survive
+in the coefficients of (21.5): in the limit of `config_limit` a block
+contributes only when both of its orders, and both of their complements,
+are zero or one.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

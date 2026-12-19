@@ -907,3 +907,7 @@ check(rankprofile + "overlap_tendsto", [rankprofile + "overlap_config_le",
                                        rankprofile + "shift_eval_bound"])
 check(rankprofile + "corr_pairs_tendsto", [rankprofile + "corr_config_le",
                                           rankprofile + "pair_place_sum_tendsto"])
+check(rankprofile + "tupleInt_collapse", [])
+check(rankprofile + "tupleInt_zero_eq", [rankprofile + "tupleInt_collapse"])
+check(rankprofile + "tupleInt_one_eq", [rankprofile + "tupleInt_collapse"])
+check(rankprofile + "tupleInt_two_le", [rankprofile + "tupleInt_collapse"])
