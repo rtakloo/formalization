@@ -3762,8 +3762,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_shift
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_nested
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.non_inj_abs_le
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_diff_bound
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS

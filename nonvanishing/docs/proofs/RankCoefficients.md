@@ -433,6 +433,20 @@ well.  Together they give the convergence of one index of (21.5),
 uniformly in the base point, which is what the product of the two
 indices needs.
 
+### One index converges, uniformly in the base point
+
+`tupleInt` is the limit of one index: the alternating sum over support
+sizes of the iterated shift integrals over the compositions.
+`size_rest_uniform` makes the remainder of one size uniformly small, by
+`non_inj_abs_le` and `rest_dominating_tendsto`; `size_diff_bound` is the
+arithmetic of one size, a factor of absolute value at most one against a
+nested part near its limit and a small remainder.  `tuple_uniform`
+assembles them over the `n+1` sizes: on a window of the base point, one
+index of (21.5) converges uniformly to `tupleInt`.  That uniformity is
+what the product of the two indices needs, since the common evaluation
+can then be moved from the two converging objects to their limits at the
+cost of the total mass.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

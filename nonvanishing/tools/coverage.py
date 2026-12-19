@@ -820,3 +820,9 @@ check(rankprofile + "tuple_nested", [
 check(rankprofile + "non_inj_abs_le", [])
 check(rankprofile + "rest_dominating_tendsto", [])
 check(rankprofile + "size_nested_uniform", [])
+check(rankprofile + "size_diff_bound", [])
+check(rankprofile + "size_rest_uniform", [
+    rankprofile + "non_inj_abs_le", rankprofile + "rest_dominating_tendsto"])
+check(rankprofile + "tuple_uniform", [
+    rankprofile + "tuple_nested", rankprofile + "size_nested_uniform",
+    rankprofile + "size_rest_uniform", rankprofile + "size_diff_bound"])

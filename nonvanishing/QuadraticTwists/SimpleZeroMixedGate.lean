@@ -1589,6 +1589,28 @@ theorem non_inj_abs_le (s n : ℕ) {g : ℝ → ℝ} {G : ℝ} (hG0 : 0 ≤ G)
   refine le_of_le_of_eq (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (hG _ hσ) hP) hm) (by ring)
 
+/-- The limit of one index of (21.5): the alternating sum over support
+sizes of the iterated shift integrals over the compositions. -/
+noncomputable def tupleInt (a : ℝ) (n : ℕ) (g : ℝ → ℝ) (x : ℝ) : ℝ :=
+  (-1:ℝ)^n * ∑ s ∈ Finset.range (n+1), ((-1:ℝ)^s / (s.factorial : ℝ)) *
+    ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+      (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        nestedInt a (List.ofFn (fun r => c r - 1)) g x
+
+/-- The arithmetic of one support size: a factor of absolute value at
+most one, a nested part close to its limit and a small remainder. -/
+theorem size_diff_bound {A T R I ε : ℝ} (hA : |A| ≤ 1) (hT : |T - I| ≤ ε)
+    (hR : |R| ≤ ε) : |A * (T - R) - A * I| ≤ 2 * ε := by
+  have h1 : A * (T - R) - A * I = A * ((T - I) - R) := by ring
+  have h2 : |(T - I) - R| ≤ ε + ε := by
+    have h3 := abs_add (T - I) (-R)
+    rw [abs_neg] at h3
+    refine (le_of_eq ?_).trans (h3.trans (add_le_add hT hR))
+    rw [sub_eq_add_neg]
+  rw [h1, abs_mul]
+  refine (mul_le_mul hA h2 (abs_nonneg _) zero_le_one).trans (le_of_eq ?_)
+  ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
@@ -1646,5 +1668,87 @@ theorem size_nested_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) 
   refine (Finset.sum_le_sum hterm).trans ?_
   rw [← Finset.sum_mul, ← hCs, mul_div_assoc', div_le_iff₀ (by positivity)]
   nlinarith [hε.le, hCs0]
+
+include E hd hm hw hq in
+/-- At one support size the tuples with a repeated place are uniformly
+small. -/
+theorem size_rest_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (s n : ℕ)
+    (b : ℝ) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ x ∈ Set.Icc (0:ℝ) b,
+      |∑ t ∈ (univ : Finset (Fin s → (boxAt (J k) P a).Place)).filter
+          (fun t => ¬ Function.Injective t),
+          (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              ((∏ r, coordLog (J k) (t r).val ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+                g ((∑ r, coordLog (J k) (t r).val) + x)))| ≤ ε := by
+  classical
+  obtain ⟨G, hG0, hG⟩ := test_bound hg
+  have hpos : (0:ℝ) < ε/(G+1) := by positivity
+  filter_upwards [Filter.Tendsto.eventually_le_const hpos
+    (rest_dominating_tendsto J P E hd hm hw hq ha s n)] with k hk x hx
+  refine (non_inj_abs_le (boxAt (J k) P a) s n hG0 hG hx.1).trans ?_
+  refine (mul_le_mul_of_nonneg_left hk hG0).trans ?_
+  rw [mul_div_assoc', div_le_iff₀ (by positivity)]
+  nlinarith [hε.le, hG0]
+
+include E hd hm hw hq in
+/-- One index of (21.5) converges to its iterated integrals uniformly on
+a window of the base point. -/
+theorem tuple_uniform (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g) (n : ℕ) (b : ℝ)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ x ∈ Set.Icc (0:ℝ) b,
+      |tupleFun (boxAt (J k) P a) n g x - tupleInt a n g x| ≤ ε := by
+  classical
+  have hε1 : (0:ℝ) < ε / (2 * (n+1)) := by positivity
+  have hnest : ∀ᶠ k in atTop, ∀ s ∈ Finset.range (n+1), ∀ x ∈ Set.Icc (0:ℝ) b,
+      |(∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            nestedPrime (boxAt (J k) P a) (List.ofFn (fun r => c r - 1)) g x)
+        - ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+          (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+            nestedInt a (List.ofFn (fun r => c r - 1)) g x| ≤ ε / (2 * (n+1)) :=
+    (eventually_all_finset _).mpr fun s _ =>
+      size_nested_uniform J P E hd hm hw hq ha hg s n b _ hε1
+  have hrest : ∀ᶠ k in atTop, ∀ s ∈ Finset.range (n+1), ∀ x ∈ Set.Icc (0:ℝ) b,
+      |∑ t ∈ (univ : Finset (Fin s → (boxAt (J k) P a).Place)).filter
+          (fun t => ¬ Function.Injective t),
+          (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              ((∏ r, coordLog (J k) (t r).val ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+                g ((∑ r, coordLog (J k) (t r).val) + x)))| ≤ ε / (2 * (n+1)) :=
+    (eventually_all_finset _).mpr fun s _ =>
+      size_rest_uniform J P E hd hm hw hq ha hg s n b _ hε1
+  filter_upwards [hnest, hrest] with k hk1 hk2 x hx
+  rw [tuple_nested, tupleInt, ← mul_sub, abs_mul,
+    show |(-1:ℝ)^n| = 1 from by rw [abs_pow, abs_neg, abs_one, one_pow], one_mul,
+    ← Finset.sum_sub_distrib]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have hbound : ∀ s ∈ Finset.range (n+1),
+      |((-1:ℝ)^s / (s.factorial : ℝ)) *
+          ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+              (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                nestedPrime (boxAt (J k) P a) (List.ofFn (fun r => c r - 1)) g x)
+            - ∑ t ∈ (univ : Finset (Fin s → (boxAt (J k) P a).Place)).filter
+                (fun t => ¬ Function.Injective t),
+              (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter
+                  (fun c => ∀ r, c r ≠ 0),
+                (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+                  ((∏ r, coordLog (J k) (t r).val ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+                    g ((∑ r, coordLog (J k) (t r).val) + x))))
+        - ((-1:ℝ)^s / (s.factorial : ℝ)) *
+          ∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0),
+            (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+              nestedInt a (List.ofFn (fun r => c r - 1)) g x|
+      ≤ 2 * (ε / (2 * (n+1))) := by
+    intro s hs
+    have hA : |((-1:ℝ)^s / (s.factorial : ℝ))| ≤ 1 := by
+      rw [abs_div, abs_pow, abs_neg, abs_one, one_pow, Nat.abs_cast, div_le_one (by positivity)]
+      exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero s)
+    exact size_diff_bound hA (hk1 s hs x hx) (hk2 s hs x hx)
+  refine (Finset.sum_le_sum hbound).trans ?_
+  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+  refine le_of_eq ?_
+  have hne : ((n:ℝ) + 1) ≠ 0 := by positivity
+  field_simp <;> ring
 
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

@@ -1,0 +1,43 @@
+tupleInt : ℝ → ℕ → (ℝ → ℝ) → ℝ → ℝ
+@size_diff_bound : ∀ {A T R I ε : ℝ}, |A| ≤ 1 → |T - I| ≤ ε → |R| ≤ ε → |A * (T - R) - A * I| ≤ 2 * ε
+size_rest_uniform : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {g : ℝ → ℝ},
+                QuadraticTwists.Rank.Test a g →
+                  ∀ (s n : ℕ) (b ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (k : ℕ) in Filter.atTop,
+                        ∀ x ∈ Set.Icc 0 b,
+                          |∑ t ∈ {t | ¬Function.Injective t},
+                                ∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0},
+                                  ↑(Nat.multinomial Finset.univ c) *
+                                    ((∏ r, coordLog (J k) ↑(t r) ^ c r / ((boxAt (J k) P a).p (t r) - 1)) *
+                                      g (∑ r, coordLog (J k) ↑(t r) + x))| ≤
+                            ε
+tuple_uniform : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    0 ≤ δ →
+      0 < M →
+        Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+          (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ M * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+            0 < a →
+              ∀ {g : ℝ → ℝ},
+                QuadraticTwists.Rank.Test a g →
+                  ∀ (n : ℕ) (b ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (k : ℕ) in Filter.atTop,
+                        ∀ x ∈ Set.Icc 0 b, |tupleFun (boxAt (J k) P a) n g x - tupleInt a n g x| ≤ ε
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_diff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
