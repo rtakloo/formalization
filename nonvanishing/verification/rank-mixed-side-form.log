@@ -1,0 +1,5 @@
+side_eq_tuple_tuple : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) (M N : ℕ) (g : ℝ → ℝ) (x : ℝ),
+  sideFun B M N g x = tupleFun B M (fun y => tupleFun B N g (y + x)) 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -30277,6 +30277,11 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_pair_grouped : ∀ (B 
             F
               (∑ j ∈ S₁, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j +
                 ∑ j ∈ S₂, QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.coordLog B.J ↑j)
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.side_eq_tuple_tuple : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box)
+  (M N : ℕ) (g : ℝ → ℝ) (x : ℝ),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sideFun B M N g x =
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun B M
+      (fun y => QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleFun B N g (y + x)) 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

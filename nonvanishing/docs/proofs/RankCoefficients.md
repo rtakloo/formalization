@@ -491,6 +491,22 @@ manuscript.  The configurations where a prime appears in both supports
 carry an inverse factor from each and vanish, so the gate costs nothing
 in the limit.
 
+### One index as an object applied to an object
+
+`side_eq_tuple_tuple` is the form the limit is actually taken in: one
+index of (21.5) is the object of (21.4) at the order of its
+`s`-derivatives, applied to the object of its `t`-derivatives shifted by
+the base point.  No grouping is needed for it, only the two definitions.
+Its value is that both factors are already understood: the inner object
+converges uniformly in its base point by `tuple_uniform`, and the outer
+one is, after `tuple_nested`, a sum of nested prime sums, which
+`nestedPrime_abs_le` bounds by the total weight of their levels times
+the supremum of the function and which `nestedPrime_sub` makes linear in
+that function.  So the inner object may be replaced by its limit at a
+cost that vanishes, and the fixed limit function, smooth by
+`nestedInt_smooth`, is then a legitimate argument for
+`nested_prime_limit`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

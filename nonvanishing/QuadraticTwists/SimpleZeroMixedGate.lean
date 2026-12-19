@@ -1647,6 +1647,20 @@ theorem pure_pair_grouped {M N : ℕ} (F : ℝ → ℝ) :
   simp only [Finset.mul_sum, Finset.sum_mul, pow_add]
   exact Finset.sum_congr rfl fun S₁ _ => Finset.sum_congr rfl fun S₂ _ => by ring
 
+/-- One index of (21.5) is the object of (21.4) at the order of its
+`s`-derivatives, applied to the object of its `t`-derivatives.  This is
+the form the limit is taken in: the inner object converges uniformly in
+its base point, and the outer one is a nested sum whose levels have
+bounded total weight. -/
+theorem side_eq_tuple_tuple (M N : ℕ) (g : ℝ → ℝ) (x : ℝ) :
+    sideFun B M N g x = tupleFun B M (fun y => tupleFun B N g (y + x)) 0 := by
+  rw [sideFun_nested, tupleFun]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [tupleFun, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [show shiftOf B e + (shiftOf B c + 0 + x) = shiftOf B c + shiftOf B e + x from by ring]
+  ring
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

@@ -827,3 +827,4 @@ check(rankprofile + "tuple_uniform", [
     rankprofile + "tuple_nested", rankprofile + "size_nested_uniform",
     rankprofile + "size_rest_uniform", rankprofile + "size_diff_bound"])
 check(rankprofile + "pure_pair_grouped", [rankprofile + "pure_tuple_grouped"])
+check(rankprofile + "side_eq_tuple_tuple", [rankprofile + "sideFun_nested"])
