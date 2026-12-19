@@ -3782,6 +3782,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tuple_gate_split
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_filter_comm
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_sum_split
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pureProd_abs
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_abs_grouped
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_abs_sum_le
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

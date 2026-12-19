@@ -2068,6 +2068,108 @@ theorem config_sum_split {Mn Nn : ℕ} (Φ : ℝ → ℝ → ℝ) :
       (fun c₁ c₂ => (pureProd B c₁ * pureProd B e₁) * (pureProd B c₂ * pureProd B e₂) *
                 Φ (shiftOf B c₁ + shiftOf B e₁) (shiftOf B c₂ + shiftOf B e₂)) p₁.1 p₁.2)
 
+/-- The absolute value of a pure product: the signs of `pure_prod_sign`
+cancel, leaving the inverse factors and the logarithms. -/
+theorem pureProd_abs {n : ℕ} (t : Fin n → B.Place) :
+    |pureProd B t|
+      = (∏ j ∈ support B t, 1/(B.p j - 1)) * ∏ i, coordLog B.J (t i).val := by
+  classical
+  have hprod : (∏ j ∈ support B t, coordLog B.J j.val ^ multi t j)
+      = ∏ i, coordLog B.J (t i).val := prod_mult_pow B t (fun j => coordLog B.J j.val)
+  have hnn : (0:ℝ) ≤ (∏ j ∈ support B t, 1/(B.p j - 1)) *
+      ∏ j ∈ support B t, coordLog B.J j.val ^ multi t j := by
+    refine mul_nonneg (Finset.prod_nonneg fun j _ => ?_)
+      (Finset.prod_nonneg fun j _ => pow_nonneg (coordLog_place_nonneg B j) _)
+    have := place_sub_pos B j
+    positivity
+  rw [pureProd, pure_prod_sign B (multi t) (support B t), abs_mul, abs_pow, abs_neg,
+    abs_one, one_pow, one_mul, abs_of_nonneg hnn, hprod]
+
+/-- The absolute pure products, grouped by the support. -/
+theorem pure_abs_grouped {n : ℕ} :
+    (∑ t : Fin n → B.Place, |pureProd B t|)
+      = ∑ S ∈ (univ : Finset B.Place).powerset,
+          (∏ j ∈ S, 1/(B.p j - 1)) * surjSum B S n := by
+  classical
+  rw [← Finset.sum_fiberwise_of_maps_to
+      (t := (univ : Finset B.Place).powerset) (g := fun t : Fin n → B.Place => support B t)
+      (fun t _ => Finset.mem_powerset.mpr (Finset.subset_univ _))]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  have hfib : ∀ t ∈ (univ : Finset (Fin n → B.Place)).filter
+      (fun t => support B t = S),
+      |pureProd B t| = (∏ j ∈ S, 1/(B.p j - 1)) * ∏ i, coordLog B.J (t i).val := by
+    intro t ht
+    have hS : support B t = S := (Finset.mem_filter.mp ht).2
+    rw [pureProd_abs B t, hS]
+  refine (Finset.sum_congr rfl hfib).trans ?_
+  rw [← Finset.mul_sum, surjSum]
+
+/-- **The absolute pure products of one order weigh no more than a
+constant.**  Each size of the expansion is bounded through
+`group_to_nested` with the constant function one: the part with a
+repeated place is nonnegative and may be dropped, and each nested sum is
+bounded by the total weight of its levels. -/
+theorem pure_abs_sum_le {w : ℝ} (hw : 0 ≤ w) (n : ℕ)
+    (hlev : ∀ m, m ≤ n → (∑ j : B.Place,
+      coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w) :
+    (∑ t : Fin n → B.Place, |pureProd B t|)
+      ≤ ∑ s ∈ Finset.range (n+1), (1/(s.factorial:ℝ)) *
+          ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s) := by
+  classical
+  rw [pure_abs_grouped B,
+    powerset_to_sizes B n (fun S => (∏ j ∈ S, 1/(B.p j - 1)) * surjSum B S n)
+      (fun S hS => by
+        show (∏ j ∈ S, 1/(B.p j - 1)) * surjSum B S n = 0
+        rw [surjSum_multinomial, multiTerm_eq_zero_of_card_lt B S hS, mul_zero])]
+  refine Finset.sum_le_sum fun s _ => ?_
+  have hfac : (0:ℝ) < (s.factorial : ℝ) := by exact_mod_cast s.factorial_pos
+  have hcr : ∀ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), ∀ r : Fin s, c r ≤ n ∧ c r ≠ 0 := by
+    intro c hc r
+    have h2 := (Finset.mem_filter.mp hc).2
+    have h1 := (Finset.mem_piAntidiag.mp (Finset.mem_filter.mp hc).1).1
+    refine ⟨?_, h2 r⟩
+    calc c r ≤ ∑ i : Fin s, c i :=
+          Finset.single_le_sum (f := c) (fun i _ => Nat.zero_le _) (mem_univ r)
+      _ = n := h1
+  have hmain : (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        nestedPrime B (List.ofFn (fun r => c r - 1)) (fun _ => (1:ℝ)) 0)
+      ≤ (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s := by
+    refine (Finset.sum_le_sum ?_).trans_eq (Finset.sum_mul _ _ _).symm
+    intro c hc
+    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+    have hcs : ∀ m ∈ List.ofFn (fun r : Fin s => c r - 1),
+        (∑ j : B.Place, coordLog B.J j.val ^ (m+1) / (B.p j - 1)) ≤ w := by
+      intro m hmem
+      obtain ⟨r, hr⟩ := List.mem_ofFn.mp hmem
+      obtain ⟨hle, _⟩ := hcr c hc r
+      have hr' : c r - 1 = m := hr
+      exact hlev m (by omega)
+    have h := nestedPrime_abs_le_nonneg B (F := fun _ => (1:ℝ)) (M := 1) (w := w)
+      (fun _ _ => by simp) hw (List.ofFn (fun r : Fin s => c r - 1)) hcs 0 le_rfl
+    rw [List.length_ofFn, mul_one] at h
+    exact le_trans (le_abs_self _) h
+  have hnon : (0:ℝ) ≤ ∑ t ∈ (univ : Finset (Fin s → B.Place)).filter
+      (fun t => ¬ Function.Injective t),
+      (∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ) *
+        ((∏ r, coordLog B.J (t r).val ^ c r / (B.p (t r) - 1)) *
+          (fun _ : ℝ => (1:ℝ)) (∑ r, coordLog B.J (t r).val))) := by
+    refine Finset.sum_nonneg fun t _ => Finset.sum_nonneg fun c _ => ?_
+    refine mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (Finset.prod_nonneg fun r _ => ?_) (by norm_num))
+    exact div_nonneg (pow_nonneg (coordLog_place_nonneg B (t r)) _) (place_sub_pos B (t r)).le
+  have hgn := group_to_nested B (fun _ => (1:ℝ)) s n
+  have hrw : (∑ S ∈ Finset.powersetCard s (univ : Finset B.Place),
+        (∏ j ∈ S, 1/(B.p j - 1)) * surjSum B S n)
+      = ∑ S ∈ Finset.powersetCard s (univ : Finset B.Place),
+        ((∏ j ∈ S, 1/(B.p j - 1)) * multiTerm B S n *
+          (fun _ : ℝ => (1:ℝ)) (∑ j ∈ S, coordLog B.J j.val)) := by
+    refine Finset.sum_congr rfl fun S _ => ?_
+    rw [surjSum_multinomial]
+    norm_num
+  rw [show (1/(s.factorial:ℝ)) * ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s)
+      = ((∑ c ∈ (Finset.piAntidiag (univ : Finset (Fin s)) n).filter (fun c => ∀ r, c r ≠ 0), (Nat.multinomial (univ : Finset (Fin s)) c : ℝ)) * w^s)/(s.factorial:ℝ) from by ring,
+    le_div_iff₀ hfac, mul_comm, hrw, hgn]
+  linarith
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

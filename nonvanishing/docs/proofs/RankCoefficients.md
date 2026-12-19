@@ -600,6 +600,23 @@ apart.  The summand is already the summand of `side_prod_eval`, which is
 the evaluation of the product of the two indices; what separates them is
 exactly that gate.
 
+### How much the pure products weigh
+
+`pureProd_abs` records that in absolute value a pure product is just the
+inverse factors times the logarithms, the signs of `pure_prod_sign`
+cancelling; `pure_abs_grouped` groups those absolute values by the
+support, as `pure_tuple_grouped` does the signed ones but with no signs
+left.  `pure_abs_sum_le` then bounds the whole weight of one order by a
+constant: `powerset_to_sizes` splits the supports by size,
+`group_to_nested` with the constant function one turns each size into
+nested prime sums less a nonnegative part with a repeated place, which
+may be dropped, and `nestedPrime_abs_le_nonneg` bounds each nested sum by
+the total weight of its levels.  This is the bound the gate of
+`config_sum_split` needs: the configurations it excludes have a prime in
+two of the four groups, and there the weight of the remaining groups is
+what has to be bounded while the shared prime supplies two inverse
+factors.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

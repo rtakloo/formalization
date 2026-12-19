@@ -1,0 +1,16 @@
+pureProd_abs : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ} (t : Fin n → B.Place),
+  |pureProd B t| = (∏ j ∈ support B t, 1 / (B.p j - 1)) * ∏ i, coordLog B.J ↑(t i)
+pure_abs_grouped : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {n : ℕ},
+  ∑ t, |pureProd B t| = ∑ S ∈ Finset.univ.powerset, (∏ j ∈ S, 1 / (B.p j - 1)) * surjSum B S n
+pure_abs_sum_le : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {w : ℝ},
+  0 ≤ w →
+    ∀ (n : ℕ),
+      (∀ m ≤ n, ∑ j, coordLog B.J ↑j ^ (m + 1) / (B.p j - 1) ≤ w) →
+        ∑ t, |pureProd B t| ≤
+          ∑ s ∈ Finset.range (n + 1),
+            1 / ↑s.factorial *
+              ((∑ c ∈ {c ∈ Finset.univ.piAntidiag n | ∀ (r : Fin s), c r ≠ 0}, ↑(Nat.multinomial Finset.univ c)) *
+                w ^ s)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_abs_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

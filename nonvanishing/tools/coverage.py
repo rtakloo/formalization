@@ -850,3 +850,6 @@ check(rankprofile + "config_split", [rankprofile + "pureProd_coords", rankprofil
 check(rankprofile + "sum_filter_comm", [])
 check(rankprofile + "tuple_gate_split", [])
 check(rankprofile + "config_sum_split", [rankprofile + "config_split", rankprofile + "tuple_gate_split", rankprofile + "sum_filter_comm"])
+check(rankprofile + "pureProd_abs", [rankprofile + "pure_prod_sign"])
+check(rankprofile + "pure_abs_grouped", [rankprofile + "pureProd_abs"])
+check(rankprofile + "pure_abs_sum_le", [rankprofile + "pure_abs_grouped"])
