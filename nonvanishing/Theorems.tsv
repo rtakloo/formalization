@@ -2966,6 +2966,13 @@ QuadraticTwists/Rank.lean	520	QuadraticTwists.Rank.Twists.density_tail
 QuadraticTwists/Rank.lean	554	QuadraticTwists.Rank.Legendre.reproduces
 QuadraticTwists/Rank.lean	566	QuadraticTwists.Rank.Legendre.tangent
 QuadraticTwists/Rank.lean	588	QuadraticTwists.Rank.Legendre.sharp
+QuadraticTwists/RankApplyPoisson.lean	22	QuadraticTwists.DoublePoisson.Rank.support_kernel
+QuadraticTwists/RankApplyPoisson.lean	28	QuadraticTwists.DoublePoisson.Rank.regular
+QuadraticTwists/RankApplyPoisson.lean	44	QuadraticTwists.DoublePoisson.Rank.integral_sum
+QuadraticTwists/RankApplyPoisson.lean	61	QuadraticTwists.DoublePoisson.Rank.zero_sum
+QuadraticTwists/RankApplyPoisson.lean	75	QuadraticTwists.DoublePoisson.Rank.original_sum
+QuadraticTwists/RankApplyPoisson.lean	95	QuadraticTwists.DoublePoisson.Rank.packet_sum
+QuadraticTwists/RankApplyPoisson.lean	104	QuadraticTwists.DoublePoisson.Rank.boxes
 QuadraticTwists/RankDyadic.lean	9	QuadraticTwists.DiffTrace.DyadicLog.geometric
 QuadraticTwists/RankDyadic.lean	20	QuadraticTwists.DiffTrace.DyadicLog.power_cost
 QuadraticTwists/RankDyadic.lean	30	QuadraticTwists.DiffTrace.DyadicLog.profile

@@ -375,6 +375,7 @@ import QuadraticTwists.RadialDecay
 import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
+import QuadraticTwists.RankApplyPoisson
 import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound

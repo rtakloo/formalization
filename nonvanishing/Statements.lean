@@ -2967,6 +2967,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Rank.Legendre.reproduces
 #check @QuadraticTwists.Rank.Legendre.tangent
 #check @QuadraticTwists.Rank.Legendre.sharp
+#check @QuadraticTwists.DoublePoisson.Rank.support_kernel
+#check @QuadraticTwists.DoublePoisson.Rank.regular
+#check @QuadraticTwists.DoublePoisson.Rank.integral_sum
+#check @QuadraticTwists.DoublePoisson.Rank.zero_sum
+#check @QuadraticTwists.DoublePoisson.Rank.original_sum
+#check @QuadraticTwists.DoublePoisson.Rank.packet_sum
+#check @QuadraticTwists.DoublePoisson.Rank.boxes
 #check @QuadraticTwists.DiffTrace.DyadicLog.geometric
 #check @QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #check @QuadraticTwists.DiffTrace.DyadicLog.profile

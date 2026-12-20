@@ -1011,3 +1011,14 @@ check(rankkernel + "modulus_bound", [rankkernel + "norm_eq"])
 check(rankkernel + "integral_bound", [rankkernel + "integrable",
                                      rankkernel + "modulus_bound"])
 check(rankkernel + "summable_integrals", [rankkernel + "integral_bound"])
+rankpoisson = "DoublePoisson.Rank."
+check(rankpoisson + "support_kernel", [])
+check(rankpoisson + "regular", [rankkernel + "smooth_cut"])
+check(rankpoisson + "integral_sum", [rankpoisson + "regular",
+                                    rankkernel + "integrable"])
+check(rankpoisson + "zero_sum", [rankpoisson + "integral_sum"])
+check(rankpoisson + "original_sum", [rankpoisson + "support_kernel"])
+check(rankpoisson + "packet_sum", [rankpoisson + "regular"])
+check(rankpoisson + "boxes", [rankpoisson + "original_sum",
+                             rankpoisson + "zero_sum",
+                             rankpoisson + "packet_sum"])

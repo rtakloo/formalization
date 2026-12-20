@@ -2967,6 +2967,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Rank.Legendre.reproduces
 #print axioms QuadraticTwists.Rank.Legendre.tangent
 #print axioms QuadraticTwists.Rank.Legendre.sharp
+#print axioms QuadraticTwists.DoublePoisson.Rank.support_kernel
+#print axioms QuadraticTwists.DoublePoisson.Rank.regular
+#print axioms QuadraticTwists.DoublePoisson.Rank.integral_sum
+#print axioms QuadraticTwists.DoublePoisson.Rank.zero_sum
+#print axioms QuadraticTwists.DoublePoisson.Rank.original_sum
+#print axioms QuadraticTwists.DoublePoisson.Rank.packet_sum
+#print axioms QuadraticTwists.DoublePoisson.Rank.boxes
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.geometric
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.profile

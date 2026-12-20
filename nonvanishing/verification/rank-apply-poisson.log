@@ -1,0 +1,96 @@
+support_kernel : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l u v c : ℕ) (p : ℝ × ℝ),
+  QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p ≠ 0 → 0 < p.1 ∧ 0 < p.2
+@regular : ∀ {ι : Type} {u v : ℕ} (S : QuadraticTwists.DoublePoisson.Partition ι)
+  (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ),
+      0 < u →
+        0 < v →
+          ∀ (c : ℕ) (b : ι),
+            ContDiff ℝ (↑⊤)
+                (QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b) ∧
+              HasCompactSupport
+                  (QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b) ∧
+                ∀ (p : ℝ × ℝ),
+                  QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b p ≠ 0 →
+                    0 < p.1 ∧ 0 < p.2
+@integral_sum : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) (J : QuadraticTwists.Arithmetic.Instance)
+  {u v : ℕ} [inst : Countable ι],
+  QuadraticTwists.DiffTrace.GaussianShift →
+    2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 < QuadraticTwists.Arithmetic.Sieve.K J →
+        2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          ∀ (j l : ℕ),
+            0 < u →
+              0 < v →
+                ∀ (c : ℕ),
+                  HasSum
+                    (fun b =>
+                      ∫ (p : ℝ × ℝ),
+                        QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b p)
+                    (∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p)
+@zero_sum : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) (J : QuadraticTwists.Arithmetic.Instance)
+  {u v : ℕ} [inst : Countable ι],
+  QuadraticTwists.DiffTrace.GaussianShift →
+    2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 < QuadraticTwists.Arithmetic.Sieve.K J →
+        2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          ∀ (j l : ℕ),
+            0 < u →
+              0 < v →
+                ∀ (c N : ℕ),
+                  HasSum
+                    (fun b =>
+                      QuadraticTwists.DoublePoisson.transform N
+                        (QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b) 0)
+                    (QuadraticTwists.DoublePoisson.transform N (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) 0)
+@original_sum : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) (J : QuadraticTwists.Arithmetic.Instance)
+  (D E : QuadraticTwists.Poisson.Primitive) (j l u v c : ℕ),
+  Summable (QuadraticTwists.DoublePoisson.original D E v c (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c)) →
+    HasSum
+      (fun b =>
+        ∑' (p : ℕ × ℕ),
+          QuadraticTwists.DoublePoisson.original D E v c
+            (QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b) p)
+      (∑' (p : ℕ × ℕ),
+        QuadraticTwists.DoublePoisson.original D E v c (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p)
+@packet_sum : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) {D E : QuadraticTwists.Poisson.Primitive}
+  {Q c : ℕ} (J : QuadraticTwists.Arithmetic.Instance) {u v : ℕ} [inst : NeZero c],
+  QuadraticTwists.DoublePoisson.Formula →
+    ∀ (i : QuadraticTwists.Poisson.Period Q D) (k : QuadraticTwists.Poisson.Period Q E),
+      1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+        ∀ (j l : ℕ),
+          0 < u →
+            0 < v →
+              ∀ (b : ι),
+                HasSum (packet S J i k j l u v c b)
+                  (∑' (p : ℕ × ℕ),
+                      QuadraticTwists.DoublePoisson.original D E v c
+                        (QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b)
+                        p -
+                    QuadraticTwists.Poisson.P c i k (↑v) 0 0 *
+                      QuadraticTwists.DoublePoisson.transform (c * Q)
+                        (QuadraticTwists.DoublePoisson.cut S (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) b) 0)
+@boxes : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) {D E : QuadraticTwists.Poisson.Primitive}
+  {Q c : ℕ} (J : QuadraticTwists.Arithmetic.Instance) {u v : ℕ} [inst : Countable ι] [inst : NeZero c],
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.DoublePoisson.Formula →
+      ∀ (i : QuadraticTwists.Poisson.Period Q D) (k : QuadraticTwists.Poisson.Period Q E),
+        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+          2 < QuadraticTwists.Arithmetic.Sieve.K J →
+            2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+              ∀ (j l : ℕ),
+                0 < u →
+                  0 < v →
+                    Summable
+                        (QuadraticTwists.DoublePoisson.original D E v c
+                          (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c)) →
+                      HasSum (fun b => ∑' (z : ℤ × ℤ), packet S J i k j l u v c b z)
+                        (∑' (p : ℕ × ℕ),
+                            QuadraticTwists.DoublePoisson.original D E v c
+                              (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p -
+                          QuadraticTwists.Poisson.P c i k (↑v) 0 0 *
+                            QuadraticTwists.DoublePoisson.transform (c * Q)
+                              (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) 0)
+'QuadraticTwists.DoublePoisson.Rank.integral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.DoublePoisson.Rank.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
