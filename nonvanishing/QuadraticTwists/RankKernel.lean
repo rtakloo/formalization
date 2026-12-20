@@ -1,11 +1,13 @@
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.Kernel
+import QuadraticTwists.RankWeightSmooth
 
 /-! # The two differentiated weights in the double Poisson kernel -/
 noncomputable section
 namespace QuadraticTwists.Arithmetic.RankKernel
 open Real MeasureTheory Set Filter Topology Joint.LogTilt.RankProfile
 open Petersson (bessel order argument)
+open scoped ContDiff
 
 def V (J : Instance) (j : ℕ) (x : ℝ) :=
   DiffTrace.weighted J (T J) j 2 x
@@ -48,6 +50,50 @@ theorem zero (J : Instance) (j l u v : ℕ) :
   rw [integral_indicator measurableSet_Ioi,integral_complex_ofReal]
   rfl
  
+/-- **The differentiated kernel is smooth in the open quadrant.**  The
+same statement as for the undifferentiated kernel of §5, with the two
+differentiated weights in place of the smooth cutoffs; their smoothness
+is the vertical Mellin integral differentiated under the integral sign. -/
+theorem smooth (J : Instance) (hT : 1 ≤ T J) (j l : ℕ) {u v : ℕ} (hu : 0 < u)
+    (hv : 0 < v) (c : ℕ) {p : ℝ × ℝ} (hx : 0 < p.1) (hy : 0 < p.2) :
+    ContDiffAt ℝ ∞ (F J j l u v c) p := by
+  have h1 : ContDiffAt ℝ ∞ Prod.fst p := contDiffAt_fst
+  have h2 : ContDiffAt ℝ ∞ Prod.snd p := contDiffAt_snd
+  have h3 := (contDiffAt_const (c := (u:ℝ))).mul h1
+  have h4 := (contDiffAt_const (c := (v:ℝ))).mul h1
+  have he := ((DiffTrace.WeightSmooth.weight_two J hT j
+      (mul_pos (Nat.cast_pos.mpr hu) hx)).comp p h3).mul
+    ((DiffTrace.WeightSmooth.weight_two J hT l hy).comp p h2)
+  have hq := (h1.mul h2).sqrt (mul_pos hx hy).ne'
+  have ht := (h4.mul h2).sqrt (mul_pos (mul_pos (Nat.cast_pos.mpr hv) hx) hy).ne'
+  have hb := (Kernel.bessel_smooth (order J)).contDiffAt.comp p
+    (((contDiffAt_const (c := 4*π)).mul ht).div_const c)
+  have hd := (he.div hq (Real.sqrt_pos.mpr (mul_pos hx hy)).ne').mul hb
+  apply (Complex.ofRealCLM.contDiff.contDiffAt.comp p hd).congr_of_eventuallyEq
+  filter_upwards [continuous_fst.continuousAt.eventually (eventually_gt_nhds hx),
+    continuous_snd.continuousAt.eventually (eventually_gt_nhds hy)] with q hq1 hq2
+  rw [F,if_pos ⟨hq1,hq2⟩]
+  rfl
+
+/-- **The cut kernel is smooth with compact support in the quadrant.**
+This is the form the double Poisson summation consumes. -/
+theorem smooth_cut (J : Instance) (hT : 1 ≤ T J) (j l : ℕ) {u v : ℕ} (hu : 0 < u)
+    (hv : 0 < v) (c : ℕ) (W : ℝ × ℝ → ℂ) (hw : ContDiff ℝ ∞ W)
+    (hc : HasCompactSupport W) (hs : tsupport W ⊆ {p | 0 < p.1 ∧ 0 < p.2}) :
+    ContDiff ℝ ∞ (fun p => W p * F J j l u v c p) ∧
+      HasCompactSupport (fun p => W p * F J j l u v c p) ∧
+      ∀ p, W p * F J j l u v c p ≠ 0 → 0 < p.1 ∧ 0 < p.2 := by
+  refine ⟨contDiff_iff_contDiffAt.mpr ?_, hc.mul_right (f' := F J j l u v c), ?_⟩
+  · intro p
+    by_cases h : p ∈ tsupport W
+    · exact hw.contDiffAt.mul (smooth J hT j l hu hv c (hs h).1 (hs h).2)
+    · apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
+      filter_upwards [(isClosed_tsupport W).isOpen_compl.eventually_mem h] with q hq
+      have hz : W q = 0 := by_contra fun hn => hq (subset_tsupport W hn)
+      simp [hz]
+  · intro p h
+    exact hs (subset_tsupport W (left_ne_zero_of_mul h))
+
 def G (J : Instance) (j l : ℕ) (u v x : ℝ) :=
   V J j (u*x)*(DiffTrace.B J (T J) l (v*x) - V J l (v*x))/x
 

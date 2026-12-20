@@ -2995,6 +2995,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankFirst.first_finite
 #print axioms QuadraticTwists.Arithmetic.RankKernel.F_nat
 #print axioms QuadraticTwists.Arithmetic.RankKernel.zero
+#print axioms QuadraticTwists.Arithmetic.RankKernel.smooth
+#print axioms QuadraticTwists.Arithmetic.RankKernel.smooth_cut
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series
 #print axioms QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj
@@ -3092,6 +3094,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.RankTail.lower_one
 #print axioms QuadraticTwists.RankTail.exponential_rank
 #print axioms QuadraticTwists.RankTail.simple_zeros
+#print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
+#print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
+#print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
+#print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
+#print axioms QuadraticTwists.DiffTrace.WeightSmooth.weight_two
 #print axioms QuadraticTwists.Exceptions.Ratio.pblock_recip
 #print axioms QuadraticTwists.Exceptions.Ratio.min_le_log_diff
 #print axioms QuadraticTwists.Exceptions.Ratio.weighted_sum

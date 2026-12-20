@@ -1,0 +1,39 @@
+log_deriv : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j d : ℕ) {x : ℝ},
+          0 < x →
+            HasDerivAt (fun y => (QuadraticTwists.DiffTrace.vertical I T j a d (Real.log y)).re)
+              ((QuadraticTwists.DiffTrace.vertical I T j a (d + 1) (Real.log x)).re * x⁻¹) x
+log_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j d : ℕ),
+          ContDiffOn ℝ (↑⊤) (fun y => (QuadraticTwists.DiffTrace.vertical I T j a d (Real.log y)).re) (Set.Ioi 0)
+weighted_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j a) (Set.Ioi 0)
+weight_two : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T : ℝ},
+  1 ≤ T → ∀ (j : ℕ) {x : ℝ}, 0 < x → ContDiffAt ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j 2) x
+smooth : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ) {u v : ℕ},
+      0 < u → 0 < v → ∀ (c : ℕ) {p : ℝ × ℝ}, 0 < p.1 → 0 < p.2 → ContDiffAt ℝ (↑⊤) (F J j l u v c) p
+smooth_cut : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ) {u v : ℕ},
+      0 < u →
+        0 < v →
+          ∀ (c : ℕ) (W : ℝ × ℝ → ℂ),
+            ContDiff ℝ (↑⊤) W →
+              HasCompactSupport W →
+                tsupport W ⊆ {p | 0 < p.1 ∧ 0 < p.2} →
+                  (ContDiff ℝ ↑⊤ fun p => W p * F J j l u v c p) ∧
+                    (HasCompactSupport fun p => W p * F J j l u v c p) ∧
+                      ∀ (p : ℝ × ℝ), W p * F J j l u v c p ≠ 0 → 0 < p.1 ∧ 0 < p.2
+'QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankKernel.smooth_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

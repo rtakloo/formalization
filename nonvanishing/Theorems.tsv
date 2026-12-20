@@ -2992,8 +2992,10 @@ QuadraticTwists/RankFirstTrace.lean	76	QuadraticTwists.Arithmetic.RankFirst.majo
 QuadraticTwists/RankFirstTrace.lean	120	QuadraticTwists.Arithmetic.RankFirst.first_series
 QuadraticTwists/RankFirstTrace.lean	133	QuadraticTwists.Arithmetic.RankFirst.twisted_tail
 QuadraticTwists/RankFirstTrace.lean	147	QuadraticTwists.Arithmetic.RankFirst.first_finite
-QuadraticTwists/RankKernel.lean	22	QuadraticTwists.Arithmetic.RankKernel.F_nat
-QuadraticTwists/RankKernel.lean	35	QuadraticTwists.Arithmetic.RankKernel.zero
+QuadraticTwists/RankKernel.lean	24	QuadraticTwists.Arithmetic.RankKernel.F_nat
+QuadraticTwists/RankKernel.lean	37	QuadraticTwists.Arithmetic.RankKernel.zero
+QuadraticTwists/RankKernel.lean	57	QuadraticTwists.Arithmetic.RankKernel.smooth
+QuadraticTwists/RankKernel.lean	80	QuadraticTwists.Arithmetic.RankKernel.smooth_cut
 QuadraticTwists/RankMixedAFE.lean	27	QuadraticTwists.Arithmetic.RankMixed.pair_series
 QuadraticTwists/RankMixedAFE.lean	62	QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 QuadraticTwists/RankMixedDiagonal.lean	20	QuadraticTwists.Arithmetic.RankMixed.pair_inj
@@ -3091,6 +3093,11 @@ QuadraticTwists/RankTail.lean	373	QuadraticTwists.RankTail.first_detected
 QuadraticTwists/RankTail.lean	392	QuadraticTwists.RankTail.lower_one
 QuadraticTwists/RankTail.lean	422	QuadraticTwists.RankTail.exponential_rank
 QuadraticTwists/RankTail.lean	429	QuadraticTwists.RankTail.simple_zeros
+QuadraticTwists/RankWeightSmooth.lean	19	QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
+QuadraticTwists/RankWeightSmooth.lean	27	QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
+QuadraticTwists/RankWeightSmooth.lean	46	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
+QuadraticTwists/RankWeightSmooth.lean	50	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
+QuadraticTwists/RankWeightSmooth.lean	55	QuadraticTwists.DiffTrace.WeightSmooth.weight_two
 QuadraticTwists/RatioMajorant.lean	39	QuadraticTwists.Exceptions.Ratio.pblock_recip
 QuadraticTwists/RatioMajorant.lean	84	QuadraticTwists.Exceptions.Ratio.min_le_log_diff
 QuadraticTwists/RatioMajorant.lean	108	QuadraticTwists.Exceptions.Ratio.weighted_sum

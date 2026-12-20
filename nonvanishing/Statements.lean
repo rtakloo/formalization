@@ -2995,6 +2995,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankFirst.first_finite
 #check @QuadraticTwists.Arithmetic.RankKernel.F_nat
 #check @QuadraticTwists.Arithmetic.RankKernel.zero
+#check @QuadraticTwists.Arithmetic.RankKernel.smooth
+#check @QuadraticTwists.Arithmetic.RankKernel.smooth_cut
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_series
 #check @QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_inj
@@ -3092,6 +3094,11 @@ import QuadraticTwists
 #check @QuadraticTwists.RankTail.lower_one
 #check @QuadraticTwists.RankTail.exponential_rank
 #check @QuadraticTwists.RankTail.simple_zeros
+#check @QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
+#check @QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
+#check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
+#check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
+#check @QuadraticTwists.DiffTrace.WeightSmooth.weight_two
 #check @QuadraticTwists.Exceptions.Ratio.pblock_recip
 #check @QuadraticTwists.Exceptions.Ratio.min_le_log_diff
 #check @QuadraticTwists.Exceptions.Ratio.weighted_sum

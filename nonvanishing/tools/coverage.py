@@ -981,3 +981,10 @@ check(rankmixed + "off_summable", [rankmixed + "offWeight_le",
                                   "Arithmetic.Cost.divisorBound"])
 check(rankmixed + "mixed_split", [rankmixed + "pair_split_coprime",
                                  rankmixed + "off_summable"])
+weightsmooth = "DiffTrace.WeightSmooth."
+rankkernel = "Arithmetic.RankKernel."
+check(weightsmooth + "log_deriv", [])
+check(weightsmooth + "weighted_smooth", [weightsmooth + "log_smooth"])
+check(weightsmooth + "weight_two", [weightsmooth + "weighted_smoothAt"])
+check(rankkernel + "smooth", [weightsmooth + "weight_two"])
+check(rankkernel + "smooth_cut", [rankkernel + "smooth"])

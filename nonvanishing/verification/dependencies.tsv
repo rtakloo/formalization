@@ -1220,3 +1220,5 @@ QuadraticTwists.DoublePoisson.Window.index_mem	DoublePoisson.Dyadic.scale_pos	Do
 QuadraticTwists.DoublePoisson.Window.Data.q_le			DoublePoisson.Window.Data
 QuadraticTwists.DoublePoisson.Window.Data.v_le			DoublePoisson.Window.Data
 QuadraticTwists.DoublePoisson.Window.Data.upper	DoublePoisson.Window.Data.q_le	DoublePoisson.Window.Data.q_le	DoublePoisson.Window.Data
+QuadraticTwists.DoublePoisson.Window.lower_index	DoublePoisson.Window.Data.upper DoublePoisson.Window.Data.v_le	DoublePoisson.Window.Data.q_le DoublePoisson.Window.Data.upper DoublePoisson.Window.Data.v_le	Arithmetic.Petersson.B DoublePoisson.Window.Data DoublePoisson.Window.κ
+QuadraticTwists.DoublePoisson.Window.modulus	DoublePoisson.Window.κ_pos	Arithmetic.Petersson.B_pos DoublePoisson.Window.κ_pos	Arithmetic.Petersson.B DoublePoisson.Window.Data DoublePoisson.Window.bound DoublePoisson.Window.κ

@@ -24033,6 +24033,25 @@ QuadraticTwists.Arithmetic.RankKernel.F_nat : ∀ (J : QuadraticTwists.Arithmeti
 QuadraticTwists.Arithmetic.RankKernel.zero : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l u v : ℕ),
   ∫ (x : ℝ) (y : ℝ), QuadraticTwists.Arithmetic.RankKernel.F J j l u v J.D.q (x, y) =
     ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v)
+QuadraticTwists.Arithmetic.RankKernel.smooth : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ) {u v : ℕ},
+      0 < u →
+        0 < v →
+          ∀ (c : ℕ) {p : ℝ × ℝ},
+            0 < p.1 → 0 < p.2 → ContDiffAt ℝ (↑⊤) (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p
+QuadraticTwists.Arithmetic.RankKernel.smooth_cut : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ) {u v : ℕ},
+      0 < u →
+        0 < v →
+          ∀ (c : ℕ) (W : ℝ × ℝ → ℂ),
+            ContDiff ℝ (↑⊤) W →
+              HasCompactSupport W →
+                tsupport W ⊆ {p | 0 < p.1 ∧ 0 < p.2} →
+                  (ContDiff ℝ ↑⊤ fun p => W p * QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p) ∧
+                    (HasCompactSupport fun p => W p * QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p) ∧
+                      ∀ (p : ℝ × ℝ), W p * QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p ≠ 0 → 0 < p.1 ∧ 0 < p.2
 @QuadraticTwists.Arithmetic.RankMixed.pair_series : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ} {V W : ℕ → ℝ}
   {η A M C : ℝ},
   QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
@@ -24659,6 +24678,32 @@ QuadraticTwists.RankTail.simple_zeros : ∀ (L : QuadraticTwists.Rank.Legendre),
                   ((QuadraticTwists.Arithmetic.Instance.family X μ).mass
                     (QuadraticTwists.Arithmetic.Instance.simpleEvent X μ))
                   Filter.atTop
+QuadraticTwists.DiffTrace.WeightSmooth.log_deriv : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j d : ℕ) {x : ℝ},
+          0 < x →
+            HasDerivAt (fun y => (QuadraticTwists.DiffTrace.vertical I T j a d (Real.log y)).re)
+              ((QuadraticTwists.DiffTrace.vertical I T j a (d + 1) (Real.log x)).re * x⁻¹) x
+QuadraticTwists.DiffTrace.WeightSmooth.log_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j d : ℕ),
+          ContDiffOn ℝ (↑⊤) (fun y => (QuadraticTwists.DiffTrace.vertical I T j a d (Real.log y)).re) (Set.Ioi 0)
+QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j a) (Set.Ioi 0)
+QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
+  1 ≤ T →
+    1 / T ≤ |a| →
+      0 < QuadraticTwists.Arithmetic.MellinBounds.ell I + a →
+        ∀ (j : ℕ) {x : ℝ}, 0 < x → ContDiffAt ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j a) x
+QuadraticTwists.DiffTrace.WeightSmooth.weight_two : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T : ℝ},
+  1 ≤ T → ∀ (j : ℕ) {x : ℝ}, 0 < x → ContDiffAt ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j 2) x
 QuadraticTwists.Exceptions.Ratio.pblock_recip : ∀ (k : ℕ),
   1 ≤ k → ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, 1 / ↑p ≤ 4 / ↑k
 @QuadraticTwists.Exceptions.Ratio.min_le_log_diff : ∀ {a : ℝ},
