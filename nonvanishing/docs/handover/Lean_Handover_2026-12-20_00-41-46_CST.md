@@ -84,3 +84,39 @@ invocations at once; a docstring may not precede `include … in` or
 commit carries a dated `verification/*.lean` with its log, regenerated
 `SHA256SUMS` from `git ls-files`, and the audit numbers in the message.
 Sections 22–30 are out of scope.
+
+## Added after the Poisson port began
+
+`RankWeightSmooth` proves what the port needed first: the differentiated
+weight is smooth on the positive axis, since `vertical_diff`
+differentiates the vertical Mellin integral under the integral and the
+derivative is the next member of the family (`log_deriv`, `log_smooth`,
+`weighted_smooth`, `weight_two`).  With it, `RankKernel.smooth` and
+`RankKernel.smooth_cut` mirror `Kernel.smooth` and `Kernel.smooth_cut`
+exactly.
+
+The next step in that port is the radial majorant, `Kernel.major` and
+its bound, integrability and modulus estimates.  A survey of what it
+needs, so the next session does not have to repeat it:
+
+* For **large** argument the bound is available: `weighted_bound` at
+  `d = 0` gives `|weighted I T j a x| ≤ cap j · massAt a 0 ·
+  envelope I 1 a · x^(-a)`, and `V_high` gives the same with the line
+  moved, under the `GaussianShift` hypothesis that `RankFirstBound.uniform`
+  already threads.
+* For **small** argument the undifferentiated case moved the Mellin line
+  to `a = 1/4`.  Here moving the line past zero replaces the weight by
+  `weighted - B` (`move_line`, `V_low`), so the small-argument majorant
+  needs a bound on the residue polynomial `B I T j x` itself, polynomial
+  in `|log x|`.  `B_eq` writes it as `residue j (jet (arch (K I) I.D.q T))
+  (log x / T)`, and `residue j f u = j! · convolution f (ec (-u)) j`, so
+  the bound reduces to bounds on the jets of `arch`.
+* Those jet bounds are a Cauchy estimate: `DiffTraceGamma.scaled_norm`
+  and `arch_diff` give `arch` bounded and differentiable on the unit
+  ball, so `|jet (arch …) i| ≤ (sup on a smaller ball)/r^i`.  **Mathlib
+  v4.19.0 carries only the first-derivative Cauchy estimate**
+  (`Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`); an iterated
+  version has to be proved here, by iterating it on shrinking balls, or
+  taken from the power-series coefficients.  This is the one genuinely
+  missing analytic lemma on the Poisson side, and the natural next
+  increment.
