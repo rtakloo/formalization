@@ -3006,7 +3006,10 @@ QuadraticTwists/RankMixedDiagonal.lean	213	QuadraticTwists.Arithmetic.RankMixed.
 QuadraticTwists/RankMixedDiagonal.lean	232	QuadraticTwists.Arithmetic.RankMixed.coeffV_zero
 QuadraticTwists/RankMixedDiagonal.lean	236	QuadraticTwists.Arithmetic.RankMixed.triple_split_weights
 QuadraticTwists/RankMixedDiagonal.lean	244	QuadraticTwists.Arithmetic.RankMixed.diagonal_factor
-QuadraticTwists/RankMixedDiagonal.lean	266	QuadraticTwists.Arithmetic.RankMixed.pair_decomposition
+QuadraticTwists/RankMixedDiagonal.lean	264	QuadraticTwists.Arithmetic.RankMixed.coeffV_le
+QuadraticTwists/RankMixedDiagonal.lean	276	QuadraticTwists.Arithmetic.RankMixed.diag_summable
+QuadraticTwists/RankMixedDiagonal.lean	317	QuadraticTwists.Arithmetic.RankMixed.pair_decomposition
+QuadraticTwists/RankMixedDiagonal.lean	350	QuadraticTwists.Arithmetic.RankMixed.pair_split_off
 QuadraticTwists/RankQuadrature.lean	34	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 QuadraticTwists/RankQuadrature.lean	41	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 QuadraticTwists/RankQuadrature.lean	48	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

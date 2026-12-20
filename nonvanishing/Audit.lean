@@ -3007,7 +3007,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankMixed.coeffV_zero
 #print axioms QuadraticTwists.Arithmetic.RankMixed.triple_split_weights
 #print axioms QuadraticTwists.Arithmetic.RankMixed.diagonal_factor
+#print axioms QuadraticTwists.Arithmetic.RankMixed.coeffV_le
+#print axioms QuadraticTwists.Arithmetic.RankMixed.diag_summable
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_decomposition
+#print axioms QuadraticTwists.Arithmetic.RankMixed.pair_split_off
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

@@ -68,6 +68,12 @@ the diagonal of that series.
   The first summand is the finite model; the manuscript evaluates its
   inner series as `D_{R,S}(log u/T, log v/T)` and bounds the second in
   aggregate.
+* `coeffV_le` and `diag_summable`: the twist bound and the weight bound
+  of the data make the terms of the inner series decay like the fourth
+  power of the free variable, so the diagonal series converges.
+  `pair_split_off` is `pair_decomposition` with that hypothesis
+  discharged, leaving the convergence of the off-diagonal series as the
+  only one.
 
 ## What remains
 
@@ -79,9 +85,10 @@ repository:
    manuscript's `Σ_{(m,q)=1} V_R(um) B_S(vm)/m`, whose value is
    `D_{R,S}(log u/T, log v/T)`; summed over the divisor pairs this is the
    `DiffTrace.actual` form that `mixedDiagonal` uses.  The two
-   summability hypotheses of `pair_decomposition` follow from the weight
-   bounds of `RankFirst.Data` with the divisor bound, and are to be
-   discharged with that evaluation.
+   remaining summability hypothesis of `pair_split_off`, for the
+   off-diagonal series, follows from the weight bounds of
+   `RankFirst.Data` with the divisor bound, and is to be discharged with
+   the aggregate estimate.
 2. Bound the off-diagonal in aggregate.  Unlike the first moment, no
    arbitrary power saving is available: the double series has length
    about `(Kq)^2`, so the double Poisson summation of §§6–7 is needed,

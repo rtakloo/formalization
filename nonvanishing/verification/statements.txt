@@ -24097,6 +24097,23 @@ QuadraticTwists.Arithmetic.RankMixed.triple_split_weights : QuadraticTwists.Arit
       4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
         ∑ q ∈ r.divisorsAntidiagonal,
           ∑' (b : ℕ), QuadraticTwists.Arithmetic.Sieve.alpha J.D b ^ 2 * (V (b * q.1) * W (b * q.2))
+@QuadraticTwists.Arithmetic.RankMixed.coeffV_le : ∀ {J : QuadraticTwists.Arithmetic.Instance} {C : ℝ} {X : ℕ → ℝ},
+  (∀ (n : ℕ), |QuadraticTwists.Arithmetic.Sieve.alpha J.D n| ≤ 1) →
+    (∀ (n : ℕ), 0 < n → |X n| ≤ C * (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q / ↑n) ^ 2) →
+      ∀ {c : ℕ},
+        0 < c →
+          |QuadraticTwists.Arithmetic.TraceError.coeffV J X c| ≤
+            2 * C * (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q / ↑c) ^ 2
+@QuadraticTwists.Arithmetic.RankMixed.diag_summable : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ}
+  {V W : ℕ → ℝ} {η A M C : ℝ},
+  QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+    QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+      ∀ {u v : ℕ},
+        0 < u →
+          0 < v →
+            Summable fun b =>
+              QuadraticTwists.Arithmetic.TraceError.coeffV J V (b * u) *
+                QuadraticTwists.Arithmetic.TraceError.coeffV J W (b * v)
 @QuadraticTwists.Arithmetic.RankMixed.pair_decomposition : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ}
   {V W : ℕ → ℝ} {η A M C : ℝ},
   QuadraticTwists.Arithmetic.SecondStart.Hecke →
@@ -24122,6 +24139,26 @@ QuadraticTwists.Arithmetic.RankMixed.triple_split_weights : QuadraticTwists.Arit
                       QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
                           QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
                         QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2
+@QuadraticTwists.Arithmetic.RankMixed.pair_split_off : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ}
+  {V W : ℕ → ℝ} {η A M C : ℝ},
+  QuadraticTwists.Arithmetic.SecondStart.Hecke →
+    QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+      QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+        ∀ {r : ℕ},
+          0 < r →
+            (Summable fun p =>
+                QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                    QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+                  QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2) →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tracePair J
+                  (QuadraticTwists.Arithmetic.RankFirst.value J j) (QuadraticTwists.Arithmetic.RankFirst.value J l) r =
+                4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
+                    ∑ q ∈ r.divisorsAntidiagonal,
+                      ∑' (b : ℕ), QuadraticTwists.Arithmetic.Sieve.alpha J.D b ^ 2 * (V (b * q.1) * W (b * q.2)) +
+                  ∑' (p : ℕ × ℕ),
+                    QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                        QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+                      QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass : ∀
   {A : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms} {a : ℝ}, A.On a → A.cdf a = ∑ i, A.w i
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable : ∀

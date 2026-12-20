@@ -966,3 +966,7 @@ check(rankmixed + "pair_decomposition", [rankmixed + "pair_series",
                                         rankmixed + "diagonal_series",
                                         rankmixed + "diagonal_factor",
                                         rankmixed + "triple_split"])
+check(rankmixed + "coeffV_le", [])
+check(rankmixed + "diag_summable", [rankmixed + "coeffV_le"])
+check(rankmixed + "pair_split_off", [rankmixed + "pair_decomposition",
+                                    rankmixed + "diag_summable"])

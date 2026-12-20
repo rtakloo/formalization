@@ -3007,7 +3007,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMixed.coeffV_zero
 #check @QuadraticTwists.Arithmetic.RankMixed.triple_split_weights
 #check @QuadraticTwists.Arithmetic.RankMixed.diagonal_factor
+#check @QuadraticTwists.Arithmetic.RankMixed.coeffV_le
+#check @QuadraticTwists.Arithmetic.RankMixed.diag_summable
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_decomposition
+#check @QuadraticTwists.Arithmetic.RankMixed.pair_split_off
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

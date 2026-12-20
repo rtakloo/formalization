@@ -259,6 +259,57 @@ theorem diagonal_factor {J : Instance} {V W : ℕ → ℝ} {r : ℕ}
 
 variable {J : Instance} {j l : ℕ} {V W : ℕ → ℝ} {η A M C : ℝ}
 
+/-- The coefficients of the double series are bounded by the weight
+bound of the data. -/
+theorem coeffV_le {X : ℕ → ℝ} (htw : ∀ n : ℕ, |alpha J.D n| ≤ 1)
+    (hb : ∀ n : ℕ, 0 < n → |X n| ≤ C * ((K J*J.D.q)/n)^2) {c : ℕ} (hc : 0 < c) :
+    |coeffV J X c| ≤ 2*C*((K J*(J.D.q:ℝ))/c)^2 := by
+  rw [coeffV, abs_mul, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)]
+  have h1 : 2 * |alpha J.D c| ≤ 2 := mul_le_of_le_one_right (by norm_num) (htw c)
+  have h2 := hb c hc
+  calc 2 * |alpha J.D c| * |X c| ≤ 2 * (C * ((K J*(J.D.q:ℝ))/c)^2) :=
+        mul_le_mul h1 h2 (abs_nonneg _) (by norm_num)
+    _ = 2*C*((K J*(J.D.q:ℝ))/c)^2 := by ring
+
+/-- **The diagonal series converges.**  On a divisor pair the terms of
+the inner series decay like the fourth power of the free variable. -/
+theorem diag_summable (H₁ : Data J j V η A M C) (H₂ : Data J l W η A M C)
+    {u v : ℕ} (hu : 0 < u) (hv : 0 < v) :
+    Summable (fun b : ℕ => coeffV J V (b*u) * coeffV J W (b*v)) := by
+  have hk : (0:ℝ) < K J := lt_trans zero_lt_one (weight_gt J)
+  have hq : (0:ℝ) < (J.D.q:ℝ) := by exact_mod_cast J.D.positive
+  have hu' : (0:ℝ) < (u:ℝ) := by exact_mod_cast hu
+  have hv' : (0:ℝ) < (v:ℝ) := by exact_mod_cast hv
+  have hC : 0 ≤ C := by
+    have h := H₁.full 1 1 (by norm_num) (by exact_mod_cast (weight_gt J).le) one_pos
+    simp only [Nat.cast_one, Real.sqrt_one, mul_one] at h
+    exact le_trans (abs_nonneg _) h
+  set Cst := 4*C^2*(K J*(J.D.q:ℝ))^4/((u:ℝ)^2*(v:ℝ)^2) with hCst
+  have hCst0 : 0 ≤ Cst := by
+    rw [hCst]; positivity
+  refine Summable.of_norm_bounded (fun b : ℕ => Cst * (1/(b:ℝ)^4)) ?_ ?_
+  · exact (Real.summable_one_div_nat_pow.mpr (by norm_num)).mul_left Cst
+  · intro b
+    rcases Nat.eq_zero_or_pos b with hb | hb
+    · subst hb
+      simp [coeffV_zero, hCst0]
+    · have hb' : (0:ℝ) < (b:ℝ) := by exact_mod_cast hb
+      have hmu : 0 < b*u := Nat.mul_pos hb hu
+      have hmv : 0 < b*v := Nat.mul_pos hb hv
+      have h1 := coeffV_le H₁.twist H₁.bounded hmu
+      have h2 := coeffV_le H₂.twist H₂.bounded hmv
+      calc ‖coeffV J V (b*u) * coeffV J W (b*v)‖
+          = |coeffV J V (b*u)| * |coeffV J W (b*v)| := by
+            rw [Real.norm_eq_abs, abs_mul]
+        _ ≤ (2*C*((K J*(J.D.q:ℝ))/((b*u : ℕ):ℝ))^2)
+              * (2*C*((K J*(J.D.q:ℝ))/((b*v : ℕ):ℝ))^2) :=
+            mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
+        _ = Cst * (1/(b:ℝ)^4) := by
+            rw [hCst]
+            push_cast
+            field_simp
+            ring
+
 /-- **The mixed trace splits.**  Given the two approximate functional
 equations, the mixed trace is the finite model of the manuscript's
 display -- the divisor pairs of the trace index against one free variable,
@@ -292,5 +343,28 @@ theorem pair_decomposition (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
   have hsum := hdiagsum.add hoff.hasSum
   rw [funext hsplit] at hsum
   rw [(pair_series H₁ H₂ r).unique hsum, diagonal_factor hr]
+
+/-- **The mixed trace splits, with the diagonal convergence supplied.**
+Only the convergence of the off-diagonal series is left as a hypothesis;
+the manuscript supplies it with the aggregate estimate. -/
+theorem pair_split_off (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
+    (H₂ : Data J l W η A M C) {r : ℕ} (hr : 0 < r)
+    (hoff : Summable (fun p : ℕ × ℕ =>
+      coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2)) :
+    tracePair J (value J j) (value J l) r
+      = 4 * alpha J.D r * (∑ q ∈ r.divisorsAntidiagonal,
+          ∑' b : ℕ, alpha J.D b ^ 2 * (V (b*q.1) * W (b*q.2)))
+        + ∑' p : ℕ × ℕ, coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2 := by
+  refine pair_decomposition H H₁ H₂ hr (fun q hq => ?_) hoff
+  obtain ⟨hprod,_⟩ := Nat.mem_divisorsAntidiagonal.mp hq
+  have h1 : 0 < q.1 := by
+    rcases Nat.eq_zero_or_pos q.1 with h | h
+    · rw [h, zero_mul] at hprod; omega
+    · exact h
+  have h2 : 0 < q.2 := by
+    rcases Nat.eq_zero_or_pos q.2 with h | h
+    · rw [h, mul_zero] at hprod; omega
+    · exact h
+  exact diag_summable H₁ H₂ h1 h2
 
 end QuadraticTwists.Arithmetic.RankMixed
