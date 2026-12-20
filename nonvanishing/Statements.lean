@@ -3821,6 +3821,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xxy_pow
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.xxyy_pow
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_eval
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.J_vanishPast
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero_eq_J
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_two_eq_J
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero_congr
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_pair_value
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

@@ -1,0 +1,25 @@
+@J_vanishPast : ∀ {a : ℝ} {F : ℝ → ℝ}, VanishPast a F → VanishPast a (QuadraticTwists.Rank.J a F)
+@shiftPow_zero_eq_J : ∀ {a : ℝ} {F : ℝ → ℝ},
+  Continuous F → VanishPast a F → ∀ {x : ℝ}, 0 ≤ x → shiftPow a 0 F x = QuadraticTwists.Rank.J a F x
+@iterAvg_two_eq_J : ∀ {a : ℝ},
+  0 < a →
+    ∀ {F : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) F →
+        VanishPast a F →
+          ∀ {x : ℝ}, 0 ≤ x → shiftPow a 0 (shiftPow a 0 F) x = QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a F) x
+@shiftPow_zero_congr : ∀ {a x : ℝ},
+  0 < a → 0 ≤ x → ∀ {F G : ℝ → ℝ}, (∀ (y : ℝ), 0 ≤ y → F y = G y) → shiftPow a 0 F x = shiftPow a 0 G x
+@tupleInt_pair_value : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (m n : ℕ) {x : ℝ},
+          0 ≤ x →
+            tupleInt a m (tupleInt a n g) x =
+              if m = 0 ∧ n = 0 then g x
+              else
+                if m = 0 ∧ n = 1 ∨ m = 1 ∧ n = 0 then QuadraticTwists.Rank.J a g x
+                else if m = 1 ∧ n = 1 then QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) x else 0
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_pair_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -30801,6 +30801,43 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_eval : ∀ (Bi :
           (-(↑m * (↑(m - 1) * 0 ^ (m - 2)) * (↑n * 0 ^ (n - 1))) +
             -(↑m * 0 ^ (m - 1) * (↑n * (↑(n - 1) * 0 ^ (n - 2))))) +
       Bi.f * (↑m * (↑(m - 1) * 0 ^ (m - 2)) * (↑n * (↑(n - 1) * 0 ^ (n - 2))))
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.J_vanishPast : ∀ {a : ℝ} {F : ℝ → ℝ},
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a (QuadraticTwists.Rank.J a F)
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero_eq_J : ∀ {a : ℝ} {F : ℝ → ℝ},
+  Continuous F →
+    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+      ∀ {x : ℝ},
+        0 ≤ x → QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 F x = QuadraticTwists.Rank.J a F x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_two_eq_J : ∀ {a : ℝ},
+  0 < a →
+    ∀ {F : ℝ → ℝ},
+      ContDiff ℝ (↑⊤) F →
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast a F →
+          ∀ {x : ℝ},
+            0 ≤ x →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0
+                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 F) x =
+                QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a F) x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero_congr : ∀ {a x : ℝ},
+  0 < a →
+    0 ≤ x →
+      ∀ {F G : ℝ → ℝ},
+        (∀ (y : ℝ), 0 ≤ y → F y = G y) →
+          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 F x =
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow a 0 G x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_pair_value : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        ∀ (m n : ℕ) {x : ℝ},
+          0 ≤ x →
+            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a m
+                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a n g) x =
+              if m = 0 ∧ n = 0 then g x
+              else
+                if m = 0 ∧ n = 1 ∨ m = 1 ∧ n = 0 then QuadraticTwists.Rank.J a g x
+                else if m = 1 ∧ n = 1 then QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) x else 0
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →

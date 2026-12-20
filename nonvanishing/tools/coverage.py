@@ -917,3 +917,13 @@ check(rankprofile + "xxyy_pow", [])
 check(rankprofile + "pair_power_eval", [rankprofile + "xx_pow",
                                        rankprofile + "xxy_pow",
                                        rankprofile + "xxyy_pow"])
+check(rankprofile + "J_vanishPast", [])
+check(rankprofile + "shiftPow_zero_eq_J", [])
+check(rankprofile + "iterAvg_two_eq_J", [rankprofile + "shiftPow_zero_eq_J",
+                                        rankprofile + "J_vanishPast"])
+check(rankprofile + "shiftPow_zero_congr", [])
+check(rankprofile + "tupleInt_pair_value", [rankprofile + "tupleInt_zero_eq",
+                                           rankprofile + "tupleInt_one_eq",
+                                           rankprofile + "tupleInt_two_le",
+                                           rankprofile + "iterAvg_two_eq_J",
+                                           rankprofile + "shiftPow_zero_congr"])

@@ -3283,6 +3283,125 @@ theorem pair_power_eval (Bi : QuadraticTwists.Residue.Bi) (m n : ℕ) :
   have hpow : DiffTrace.power m n 0 0 = (0:ℝ)^m * 0^n := rfl
   rw [hpow]
 
+/-- A test that vanishes past the window keeps its tail integral
+vanishing past the window. -/
+theorem J_vanishPast {a : ℝ} {F : ℝ → ℝ} (hV : VanishPast a F) :
+    VanishPast a (Rank.J a F) := by
+  intro x hx
+  show (∫ t in x..a, F t) = 0
+  have hcong : Set.EqOn F 0 (Set.uIcc x a) := by
+    intro t ht
+    rw [Set.uIcc_of_ge hx] at ht
+    exact hV t ht.1
+  rw [intervalIntegral.integral_congr hcong]
+  simp
+
+/-- **The window average is the tail integral.**  On the window the
+average of a test over the shifted window and its tail integral agree,
+because the part of the shifted window beyond the window carries nothing.
+This is what matches the objects of (21.4) with the derivatives of
+`rankB`. -/
+theorem shiftPow_zero_eq_J {a : ℝ} {F : ℝ → ℝ} (hF : Continuous F)
+    (hV : VanishPast a F) {x : ℝ} (hx : 0 ≤ x) :
+    shiftPow a 0 F x = Rank.J a F x := by
+  have hzero : (∫ t in (a:ℝ)..(x+a), F t) = 0 := by
+    have hcong : Set.EqOn F (fun _ => (0:ℝ)) (Set.uIcc a (x+a)) := by
+      intro t ht
+      rw [Set.uIcc_of_le (by linarith : a ≤ x + a)] at ht
+      exact hV t ht.1
+    rw [intervalIntegral.integral_congr (μ := MeasureTheory.volume) hcong,
+      intervalIntegral.integral_zero]
+  have hadj := intervalIntegral.integral_add_adjacent_intervals
+    (a := x) (b := a) (c := x+a) (f := F) (μ := MeasureTheory.volume)
+    (hF.intervalIntegrable x a) (hF.intervalIntegrable a (x+a))
+  rw [hzero, add_zero] at hadj
+  rw [shiftPow]
+  simp only [pow_zero, one_mul]
+  rw [intervalIntegral.integral_comp_add_left F x, add_zero]
+  show (∫ t in x..(x+a), F t) = ∫ t in x..a, F t
+  exact hadj.symm
+
+/-- The twofold window average is the twofold tail integral. -/
+theorem iterAvg_two_eq_J {a : ℝ} (ha : 0 < a) {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
+    (hV : VanishPast a F) {x : ℝ} (hx : 0 ≤ x) :
+    shiftPow a 0 (shiftPow a 0 F) x = Rank.J a (Rank.J a F) x := by
+  have hFc : Continuous F := hF.continuous
+  have hFs : Continuous (shiftPow a 0 F) := (shiftPow_smooth a 0 F hF).continuous
+  have hFv : VanishPast a (shiftPow a 0 F) := by
+    intro y hy
+    rw [shiftPow_zero_eq_J hFc hV (le_trans ha.le hy)]
+    exact J_vanishPast hV y hy
+  rw [shiftPow_zero_eq_J hFs hFv hx]
+  show (∫ t in x..a, shiftPow a 0 F t) = ∫ t in x..a, Rank.J a F t
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  refine shiftPow_zero_eq_J hFc hV ?_
+  rcases le_or_lt x a with hxa | hxa
+  · rw [Set.uIcc_of_le hxa] at ht
+    exact le_trans hx ht.1
+  · rw [Set.uIcc_of_ge hxa.le] at ht
+    exact le_trans ha.le ht.1
+
+
+/-- Two window averages agree when the tests agree on the half-line. -/
+theorem shiftPow_zero_congr {a x : ℝ} (ha : 0 < a) (hx : 0 ≤ x) {F G : ℝ → ℝ}
+    (h : ∀ y, 0 ≤ y → F y = G y) : shiftPow a 0 F x = shiftPow a 0 G x := by
+  rw [shiftPow, shiftPow]
+  refine intervalIntegral.integral_congr (μ := MeasureTheory.volume) fun t ht => ?_
+  rw [Set.uIcc_of_le ha.le] at ht
+  show t^0 * F (x+t) = t^0 * G (x+t)
+  rw [h (x+t) (by linarith [ht.1])]
+
+/-- **The blocks of (21.5), evaluated.**  Each order of the object of
+(21.4) is the test, its tail integral, or nothing, so a block of the
+limit of `config_limit` is `g`, `J a g`, `J a (J a g)` or zero -- the
+very entries of `rankB`. -/
+theorem tupleInt_pair_value {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.Test a g)
+    (m n : ℕ) {x : ℝ} (hx : 0 ≤ x) :
+    tupleInt a m (tupleInt a n g) x
+      = if m = 0 ∧ n = 0 then g x
+        else if (m = 0 ∧ n = 1) ∨ (m = 1 ∧ n = 0) then Rank.J a g x
+          else if m = 1 ∧ n = 1 then Rank.J a (Rank.J a g) x
+            else 0 := by
+  classical
+  obtain ⟨hsm, c, hca, hvan⟩ := hg
+  have hV : VanishPast a g := fun y hy => hvan y (le_trans hca.le hy)
+  have hVn : ∀ j : ℕ, VanishPast a (tupleInt a j g) := fun j y hy =>
+    tupleInt_vanish a ha hvan j y (le_trans hca.le hy)
+  have hSn : ∀ j : ℕ, ContDiff ℝ ∞ (tupleInt a j g) := fun j => tupleInt_smooth a j hsm
+  have hzero : ∀ j : ℕ, 2 ≤ j → ∀ y : ℝ, 0 ≤ y → tupleInt a j g y = 0 :=
+    fun j hj y hy => tupleInt_two_le ha hj hsm hV hy
+  match m, n with
+  | 0, 0 =>
+      rw [if_pos (⟨rfl, rfl⟩ : (0:ℕ) = 0 ∧ (0:ℕ) = 0),
+        tupleInt_zero_eq ha (hSn 0) (hVn 0) hx, tupleInt_zero_eq ha hsm hV hx]
+  | 0, 1 =>
+      rw [if_neg (by omega), if_pos (Or.inl ⟨rfl, rfl⟩),
+        tupleInt_zero_eq ha (hSn 1) (hVn 1) hx, tupleInt_one_eq ha hsm hV hx,
+        shiftPow_zero_eq_J hsm.continuous hV hx]
+  | 0, (j+2) =>
+      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega),
+        tupleInt_zero_eq ha (hSn (j+2)) (hVn (j+2)) hx]
+      exact hzero (j+2) (by omega) x hx
+  | 1, 0 =>
+      rw [if_neg (by omega), if_pos (Or.inr ⟨rfl, rfl⟩),
+        tupleInt_one_eq ha (hSn 0) (hVn 0) hx]
+      rw [shiftPow_zero_congr ha hx (fun y hy => tupleInt_zero_eq ha hsm hV hy)]
+      exact shiftPow_zero_eq_J hsm.continuous hV hx
+  | 1, 1 =>
+      rw [if_neg (by omega), if_neg (by omega), if_pos ⟨rfl, rfl⟩,
+        tupleInt_one_eq ha (hSn 1) (hVn 1) hx]
+      rw [shiftPow_zero_congr ha hx (fun y hy => tupleInt_one_eq ha hsm hV hy)]
+      exact iterAvg_two_eq_J ha hsm hV hx
+  | 1, (j+2) =>
+      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega),
+        tupleInt_one_eq ha (hSn (j+2)) (hVn (j+2)) hx]
+      rw [shiftPow_zero_congr ha hx (fun y hy => hzero (j+2) (by omega) y hy)]
+      rw [shiftPow]
+      simp
+  | (i+2), n =>
+      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      exact tupleInt_two_le ha (by omega) (hSn n) (hVn n) hx
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

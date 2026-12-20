@@ -760,6 +760,19 @@ vanishing of the object of (21.4) beyond order one.  What is left for
 the three error terms -- and the comparison of the surviving nine cases
 with this pairing.
 
+### The blocks of (21.5), evaluated
+
+On the window the average of a test over the shifted window is its tail
+integral, because the part beyond the window carries nothing
+(`shiftPow_zero_eq_J`, with `J_vanishPast` and the twofold form
+`iterAvg_two_eq_J`).  Together with the collapse of the object of (21.4)
+this evaluates a block of the limit of `config_limit`:
+`tupleInt_pair_value` says that `tupleInt a m (tupleInt a n g)` is `g` at
+orders `(0,0)`, the tail integral `J a g` at `(0,1)` and `(1,0)`, the
+twofold tail integral at `(1,1)`, and zero otherwise -- the very entries
+of `rankB`.  What is left for (21.5) is the assembly of `mixed_exact` and
+the comparison of the surviving nine cases with `pair_power_eval`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,
