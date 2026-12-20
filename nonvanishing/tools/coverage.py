@@ -1049,3 +1049,14 @@ check(rankpoisson + "square_boxes", [rankpoisson + "boxes_full",
 ranktransform = "Arithmetic.RankTransform."
 check(ranktransform + "unweighted", [rankpoisson + "square_boxes",
                                     rankoff + "absolute"])
+rankzeta = "Arithmetic.RankDiagonalZeta."
+check(rankzeta + "sift_of", ["Arithmetic.DiagonalMellin.sift_mul"])
+check(rankzeta + "principal_zeta", [rankzeta + "sift_of"])
+check(rankzeta + "incomplete_eq", [rankzeta + "principal_zeta"])
+check(rankzeta + "abscissa_le", [])
+check(rankzeta + "pole_series", [rankzeta + "incomplete_eq",
+                                 rankzeta + "abscissa_le"])
+check(rankzeta + "iterated_div", [])
+check(rankzeta + "lifted_series", [rankzeta + "pole_series",
+                                   rankzeta + "iterated_div",
+                                   "DiffTrace.lifted_pole"])

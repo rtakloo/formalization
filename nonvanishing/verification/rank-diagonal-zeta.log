@@ -1,0 +1,33 @@
+principal_zeta : ∀ (q : ℕ),
+  0 < q →
+    ∀ {z : ℂ},
+      0 < z.re →
+        HasSum (LSeries.term (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q) (1 + z))
+          (QuadraticTwists.Arithmetic.DiagonalMellin.removed q z * riemannZeta (1 + z))
+incomplete_eq : ∀ (q : ℕ),
+  0 < q →
+    ∀ {z : ℂ},
+      0 < z.re →
+        QuadraticTwists.DiffTrace.incomplete q (1 + z) =
+          LSeries (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q) (1 + z)
+@pole_series : ∀ {T : ℝ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (b : ℕ) {z : ℂ},
+          0 < z.re →
+            iteratedDeriv b (fun w => QuadraticTwists.DiffTrace.incomplete q (1 + w / ↑T)) z =
+              (-1 / ↑T) ^ b *
+                LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q)) (1 + z / ↑T)
+@lifted_series : ∀ {T : ℝ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (b : ℕ) {z : ℂ},
+          0 < z.re →
+            QuadraticTwists.DiffTrace.lift (QuadraticTwists.DiffTrace.stripped q T) b z / z ^ (b + 1) =
+              (1 / ↑T) ^ b *
+                  LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q)) (1 + z / ↑T) /
+                (QuadraticTwists.Exceptions.PairEuler.cQ q.primeFactors * ↑T)
+'QuadraticTwists.Arithmetic.RankDiagonalZeta.pole_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalZeta.lifted_series' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -24010,6 +24010,47 @@ QuadraticTwists.DoublePoisson.Rank.square_integral_of : ∀ (J : QuadraticTwists
                               (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p -
                           QuadraticTwists.Poisson.P c i i (↑v) 0 0 *
                             ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+@QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of : ∀ {z W : ℂ},
+  HasSum (LSeries.term 1 (1 + z)) W →
+    ∀ (S : Finset ℕ),
+      (∀ p ∈ S, Nat.Prime p) →
+        HasSum (QuadraticTwists.Arithmetic.DiagonalMellin.sift S z)
+          ((∏ p ∈ S, QuadraticTwists.Arithmetic.DiagonalMellin.prime p z) * W)
+QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta : ∀ (q : ℕ),
+  0 < q →
+    ∀ {z : ℂ},
+      0 < z.re →
+        HasSum (LSeries.term (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q) (1 + z))
+          (QuadraticTwists.Arithmetic.DiagonalMellin.removed q z * riemannZeta (1 + z))
+QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq : ∀ (q : ℕ),
+  0 < q →
+    ∀ {z : ℂ},
+      0 < z.re →
+        QuadraticTwists.DiffTrace.incomplete q (1 + z) =
+          LSeries (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q) (1 + z)
+QuadraticTwists.Arithmetic.RankDiagonalZeta.abscissa_le : ∀ (q : ℕ),
+  LSeries.abscissaOfAbsConv (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q) ≤ 1
+@QuadraticTwists.Arithmetic.RankDiagonalZeta.pole_series : ∀ {T : ℝ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (b : ℕ) {z : ℂ},
+          0 < z.re →
+            iteratedDeriv b (fun w => QuadraticTwists.DiffTrace.incomplete q (1 + w / ↑T)) z =
+              (-1 / ↑T) ^ b *
+                LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q)) (1 + z / ↑T)
+QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div : ∀ (F : ℂ → ℂ) (c : ℂ) (b : ℕ) (z : ℂ),
+  iteratedDeriv b (fun w => F w / c) z = iteratedDeriv b F z / c
+@QuadraticTwists.Arithmetic.RankDiagonalZeta.lifted_series : ∀ {T : ℝ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (b : ℕ) {z : ℂ},
+          0 < z.re →
+            QuadraticTwists.DiffTrace.lift (QuadraticTwists.DiffTrace.stripped q T) b z / z ^ (b + 1) =
+              (1 / ↑T) ^ b *
+                  LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff q)) (1 + z / ↑T) /
+                (QuadraticTwists.Exceptions.PairEuler.cQ q.primeFactors * ↑T)
 @QuadraticTwists.DiffTrace.DyadicLog.geometric : ∀ {δ : ℝ}, 0 < δ → Summable (QuadraticTwists.DiffTrace.DyadicLog.geo δ)
 @QuadraticTwists.DiffTrace.DyadicLog.power_cost : ∀ {δ : ℝ},
   0 < δ → ∀ (d : ℕ) {x : ℝ}, 0 ≤ x → (1 + x) ^ d ≤ QuadraticTwists.DiffTrace.DyadicLog.fee δ d * Real.exp (δ * x)

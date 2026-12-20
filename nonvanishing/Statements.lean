@@ -2983,6 +2983,13 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral_of
 #check @QuadraticTwists.DoublePoisson.Rank.square_boxes
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.abscissa_le
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.pole_series
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div
+#check @QuadraticTwists.Arithmetic.RankDiagonalZeta.lifted_series
 #check @QuadraticTwists.DiffTrace.DyadicLog.geometric
 #check @QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #check @QuadraticTwists.DiffTrace.DyadicLog.profile

@@ -2982,6 +2982,13 @@ QuadraticTwists/RankApplyPoisson.lean	216	QuadraticTwists.DoublePoisson.Rank.box
 QuadraticTwists/RankApplyPoisson.lean	225	QuadraticTwists.DoublePoisson.Rank.square_integral
 QuadraticTwists/RankApplyPoisson.lean	229	QuadraticTwists.DoublePoisson.Rank.square_integral_of
 QuadraticTwists/RankApplyPoisson.lean	238	QuadraticTwists.DoublePoisson.Rank.square_boxes
+QuadraticTwists/RankDiagonalZeta.lean	24	QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of
+QuadraticTwists/RankDiagonalZeta.lean	53	QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta
+QuadraticTwists/RankDiagonalZeta.lean	77	QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq
+QuadraticTwists/RankDiagonalZeta.lean	94	QuadraticTwists.Arithmetic.RankDiagonalZeta.abscissa_le
+QuadraticTwists/RankDiagonalZeta.lean	106	QuadraticTwists.Arithmetic.RankDiagonalZeta.pole_series
+QuadraticTwists/RankDiagonalZeta.lean	144	QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div
+QuadraticTwists/RankDiagonalZeta.lean	157	QuadraticTwists.Arithmetic.RankDiagonalZeta.lifted_series
 QuadraticTwists/RankDyadic.lean	9	QuadraticTwists.DiffTrace.DyadicLog.geometric
 QuadraticTwists/RankDyadic.lean	20	QuadraticTwists.DiffTrace.DyadicLog.power_cost
 QuadraticTwists/RankDyadic.lean	30	QuadraticTwists.DiffTrace.DyadicLog.profile
