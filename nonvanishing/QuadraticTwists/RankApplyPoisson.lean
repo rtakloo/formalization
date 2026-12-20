@@ -82,6 +82,103 @@ theorem original_sum (S : Partition ι) (J : Instance) (D E : Primitive) (j l : 
   intro b
   exact tsum_congr fun p => by dsimp only [original,cut]; ring
 
+/-- The characters and the normalized Kloosterman sum are bounded by one. -/
+theorem norm_original_le (D E : Primitive) (J : Instance) (j l u v c m n : ℕ) :
+    ‖original D E v c (RankKernel.F J j l u v c) (m,n)‖
+      ≤ ‖RankKernel.F J j l u v c ((m:ℝ),(n:ℝ))‖ := by
+  rw [original, norm_mul, norm_mul, norm_mul]
+  have hk : ‖(Petersson.kloosterman (v*m) n c / (c:ℂ))‖ ≤ 1 := by
+    rcases Nat.eq_zero_or_pos c with hc|hc
+    · simp [hc]
+    · rw [norm_div, Complex.norm_natCast]
+      exact (div_le_one (by exact_mod_cast hc)).mpr (Petersson.kloosterman_bound _ _ _)
+  have h1 : ‖D.χ (m:ℤ)‖ * ‖E.χ (n:ℤ)‖
+      * ‖(Petersson.kloosterman (v*m) n c / (c:ℂ))‖ ≤ 1 :=
+    mul_le_one₀ (mul_le_one₀ (D.bound _) (norm_nonneg _) (E.bound _)) (norm_nonneg _) hk
+  exact le_trans (mul_le_mul_of_nonneg_right h1 (norm_nonneg _)) (le_of_eq (one_mul _))
+
+/-- Away from the axes the kernel is bounded by the two weights against
+the half power of the measure. -/
+theorem norm_kernel_le (J : Instance) (j l u v c : ℕ) {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
+    {M N : ℝ} (hM : |RankKernel.V J j ((u*m : ℕ):ℝ)| ≤ M / (m:ℝ)^2)
+    (hN : |RankKernel.V J l (n:ℝ)| ≤ N / (n:ℝ)^2) :
+    ‖RankKernel.F J j l u v c ((m:ℝ),(n:ℝ))‖ ≤ M*N * ((1/(m:ℝ)^2) * (1/(n:ℝ)^2)) := by
+  have hm' : (0:ℝ) < m := Nat.cast_pos.mpr hm
+  have hn' : (0:ℝ) < n := Nat.cast_pos.mpr hn
+  have hsq : (1:ℝ) ≤ √(m:ℝ) * √(n:ℝ) := by
+    have h1 : (1:ℝ) ≤ √(m:ℝ) := by
+      rw [show (1:ℝ) = √1 by simp]
+      exact Real.sqrt_le_sqrt (by exact_mod_cast hm)
+    have h2 : (1:ℝ) ≤ √(n:ℝ) := by
+      rw [show (1:ℝ) = √1 by simp]
+      exact Real.sqrt_le_sqrt (by exact_mod_cast hn)
+    nlinarith
+  rw [RankKernel.F_nat, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_div, abs_mul,
+    abs_of_nonneg (by positivity : (0:ℝ) ≤ √(m:ℝ) * √(n:ℝ))]
+  have hb' := Petersson.bessel_unit (Petersson.order J) (Petersson.argument (v*m) n c)
+  calc |RankKernel.V J j ((u*m : ℕ):ℝ)| * |RankKernel.V J l (n:ℝ)| / (√(m:ℝ) * √(n:ℝ))
+        * |Petersson.bessel (Petersson.order J) (Petersson.argument (v*m) n c)|
+      ≤ |RankKernel.V J j ((u*m : ℕ):ℝ)| * |RankKernel.V J l (n:ℝ)| / (√(m:ℝ) * √(n:ℝ))
+          * 1 := mul_le_mul_of_nonneg_left hb' (by positivity)
+    _ = |RankKernel.V J j ((u*m : ℕ):ℝ)| * |RankKernel.V J l (n:ℝ)| / (√(m:ℝ) * √(n:ℝ)) :=
+        mul_one _
+    _ ≤ |RankKernel.V J j ((u*m : ℕ):ℝ)| * |RankKernel.V J l (n:ℝ)| / 1 :=
+        div_le_div_of_nonneg_left (by positivity) one_pos hsq
+    _ = |RankKernel.V J j ((u*m : ℕ):ℝ)| * |RankKernel.V J l (n:ℝ)| := div_one _
+    _ ≤ (M / (m:ℝ)^2) * (N / (n:ℝ)^2) :=
+        mul_le_mul hM hN (abs_nonneg _) (le_trans (abs_nonneg _) hM)
+    _ = M*N * ((1/(m:ℝ)^2) * (1/(n:ℝ)^2)) := by ring
+
+/-- On the axes the kernel vanishes. -/
+theorem kernel_axis (J : Instance) (j l u v c : ℕ) {m n : ℕ} (h : m = 0 ∨ n = 0) :
+    RankKernel.F J j l u v c ((m:ℝ),(n:ℝ)) = 0 := by
+  rw [RankKernel.F_nat]
+  rcases h with h|h <;> simp [h]
+
+/-- The two weights decay by two powers each. -/
+theorem weight_two_powers (hgs : DiffTrace.GaussianShift) (J : Instance) (hT : 1 ≤ T J)
+    (hell : 2 ≤ MellinBounds.ell J) (j : ℕ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ r : ℕ, 0 < r → |RankKernel.V J j (r:ℝ)| ≤ M / (r:ℝ)^2 := by
+  obtain ⟨M,hM,hbM⟩ := RankKernel.V_far hgs J hT (m := 2)
+    (by norm_num) (by push_cast; linarith) j
+  refine ⟨M,hM,fun r hr => ?_⟩
+  have hr' : (0:ℝ) < r := Nat.cast_pos.mpr hr
+  have h := hbM r hr'
+  rwa [Real.rpow_neg hr'.le, Real.rpow_natCast, ← div_eq_mul_inv] at h
+
+set_option maxHeartbeats 1000000 in
+/-- **The lattice series of the differentiated kernel converges
+absolutely.**  Two powers of decay from each weight outrun the half power
+of the measure, the characters and the normalized Kloosterman sum being
+bounded by one. -/
+theorem original_absolute (hgs : DiffTrace.GaussianShift) (J : Instance) (hT : 1 ≤ T J)
+    (hell : 2 ≤ MellinBounds.ell J) (D E : Primitive) (j l : ℕ) {u : ℕ} (hu : 0 < u)
+    (v c : ℕ) : Summable (original D E v c (RankKernel.F J j l u v c)) := by
+  obtain ⟨M,hM,hbM⟩ := weight_two_powers hgs J hT hell j
+  obtain ⟨N,hN,hbN⟩ := weight_two_powers hgs J hT hell l
+  have hA : Summable (fun k : ℕ => 1/(k:ℝ)^2) :=
+    Real.summable_one_div_nat_pow.mpr (by decide)
+  have hsum : Summable (fun p : ℕ × ℕ => (1/(p.1:ℝ)^2) * (1/(p.2:ℝ)^2)) :=
+    hA.mul_of_nonneg hA (fun _ => by positivity) (fun _ => by positivity)
+  refine Summable.of_norm_bounded _ (hsum.mul_left (M*N)) ?_
+  rintro ⟨m,n⟩
+  refine le_trans (norm_original_le D E J j l u v c m n) ?_
+  rcases Nat.eq_zero_or_pos m with hm|hm
+  · rw [kernel_axis J j l u v c (Or.inl hm), norm_zero]
+    positivity
+  rcases Nat.eq_zero_or_pos n with hn|hn
+  · rw [kernel_axis J j l u v c (Or.inr hn), norm_zero]
+    positivity
+  have hVm : |RankKernel.V J j ((u*m : ℕ):ℝ)| ≤ M / (m:ℝ)^2 := by
+    refine le_trans (hbM (u*m) (Nat.mul_pos hu hm)) ?_
+    refine div_le_div_of_nonneg_left hM (by positivity) ?_
+    have hle : (m:ℝ) ≤ ((u*m : ℕ):ℝ) := by
+      have h1 : (1:ℝ) ≤ (u:ℝ) := by exact_mod_cast hu
+      push_cast
+      nlinarith [Nat.cast_nonneg (α := ℝ) m]
+    nlinarith [Nat.cast_nonneg (α := ℝ) m]
+  exact norm_kernel_le J j l u v c hm hn hVm (hbN n hn)
+
 /-- The inner Fourier series of a compact piece, with the zero frequency
 removed. -/
 def packet (S : Partition ι) (J : Instance) (i : Period Q D) (k : Period Q E)
@@ -112,5 +209,17 @@ theorem boxes (hgs : DiffTrace.GaussianShift) (A : Formula) (i : Period Q D)
   apply ((original_sum S J D E j l u v c ha).sub
     ((zero_sum S J hgs hT hK hell j l hu hv c (c*Q)).mul_left (P c i k v 0 0))).congr_fun
   exact fun b => (packet_sum S J A i k hT1 j l hu hv b).tsum_eq
+
+/-- **The compact pieces add up unconditionally.**  The absolute
+convergence the reassembly needs is the convergence of the lattice series
+proved above, so no hypothesis on the series remains. -/
+theorem boxes_full (hgs : DiffTrace.GaussianShift) (A : Formula) (i : Period Q D)
+    (k : Period Q E) (hT : 2 < T J) (hK : 2 < Sieve.K J)
+    (hell : 2 ≤ MellinBounds.ell J) (j l : ℕ) (hu : 0 < u) (hv : 0 < v) :
+    HasSum (fun b => ∑' z, packet S J i k j l u v c b z)
+      ((∑' p, original D E v c (RankKernel.F J j l u v c) p) -
+       P c i k v 0 0 * transform (c*Q) (RankKernel.F J j l u v c) 0) :=
+  boxes S J hgs A i k hT hK hell j l hu hv
+    (original_absolute hgs J (by linarith) hell D E j l hu v c)
 
 end QuadraticTwists.DoublePoisson.Rank

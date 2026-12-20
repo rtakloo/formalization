@@ -1022,3 +1022,13 @@ check(rankpoisson + "packet_sum", [rankpoisson + "regular"])
 check(rankpoisson + "boxes", [rankpoisson + "original_sum",
                              rankpoisson + "zero_sum",
                              rankpoisson + "packet_sum"])
+check(rankpoisson + "norm_original_le", [])
+check(rankpoisson + "kernel_axis", [])
+check(rankpoisson + "weight_two_powers", [rankkernel + "V_far"])
+check(rankpoisson + "norm_kernel_le", [])
+check(rankpoisson + "original_absolute", [rankpoisson + "norm_original_le",
+                                         rankpoisson + "norm_kernel_le",
+                                         rankpoisson + "weight_two_powers",
+                                         rankpoisson + "kernel_axis"])
+check(rankpoisson + "boxes_full", [rankpoisson + "boxes",
+                                  rankpoisson + "original_absolute"])

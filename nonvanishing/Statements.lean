@@ -2972,8 +2972,14 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.integral_sum
 #check @QuadraticTwists.DoublePoisson.Rank.zero_sum
 #check @QuadraticTwists.DoublePoisson.Rank.original_sum
+#check @QuadraticTwists.DoublePoisson.Rank.norm_original_le
+#check @QuadraticTwists.DoublePoisson.Rank.norm_kernel_le
+#check @QuadraticTwists.DoublePoisson.Rank.kernel_axis
+#check @QuadraticTwists.DoublePoisson.Rank.weight_two_powers
+#check @QuadraticTwists.DoublePoisson.Rank.original_absolute
 #check @QuadraticTwists.DoublePoisson.Rank.packet_sum
 #check @QuadraticTwists.DoublePoisson.Rank.boxes
+#check @QuadraticTwists.DoublePoisson.Rank.boxes_full
 #check @QuadraticTwists.DiffTrace.DyadicLog.geometric
 #check @QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #check @QuadraticTwists.DiffTrace.DyadicLog.profile

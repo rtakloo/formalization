@@ -2972,8 +2972,14 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DoublePoisson.Rank.integral_sum
 #print axioms QuadraticTwists.DoublePoisson.Rank.zero_sum
 #print axioms QuadraticTwists.DoublePoisson.Rank.original_sum
+#print axioms QuadraticTwists.DoublePoisson.Rank.norm_original_le
+#print axioms QuadraticTwists.DoublePoisson.Rank.norm_kernel_le
+#print axioms QuadraticTwists.DoublePoisson.Rank.kernel_axis
+#print axioms QuadraticTwists.DoublePoisson.Rank.weight_two_powers
+#print axioms QuadraticTwists.DoublePoisson.Rank.original_absolute
 #print axioms QuadraticTwists.DoublePoisson.Rank.packet_sum
 #print axioms QuadraticTwists.DoublePoisson.Rank.boxes
+#print axioms QuadraticTwists.DoublePoisson.Rank.boxes_full
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.geometric
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.profile
