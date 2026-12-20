@@ -2994,6 +2994,8 @@ QuadraticTwists/RankFirstTrace.lean	133	QuadraticTwists.Arithmetic.RankFirst.twi
 QuadraticTwists/RankFirstTrace.lean	147	QuadraticTwists.Arithmetic.RankFirst.first_finite
 QuadraticTwists/RankKernel.lean	22	QuadraticTwists.Arithmetic.RankKernel.F_nat
 QuadraticTwists/RankKernel.lean	35	QuadraticTwists.Arithmetic.RankKernel.zero
+QuadraticTwists/RankMixedAFE.lean	27	QuadraticTwists.Arithmetic.RankMixed.pair_series
+QuadraticTwists/RankMixedAFE.lean	62	QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 QuadraticTwists/RankQuadrature.lean	34	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 QuadraticTwists/RankQuadrature.lean	41	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 QuadraticTwists/RankQuadrature.lean	48	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

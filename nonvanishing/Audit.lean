@@ -2995,6 +2995,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankFirst.first_finite
 #print axioms QuadraticTwists.Arithmetic.RankKernel.F_nat
 #print axioms QuadraticTwists.Arithmetic.RankKernel.zero
+#print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series
+#print axioms QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

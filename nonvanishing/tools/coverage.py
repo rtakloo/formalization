@@ -951,3 +951,6 @@ check(rankprofile + "mixed_coefficients_limit", [rankprofile + "mixed_exact",
                                                 rankprofile + "overlap_tendsto",
                                                 rankprofile + "corr_pairs_tendsto"])
 check(rankprofile + "mixed_coefficients_hold", [rankprofile + "mixed_coefficients_limit"])
+rankmixed = "Arithmetic.RankMixed."
+check(rankmixed + "pair_series", [])
+check(rankmixed + "triple_hecke", [])

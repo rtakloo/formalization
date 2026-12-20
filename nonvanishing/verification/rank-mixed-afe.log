@@ -1,0 +1,18 @@
+@pair_series : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ} {V W : ℕ → ℝ} {η A M C : ℝ},
+  QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+    QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+      ∀ (r : ℕ),
+        HasSum
+          (fun p =>
+            QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+              tripleTrace J r p.1 p.2)
+          (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tracePair J
+            (QuadraticTwists.Arithmetic.RankFirst.value J j) (QuadraticTwists.Arithmetic.RankFirst.value J l) r)
+triple_hecke : QuadraticTwists.Arithmetic.SecondStart.Hecke →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance) (r m n : ℕ),
+    0 < m →
+      0 < n →
+        tripleTrace J r m n =
+          ∑ b ∈ m.divisors, if b ∣ n then QuadraticTwists.Arithmetic.TraceError.trace J r (m / b * (n / b)) else 0
+'QuadraticTwists.Arithmetic.RankMixed.pair_series' depends on axioms: [propext, Classical.choice, Quot.sound]
