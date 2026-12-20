@@ -1100,3 +1100,15 @@ check(rankstrip + "lift_growth", [rankstrip + "deriv_growth",
                                   rankstrip + "growth_mul",
                                   "DiffTrace.lift_analytic"])
 check(rankstrip + "stripGrowth_of", [])
+rankdg = "Arithmetic.RankDiagonalGrowth."
+check(rankdg + "growth_of_punctured", [])
+check(rankdg + "growth_scale", [])
+check(rankdg + "factor_growth", ["Arithmetic.MellinBounds.factor_norm",
+                                 "Arithmetic.MellinBounds.envelope_cont"])
+check(rankdg + "exp_growth", [])
+check(rankdg + "shift_pow", [])
+check(rankdg + "cQ_ne", [])
+check(rankdg + "stripped_growth", [rankdg + "cQ_ne", rankdg + "shift_pow",
+                                   rankdg + "growth_of_punctured",
+                                   "Arithmetic.RankZetaGrowth.incomplete_growth",
+                                   "DiffTrace.normalized"])

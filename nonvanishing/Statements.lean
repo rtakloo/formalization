@@ -2983,6 +2983,13 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral_of
 #check @QuadraticTwists.DoublePoisson.Rank.square_boxes
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.exp_growth
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.shift_pow
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.cQ_ne
+#check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth
 #check @QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted
 #check @QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_eq

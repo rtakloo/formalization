@@ -24010,6 +24010,34 @@ QuadraticTwists.DoublePoisson.Rank.square_integral_of : ∀ (J : QuadraticTwists
                               (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p -
                           QuadraticTwists.Poisson.P c i i (↑v) 0 0 *
                             ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+@QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured : ∀ {s t : ℝ} {f : ℂ → ℂ} {w : ℂ} {C : ℝ} {d : ℕ},
+  0 ≤ C →
+    (∀ (z : ℂ), z.re ∈ Set.Icc s t → z ≠ w → ‖f z‖ ≤ C * (1 + ‖z‖ ^ d)) →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t f
+@QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale : ∀ {s t c : ℝ},
+  0 < c →
+    ∀ {f : ℂ → ℂ},
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn (c * s) (c * t) f →
+        QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => f (↑c * z)
+QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth : ∀ (J : QuadraticTwists.Arithmetic.Instance) {s t : ℝ},
+  s ≤ t →
+    0 < QuadraticTwists.Arithmetic.MellinBounds.ell J + s →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.Arithmetic.MellinBounds.factor J 1)
+@QuadraticTwists.Arithmetic.RankDiagonalGrowth.exp_growth : ∀ {s t : ℝ} {u : ℕ},
+  0 < u → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => Complex.exp (-z * ↑(Real.log ↑u))
+@QuadraticTwists.Arithmetic.RankDiagonalGrowth.shift_pow : ∀ {x : ℝ},
+  0 ≤ x → ∀ (d : ℕ), (1 + x) ^ d ≤ 2 ^ d * (1 + x ^ d)
+QuadraticTwists.Arithmetic.RankDiagonalGrowth.cQ_ne : ∀ (q : ℕ),
+  QuadraticTwists.Exceptions.PairEuler.cQ q.primeFactors ≠ 0
+QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth : QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+  ∀ (q : ℕ),
+    0 < q →
+      ∀ {T : ℝ},
+        1 ≤ T →
+          ∀ {s t : ℝ},
+            s < 0 →
+              -T ≤ s →
+                t ≤ T → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.DiffTrace.stripped q T)
 QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted : ∀ (T : ℝ),
   T ≠ 0 →
     ∀ (j b : ℕ) {s : ℂ},

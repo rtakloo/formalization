@@ -1,0 +1,31 @@
+@growth_of_punctured : ∀ {s t : ℝ} {f : ℂ → ℂ} {w : ℂ} {C : ℝ} {d : ℕ},
+  0 ≤ C →
+    (∀ (z : ℂ), z.re ∈ Set.Icc s t → z ≠ w → ‖f z‖ ≤ C * (1 + ‖z‖ ^ d)) →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t f
+@growth_scale : ∀ {s t c : ℝ},
+  0 < c →
+    ∀ {f : ℂ → ℂ},
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn (c * s) (c * t) f →
+        QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => f (↑c * z)
+factor_growth : ∀ (J : QuadraticTwists.Arithmetic.Instance) {s t : ℝ},
+  s ≤ t →
+    0 < QuadraticTwists.Arithmetic.MellinBounds.ell J + s →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.Arithmetic.MellinBounds.factor J 1)
+@exp_growth : ∀ {s t : ℝ} {u : ℕ},
+  0 < u → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => Complex.exp (-z * ↑(Real.log ↑u))
+@shift_pow : ∀ {x : ℝ}, 0 ≤ x → ∀ (d : ℕ), (1 + x) ^ d ≤ 2 ^ d * (1 + x ^ d)
+cQ_ne : ∀ (q : ℕ), QuadraticTwists.Exceptions.PairEuler.cQ q.primeFactors ≠ 0
+stripped_growth : QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+  ∀ (q : ℕ),
+    0 < q →
+      ∀ {T : ℝ},
+        1 ≤ T →
+          ∀ {s t : ℝ},
+            s < 0 →
+              -T ≤ s →
+                t ≤ T → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.DiffTrace.stripped q T)
+'QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalGrowth.exp_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
