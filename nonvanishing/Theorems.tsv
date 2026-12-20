@@ -2979,6 +2979,9 @@ QuadraticTwists/RankApplyPoisson.lean	154	QuadraticTwists.DoublePoisson.Rank.ori
 QuadraticTwists/RankApplyPoisson.lean	192	QuadraticTwists.DoublePoisson.Rank.packet_sum
 QuadraticTwists/RankApplyPoisson.lean	201	QuadraticTwists.DoublePoisson.Rank.boxes
 QuadraticTwists/RankApplyPoisson.lean	216	QuadraticTwists.DoublePoisson.Rank.boxes_full
+QuadraticTwists/RankApplyPoisson.lean	225	QuadraticTwists.DoublePoisson.Rank.square_integral
+QuadraticTwists/RankApplyPoisson.lean	229	QuadraticTwists.DoublePoisson.Rank.square_integral_of
+QuadraticTwists/RankApplyPoisson.lean	238	QuadraticTwists.DoublePoisson.Rank.square_boxes
 QuadraticTwists/RankDyadic.lean	9	QuadraticTwists.DiffTrace.DyadicLog.geometric
 QuadraticTwists/RankDyadic.lean	20	QuadraticTwists.DiffTrace.DyadicLog.power_cost
 QuadraticTwists/RankDyadic.lean	30	QuadraticTwists.DiffTrace.DyadicLog.profile
@@ -3133,6 +3136,7 @@ QuadraticTwists/RankTail.lean	373	QuadraticTwists.RankTail.first_detected
 QuadraticTwists/RankTail.lean	392	QuadraticTwists.RankTail.lower_one
 QuadraticTwists/RankTail.lean	422	QuadraticTwists.RankTail.exponential_rank
 QuadraticTwists/RankTail.lean	429	QuadraticTwists.RankTail.simple_zeros
+QuadraticTwists/RankTransform.lean	32	QuadraticTwists.Arithmetic.RankTransform.unweighted
 QuadraticTwists/RankWeightSmooth.lean	19	QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 QuadraticTwists/RankWeightSmooth.lean	27	QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 QuadraticTwists/RankWeightSmooth.lean	46	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

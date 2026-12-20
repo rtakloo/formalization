@@ -2980,6 +2980,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DoublePoisson.Rank.packet_sum
 #print axioms QuadraticTwists.DoublePoisson.Rank.boxes
 #print axioms QuadraticTwists.DoublePoisson.Rank.boxes_full
+#print axioms QuadraticTwists.DoublePoisson.Rank.square_integral
+#print axioms QuadraticTwists.DoublePoisson.Rank.square_integral_of
+#print axioms QuadraticTwists.DoublePoisson.Rank.square_boxes
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.geometric
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.profile
@@ -3134,6 +3137,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.RankTail.lower_one
 #print axioms QuadraticTwists.RankTail.exponential_rank
 #print axioms QuadraticTwists.RankTail.simple_zeros
+#print axioms QuadraticTwists.Arithmetic.RankTransform.unweighted
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

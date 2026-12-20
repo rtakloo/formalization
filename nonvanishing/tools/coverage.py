@@ -1042,3 +1042,10 @@ check(rankoff + "absolute", [rankoff + "kernel_quad",
                             rankoff + "majorant_summable",
                             rankpoisson + "weight_two_powers"])
 check(rankoff + "per_indices", [rankoff + "absolute", rankoff + "summand"])
+check(rankpoisson + "square_integral", [])
+check(rankpoisson + "square_integral_of", [rankpoisson + "square_integral"])
+check(rankpoisson + "square_boxes", [rankpoisson + "boxes_full",
+                                    rankpoisson + "square_integral_of"])
+ranktransform = "Arithmetic.RankTransform."
+check(ranktransform + "unweighted", [rankpoisson + "square_boxes",
+                                    rankoff + "absolute"])

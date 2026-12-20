@@ -222,4 +222,30 @@ theorem boxes_full (hgs : DiffTrace.GaussianShift) (A : Formula) (i : Period Q D
   boxes S J hgs A i k hT hK hell j l hu hv
     (original_absolute hgs J (by linarith) hell D E j l hu v c)
 
+theorem square_integral (J : Instance) (j l u v N : ℕ) :
+    transform N (RankKernel.F J j l u v J.D.q) 0 = (RankKernel.I₀ J j l u v:ℂ) := by
+  rw [transform_zero,RankKernel.zero]
+
+theorem square_integral_of (J : Instance) (j l u v : ℕ) {d : ℕ} (hd : d = J.D.q)
+    (N : ℕ) : transform N (RankKernel.F J j l u v d) 0
+      = (RankKernel.I₀ J j l u v:ℂ) := by
+  subst hd
+  exact square_integral J j l u v N
+
+/-- **One modulus for a single twist.**  Both weights sit on the same
+twist, so the zero frequency survives at the unique modulus `q`, where it
+is the full quadrant integral of the kernel. -/
+theorem square_boxes (hgs : DiffTrace.GaussianShift) (A : Formula) (i : Period Q D)
+    (hq : D.q = J.D.q) (hT : 2 < T J) (hK : 2 < Sieve.K J)
+    (hell : 2 ≤ MellinBounds.ell J) (j l : ℕ) (hu : 0 < u) (hv : 0 < v) :
+    HasSum (fun b => ∑' z, packet S J i i j l u v c b z)
+      ((∑' p, original D D v c (RankKernel.F J j l u v c) p) -
+       P c i i v 0 0 * (RankKernel.I₀ J j l u v:ℂ)) := by
+  have h := boxes_full (c := c) S J hgs A i i hT hK hell j l hu hv
+  by_cases he : c = D.q
+  · have eq := square_integral_of J j l u v (he.trans hq) (c*Q)
+    rwa [eq] at h
+  · rw [other_moduli i i v he,zero_mul] at h ⊢
+    exact h
+
 end QuadraticTwists.DoublePoisson.Rank
