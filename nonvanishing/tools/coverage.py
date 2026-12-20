@@ -1112,3 +1112,14 @@ check(rankdg + "stripped_growth", [rankdg + "cQ_ne", rankdg + "shift_pow",
                                    rankdg + "growth_of_punctured",
                                    "Arithmetic.RankZetaGrowth.incomplete_growth",
                                    "DiffTrace.normalized"])
+rankns = "Arithmetic.RankNumeratorStrip."
+check(rankns + "dnumerator_diff", ["Arithmetic.MellinBounds.factor_diff",
+                                   "DiffTrace.lift_analytic"])
+check(rankns + "dnumerator_growth", [rankdg + "stripped_growth",
+                                     rankdg + "factor_growth",
+                                     rankdg + "exp_growth",
+                                     rankstrip + "lift_growth"])
+check(rankns + "diagonal_shift", [rankns + "dnumerator_growth",
+                                  rankns + "dnumerator_diff",
+                                  "Arithmetic.RankDiagonalKernel.line_eq",
+                                  rankstrip + "stripGrowth_of"])

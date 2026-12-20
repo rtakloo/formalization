@@ -24034,10 +24034,12 @@ QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth : QuadraticTwists.
     0 < q →
       ∀ {T : ℝ},
         1 ≤ T →
-          ∀ {s t : ℝ},
-            s < 0 →
-              -T ≤ s →
-                t ≤ T → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.DiffTrace.stripped q T)
+          ∀ {m : ℕ},
+            0 < m →
+              ∀ {s t : ℝ},
+                s < 0 →
+                  -↑m * T ≤ s →
+                    QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.DiffTrace.stripped q T)
 QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted : ∀ (T : ℝ),
   T ≠ 0 →
     ∀ (j b : ℕ) {s : ℂ},
@@ -24699,6 +24701,57 @@ QuadraticTwists.Arithmetic.RankMixed.tau_divisors : ∀ (m : ℕ),
                     QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
                         QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
                       QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2
+QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff : ∀ (J : QuadraticTwists.Arithmetic.Instance) (b u : ℕ)
+  {z : ℂ},
+  0 < QuadraticTwists.Arithmetic.MellinBounds.ell J + z.re →
+    DifferentiableAt ℂ (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) z
+QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+    ∀ (b u : ℕ),
+      0 < u →
+        ∀ {a : ℝ},
+          a ≤ 2 →
+            0 < QuadraticTwists.Arithmetic.MellinBounds.ell J + a →
+              ∀ {m : ℕ},
+                0 < m →
+                  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J * a - ↑b < 0 →
+                      -↑m * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≤
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J * a - ↑b →
+                        QuadraticTwists.Arithmetic.RankStripGrowth.growthOn a 2
+                          (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u)
+QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.DiffTrace.PolyShift →
+    QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+      ∀ (j b u : ℕ),
+        0 < u →
+          ∀ {a : ℝ},
+            a < 0 →
+              0 < QuadraticTwists.Arithmetic.MellinBounds.ell J + a →
+                ∀ {m : ℕ},
+                  0 < m →
+                    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J * a - ↑b < 0 →
+                        -↑m * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≤
+                            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J * a - ↑b →
+                          ∫ (t : ℝ),
+                              QuadraticTwists.Arithmetic.RankDiagonalLine.kernelAt J j u t *
+                                ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
+                                  LSeries
+                                    (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
+                                    (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t)) =
+                            QuadraticTwists.DiffTrace.gaussianLine (j + b + 1)
+                                (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                                a (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) +
+                              ∑ n ∈ Finset.range ((j + b + 1) / 2 + 1),
+                                QuadraticTwists.DiffTrace.gaussianCoeff
+                                    (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                                      (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                                    n *
+                                  (iteratedDeriv (j + b + 1 - 2 * n)
+                                      (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) 0 /
+                                    ↑(j + b + 1 - 2 * n).factorial)
 QuadraticTwists.Arithmetic.RankOffSeries.summand : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ)
   (D E : QuadraticTwists.Poisson.Primitive),
   (∀ (n : ℕ), D.χ ↑n = J.D.value n) →
@@ -25259,7 +25312,7 @@ QuadraticTwists.Arithmetic.RankZetaGrowth.euler_bound : ∀ (q : ℕ),
 QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth : QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
   ∀ (q : ℕ),
     0 < q →
-      ∀ {a : ℝ},
+      ∀ {a b : ℝ},
         a < 1 →
           ∀ {m : ℕ},
             0 < m →
@@ -25267,7 +25320,7 @@ QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth : QuadraticTwists.Ar
                 ∃ C d,
                   0 ≤ C ∧
                     ∀ (s : ℂ),
-                      s.re ∈ Set.Icc a 2 →
+                      s.re ∈ Set.Icc a b →
                         ‖(s - 1) * QuadraticTwists.DiffTrace.incomplete q s‖ ≤ C * ↑q ^ m * (1 + ‖s‖ ^ d)
 QuadraticTwists.Exceptions.Ratio.pblock_recip : ∀ (k : ℕ),
   1 ≤ k → ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, 1 / ↑p ≤ 4 / ↑k

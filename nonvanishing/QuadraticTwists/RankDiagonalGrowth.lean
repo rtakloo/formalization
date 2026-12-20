@@ -118,53 +118,51 @@ theorem cQ_ne (q : ℕ) : Exceptions.PairEuler.cQ q.primeFactors ≠ 0 := by
   linear_combination h
 
 /-- **The stripped zeta function grows polynomially on a strip** whose
-real parts lie between `-T` and `T`.  The scale `T` turns the strip of
-the zeta function into this one. -/
+real parts lie to the right of `-mT`.  The scale `T` turns the strip of
+the zeta function into this one, and the power `m` of the conductor is
+the width the shift costs. -/
 theorem stripped_growth (H : RankZetaGrowth.ZetaGrowth) (q : ℕ) (hq : 0 < q)
-    {T : ℝ} (hT : 1 ≤ T) {s t : ℝ} (hs0 : s < 0) (hsT : -T ≤ s) (htT : t ≤ T) :
+    {T : ℝ} (hT : 1 ≤ T) {m : ℕ} (hm : 0 < m) {s t : ℝ} (hs0 : s < 0)
+    (hsT : -(m:ℝ)*T ≤ s) :
     growthOn s t (DiffTrace.stripped q T) := by
   have hT0 : 0 < T := by linarith
   have hTc : (T:ℂ) ≠ 0 := by exact_mod_cast hT0.ne'
   obtain ⟨C,d,hC,hb⟩ := RankZetaGrowth.incomplete_growth H q hq
-    (a := 1 + s/T) (by
+    (a := 1 + s/T) (b := 1 + t/T) (by
       have hneg : s/T < 0 := div_neg_of_neg_of_pos hs0 hT0
       linarith)
-    (m := 1) one_pos (by
-      have hge : -(1:ℝ) ≤ s/T := by
+    (m := m) hm (by
+      have hge : -(m:ℝ) ≤ s/T := by
         rw [le_div_iff₀ hT0]
         linarith
-      push_cast
       linarith)
   have hY : (0:ℝ) < ‖Exceptions.PairEuler.cQ q.primeFactors * (T:ℂ)‖ :=
     norm_pos_iff.mpr (mul_ne_zero (cQ_ne q) hTc)
   have h2d : (0:ℝ) ≤ (2:ℝ)^d := pow_nonneg (by norm_num) d
-  have hCq : (0:ℝ) ≤ C*(q:ℝ) := by positivity
+  have hCq : (0:ℝ) ≤ C*(q:ℝ)^m := by positivity
   refine growth_of_punctured (w := 0) (d := d)
-    (C := T*(C*(q:ℝ))*(1+2^d)/‖Exceptions.PairEuler.cQ q.primeFactors * (T:ℂ)‖)
+    (C := T*(C*(q:ℝ)^m)*(1+2^d)/‖Exceptions.PairEuler.cQ q.primeFactors * (T:ℂ)‖)
     (by
       apply div_nonneg _ (norm_nonneg _)
       exact mul_nonneg (mul_nonneg hT0.le hCq) (by linarith)) ?_
   intro z hz hz0
-  have hmem : ((1:ℂ) + z/(T:ℂ)).re ∈ Icc (1 + s/T) 2 := by
+  have hmem : ((1:ℂ) + z/(T:ℂ)).re ∈ Icc (1 + s/T) (1 + t/T) := by
     have hre : ((1:ℂ) + z/(T:ℂ)).re = 1 + z.re/T := by simp
     rw [hre]
     refine ⟨?_,?_⟩
     · have hle : s/T ≤ z.re/T := by
         apply div_le_div_of_nonneg_right hz.1 hT0.le
       linarith
-    · have hle : z.re/T ≤ 1 := by
-        rw [div_le_one hT0]
-        linarith [hz.2]
+    · have hle : z.re/T ≤ t/T := div_le_div_of_nonneg_right hz.2 hT0.le
       linarith
   have key := hb _ hmem
   have heq : z * DiffTrace.incomplete q ((1:ℂ)+z/(T:ℂ))
       = (T:ℂ) * (((1:ℂ)+z/(T:ℂ) - 1) * DiffTrace.incomplete q ((1:ℂ)+z/(T:ℂ))) := by
     field_simp
   have hnz : ‖z * DiffTrace.incomplete q ((1:ℂ)+z/(T:ℂ))‖
-      ≤ T*(C*(q:ℝ)*(1+‖(1:ℂ)+z/(T:ℂ)‖^d)) := by
+      ≤ T*(C*(q:ℝ)^m*(1+‖(1:ℂ)+z/(T:ℂ)‖^d)) := by
     rw [heq,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hT0]
-    refine mul_le_mul_of_nonneg_left ?_ hT0.le
-    simpa using key
+    exact mul_le_mul_of_nonneg_left key hT0.le
   have hsn : ‖(1:ℂ)+z/(T:ℂ)‖ ≤ 1 + ‖z‖ := by
     have h1 : ‖z/(T:ℂ)‖ = ‖z‖/T := by
       rw [norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hT0]
@@ -180,15 +178,15 @@ theorem stripped_growth (H : RankZetaGrowth.ZetaGrowth) (q : ℕ) (hq : 0 < q)
     have h2 := shift_pow (norm_nonneg z) d
     nlinarith
   have hfinal : ‖z * DiffTrace.incomplete q ((1:ℂ)+z/(T:ℂ))‖
-      ≤ T*(C*(q:ℝ))*(1+2^d)*(1+‖z‖^d) := by
+      ≤ T*(C*(q:ℝ)^m)*(1+2^d)*(1+‖z‖^d) := by
     refine hnz.trans ?_
-    have hmul : C*(q:ℝ)*(1+‖(1:ℂ)+z/(T:ℂ)‖^d) ≤ C*(q:ℝ)*((1+2^d)*(1+‖z‖^d)) :=
+    have hmul : C*(q:ℝ)^m*(1+‖(1:ℂ)+z/(T:ℂ)‖^d) ≤ C*(q:ℝ)^m*((1+2^d)*(1+‖z‖^d)) :=
       mul_le_mul_of_nonneg_left hshift hCq
     nlinarith
   rw [DiffTrace.normalized hT0.ne' q hz0,norm_div]
   calc ‖z * DiffTrace.incomplete q ((1:ℂ)+z/(T:ℂ))‖ /
         ‖Exceptions.PairEuler.cQ q.primeFactors * (T:ℂ)‖
-      ≤ (T*(C*(q:ℝ))*(1+2^d)*(1+‖z‖^d)) /
+      ≤ (T*(C*(q:ℝ)^m)*(1+2^d)*(1+‖z‖^d)) /
         ‖Exceptions.PairEuler.cQ q.primeFactors * (T:ℂ)‖ := by
         apply div_le_div_of_nonneg_right hfinal hY.le
     _ = _ := by ring

@@ -3087,6 +3087,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankMixed.offWeight_le
 #print axioms QuadraticTwists.Arithmetic.RankMixed.off_summable
 #print axioms QuadraticTwists.Arithmetic.RankMixed.mixed_split
+#print axioms QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff
+#print axioms QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth
+#print axioms QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift
 #print axioms QuadraticTwists.Arithmetic.RankOffSeries.summand
 #print axioms QuadraticTwists.Arithmetic.RankOffSeries.root_power
 #print axioms QuadraticTwists.Arithmetic.RankOffSeries.root_summable

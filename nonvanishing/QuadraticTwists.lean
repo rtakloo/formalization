@@ -391,6 +391,7 @@ import QuadraticTwists.RankJetBound
 import QuadraticTwists.RankKernel
 import QuadraticTwists.RankMixedAFE
 import QuadraticTwists.RankMixedDiagonal
+import QuadraticTwists.RankNumeratorStrip
 import QuadraticTwists.RankOffSeries
 import QuadraticTwists.RankQuadrature
 import QuadraticTwists.RankQuadratureApprox

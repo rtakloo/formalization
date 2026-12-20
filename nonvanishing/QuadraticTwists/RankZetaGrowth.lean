@@ -15,10 +15,11 @@ namespace QuadraticTwists.Arithmetic.RankZetaGrowth
 open Complex Set Finset
 open Arithmetic.DiagonalMellin
 
-/-- **Premise.** Polynomial growth of `(s-1)ζ(s)` on each fixed strip. -/
+/-- **Premise.** Polynomial growth of `(s-1)ζ(s)` on each strip of
+finite width. -/
 def ZetaGrowth : Prop :=
-  ∀ a : ℝ, a < 1 → ∃ C : ℝ, ∃ d : ℕ, 0 ≤ C ∧
-    ∀ s : ℂ, s.re ∈ Icc a 2 → ‖(s-1) * riemannZeta s‖ ≤ C*(1+‖s‖^d)
+  ∀ a b : ℝ, a < 1 → ∃ C : ℝ, ∃ d : ℕ, 0 ≤ C ∧
+    ∀ s : ℂ, s.re ∈ Icc a b → ‖(s-1) * riemannZeta s‖ ≤ C*(1+‖s‖^d)
 
 /-- The Euler factor of the stripped function in the variable of §5. -/
 theorem factor_eq {p : ℕ} (hp : Nat.Prime p) (s : ℂ) :
@@ -44,11 +45,11 @@ theorem euler_bound (q : ℕ) (hq : 0 < q) {m : ℕ} (hm : 0 < m) {s : ℂ}
 
 /-- **The stripped zeta function grows polynomially on each strip**, with
 the conductor entering through a fixed power. -/
-theorem incomplete_growth (H : ZetaGrowth) (q : ℕ) (hq : 0 < q) {a : ℝ} (ha : a < 1)
+theorem incomplete_growth (H : ZetaGrowth) (q : ℕ) (hq : 0 < q) {a b : ℝ} (ha : a < 1)
     {m : ℕ} (hm : 0 < m) (hma : -(m:ℝ) ≤ a - 1) :
-    ∃ C : ℝ, ∃ d : ℕ, 0 ≤ C ∧ ∀ s : ℂ, s.re ∈ Icc a 2 →
+    ∃ C : ℝ, ∃ d : ℕ, 0 ≤ C ∧ ∀ s : ℂ, s.re ∈ Icc a b →
       ‖(s-1) * DiffTrace.incomplete q s‖ ≤ C*(q:ℝ)^m*(1+‖s‖^d) := by
-  obtain ⟨C,d,hC,hb⟩ := H a ha
+  obtain ⟨C,d,hC,hb⟩ := H a b ha
   refine ⟨C,d,hC,fun s hs => ?_⟩
   have hre : -(m:ℝ) ≤ (s-1).re := by
     rw [Complex.sub_re,Complex.one_re]
