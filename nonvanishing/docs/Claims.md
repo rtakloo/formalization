@@ -34,7 +34,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 | [Theorem 20.3](#item-20-3) | 53 | Relative | Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. VaryProjection.simultaneous_and_plus proves the moving pair and plus-space conclusions. VaryProjection.Trimmed.moving_joint proves the window bound and polylog_joint its specialization. |
 | [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
 | [Theorem 20.5](#item-20-5) | 57 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
-| [Theorem 21.1](#item-21-1) | 60 | Conditional | Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. All of the first coefficient limits (21.4) are proved: `first_coefficients_hold` discharges the `FirstCoefficients` obligation for every order, every finite set of excluded primes and every test. The mixed coefficient limits (21.5), the mixed trace and arithmetic transfer remain. |
+| [Theorem 21.1](#item-21-1) | 60 | Conditional | Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. Both coefficient limits are proved: `first_coefficients_hold` discharges `FirstCoefficients` (21.4) and `mixed_coefficients_hold` discharges `MixedCoefficients` (21.5), each for every order, every finite set of excluded primes and every test. The mixed trace and arithmetic transfer remain. |
 | [Proposition 21.2](#item-21-2) | 61 | Partial | DerivativeResidue proves the residue calculation and polynomial identities. The first coefficient limits (21.4) are proved at every order. Differentiated trace asymptotics and the mixed coefficient limits (21.5) are open. |
 | [Theorem 22.1](#item-22-1) | 66 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
 | [Corollary 22.2](#item-22-2) | 67 | Open | The arithmetic specialization of the Hilbert result is open. |
@@ -615,7 +615,7 @@ For each $\varepsilon>0$,
 
 ## Item 21.1
 
-Theorem 21.1, page 60, TeX lines 4443–4462. **Conditional.** Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. The first coefficient limits (21.4) are proved at every order by [`first_coefficients_limit`](proofs/RankCoefficients.md), and `first_coefficients_hold` discharges the `FirstCoefficients` obligation of the bridge. The mixed coefficient limits (21.5), the mixed trace and arithmetic transfer remain.
+Theorem 21.1, page 60, TeX lines 4443–4462. **Conditional.** Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. The first coefficient limits (21.4) are proved at every order by [`first_coefficients_limit`](proofs/RankCoefficients.md), and `first_coefficients_hold` discharges the `FirstCoefficients` obligation of the bridge. The mixed coefficient limits (21.5) are proved at every pair of orders by `mixed_coefficients_limit`, and `mixed_coefficients_hold` discharges the `MixedCoefficients` obligation. Of the four obligations of §21.1 only the mixed trace is left, along with arithmetic transfer.
 
 ```tex
 \begin{theorem}\label{thm:ranktails}

@@ -4655,4 +4655,43 @@ theorem corr_pairs_tendsto (ha : 0 < a) {g f : ℝ → ℝ} (hg : Rank.Test a g)
   refine Finset.sum_le_sum fun e _ => ?_
   exact corr_config_le (boxAt (J k) P a) hG0 hF0 hG hF ha.le hmt c e
 
+set_option maxHeartbeats 1600000 in
+include E hp hd hm hw hq in
+/-- **The mixed coefficients of (21.5).**  Along the sequence the pair
+functional of the product action against a monomial converges to the test
+coefficient of the manuscript: the exact sum of `mixed_exact` regroups by
+`mixed_regroup`, the gated configurations converge by `config_limit`
+through `config_sum_split`, the three remaining groups vanish, and the
+limit value is the coefficient by `config_value`. -/
+theorem mixed_coefficients_limit (ha : 0 < a) {g f : ℝ → ℝ}
+    (hg : Rank.Test a g) (hf : Rank.Test a f) (Mn Nn : ℕ) :
+    Tendsto (fun k => pairFunctional (boxAt (J k) P a) (extension a g)
+      (extension a f) (DiffTrace.power Mn Nn)) atTop
+      (𝓝 (DiffTrace.coeffTest a g f Mn Nn)) := by
+  classical
+  have hA := (config_limit J P E hp hd hm hw hq ha hg hf Mn Nn).congr
+    (fun k => (config_sum_split (boxAt (J k) P a)
+      (fun u v => (commonAtoms (boxAt (J k) P a)).eval
+        (fun x => g (u + x) * f (v + x)))).symm)
+  have hB := nonpure_config_tendsto J P E hp hd hm hw hq ha hg hf Mn Nn
+  have hC := overlap_tendsto J P E hp hd hm hw hq ha hg hf Mn Nn
+  have hD := corr_pairs_tendsto J P E hp hd hm hw hq ha hg hf Mn Nn
+  have h5 := (((hA.sub hB).add hC).sub hD).const_mul ((-1:ℝ)^(Mn+Nn))
+  have hlim : (-1:ℝ)^(Mn+Nn) *
+      ((((∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+          (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+            ∫ x in (0:ℝ)..a, tupleInt a s (tupleInt a t g) x *
+              tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x) - 0) + 0) - 0)
+      = DiffTrace.coeffTest a g f Mn Nn := by
+    rw [config_value ha hg hf Mn Nn]
+    ring
+  rw [← hlim]
+  refine h5.congr fun k => ?_
+  rw [mixed_exact (J k) P ha hg hf Mn Nn]
+  congr 1
+  exact (mixed_regroup (boxAt (J k) P a)
+    (fun u v => (commonAtoms (boxAt (J k) P a)).eval
+      (fun x => g (u + x) * f (v + x)))
+    (fun S u v => corrPairSet (boxAt (J k) P a) g f u v S)).symm
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

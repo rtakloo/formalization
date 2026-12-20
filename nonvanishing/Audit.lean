@@ -3851,6 +3851,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_place_sum_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.overlap_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pairs_tendsto
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_limit
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
@@ -4068,6 +4069,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_parity
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_all
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clips_from_three
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_lower_upper

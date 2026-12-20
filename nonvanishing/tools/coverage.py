@@ -942,3 +942,12 @@ check(rankprofile + "mixed_regroup", [rankprofile + "pair_inner_split",
                                      rankprofile + "pair_main_cross_zero",
                                      rankprofile + "main_config_value",
                                      rankprofile + "cross_of_not_disjoint"])
+check(rankprofile + "mixed_coefficients_limit", [rankprofile + "mixed_exact",
+                                                rankprofile + "mixed_regroup",
+                                                rankprofile + "config_sum_split",
+                                                rankprofile + "config_limit",
+                                                rankprofile + "config_value",
+                                                rankprofile + "nonpure_config_tendsto",
+                                                rankprofile + "overlap_tendsto",
+                                                rankprofile + "corr_pairs_tendsto"])
+check(rankprofile + "mixed_coefficients_hold", [rankprofile + "mixed_coefficients_limit"])

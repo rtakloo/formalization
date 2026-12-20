@@ -3851,6 +3851,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_place_sum_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.overlap_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_pairs_tendsto
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_limit
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_left
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dOne_succ_right
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dS_derivS
@@ -4068,6 +4069,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.index_parity
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_all
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clips_from_three
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_lower_upper

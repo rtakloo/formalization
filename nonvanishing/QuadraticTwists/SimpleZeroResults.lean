@@ -1,4 +1,5 @@
 import QuadraticTwists.SimpleZeroPrimeSum
+import QuadraticTwists.SimpleZeroMixedGate
 import QuadraticTwists.SimpleZeroBridge
 import QuadraticTwists.RankFirstBound
 
@@ -33,6 +34,16 @@ of the prime sum, for every finite set of excluded primes and every test
 of `Rank.Test` type.  The cutoff `a < Residue.length δ` is not needed. -/
 theorem first_coefficients_hold : FirstCoefficients J δ :=
   fun P hp a ha _ g hg n => first_coefficients_limit J P E hp hd hm hw hq ha hg n
+
+include E hd hm hw hq in
+/-- The mixed coefficient limits (21.5) of Theorem 21.1 are proved, not
+assumed: `mixed_coefficients_limit` gives the limit of every coefficient
+of the product action against a monomial, for every finite set of
+excluded primes and every pair of tests of `Rank.Test` type.  The cutoff
+`a < Residue.length δ` is not needed. -/
+theorem mixed_coefficients_hold : MixedCoefficients J δ :=
+  fun P hp a ha _ g hg f hf u v =>
+    mixed_coefficients_limit J P E hp hd hm hw hq ha hg hf u v
 
 include H L hs hc hw
 

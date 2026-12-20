@@ -812,6 +812,23 @@ last three exactly the three objects already proved to vanish in the
 limit.  What is left is to instantiate `Φ` and `Ψ` at the window
 evaluation and the correction and take the limit of the four groups.
 
+### (21.5) is proved
+
+`mixed_coefficients_limit` assembles the four groups.  Instantiating
+`mixed_regroup` at the window evaluation and at `corrPairSet`, the exact
+sum of `mixed_exact` becomes the pure pairs minus the pairs whose
+supports meet, plus the shared-prime configurations, minus the
+correction.  The pure pairs are the left-hand side of
+`config_sum_split`, so `config_limit` carries them to the alternating
+binomial sum; the other three groups tend to zero by
+`nonpure_config_tendsto`, `overlap_tendsto` and `corr_pairs_tendsto`; and
+`config_value` identifies the limit value, against the sign of
+`mixed_exact`, with `coeffTest a g f M N`.  `mixed_coefficients_hold` in
+`SimpleZeroResults` therefore discharges the obligation
+`MixedCoefficients J δ` of §21.1 outright, for every finite set of
+excluded primes, every window and every pair of tests, with no cutoff
+on `a`.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,
