@@ -160,3 +160,47 @@ and `line_eq` rewrites the integral of `sum_line` as
 `dnumerator` the analytic part. What remains is exactly: the hypotheses
 of `PolyShift` for `dnumerator` across the strip, the residue from
 `double_eq` and `B_split`, and the left-line bound.
+
+## Update: the contour move for the diagonal is done
+
+Four further commits (`d5447501`, `e6c60808`, `39888da1`, and this one)
+close the analytic side of the diagonal.
+
+* `RankStripGrowth` — `growthOn s t f`, closed under sums and products,
+  carried to derivatives one unit narrower by the Cauchy estimate
+  (`deriv_growth`), hence to the whole Laurent tower (`lift_growth`).
+  `stripGrowth_of` restates it as the `stripGrowth` of `PolyShift`.
+* `RankDiagonalGrowth` — `factor_growth` (the archimedean factor,
+  bounded by the maximum of the envelope on the compact interval of real
+  parts), `exp_growth` (the divisor), `growth_of_punctured`,
+  `growth_scale`, `shift_pow`, `cQ_ne`, and `stripped_growth`, the
+  arithmetic input, from `incomplete_growth` with a power `m` of the
+  conductor fixed by the width of the strip.
+* `RankNumeratorStrip` — `dnumerator_diff`, `dnumerator_growth`, and
+  `diagonal_shift`: with `a < 0` inside the regularity of the Gamma
+  factor, the integral of `sum_line` equals the integral on the line of
+  real part `a` plus the Taylor sum of the numerator at the origin
+  against the coefficients of the kernel.
+
+`ZetaGrowth` was widened in the same step to strips `Re s ∈ [a,b]` of
+finite width (`External.md` updated), because the tower's strip, scaled
+by `T`, reaches right of `2`.  Nothing else consumed the old form.
+
+### The two steps left on the diagonal
+
+1. **The residue.** Identify the Taylor sum of `diagonal_shift` with
+   `mixedDiagonal`.  `DiffTrace.double_eq` already writes the model as
+   Taylor coefficients of `normalizedH T j * arch K q T * lift (stripped
+   q T) b`, and `B_split` separates the two variables; `lifted_jet` and
+   `D_coeff` connect the jets.  The work is matching the index
+   bookkeeping: `gaussianCoeff (truncated T j b) n` against
+   `uvCoeff j k b m n`, and the factor `4 * cq * T` of `mixedDiagonal`.
+2. **The left line.** Bound `gaussianLine (j+b+1) (truncated T j b) a
+   (dnumerator J b u)` by a power of `u/K`, as `DiagonalMellin.negative`
+   and `power_decay` do in §5: on the line of real part `a < 0` the
+   archimedean factor contributes `K^a` through `negative_envelope`,
+   against `u^{-a}` from the divisor, so the whole is `(u/K)^{|a|}` up to
+   constants.  That is `Aggregate.Estimates.diagonal`.
+
+Then the saddle entries, `Estimates.boxes`, the `Expansion` record and
+`TraceBound`, as the first handover lists.
