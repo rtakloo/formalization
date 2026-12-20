@@ -1081,3 +1081,8 @@ check(rankline + "sum_line", [rankline + "dpacket_sum",
 rankshift = "DiffTrace."
 check(rankshift + "growth_of_bounded", [])
 check(rankshift + "shift_of_poly", [rankshift + "growth_of_bounded"])
+rankgrowth = "Arithmetic.RankZetaGrowth."
+check(rankgrowth + "factor_eq", [])
+check(rankgrowth + "euler_bound", [rankgrowth + "factor_eq",
+                                   "Arithmetic.DiagonalMellin.prime_bound"])
+check(rankgrowth + "incomplete_growth", [rankgrowth + "euler_bound"])

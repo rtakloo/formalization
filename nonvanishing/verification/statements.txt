@@ -25175,6 +25175,26 @@ QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt : ∀ (I : QuadraticTwi
         ∀ (j : ℕ) {x : ℝ}, 0 < x → ContDiffAt ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j a) x
 QuadraticTwists.DiffTrace.WeightSmooth.weight_two : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T : ℝ},
   1 ≤ T → ∀ (j : ℕ) {x : ℝ}, 0 < x → ContDiffAt ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I T j 2) x
+@QuadraticTwists.Arithmetic.RankZetaGrowth.factor_eq : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (s : ℂ), 1 - Complex.exp (-↑(Real.log ↑p) * s) = QuadraticTwists.Arithmetic.DiagonalMellin.prime p (s - 1)
+QuadraticTwists.Arithmetic.RankZetaGrowth.euler_bound : ∀ (q : ℕ),
+  0 < q →
+    ∀ {m : ℕ},
+      0 < m → ∀ {s : ℂ}, -↑m ≤ (s - 1).re → ‖∏ p ∈ q.primeFactors, (1 - Complex.exp (-↑(Real.log ↑p) * s))‖ ≤ ↑q ^ m
+QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth : QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+  ∀ (q : ℕ),
+    0 < q →
+      ∀ {a : ℝ},
+        a < 1 →
+          ∀ {m : ℕ},
+            0 < m →
+              -↑m ≤ a - 1 →
+                ∃ C d,
+                  0 ≤ C ∧
+                    ∀ (s : ℂ),
+                      s.re ∈ Set.Icc a 2 →
+                        ‖(s - 1) * QuadraticTwists.DiffTrace.incomplete q s‖ ≤ C * ↑q ^ m * (1 + ‖s‖ ^ d)
 QuadraticTwists.Exceptions.Ratio.pblock_recip : ∀ (k : ℕ),
   1 ≤ k → ∑ p ∈ QuadraticTwists.Exceptions.Ratio.pblock k, 1 / ↑p ≤ 4 / ↑k
 @QuadraticTwists.Exceptions.Ratio.min_le_log_diff : ∀ {a : ℝ},

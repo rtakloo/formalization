@@ -1,0 +1,20 @@
+ZetaGrowth : Prop
+euler_bound : ∀ (q : ℕ),
+  0 < q →
+    ∀ {m : ℕ},
+      0 < m → ∀ {s : ℂ}, -↑m ≤ (s - 1).re → ‖∏ p ∈ q.primeFactors, (1 - Complex.exp (-↑(Real.log ↑p) * s))‖ ≤ ↑q ^ m
+incomplete_growth : ZetaGrowth →
+  ∀ (q : ℕ),
+    0 < q →
+      ∀ {a : ℝ},
+        a < 1 →
+          ∀ {m : ℕ},
+            0 < m →
+              -↑m ≤ a - 1 →
+                ∃ C d,
+                  0 ≤ C ∧
+                    ∀ (s : ℂ),
+                      s.re ∈ Set.Icc a 2 →
+                        ‖(s - 1) * QuadraticTwists.DiffTrace.incomplete q s‖ ≤ C * ↑q ^ m * (1 + ‖s‖ ^ d)
+'QuadraticTwists.Arithmetic.RankZetaGrowth.euler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

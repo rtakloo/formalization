@@ -3165,6 +3165,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weight_two
+#print axioms QuadraticTwists.Arithmetic.RankZetaGrowth.factor_eq
+#print axioms QuadraticTwists.Arithmetic.RankZetaGrowth.euler_bound
+#print axioms QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth
 #print axioms QuadraticTwists.Exceptions.Ratio.pblock_recip
 #print axioms QuadraticTwists.Exceptions.Ratio.min_le_log_diff
 #print axioms QuadraticTwists.Exceptions.Ratio.weighted_sum

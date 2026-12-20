@@ -399,6 +399,7 @@ import QuadraticTwists.RankSaddle
 import QuadraticTwists.RankTail
 import QuadraticTwists.RankTransform
 import QuadraticTwists.RankWeightSmooth
+import QuadraticTwists.RankZetaGrowth
 import QuadraticTwists.RatioMajorant
 import QuadraticTwists.Reduction
 import QuadraticTwists.Residuals
