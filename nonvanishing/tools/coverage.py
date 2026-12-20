@@ -1156,3 +1156,17 @@ check(rrm + "gauss_wave", [])
 check(rrm + "residue_model", [rrm + "coeff_dnumerator", rrm + "gauss_wave",
                               "DiffTrace.H_coeff", "DiffTrace.restrict_even",
                               "DiffTrace.coeff_mul"])
+rdv = "Arithmetic.RankDiagonalValue."
+check(rdv + "cQ_eq_cq", ["Arithmetic.DiagonalMellin.removed_zero"])
+check(rdv + "value_cast", [rdv + "cQ_eq_cq", "DiffTrace.D_coeff", "DiffTrace.twist_series"])
+check(rdv + "diagonal_value", [rdleft + "diagonal_left", rrm + "residue_model",
+                               "Arithmetic.RankDiagonalLine.sum_line",
+                               "Arithmetic.RankNumeratorStrip.diagonal_shift"])
+rdi = "Arithmetic.RankDiagonalInner."
+check(rdi + "wcoeff_cast", ["DiffTrace.twist_series", "DiffTrace.arch_real"])
+check(rdi + "residue_split", [rdi + "wcoeff_cast", "DiffTrace.B_split"])
+check(rdi + "inner_split", [rdi + "residue_split", "DiffTrace.B_eq"])
+check(rdi + "value_pairing", [rdi + "wcoeff_cast", rdv + "value_cast", "DiffTrace.double_eq",
+                              rdv + "cQ_eq_cq"])
+check(rdi + "inner_value", [rdi + "inner_split", rdi + "value_pairing",
+                            rdv + "diagonal_value"])

@@ -2990,6 +2990,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.shift_pow
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.cQ_ne
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.arch_coeff
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.wcoeff_cast
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.residue_split
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.inner_split
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.sum_prod_le
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.value_pairing
+#check @QuadraticTwists.Arithmetic.RankDiagonalInner.inner_value
 #check @QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted
 #check @QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq
 #check @QuadraticTwists.Arithmetic.RankDiagonalLeft.factor_divisor
@@ -3013,6 +3020,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.log_term_nonneg
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.log_summable
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.dterm_summable
+#check @QuadraticTwists.Arithmetic.RankDiagonalValue.cQ_eq_cq
+#check @QuadraticTwists.Arithmetic.RankDiagonalValue.value_cast
+#check @QuadraticTwists.Arithmetic.RankDiagonalValue.diagonal_value
 #check @QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of
 #check @QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta
 #check @QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq

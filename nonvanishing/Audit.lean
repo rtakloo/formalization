@@ -2990,6 +2990,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.shift_pow
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.cQ_ne
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.arch_coeff
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.wcoeff_cast
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.residue_split
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.inner_split
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.sum_prod_le
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.value_pairing
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalInner.inner_value
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLeft.factor_divisor
@@ -3013,6 +3020,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.log_term_nonneg
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.log_summable
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.dterm_summable
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalValue.cQ_eq_cq
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalValue.value_cast
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalValue.diagonal_value
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq

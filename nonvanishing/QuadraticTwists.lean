@@ -377,11 +377,13 @@ import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
 import QuadraticTwists.RankApplyPoisson
 import QuadraticTwists.RankDiagonalGrowth
+import QuadraticTwists.RankDiagonalInner
 import QuadraticTwists.RankDiagonalKernel
 import QuadraticTwists.RankDiagonalLeft
 import QuadraticTwists.RankDiagonalLine
 import QuadraticTwists.RankDiagonalShift
 import QuadraticTwists.RankDiagonalSum
+import QuadraticTwists.RankDiagonalValue
 import QuadraticTwists.RankDiagonalZeta
 import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankFirstAFE

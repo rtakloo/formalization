@@ -179,6 +179,40 @@ term being the residue at the origin.  That move is now in place.
   the first factor of the `b`-summand of `double_eq`.  The powers of the
   tilt cancel exactly, as they must: the manuscript's residue is taken
   in `z = Ts` and divided by `c_q T`.
+* [RankDiagonalValue](../../QuadraticTwists/RankDiagonalValue.lean)
+  joins the three steps.  For a single monomial of the second statistic
+  the inner series of the diagonal is the residue of the model up to an
+  arbitrary power:
+
+      |Σ_{(i,q)=1} V_j(ui)(log i/T)^b/i − value J j b u|
+        ≤ C·T·q^b·(u/K)^m        (0 < u, 1 ≤ T, 4m ≤ K, b < m),
+
+  with `value J j b u` the real part of
+  `j!·c_Q·T·coeff (numeratorD K T q j b · twistExp (log u/T)) (j+b+1)`.
+  That coefficient is real (`value_cast`), because every coefficient in
+  it is a Taylor coefficient of a function real on a right interval, and
+  `cQ q.primeFactors = c_q` (`cQ_eq_cq`) reconciles the two
+  normalizations of the constant of the mollifier.  This is the §21.1
+  analogue of `DiagonalMellin.uniform`.
+* [RankDiagonalInner](../../QuadraticTwists/RankDiagonalInner.lean)
+  recombines the monomials.  The residue polynomial of the second
+  statistic is a polynomial in the tilted logarithm of the summation
+  variable (`residue_split`, from `B_split`), so the summand of the
+  inner series with that polynomial in place of the second weight is a
+  finite combination of the monomial summands (`inner_split`).  Summing
+  the residues of the model against the coefficients of the polynomial
+  is exactly the pairing of the two residues (`value_pairing`, from
+  `double_eq`), and `inner_value` is
+
+      |Σ_{(i,q)=1} V_j(ui)B_k(vi)/i − c_q·T·D_{j,k}(log u/T, log v/T)|
+        ≤ C·(Σ_{b≤k} |w_b|·q^b)·T·(u/K)^m,
+
+  where `D_{j,k} = eval j k (actual K T q j k) power` is the manuscript's
+  product action and `w_b = wcoeff J k b (log v/T)` are the coefficients
+  of the residue polynomial, bounded by the jets of the archimedean
+  factor.  What remains on the diagonal is the passage from `B_k` back
+  to the weight `V_k`, which is the zero frequency of the dual sum
+  rather than an approximation.
 
 ## What remains
 

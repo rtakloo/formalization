@@ -2989,6 +2989,13 @@ QuadraticTwists/RankDiagonalGrowth.lean	75	QuadraticTwists.Arithmetic.RankDiagon
 QuadraticTwists/RankDiagonalGrowth.lean	94	QuadraticTwists.Arithmetic.RankDiagonalGrowth.shift_pow
 QuadraticTwists/RankDiagonalGrowth.lean	105	QuadraticTwists.Arithmetic.RankDiagonalGrowth.cQ_ne
 QuadraticTwists/RankDiagonalGrowth.lean	124	QuadraticTwists.Arithmetic.RankDiagonalGrowth.stripped_growth
+QuadraticTwists/RankDiagonalInner.lean	30	QuadraticTwists.Arithmetic.RankDiagonalInner.arch_coeff
+QuadraticTwists/RankDiagonalInner.lean	35	QuadraticTwists.Arithmetic.RankDiagonalInner.wcoeff_cast
+QuadraticTwists/RankDiagonalInner.lean	49	QuadraticTwists.Arithmetic.RankDiagonalInner.residue_split
+QuadraticTwists/RankDiagonalInner.lean	69	QuadraticTwists.Arithmetic.RankDiagonalInner.inner_split
+QuadraticTwists/RankDiagonalInner.lean	93	QuadraticTwists.Arithmetic.RankDiagonalInner.sum_prod_le
+QuadraticTwists/RankDiagonalInner.lean	103	QuadraticTwists.Arithmetic.RankDiagonalInner.value_pairing
+QuadraticTwists/RankDiagonalInner.lean	123	QuadraticTwists.Arithmetic.RankDiagonalInner.inner_value
 QuadraticTwists/RankDiagonalKernel.lean	27	QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted
 QuadraticTwists/RankDiagonalKernel.lean	62	QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq
 QuadraticTwists/RankDiagonalLeft.lean	29	QuadraticTwists.Arithmetic.RankDiagonalLeft.factor_divisor
@@ -3012,6 +3019,9 @@ QuadraticTwists/RankDiagonalSum.lean	38	QuadraticTwists.Arithmetic.RankDiagonalS
 QuadraticTwists/RankDiagonalSum.lean	42	QuadraticTwists.Arithmetic.RankDiagonalSum.log_term_nonneg
 QuadraticTwists/RankDiagonalSum.lean	52	QuadraticTwists.Arithmetic.RankDiagonalSum.log_summable
 QuadraticTwists/RankDiagonalSum.lean	84	QuadraticTwists.Arithmetic.RankDiagonalSum.dterm_summable
+QuadraticTwists/RankDiagonalValue.lean	32	QuadraticTwists.Arithmetic.RankDiagonalValue.cQ_eq_cq
+QuadraticTwists/RankDiagonalValue.lean	41	QuadraticTwists.Arithmetic.RankDiagonalValue.value_cast
+QuadraticTwists/RankDiagonalValue.lean	66	QuadraticTwists.Arithmetic.RankDiagonalValue.diagonal_value
 QuadraticTwists/RankDiagonalZeta.lean	24	QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of
 QuadraticTwists/RankDiagonalZeta.lean	53	QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta
 QuadraticTwists/RankDiagonalZeta.lean	77	QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq
@@ -3145,7 +3155,7 @@ QuadraticTwists/RankResidueModel.lean	45	QuadraticTwists.Arithmetic.RankResidueM
 QuadraticTwists/RankResidueModel.lean	54	QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model
 QuadraticTwists/RankResidueModel.lean	68	QuadraticTwists.Arithmetic.RankResidueModel.coeff_dnumerator
 QuadraticTwists/RankResidueModel.lean	89	QuadraticTwists.Arithmetic.RankResidueModel.gauss_wave
-QuadraticTwists/RankResidueModel.lean	121	QuadraticTwists.Arithmetic.RankResidueModel.residue_model
+QuadraticTwists/RankResidueModel.lean	120	QuadraticTwists.Arithmetic.RankResidueModel.residue_model
 QuadraticTwists/RankSaddle.lean	13	QuadraticTwists.DiffTrace.RankSaddle.vertical_real
 QuadraticTwists/RankSaddle.lean	36	QuadraticTwists.DiffTrace.RankSaddle.both_eq
 QuadraticTwists/RankSaddle.lean	52	QuadraticTwists.DiffTrace.RankSaddle.sep

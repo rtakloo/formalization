@@ -114,7 +114,6 @@ theorem gauss_wave {T : ℝ} (hT : T ≠ 0) (j b n : ℕ) :
     field_simp
     ring
   · rw [if_neg hcase,if_neg (fun hc => hcase (hle.mpr hc))]
-    push_cast
     ring
 
 /-- **The residue of the diagonal is the coefficient of the model.** -/
