@@ -376,6 +376,7 @@ import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
 import QuadraticTwists.RankApplyPoisson
+import QuadraticTwists.RankDiagonalSum
 import QuadraticTwists.RankDiagonalZeta
 import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankFirstAFE

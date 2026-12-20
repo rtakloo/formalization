@@ -1,0 +1,7 @@
+log_summable : ∀ (q b : ℕ), Summable fun m => Real.log ↑m ^ b * unitReal q m / ↑m ^ 2
+dterm_summable : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J → 0 < u → Summable fun m => |dterm J j b u m|
+'QuadraticTwists.Arithmetic.RankDiagonalSum.log_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalSum.dterm_summable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2982,6 +2982,12 @@ QuadraticTwists/RankApplyPoisson.lean	216	QuadraticTwists.DoublePoisson.Rank.box
 QuadraticTwists/RankApplyPoisson.lean	225	QuadraticTwists.DoublePoisson.Rank.square_integral
 QuadraticTwists/RankApplyPoisson.lean	229	QuadraticTwists.DoublePoisson.Rank.square_integral_of
 QuadraticTwists/RankApplyPoisson.lean	238	QuadraticTwists.DoublePoisson.Rank.square_boxes
+QuadraticTwists/RankDiagonalSum.lean	23	QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
+QuadraticTwists/RankDiagonalSum.lean	35	QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg
+QuadraticTwists/RankDiagonalSum.lean	38	QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_le_one
+QuadraticTwists/RankDiagonalSum.lean	42	QuadraticTwists.Arithmetic.RankDiagonalSum.log_term_nonneg
+QuadraticTwists/RankDiagonalSum.lean	52	QuadraticTwists.Arithmetic.RankDiagonalSum.log_summable
+QuadraticTwists/RankDiagonalSum.lean	84	QuadraticTwists.Arithmetic.RankDiagonalSum.dterm_summable
 QuadraticTwists/RankDiagonalZeta.lean	24	QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of
 QuadraticTwists/RankDiagonalZeta.lean	53	QuadraticTwists.Arithmetic.RankDiagonalZeta.principal_zeta
 QuadraticTwists/RankDiagonalZeta.lean	77	QuadraticTwists.Arithmetic.RankDiagonalZeta.incomplete_eq

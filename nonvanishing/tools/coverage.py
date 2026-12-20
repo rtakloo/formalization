@@ -1060,3 +1060,10 @@ check(rankzeta + "iterated_div", [])
 check(rankzeta + "lifted_series", [rankzeta + "pole_series",
                                    rankzeta + "iterated_div",
                                    "DiffTrace.lifted_pole"])
+ranksum = "Arithmetic.RankDiagonalSum."
+check(ranksum + "iterate_logMul", [])
+check(ranksum + "log_term_nonneg", [ranksum + "unitReal_nonneg"])
+check(ranksum + "log_summable", [rankzeta + "abscissa_le",
+                                 ranksum + "iterate_logMul"])
+check(ranksum + "dterm_summable", [ranksum + "log_summable",
+                                   rankkernel + "V_far"])

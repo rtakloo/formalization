@@ -24010,6 +24010,21 @@ QuadraticTwists.DoublePoisson.Rank.square_integral_of : ∀ (J : QuadraticTwists
                               (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p -
                           QuadraticTwists.Poisson.P c i i (↑v) 0 0 *
                             ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul : ∀ (f : ℕ → ℂ) (b n : ℕ),
+  LSeries.logMul^[b] f n = ↑(Real.log ↑n) ^ b * f n
+QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg : ∀ (q m : ℕ),
+  0 ≤ QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal q m
+QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_le_one : ∀ (q m : ℕ),
+  QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal q m ≤ 1
+QuadraticTwists.Arithmetic.RankDiagonalSum.log_term_nonneg : ∀ (q b m : ℕ),
+  0 ≤ Real.log ↑m ^ b * QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal q m / ↑m ^ 2
+QuadraticTwists.Arithmetic.RankDiagonalSum.log_summable : ∀ (q b : ℕ),
+  Summable fun m => Real.log ↑m ^ b * QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal q m / ↑m ^ 2
+QuadraticTwists.Arithmetic.RankDiagonalSum.dterm_summable : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+        0 < u → Summable fun m => |QuadraticTwists.Arithmetic.RankDiagonalSum.dterm J j b u m|
 @QuadraticTwists.Arithmetic.RankDiagonalZeta.sift_of : ∀ {z W : ℂ},
   HasSum (LSeries.term 1 (1 + z)) W →
     ∀ (S : Finset ℕ),
