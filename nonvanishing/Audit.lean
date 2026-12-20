@@ -2983,6 +2983,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DoublePoisson.Rank.square_integral
 #print axioms QuadraticTwists.DoublePoisson.Rank.square_integral_of
 #print axioms QuadraticTwists.DoublePoisson.Rank.square_boxes
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_eq
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_sum
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_norm
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dmajor_summable
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_le_one

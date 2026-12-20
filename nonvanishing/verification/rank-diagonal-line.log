@@ -1,0 +1,32 @@
+dpacket_eq : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
+  0 < u →
+    ∀ {m : ℕ},
+      m ≠ 0 →
+        ∀ (t : ℝ),
+          dpacket J j b u m t =
+            QuadraticTwists.DiffTrace.twisted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2 0
+                (Real.log ↑(u * m)) t *
+              ↑((Real.log ↑m / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ b *
+                    QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal J.D.q m /
+                  ↑m)
+dpacket_sum : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
+  0 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (t : ℝ),
+      HasSum (fun m => dpacket J j b u m t)
+        (kernelAt J j u t *
+          ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
+            LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
+              (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t)))
+dpacket_integral : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
+  0 < u → ∀ (m : ℕ), (∫ (t : ℝ), dpacket J j b u m t).re = QuadraticTwists.Arithmetic.RankDiagonalSum.dterm J j b u m
+sum_line : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    0 < u →
+      HasSum (QuadraticTwists.Arithmetic.RankDiagonalSum.dterm J j b u)
+        (∫ (t : ℝ),
+            kernelAt J j u t *
+              ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
+                LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
+                  (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t))).re
+'QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line' depends on axioms: [propext, Classical.choice, Quot.sound]

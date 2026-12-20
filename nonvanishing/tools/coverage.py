@@ -1067,3 +1067,14 @@ check(ranksum + "log_summable", [rankzeta + "abscissa_le",
                                  ranksum + "iterate_logMul"])
 check(ranksum + "dterm_summable", [ranksum + "log_summable",
                                    rankkernel + "V_far"])
+rankline = "Arithmetic.RankDiagonalLine."
+check(rankline + "dpacket_eq", [])
+check(rankline + "dpacket_sum", [ranksum + "iterate_logMul",
+                                 rankzeta + "abscissa_le"])
+check(rankline + "dmajor_summable", [ranksum + "log_summable"])
+check(rankline + "dpacket_integrable", [rankline + "dpacket_norm"])
+check(rankline + "dpacket_integral", [rankline + "dpacket_eq"])
+check(rankline + "sum_line", [rankline + "dpacket_sum",
+                              rankline + "dmajor_summable",
+                              rankline + "dpacket_integrable",
+                              rankline + "dpacket_integral"])
