@@ -120,3 +120,12 @@ needs, so the next session does not have to repeat it:
   taken from the power-series coefficients.  This is the one genuinely
   missing analytic lemma on the Poisson side, and the natural next
   increment.
+
+**Update.**  That missing lemma is now proved: `RankJetBound.jet_le` is
+the iterated Cauchy estimate, `jet_geometric` the geometric growth of the
+jets of any function holomorphic on the unit disc, `residue_le` the bound
+on the residue polynomial of geometric jets, and `B_bound` the resulting
+bound `|B I T j x| ≤ M·exp(|log x|/T)` on the residue polynomial of
+§21.1.  The radial majorant can now be assembled: large argument from
+`weighted_bound` and `V_high`, small argument from `V_low` together with
+`B_bound`.

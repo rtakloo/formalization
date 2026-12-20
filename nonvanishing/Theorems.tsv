@@ -2992,6 +2992,11 @@ QuadraticTwists/RankFirstTrace.lean	76	QuadraticTwists.Arithmetic.RankFirst.majo
 QuadraticTwists/RankFirstTrace.lean	120	QuadraticTwists.Arithmetic.RankFirst.first_series
 QuadraticTwists/RankFirstTrace.lean	133	QuadraticTwists.Arithmetic.RankFirst.twisted_tail
 QuadraticTwists/RankFirstTrace.lean	147	QuadraticTwists.Arithmetic.RankFirst.first_finite
+QuadraticTwists/RankJetBound.lean	20	QuadraticTwists.DiffTrace.JetBound.jet_le
+QuadraticTwists/RankJetBound.lean	66	QuadraticTwists.DiffTrace.JetBound.jet_le_ball
+QuadraticTwists/RankJetBound.lean	81	QuadraticTwists.DiffTrace.JetBound.jet_geometric
+QuadraticTwists/RankJetBound.lean	102	QuadraticTwists.DiffTrace.JetBound.residue_le
+QuadraticTwists/RankJetBound.lean	139	QuadraticTwists.DiffTrace.JetBound.B_bound
 QuadraticTwists/RankKernel.lean	24	QuadraticTwists.Arithmetic.RankKernel.F_nat
 QuadraticTwists/RankKernel.lean	37	QuadraticTwists.Arithmetic.RankKernel.zero
 QuadraticTwists/RankKernel.lean	57	QuadraticTwists.Arithmetic.RankKernel.smooth

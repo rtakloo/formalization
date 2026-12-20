@@ -380,6 +380,7 @@ import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound
 import QuadraticTwists.RankFirstShift
 import QuadraticTwists.RankFirstTrace
+import QuadraticTwists.RankJetBound
 import QuadraticTwists.RankKernel
 import QuadraticTwists.RankMixedAFE
 import QuadraticTwists.RankMixedDiagonal

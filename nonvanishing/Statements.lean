@@ -2993,6 +2993,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankFirst.first_series
 #check @QuadraticTwists.Arithmetic.RankFirst.twisted_tail
 #check @QuadraticTwists.Arithmetic.RankFirst.first_finite
+#check @QuadraticTwists.DiffTrace.JetBound.jet_le
+#check @QuadraticTwists.DiffTrace.JetBound.jet_le_ball
+#check @QuadraticTwists.DiffTrace.JetBound.jet_geometric
+#check @QuadraticTwists.DiffTrace.JetBound.residue_le
+#check @QuadraticTwists.DiffTrace.JetBound.B_bound
 #check @QuadraticTwists.Arithmetic.RankKernel.F_nat
 #check @QuadraticTwists.Arithmetic.RankKernel.zero
 #check @QuadraticTwists.Arithmetic.RankKernel.smooth

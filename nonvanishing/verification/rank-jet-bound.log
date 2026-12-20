@@ -1,0 +1,20 @@
+@jet_le : ∀ {f : ℂ → ℂ} {M r : ℝ},
+  0 < r →
+    DifferentiableOn ℂ f (Metric.closedBall 0 r) →
+      (∀ (θ : ℝ), ‖f (circleMap 0 r θ)‖ ≤ M) → ∀ (i : ℕ), |QuadraticTwists.DiffTrace.jet f i| ≤ M * r⁻¹ ^ i
+@jet_le_ball : ∀ {f : ℂ → ℂ} {M r : ℝ},
+  0 < r →
+    r < 1 →
+      DifferentiableOn ℂ f (Metric.ball 0 1) →
+        (∀ z ∈ Metric.ball 0 1, ‖f z‖ ≤ M) → ∀ (i : ℕ), |QuadraticTwists.DiffTrace.jet f i| ≤ M * r⁻¹ ^ i
+@jet_geometric : ∀ {f : ℂ → ℂ},
+  DifferentiableOn ℂ f (Metric.ball 0 1) → ∃ M, 0 ≤ M ∧ ∀ (i : ℕ), |QuadraticTwists.DiffTrace.jet f i| ≤ M * 2 ^ i
+@residue_le : ∀ {f : QuadraticTwists.DiffTrace.JetSeq} {M : ℝ},
+  (∀ (i : ℕ), |f i| ≤ M * 2 ^ i) →
+    ∀ (j : ℕ) (u : ℝ), |QuadraticTwists.DiffTrace.residue j f u| ≤ ↑j.factorial * (M * 2 ^ j) * Real.exp |u|
+B_bound : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T : ℝ},
+  1 ≤ T →
+    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+      ∀ (j : ℕ), ∃ M, 0 ≤ M ∧ ∀ (x : ℝ), 0 < x → |QuadraticTwists.DiffTrace.B I T j x| ≤ M * Real.exp (|Real.log x| / T)
+'QuadraticTwists.DiffTrace.JetBound.jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.DiffTrace.JetBound.B_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

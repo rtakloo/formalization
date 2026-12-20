@@ -2993,6 +2993,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankFirst.first_series
 #print axioms QuadraticTwists.Arithmetic.RankFirst.twisted_tail
 #print axioms QuadraticTwists.Arithmetic.RankFirst.first_finite
+#print axioms QuadraticTwists.DiffTrace.JetBound.jet_le
+#print axioms QuadraticTwists.DiffTrace.JetBound.jet_le_ball
+#print axioms QuadraticTwists.DiffTrace.JetBound.jet_geometric
+#print axioms QuadraticTwists.DiffTrace.JetBound.residue_le
+#print axioms QuadraticTwists.DiffTrace.JetBound.B_bound
 #print axioms QuadraticTwists.Arithmetic.RankKernel.F_nat
 #print axioms QuadraticTwists.Arithmetic.RankKernel.zero
 #print axioms QuadraticTwists.Arithmetic.RankKernel.smooth
