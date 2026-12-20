@@ -100,3 +100,54 @@ for the differentiated weights is
   modules already do.
 * `V J j (u*m)` with naturals elaborates as `V J j (↑u*↑m)`, which does
   not match `F_nat`'s `V J j ↑(u*m)`; write the cast of the product.
+
+## Update: the diagonal, later the same day
+
+Five further commits carried the diagonal of §21.1 from its model to the
+contour. In order:
+
+* `RankDiagonalZeta` — the arithmetic half of the match between the
+  model's Laurent tower and the series. `sift_of` is the sieve of §5
+  against an arbitrary value of the zeta series, `principal_zeta` removes
+  the Euler factors at the primes dividing `q`, `incomplete_eq`
+  identifies the stripped zeta function with the Dirichlet series of the
+  residues prime to `q` on the right half plane, `pole_series`
+  differentiates that series `b` times, and `lifted_series` concludes
+  `lift (stripped q T) b z / z^(b+1) = T^(-b) Σ_{(m,q)=1} (log m)^b
+  m^(-1-z/T) / (c_q T)` for `Re z > 0`. Only Mathlib's own Dirichlet
+  series for `riemannZeta` is used.
+* `RankDiagonalSum` — absolute convergence. `log_summable` is the series
+  of the `b`-th power of the logarithm over the residues prime to `q`;
+  `dterm_summable` adds the quadratic decay of the differentiated weight.
+  `iterate_logMul` connects Mathlib's `logMul` iterate to multiplication
+  by `(log m)^b`.
+* `RankDiagonalLine` — the move to the contour. `dpacket` factors a
+  summand on `Re z = 2`, `dpacket_eq` checks the factored form against
+  the kernel at the product of the divisors, `dpacket_sum` sums the
+  residues at a fixed height, `dmajor_summable` bounds the summands
+  uniformly along the line, and `sum_line` exchanges the sum with the
+  integral by dominated convergence.
+* `RankDiagonalShift` — `PolyShift`, the contour identity of
+  `GaussianShift` with the bound on the strip relaxed from a constant to
+  a polynomial, which is what the zeta factor needs; `shift_of_poly`
+  derives `GaussianShift` from it, so the bounded form is no longer an
+  independent assumption.
+* `RankZetaGrowth` — `ZetaGrowth`, polynomial growth of `(s-1)ζ(s)` on
+  each fixed strip, with `euler_bound` and `incomplete_growth` proving
+  the conductor dependence rather than assuming it.
+
+Two premises were therefore added, both recorded in `docs/External.md`:
+`DiffTrace.PolyShift` and `Arithmetic.RankZetaGrowth.ZetaGrowth`. Neither
+carries arithmetic: one moves a line, the other is classical convexity.
+
+**What the diagonal still needs.** Apply `PolyShift` to the integral of
+`sum_line`. Concretely: write that integrand as `gaussianLine (j+b) p' 2
+F'` with `p' h = j!/T^(j+b+1) (-1)^h/h!` for `h ≤ j/2` and zero beyond,
+so that `evenKernel (j+b) p' z = modifier T j z / (T z)^(b+1)`; check
+that `F' = factor · u^(-z) · lift (stripped q T) (T z) · c_Q T` is
+analytic across the strip and of polynomial growth there, the growth of
+the iterated derivatives coming from `ZetaGrowth` through the Cauchy
+estimates of `RankJetBound`; read off the residue with
+`DiffTrace.double_eq` and `B_split`; and bound the left line by `(u/K)^C`
+as in `DiagonalMellin.negative`. Then the diagonal of the mixed trace is
+`mixedDiagonal` up to the stated error, which is `Estimates.diagonal`.
