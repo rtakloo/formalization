@@ -68,6 +68,11 @@ the diagonal of that series.
   The first summand is the finite model; the manuscript evaluates its
   inner series as `D_{R,S}(log u/T, log v/T)` and bounds the second in
   aggregate.
+* `alpha_sq` and `inner_coprime`: the character is quadratic, so
+  `α(b)² = 1/b` on the residues prime to the conductor and vanishes
+  elsewhere.  The inner series of the finite model is therefore the
+  manuscript's `Σ_{(b,q)=1} V(bu) W(bv)/b` exactly, and
+  `pair_split_coprime` is the split in that form.
 * `coeffV_le` and `diag_summable`: the twist bound and the weight bound
   of the data make the terms of the inner series decay like the fourth
   power of the free variable, so the diagonal series converges.
@@ -82,8 +87,8 @@ repository:
 
 1. Evaluate the inner series `Σ_b α(b)²·V(bu)·W(bv)` of
    `pair_decomposition` with the two differentiated weights.  It is the
-   manuscript's `Σ_{(m,q)=1} V_R(um) B_S(vm)/m`, whose value is
-   `D_{R,S}(log u/T, log v/T)`; summed over the divisor pairs this is the
+   manuscript's `Σ_{(m,q)=1} V_R(um) B_S(vm)/m` -- that reduction is now
+   `inner_coprime` -- whose value is `D_{R,S}(log u/T, log v/T)`; summed over the divisor pairs this is the
    `DiffTrace.actual` form that `mixedDiagonal` uses.  The two
    remaining summability hypothesis of `pair_split_off`, for the
    off-diagonal series, follows from the weight bounds of

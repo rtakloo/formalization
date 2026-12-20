@@ -970,3 +970,7 @@ check(rankmixed + "coeffV_le", [])
 check(rankmixed + "diag_summable", [rankmixed + "coeffV_le"])
 check(rankmixed + "pair_split_off", [rankmixed + "pair_decomposition",
                                     rankmixed + "diag_summable"])
+check(rankmixed + "alpha_sq", [])
+check(rankmixed + "inner_coprime", [rankmixed + "alpha_sq"])
+check(rankmixed + "pair_split_coprime", [rankmixed + "pair_split_off",
+                                        rankmixed + "inner_coprime"])

@@ -24159,6 +24159,32 @@ QuadraticTwists.Arithmetic.RankMixed.triple_split_weights : QuadraticTwists.Arit
                     QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
                         QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
                       QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2
+QuadraticTwists.Arithmetic.RankMixed.alpha_sq : ∀ (D : QuadraticTwists.Arithmetic.Twist) (b : ℕ),
+  QuadraticTwists.Arithmetic.Sieve.alpha D b ^ 2 = if b.Coprime D.q then 1 / ↑b else 0
+QuadraticTwists.Arithmetic.RankMixed.inner_coprime : ∀ (J : QuadraticTwists.Arithmetic.Instance) (V W : ℕ → ℝ)
+  (u v : ℕ),
+  ∑' (b : ℕ), QuadraticTwists.Arithmetic.Sieve.alpha J.D b ^ 2 * (V (b * u) * W (b * v)) =
+    ∑' (b : ℕ), if b.Coprime J.D.q then V (b * u) * W (b * v) / ↑b else 0
+@QuadraticTwists.Arithmetic.RankMixed.pair_split_coprime : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ}
+  {V W : ℕ → ℝ} {η A M C : ℝ},
+  QuadraticTwists.Arithmetic.SecondStart.Hecke →
+    QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+      QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+        ∀ {r : ℕ},
+          0 < r →
+            (Summable fun p =>
+                QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                    QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+                  QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2) →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tracePair J
+                  (QuadraticTwists.Arithmetic.RankFirst.value J j) (QuadraticTwists.Arithmetic.RankFirst.value J l) r =
+                (4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
+                    ∑ q ∈ r.divisorsAntidiagonal,
+                      ∑' (b : ℕ), if b.Coprime J.D.q then V (b * q.1) * W (b * q.2) / ↑b else 0) +
+                  ∑' (p : ℕ × ℕ),
+                    QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                        QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+                      QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass : ∀
   {A : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms} {a : ℝ}, A.On a → A.cdf a = ∑ i, A.w i
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable : ∀

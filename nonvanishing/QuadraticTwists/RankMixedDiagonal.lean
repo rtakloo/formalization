@@ -367,4 +367,51 @@ theorem pair_split_off (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
     · exact h
   exact diag_summable H₁ H₂ h1 h2
 
+/-- **The square of the twist weight is the coprimality indicator.**  The
+character is quadratic, so `α(b)² = 1/b` on the residues prime to the
+conductor and vanishes elsewhere. -/
+theorem alpha_sq (D : Twist) (b : ℕ) :
+    alpha D b ^ 2 = if Nat.Coprime b D.q then 1/(b:ℝ) else 0 := by
+  haveI : NeZero D.q := ⟨D.positive.ne'⟩
+  have hiff : IsUnit ((b : ZMod D.q)) ↔ Nat.Coprime b D.q := ZMod.isUnit_iff_coprime b D.q
+  have hre : D.value b = ((D.value b).re : ℂ) := FirstMoment.chi_real D b
+  have hmul : D.value b * D.value b = (1 : DirichletCharacter ℂ D.q) (b : ZMod D.q) := by
+    rw [Twist.value, ← MulChar.mul_apply, ← sq, D.quadratic]
+  by_cases h : Nat.Coprime b D.q
+  · rw [MulChar.one_apply (hiff.mpr h)] at hmul
+    have h1 : (D.value b).re * (D.value b).re = 1 := by
+      have h2 : ((((D.value b).re * (D.value b).re : ℝ)) : ℂ) = 1 := by
+        rw [Complex.ofReal_mul, ← hre]; exact hmul
+      exact_mod_cast h2
+    rw [alpha, div_pow, if_pos h, Real.sq_sqrt (Nat.cast_nonneg b), pow_two, h1]
+  · have h0 : D.value b = 0 := MulChar.map_nonunit _ (fun hu => h (hiff.mp hu))
+    rw [alpha, h0, if_neg h]
+    simp
+
+/-- The inner series of the finite model is the manuscript's sum over the
+residues prime to the conductor. -/
+theorem inner_coprime (J : Instance) (V W : ℕ → ℝ) (u v : ℕ) :
+    (∑' b : ℕ, alpha J.D b ^ 2 * (V (b*u) * W (b*v)))
+      = ∑' b : ℕ, if Nat.Coprime b J.D.q then V (b*u) * W (b*v) / b else 0 := by
+  refine tsum_congr fun b => ?_
+  rw [alpha_sq]
+  by_cases h : Nat.Coprime b J.D.q
+  · rw [if_pos h, if_pos h]; ring
+  · rw [if_neg h, if_neg h]; ring
+
+/-- **The mixed trace against the manuscript's finite model.**  The same
+split as `pair_split_off`, with the inner series written as the sum over
+the residues prime to the conductor. -/
+theorem pair_split_coprime (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
+    (H₂ : Data J l W η A M C) {r : ℕ} (hr : 0 < r)
+    (hoff : Summable (fun p : ℕ × ℕ =>
+      coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2)) :
+    tracePair J (value J j) (value J l) r
+      = 4 * alpha J.D r * (∑ q ∈ r.divisorsAntidiagonal,
+          ∑' b : ℕ, if Nat.Coprime b J.D.q then V (b*q.1) * W (b*q.2) / b else 0)
+        + ∑' p : ℕ × ℕ, coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2 := by
+  rw [pair_split_off H H₁ H₂ hr hoff]
+  congr 2
+  exact Finset.sum_congr rfl fun q _ => inner_coprime J V W q.1 q.2
+
 end QuadraticTwists.Arithmetic.RankMixed

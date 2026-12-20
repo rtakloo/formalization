@@ -3011,6 +3011,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMixed.diag_summable
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_decomposition
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_split_off
+#check @QuadraticTwists.Arithmetic.RankMixed.alpha_sq
+#check @QuadraticTwists.Arithmetic.RankMixed.inner_coprime
+#check @QuadraticTwists.Arithmetic.RankMixed.pair_split_coprime
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel
