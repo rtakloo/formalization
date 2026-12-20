@@ -994,3 +994,12 @@ check(jetbound + "jet_le_ball", [jetbound + "jet_le"])
 check(jetbound + "jet_geometric", [jetbound + "jet_le"])
 check(jetbound + "residue_le", [])
 check(jetbound + "B_bound", [jetbound + "jet_geometric", jetbound + "residue_le"])
+check(rankkernel + "V_near", ["DiffTrace.JetBound.B_bound"])
+check(rankkernel + "V_far", [])
+check(rankkernel + "V_power", [rankkernel + "V_near", rankkernel + "V_far"])
+check(rankkernel + "major_of_weight", [])
+check(rankkernel + "major_integrable", [rankkernel + "V_power",
+                                       rankkernel + "V_far",
+                                       rankkernel + "major_cont"])
+check(rankkernel + "tensor_integrable", [rankkernel + "major_integrable"])
+check(rankkernel + "norm_eq", [])

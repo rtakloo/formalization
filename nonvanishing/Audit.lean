@@ -3000,6 +3000,16 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.JetBound.B_bound
 #print axioms QuadraticTwists.Arithmetic.RankKernel.F_nat
 #print axioms QuadraticTwists.Arithmetic.RankKernel.zero
+#print axioms QuadraticTwists.Arithmetic.RankKernel.V_near
+#print axioms QuadraticTwists.Arithmetic.RankKernel.V_far
+#print axioms QuadraticTwists.Arithmetic.RankKernel.V_power
+#print axioms QuadraticTwists.Arithmetic.RankKernel.major_pos
+#print axioms QuadraticTwists.Arithmetic.RankKernel.major_cont
+#print axioms QuadraticTwists.Arithmetic.RankKernel.major_of_weight
+#print axioms QuadraticTwists.Arithmetic.RankKernel.major_integrable
+#print axioms QuadraticTwists.Arithmetic.RankKernel.tensor_nonneg
+#print axioms QuadraticTwists.Arithmetic.RankKernel.tensor_integrable
+#print axioms QuadraticTwists.Arithmetic.RankKernel.norm_eq
 #print axioms QuadraticTwists.Arithmetic.RankKernel.smooth
 #print axioms QuadraticTwists.Arithmetic.RankKernel.smooth_cut
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series

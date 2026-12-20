@@ -1,0 +1,58 @@
+V_near : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance),
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 < QuadraticTwists.Arithmetic.Sieve.K J →
+        2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          ∀ (j : ℕ),
+            ∃ M,
+              0 ≤ M ∧
+                ∀ (x : ℝ),
+                  0 < x → x ≤ 1 → |V J j x| ≤ M * x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J))
+V_far : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance),
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ {m : ℕ},
+        0 < ↑m →
+          ↑m ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+            ∀ (j : ℕ), ∃ M, 0 ≤ M ∧ ∀ (x : ℝ), 0 < x → |V J j x| ≤ M * x ^ (-↑m)
+V_power : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance),
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 < QuadraticTwists.Arithmetic.Sieve.K J →
+        2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          ∀ (j : ℕ),
+            ∃ M,
+              0 ≤ M ∧
+                ∀ (y : ℝ), 0 < y → |V J j y| ≤ M * y ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J))
+major_cont : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ {u : ℕ}, 0 < u → ∀ (j k : ℕ), ContinuousOn (major J j u k) (Set.Ioi 0)
+major_of_weight : ∀ (J : QuadraticTwists.Arithmetic.Instance) {u : ℕ},
+  0 < u →
+    ∀ (j k : ℕ) (a M : ℝ) {x : ℝ},
+      0 < x → |V J j (↑u * x)| ≤ M * (↑u * x) ^ (-a) → ‖major J j u k x‖ ≤ M * ↑u ^ (-a) * x ^ (-a - 1 / 2 + ↑k)
+major_integrable : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance),
+    2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 < QuadraticTwists.Arithmetic.Sieve.K J →
+        ∀ {u : ℕ},
+          0 < u →
+            ∀ (j k : ℕ),
+              2 * (↑k + 1) ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                MeasureTheory.IntegrableOn (major J j u k) (Set.Ioi 0) MeasureTheory.volume
+tensor_integrable : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance),
+    2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      2 < QuadraticTwists.Arithmetic.Sieve.K J →
+        ∀ {u : ℕ},
+          0 < u →
+            ∀ (j l k : ℕ),
+              2 * (↑k + 1) ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                MeasureTheory.Integrable (tensor J j l u k) MeasureTheory.volume
+norm_eq : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l u v c : ℕ) (p : ℝ × ℝ),
+  ‖F J j l u v c p‖ =
+    tensor J j l u 0 p *
+      |QuadraticTwists.Arithmetic.Petersson.bessel (QuadraticTwists.Arithmetic.Petersson.order J)
+          (4 * Real.pi * √(↑v * p.1 * p.2) / ↑c)|
+'QuadraticTwists.Arithmetic.RankKernel.major_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankKernel.tensor_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]

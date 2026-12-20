@@ -1,6 +1,7 @@
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.Kernel
 import QuadraticTwists.RankWeightSmooth
+import QuadraticTwists.RankJetBound
 
 /-! # The two differentiated weights in the double Poisson kernel -/
 noncomputable section
@@ -50,6 +51,216 @@ theorem zero (J : Instance) (j l u v : ℕ) :
   rw [integral_indicator measurableSet_Ioi,integral_complex_ofReal]
   rfl
  
+/-- **Near the origin the weight is bounded by a small negative power.**
+Past the pole the weight is the residue polynomial plus a positive power,
+and the polynomial is of exponential type in the logarithm. -/
+theorem V_near (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 1 ≤ T J)
+    (hK : 2 < Sieve.K J) (hell : 2 ≤ MellinBounds.ell J) (j : ℕ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ x : ℝ, 0 < x → x ≤ 1 →
+      |V J j x| ≤ M * x^(-(1/T J)) := by
+  obtain ⟨M₁,hM₁,hB⟩ := DiffTrace.JetBound.B_bound J hT hK j
+  have hT0 : (0:ℝ) < T J := by linarith
+  have hc : 0 ≤ DiffTrace.cap j * SmoothMellin.lowerAt 0 1 :=
+    mul_nonneg (DiffTrace.cap_nonneg j)
+      (by unfold SmoothMellin.lowerAt
+          exact mul_nonneg (SmoothMellin.massAt_nonneg _ _) (by positivity))
+  refine ⟨M₁ + DiffTrace.cap j * SmoothMellin.lowerAt 0 1, by linarith, fun x hx hx1 => ?_⟩
+  have hq : (1:ℝ) ≤ (J.D.q:ℝ) := by exact_mod_cast J.D.positive
+  have hkq : (1:ℝ) ≤ Sieve.K J * (J.D.q:ℝ) := by nlinarith
+  have hone : (1:ℝ) ≤ x^(-(1/T J)) := by
+    rw [Real.rpow_def_of_pos hx, Real.one_le_exp_iff]
+    have hlog : Real.log x ≤ 0 := Real.log_nonpos hx.le hx1
+    have : 0 ≤ (1/T J) := by positivity
+    nlinarith
+  have hBx : |DiffTrace.B J (T J) j x| ≤ M₁ * x^(-(1/T J)) := by
+    refine le_trans (hB x hx) (le_of_eq ?_)
+    congr 1
+    rw [Real.rpow_def_of_pos hx, abs_of_nonpos (Real.log_nonpos hx.le hx1)]
+    congr 1
+    field_simp
+  have hdiff : |V J j x - DiffTrace.B J (T J) j x|
+      ≤ DiffTrace.cap j * SmoothMellin.lowerAt 0 1 * x^(-(1/T J)) := by
+    have h := DiffTrace.V_low J hs hT j 0 (m := 1) (by norm_num) (by simpa using hell) hx
+    simp only [Function.iterate_zero_apply] at h
+    refine le_trans h ?_
+    have hxq : (x/(Sieve.K J * (J.D.q:ℝ)))^1 ≤ 1 := by
+      rw [pow_one, div_le_one (by linarith)]
+      linarith
+    calc DiffTrace.cap j * (SmoothMellin.lowerAt 0 1 * (x/(Sieve.K J * (J.D.q:ℝ)))^1)
+        ≤ DiffTrace.cap j * (SmoothMellin.lowerAt 0 1 * 1) := by
+          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hxq ?_)
+            (DiffTrace.cap_nonneg j)
+          unfold SmoothMellin.lowerAt
+          exact mul_nonneg (SmoothMellin.massAt_nonneg _ _) (by positivity)
+      _ = DiffTrace.cap j * SmoothMellin.lowerAt 0 1 := by ring
+      _ ≤ DiffTrace.cap j * SmoothMellin.lowerAt 0 1 * x^(-(1/T J)) :=
+          le_mul_of_one_le_right hc hone
+  calc |V J j x| ≤ |DiffTrace.B J (T J) j x| + |V J j x - DiffTrace.B J (T J) j x| := by
+        have := abs_add (DiffTrace.B J (T J) j x) (V J j x - DiffTrace.B J (T J) j x)
+        simpa using this
+    _ ≤ M₁ * x^(-(1/T J)) + DiffTrace.cap j * SmoothMellin.lowerAt 0 1 * x^(-(1/T J)) :=
+        add_le_add hBx hdiff
+    _ = (M₁ + DiffTrace.cap j * SmoothMellin.lowerAt 0 1) * x^(-(1/T J)) := by ring
+
+/-- **Away from the origin the weight decays like any fixed power.** -/
+theorem V_far (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 1 ≤ T J)
+    {m : ℕ} (hm0 : 0 < (m:ℝ)) (hm : (m:ℝ) ≤ MellinBounds.ell J) (j : ℕ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ x : ℝ, 0 < x → |V J j x| ≤ M * x^(-(m:ℝ)) := by
+  have hk : (0:ℝ) < Sieve.K J := lt_trans zero_lt_one (Sieve.weight_gt J)
+  have hq : (0:ℝ) < (J.D.q:ℝ) := by exact_mod_cast J.D.positive
+  have hu : 0 ≤ SmoothMellin.upperAt 0 m := by
+    unfold SmoothMellin.upperAt
+    exact mul_nonneg (SmoothMellin.massAt_nonneg _ _) (by positivity)
+  refine ⟨DiffTrace.cap j * SmoothMellin.upperAt 0 m * (Sieve.K J * (J.D.q:ℝ))^m,
+    mul_nonneg (mul_nonneg (DiffTrace.cap_nonneg j) hu) (by positivity), fun x hx => ?_⟩
+  have h := DiffTrace.V_high J hs hT j 0 hm0 hm hx
+  simp only [Function.iterate_zero_apply] at h
+  refine le_trans h (le_of_eq ?_)
+  rw [div_pow, Real.rpow_neg hx.le, Real.rpow_natCast]
+  field_simp
+  ring
+
+
+/-- **A single power bound valid on the whole axis.**  Near the origin
+the small power of `V_near` dominates, and away from it the decay of
+`V_far` is stronger. -/
+theorem V_power (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 1 ≤ T J)
+    (hK : 2 < Sieve.K J) (hell : 2 ≤ MellinBounds.ell J) (j : ℕ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ y : ℝ, 0 < y → |V J j y| ≤ M * y^(-(1/T J)) := by
+  have hTpos : (0:ℝ) < T J := by linarith
+  obtain ⟨M₁,hM₁,hnear⟩ := V_near hs J hT hK hell j
+  obtain ⟨M₂,hM₂,hfar⟩ := V_far hs J hT (m := 1) (by norm_num) (by push_cast; linarith) j
+  refine ⟨M₁ + M₂, by linarith, fun y hy => ?_⟩
+  by_cases h : y ≤ 1
+  · refine le_trans (hnear y hy h) (mul_le_mul_of_nonneg_right (by linarith)
+      (Real.rpow_nonneg hy.le _))
+  · push_neg at h
+    have h1 := hfar y hy
+    have hmono : y^(-((1:ℕ):ℝ)) ≤ y^(-(1/T J)) := by
+      refine Real.rpow_le_rpow_of_exponent_le h.le ?_
+      have : 1/T J ≤ 1 := by
+        rw [div_le_one hTpos]; linarith
+      push_cast
+      linarith
+    calc |V J j y| ≤ M₂ * y^(-((1:ℕ):ℝ)) := h1
+      _ ≤ M₂ * y^(-(1/T J)) := mul_le_mul_of_nonneg_left hmono hM₂
+      _ ≤ (M₁ + M₂) * y^(-(1/T J)) := mul_le_mul_of_nonneg_right (by linarith)
+          (Real.rpow_nonneg hy.le _)
+
+/-- The radial majorant of the differentiated kernel. -/
+def major (J : Instance) (j u k : ℕ) (x : ℝ) :=
+  |V J j ((u:ℝ)*x)| / √x * x ^ k
+
+theorem major_pos (J : Instance) (j u k : ℕ) {x : ℝ} (hx : 0 < x) :
+    0 ≤ major J j u k x := by unfold major; positivity
+
+theorem major_cont (J : Instance) (hT : 1 ≤ T J) {u : ℕ} (hu : 0 < u) (j k : ℕ) :
+    ContinuousOn (major J j u k) (Set.Ioi 0) := by
+  intro x hx
+  have h : 0 < x := hx
+  have hv := (DiffTrace.WeightSmooth.weight_two J hT j
+      (mul_pos (Nat.cast_pos.mpr hu) h)).continuousAt.comp
+    (continuousAt_const.mul (continuousAt_id' x))
+  exact ((hv.abs.div (continuousAt_id' x).sqrt (Real.sqrt_pos.mpr h).ne').mul
+    ((continuousAt_id' x).pow k)).continuousWithinAt
+
+/-- A power bound on the weight becomes a power bound on the majorant. -/
+theorem major_of_weight (J : Instance) {u : ℕ} (hu : 0 < u) (j k : ℕ) (a M : ℝ)
+    {x : ℝ} (hx : 0 < x) (hb : |V J j ((u:ℝ)*x)| ≤ M * ((u:ℝ)*x)^(-a)) :
+    ‖major J j u k x‖ ≤ (M * (u:ℝ)^(-a)) * x ^ (-a-1/2+k) := by
+  have hu' : (0:ℝ) < (u:ℝ) := Nat.cast_pos.mpr hu
+  rw [Real.norm_of_nonneg (major_pos J j u k hx), major]
+  have h1 : ((u:ℝ)*x)^(-a) = (u:ℝ)^(-a) * x^(-a) := Real.mul_rpow hu'.le hx.le
+  calc |V J j ((u:ℝ)*x)| / √x * x^k
+      ≤ (M * ((u:ℝ)*x)^(-a)) / √x * x^k := by
+        exact mul_le_mul_of_nonneg_right
+          (div_le_div_of_nonneg_right hb (Real.sqrt_nonneg x)) (by positivity)
+    _ = (M * (u:ℝ)^(-a)) * x ^ (-a-1/2+k) := by
+        rw [h1, Real.rpow_add hx, Real.rpow_sub hx, Real.rpow_natCast, Real.sqrt_eq_rpow]
+        ring
+
+/-- **The radial majorant is integrable.**  Near the origin the weight
+costs the small power `1/T` and the measure the half, which the weight of
+the box compensates; away from the origin the weight decays by one power
+more than the box carries. -/
+theorem major_integrable (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 2 < T J)
+    (hK : 2 < Sieve.K J) {u : ℕ} (hu : 0 < u) (j k : ℕ)
+    (hell : 2*((k:ℝ)+1) ≤ MellinBounds.ell J) :
+    MeasureTheory.IntegrableOn (major J j u k) (Set.Ioi 0) := by
+  have hT1 : (1:ℝ) ≤ T J := by linarith
+  have hTpos : (0:ℝ) < T J := by linarith
+  have hu' : (0:ℝ) < (u:ℝ) := Nat.cast_pos.mpr hu
+  have hkn : (0:ℝ) ≤ (k:ℝ) := Nat.cast_nonneg k
+  have hinv : 1/T J < 1/2 := by
+    rw [div_lt_div_iff₀ hTpos (by norm_num : (0:ℝ) < 2)]
+    linarith
+  obtain ⟨M₁,hM₁,hnear⟩ := V_power hs J hT1 hK (by linarith) j
+  obtain ⟨M₂,hM₂,hfar⟩ := V_far hs J hT1 (m := k+1)
+    (by positivity) (by push_cast; linarith) j
+  rw [← Set.Ioc_union_Ioi_eq_Ioi (zero_le_one : (0:ℝ) ≤ 1),
+    MeasureTheory.integrableOn_union]
+  constructor
+  · have hi := (intervalIntegrable_iff_integrableOn_Ioc_of_le
+      (show (0:ℝ) ≤ 1 by norm_num)).mp
+      (intervalIntegral.intervalIntegrable_rpow'
+        (show (-1:ℝ) < -(1/T J)-1/2+k by linarith))
+    have hm := ((major_cont J hT1 hu j k).mono
+      (Set.Ioc_subset_Ioi_self (a := (0:ℝ)) (b := 1)))
+    apply (hi.integrable.const_mul (M₁ * (u:ℝ)^(-(1/T J)))).mono'
+      (hm.aestronglyMeasurable measurableSet_Ioc)
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with x hx
+    exact major_of_weight J hu j k (1/T J) M₁ hx.1 (hnear ((u:ℝ)*x) (mul_pos hu' hx.1))
+  · have hi := integrableOn_Ioi_rpow_of_lt
+      (show -((k:ℝ)+1)-1/2+k < -1 by linarith) (show (0:ℝ) < 1 by norm_num)
+    have hm := ((major_cont J hT1 hu j k).mono
+      (Set.Ioi_subset_Ioi (show (0:ℝ) ≤ 1 by norm_num)))
+    apply (hi.integrable.const_mul (M₂ * (u:ℝ)^(-((k:ℝ)+1)))).mono'
+      (hm.aestronglyMeasurable measurableSet_Ioi)
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with x hx
+    have hx0 : (0:ℝ) < x := lt_trans zero_lt_one hx
+    refine major_of_weight J hu j k ((k:ℝ)+1) M₂ hx0 ?_
+    refine le_trans (hfar ((u:ℝ)*x) (mul_pos hu' hx0)) (le_of_eq ?_)
+    congr 1
+    push_cast
+    ring
+
+/-- The majorant extended by zero off the positive axis. -/
+def radial (J : Instance) (j u k : ℕ) := (Set.Ioi (0:ℝ)).indicator (major J j u k)
+
+/-- The product majorant of the two differentiated weights. -/
+def tensor (J : Instance) (j l u k : ℕ) (p : ℝ × ℝ) :=
+  radial J j u k p.1 * radial J l 1 k p.2
+
+theorem tensor_nonneg (J : Instance) (j l u k : ℕ) (p : ℝ × ℝ) :
+    0 ≤ tensor J j l u k p := by
+  unfold tensor radial
+  exact mul_nonneg
+    (Set.indicator_nonneg (fun _ h => major_pos J j u k h) _)
+    (Set.indicator_nonneg (fun _ h => major_pos J l 1 k h) _)
+
+theorem tensor_integrable (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 2 < T J)
+    (hK : 2 < Sieve.K J) {u : ℕ} (hu : 0 < u) (j l k : ℕ)
+    (hell : 2*((k:ℝ)+1) ≤ MellinBounds.ell J) :
+    MeasureTheory.Integrable (tensor J j l u k) := by
+  rw [MeasureTheory.Measure.volume_eq_prod]
+  exact ((major_integrable hs J hT hK hu j k hell).integrable_indicator
+      measurableSet_Ioi).mul_prod
+    ((major_integrable hs J hT hK one_pos l k hell).integrable_indicator measurableSet_Ioi)
+
+/-- **The kernel is the product majorant against the Bessel factor.** -/
+theorem norm_eq (J : Instance) (j l u v c : ℕ) (p : ℝ × ℝ) :
+    ‖F J j l u v c p‖ =
+      tensor J j l u 0 p * |bessel (order J) (4*π*√(v*p.1*p.2)/c)| := by
+  by_cases hx : 0 < p.1
+  · by_cases hy : 0 < p.2
+    · rw [F, if_pos ⟨hx,hy⟩, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_div,
+        abs_mul, abs_of_nonneg (Real.sqrt_nonneg _), Real.sqrt_mul hx.le]
+      simp only [tensor, radial, Set.indicator_of_mem (show p.1 ∈ Set.Ioi (0:ℝ) from hx),
+        Set.indicator_of_mem (show p.2 ∈ Set.Ioi (0:ℝ) from hy), major, pow_zero,
+        mul_one, Nat.cast_one, one_mul, div_mul_div_comm]
+    · simp [F, hy, tensor, radial, Set.indicator]
+  · simp [F, hx, tensor, radial, Set.indicator]
+
 /-- **The differentiated kernel is smooth in the open quadrant.**  The
 same statement as for the undifferentiated kernel of §5, with the two
 differentiated weights in place of the smooth cutoffs; their smoothness

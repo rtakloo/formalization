@@ -3000,6 +3000,16 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.JetBound.B_bound
 #check @QuadraticTwists.Arithmetic.RankKernel.F_nat
 #check @QuadraticTwists.Arithmetic.RankKernel.zero
+#check @QuadraticTwists.Arithmetic.RankKernel.V_near
+#check @QuadraticTwists.Arithmetic.RankKernel.V_far
+#check @QuadraticTwists.Arithmetic.RankKernel.V_power
+#check @QuadraticTwists.Arithmetic.RankKernel.major_pos
+#check @QuadraticTwists.Arithmetic.RankKernel.major_cont
+#check @QuadraticTwists.Arithmetic.RankKernel.major_of_weight
+#check @QuadraticTwists.Arithmetic.RankKernel.major_integrable
+#check @QuadraticTwists.Arithmetic.RankKernel.tensor_nonneg
+#check @QuadraticTwists.Arithmetic.RankKernel.tensor_integrable
+#check @QuadraticTwists.Arithmetic.RankKernel.norm_eq
 #check @QuadraticTwists.Arithmetic.RankKernel.smooth
 #check @QuadraticTwists.Arithmetic.RankKernel.smooth_cut
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_series
