@@ -262,6 +262,28 @@ term being the residue at the origin.  That move is now in place.
   frequency is carried explicitly: it is the term that the zero
   frequency of the dual sum of §21.1 cancels, and it is not an error.
 
+* [RankWeightData](../../QuadraticTwists/RankWeightData.lean)
+  isolates the record `RankFirst.Data` for the differentiated weight,
+  which `RankFirst.uniform` built inside its own proof, and makes it
+  monotone in its constant (`mono`), so that the two orders of the
+  mixed statistics can be put on one common constant (`data_pair`).
+  The sign of the functional equation must match the parity of the
+  order; both orders of §21.1 lie in `Rank.indices n`, which is one
+  parity class, so a single hypothesis on the sign serves both.
+* [RankDiagonalPairs](../../QuadraticTwists/RankDiagonalPairs.lean)
+  sums the inner series over the divisor pairs of `r`.  `inner_eq`
+  identifies the manuscript's summand, indexed by the residues prime to
+  the conductor, with the summand indexed by the units of `ZMod q`, and
+  `diagonal_pairs` gives
+
+      |4 α(r) Σ_{uv=r} Σ_{(i,q)=1} V_j(ui)V_k(vi)/i
+          − (mixedDiagonal − 4 α(r) c_q Σ_{uv=r} ∫_0^∞ G)|
+        ≤ 4 Σ_{uv=r} (the errors of inner_weight),
+
+  since |α(r)| ≤ 1.  The integrals of the zero frequencies are still
+  carried: they are cancelled by the dual sum, not estimated.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

@@ -3012,6 +3012,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
+#check @QuadraticTwists.Arithmetic.RankDiagonalPairs.inner_eq
+#check @QuadraticTwists.Arithmetic.RankDiagonalPairs.regroup
+#check @QuadraticTwists.Arithmetic.RankDiagonalPairs.diagonal_pairs
 #check @QuadraticTwists.DiffTrace.growth_of_bounded
 #check @QuadraticTwists.DiffTrace.shift_of_poly
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
@@ -3251,6 +3254,9 @@ import QuadraticTwists
 #check @QuadraticTwists.RankTail.exponential_rank
 #check @QuadraticTwists.RankTail.simple_zeros
 #check @QuadraticTwists.Arithmetic.RankTransform.unweighted
+#check @QuadraticTwists.Arithmetic.RankWeightData.mono
+#check @QuadraticTwists.Arithmetic.RankWeightData.data
+#check @QuadraticTwists.Arithmetic.RankWeightData.data_pair
 #check @QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 #check @QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

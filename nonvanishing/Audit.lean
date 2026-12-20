@@ -3012,6 +3012,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalPairs.inner_eq
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalPairs.regroup
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalPairs.diagonal_pairs
 #print axioms QuadraticTwists.DiffTrace.growth_of_bounded
 #print axioms QuadraticTwists.DiffTrace.shift_of_poly
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
@@ -3251,6 +3254,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.RankTail.exponential_rank
 #print axioms QuadraticTwists.RankTail.simple_zeros
 #print axioms QuadraticTwists.Arithmetic.RankTransform.unweighted
+#print axioms QuadraticTwists.Arithmetic.RankWeightData.mono
+#print axioms QuadraticTwists.Arithmetic.RankWeightData.data
+#print axioms QuadraticTwists.Arithmetic.RankWeightData.data_pair
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

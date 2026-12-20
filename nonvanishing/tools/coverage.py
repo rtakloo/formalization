@@ -1186,3 +1186,12 @@ rdw = "Arithmetic.RankDiagonalWeight."
 check(rdw + "inner_sub", [])
 check(rdw + "inner_weight", [rdi + "inner_value", rez + "coprime_error", rdw + "inner_sub",
                              rez + "summable"])
+rwd = "Arithmetic.RankWeightData."
+check(rwd + "mono", [])
+check(rwd + "data", ["Arithmetic.RankFirst.afe", "Arithmetic.Petersson.estimates",
+                     "DiffTrace.V_high", "DiffTrace.V_low"])
+check(rwd + "data_pair", [rwd + "data", rwd + "mono"])
+rdp = "Arithmetic.RankDiagonalPairs."
+check(rdp + "inner_eq", [])
+check(rdp + "diagonal_pairs", [rdw + "inner_weight", rdp + "regroup",
+                               "Arithmetic.FirstMoment.character"])

@@ -3011,6 +3011,9 @@ QuadraticTwists/RankDiagonalLine.lean	104	QuadraticTwists.Arithmetic.RankDiagona
 QuadraticTwists/RankDiagonalLine.lean	133	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
 QuadraticTwists/RankDiagonalLine.lean	151	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
 QuadraticTwists/RankDiagonalLine.lean	168	QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
+QuadraticTwists/RankDiagonalPairs.lean	23	QuadraticTwists.Arithmetic.RankDiagonalPairs.inner_eq
+QuadraticTwists/RankDiagonalPairs.lean	35	QuadraticTwists.Arithmetic.RankDiagonalPairs.regroup
+QuadraticTwists/RankDiagonalPairs.lean	44	QuadraticTwists.Arithmetic.RankDiagonalPairs.diagonal_pairs
 QuadraticTwists/RankDiagonalShift.lean	35	QuadraticTwists.DiffTrace.growth_of_bounded
 QuadraticTwists/RankDiagonalShift.lean	44	QuadraticTwists.DiffTrace.shift_of_poly
 QuadraticTwists/RankDiagonalSum.lean	23	QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
@@ -3250,6 +3253,9 @@ QuadraticTwists/RankTail.lean	392	QuadraticTwists.RankTail.lower_one
 QuadraticTwists/RankTail.lean	422	QuadraticTwists.RankTail.exponential_rank
 QuadraticTwists/RankTail.lean	429	QuadraticTwists.RankTail.simple_zeros
 QuadraticTwists/RankTransform.lean	32	QuadraticTwists.Arithmetic.RankTransform.unweighted
+QuadraticTwists/RankWeightData.lean	19	QuadraticTwists.Arithmetic.RankWeightData.mono
+QuadraticTwists/RankWeightData.lean	43	QuadraticTwists.Arithmetic.RankWeightData.data
+QuadraticTwists/RankWeightData.lean	95	QuadraticTwists.Arithmetic.RankWeightData.data_pair
 QuadraticTwists/RankWeightSmooth.lean	19	QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 QuadraticTwists/RankWeightSmooth.lean	27	QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 QuadraticTwists/RankWeightSmooth.lean	46	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

@@ -381,6 +381,7 @@ import QuadraticTwists.RankDiagonalInner
 import QuadraticTwists.RankDiagonalKernel
 import QuadraticTwists.RankDiagonalLeft
 import QuadraticTwists.RankDiagonalLine
+import QuadraticTwists.RankDiagonalPairs
 import QuadraticTwists.RankDiagonalShift
 import QuadraticTwists.RankDiagonalSum
 import QuadraticTwists.RankDiagonalValue
@@ -410,6 +411,7 @@ import QuadraticTwists.RankScaledTower
 import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
 import QuadraticTwists.RankTransform
+import QuadraticTwists.RankWeightData
 import QuadraticTwists.RankWeightSmooth
 import QuadraticTwists.RankZetaGrowth
 import QuadraticTwists.RatioMajorant

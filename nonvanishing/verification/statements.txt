@@ -24288,6 +24288,48 @@ QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line : ∀ (J : QuadraticTwists.
               ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
                 LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
                   (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t))).re
+QuadraticTwists.Arithmetic.RankDiagonalPairs.inner_eq : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j k u v i : ℕ),
+  (if i.Coprime J.D.q then
+      QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2 ↑(i * u) *
+          QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) k 2 ↑(i * v) /
+        ↑i
+    else 0) =
+    QuadraticTwists.Arithmetic.RankDiagonalWeight.innerV J j k u v i
+QuadraticTwists.Arithmetic.RankDiagonalPairs.regroup : ∀ (s : Finset (ℕ × ℕ)) (a c t : ℝ) (X E I : ℕ × ℕ → ℝ),
+  a * ∑ p ∈ s, X p - (a * (c * t * ∑ p ∈ s, E p) - a * c * ∑ p ∈ s, I p) = a * ∑ p ∈ s, (X p - (c * t * E p - c * I p))
+QuadraticTwists.Arithmetic.RankDiagonalPairs.diagonal_pairs : QuadraticTwists.DiffTrace.PolyShift →
+  QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      QuadraticTwists.Arithmetic.EulerZero.EulerMaclaurin →
+        ∀ (j k N : ℕ),
+          2 ≤ N →
+            k < N →
+              ∃ C,
+                0 ≤ C ∧
+                  ∀ (J : QuadraticTwists.Arithmetic.Instance) (r : ℕ),
+                    0 < r →
+                      1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                        4 * ↑(N + 2) ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                          |4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
+                                  ∑ p ∈ r.divisorsAntidiagonal,
+                                    ∑' (i : ℕ), QuadraticTwists.Arithmetic.RankDiagonalWeight.innerV J j k p.1 p.2 i -
+                                (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedDiagonal J j k r -
+                                  4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
+                                      QuadraticTwists.Arithmetic.TraceError.cq J.D *
+                                    ∑ p ∈ r.divisorsAntidiagonal,
+                                      ∫ (x : ℝ) in Set.Ioi 0,
+                                        QuadraticTwists.Arithmetic.RankKernel.G J j k (↑p.1) (↑p.2) x)| ≤
+                            4 *
+                              ∑ p ∈ r.divisorsAntidiagonal,
+                                ((C *
+                                        ∑ b ∈ Finset.range (k + 1),
+                                          |QuadraticTwists.Arithmetic.RankDiagonalInner.wcoeff J k b
+                                                (Real.log ↑p.2 /
+                                                  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)| *
+                                            ↑J.D.q ^ b) *
+                                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J *
+                                    (↑p.1 / QuadraticTwists.Arithmetic.Sieve.K J) ^ N +
+                                  C * (↑p.2 / ↑p.1) * (↑p.2 / QuadraticTwists.Arithmetic.Sieve.K J) ^ N)
 @QuadraticTwists.DiffTrace.growth_of_bounded : ∀ {a : ℝ} {F : ℂ → ℂ},
   (∃ B, ∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) → QuadraticTwists.DiffTrace.stripGrowth a F
 QuadraticTwists.DiffTrace.shift_of_poly : QuadraticTwists.DiffTrace.PolyShift → QuadraticTwists.DiffTrace.GaussianShift
@@ -25940,6 +25982,58 @@ QuadraticTwists.RankTail.simple_zeros : ∀ (L : QuadraticTwists.Rank.Legendre),
                           (QuadraticTwists.Arithmetic.RankKernel.F J j l u v (k + 1)) p -
                       QuadraticTwists.Arithmetic.Transform.coeff J v J.D.q *
                         ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+@QuadraticTwists.Arithmetic.RankWeightData.mono : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j : ℕ} {V : ℕ → ℝ}
+  {η A M C C' : ℝ},
+  C ≤ C' →
+    QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C → QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C'
+QuadraticTwists.Arithmetic.RankWeightData.data : QuadraticTwists.Arithmetic.RankFirst.Lau →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.Arithmetic.Petersson.Inputs →
+      (∀ (J : QuadraticTwists.Arithmetic.Instance), QuadraticTwists.Arithmetic.Functional.RealCoefficients J) →
+        ∀ (j : ℕ) {η A : ℝ},
+          0 < η →
+            0 < A →
+              ∀ {m : ℕ},
+                0 < ↑m →
+                  A + 4 ≤ η / 2 * ↑m →
+                    ∃ C N,
+                      1 ≤ C ∧
+                        0 < N ∧
+                          ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                            N ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                              QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+                                QuadraticTwists.Arithmetic.RankFirst.Data J j
+                                  (fun n =>
+                                    QuadraticTwists.DiffTrace.weighted J
+                                      (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2 ↑n)
+                                  η A (↑m) C
+QuadraticTwists.Arithmetic.RankWeightData.data_pair : QuadraticTwists.Arithmetic.RankFirst.Lau →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.Arithmetic.Petersson.Inputs →
+      (∀ (J : QuadraticTwists.Arithmetic.Instance), QuadraticTwists.Arithmetic.Functional.RealCoefficients J) →
+        ∀ (j k : ℕ) {η A : ℝ},
+          0 < η →
+            0 < A →
+              ∀ {m : ℕ},
+                0 < ↑m →
+                  A + 4 ≤ η / 2 * ↑m →
+                    ∃ C N,
+                      1 ≤ C ∧
+                        0 < N ∧
+                          ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                            N ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                              QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+                                QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ k →
+                                  QuadraticTwists.Arithmetic.RankFirst.Data J j
+                                      (fun n =>
+                                        QuadraticTwists.DiffTrace.weighted J
+                                          (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2 ↑n)
+                                      η A (↑m) C ∧
+                                    QuadraticTwists.Arithmetic.RankFirst.Data J k
+                                      (fun n =>
+                                        QuadraticTwists.DiffTrace.weighted J
+                                          (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) k 2 ↑n)
+                                      η A (↑m) C
 QuadraticTwists.DiffTrace.WeightSmooth.log_deriv : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
   1 ≤ T →
     1 / T ≤ |a| →
