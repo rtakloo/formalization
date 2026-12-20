@@ -3829,6 +3829,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_pair_pointwise
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.integral_double_sum
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_value
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_of_disjoint
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_config_value
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cross_of_not_disjoint
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_regroup
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

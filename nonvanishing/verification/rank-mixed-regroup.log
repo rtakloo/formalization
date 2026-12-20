@@ -1,0 +1,67 @@
+pure_of_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} {c : Fin m → B.Place} {e : Fin n → B.Place},
+  Disjoint (support B c) (support B e) →
+    ∀ j ∈ jointSupport B c e, QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0
+cross_of_not_disjoint : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} {c : Fin m → B.Place}
+  {e : Fin n → B.Place},
+  ¬Disjoint (support B c) (support B e) →
+    ¬∀ j ∈ jointSupport B c e, QuadraticTwists.Leibniz.multi c j = 0 ∨ QuadraticTwists.Leibniz.multi e j = 0
+main_config_value : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place),
+  Disjoint (support B c) (support B e) →
+    ∀ (Φ : ℝ → ℝ → ℝ),
+      ∑
+          q ∈
+            {q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset |
+              (¬∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧ jointSupport B c e ⊆ q.1 ∪ q.2},
+          (∏ j ∈ jointSupport B c e,
+              blockVal (coordLog B.J ↑j) (B.p j) (QuadraticTwists.Leibniz.multi c j) (QuadraticTwists.Leibniz.multi e j)
+                (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            Φ (∑ j ∈ q.1, coordLog B.J ↑j) (∑ j ∈ q.2, coordLog B.J ↑j) =
+        pureProd B c * pureProd B e *
+          ∑ T₁ ∈ (support B c).powerset,
+            ∑ T₂ ∈ (support B e).powerset,
+              Φ (∑ j ∈ T₁, coordLog B.J ↑j + ∑ j ∈ T₂, coordLog B.J ↑j)
+                (∑ j ∈ support B c \ T₁, coordLog B.J ↑j + ∑ j ∈ support B e \ T₂, coordLog B.J ↑j)
+mixed_regroup : ∀ (B : QuadraticTwists.Arithmetic.Sieve.Box) {m n : ℕ} (Φ : ℝ → ℝ → ℝ) (Ψ : Finset B.Place → ℝ → ℝ → ℝ),
+  ∑ c,
+      ∑ e,
+        ∑ Tu ∈ (jointSupport B c e).powerset,
+          ∑ Tv ∈ (jointSupport B c e).powerset,
+            (∏ j ∈ jointSupport B c e,
+                blockVal (coordLog B.J ↑j) (B.p j) (QuadraticTwists.Leibniz.multi c j)
+                  (QuadraticTwists.Leibniz.multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+              (Φ (∑ j ∈ Tu, coordLog B.J ↑j) (∑ j ∈ Tv, coordLog B.J ↑j) -
+                Ψ (jointSupport B c e) (∑ j ∈ Tu, coordLog B.J ↑j) (∑ j ∈ Tv, coordLog B.J ↑j)) =
+    ∑ c,
+            ∑ e,
+              pureProd B c * pureProd B e *
+                ∑ T₁ ∈ (support B c).powerset,
+                  ∑ T₂ ∈ (support B e).powerset,
+                    Φ (∑ j ∈ T₁, coordLog B.J ↑j + ∑ j ∈ T₂, coordLog B.J ↑j)
+                      (∑ j ∈ support B c \ T₁, coordLog B.J ↑j + ∑ j ∈ support B e \ T₂, coordLog B.J ↑j) -
+          ∑ c,
+            ∑ e ∈ {e | ¬Disjoint (support B c) (support B e)},
+              pureProd B c * pureProd B e *
+                ∑ T₁ ∈ (support B c).powerset,
+                  ∑ T₂ ∈ (support B e).powerset,
+                    Φ (∑ j ∈ T₁, coordLog B.J ↑j + ∑ j ∈ T₂, coordLog B.J ↑j)
+                      (∑ j ∈ support B c \ T₁, coordLog B.J ↑j + ∑ j ∈ support B e \ T₂, coordLog B.J ↑j) +
+        ∑ c,
+          ∑ e,
+            ∑
+              q ∈
+                {q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset |
+                  ∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2},
+              (∏ j ∈ jointSupport B c e,
+                  blockVal (coordLog B.J ↑j) (B.p j) (QuadraticTwists.Leibniz.multi c j)
+                    (QuadraticTwists.Leibniz.multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                Φ (∑ j ∈ q.1, coordLog B.J ↑j) (∑ j ∈ q.2, coordLog B.J ↑j) -
+      ∑ c,
+        ∑ e,
+          ∑ q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset,
+            (∏ j ∈ jointSupport B c e,
+                blockVal (coordLog B.J ↑j) (B.p j) (QuadraticTwists.Leibniz.multi c j)
+                  (QuadraticTwists.Leibniz.multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+              Ψ (jointSupport B c e) (∑ j ∈ q.1, coordLog B.J ↑j) (∑ j ∈ q.2, coordLog B.J ↑j)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_regroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

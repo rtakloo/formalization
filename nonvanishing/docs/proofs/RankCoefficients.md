@@ -791,6 +791,27 @@ which is exactly the limit of `config_limit` against the sign of
 `mixed_exact`.  What is left for (21.5) is the assembly: the inner sum of
 `mixed_exact` against the three error terms.
 
+### The regrouping of the exact sum
+
+`main_config_value` evaluates the main configurations of a pair whose
+supports are disjoint: `pair_main_value`, `main_pairs_reindex` and
+`pair_main_factored` turn the gated sum over the joint support into the
+two pure products against the double subset sum, the shifts of a disjoint
+union adding by `Finset.sum_union`.  `cross_of_not_disjoint` supplies the
+other case: a pair whose supports meet carries a prime charged on both
+sides, so `pair_main_cross_zero` kills its main configurations.
+
+`mixed_regroup` then rewrites the exact inner sum of `mixed_exact`, for
+abstract `Φ` and `Ψ`, as
+
+    (pure pairs, all of them) - (pairs whose supports meet)
+      + (configurations with a shared prime) - (the correction),
+
+the first group being the left-hand side of `config_sum_split` and the
+last three exactly the three objects already proved to vanish in the
+limit.  What is left is to instantiate `Φ` and `Ψ` at the window
+evaluation and the correction and take the limit of the four groups.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

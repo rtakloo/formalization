@@ -933,3 +933,12 @@ check(rankprofile + "rank_pair_pointwise", [rankprofile + "pair_power_eval",
 check(rankprofile + "integral_double_sum", [])
 check(rankprofile + "config_value", [rankprofile + "rank_pair_pointwise",
                                     rankprofile + "integral_double_sum"])
+check(rankprofile + "pure_of_disjoint", [])
+check(rankprofile + "cross_of_not_disjoint", [])
+check(rankprofile + "main_config_value", [rankprofile + "pair_main_value",
+                                         rankprofile + "main_pairs_reindex",
+                                         rankprofile + "pair_main_factored"])
+check(rankprofile + "mixed_regroup", [rankprofile + "pair_inner_split",
+                                     rankprofile + "pair_main_cross_zero",
+                                     rankprofile + "main_config_value",
+                                     rankprofile + "cross_of_not_disjoint"])

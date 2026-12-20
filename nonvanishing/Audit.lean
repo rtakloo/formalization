@@ -3829,6 +3829,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_pair_pointwise
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.integral_double_sum
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_value
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_of_disjoint
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.main_config_value
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cross_of_not_disjoint
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_regroup
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

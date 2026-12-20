@@ -3529,6 +3529,275 @@ theorem config_value {a : ℝ} (ha : 0 < a) {g f : ℝ → ℝ}
     intervalIntegral.integral_const_mul _ _
 
 
+/-- Disjoint supports are exactly the pure pairs. -/
+theorem pure_of_disjoint {m n : ℕ} {c : Fin m → B.Place} {e : Fin n → B.Place}
+    (hdisj : Disjoint (support B c) (support B e)) :
+    ∀ j ∈ jointSupport B c e, multi c j = 0 ∨ multi e j = 0 := by
+  classical
+  intro j _
+  by_cases hc : j ∈ support B c
+  · right
+    by_contra hcon
+    exact (Finset.disjoint_left.mp hdisj hc) (by simpa [mem_support, mult_eq_multi] using hcon)
+  · left
+    by_contra hcon
+    exact hc (by simpa [mem_support, mult_eq_multi] using hcon)
+
+/-- **The main configurations of a pure pair of (21.5).**  For a pair
+whose supports are disjoint, the configurations with no shared prime that
+cover the joint support factor into the two pure products against the
+double subset sum of `config_sum_split`: the shifts of a disjoint union
+add. -/
+theorem main_config_value {m n : ℕ} (c : Fin m → B.Place) (e : Fin n → B.Place)
+    (hdisj : Disjoint (support B c) (support B e)) (Φ : ℝ → ℝ → ℝ) :
+    (∑ q ∈ ((jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset).filter
+        (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+          jointSupport B c e ⊆ q.1 ∪ q.2),
+      (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+          (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+        Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+      = pureProd B c * pureProd B e *
+        (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+          Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+            ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+              + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)) := by
+  classical
+  have hpure := pure_of_disjoint B hdisj
+  have hS := jointSupport_mult B c e
+  rw [pair_main_value B (multi c) (multi e) (jointSupport B c e) hS hpure
+      (fun Tu Tv => Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val)),
+    main_pairs_reindex B (jointSupport B c e)
+      (fun Tu Tv => Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val)),
+    pair_main_factored B c e hpure
+      (fun Tu Tv => Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val))]
+  refine congrArg (fun z => pureProd B c * pureProd B e * z) ?_
+  refine Finset.sum_congr rfl fun T₁ hT₁ => Finset.sum_congr rfl fun T₂ hT₂ => ?_
+  have h1 : Disjoint T₁ T₂ :=
+    hdisj.mono (Finset.mem_powerset.mp hT₁) (Finset.mem_powerset.mp hT₂)
+  have h2 : Disjoint (support B c \ T₁) (support B e \ T₂) :=
+    hdisj.mono Finset.sdiff_subset Finset.sdiff_subset
+  show Φ (∑ j ∈ T₁ ∪ T₂, coordLog B.J j.val)
+      (∑ j ∈ (support B c \ T₁) ∪ (support B e \ T₂), coordLog B.J j.val) = _
+  rw [Finset.sum_union h1, Finset.sum_union h2]
+
+/-- A pair whose supports meet carries a prime charged on both sides. -/
+theorem cross_of_not_disjoint {m n : ℕ} {c : Fin m → B.Place} {e : Fin n → B.Place}
+    (hnd : ¬ Disjoint (support B c) (support B e)) :
+    ¬ ∀ j ∈ jointSupport B c e, multi c j = 0 ∨ multi e j = 0 := by
+  classical
+  obtain ⟨j, hjc, hje⟩ := Finset.not_disjoint_iff.mp hnd
+  intro hall
+  have hj : j ∈ jointSupport B c e := Finset.mem_union_left _ hjc
+  have hc : multi c j ≠ 0 := by
+    have := (mem_support B c j).mp hjc
+    simpa [mult_eq_multi] using this
+  have he : multi e j ≠ 0 := by
+    have := (mem_support B e j).mp hje
+    simpa [mult_eq_multi] using this
+  rcases hall j hj with h | h
+  · exact hc h
+  · exact he h
+
+/-- **The regrouping of (21.5).**  The exact inner sum of `mixed_exact`
+is the gated sum of configurations of `config_sum_split`, minus the pairs
+whose supports meet, plus the configurations with a shared prime, minus
+the correction. -/
+theorem mixed_regroup {m n : ℕ} (Φ : ℝ → ℝ → ℝ)
+    (Ψ : Finset B.Place → ℝ → ℝ → ℝ) :
+    (∑ c : Fin m → B.Place, ∑ e : Fin n → B.Place,
+      ∑ Tu ∈ (jointSupport B c e).powerset, ∑ Tv ∈ (jointSupport B c e).powerset,
+        (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+            (multi c j) (multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+          (Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val)
+            - Ψ (jointSupport B c e) (∑ j ∈ Tu, coordLog B.J j.val)
+                (∑ j ∈ Tv, coordLog B.J j.val)))
+      = ((∑ c : Fin m → B.Place, ∑ e : Fin n → B.Place,
+            pureProd B c * pureProd B e *
+              (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+                Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+                  ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                    + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)))
+          - ∑ c : Fin m → B.Place,
+              ∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+                (fun e => ¬ Disjoint (support B c) (support B e)),
+                pureProd B c * pureProd B e *
+                  (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+                    Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+                      ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                        + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)))
+        + (∑ c : Fin m → B.Place, ∑ e : Fin n → B.Place,
+            ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+                (jointSupport B c e).powerset).filter
+                  (fun q => ∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2),
+              (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                  (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+        - ∑ c : Fin m → B.Place, ∑ e : Fin n → B.Place,
+            ∑ q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset,
+              (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                  (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                Ψ (jointSupport B c e) (∑ j ∈ q.1, coordLog B.J j.val)
+                  (∑ j ∈ q.2, coordLog B.J j.val) := by
+  classical
+  -- the inner difference splits, the correction becoming a sum over pairs
+  have e1 : ∀ (c : Fin m → B.Place) (e : Fin n → B.Place),
+      (∑ Tu ∈ (jointSupport B c e).powerset,
+        ∑ Tv ∈ (jointSupport B c e).powerset,
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+            (Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val)
+              - Ψ (jointSupport B c e) (∑ j ∈ Tu, coordLog B.J j.val)
+                  (∑ j ∈ Tv, coordLog B.J j.val)))
+        = (∑ Tu ∈ (jointSupport B c e).powerset,
+            ∑ Tv ∈ (jointSupport B c e).powerset,
+              (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                  (multi c j) (multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+                Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val))
+          - ∑ q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset,
+              (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                  (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                Ψ (jointSupport B c e) (∑ j ∈ q.1, coordLog B.J j.val)
+                  (∑ j ∈ q.2, coordLog B.J j.val) := by
+    intro c e
+    rw [Finset.sum_product' (jointSupport B c e).powerset (jointSupport B c e).powerset
+      (fun Tu Tv => (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+          (multi c j) (multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+        Ψ (jointSupport B c e) (∑ j ∈ Tu, coordLog B.J j.val)
+          (∑ j ∈ Tv, coordLog B.J j.val))]
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun Tu _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun Tv _ => by ring
+  -- the configurations split into the main ones and those with a shared prime
+  have e2 : ∀ (c : Fin m → B.Place) (e : Fin n → B.Place),
+      (∑ Tu ∈ (jointSupport B c e).powerset,
+        ∑ Tv ∈ (jointSupport B c e).powerset,
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+            Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val))
+        = (∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+              (jointSupport B c e).powerset).filter
+                (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+                  jointSupport B c e ⊆ q.1 ∪ q.2),
+            (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+              Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+          + ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+              (jointSupport B c e).powerset).filter
+                (fun q => ∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2),
+              (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                  (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val) :=
+    fun c e => pair_inner_split B (multi c) (multi e) (jointSupport B c e)
+      (jointSupport_mult B c e)
+      (fun Tu Tv => Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val))
+  -- the main configurations: a pure pair factors, a crossing pair gives nothing
+  have e3 : ∀ c : Fin m → B.Place,
+      (∑ e : Fin n → B.Place,
+        ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+            (jointSupport B c e).powerset).filter
+              (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+                jointSupport B c e ⊆ q.1 ∪ q.2),
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+        = (∑ e : Fin n → B.Place, pureProd B c * pureProd B e *
+            (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+              Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+                ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                  + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)))
+          - ∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+              (fun e => ¬ Disjoint (support B c) (support B e)),
+              pureProd B c * pureProd B e *
+                (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+                  Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+                    ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                      + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)) := by
+    intro c
+    rw [eq_sub_iff_add_eq,
+      ← Finset.sum_filter_add_sum_filter_not (univ : Finset (Fin n → B.Place))
+        (fun e => ¬ Disjoint (support B c) (support B e))
+        (fun e => pureProd B c * pureProd B e *
+          (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+            Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+              ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                + ∑ j ∈ support B e \ T₂, coordLog B.J j.val))),
+      ← Finset.sum_filter_add_sum_filter_not (univ : Finset (Fin n → B.Place))
+        (fun e => ¬ Disjoint (support B c) (support B e))
+        (fun e => ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+            (jointSupport B c e).powerset).filter
+              (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+                jointSupport B c e ⊆ q.1 ∪ q.2),
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))]
+    have hz : (∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+        (fun e => ¬ Disjoint (support B c) (support B e)),
+        ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+            (jointSupport B c e).powerset).filter
+              (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+                jointSupport B c e ⊆ q.1 ∪ q.2),
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val)) = 0 := by
+      refine Finset.sum_eq_zero fun e he => ?_
+      exact pair_main_cross_zero B (multi c) (multi e) (jointSupport B c e)
+        (cross_of_not_disjoint B (Finset.mem_filter.mp he).2)
+        (fun Tu Tv => Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val))
+    have hd2 : (∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+        (fun e => ¬ ¬ Disjoint (support B c) (support B e)),
+        ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+            (jointSupport B c e).powerset).filter
+              (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+                jointSupport B c e ⊆ q.1 ∪ q.2),
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+            Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+        = ∑ e ∈ (univ : Finset (Fin n → B.Place)).filter
+            (fun e => ¬ ¬ Disjoint (support B c) (support B e)),
+            pureProd B c * pureProd B e *
+              (∑ T₁ ∈ (support B c).powerset, ∑ T₂ ∈ (support B e).powerset,
+                Φ ((∑ j ∈ T₁, coordLog B.J j.val) + ∑ j ∈ T₂, coordLog B.J j.val)
+                  ((∑ j ∈ support B c \ T₁, coordLog B.J j.val)
+                    + ∑ j ∈ support B e \ T₂, coordLog B.J j.val)) := by
+      refine Finset.sum_congr rfl fun e he => ?_
+      exact main_config_value B c e (not_not.mp (Finset.mem_filter.mp he).2) Φ
+    rw [hz, hd2, zero_add]
+    ring
+  -- assemble
+  calc (∑ c : Fin m → B.Place, ∑ e : Fin n → B.Place,
+        ∑ Tu ∈ (jointSupport B c e).powerset, ∑ Tv ∈ (jointSupport B c e).powerset,
+          (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+              (multi c j) (multi e j) (decide (j ∈ Tu)) (decide (j ∈ Tv))) *
+            (Φ (∑ j ∈ Tu, coordLog B.J j.val) (∑ j ∈ Tv, coordLog B.J j.val)
+              - Ψ (jointSupport B c e) (∑ j ∈ Tu, coordLog B.J j.val)
+                  (∑ j ∈ Tv, coordLog B.J j.val)))
+      = ∑ c : Fin m → B.Place, ∑ e : Fin n → B.Place,
+          (((∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+                (jointSupport B c e).powerset).filter
+                  (fun q => ¬ (∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2) ∧
+                    jointSupport B c e ⊆ q.1 ∪ q.2),
+              (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                  (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+            + ∑ q ∈ ((jointSupport B c e).powerset ×ˢ
+                (jointSupport B c e).powerset).filter
+                  (fun q => ∃ j ∈ jointSupport B c e, j ∈ q.1 ∧ j ∈ q.2),
+                (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                    (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                  Φ (∑ j ∈ q.1, coordLog B.J j.val) (∑ j ∈ q.2, coordLog B.J j.val))
+            - ∑ q ∈ (jointSupport B c e).powerset ×ˢ (jointSupport B c e).powerset,
+                (∏ j ∈ jointSupport B c e, blockVal (coordLog B.J j.val) (B.p j)
+                    (multi c j) (multi e j) (decide (j ∈ q.1)) (decide (j ∈ q.2))) *
+                  Ψ (jointSupport B c e) (∑ j ∈ q.1, coordLog B.J j.val)
+                    (∑ j ∈ q.2, coordLog B.J j.val)) := by
+        refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun e _ => ?_
+        rw [e1 c e, e2 c e]
+    _ = _ := by
+        simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+        rw [Finset.sum_congr rfl (fun c (_ : c ∈ (univ : Finset (Fin m → B.Place))) =>
+          e3 c), Finset.sum_sub_distrib]
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)
