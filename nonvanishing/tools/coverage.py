@@ -1003,3 +1003,11 @@ check(rankkernel + "major_integrable", [rankkernel + "V_power",
                                        rankkernel + "major_cont"])
 check(rankkernel + "tensor_integrable", [rankkernel + "major_integrable"])
 check(rankkernel + "norm_eq", [])
+check(rankkernel + "measurable", [rankkernel + "smooth"])
+check(rankkernel + "integrable", [rankkernel + "measurable",
+                                 rankkernel + "tensor_integrable",
+                                 rankkernel + "norm_eq"])
+check(rankkernel + "modulus_bound", [rankkernel + "norm_eq"])
+check(rankkernel + "integral_bound", [rankkernel + "integrable",
+                                     rankkernel + "modulus_bound"])
+check(rankkernel + "summable_integrals", [rankkernel + "integral_bound"])

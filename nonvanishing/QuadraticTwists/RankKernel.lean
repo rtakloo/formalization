@@ -305,6 +305,79 @@ theorem smooth_cut (J : Instance) (hT : 1 ≤ T J) (j l : ℕ) {u v : ℕ} (hu :
   · intro p h
     exact hs (subset_tsupport W (left_ne_zero_of_mul h))
 
+/-- **The differentiated kernel is measurable.** -/
+theorem measurable (J : Instance) (hT : 1 ≤ T J) (j l : ℕ) {u v : ℕ} (hu : 0 < u)
+    (hv : 0 < v) (c : ℕ) : Measurable (F J j l u v c) := by
+  let Q : Set (ℝ × ℝ) := {p | 0 < p.1 ∧ 0 < p.2}
+  have hq : MeasurableSet Q := (measurableSet_lt measurable_const measurable_fst).inter
+    (measurableSet_lt measurable_const measurable_snd)
+  have hc : ContinuousOn (F J j l u v c) Q :=
+    fun _ h => (smooth J hT j l hu hv c h.1 h.2).continuousAt.continuousWithinAt
+  classical
+  have he : F J j l u v c = Q.piecewise (F J j l u v c) (fun _ => 0) := by
+    funext p
+    by_cases h : p ∈ Q
+    · rw [Set.piecewise_eq_of_mem Q _ _ h]
+    · rw [Set.piecewise, if_neg h, F, if_neg (show ¬ (0 < p.1 ∧ 0 < p.2) from h)]
+  rw [he]
+  exact hc.measurable_piecewise continuousOn_const hq
+
+/-- **The differentiated kernel is integrable.** -/
+theorem integrable (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 2 < T J)
+    (hK : 2 < Sieve.K J) (hell : 2 ≤ MellinBounds.ell J) (j l : ℕ) {u v : ℕ}
+    (hu : 0 < u) (hv : 0 < v) (c : ℕ) :
+    MeasureTheory.Integrable (F J j l u v c) := by
+  have hT1 : (1:ℝ) ≤ T J := by linarith
+  apply (tensor_integrable hs J hT hK hu j l 0 (by push_cast; linarith)).mono'
+    (measurable J hT1 j l hu hv c).aestronglyMeasurable
+  exact Filter.Eventually.of_forall fun p => (norm_eq J j l u v c p).trans_le
+    (mul_le_of_le_one_right (tensor_nonneg J j l u 0 p) (Petersson.bessel_unit _ _))
+
+/-- **The quadratic modulus bound for the differentiated kernel.**  The
+Bessel factor is quadratic at the origin, which is where the saving in the
+Poisson term comes from. -/
+theorem modulus_bound (J : Instance) (hK : 4 ≤ Sieve.K J) (j l u : ℕ) {v c : ℕ}
+    (hv : 0 < v) (hc : 0 < c) (p : ℝ × ℝ) :
+    ‖F J j l u v c p‖ ≤ ((4*π)^2*v*(1/(c:ℝ)^2)) * tensor J j l u 1 p := by
+  by_cases h : 0 < p.1 ∧ 0 < p.2
+  · obtain ⟨hx,hy⟩ := h
+    rw [norm_eq]
+    refine (mul_le_mul_of_nonneg_left (Kernel.quadratic J hK (by positivity))
+      (tensor_nonneg J j l u 0 p)).trans_eq ?_
+    rw [div_pow, mul_pow, Real.sq_sqrt (by positivity)]
+    simp only [tensor, radial, Set.indicator_of_mem (show p.1 ∈ Set.Ioi (0:ℝ) from hx),
+      Set.indicator_of_mem (show p.2 ∈ Set.Ioi (0:ℝ) from hy), major, pow_zero, pow_one]
+    ring
+  · rw [F, if_neg h, norm_zero]
+    exact mul_nonneg (by positivity) (tensor_nonneg J j l u 1 p)
+
+
+/-- **The integral of the modulus is small in the modulus of the cusp.** -/
+theorem integral_bound (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 2 < T J)
+    (hKs : 2 < Sieve.K J) (hK : 4 ≤ Sieve.K J) (hell : 4 ≤ MellinBounds.ell J)
+    (j l : ℕ) {u v c : ℕ} (hu : 0 < u) (hv : 0 < v) (hc : 0 < c) :
+    (∫ p, ‖F J j l u v c p‖) ≤ ((4*π)^2*v*(∫ p, tensor J j l u 1 p)) * (1/(c:ℝ)^2) := by
+  have ht := (tensor_integrable hs J hT hKs hu j l 1 (by push_cast; linarith)).const_mul
+    ((4*π)^2*v*(1/(c:ℝ)^2))
+  apply (MeasureTheory.integral_mono
+    (integrable hs J hT hKs (by linarith) j l hu hv c).norm ht
+    (modulus_bound J hK j l u hv hc)).trans_eq
+  rw [MeasureTheory.integral_const_mul]
+  ring
+
+/-- **The moduli of the cusps are summable against the kernel.** -/
+theorem summable_integrals (hs : DiffTrace.GaussianShift) (J : Instance) (hT : 2 < T J)
+    (hKs : 2 < Sieve.K J) (hK : 4 ≤ Sieve.K J) (hell : 4 ≤ MellinBounds.ell J)
+    (j l : ℕ) {u v : ℕ} (hu : 0 < u) (hv : 0 < v) :
+    Summable (fun c : ℕ => ∫ p, ‖F J j l u v (c+1) p‖) := by
+  have hm := (summable_nat_add_iff (f := fun m : ℕ => 1/(m:ℝ)^2) 1).mpr
+    (Real.summable_one_div_nat_pow.mpr (by decide))
+  exact Summable.of_nonneg_of_le
+    (fun _ => MeasureTheory.integral_nonneg fun _ => norm_nonneg _)
+    (fun c => integral_bound hs J hT hKs hK hell j l hu hv (Nat.succ_pos c))
+    (hm.mul_left ((4*π)^2*v*(∫ p, tensor J j l u 1 p)))
+
+
 def G (J : Instance) (j l : ℕ) (u v x : ℝ) :=
   V J j (u*x)*(DiffTrace.B J (T J) l (v*x) - V J l (v*x))/x
 

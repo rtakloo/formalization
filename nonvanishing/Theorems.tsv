@@ -3011,6 +3011,11 @@ QuadraticTwists/RankKernel.lean	241	QuadraticTwists.Arithmetic.RankKernel.tensor
 QuadraticTwists/RankKernel.lean	251	QuadraticTwists.Arithmetic.RankKernel.norm_eq
 QuadraticTwists/RankKernel.lean	268	QuadraticTwists.Arithmetic.RankKernel.smooth
 QuadraticTwists/RankKernel.lean	291	QuadraticTwists.Arithmetic.RankKernel.smooth_cut
+QuadraticTwists/RankKernel.lean	309	QuadraticTwists.Arithmetic.RankKernel.measurable
+QuadraticTwists/RankKernel.lean	326	QuadraticTwists.Arithmetic.RankKernel.integrable
+QuadraticTwists/RankKernel.lean	339	QuadraticTwists.Arithmetic.RankKernel.modulus_bound
+QuadraticTwists/RankKernel.lean	356	QuadraticTwists.Arithmetic.RankKernel.integral_bound
+QuadraticTwists/RankKernel.lean	369	QuadraticTwists.Arithmetic.RankKernel.summable_integrals
 QuadraticTwists/RankMixedAFE.lean	27	QuadraticTwists.Arithmetic.RankMixed.pair_series
 QuadraticTwists/RankMixedAFE.lean	62	QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 QuadraticTwists/RankMixedDiagonal.lean	20	QuadraticTwists.Arithmetic.RankMixed.pair_inj

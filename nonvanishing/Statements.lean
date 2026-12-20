@@ -3012,6 +3012,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankKernel.norm_eq
 #check @QuadraticTwists.Arithmetic.RankKernel.smooth
 #check @QuadraticTwists.Arithmetic.RankKernel.smooth_cut
+#check @QuadraticTwists.Arithmetic.RankKernel.measurable
+#check @QuadraticTwists.Arithmetic.RankKernel.integrable
+#check @QuadraticTwists.Arithmetic.RankKernel.modulus_bound
+#check @QuadraticTwists.Arithmetic.RankKernel.integral_bound
+#check @QuadraticTwists.Arithmetic.RankKernel.summable_integrals
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_series
 #check @QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_inj

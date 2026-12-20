@@ -3012,6 +3012,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankKernel.norm_eq
 #print axioms QuadraticTwists.Arithmetic.RankKernel.smooth
 #print axioms QuadraticTwists.Arithmetic.RankKernel.smooth_cut
+#print axioms QuadraticTwists.Arithmetic.RankKernel.measurable
+#print axioms QuadraticTwists.Arithmetic.RankKernel.integrable
+#print axioms QuadraticTwists.Arithmetic.RankKernel.modulus_bound
+#print axioms QuadraticTwists.Arithmetic.RankKernel.integral_bound
+#print axioms QuadraticTwists.Arithmetic.RankKernel.summable_integrals
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series
 #print axioms QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj
