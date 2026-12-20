@@ -3141,6 +3141,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_cost
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_error
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy
+#print axioms QuadraticTwists.Arithmetic.RankResidueModel.arch_factor
+#print axioms QuadraticTwists.Arithmetic.RankResidueModel.model_analytic
+#print axioms QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model
+#print axioms QuadraticTwists.Arithmetic.RankResidueModel.coeff_dnumerator
+#print axioms QuadraticTwists.Arithmetic.RankResidueModel.gauss_wave
+#print axioms QuadraticTwists.Arithmetic.RankResidueModel.residue_model
 #print axioms QuadraticTwists.DiffTrace.RankSaddle.vertical_real
 #print axioms QuadraticTwists.DiffTrace.RankSaddle.both_eq
 #print axioms QuadraticTwists.DiffTrace.RankSaddle.sep

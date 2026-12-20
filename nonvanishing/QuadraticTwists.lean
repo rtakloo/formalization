@@ -400,6 +400,7 @@ import QuadraticTwists.RankQuadratureApprox
 import QuadraticTwists.RankQuadratureMeasures
 import QuadraticTwists.RankQuadratureNodes
 import QuadraticTwists.RankQuadraturePrime
+import QuadraticTwists.RankResidueModel
 import QuadraticTwists.RankSaddle
 import QuadraticTwists.RankScaledTower
 import QuadraticTwists.RankStripGrowth

@@ -25098,6 +25098,67 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy : ∀ (I 
         (2 * m + 2 + 16 * QuadraticTwists.Aggregate.Z) *
             QuadraticTwists.Harmonic.ℒ (QuadraticTwists.Arithmetic.Sieve.budget I P) /
           QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I
+QuadraticTwists.Arithmetic.RankResidueModel.arch_factor : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≠ 0 →
+    ∀ (z : ℂ),
+      QuadraticTwists.DiffTrace.arch (QuadraticTwists.Arithmetic.Sieve.K J) (↑J.D.q)
+          (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)
+          (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) * z) =
+        QuadraticTwists.Arithmetic.MellinBounds.factor J 1 z
+QuadraticTwists.Arithmetic.RankResidueModel.model_analytic : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  2 < QuadraticTwists.Arithmetic.Sieve.K J →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ (b : ℕ) (v : ℝ), AnalyticAt ℂ (QuadraticTwists.Arithmetic.RankResidueModel.model J b v) 0
+QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≠ 0 →
+    ∀ (b : ℕ) {u : ℕ},
+      0 < u →
+        ∀ (z : ℂ),
+          QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u z =
+            ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+                QuadraticTwists.Exceptions.PairEuler.cQ J.D.q.primeFactors *
+              QuadraticTwists.Arithmetic.RankResidueModel.model J b
+                (Real.log ↑u / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)
+                (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) * z)
+QuadraticTwists.Arithmetic.RankResidueModel.coeff_dnumerator : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  2 < QuadraticTwists.Arithmetic.Sieve.K J →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ (b : ℕ) {u : ℕ},
+        0 < u →
+          ∀ (n : ℕ),
+            QuadraticTwists.DiffTrace.coeff (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) n =
+              ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ n *
+                  (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+                    QuadraticTwists.Exceptions.PairEuler.cQ J.D.q.primeFactors) *
+                QuadraticTwists.DiffTrace.coeff
+                  (QuadraticTwists.Arithmetic.RankResidueModel.model J b
+                    (Real.log ↑u / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J))
+                  n
+@QuadraticTwists.Arithmetic.RankResidueModel.gauss_wave : ∀ {T : ℝ},
+  T ≠ 0 →
+    ∀ (j b n : ℕ),
+      QuadraticTwists.DiffTrace.gaussianCoeff (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated T j b) n =
+        ↑j.factorial / ↑T ^ (j + b + 1) * (↑T ^ (2 * n) * ↑(QuadraticTwists.DiffTrace.wave T j (2 * n)))
+QuadraticTwists.Arithmetic.RankResidueModel.residue_model : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  2 < QuadraticTwists.Arithmetic.Sieve.K J →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ (j b : ℕ) {u : ℕ},
+        0 < u →
+          ∑ n ∈ Finset.range ((j + b + 1) / 2 + 1),
+              QuadraticTwists.DiffTrace.gaussianCoeff
+                  (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                  n *
+                (iteratedDeriv (j + b + 1 - 2 * n) (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) 0 /
+                  ↑(j + b + 1 - 2 * n).factorial) =
+            ↑j.factorial * QuadraticTwists.Exceptions.PairEuler.cQ J.D.q.primeFactors *
+                ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+              QuadraticTwists.DiffTrace.coeff
+                (QuadraticTwists.DiffTrace.numeratorD (QuadraticTwists.Arithmetic.Sieve.K J)
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) J.D.q j b *
+                  QuadraticTwists.DiffTrace.twistExp
+                    (Real.log ↑u / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J))
+                (j + b + 1)
 QuadraticTwists.DiffTrace.RankSaddle.vertical_real : ∀ (J : QuadraticTwists.Arithmetic.Instance) (T : ℝ) (b : ℕ) (a : ℝ)
   (j : ℕ) (u : ℝ), ↑(QuadraticTwists.DiffTrace.vertical J T b a j u).re = QuadraticTwists.DiffTrace.vertical J T b a j u
 QuadraticTwists.DiffTrace.RankSaddle.both_eq : ∀ (T : ℝ) (b c : ℕ) {ν : ℝ} {u Q Z : ℕ}

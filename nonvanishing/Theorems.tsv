@@ -3140,6 +3140,12 @@ QuadraticTwists/RankQuadratureNodes.lean	93	QuadraticTwists.Arithmetic.Joint.Log
 QuadraticTwists/RankQuadraturePrime.lean	8	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_cost
 QuadraticTwists/RankQuadraturePrime.lean	20	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_error
 QuadraticTwists/RankQuadraturePrime.lean	65	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy
+QuadraticTwists/RankResidueModel.lean	25	QuadraticTwists.Arithmetic.RankResidueModel.arch_factor
+QuadraticTwists/RankResidueModel.lean	45	QuadraticTwists.Arithmetic.RankResidueModel.model_analytic
+QuadraticTwists/RankResidueModel.lean	54	QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model
+QuadraticTwists/RankResidueModel.lean	68	QuadraticTwists.Arithmetic.RankResidueModel.coeff_dnumerator
+QuadraticTwists/RankResidueModel.lean	89	QuadraticTwists.Arithmetic.RankResidueModel.gauss_wave
+QuadraticTwists/RankResidueModel.lean	121	QuadraticTwists.Arithmetic.RankResidueModel.residue_model
 QuadraticTwists/RankSaddle.lean	13	QuadraticTwists.DiffTrace.RankSaddle.vertical_real
 QuadraticTwists/RankSaddle.lean	36	QuadraticTwists.DiffTrace.RankSaddle.both_eq
 QuadraticTwists/RankSaddle.lean	52	QuadraticTwists.DiffTrace.RankSaddle.sep

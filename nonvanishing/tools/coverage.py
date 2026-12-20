@@ -1148,3 +1148,11 @@ check(rdleft + "left_line", [rdleft + "left_integrand",
                              "Arithmetic.DiagonalMellin.fee_integrable"])
 check(rdleft + "diagonal_left", [rdleft + "left_line", rsc + "lift_tower_bound",
                                  "Arithmetic.MellinBounds.negative_envelope"])
+rrm = "Arithmetic.RankResidueModel."
+check(rrm + "arch_factor", [])
+check(rrm + "dnumerator_model", [rrm + "arch_factor"])
+check(rrm + "coeff_dnumerator", [rrm + "dnumerator_model", "DiffTrace.rescale"])
+check(rrm + "gauss_wave", [])
+check(rrm + "residue_model", [rrm + "coeff_dnumerator", rrm + "gauss_wave",
+                              "DiffTrace.H_coeff", "DiffTrace.restrict_even",
+                              "DiffTrace.coeff_mul"])

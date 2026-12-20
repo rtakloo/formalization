@@ -158,6 +158,27 @@ term being the residue at the origin.  That move is now in place.
   "absorbed by `(u/K)^C` and the Gaussian": the fixed powers of the
   conductor and of `T = log(Kq)` that are left over are absorbed by one
   more unit of the shift on the range `q^2 R ≤ K^(1-η)` of `Fits`.
+* [RankResidueModel](../../QuadraticTwists/RankResidueModel.lean)
+  identifies the residue the contour move leaves with the coefficient
+  that the product action of the manuscript uses.  In the variable
+  `z = Ts` of the model the archimedean factor is `arch` itself
+  (`arch_factor`), the divisor is `twistExp (log u/T)`, and the tower is
+  the tower of the stripped zeta function, so the numerator is
+  `T·c_Q·model(Tz)` with
+  `model = (arch · twistExp) · lift (stripped q T) b`
+  (`dnumerator_model`), whence `coeff_dnumerator` by the rescaling of
+  Taylor coefficients.  The coefficients of the truncated exponential
+  against the Gaussian are the even coefficients `wave` of the Gaussian
+  head, `gaussianCoeff (truncated T j b) n = (j!/T^(j+b+1))·T^(2n)·wave T j (2n)`
+  (`gauss_wave`), and the Taylor sum folds into one coefficient of a
+  product: `residue_model` is
+
+      Σ_n gaussianCoeff (truncated T j b) n · coeff (dnumerator J b u) (j+b+1-2n)
+        = j!·c_Q·T·coeff (numeratorD K T q j b · twistExp (log u/T)) (j+b+1),
+
+  the first factor of the `b`-summand of `double_eq`.  The powers of the
+  tilt cancel exactly, as they must: the manuscript's residue is taken
+  in `z = Ts` and divided by `c_q T`.
 
 ## What remains
 

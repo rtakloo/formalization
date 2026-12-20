@@ -3141,6 +3141,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_cost
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_error
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy
+#check @QuadraticTwists.Arithmetic.RankResidueModel.arch_factor
+#check @QuadraticTwists.Arithmetic.RankResidueModel.model_analytic
+#check @QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model
+#check @QuadraticTwists.Arithmetic.RankResidueModel.coeff_dnumerator
+#check @QuadraticTwists.Arithmetic.RankResidueModel.gauss_wave
+#check @QuadraticTwists.Arithmetic.RankResidueModel.residue_model
 #check @QuadraticTwists.DiffTrace.RankSaddle.vertical_real
 #check @QuadraticTwists.DiffTrace.RankSaddle.both_eq
 #check @QuadraticTwists.DiffTrace.RankSaddle.sep

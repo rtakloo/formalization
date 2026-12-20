@@ -1,0 +1,60 @@
+arch_factor : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≠ 0 →
+    ∀ (z : ℂ),
+      QuadraticTwists.DiffTrace.arch (QuadraticTwists.Arithmetic.Sieve.K J) (↑J.D.q)
+          (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)
+          (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) * z) =
+        QuadraticTwists.Arithmetic.MellinBounds.factor J 1 z
+dnumerator_model : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≠ 0 →
+    ∀ (b : ℕ) {u : ℕ},
+      0 < u →
+        ∀ (z : ℂ),
+          QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u z =
+            ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+                QuadraticTwists.Exceptions.PairEuler.cQ J.D.q.primeFactors *
+              model J b (Real.log ↑u / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)
+                (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) * z)
+coeff_dnumerator : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  2 < QuadraticTwists.Arithmetic.Sieve.K J →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ (b : ℕ) {u : ℕ},
+        0 < u →
+          ∀ (n : ℕ),
+            QuadraticTwists.DiffTrace.coeff (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) n =
+              ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ n *
+                  (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+                    QuadraticTwists.Exceptions.PairEuler.cQ J.D.q.primeFactors) *
+                QuadraticTwists.DiffTrace.coeff
+                  (model J b (Real.log ↑u / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) n
+@gauss_wave : ∀ {T : ℝ},
+  T ≠ 0 →
+    ∀ (j b n : ℕ),
+      QuadraticTwists.DiffTrace.gaussianCoeff (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated T j b) n =
+        ↑j.factorial / ↑T ^ (j + b + 1) * (↑T ^ (2 * n) * ↑(QuadraticTwists.DiffTrace.wave T j (2 * n)))
+residue_model : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  2 < QuadraticTwists.Arithmetic.Sieve.K J →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ (j b : ℕ) {u : ℕ},
+        0 < u →
+          ∑ n ∈ Finset.range ((j + b + 1) / 2 + 1),
+              QuadraticTwists.DiffTrace.gaussianCoeff
+                  (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                  n *
+                (iteratedDeriv (j + b + 1 - 2 * n) (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u) 0 /
+                  ↑(j + b + 1 - 2 * n).factorial) =
+            ↑j.factorial * QuadraticTwists.Exceptions.PairEuler.cQ J.D.q.primeFactors *
+                ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+              QuadraticTwists.DiffTrace.coeff
+                (QuadraticTwists.DiffTrace.numeratorD (QuadraticTwists.Arithmetic.Sieve.K J)
+                    (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) J.D.q j b *
+                  QuadraticTwists.DiffTrace.twistExp
+                    (Real.log ↑u / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J))
+                (j + b + 1)
+'QuadraticTwists.Arithmetic.RankResidueModel.arch_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankResidueModel.coeff_dnumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.RankResidueModel.gauss_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankResidueModel.residue_model' depends on axioms: [propext, Classical.choice, Quot.sound]
