@@ -3053,6 +3053,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankMixed.offWeight_le
 #print axioms QuadraticTwists.Arithmetic.RankMixed.off_summable
 #print axioms QuadraticTwists.Arithmetic.RankMixed.mixed_split
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.summand
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.root_power
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.root_summable
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.kernel_quad
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.majorant_summable
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.absolute
+#print axioms QuadraticTwists.Arithmetic.RankOffSeries.per_indices
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

@@ -24519,6 +24519,53 @@ QuadraticTwists.Arithmetic.RankMixed.tau_divisors : ∀ (m : ℕ),
                     QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
                         QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
                       QuadraticTwists.Arithmetic.RankMixed.offWeight J r p.1 p.2
+QuadraticTwists.Arithmetic.RankOffSeries.summand : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ)
+  (D E : QuadraticTwists.Poisson.Primitive),
+  (∀ (n : ℕ), D.χ ↑n = J.D.value n) →
+    (∀ (n : ℕ), E.χ ↑n = J.D.value n) →
+      ∀ (u v c m n : ℕ),
+        ↑(QuadraticTwists.Arithmetic.RankOffSeries.piece J j u m *
+                (QuadraticTwists.Arithmetic.Sieve.alpha J.D n * QuadraticTwists.Arithmetic.RankKernel.V J l ↑n)) *
+            QuadraticTwists.Arithmetic.Petersson.term J (v * m) n c =
+          QuadraticTwists.Arithmetic.OffSeries.outer J *
+            QuadraticTwists.DoublePoisson.original D E v c (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) (m, n)
+QuadraticTwists.Arithmetic.RankOffSeries.root_power : ∀ (m : ℕ), ↑m * √↑m = ↑m ^ (3 / 2)
+QuadraticTwists.Arithmetic.RankOffSeries.root_summable : Summable fun m => 1 / (↑m * √↑m)
+QuadraticTwists.Arithmetic.RankOffSeries.kernel_quad : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ),
+  4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+    ∀ (u : ℕ) {v m n c : ℕ},
+      0 < v →
+        0 < m →
+          0 < n →
+            0 < c →
+              ∀ {M N : ℝ},
+                |QuadraticTwists.Arithmetic.RankKernel.V J j ↑(u * m)| ≤ M / ↑m ^ 2 →
+                  |QuadraticTwists.Arithmetic.RankKernel.V J l ↑n| ≤ N / ↑n ^ 2 →
+                    ‖QuadraticTwists.Arithmetic.RankKernel.F J j l u v c (↑m, ↑n)‖ ≤
+                      M * N * (4 * Real.pi) ^ 2 * ↑v * (1 / ↑c ^ 2 * (1 / (↑m * √↑m) * (1 / (↑n * √↑n))))
+QuadraticTwists.Arithmetic.RankOffSeries.majorant_summable : Summable QuadraticTwists.Arithmetic.RankOffSeries.majorant
+QuadraticTwists.Arithmetic.RankOffSeries.absolute : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ),
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+        2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          ∀ (D E : QuadraticTwists.Poisson.Primitive) {u v : ℕ},
+            0 < u → 0 < v → Summable (QuadraticTwists.Arithmetic.RankOffSeries.originalSum J j l D E u v)
+QuadraticTwists.Arithmetic.RankOffSeries.per_indices : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ),
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+        2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          QuadraticTwists.Arithmetic.Petersson.Inputs →
+            ∀ (D E : QuadraticTwists.Poisson.Primitive),
+              (∀ (n : ℕ), D.χ ↑n = J.D.value n) →
+                (∀ (n : ℕ), E.χ ↑n = J.D.value n) →
+                  ∀ {u v : ℕ},
+                    0 < u →
+                      0 < v →
+                        ∀ (p : ℕ × ℕ),
+                          ∑' (k : ℕ), QuadraticTwists.Arithmetic.RankOffSeries.full J j l D E u v (k, p) =
+                            QuadraticTwists.Arithmetic.RankOffSeries.tracePiece J j l u v p
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass : ∀
   {A : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms} {a : ℝ}, A.On a → A.cdf a = ∑ i, A.w i
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable : ∀

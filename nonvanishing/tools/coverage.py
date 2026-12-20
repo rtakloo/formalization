@@ -1032,3 +1032,13 @@ check(rankpoisson + "original_absolute", [rankpoisson + "norm_original_le",
                                          rankpoisson + "kernel_axis"])
 check(rankpoisson + "boxes_full", [rankpoisson + "boxes",
                                   rankpoisson + "original_absolute"])
+rankoff = "Arithmetic.RankOffSeries."
+check(rankoff + "summand", [])
+check(rankoff + "root_power", [])
+check(rankoff + "root_summable", [rankoff + "root_power"])
+check(rankoff + "kernel_quad", [])
+check(rankoff + "majorant_summable", [rankoff + "root_summable"])
+check(rankoff + "absolute", [rankoff + "kernel_quad",
+                            rankoff + "majorant_summable",
+                            rankpoisson + "weight_two_powers"])
+check(rankoff + "per_indices", [rankoff + "absolute", rankoff + "summand"])

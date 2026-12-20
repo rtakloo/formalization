@@ -3053,6 +3053,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMixed.offWeight_le
 #check @QuadraticTwists.Arithmetic.RankMixed.off_summable
 #check @QuadraticTwists.Arithmetic.RankMixed.mixed_split
+#check @QuadraticTwists.Arithmetic.RankOffSeries.summand
+#check @QuadraticTwists.Arithmetic.RankOffSeries.root_power
+#check @QuadraticTwists.Arithmetic.RankOffSeries.root_summable
+#check @QuadraticTwists.Arithmetic.RankOffSeries.kernel_quad
+#check @QuadraticTwists.Arithmetic.RankOffSeries.majorant_summable
+#check @QuadraticTwists.Arithmetic.RankOffSeries.absolute
+#check @QuadraticTwists.Arithmetic.RankOffSeries.per_indices
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel
