@@ -24056,6 +24056,9 @@ QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line : ∀ (J : QuadraticTwists.
               ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
                 LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
                   (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t))).re
+@QuadraticTwists.DiffTrace.growth_of_bounded : ∀ {a : ℝ} {F : ℂ → ℂ},
+  (∃ B, ∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) → QuadraticTwists.DiffTrace.stripGrowth a F
+QuadraticTwists.DiffTrace.shift_of_poly : QuadraticTwists.DiffTrace.PolyShift → QuadraticTwists.DiffTrace.GaussianShift
 QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul : ∀ (f : ℕ → ℂ) (b n : ℕ),
   LSeries.logMul^[b] f n = ↑(Real.log ↑n) ^ b * f n
 QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg : ∀ (q m : ℕ),

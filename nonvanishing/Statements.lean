@@ -2990,6 +2990,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
+#check @QuadraticTwists.DiffTrace.growth_of_bounded
+#check @QuadraticTwists.DiffTrace.shift_of_poly
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg
 #check @QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_le_one

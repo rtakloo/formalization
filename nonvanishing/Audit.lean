@@ -2990,6 +2990,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
+#print axioms QuadraticTwists.DiffTrace.growth_of_bounded
+#print axioms QuadraticTwists.DiffTrace.shift_of_poly
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_le_one

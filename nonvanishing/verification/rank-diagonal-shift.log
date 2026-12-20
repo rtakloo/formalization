@@ -1,0 +1,3 @@
+PolyShift : Prop
+shift_of_poly : PolyShift → GaussianShift
+'QuadraticTwists.DiffTrace.shift_of_poly' depends on axioms: [propext, Classical.choice, Quot.sound]

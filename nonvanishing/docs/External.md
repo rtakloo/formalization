@@ -50,6 +50,7 @@ The elaborated signatures in verification/statements.txt govern the precise scop
 * Large.MertensAP, used in ResonatorMertens, is the first Mertens theorem in fixed progressions in character form. ResonatorWindow, Table, Tune and Rows construct the finite rows of 20.5 internally.
 * SmallProduct.EulerAtOne in VaryEuler is convergence of the ordered Euler product for each real nonprincipal Dirichlet character. The uniform estimate truncated_uniform follows by applying SW beyond the cutoff. No uniform convergence is assumed.
 * DiffTrace.GaussianShift is a contour identity for even Gaussian kernels on bounded strips. Its use in DiffTraceShift supplies the line moves. This step alone gives no arithmetic trace estimate.
+* DiffTrace.PolyShift is the same contour identity with the bound on the strip relaxed from a constant to a polynomial in the modulus, which is what the zeta factor of the §21.1 diagonal needs. It is the ordinary residue theorem for exp(z^2) P(z^2) F(z)/z^(j+1) with deg P at most j/2, oriented upwards, the right side being the Taylor coefficient of F at order j. DiffTrace.shift_of_poly derives GaussianShift from it, so the two are never assumed side by side, and the bounded form is no longer an independent assumption wherever PolyShift is available. Like GaussianShift it moves a line and gives no arithmetic estimate by itself; the residue it produces and the bound on the left line are proved in Lean.
 
 ### Source checks on the new endpoints
 

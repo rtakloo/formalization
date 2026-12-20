@@ -2989,6 +2989,8 @@ QuadraticTwists/RankDiagonalLine.lean	104	QuadraticTwists.Arithmetic.RankDiagona
 QuadraticTwists/RankDiagonalLine.lean	133	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable
 QuadraticTwists/RankDiagonalLine.lean	151	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integral
 QuadraticTwists/RankDiagonalLine.lean	168	QuadraticTwists.Arithmetic.RankDiagonalLine.sum_line
+QuadraticTwists/RankDiagonalShift.lean	35	QuadraticTwists.DiffTrace.growth_of_bounded
+QuadraticTwists/RankDiagonalShift.lean	44	QuadraticTwists.DiffTrace.shift_of_poly
 QuadraticTwists/RankDiagonalSum.lean	23	QuadraticTwists.Arithmetic.RankDiagonalSum.iterate_logMul
 QuadraticTwists/RankDiagonalSum.lean	35	QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_nonneg
 QuadraticTwists/RankDiagonalSum.lean	38	QuadraticTwists.Arithmetic.RankDiagonalSum.unitReal_le_one

@@ -1078,3 +1078,6 @@ check(rankline + "sum_line", [rankline + "dpacket_sum",
                               rankline + "dmajor_summable",
                               rankline + "dpacket_integrable",
                               rankline + "dpacket_integral"])
+rankshift = "DiffTrace."
+check(rankshift + "growth_of_bounded", [])
+check(rankshift + "shift_of_poly", [rankshift + "growth_of_bounded"])
