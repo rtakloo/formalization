@@ -92,6 +92,73 @@ the diagonal of that series.
   discharged, leaving the convergence of the off-diagonal series as the
   only one.
 
+### The diagonal: the contour move and the shifted line
+
+The inner series of the finite model is evaluated by the manuscript on
+the line of real part two and then moved to a fixed left line, the main
+term being the residue at the origin.  That move is now in place.
+
+* [RankDiagonalKernel](../../QuadraticTwists/RankDiagonalKernel.lean):
+  `even_shifted` rewrites the differentiated kernel divided by `(Tz)^(b+1)`
+  as the even kernel of the truncated numerator at order `j+b+1`, and
+  `line_eq` identifies the summand of the diagonal on the line of real
+  part two with a Gaussian line integral whose numerator `dnumerator`
+  carries the archimedean factor, the divisor `u^(-z)` and the Laurent
+  tower of the stripped zeta function at `Tz`.
+* [RankStripGrowth](../../QuadraticTwists/RankStripGrowth.lean):
+  polynomial growth on a strip is closed under sums and products and,
+  by the Cauchy estimate on unit circles, passes to the derivative on a
+  strip one unit narrower; `lift_growth` carries it to the whole Laurent
+  tower, losing a unit of width per differentiation.
+* [RankDiagonalGrowth](../../QuadraticTwists/RankDiagonalGrowth.lean) and
+  [RankNumeratorStrip](../../QuadraticTwists/RankNumeratorStrip.lean):
+  the archimedean factor and the divisor are bounded on every strip
+  inside the half plane where the Gamma factor is regular, the stripped
+  zeta function grows polynomially there by `normalized` and the premise
+  `ZetaGrowth`, and `diagonal_shift` is the contour move itself: for
+  `a < 0` inside that half plane the integral on the line of real part
+  two is the integral on the line of real part `a` plus the Taylor sum
+  of the numerator against the coefficients of the truncated numerator.
+* [RankLiftBound](../../QuadraticTwists/RankLiftBound.lean) repeats the
+  three steps of the tower with the constant and the degree carried
+  along: `deriv_bound` is the Cauchy estimate with its constant,
+  `bound_id_mul` and `bound_deg` the two bookkeeping steps, and
+  `lift_bound` the tower, costing the explicit factor `ladder d b`.  The
+  estimate on the shifted line has to be uniform over the family, so the
+  existential form of `growthOn` is not enough there.
+* [RankScaledTower](../../QuadraticTwists/RankScaledTower.lean) changes
+  to the variable of the manuscript.  The tower is linear
+  (`lift_const_mul`) and commutes with a scaling of its argument
+  (`lift_scale`), so the tower of `Z_q` at `Tz` is the tower in `z` of
+  `tower q T z = c_Q·Z_q(Tz)`, which away from the origin is
+  `z·ζ(1+z)·∏_{p∣q}(1-p^(-1-z))` by `normalized` -- with no `T` left at
+  all.  `tower_bound` is therefore uniform in the tilt, and the
+  conductor enters only through the power that the coarse bound of §5 on
+  the removed Euler factors already isolated; `lift_tower_bound` is the
+  same statement for the whole tower on a strip to the left of the
+  origin, where the pole of the zeta function is not met.
+* [RankDiagonalLeft](../../QuadraticTwists/RankDiagonalLeft.lean) is the
+  estimate on the shifted line, the analogue of `DiagonalMellin.negative`
+  of §5.  `factor_divisor` puts the divisor back inside the archimedean
+  factor and `numerator_tower` writes the numerator as that factor
+  against `T` times the tower in the variable of the manuscript.  On the
+  line of real part `-m` the modifier is bounded by `DiffTrace.cap j`
+  (`kernel_cap`: the extra `(Tz)^(b+1)` is at least one there), the
+  Gaussian absorbs the polynomial growth of the tower through
+  `product_bound` and `polynomial_bound`, and `negative_envelope` turns
+  the archimedean factor into `(u/(Kq))^m`.  The power `q^(m+b)` of the
+  tower cancels against it, so `diagonal_left` reads
+
+      ‖gaussianLine (j+b+1) (truncated T j b) (-m) (dnumerator J b u)‖
+        ≤ C·T·q^b·(u/K)^m
+
+  with `C` depending only on `j`, `b`, `m` and the premise, for every
+  instance with `b < m` and `4m ≤ K`.  This is the manuscript's claim
+  that on `Re s = -C` the cost of differentiating the finite factor is
+  "absorbed by `(u/K)^C` and the Gaussian": the fixed powers of the
+  conductor and of `T = log(Kq)` that are left over are absorbed by one
+  more unit of the shift on the range `q^2 R ≤ K^(1-η)` of `Fits`.
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

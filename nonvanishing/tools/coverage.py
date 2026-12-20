@@ -1123,3 +1123,28 @@ check(rankns + "diagonal_shift", [rankns + "dnumerator_growth",
                                   rankns + "dnumerator_diff",
                                   "Arithmetic.RankDiagonalKernel.line_eq",
                                   rankstrip + "stripGrowth_of"])
+rlb = "Arithmetic.RankLiftBound."
+check(rlb + "bound_deg", [rankstrip + "pow_le_aux"])
+check(rlb + "bound_id_mul", [rankstrip + "pow_le_aux"])
+check(rlb + "deriv_bound", [])
+check(rlb + "lift_bound", [rlb + "deriv_bound", rlb + "bound_id_mul",
+                           rlb + "bound_deg", "DiffTrace.lift_analytic"])
+rsc = "Arithmetic.RankScaledTower."
+check(rsc + "lift_const_mul", [])
+check(rsc + "lift_scale", ["DiffTrace.lift_analytic"])
+check(rsc + "tower_eq", [rankdg + "cQ_ne", "DiffTrace.normalized"])
+check(rsc + "tower_bound", [rsc + "tower_eq", rankdg + "shift_pow",
+                            "Arithmetic.RankZetaGrowth.euler_bound"])
+check(rsc + "lift_tower_bound", [rsc + "tower_bound", rlb + "lift_bound"])
+rdleft = "Arithmetic.RankDiagonalLeft."
+check(rdleft + "factor_divisor", [])
+check(rdleft + "numerator_tower", [rdleft + "factor_divisor", rsc + "lift_scale",
+                                   rsc + "lift_const_mul"])
+check(rdleft + "kernel_cap", [rankdk + "even_shifted", "DiffTrace.modifier_bound"])
+check(rdleft + "left_integrand", [rdleft + "kernel_cap", rdleft + "numerator_tower",
+                                  "Arithmetic.MellinBounds.product_bound",
+                                  "Arithmetic.MellinBounds.polynomial_bound"])
+check(rdleft + "left_line", [rdleft + "left_integrand",
+                             "Arithmetic.DiagonalMellin.fee_integrable"])
+check(rdleft + "diagonal_left", [rdleft + "left_line", rsc + "lift_tower_bound",
+                                 "Arithmetic.MellinBounds.negative_envelope"])

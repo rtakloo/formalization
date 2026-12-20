@@ -1,0 +1,82 @@
+@lift_bound : ∀ {C : ℝ} {d : ℕ} {G : ℂ → ℂ},
+  Differentiable ℂ G →
+    0 ≤ C →
+      ∀ (b : ℕ) (s t : ℝ),
+        boundOn (s - ↑b) (t + ↑b) C d G → boundOn s t (C * ladder d b) (d + b) (QuadraticTwists.DiffTrace.lift G b)
+@deriv_bound : ∀ {s t C : ℝ} {d : ℕ} {f : ℂ → ℂ},
+  Differentiable ℂ f → 0 ≤ C → boundOn (s - 1) (t + 1) C d f → boundOn s t (C * (1 + 2 ^ d)) d (deriv f)
+@lift_scale : ∀ {G : ℂ → ℂ},
+  Differentiable ℂ G →
+    ∀ (c : ℂ) (b : ℕ) (z : ℂ),
+      QuadraticTwists.DiffTrace.lift (fun w => G (c * w)) b z = QuadraticTwists.DiffTrace.lift G b (c * z)
+lift_const_mul : ∀ (c : ℂ) (G : ℂ → ℂ) (b : ℕ) (z : ℂ),
+  QuadraticTwists.DiffTrace.lift (fun w => c * G w) b z = c * QuadraticTwists.DiffTrace.lift G b z
+@tower_eq : ∀ {T : ℝ},
+  T ≠ 0 → ∀ (q : ℕ) {z : ℂ}, z ≠ 0 → tower q T z = z * QuadraticTwists.DiffTrace.incomplete q (1 + z)
+lift_tower_bound : QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+  ∀ (b : ℕ) {s t : ℝ} {M : ℕ},
+    0 < M →
+      s - ↑b < 0 →
+        t + ↑b < 0 →
+          -↑M ≤ s - ↑b →
+            ∃ C D,
+              0 ≤ C ∧
+                ∀ (q : ℕ),
+                  0 < q → ∀ (T : ℝ), T ≠ 0 → boundOn s t (C * ↑q ^ M) D (QuadraticTwists.DiffTrace.lift (tower q T) b)
+numerator_tower : ∀ (J : QuadraticTwists.Arithmetic.Instance) (b : ℕ) {u : ℕ},
+  0 < u →
+    ∀ (z : ℂ),
+      QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u z =
+        QuadraticTwists.Arithmetic.MellinBounds.factor J u z *
+          (↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) *
+            QuadraticTwists.DiffTrace.lift (tower J.D.q (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) b z)
+kernel_cap : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j b : ℕ) {m : ℕ},
+      0 < m →
+        ∀ (t : ℝ),
+          ‖QuadraticTwists.DiffTrace.evenKernel (j + b + 1)
+                (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                  (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                (QuadraticTwists.Arithmetic.MellinBounds.line (-↑m) t)‖ ≤
+            QuadraticTwists.DiffTrace.cap j
+left_line : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ {u m : ℕ},
+      0 < u →
+        0 < m →
+          4 * ↑m ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            ∀ (j b : ℕ) {C : ℝ},
+              0 ≤ C →
+                ∀ {D : ℕ},
+                  boundOn (-↑m) (-↑m) C D
+                      (QuadraticTwists.DiffTrace.lift
+                        (tower J.D.q (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) b) →
+                    ‖QuadraticTwists.DiffTrace.gaussianLine (j + b + 1)
+                          (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                          (-↑m) (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u)‖ ≤
+                      QuadraticTwists.DiffTrace.cap j * C * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J *
+                          (QuadraticTwists.Arithmetic.MellinBounds.cost (-↑m) *
+                            QuadraticTwists.Arithmetic.MellinBounds.envelope J u (-↑m)) *
+                        ∫ (t : ℝ), QuadraticTwists.Arithmetic.DiagonalMellin.fee m D t
+diagonal_left : QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+  ∀ (j b m : ℕ),
+    0 < m →
+      b < m →
+        ∃ C,
+          0 ≤ C ∧
+            ∀ (J : QuadraticTwists.Arithmetic.Instance) (u : ℕ),
+              0 < u →
+                1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                  4 * ↑m ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                    ‖QuadraticTwists.DiffTrace.gaussianLine (j + b + 1)
+                          (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+                          (-↑m) (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u)‖ ≤
+                      C * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J * ↑J.D.q ^ b *
+                        (↑u / QuadraticTwists.Arithmetic.Sieve.K J) ^ m
+'QuadraticTwists.Arithmetic.RankLiftBound.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankScaledTower.lift_tower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalLeft.left_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalLeft.diagonal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
