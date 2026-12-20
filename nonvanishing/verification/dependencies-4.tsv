@@ -1,4 +1,5 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_sum			Arithmetic.Joint.LogTilt.RankProfile.pick
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_split	Arithmetic.Joint.LogTilt.RankProfile.pick_sum	Arithmetic.Joint.LogTilt.RankProfile.pick_sum	Arithmetic.Joint.LogTilt.RankProfile.pick Squarefree.Divisor
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_prod			Arithmetic.Joint.LogTilt.RankProfile.pick Squarefree.Divisor
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate			Squarefree.Divisor

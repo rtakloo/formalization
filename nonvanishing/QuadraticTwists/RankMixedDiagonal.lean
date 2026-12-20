@@ -225,4 +225,72 @@ theorem triple_split (H : SecondStart.Hecke) (J : Instance) (r m n : ℕ)
       ring
   · simp [hb]
 
+/-- The off-diagonal weight of a pair of indices. -/
+def offWeight (J : Instance) (r m n : ℕ) : ℝ :=
+  ∑ b ∈ m.divisors, if b ∣ n then off J r (m/b*(n/b)) else 0
+
+theorem coeffV_zero (J : Instance) (V : ℕ → ℝ) : coeffV J V 0 = 0 := by
+  simp [coeffV, alpha]
+
+/-- `triple_split` in the two weights. -/
+theorem triple_split_weights (H : SecondStart.Hecke) (J : Instance) (r m n : ℕ)
+    (hm : 0 < m) (hn : 0 < n) :
+    tripleTrace J r m n = diagWeight r m n + offWeight J r m n :=
+  triple_split H J r m n hm hn
+
+/-- **The diagonal factors.**  The twist character of the two divisors
+multiplies to the one at the trace index, so the diagonal of the double
+series carries the factor `4·α(r)` of the manuscript's display. -/
+theorem diagonal_factor {J : Instance} {V W : ℕ → ℝ} {r : ℕ}
+    (hr : 0 < r) :
+    (∑ q ∈ r.divisorsAntidiagonal, ∑' b : ℕ, coeffV J V (b*q.1) * coeffV J W (b*q.2))
+      = 4 * alpha J.D r * ∑ q ∈ r.divisorsAntidiagonal,
+          ∑' b : ℕ, alpha J.D b ^ 2 * (V (b*q.1) * W (b*q.2)) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun q hq => ?_
+  have hprod := (Nat.mem_divisorsAntidiagonal.mp hq).1
+  have hval : ∀ b : ℕ, coeffV J V (b*q.1) * coeffV J W (b*q.2)
+      = 4 * alpha J.D r * (alpha J.D b ^ 2 * (V (b*q.1) * W (b*q.2))) := by
+    intro b
+    rw [coeffV, coeffV, SecondStart.alpha_mul, SecondStart.alpha_mul, ← hprod,
+      SecondStart.alpha_mul]
+    ring
+  rw [tsum_congr hval, tsum_mul_left]
+
+variable {J : Instance} {j l : ℕ} {V W : ℕ → ℝ} {η A M C : ℝ}
+
+/-- **The mixed trace splits.**  Given the two approximate functional
+equations, the mixed trace is the finite model of the manuscript's
+display -- the divisor pairs of the trace index against one free variable,
+with the factor `4·α(r)` -- plus the off-diagonal series. -/
+theorem pair_decomposition (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
+    (H₂ : Data J l W η A M C) {r : ℕ} (hr : 0 < r)
+    (hdiag : ∀ q ∈ r.divisorsAntidiagonal,
+      Summable (fun b : ℕ => coeffV J V (b*q.1) * coeffV J W (b*q.2)))
+    (hoff : Summable (fun p : ℕ × ℕ =>
+      coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2)) :
+    tracePair J (value J j) (value J l) r
+      = 4 * alpha J.D r * (∑ q ∈ r.divisorsAntidiagonal,
+          ∑' b : ℕ, alpha J.D b ^ 2 * (V (b*q.1) * W (b*q.2)))
+        + ∑' p : ℕ × ℕ, coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2 := by
+  classical
+  have hsplit : ∀ p : ℕ × ℕ,
+      coeffV J V p.1 * coeffV J W p.2 * diagWeight r p.1 p.2
+        + coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2
+        = coeffV J V p.1 * coeffV J W p.2 * tripleTrace J r p.1 p.2 := by
+    intro p
+    rcases Nat.eq_zero_or_pos p.1 with h1 | h1
+    · rw [h1, coeffV_zero]
+      ring
+    · rcases Nat.eq_zero_or_pos p.2 with h2 | h2
+      · rw [h2, coeffV_zero]
+        ring
+      · rw [triple_split_weights H J r p.1 p.2 h1 h2]
+        ring
+  have hdiagsum := diagonal_series (F := coeffV J V) (G := coeffV J W)
+    (coeffV_zero J V) hr hdiag
+  have hsum := hdiagsum.add hoff.hasSum
+  rw [funext hsplit] at hsum
+  rw [(pair_series H₁ H₂ r).unique hsum, diagonal_factor hr]
+
 end QuadraticTwists.Arithmetic.RankMixed

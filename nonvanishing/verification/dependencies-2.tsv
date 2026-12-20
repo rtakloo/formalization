@@ -1,5 +1,4 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
-QuadraticTwists.DoublePoisson.Window.index_mem	DoublePoisson.Dyadic.scale_pos	DoublePoisson.Dyadic.scale_pos	Arithmetic.Petersson.B DoublePoisson.Dyadic.scale DoublePoisson.Window.indices DoublePoisson.Window.width DoublePoisson.Window.κ
 QuadraticTwists.DoublePoisson.Window.Data.q_le			DoublePoisson.Window.Data
 QuadraticTwists.DoublePoisson.Window.Data.v_le			DoublePoisson.Window.Data
 QuadraticTwists.DoublePoisson.Window.Data.upper	DoublePoisson.Window.Data.q_le	DoublePoisson.Window.Data.q_le	DoublePoisson.Window.Data
@@ -1217,3 +1216,5 @@ QuadraticTwists.Gaussian.normal_univ			Gaussian.bell Gaussian.normalMass
 QuadraticTwists.Gaussian.normal_empty			Gaussian.bell Gaussian.normalMass
 QuadraticTwists.Gaussian.normal_open			Gaussian.bell Gaussian.normalMass Gaussian.Φ
 QuadraticTwists.Gaussian.bounded_interval	Gaussian.normal_open	Gaussian.normal_open	Gaussian.bell Gaussian.normalMass Gaussian.Φ
+QuadraticTwists.Gaussian.normal_truncate	Gaussian.bell_integrable	Gaussian.bell_integrable	Gaussian.bell Gaussian.normalMass Gaussian.truncateSet
+QuadraticTwists.Arithmetic.Sieve.absorb_moving_log			

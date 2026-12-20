@@ -1,0 +1,34 @@
+@diagonal_factor : ∀ {J : QuadraticTwists.Arithmetic.Instance} {V W : ℕ → ℝ} {r : ℕ},
+  0 < r →
+    ∑ q ∈ r.divisorsAntidiagonal,
+        ∑' (b : ℕ),
+          QuadraticTwists.Arithmetic.TraceError.coeffV J V (b * q.1) *
+            QuadraticTwists.Arithmetic.TraceError.coeffV J W (b * q.2) =
+      4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
+        ∑ q ∈ r.divisorsAntidiagonal,
+          ∑' (b : ℕ), QuadraticTwists.Arithmetic.Sieve.alpha J.D b ^ 2 * (V (b * q.1) * W (b * q.2))
+@pair_decomposition : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ} {V W : ℕ → ℝ} {η A M C : ℝ},
+  QuadraticTwists.Arithmetic.SecondStart.Hecke →
+    QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+      QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+        ∀ {r : ℕ},
+          0 < r →
+            (∀ q ∈ r.divisorsAntidiagonal,
+                Summable fun b =>
+                  QuadraticTwists.Arithmetic.TraceError.coeffV J V (b * q.1) *
+                    QuadraticTwists.Arithmetic.TraceError.coeffV J W (b * q.2)) →
+              (Summable fun p =>
+                  QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                      QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+                    offWeight J r p.1 p.2) →
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tracePair J
+                    (QuadraticTwists.Arithmetic.RankFirst.value J j) (QuadraticTwists.Arithmetic.RankFirst.value J l)
+                    r =
+                  4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D r *
+                      ∑ q ∈ r.divisorsAntidiagonal,
+                        ∑' (b : ℕ), QuadraticTwists.Arithmetic.Sieve.alpha J.D b ^ 2 * (V (b * q.1) * W (b * q.2)) +
+                    ∑' (p : ℕ × ℕ),
+                      QuadraticTwists.Arithmetic.TraceError.coeffV J V p.1 *
+                          QuadraticTwists.Arithmetic.TraceError.coeffV J W p.2 *
+                        offWeight J r p.1 p.2
+'QuadraticTwists.Arithmetic.RankMixed.pair_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

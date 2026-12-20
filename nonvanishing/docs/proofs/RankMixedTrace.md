@@ -55,17 +55,33 @@ the diagonal of that series.
   coefficient vanishes.
 * `triple_split`: each reduced atom is its diagonal indicator plus the
   first-moment off-diagonal term `off J r ·`.
+* `diagonal_factor`: on a divisor pair the twist characters multiply to
+  the one at the trace index, `α(u)·α(v) = α(r)`, so the diagonal carries
+  the factor `4·α(r)` of the manuscript's display, that is
+  `4 c_q χ_D(r)/√r` in its normalization.
+* `pair_decomposition`: given the two approximate functional equations,
+  the Hecke input, and the summability of the two parts, the mixed trace
+  is
+
+      4·α(r)·Σ_{uv=r} Σ_b α(b)²·V(bu)·W(bv)  +  (the off-diagonal series).
+
+  The first summand is the finite model; the manuscript evaluates its
+  inner series as `D_{R,S}(log u/T, log v/T)` and bounds the second in
+  aggregate.
 
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
 repository:
 
-1. Evaluate the diagonal against the residue polynomials: the inner
-   series `Σ_b F(bu)·G(bv)` of `diagonal_series`, with the two
-   differentiated weights, is the manuscript's `Σ_{(m,q)=1} V_R(um)
-   B_S(vm)/m`, whose value is the finite model `Σ_{uv=r} D_{R,S}`.  That
-   is the `DiffTrace.actual` form `mixedDiagonal` uses.
+1. Evaluate the inner series `Σ_b α(b)²·V(bu)·W(bv)` of
+   `pair_decomposition` with the two differentiated weights.  It is the
+   manuscript's `Σ_{(m,q)=1} V_R(um) B_S(vm)/m`, whose value is
+   `D_{R,S}(log u/T, log v/T)`; summed over the divisor pairs this is the
+   `DiffTrace.actual` form that `mixedDiagonal` uses.  The two
+   summability hypotheses of `pair_decomposition` follow from the weight
+   bounds of `RankFirst.Data` with the divisor bound, and are to be
+   discharged with that evaluation.
 2. Bound the off-diagonal in aggregate.  Unlike the first moment, no
    arbitrary power saving is available: the double series has length
    about `(Kq)^2`, so the double Poisson summation of §§6–7 is needed,

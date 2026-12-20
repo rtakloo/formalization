@@ -961,3 +961,8 @@ check(rankmixed + "diagonal_series", [rankmixed + "diagonal_indicator",
                                      rankmixed + "pair_inj_all",
                                      rankmixed + "diagonal_mem"])
 check(rankmixed + "triple_split", [rankmixed + "triple_hecke"])
+check(rankmixed + "diagonal_factor", [])
+check(rankmixed + "pair_decomposition", [rankmixed + "pair_series",
+                                        rankmixed + "diagonal_series",
+                                        rankmixed + "diagonal_factor",
+                                        rankmixed + "triple_split"])
