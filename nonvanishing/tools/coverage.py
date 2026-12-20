@@ -1170,3 +1170,19 @@ check(rdi + "value_pairing", [rdi + "wcoeff_cast", rdv + "value_cast", "DiffTrac
                               rdv + "cQ_eq_cq"])
 check(rdi + "inner_value", [rdi + "inner_split", rdi + "value_pairing",
                             rdv + "diagonal_value"])
+rez = "Arithmetic.RankEulerZero."
+check(rez + "iter_diff", ["DiffTrace.iter_vertical", "DiffTrace.vertical_diff"])
+check(rez + "complement", ["DiffTrace.move_line"])
+check(rez + "jet_diff", [rez + "iter_diff", rez + "complement"])
+check(rez + "LR", ["DiffTrace.V_high", "DiffTrace.V_low"])
+check(rez + "jet_bound", [rez + "LR"])
+check(rez + "edge", [rez + "jet_bound", rez + "major_zero", rez + "major_top"])
+check(rez + "derivative", [rez + "jet_diff", rez + "ladder_zero"])
+check(rez + "bounds", [rez + "jet_bound", "Arithmetic.EulerZero.l1_generic", rez + "derivative"])
+check(rez + "coprime_error", [rez + "bounds", rez + "vanishes",
+                              "Arithmetic.EulerZero.residue_sum",
+                              "Arithmetic.EulerZero.vanish_integrable"])
+rdw = "Arithmetic.RankDiagonalWeight."
+check(rdw + "inner_sub", [])
+check(rdw + "inner_weight", [rdi + "inner_value", rez + "coprime_error", rdw + "inner_sub",
+                             rez + "summable"])

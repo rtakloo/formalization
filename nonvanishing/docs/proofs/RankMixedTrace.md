@@ -213,6 +213,54 @@ term being the residue at the origin.  That move is now in place.
   factor.  What remains on the diagonal is the passage from `B_k` back
   to the weight `V_k`, which is the zero frequency of the dual sum
   rather than an approximation.
+* [RankEulerZero](../../QuadraticTwists/RankEulerZero.lean)
+  replaces the residue polynomial of the second statistic by the second
+  weight.  The difference is not an approximation: it is the zero
+  frequency of the dual sum, whose integrand is
+  `G J j k u v x = V_j(ux)(B_k(vx) − V_k(vx))/x`
+  (`RankKernel.G`).  The module is the §21.1 analogue of
+  [EulerZero](EulerZero.md), with the two contour shifts of the
+  differentiated weight in place of those of the smooth weight:
+
+  - `iter_diff` makes every iterated logarithmic derivative of a
+    differentiated weight differentiable, since each is the real part of
+    a vertical integral in the logarithm (`DiffTrace.iter_vertical`),
+    and `complement` identifies `V_k − B_k` with the weight on the line
+    of real part −1 (`DiffTrace.move_line`), so the second factor has
+    differentiable iterates too.
+  - `LR` bounds the two factors: `|E^i V_j(ux)| ≤ C·min(S_u/x,(S_u/x)²)`
+    from `V_high` at `m = 1, 2`, and
+    `|E^i (B_k−V_k)(vx)| ≤ C·min((x/S_v)^d, x/S_v)` from `V_low` at
+    `m = d, 1`, where `S_u = Kq/u` is the scale of §5.  Unlike the first
+    moment the second factor is not bounded at infinity, because the
+    residue polynomial grows; the linear bound in the scaled variable
+    replaces the bound by one, and the price is the single factor
+    `S_u/S_v = v/u` in the conclusion.
+  - `jet_bound`, `major_zero` and `major_top` carry those bounds through
+    the jets of the product, and `edge` gives the boundary vanishing
+    that Euler–Maclaurin needs.  `bounds` is the L¹ estimate
+    `∫|G^(j)| ≤ C(v/u)(v/(Kq))^j` with `d = j+2`.
+  - `coprime_error` then sums over the residues prime to the conductor,
+    with the premise `EulerZero.EulerMaclaurin` and the generic
+    `residue_sum` of §5:
+
+        |Σ_{(m,q)=1} G(m) − c_q ∫_0^∞ G(x)dx| ≤ C·(v/u)·(v/K)^j
+
+    for every j ≥ 2 and K ≥ 4(j+2), uniformly in the instance and in the
+    two positive reals u and v.  The loss `v/u` is at most `K`, so any
+    power of `v/K` survives it.
+* [RankDiagonalWeight](../../QuadraticTwists/RankDiagonalWeight.lean)
+  combines the two.  The summand of the inner series with both weights
+  differs from the summand with the residue polynomial by exactly the
+  zero frequency (`inner_sub`), so `inner_weight` is
+
+      |Σ_{(i,q)=1} V_j(ui)V_k(vi)/i
+         − (c_q·T·D_{j,k}(log u/T, log v/T) − c_q ∫_0^∞ G)|
+        ≤ C·(Σ_{b≤k}|w_b|q^b)·T·(u/K)^N + C·(v/u)·(v/K)^N
+
+  for every N ≥ 2 with k < N and K ≥ 4(N+2).  The integral of the zero
+  frequency is carried explicitly: it is the term that the zero
+  frequency of the dual sum of §21.1 cancels, and it is not an error.
 
 ## What remains
 

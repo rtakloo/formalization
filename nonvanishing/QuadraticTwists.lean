@@ -384,8 +384,10 @@ import QuadraticTwists.RankDiagonalLine
 import QuadraticTwists.RankDiagonalShift
 import QuadraticTwists.RankDiagonalSum
 import QuadraticTwists.RankDiagonalValue
+import QuadraticTwists.RankDiagonalWeight
 import QuadraticTwists.RankDiagonalZeta
 import QuadraticTwists.RankDyadic
+import QuadraticTwists.RankEulerZero
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound
 import QuadraticTwists.RankFirstShift
