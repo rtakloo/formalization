@@ -24010,6 +24010,25 @@ QuadraticTwists.DoublePoisson.Rank.square_integral_of : ∀ (J : QuadraticTwists
                               (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p -
                           QuadraticTwists.Poisson.P c i i (↑v) 0 0 *
                             ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted : ∀ (T : ℝ),
+  T ≠ 0 →
+    ∀ (j b : ℕ) {s : ℂ},
+      s ≠ 0 →
+        QuadraticTwists.DiffTrace.evenKernel (j + b + 1) (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated T j b)
+            s =
+          QuadraticTwists.DiffTrace.modifier T j s / (↑T * s) ^ (b + 1)
+QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  0 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j b u : ℕ),
+      ∫ (t : ℝ),
+          QuadraticTwists.Arithmetic.RankDiagonalLine.kernelAt J j u t *
+            ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
+              LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
+                (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t)) =
+        QuadraticTwists.DiffTrace.gaussianLine (j + b + 1)
+          (QuadraticTwists.Arithmetic.RankDiagonalKernel.truncated
+            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b)
+          2 (QuadraticTwists.Arithmetic.RankDiagonalKernel.dnumerator J b u)
 QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_eq : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j b u : ℕ),
   0 < u →
     ∀ {m : ℕ},

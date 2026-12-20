@@ -1,0 +1,18 @@
+even_shifted : ∀ (T : ℝ),
+  T ≠ 0 →
+    ∀ (j b : ℕ) {s : ℂ},
+      s ≠ 0 →
+        QuadraticTwists.DiffTrace.evenKernel (j + b + 1) (truncated T j b) s =
+          QuadraticTwists.DiffTrace.modifier T j s / (↑T * s) ^ (b + 1)
+line_eq : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  0 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j b u : ℕ),
+      ∫ (t : ℝ),
+          QuadraticTwists.Arithmetic.RankDiagonalLine.kernelAt J j u t *
+            ((1 / ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) ^ b *
+              LSeries (LSeries.logMul^[b] (QuadraticTwists.Arithmetic.DiagonalMellin.unitCoeff J.D.q))
+                (1 + QuadraticTwists.Arithmetic.MellinBounds.line 2 t)) =
+        QuadraticTwists.DiffTrace.gaussianLine (j + b + 1)
+          (truncated (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j b) 2 (dnumerator J b u)
+'QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

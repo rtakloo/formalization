@@ -2982,6 +2982,8 @@ QuadraticTwists/RankApplyPoisson.lean	216	QuadraticTwists.DoublePoisson.Rank.box
 QuadraticTwists/RankApplyPoisson.lean	225	QuadraticTwists.DoublePoisson.Rank.square_integral
 QuadraticTwists/RankApplyPoisson.lean	229	QuadraticTwists.DoublePoisson.Rank.square_integral_of
 QuadraticTwists/RankApplyPoisson.lean	238	QuadraticTwists.DoublePoisson.Rank.square_boxes
+QuadraticTwists/RankDiagonalKernel.lean	27	QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted
+QuadraticTwists/RankDiagonalKernel.lean	62	QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq
 QuadraticTwists/RankDiagonalLine.lean	31	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_eq
 QuadraticTwists/RankDiagonalLine.lean	72	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_sum
 QuadraticTwists/RankDiagonalLine.lean	98	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_norm

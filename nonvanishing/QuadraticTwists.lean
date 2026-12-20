@@ -376,6 +376,7 @@ import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
 import QuadraticTwists.RankApplyPoisson
+import QuadraticTwists.RankDiagonalKernel
 import QuadraticTwists.RankDiagonalLine
 import QuadraticTwists.RankDiagonalShift
 import QuadraticTwists.RankDiagonalSum

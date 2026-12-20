@@ -2983,6 +2983,8 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral_of
 #check @QuadraticTwists.DoublePoisson.Rank.square_boxes
+#check @QuadraticTwists.Arithmetic.RankDiagonalKernel.even_shifted
+#check @QuadraticTwists.Arithmetic.RankDiagonalKernel.line_eq
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_eq
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_sum
 #check @QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_norm

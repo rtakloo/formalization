@@ -1086,3 +1086,7 @@ check(rankgrowth + "factor_eq", [])
 check(rankgrowth + "euler_bound", [rankgrowth + "factor_eq",
                                    "Arithmetic.DiagonalMellin.prime_bound"])
 check(rankgrowth + "incomplete_growth", [rankgrowth + "euler_bound"])
+rankdk = "Arithmetic.RankDiagonalKernel."
+check(rankdk + "even_shifted", ["DiffTrace.even_eq"])
+check(rankdk + "line_eq", [rankdk + "even_shifted",
+                           rankzeta + "lifted_series"])
