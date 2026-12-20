@@ -773,6 +773,24 @@ twofold tail integral at `(1,1)`, and zero otherwise -- the very entries
 of `rankB`.  What is left for (21.5) is the assembly of `mixed_exact` and
 the comparison of the surviving nine cases with `pair_power_eval`.
 
+### The limit value is the test coefficient
+
+`rank_pair_pointwise` compares the two integrands at every point of the
+window: the residue pairing of `rankB` with a monomial is the alternating
+binomial sum of the blocks of (21.4).  Both sides vanish beyond the
+second order -- the pairing by `pair_power_eval`, the sum because one of
+the two factors of every block then has an order of at least two -- and
+on the nine surviving orders the entries match term by term.
+`integral_double_sum` takes the finite sums outside the window integral,
+so `config_value` reads
+
+    coeffTest a g f M N = (-1)^(M+N) * ∑_{s≤M} ∑_{t≤N} C(M,s) C(N,t)
+      ∫₀^a tupleInt a s (tupleInt a t g) · tupleInt a (M-s) (tupleInt a (N-t) f),
+
+which is exactly the limit of `config_limit` against the sign of
+`mixed_exact`.  What is left for (21.5) is the assembly: the inner sum of
+`mixed_exact` against the three error terms.
+
 **What remains for (21.5).** Four steps.  The corrections `corrPairSet`
 vanish in the limit, as in the single case.  The pairs of tuples that
 repeat a place, or that put both indices on one place, are negligible,

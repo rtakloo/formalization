@@ -3402,6 +3402,133 @@ theorem tupleInt_pair_value {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ} (hg : Rank.
       rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
       exact tupleInt_two_le ha (by omega) (hSn n) (hVn n) hx
 
+/-- **The integrand of (21.5) against the integrand of the test
+coefficient.**  At every point of the window the residue pairing of
+`rankB` with a monomial is the alternating binomial sum of the blocks of
+(21.4): both vanish beyond the second order, and on the nine surviving
+orders the entries match. -/
+theorem rank_pair_pointwise {a : ℝ} (ha : 0 < a) {g f : ℝ → ℝ}
+    (hg : Rank.Test a g) (hf : Rank.Test a f) (Mn Nn : ℕ) {x : ℝ} (hx : 0 ≤ x) :
+    (DiffTrace.rankB a g f x).pair (DiffTrace.power Mn Nn)
+      = (-1:ℝ)^(Mn+Nn) * ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+          (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+            (tupleInt a s (tupleInt a t g) x *
+              tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x) := by
+  classical
+  obtain ⟨hsmg, cg, hcag, hvang⟩ := hg
+  obtain ⟨hsmf, cf, hcaf, hvanf⟩ := hf
+  have hVg : VanishPast a g := fun y hy => hvang y (le_trans hcag.le hy)
+  have hVf : VanishPast a f := fun y hy => hvanf y (le_trans hcaf.le hy)
+  have hVng : ∀ j : ℕ, VanishPast a (tupleInt a j g) := fun j y hy =>
+    tupleInt_vanish a ha hvang j y (le_trans hcag.le hy)
+  have hVnf : ∀ j : ℕ, VanishPast a (tupleInt a j f) := fun j y hy =>
+    tupleInt_vanish a ha hvanf j y (le_trans hcaf.le hy)
+  have hSng : ∀ j : ℕ, ContDiff ℝ ∞ (tupleInt a j g) := fun j => tupleInt_smooth a j hsmg
+  have hSnf : ∀ j : ℕ, ContDiff ℝ ∞ (tupleInt a j f) := fun j => tupleInt_smooth a j hsmf
+  have hbg : ∀ m n : ℕ, tupleInt a m (tupleInt a n g) x
+      = if m = 0 ∧ n = 0 then g x
+        else if (m = 0 ∧ n = 1) ∨ (m = 1 ∧ n = 0) then Rank.J a g x
+          else if m = 1 ∧ n = 1 then Rank.J a (Rank.J a g) x else 0 :=
+    fun m n => tupleInt_pair_value ha ⟨hsmg, cg, hcag, hvang⟩ m n hx
+  have hbf : ∀ m n : ℕ, tupleInt a m (tupleInt a n f) x
+      = if m = 0 ∧ n = 0 then f x
+        else if (m = 0 ∧ n = 1) ∨ (m = 1 ∧ n = 0) then Rank.J a f x
+          else if m = 1 ∧ n = 1 then Rank.J a (Rank.J a f) x else 0 :=
+    fun m n => tupleInt_pair_value ha ⟨hsmf, cf, hcaf, hvanf⟩ m n hx
+  have hbig : ∀ Mo No : ℕ, 3 ≤ Mo ∨ 3 ≤ No →
+      (∑ s ∈ Finset.range (Mo+1), ∑ t ∈ Finset.range (No+1),
+        (Mo.choose s : ℝ) * (No.choose t : ℝ) *
+          (tupleInt a s (tupleInt a t g) x *
+            tupleInt a (Mo - s) (tupleInt a (No - t) f) x)) = 0 := by
+    intro Mo No hcase
+    refine Finset.sum_eq_zero fun s hs => Finset.sum_eq_zero fun t ht => ?_
+    have hsle : s ≤ Mo := Nat.lt_succ_iff.mp (Finset.mem_range.mp hs)
+    have htle : t ≤ No := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
+    rcases hcase with hM | hN
+    · rcases le_or_lt 2 s with h2 | h2
+      · rw [tupleInt_two_le ha h2 (hSng t) (hVng t) hx, zero_mul, mul_zero]
+      · rw [tupleInt_two_le ha (by omega) (hSnf (No - t)) (hVnf (No - t)) hx,
+          mul_zero, mul_zero]
+    · rcases le_or_lt 2 t with h2 | h2
+      · rw [hbg s t, if_neg (by omega), if_neg (by omega), if_neg (by omega),
+          zero_mul, mul_zero]
+      · rw [hbf (Mo - s) (No - t), if_neg (by omega), if_neg (by omega),
+          if_neg (by omega), mul_zero, mul_zero]
+  rcases le_or_lt Mn 2 with hM | hM
+  · rcases le_or_lt Nn 2 with hN | hN
+    · interval_cases Mn <;> interval_cases Nn <;>
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero, hbg, hbf,
+          pair_power_eval, DiffTrace.rankB, Residue.product] <;>
+        norm_num <;> ring
+    · rw [pair_power_eval, hbig Mn Nn (Or.inr (by omega))]
+      rw [zero_pow (by omega : Nn ≠ 0), zero_pow (by omega : Nn - 1 ≠ 0),
+        zero_pow (by omega : Nn - 2 ≠ 0)]
+      ring
+  · rw [pair_power_eval, hbig Mn Nn (Or.inl (by omega))]
+    rw [zero_pow (by omega : Mn ≠ 0), zero_pow (by omega : Mn - 1 ≠ 0),
+      zero_pow (by omega : Mn - 2 ≠ 0)]
+    ring
+
+/-- A finite double sum comes out of the window integral. -/
+theorem integral_double_sum {a : ℝ} (F : ℕ → ℕ → ℝ → ℝ) (Mn Nn : ℕ)
+    (hF : ∀ m n, Continuous (F m n)) :
+    (∫ x in (0:ℝ)..a, ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1), F s t x)
+      = ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+          ∫ x in (0:ℝ)..a, F s t x := by
+  classical
+  have h1 : ∀ s : ℕ, IntervalIntegrable (fun x => ∑ t ∈ Finset.range (Nn+1), F s t x)
+      MeasureTheory.volume 0 a := fun s =>
+    (continuous_finset_sum _ fun t _ => hF s t).intervalIntegrable 0 a
+  calc (∫ x in (0:ℝ)..a, ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1), F s t x)
+      = ∑ s ∈ Finset.range (Mn+1), ∫ x in (0:ℝ)..a,
+          ∑ t ∈ Finset.range (Nn+1), F s t x :=
+        intervalIntegral.integral_finset_sum (fun s _ => h1 s)
+    _ = ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+          ∫ x in (0:ℝ)..a, F s t x :=
+        Finset.sum_congr rfl fun s _ =>
+          intervalIntegral.integral_finset_sum
+            (fun t _ => (hF s t).intervalIntegrable 0 a)
+
+set_option maxHeartbeats 1600000 in
+/-- **The test coefficient of (21.5) is the limit value of
+`config_limit`.**  Integrating `rank_pair_pointwise` over the window and
+taking the finite sums outside the integral, the coefficient of the
+product action is the alternating binomial sum of the window integrals of
+the blocks of (21.4). -/
+theorem config_value {a : ℝ} (ha : 0 < a) {g f : ℝ → ℝ}
+    (hg : Rank.Test a g) (hf : Rank.Test a f) (Mn Nn : ℕ) :
+    DiffTrace.coeffTest a g f Mn Nn
+      = (-1:ℝ)^(Mn+Nn) * ∑ s ∈ Finset.range (Mn+1), ∑ t ∈ Finset.range (Nn+1),
+          (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+            ∫ x in (0:ℝ)..a, tupleInt a s (tupleInt a t g) x *
+              tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x := by
+  classical
+  have hint : ∀ m n : ℕ, Continuous
+      (fun x => (Mn.choose m : ℝ) * (Nn.choose n : ℝ) *
+        (tupleInt a m (tupleInt a n g) x *
+          tupleInt a (Mn - m) (tupleInt a (Nn - n) f) x)) := by
+    intro m n
+    refine continuous_const.mul ?_
+    exact (tupleInt_smooth a m (tupleInt_smooth a n hg.1)).continuous.mul
+      (tupleInt_smooth a (Mn - m) (tupleInt_smooth a (Nn - n) hf.1)).continuous
+  have h1 : DiffTrace.coeffTest a g f Mn Nn
+      = ∫ x in (0:ℝ)..a, (-1:ℝ)^(Mn+Nn) * ∑ s ∈ Finset.range (Mn+1),
+          ∑ t ∈ Finset.range (Nn+1), (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+            (tupleInt a s (tupleInt a t g) x *
+              tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x) := by
+    refine intervalIntegral.integral_congr fun x hx => ?_
+    refine rank_pair_pointwise ha hg hf Mn Nn ?_
+    rw [Set.uIcc_of_le ha.le] at hx
+    exact hx.1
+  rw [h1, intervalIntegral.integral_const_mul,
+    integral_double_sum (fun s t x => (Mn.choose s : ℝ) * (Nn.choose t : ℝ) *
+      (tupleInt a s (tupleInt a t g) x *
+        tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x)) Mn Nn hint]
+  refine congrArg (fun z => (-1:ℝ)^(Mn+Nn) * z) ?_
+  exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ =>
+    intervalIntegral.integral_const_mul _ _
+
+
 variable (J : ℕ → Instance) (P : Finset ℕ) {a δ M : ℝ}
     (E : PrimeEstimates) (hp : ∀ p ∈ P, Nat.Prime p)
     (hd : 0 ≤ δ) (hm : 0 < M) (hw : Tendsto (fun k => K (J k)) atTop atTop)

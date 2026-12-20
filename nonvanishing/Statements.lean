@@ -3826,6 +3826,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.iterAvg_two_eq_J
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shiftPow_zero_congr
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_pair_value
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_pair_pointwise
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.integral_double_sum
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_value
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_nested_uniform
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.size_rest_uniform

@@ -1,0 +1,33 @@
+@rank_pair_pointwise : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g f : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        QuadraticTwists.Rank.Test a f →
+          ∀ (Mn Nn : ℕ) {x : ℝ},
+            0 ≤ x →
+              (QuadraticTwists.DiffTrace.rankB a g f x).pair (QuadraticTwists.DiffTrace.power Mn Nn) =
+                (-1) ^ (Mn + Nn) *
+                  ∑ s ∈ Finset.range (Mn + 1),
+                    ∑ t ∈ Finset.range (Nn + 1),
+                      ↑(Mn.choose s) * ↑(Nn.choose t) *
+                        (tupleInt a s (tupleInt a t g) x * tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x)
+@integral_double_sum : ∀ {a : ℝ} (F : ℕ → ℕ → ℝ → ℝ) (Mn Nn : ℕ),
+  (∀ (m n : ℕ), Continuous (F m n)) →
+    ∫ (x : ℝ) in 0 ..a, ∑ s ∈ Finset.range (Mn + 1), ∑ t ∈ Finset.range (Nn + 1), F s t x =
+      ∑ s ∈ Finset.range (Mn + 1), ∑ t ∈ Finset.range (Nn + 1), ∫ (x : ℝ) in 0 ..a, F s t x
+@config_value : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g f : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        QuadraticTwists.Rank.Test a f →
+          ∀ (Mn Nn : ℕ),
+            QuadraticTwists.DiffTrace.coeffTest a g f Mn Nn =
+              (-1) ^ (Mn + Nn) *
+                ∑ s ∈ Finset.range (Mn + 1),
+                  ∑ t ∈ Finset.range (Nn + 1),
+                    ↑(Mn.choose s) * ↑(Nn.choose t) *
+                      ∫ (x : ℝ) in 0 ..a,
+                        tupleInt a s (tupleInt a t g) x * tupleInt a (Mn - s) (tupleInt a (Nn - t) f) x
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

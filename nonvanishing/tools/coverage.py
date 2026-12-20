@@ -927,3 +927,9 @@ check(rankprofile + "tupleInt_pair_value", [rankprofile + "tupleInt_zero_eq",
                                            rankprofile + "tupleInt_two_le",
                                            rankprofile + "iterAvg_two_eq_J",
                                            rankprofile + "shiftPow_zero_congr"])
+check(rankprofile + "rank_pair_pointwise", [rankprofile + "pair_power_eval",
+                                           rankprofile + "tupleInt_pair_value",
+                                           rankprofile + "tupleInt_two_le"])
+check(rankprofile + "integral_double_sum", [])
+check(rankprofile + "config_value", [rankprofile + "rank_pair_pointwise",
+                                    rankprofile + "integral_double_sum"])

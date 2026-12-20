@@ -30838,6 +30838,42 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_eval : ∀ (Bi :
               else
                 if m = 0 ∧ n = 1 ∨ m = 1 ∧ n = 0 then QuadraticTwists.Rank.J a g x
                 else if m = 1 ∧ n = 1 then QuadraticTwists.Rank.J a (QuadraticTwists.Rank.J a g) x else 0
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_pair_pointwise : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g f : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        QuadraticTwists.Rank.Test a f →
+          ∀ (Mn Nn : ℕ) {x : ℝ},
+            0 ≤ x →
+              (QuadraticTwists.DiffTrace.rankB a g f x).pair (QuadraticTwists.DiffTrace.power Mn Nn) =
+                (-1) ^ (Mn + Nn) *
+                  ∑ s ∈ Finset.range (Mn + 1),
+                    ∑ t ∈ Finset.range (Nn + 1),
+                      ↑(Mn.choose s) * ↑(Nn.choose t) *
+                        (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a s
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a t g) x *
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a (Mn - s)
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a (Nn - t) f) x)
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.integral_double_sum : ∀ {a : ℝ} (F : ℕ → ℕ → ℝ → ℝ) (Mn Nn : ℕ),
+  (∀ (m n : ℕ), Continuous (F m n)) →
+    ∫ (x : ℝ) in 0 ..a, ∑ s ∈ Finset.range (Mn + 1), ∑ t ∈ Finset.range (Nn + 1), F s t x =
+      ∑ s ∈ Finset.range (Mn + 1), ∑ t ∈ Finset.range (Nn + 1), ∫ (x : ℝ) in 0 ..a, F s t x
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.config_value : ∀ {a : ℝ},
+  0 < a →
+    ∀ {g f : ℝ → ℝ},
+      QuadraticTwists.Rank.Test a g →
+        QuadraticTwists.Rank.Test a f →
+          ∀ (Mn Nn : ℕ),
+            QuadraticTwists.DiffTrace.coeffTest a g f Mn Nn =
+              (-1) ^ (Mn + Nn) *
+                ∑ s ∈ Finset.range (Mn + 1),
+                  ∑ t ∈ Finset.range (Nn + 1),
+                    ↑(Mn.choose s) * ↑(Nn.choose t) *
+                      ∫ (x : ℝ) in 0 ..a,
+                        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a s
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a t g) x *
+                          QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a (Mn - s)
+                            (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt a (Nn - t) f) x
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rest_dominating_tendsto : ∀
   (J : ℕ → QuadraticTwists.Arithmetic.Instance) (P : Finset ℕ) {a δ M : ℝ},
   QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
