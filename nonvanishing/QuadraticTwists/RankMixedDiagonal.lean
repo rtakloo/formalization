@@ -1,0 +1,228 @@
+import QuadraticTwists.RankMixedAFE
+
+/-! # The diagonal of the differentiated pair expansion
+
+In the double series of `RankMixedAFE.pair_series` an atom contributes to
+the diagonal when a reduced index equals the trace index, that is when
+`m = b·u`, `n = b·v` with `u·v = r`.  Such a representation is unique:
+multiplying the two equations gives `b²r`, so `b` is determined, and then
+so are `u` and `v`.  The diagonal part of the series is therefore a sum
+over the divisor pairs of `r` and a single free variable, which is the
+shape of the manuscript's display in §21.1.
+-/
+noncomputable section
+namespace QuadraticTwists.Arithmetic.RankMixed
+open Real Filter Finset Sieve Aggregate TraceError Joint.LogTilt.RankProfile
+open RankFirst
+
+/-- **The diagonal representation is unique.**  Two representations of
+the same pair with the same product share the free variable. -/
+theorem pair_inj {r b b' u v u' v' : ℕ} (hr : 0 < r)
+    (huv : u*v = r) (huv' : u'*v' = r) (h1 : b*u = b'*u') (h2 : b*v = b'*v') :
+    b = b' := by
+  have hsq : b*b*(u*v) = b'*b'*(u'*v') := by
+    calc b*b*(u*v) = (b*u)*(b*v) := by ring
+      _ = (b'*u')*(b'*v') := by rw [h1,h2]
+      _ = b'*b'*(u'*v') := by ring
+  rw [huv,huv'] at hsq
+  exact Nat.mul_self_inj.mp (Nat.eq_of_mul_eq_mul_right hr hsq)
+
+/-- The three parts of a diagonal representation are determined. -/
+theorem pair_inj_all {r b b' u v u' v' : ℕ} (hr : 0 < r) (hb : 0 < b)
+    (huv : u*v = r) (huv' : u'*v' = r) (h1 : b*u = b'*u') (h2 : b*v = b'*v') :
+    b = b' ∧ u = u' ∧ v = v' := by
+  have hb' := pair_inj hr huv huv' h1 h2
+  subst hb'
+  exact ⟨rfl, Nat.eq_of_mul_eq_mul_left hb h1, Nat.eq_of_mul_eq_mul_left hb h2⟩
+
+/-- **The diagonal condition.**  A divisor `b` of both indices reduces
+them to the trace index exactly when the pair is `b` times a divisor pair
+of that index. -/
+theorem diagonal_mem {r b m n : ℕ} (hr : 0 < r) (hb : 0 < b) :
+    (b ∣ m ∧ b ∣ n ∧ m/b*(n/b) = r)
+      ↔ ∃ p ∈ r.divisorsAntidiagonal, m = b*p.1 ∧ n = b*p.2 := by
+  constructor
+  · rintro ⟨hm,hn,hr'⟩
+    refine ⟨(m/b,n/b),Nat.mem_divisorsAntidiagonal.mpr ⟨hr',hr.ne'⟩,?_,?_⟩
+    · rw [Nat.mul_div_cancel' hm]
+    · rw [Nat.mul_div_cancel' hn]
+  · rintro ⟨p,hp,rfl,rfl⟩
+    obtain ⟨hprod,_⟩ := Nat.mem_divisorsAntidiagonal.mp hp
+    exact ⟨Dvd.intro _ rfl, Dvd.intro _ rfl, by
+      rw [Nat.mul_div_cancel_left _ hb, Nat.mul_div_cancel_left _ hb]; exact hprod⟩
+
+/-- At most one divisor of the first index reduces the pair to the trace
+index. -/
+theorem diagonal_subsingleton {r m n : ℕ} (hr : 0 < r) {b b' : ℕ}
+    (hb : 0 < b) (hb' : 0 < b')
+    (h : b ∣ m ∧ b ∣ n ∧ m/b*(n/b) = r) (h' : b' ∣ m ∧ b' ∣ n ∧ m/b'*(n/b') = r) :
+    b = b' := by
+  obtain ⟨p,hp,hm,hn⟩ := (diagonal_mem hr hb).mp h
+  obtain ⟨p',hp',hm',hn'⟩ := (diagonal_mem hr hb').mp h'
+  exact pair_inj hr (Nat.mem_divisorsAntidiagonal.mp hp).1
+    (Nat.mem_divisorsAntidiagonal.mp hp').1 (hm.symm.trans hm') (hn.symm.trans hn')
+
+/-- The diagonal weight of a pair of indices: the number of divisors of
+the first index that reduce the pair to the trace index. -/
+def diagWeight (r m n : ℕ) : ℝ :=
+  ∑ b ∈ m.divisors, if b ∣ n ∧ m/b*(n/b) = r then (1:ℝ) else 0
+
+/-- **The diagonal weight is an indicator.**  By uniqueness it is one
+when the pair is diagonal and zero otherwise. -/
+theorem diagonal_indicator {r m n : ℕ} (hr : 0 < r) :
+    diagWeight r m n
+      = if ∃ b ∈ m.divisors, b ∣ n ∧ m/b*(n/b) = r then (1:ℝ) else 0 := by
+  classical
+  rw [diagWeight, Finset.sum_boole]
+  by_cases h : ∃ b ∈ m.divisors, b ∣ n ∧ m/b*(n/b) = r
+  · rw [if_pos h]
+    have hne : (m.divisors.filter (fun b => b ∣ n ∧ m/b*(n/b) = r)).Nonempty := by
+      obtain ⟨b,hb,h2⟩ := h
+      exact ⟨b, Finset.mem_filter.mpr ⟨hb,h2⟩⟩
+    have hle : (m.divisors.filter (fun b => b ∣ n ∧ m/b*(n/b) = r)).card ≤ 1 := by
+      refine Finset.card_le_one.mpr fun b hb b' hb' => ?_
+      obtain ⟨hbm,hb2⟩ := Finset.mem_filter.mp hb
+      obtain ⟨hbm',hb2'⟩ := Finset.mem_filter.mp hb'
+      exact diagonal_subsingleton hr (Nat.pos_of_mem_divisors hbm)
+        (Nat.pos_of_mem_divisors hbm')
+        ⟨(Nat.mem_divisors.mp hbm).1, hb2.1, hb2.2⟩
+        ⟨(Nat.mem_divisors.mp hbm').1, hb2'.1, hb2'.2⟩
+    rw [le_antisymm hle (Finset.card_pos.mpr hne)]
+    norm_num
+  · rw [if_neg h]
+    have hemp : (m.divisors.filter (fun b => b ∣ n ∧ m/b*(n/b) = r)) = ∅ := by
+      rw [Finset.filter_eq_empty_iff]
+      intro b hb h2
+      exact h ⟨b,hb,h2⟩
+    rw [hemp]
+    norm_num
+
+/-- **The diagonal of the double series.**  Summing the diagonal weights
+against any pair of coefficient sequences is a sum over the divisor pairs
+of the trace index and one free variable, which is the shape of the
+manuscript's display. -/
+theorem diagonal_series {F G : ℕ → ℝ} (hF0 : F 0 = 0) {r : ℕ} (hr : 0 < r)
+    (hs : ∀ q ∈ r.divisorsAntidiagonal,
+      Summable (fun b : ℕ => F (b*q.1) * G (b*q.2))) :
+    HasSum (fun p : ℕ × ℕ => F p.1 * G p.2 * diagWeight r p.1 p.2)
+      (∑ q ∈ r.divisorsAntidiagonal, ∑' b : ℕ, F (b*q.1) * G (b*q.2)) := by
+  classical
+  set f : ℕ × ℕ → (ℕ × ℕ) → ℝ := fun q p =>
+    if ∃ b : ℕ, p = (b*q.1, b*q.2) then F p.1 * G p.2 else 0 with hf
+  have hpos : ∀ q ∈ r.divisorsAntidiagonal, 0 < q.1 ∧ 0 < q.2 := by
+    intro q hq
+    obtain ⟨hprod,_⟩ := Nat.mem_divisorsAntidiagonal.mp hq
+    constructor
+    · rcases Nat.eq_zero_or_pos q.1 with h | h
+      · rw [h, zero_mul] at hprod; omega
+      · exact h
+    · rcases Nat.eq_zero_or_pos q.2 with h | h
+      · rw [h, mul_zero] at hprod; omega
+      · exact h
+  have hinj : ∀ q ∈ r.divisorsAntidiagonal,
+      Function.Injective (fun b : ℕ => (b*q.1, b*q.2)) := by
+    intro q hq b b' hbb
+    exact Nat.eq_of_mul_eq_mul_right (hpos q hq).1 (congrArg Prod.fst hbb)
+  have hq_sum : ∀ q ∈ r.divisorsAntidiagonal,
+      HasSum (f q) (∑' b : ℕ, F (b*q.1) * G (b*q.2)) := by
+    intro q hq
+    have hzero : ∀ p ∉ Set.range (fun b : ℕ => (b*q.1, b*q.2)), f q p = 0 := by
+      intro p hp
+      simp only [hf]
+      refine if_neg ?_
+      rintro ⟨b, rfl⟩
+      exact hp ⟨b, rfl⟩
+    rw [← (hinj q hq).hasSum_iff hzero]
+    have hcomp : (f q ∘ fun b : ℕ => (b*q.1, b*q.2))
+        = fun b : ℕ => F (b*q.1) * G (b*q.2) := by
+      funext b
+      simp only [hf, Function.comp_apply]
+      rw [if_pos ⟨b, rfl⟩]
+    rw [hcomp]
+    exact (hs q hq).hasSum
+  have hsum := hasSum_sum (s := r.divisorsAntidiagonal) hq_sum
+  have hfun : (fun p : ℕ × ℕ => ∑ q ∈ r.divisorsAntidiagonal, f q p)
+      = fun p : ℕ × ℕ => F p.1 * G p.2 * diagWeight r p.1 p.2 := by
+    funext p
+    by_cases hp : p = (0,0)
+    · subst hp
+      have h1 : ∀ q ∈ r.divisorsAntidiagonal, f q ((0:ℕ),(0:ℕ)) = 0 := by
+        intro q _
+        simp only [hf]
+        split_ifs with hc
+        · simp [hF0]
+        · rfl
+      rw [Finset.sum_congr rfl h1, Finset.sum_const_zero]
+      simp [hF0]
+    · by_cases hc : ∃ q ∈ r.divisorsAntidiagonal, ∃ b : ℕ, p = (b*q.1, b*q.2)
+      · obtain ⟨q₀, hq₀, b₀, hb₀⟩ := hc
+        have hm : p.1 = b₀*q₀.1 := congrArg Prod.fst hb₀
+        have hn : p.2 = b₀*q₀.2 := congrArg Prod.snd hb₀
+        have hb₀pos : 0 < b₀ := by
+          rcases Nat.eq_zero_or_pos b₀ with h | h
+          · exfalso; apply hp; rw [hb₀, h]; simp
+          · exact h
+        have huniq : ∀ q ∈ r.divisorsAntidiagonal, q ≠ q₀ → f q p = 0 := by
+          intro q hq hne
+          simp only [hf]
+          refine if_neg ?_
+          rintro ⟨b, hb⟩
+          have hbpos : 0 < b := by
+            rcases Nat.eq_zero_or_pos b with h | h
+            · exfalso; apply hp; rw [hb, h]; simp
+            · exact h
+          have hpair := hb.symm.trans hb₀
+          have h1 : b*q.1 = b₀*q₀.1 := congrArg Prod.fst hpair
+          have h2 : b*q.2 = b₀*q₀.2 := congrArg Prod.snd hpair
+          obtain ⟨-, h3, h4⟩ := pair_inj_all hr hbpos
+            (Nat.mem_divisorsAntidiagonal.mp hq).1
+            (Nat.mem_divisorsAntidiagonal.mp hq₀).1 h1 h2
+          exact hne (Prod.ext h3 h4)
+        have hmpos : 0 < p.1 := by
+          rw [hm]
+          exact Nat.mul_pos hb₀pos (hpos q₀ hq₀).1
+        have hdiv : b₀ ∈ p.1.divisors ∧ b₀ ∣ p.2 ∧ p.1/b₀*(p.2/b₀) = r := by
+          refine ⟨Nat.mem_divisors.mpr ⟨⟨q₀.1, hm⟩, hmpos.ne'⟩, ⟨q₀.2, hn⟩, ?_⟩
+          rw [hm, hn, Nat.mul_div_cancel_left _ hb₀pos,
+            Nat.mul_div_cancel_left _ hb₀pos]
+          exact (Nat.mem_divisorsAntidiagonal.mp hq₀).1
+        have hval : f q₀ p = F p.1 * G p.2 := by
+          simp only [hf]
+          exact if_pos ⟨b₀, hb₀⟩
+        rw [Finset.sum_eq_single_of_mem q₀ hq₀ huniq, hval, diagonal_indicator hr,
+          if_pos ⟨b₀, hdiv.1, hdiv.2.1, hdiv.2.2⟩, mul_one]
+      · push_neg at hc
+        have h1 : ∀ q ∈ r.divisorsAntidiagonal, f q p = 0 := by
+          intro q hq
+          simp only [hf]
+          refine if_neg ?_
+          rintro ⟨b, hb⟩
+          exact hc q hq b hb
+        have h2 : ¬ ∃ b ∈ p.1.divisors, b ∣ p.2 ∧ p.1/b*(p.2/b) = r := by
+          rintro ⟨b, hb, hbn, hbr⟩
+          obtain ⟨q, hq, hm, hn⟩ := (diagonal_mem hr (Nat.pos_of_mem_divisors hb)).mp
+            ⟨(Nat.mem_divisors.mp hb).1, hbn, hbr⟩
+          exact hc q hq b (Prod.ext hm hn)
+        rw [Finset.sum_congr rfl h1, Finset.sum_const_zero, diagonal_indicator hr,
+          if_neg h2, mul_zero]
+  rw [← hfun]
+  exact hsum
+
+/-- **The atoms split.**  Each reduced atom of the double series is its
+diagonal indicator plus the first-moment off-diagonal term. -/
+theorem triple_split (H : SecondStart.Hecke) (J : Instance) (r m n : ℕ)
+    (hm : 0 < m) (hn : 0 < n) :
+    tripleTrace J r m n
+      = (∑ b ∈ m.divisors, if b ∣ n ∧ m/b*(n/b) = r then (1:ℝ) else 0)
+        + ∑ b ∈ m.divisors, if b ∣ n then off J r (m/b*(n/b)) else 0 := by
+  rw [triple_hecke H J r m n hm hn, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  by_cases hb : b ∣ n
+  · by_cases he : m/b*(n/b) = r
+    · simp only [hb, he, and_self, if_true, off, if_pos he]
+      ring
+    · simp only [hb, he, and_false, if_true, if_false, off, if_neg he]
+      ring
+  · simp [hb]
+
+end QuadraticTwists.Arithmetic.RankMixed

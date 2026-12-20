@@ -2997,6 +2997,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankKernel.zero
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_series
 #check @QuadraticTwists.Arithmetic.RankMixed.triple_hecke
+#check @QuadraticTwists.Arithmetic.RankMixed.pair_inj
+#check @QuadraticTwists.Arithmetic.RankMixed.pair_inj_all
+#check @QuadraticTwists.Arithmetic.RankMixed.diagonal_mem
+#check @QuadraticTwists.Arithmetic.RankMixed.diagonal_subsingleton
+#check @QuadraticTwists.Arithmetic.RankMixed.diagonal_indicator
+#check @QuadraticTwists.Arithmetic.RankMixed.diagonal_series
+#check @QuadraticTwists.Arithmetic.RankMixed.triple_split
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

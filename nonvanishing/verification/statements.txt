@@ -24051,6 +24051,34 @@ QuadraticTwists.Arithmetic.RankMixed.triple_hecke : QuadraticTwists.Arithmetic.S
       0 < n →
         QuadraticTwists.Arithmetic.RankMixed.tripleTrace J r m n =
           ∑ b ∈ m.divisors, if b ∣ n then QuadraticTwists.Arithmetic.TraceError.trace J r (m / b * (n / b)) else 0
+@QuadraticTwists.Arithmetic.RankMixed.pair_inj : ∀ {r b b' u v u' v' : ℕ},
+  0 < r → u * v = r → u' * v' = r → b * u = b' * u' → b * v = b' * v' → b = b'
+@QuadraticTwists.Arithmetic.RankMixed.pair_inj_all : ∀ {r b b' u v u' v' : ℕ},
+  0 < r → 0 < b → u * v = r → u' * v' = r → b * u = b' * u' → b * v = b' * v' → b = b' ∧ u = u' ∧ v = v'
+@QuadraticTwists.Arithmetic.RankMixed.diagonal_mem : ∀ {r b m n : ℕ},
+  0 < r → 0 < b → (b ∣ m ∧ b ∣ n ∧ m / b * (n / b) = r ↔ ∃ p ∈ r.divisorsAntidiagonal, m = b * p.1 ∧ n = b * p.2)
+@QuadraticTwists.Arithmetic.RankMixed.diagonal_subsingleton : ∀ {r m n : ℕ},
+  0 < r →
+    ∀ {b b' : ℕ},
+      0 < b → 0 < b' → b ∣ m ∧ b ∣ n ∧ m / b * (n / b) = r → b' ∣ m ∧ b' ∣ n ∧ m / b' * (n / b') = r → b = b'
+@QuadraticTwists.Arithmetic.RankMixed.diagonal_indicator : ∀ {r m n : ℕ},
+  0 < r →
+    QuadraticTwists.Arithmetic.RankMixed.diagWeight r m n =
+      if ∃ b ∈ m.divisors, b ∣ n ∧ m / b * (n / b) = r then 1 else 0
+@QuadraticTwists.Arithmetic.RankMixed.diagonal_series : ∀ {F G : ℕ → ℝ},
+  F 0 = 0 →
+    ∀ {r : ℕ},
+      0 < r →
+        (∀ q ∈ r.divisorsAntidiagonal, Summable fun b => F (b * q.1) * G (b * q.2)) →
+          HasSum (fun p => F p.1 * G p.2 * QuadraticTwists.Arithmetic.RankMixed.diagWeight r p.1 p.2)
+            (∑ q ∈ r.divisorsAntidiagonal, ∑' (b : ℕ), F (b * q.1) * G (b * q.2))
+QuadraticTwists.Arithmetic.RankMixed.triple_split : QuadraticTwists.Arithmetic.SecondStart.Hecke →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance) (r m n : ℕ),
+    0 < m →
+      0 < n →
+        QuadraticTwists.Arithmetic.RankMixed.tripleTrace J r m n =
+          (∑ b ∈ m.divisors, if b ∣ n ∧ m / b * (n / b) = r then 1 else 0) +
+            ∑ b ∈ m.divisors, if b ∣ n then QuadraticTwists.Arithmetic.TraceError.off J r (m / b * (n / b)) else 0
 @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass : ∀
   {A : QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms} {a : ℝ}, A.On a → A.cdf a = ∑ i, A.w i
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable : ∀

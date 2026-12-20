@@ -2997,6 +2997,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankKernel.zero
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series
 #print axioms QuadraticTwists.Arithmetic.RankMixed.triple_hecke
+#print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj
+#print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj_all
+#print axioms QuadraticTwists.Arithmetic.RankMixed.diagonal_mem
+#print axioms QuadraticTwists.Arithmetic.RankMixed.diagonal_subsingleton
+#print axioms QuadraticTwists.Arithmetic.RankMixed.diagonal_indicator
+#print axioms QuadraticTwists.Arithmetic.RankMixed.diagonal_series
+#print axioms QuadraticTwists.Arithmetic.RankMixed.triple_split
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.mass
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.integrable
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.abel

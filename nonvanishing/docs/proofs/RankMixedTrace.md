@@ -32,16 +32,40 @@ expansion, as the pair analogue of `RankFirst.first_series`.
   `tripleTrace J r m n = Σ_{b | m, b | n} trace J r (m/b · (n/b))`, the
   first-moment atoms at the reduced indices.
 
+[RankMixedDiagonal](../../QuadraticTwists/RankMixedDiagonal.lean) isolates
+the diagonal of that series.
+
+* `pair_inj` and `pair_inj_all`: a diagonal representation `m = b·u`,
+  `n = b·v` with `u·v = r` is unique.  Multiplying the two equations
+  gives `b²r = b'²r`, so `b` is determined, and cancelling `b` determines
+  `u` and `v`.
+* `diagonal_mem`: a common divisor `b` of the two indices reduces them to
+  the trace index exactly when the pair is `b` times a divisor pair of
+  that index.
+* `diagonal_subsingleton` and `diagonal_indicator`: the diagonal weight
+  `diagWeight r m n`, the number of divisors of the first index that
+  reduce the pair, is therefore an indicator.
+* `diagonal_series`: against any pair of coefficient sequences whose
+  first vanishes at zero, the diagonal weights sum to
+  `Σ_{uv=r} Σ_b F(bu)·G(bv)` -- a sum over the divisor pairs of the
+  trace index and one free variable, which is the shape of the
+  manuscript's display.  The proof pushes each inner series forward along
+  the injection `b ↦ (bu, bv)` and uses the uniqueness above to see that
+  the finitely many images meet only at the origin, where the first
+  coefficient vanishes.
+* `triple_split`: each reduced atom is its diagonal indicator plus the
+  first-moment off-diagonal term `off J r ·`.
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
 repository:
 
-1. Split each reduced atom into its diagonal `δ(m/b · (n/b) = r)` and
-   the off-diagonal `off J r ·`, as in `RankFirst.twisted_tail`, and
-   evaluate the diagonal against the residue polynomials.  This is the
-   finite model `Σ_{uv=r} D_{R,S}`, whose `DiffTrace.actual` form is the
-   one `mixedDiagonal` uses.
+1. Evaluate the diagonal against the residue polynomials: the inner
+   series `Σ_b F(bu)·G(bv)` of `diagonal_series`, with the two
+   differentiated weights, is the manuscript's `Σ_{(m,q)=1} V_R(um)
+   B_S(vm)/m`, whose value is the finite model `Σ_{uv=r} D_{R,S}`.  That
+   is the `DiffTrace.actual` form `mixedDiagonal` uses.
 2. Bound the off-diagonal in aggregate.  Unlike the first moment, no
    arbitrary power saving is available: the double series has length
    about `(Kq)^2`, so the double Poisson summation of §§6–7 is needed,

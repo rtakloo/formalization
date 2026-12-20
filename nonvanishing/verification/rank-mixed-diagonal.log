@@ -1,0 +1,26 @@
+@pair_inj : ∀ {r b b' u v u' v' : ℕ}, 0 < r → u * v = r → u' * v' = r → b * u = b' * u' → b * v = b' * v' → b = b'
+@pair_inj_all : ∀ {r b b' u v u' v' : ℕ},
+  0 < r → 0 < b → u * v = r → u' * v' = r → b * u = b' * u' → b * v = b' * v' → b = b' ∧ u = u' ∧ v = v'
+@diagonal_mem : ∀ {r b m n : ℕ},
+  0 < r → 0 < b → (b ∣ m ∧ b ∣ n ∧ m / b * (n / b) = r ↔ ∃ p ∈ r.divisorsAntidiagonal, m = b * p.1 ∧ n = b * p.2)
+@diagonal_subsingleton : ∀ {r m n : ℕ},
+  0 < r →
+    ∀ {b b' : ℕ},
+      0 < b → 0 < b' → b ∣ m ∧ b ∣ n ∧ m / b * (n / b) = r → b' ∣ m ∧ b' ∣ n ∧ m / b' * (n / b') = r → b = b'
+@diagonal_indicator : ∀ {r m n : ℕ},
+  0 < r → diagWeight r m n = if ∃ b ∈ m.divisors, b ∣ n ∧ m / b * (n / b) = r then 1 else 0
+@diagonal_series : ∀ {F G : ℕ → ℝ},
+  F 0 = 0 →
+    ∀ {r : ℕ},
+      0 < r →
+        (∀ q ∈ r.divisorsAntidiagonal, Summable fun b => F (b * q.1) * G (b * q.2)) →
+          HasSum (fun p => F p.1 * G p.2 * diagWeight r p.1 p.2)
+            (∑ q ∈ r.divisorsAntidiagonal, ∑' (b : ℕ), F (b * q.1) * G (b * q.2))
+triple_split : QuadraticTwists.Arithmetic.SecondStart.Hecke →
+  ∀ (J : QuadraticTwists.Arithmetic.Instance) (r m n : ℕ),
+    0 < m →
+      0 < n →
+        tripleTrace J r m n =
+          (∑ b ∈ m.divisors, if b ∣ n ∧ m / b * (n / b) = r then 1 else 0) +
+            ∑ b ∈ m.divisors, if b ∣ n then QuadraticTwists.Arithmetic.TraceError.off J r (m / b * (n / b)) else 0
+'QuadraticTwists.Arithmetic.RankMixed.diagonal_series' depends on axioms: [propext, Classical.choice, Quot.sound]

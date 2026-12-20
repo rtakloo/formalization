@@ -954,3 +954,10 @@ check(rankprofile + "mixed_coefficients_hold", [rankprofile + "mixed_coefficient
 rankmixed = "Arithmetic.RankMixed."
 check(rankmixed + "pair_series", [])
 check(rankmixed + "triple_hecke", [])
+check(rankmixed + "pair_inj", [])
+check(rankmixed + "diagonal_mem", [])
+check(rankmixed + "diagonal_indicator", [rankmixed + "diagonal_subsingleton"])
+check(rankmixed + "diagonal_series", [rankmixed + "diagonal_indicator",
+                                     rankmixed + "pair_inj_all",
+                                     rankmixed + "diagonal_mem"])
+check(rankmixed + "triple_split", [rankmixed + "triple_hecke"])

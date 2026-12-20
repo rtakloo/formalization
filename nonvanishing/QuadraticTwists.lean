@@ -382,6 +382,7 @@ import QuadraticTwists.RankFirstShift
 import QuadraticTwists.RankFirstTrace
 import QuadraticTwists.RankKernel
 import QuadraticTwists.RankMixedAFE
+import QuadraticTwists.RankMixedDiagonal
 import QuadraticTwists.RankQuadrature
 import QuadraticTwists.RankQuadratureApprox
 import QuadraticTwists.RankQuadratureMeasures
