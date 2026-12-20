@@ -414,4 +414,136 @@ theorem pair_split_coprime (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
   congr 2
   exact Finset.sum_congr rfl fun q _ => inner_coprime J V W q.1 q.2
 
+/-- The number of divisors as the repository's divisor function. -/
+theorem tau_divisors (m : ℕ) : (m.divisors.card : ℝ) = tau m := by
+  rw [tau, ← Nat.map_div_right_divisors, Finset.card_map]
+
+/-- **The off-diagonal weight of a pair is bounded.**  Each reduced atom
+has first-moment size, and there are `τ(m)` of them. -/
+theorem offWeight_le (H₁ : Data J j V η A M C) {r : ℕ} (hr : 1 ≤ (r:ℝ))
+    (hrK : (r:ℝ) ≤ K J) {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
+    |offWeight J r m n| ≤ tau m * (C * √((m:ℝ)*(n:ℝ))) := by
+  have hC : 0 ≤ C := by
+    have h := H₁.full 1 1 (by norm_num) (by exact_mod_cast (weight_gt J).le) one_pos
+    simp only [Nat.cast_one, Real.sqrt_one, mul_one] at h
+    exact le_trans (abs_nonneg _) h
+  have hstep : ∀ b ∈ m.divisors,
+      |if b ∣ n then off J r (m/b*(n/b)) else 0| ≤ C * √((m:ℝ)*(n:ℝ)) := by
+    intro b hb
+    by_cases hbn : b ∣ n
+    · have hbm : b ∣ m := (Nat.mem_divisors.mp hb).1
+      have hb0 : 0 < b := Nat.pos_of_mem_divisors hb
+      have hN : 0 < m/b*(n/b) :=
+        Nat.mul_pos (Nat.div_pos (Nat.le_of_dvd hm hbm) hb0)
+          (Nat.div_pos (Nat.le_of_dvd hn hbn) hb0)
+      rw [if_pos hbn]
+      refine le_trans (H₁.full r (m/b*(n/b)) hr hrK hN) ?_
+      refine mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_) hC
+      have hle : (m/b*(n/b) : ℕ) ≤ m*n :=
+        Nat.mul_le_mul (Nat.div_le_self m b) (Nat.div_le_self n b)
+      exact_mod_cast hle
+    · rw [if_neg hbn, abs_zero]
+      positivity
+  calc |offWeight J r m n|
+      ≤ ∑ b ∈ m.divisors, |if b ∣ n then off J r (m/b*(n/b)) else 0| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _b ∈ m.divisors, C * √((m:ℝ)*(n:ℝ)) := Finset.sum_le_sum hstep
+    _ = tau m * (C * √((m:ℝ)*(n:ℝ))) := by
+        rw [Finset.sum_const, nsmul_eq_mul, tau_divisors]
+
+/-- **The off-diagonal series converges.**  The two weight bounds give
+the square of each index, the divisor bound costs an arbitrarily small
+power and the first-moment estimate costs the square root, leaving
+exponents `5/4` and `3/2`. -/
+theorem off_summable (H₁ : Data J j V η A M C) (H₂ : Data J l W η A M C)
+    {r : ℕ} (hr : 1 ≤ (r:ℝ)) (hrK : (r:ℝ) ≤ K J) :
+    Summable (fun p : ℕ × ℕ =>
+      coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2) := by
+  obtain ⟨Dv,hDv,hd⟩ := Cost.divisorBound (1/4) (by norm_num)
+  have hC : 0 ≤ C := by
+    have h := H₁.full 1 1 (by norm_num) (by exact_mod_cast (weight_gt J).le) one_pos
+    simp only [Nat.cast_one, Real.sqrt_one, mul_one] at h
+    exact le_trans (abs_nonneg _) h
+  have hk : (0:ℝ) < K J := lt_trans zero_lt_one (weight_gt J)
+  have hq : (0:ℝ) < (J.D.q:ℝ) := by exact_mod_cast J.D.positive
+  set Cst := 4*C^2*(K J*(J.D.q:ℝ))^4*(C*Dv) with hCst
+  have hCst0 : 0 ≤ Cst := by rw [hCst]; positivity
+  have hA : Summable (fun m : ℕ => 1/(m:ℝ)^(5/4:ℝ)) :=
+    Real.summable_one_div_nat_rpow.mpr (by norm_num)
+  have hB : Summable (fun n : ℕ => 1/(n:ℝ)^(3/2:ℝ)) :=
+    Real.summable_one_div_nat_rpow.mpr (by norm_num)
+  refine Summable.of_norm_bounded
+    (fun p : ℕ × ℕ => Cst * (1/((p.1:ℝ)^(5/4:ℝ)) * (1/((p.2:ℝ)^(3/2:ℝ))))) ?_ ?_
+  · exact (hA.mul_of_nonneg hB (fun m => by positivity) (fun n => by positivity)).mul_left Cst
+  · intro p
+    rcases Nat.eq_zero_or_pos p.1 with h1 | h1
+    · rw [h1, coeffV_zero]
+      simp only [zero_mul, norm_zero]
+      positivity
+    rcases Nat.eq_zero_or_pos p.2 with h2 | h2
+    · rw [h2, coeffV_zero]
+      simp only [mul_zero, zero_mul, norm_zero]
+      positivity
+    have hm' : (0:ℝ) < (p.1:ℝ) := by exact_mod_cast h1
+    have hn' : (0:ℝ) < (p.2:ℝ) := by exact_mod_cast h2
+    have hpow : ∀ c : ℕ, (c:ℝ)^(-(2:ℝ)) = ((c:ℝ)^(2:ℕ))⁻¹ := by
+      intro c
+      rw [Real.rpow_neg (Nat.cast_nonneg c)]
+      norm_num [Real.rpow_natCast]
+    have hV : |coeffV J V p.1| ≤ 2*C*(K J*(J.D.q:ℝ))^2 * (p.1:ℝ)^(-(2:ℝ)) := by
+      refine le_trans (coeffV_le H₁.twist H₁.bounded h1) (le_of_eq ?_)
+      rw [hpow, div_pow]; ring
+    have hW : |coeffV J W p.2| ≤ 2*C*(K J*(J.D.q:ℝ))^2 * (p.2:ℝ)^(-(2:ℝ)) := by
+      refine le_trans (coeffV_le H₂.twist H₂.bounded h2) (le_of_eq ?_)
+      rw [hpow, div_pow]; ring
+    have hO : |offWeight J r p.1 p.2|
+        ≤ (Dv * (p.1:ℝ)^(1/4:ℝ)) * (C * ((p.1:ℝ)^(1/2:ℝ) * (p.2:ℝ)^(1/2:ℝ))) := by
+      refine le_trans (offWeight_le H₁ hr hrK h1 h2) ?_
+      have hsq : √((p.1:ℝ)*(p.2:ℝ)) = (p.1:ℝ)^(1/2:ℝ) * (p.2:ℝ)^(1/2:ℝ) := by
+        rw [Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_eq_rpow, Real.sqrt_eq_rpow]
+      rw [hsq]
+      exact mul_le_mul_of_nonneg_right (hd p.1 h1) (by positivity)
+    have hmerge : (p.1:ℝ)^(-(2:ℝ)) * (p.1:ℝ)^(1/4:ℝ) * (p.1:ℝ)^(1/2:ℝ)
+        = 1/((p.1:ℝ)^(5/4:ℝ)) := by
+      have hrr : (1:ℝ)/((p.1:ℝ)^(5/4:ℝ)) = (p.1:ℝ)^(-(5/4):ℝ) := by
+        rw [Real.rpow_neg hm'.le, one_div]
+      rw [← Real.rpow_add hm', ← Real.rpow_add hm', hrr]
+      congr 1
+      norm_num
+    have hmerge2 : (p.2:ℝ)^(-(2:ℝ)) * (p.2:ℝ)^(1/2:ℝ) = 1/((p.2:ℝ)^(3/2:ℝ)) := by
+      have hrr : (1:ℝ)/((p.2:ℝ)^(3/2:ℝ)) = (p.2:ℝ)^(-(3/2):ℝ) := by
+        rw [Real.rpow_neg hn'.le, one_div]
+      rw [← Real.rpow_add hn', hrr]
+      congr 1
+      norm_num
+    calc ‖coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2‖
+        = |coeffV J V p.1| * |coeffV J W p.2| * |offWeight J r p.1 p.2| := by
+          rw [Real.norm_eq_abs, abs_mul, abs_mul]
+      _ ≤ (2*C*(K J*(J.D.q:ℝ))^2 * (p.1:ℝ)^(-(2:ℝ)))
+            * (2*C*(K J*(J.D.q:ℝ))^2 * (p.2:ℝ)^(-(2:ℝ)))
+            * ((Dv * (p.1:ℝ)^(1/4:ℝ)) * (C * ((p.1:ℝ)^(1/2:ℝ) * (p.2:ℝ)^(1/2:ℝ)))) := by
+          refine mul_le_mul (mul_le_mul hV hW (abs_nonneg _) (by positivity)) hO
+            (abs_nonneg _) (by positivity)
+      _ = Cst * (((p.1:ℝ)^(-(2:ℝ)) * (p.1:ℝ)^(1/4:ℝ) * (p.1:ℝ)^(1/2:ℝ))
+            * ((p.2:ℝ)^(-(2:ℝ)) * (p.2:ℝ)^(1/2:ℝ))) := by
+          rw [hCst]; ring
+      _ = Cst * (1/((p.1:ℝ)^(5/4:ℝ)) * (1/((p.2:ℝ)^(3/2:ℝ)))) := by
+          rw [hmerge, hmerge2]
+
+/-- **The mixed trace against the finite model, unconditionally.**  On
+the range of the trace index the two approximate functional equations and
+the Hecke relation split the mixed trace into the manuscript's finite
+model and a convergent off-diagonal series; no summability hypothesis is
+left. -/
+theorem mixed_split (H : SecondStart.Hecke) (H₁ : Data J j V η A M C)
+    (H₂ : Data J l W η A M C) {r : ℕ} (hr : 1 ≤ (r:ℝ)) (hrK : (r:ℝ) ≤ K J) :
+    tracePair J (value J j) (value J l) r
+      = 4 * alpha J.D r * (∑ q ∈ r.divisorsAntidiagonal,
+          ∑' b : ℕ, if Nat.Coprime b J.D.q then V (b*q.1) * W (b*q.2) / b else 0)
+        + ∑' p : ℕ × ℕ, coeffV J V p.1 * coeffV J W p.2 * offWeight J r p.1 p.2 := by
+  have hr0 : 0 < r := by
+    have : (1:ℕ) ≤ r := by exact_mod_cast hr
+    omega
+  exact pair_split_coprime H H₁ H₂ hr0 (off_summable H₁ H₂ hr hrK)
+
 end QuadraticTwists.Arithmetic.RankMixed

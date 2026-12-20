@@ -73,6 +73,18 @@ the diagonal of that series.
   elsewhere.  The inner series of the finite model is therefore the
   manuscript's `Σ_{(b,q)=1} V(bu) W(bv)/b` exactly, and
   `pair_split_coprime` is the split in that form.
+* `offWeight_le`, `off_summable` and `mixed_split`: each reduced atom has
+  first-moment size and there are `τ(m)` of them, so the off-diagonal
+  terms are bounded by `τ(m)·C·√(mn)` over the two squares of the weight
+  bound.  The divisor bound of `Cost.divisorBound` costs an arbitrarily
+  small power -- a quarter is taken -- and the square root costs a half,
+  leaving the exponents `5/4` and `3/2`, both summable.  `mixed_split` is
+  therefore the split of the mixed trace with no summability hypothesis
+  left: on the range `1 ≤ r ≤ K` the two approximate functional equations
+  and the Hecke relation give
+
+      tracePair = 4·α(r)·Σ_{uv=r} Σ_{(b,q)=1} V(bu) W(bv)/b
+                    + (a convergent off-diagonal series).
 * `coeffV_le` and `diag_summable`: the twist bound and the weight bound
   of the data make the terms of the inner series decay like the fourth
   power of the free variable, so the diagonal series converges.
@@ -90,10 +102,9 @@ repository:
    manuscript's `Σ_{(m,q)=1} V_R(um) B_S(vm)/m` -- that reduction is now
    `inner_coprime` -- whose value is `D_{R,S}(log u/T, log v/T)`; summed over the divisor pairs this is the
    `DiffTrace.actual` form that `mixedDiagonal` uses.  The two
-   remaining summability hypothesis of `pair_split_off`, for the
-   off-diagonal series, follows from the weight bounds of
-   `RankFirst.Data` with the divisor bound, and is to be discharged with
-   the aggregate estimate.
+   convergence of both series is now proved (`diag_summable`,
+   `off_summable`), so what is left for the finite model is only the
+   evaluation itself.
 2. Bound the off-diagonal in aggregate.  Unlike the first moment, no
    arbitrary power saving is available: the double series has length
    about `(Kq)^2`, so the double Poisson summation of §§6–7 is needed,

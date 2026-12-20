@@ -974,3 +974,10 @@ check(rankmixed + "alpha_sq", [])
 check(rankmixed + "inner_coprime", [rankmixed + "alpha_sq"])
 check(rankmixed + "pair_split_coprime", [rankmixed + "pair_split_off",
                                         rankmixed + "inner_coprime"])
+check(rankmixed + "tau_divisors", [])
+check(rankmixed + "offWeight_le", [])
+check(rankmixed + "off_summable", [rankmixed + "offWeight_le",
+                                  rankmixed + "coeffV_le",
+                                  "Arithmetic.Cost.divisorBound"])
+check(rankmixed + "mixed_split", [rankmixed + "pair_split_coprime",
+                                 rankmixed + "off_summable"])
