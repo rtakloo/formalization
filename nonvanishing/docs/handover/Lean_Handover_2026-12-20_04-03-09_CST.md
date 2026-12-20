@@ -151,3 +151,12 @@ estimates of `RankJetBound`; read off the residue with
 `DiffTrace.double_eq` and `B_split`; and bound the left line by `(u/K)^C`
 as in `DiagonalMellin.negative`. Then the diagonal of the mixed trace is
 `mixedDiagonal` up to the stated error, which is `Estimates.diagonal`.
+
+**Amendment.** The kernel identity named above is now proved:
+`RankDiagonalKernel.truncated` and `even_shifted` give
+`evenKernel (j+b+1) (truncated T j b) z = modifier T j z / (T z)^(b+1)`,
+and `line_eq` rewrites the integral of `sum_line` as
+`gaussianLine (j+b+1) (truncated T j b) 2 (dnumerator J b u)`, with
+`dnumerator` the analytic part. What remains is exactly: the hypotheses
+of `PolyShift` for `dnumerator` across the strip, the residue from
+`double_eq` and `B_split`, and the left-line bound.
