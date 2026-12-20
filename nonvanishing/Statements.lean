@@ -3123,6 +3123,15 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.RankSaddle.bound
 #check @QuadraticTwists.DiffTrace.RankSaddle.transfer
 #check @QuadraticTwists.DiffTrace.RankSaddle.uniform
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_const
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_id
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_add
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_mul
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.deriv_growth
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.lift_growth
+#check @QuadraticTwists.Arithmetic.RankStripGrowth.stripGrowth_of
 #check @QuadraticTwists.RankTail.T_cont
 #check @QuadraticTwists.RankTail.T_cos
 #check @QuadraticTwists.RankTail.T_norm

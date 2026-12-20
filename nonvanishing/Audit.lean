@@ -3123,6 +3123,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.RankSaddle.bound
 #print axioms QuadraticTwists.DiffTrace.RankSaddle.transfer
 #print axioms QuadraticTwists.DiffTrace.RankSaddle.uniform
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_const
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_id
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_add
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_mul
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.deriv_growth
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.lift_growth
+#print axioms QuadraticTwists.Arithmetic.RankStripGrowth.stripGrowth_of
 #print axioms QuadraticTwists.RankTail.T_cont
 #print axioms QuadraticTwists.RankTail.T_cos
 #print axioms QuadraticTwists.RankTail.T_norm

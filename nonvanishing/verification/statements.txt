@@ -25006,6 +25006,33 @@ QuadraticTwists.DiffTrace.RankSaddle.uniform : ∀ (T : ℝ) (b c : ℕ) {K : �
                                           QuadraticTwists.DiffTrace.RankSaddle.principal T b c J L K i j (U m) (V m)‖ ≤
                                     QuadraticTwists.SaddleMellin.constant * (1 + Real.log (Real.log K)) ^ 2 *
                                       (QuadraticTwists.DiffTrace.cap b * QuadraticTwists.DiffTrace.cap c * X)
+@QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux : ∀ {x : ℝ}, 0 ≤ x → ∀ {e E : ℕ}, e ≤ E → x ^ e ≤ 1 + x ^ E
+@QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono : ∀ {s t s' t' : ℝ} {f : ℂ → ℂ},
+  QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t f →
+    s ≤ s' → t' ≤ t → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s' t' f
+@QuadraticTwists.Arithmetic.RankStripGrowth.growth_const : ∀ {s t : ℝ} (c : ℂ),
+  QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun x => c
+@QuadraticTwists.Arithmetic.RankStripGrowth.growth_id : ∀ {s t : ℝ},
+  QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => z
+@QuadraticTwists.Arithmetic.RankStripGrowth.growth_add : ∀ {s t : ℝ} {f g : ℂ → ℂ},
+  QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t f →
+    QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t g →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => f z + g z
+@QuadraticTwists.Arithmetic.RankStripGrowth.growth_mul : ∀ {s t : ℝ} {f g : ℂ → ℂ},
+  QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t f →
+    QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t g →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t fun z => f z * g z
+@QuadraticTwists.Arithmetic.RankStripGrowth.deriv_growth : ∀ {s t : ℝ} {f : ℂ → ℂ},
+  Differentiable ℂ f →
+    QuadraticTwists.Arithmetic.RankStripGrowth.growthOn (s - 1) (t + 1) f →
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (deriv f)
+@QuadraticTwists.Arithmetic.RankStripGrowth.lift_growth : ∀ {G : ℂ → ℂ},
+  Differentiable ℂ G →
+    ∀ (b : ℕ) (s t : ℝ),
+      QuadraticTwists.Arithmetic.RankStripGrowth.growthOn (s - ↑b) (t + ↑b) G →
+        QuadraticTwists.Arithmetic.RankStripGrowth.growthOn s t (QuadraticTwists.DiffTrace.lift G b)
+@QuadraticTwists.Arithmetic.RankStripGrowth.stripGrowth_of : ∀ {a : ℝ} {F : ℂ → ℂ},
+  a ≤ 2 → QuadraticTwists.Arithmetic.RankStripGrowth.growthOn a 2 F → QuadraticTwists.DiffTrace.stripGrowth a F
 QuadraticTwists.RankTail.T_cont : ∀ (n : ℕ), Continuous (QuadraticTwists.RankTail.T n)
 QuadraticTwists.RankTail.T_cos : ∀ (n : ℕ) (u : ℝ), QuadraticTwists.RankTail.T n (Real.cos u) = Real.cos (↑n * u)
 QuadraticTwists.RankTail.T_norm : ∀ (n : ℕ),

@@ -1,0 +1,13 @@
+growthOn : ℝ → ℝ → (ℂ → ℂ) → Prop
+@pow_le_aux : ∀ {x : ℝ}, 0 ≤ x → ∀ {e E : ℕ}, e ≤ E → x ^ e ≤ 1 + x ^ E
+@growth_mono : ∀ {s t s' t' : ℝ} {f : ℂ → ℂ}, growthOn s t f → s ≤ s' → t' ≤ t → growthOn s' t' f
+@growth_add : ∀ {s t : ℝ} {f g : ℂ → ℂ}, growthOn s t f → growthOn s t g → growthOn s t fun z => f z + g z
+@growth_mul : ∀ {s t : ℝ} {f g : ℂ → ℂ}, growthOn s t f → growthOn s t g → growthOn s t fun z => f z * g z
+@deriv_growth : ∀ {s t : ℝ} {f : ℂ → ℂ}, Differentiable ℂ f → growthOn (s - 1) (t + 1) f → growthOn s t (deriv f)
+@lift_growth : ∀ {G : ℂ → ℂ},
+  Differentiable ℂ G →
+    ∀ (b : ℕ) (s t : ℝ), growthOn (s - ↑b) (t + ↑b) G → growthOn s t (QuadraticTwists.DiffTrace.lift G b)
+@stripGrowth_of : ∀ {a : ℝ} {F : ℂ → ℂ}, a ≤ 2 → growthOn a 2 F → QuadraticTwists.DiffTrace.stripGrowth a F
+'QuadraticTwists.Arithmetic.RankStripGrowth.deriv_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankStripGrowth.lift_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankStripGrowth.stripGrowth_of' depends on axioms: [propext, Classical.choice, Quot.sound]

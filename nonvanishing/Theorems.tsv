@@ -3122,6 +3122,15 @@ QuadraticTwists/RankSaddle.lean	80	QuadraticTwists.DiffTrace.RankSaddle.split_ma
 QuadraticTwists/RankSaddle.lean	108	QuadraticTwists.DiffTrace.RankSaddle.bound
 QuadraticTwists/RankSaddle.lean	124	QuadraticTwists.DiffTrace.RankSaddle.transfer
 QuadraticTwists/RankSaddle.lean	144	QuadraticTwists.DiffTrace.RankSaddle.uniform
+QuadraticTwists/RankStripGrowth.lean	24	QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
+QuadraticTwists/RankStripGrowth.lean	31	QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
+QuadraticTwists/RankStripGrowth.lean	36	QuadraticTwists.Arithmetic.RankStripGrowth.growth_const
+QuadraticTwists/RankStripGrowth.lean	41	QuadraticTwists.Arithmetic.RankStripGrowth.growth_id
+QuadraticTwists/RankStripGrowth.lean	46	QuadraticTwists.Arithmetic.RankStripGrowth.growth_add
+QuadraticTwists/RankStripGrowth.lean	61	QuadraticTwists.Arithmetic.RankStripGrowth.growth_mul
+QuadraticTwists/RankStripGrowth.lean	80	QuadraticTwists.Arithmetic.RankStripGrowth.deriv_growth
+QuadraticTwists/RankStripGrowth.lean	116	QuadraticTwists.Arithmetic.RankStripGrowth.lift_growth
+QuadraticTwists/RankStripGrowth.lean	148	QuadraticTwists.Arithmetic.RankStripGrowth.stripGrowth_of
 QuadraticTwists/RankTail.lean	19	QuadraticTwists.RankTail.T_cont
 QuadraticTwists/RankTail.lean	25	QuadraticTwists.RankTail.T_cos
 QuadraticTwists/RankTail.lean	36	QuadraticTwists.RankTail.T_norm

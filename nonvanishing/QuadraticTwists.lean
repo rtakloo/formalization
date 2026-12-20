@@ -397,6 +397,7 @@ import QuadraticTwists.RankQuadratureMeasures
 import QuadraticTwists.RankQuadratureNodes
 import QuadraticTwists.RankQuadraturePrime
 import QuadraticTwists.RankSaddle
+import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
 import QuadraticTwists.RankTransform
 import QuadraticTwists.RankWeightSmooth

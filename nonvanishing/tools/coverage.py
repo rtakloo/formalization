@@ -1090,3 +1090,13 @@ rankdk = "Arithmetic.RankDiagonalKernel."
 check(rankdk + "even_shifted", ["DiffTrace.even_eq"])
 check(rankdk + "line_eq", [rankdk + "even_shifted",
                            rankzeta + "lifted_series"])
+rankstrip = "Arithmetic.RankStripGrowth."
+check(rankstrip + "pow_le_aux", [])
+check(rankstrip + "growth_add", [rankstrip + "pow_le_aux"])
+check(rankstrip + "growth_mul", [rankstrip + "pow_le_aux"])
+check(rankstrip + "deriv_growth", [])
+check(rankstrip + "lift_growth", [rankstrip + "deriv_growth",
+                                  rankstrip + "growth_add",
+                                  rankstrip + "growth_mul",
+                                  "DiffTrace.lift_analytic"])
+check(rankstrip + "stripGrowth_of", [])
