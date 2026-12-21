@@ -1216,3 +1216,11 @@ rtd = "Arithmetic.RankTraceDivisors."
 check(rtd + "zero_term", [rzf + "contribution"])
 check(rtd + "one_divisor", [rtd + "zero_term", "Arithmetic.RankTransform.unweighted"])
 check(rtd + "all_divisors", [rtd + "one_divisor"])
+rss = "Arithmetic.RankSecondStart."
+check(rss + "finite", [rss + "insert"])
+check(rss + "split_trace", [rss + "pairing"])
+check(rss + "window", [rss + "finite"])
+rol = "Arithmetic.RankOffLimit."
+check(rol + "limit", [rol + "box_limit", rol + "reordered"])
+check(rol + "exact_split", [rol + "limit", rol + "diagonal_limit", rss + "window", rss + "split_trace"])
+check(rol + "trace_split", [rol + "exact_split", rtd + "all_divisors"])

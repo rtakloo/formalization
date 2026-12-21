@@ -1,4 +1,7 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
+QuadraticTwists.Saddle.ShortArc.integrable_main	Saddle.ShortArc.continuous_main	Saddle.ShortArc.continuous_main Saddle.ShortArc.gap_ne Saddle.ShortArc.interior Saddle.ShortArc.jacobian_cont Saddle.short	Saddle.ArcData Saddle.arc Saddle.gap Saddle.integrand Saddle.wave
+QuadraticTwists.Saddle.ShortArc.substitution	Saddle.ShortArc.continuous_term Saddle.ShortArc.interior Saddle.ShortArc.jacobian_cont Saddle.derivative Saddle.inverse_arc Saddle.short	Saddle.ShortArc.continuous_term Saddle.ShortArc.gap_ne Saddle.ShortArc.interior Saddle.ShortArc.jacobian_cont Saddle.derivative Saddle.inside Saddle.inverse_arc Saddle.short	Saddle.ArcData Saddle.ShortArc.term Saddle.arc Saddle.gap Saddle.integrand Saddle.wave
+QuadraticTwists.Saddle.ShortArc.left_cos			
 QuadraticTwists.Saddle.ShortArc.nonzero_cos	Saddle.ShortArc.left_cos	Saddle.ShortArc.left_cos	Saddle.ShortArc.term Saddle.wave
 QuadraticTwists.Saddle.ShortArc.outside	Saddle.ShortArc.interior Saddle.inverse_arc	Saddle.ShortArc.interior Saddle.inside Saddle.inverse_arc Saddle.short	Saddle.ArcData Saddle.arc Saddle.gap
 QuadraticTwists.Saddle.ShortArc.bound	Saddle.ShortArc.nonzero_cos Saddle.ShortArc.outside Saddle.wave_norm	Saddle.ShortArc.interior Saddle.ShortArc.left_cos Saddle.ShortArc.nonzero_cos Saddle.ShortArc.outside Saddle.inside Saddle.inverse_arc Saddle.short Saddle.wave_norm	Saddle.ArcData Saddle.ShortArc.term Saddle.arc Saddle.gap Saddle.wave

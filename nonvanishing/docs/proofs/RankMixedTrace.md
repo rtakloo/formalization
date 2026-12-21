@@ -346,6 +346,30 @@ term being the residue at the origin.  That move is now in place.
   is one for the two orders of `Rank.indices n`.
 
 
+* [RankSecondStart](../../QuadraticTwists/RankSecondStart.lean) and
+  [RankOffLimit](../../QuadraticTwists/RankOffLimit.lean) repeat the §5
+  window of [SecondStart](SecondStart.md) and
+  [OffSeries](OffSeries.md) for the two differentiated weights.
+  `insert` is Hecke multiplication of the eigenvalue at the trace index
+  against the partial sums of the first weight, `finite` is the window
+
+      mean(λ_r · partial_j · partial_l) = block,
+
+  `split_trace` splits the window into `diag` and `offSum`, and `window`
+  lets the window exhaust the pair trace.  `reordered`, `box_limit` and
+  `limit` carry `offSum` to `RankTraceDivisors.total`, `diagonal_limit`
+  carries `diag` to the inner series of `innerV`, and `exact_split` is
+
+      tracePair = 4 α(r) Σ_{u|r} Σ_i innerV(u, r/u, i) + total.
+
+  With `all_divisors`, `trace_split` is the same identity with `total`
+  replaced by the zero term and the oscillation over the nonzero
+  frequencies.  The window route reaches the form the Poisson machinery
+  consumes; `RankMixedSplit.mixed_split` is the same decomposition in
+  the pair indices of the approximate functional equations, which the
+  diagonal estimates use.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

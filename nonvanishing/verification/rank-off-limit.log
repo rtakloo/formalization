@@ -1,0 +1,78 @@
+RankSecondStart.finite : ∀ (J : Instance) (j l : ℕ),
+  SecondStart.Hecke →
+    ∀ (r N : ℕ),
+      0 < r →
+        (TraceError.mean J.F fun i =>
+            Sieve.eigen J.F i r * (RankSecondStart.partialValue J j i N * RankSecondStart.partialValue J l i N)) =
+          RankSecondStart.block J j l r N
+RankSecondStart.split_trace : ∀ (J : Instance) (j l r N : ℕ),
+  RankSecondStart.block J j l r N = RankSecondStart.diag J j l r N + RankSecondStart.offSum J j l r N
+RankSecondStart.window : ∀ (J : Instance) (j l : ℕ) {η A M C : ℝ} {V W : ℕ → ℝ},
+  SecondStart.Hecke →
+    RankFirst.Data J j V η A M C →
+      RankFirst.Data J l W η A M C →
+        (∀ (n : ℕ), V n = RankKernel.V J j ↑n) →
+          (∀ (n : ℕ), W n = RankKernel.V J l ↑n) →
+            ∀ (r : ℕ),
+              0 < r →
+                Filter.Tendsto (RankSecondStart.block J j l r) Filter.atTop
+                  (nhds (Joint.LogTilt.RankProfile.tracePair J (RankFirst.value J j) (RankFirst.value J l) r))
+RankOffLimit.limit : ∀ (J : Instance) (j l : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    1 ≤ Joint.LogTilt.RankProfile.T J →
+      4 ≤ Sieve.K J →
+        2 ≤ MellinBounds.ell J →
+          Petersson.Inputs →
+            ∀ (r : ℕ),
+              Filter.Tendsto (fun N => ↑(RankSecondStart.offSum J j l r N)) Filter.atTop
+                (nhds (RankTraceDivisors.total J j l r))
+RankOffLimit.diagonal_limit : ∀ (J : Instance) (j l r : ℕ),
+  (∀ u ∈ r.divisors, Summable (RankDiagonalWeight.innerV J j l u (r / u))) →
+    Filter.Tendsto (RankSecondStart.diag J j l r) Filter.atTop
+      (nhds (4 * Sieve.alpha J.D r * ∑ u ∈ r.divisors, ∑' (i : ℕ), RankDiagonalWeight.innerV J j l u (r / u) i))
+RankOffLimit.exact_split : ∀ (J : Instance) (j l : ℕ) {η A M C : ℝ} {V W : ℕ → ℝ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    SecondStart.Hecke →
+      1 ≤ Joint.LogTilt.RankProfile.T J →
+        4 ≤ Sieve.K J →
+          2 ≤ MellinBounds.ell J →
+            Petersson.Inputs →
+              RankFirst.Data J j V η A M C →
+                RankFirst.Data J l W η A M C →
+                  (∀ (n : ℕ), V n = RankKernel.V J j ↑n) →
+                    (∀ (n : ℕ), W n = RankKernel.V J l ↑n) →
+                      ∀ (r : ℕ),
+                        0 < r →
+                          (∀ u ∈ r.divisors, Summable (RankDiagonalWeight.innerV J j l u (r / u))) →
+                            ↑(Joint.LogTilt.RankProfile.tracePair J (RankFirst.value J j) (RankFirst.value J l) r) =
+                              ↑(4 * Sieve.alpha J.D r *
+                                    ∑ u ∈ r.divisors, ∑' (i : ℕ), RankDiagonalWeight.innerV J j l u (r / u) i) +
+                                RankTraceDivisors.total J j l r
+RankOffLimit.trace_split : ∀ (J : Instance) (j l : ℕ) {ι : Type} [inst : Countable ι]
+  (S : QuadraticTwists.DoublePoisson.Partition ι) {η A M C : ℝ} {V W : ℕ → ℝ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    SecondStart.Hecke →
+      QuadraticTwists.DoublePoisson.Formula →
+        Complement.DLMF →
+          2 < Joint.LogTilt.RankProfile.T J →
+            4 ≤ Sieve.K J →
+              4 < Sieve.K J →
+                2 ≤ MellinBounds.ell J →
+                  Petersson.Inputs →
+                    sign J.F J.D = (-1) ^ j →
+                      RankFirst.Data J j V η A M C →
+                        RankFirst.Data J l W η A M C →
+                          (∀ (n : ℕ), V n = RankKernel.V J j ↑n) →
+                            (∀ (n : ℕ), W n = RankKernel.V J l ↑n) →
+                              ∀ (r : ℕ),
+                                0 < r →
+                                  (∀ u ∈ r.divisors, Summable (RankDiagonalWeight.innerV J j l u (r / u))) →
+                                    ↑(Joint.LogTilt.RankProfile.tracePair J (RankFirst.value J j) (RankFirst.value J l)
+                                          r) =
+                                      ↑(4 * Sieve.alpha J.D r *
+                                              ∑ u ∈ r.divisors,
+                                                ∑' (i : ℕ), RankDiagonalWeight.innerV J j l u (r / u) i +
+                                            RankTraceDivisors.zero J j l r) +
+                                        RankTransform.oscillation S J j l r
+'QuadraticTwists.Arithmetic.RankOffLimit.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankOffLimit.trace_split' depends on axioms: [propext, Classical.choice, Quot.sound]

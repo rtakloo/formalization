@@ -3164,6 +3164,12 @@ QuadraticTwists/RankMixedSplit.lean	28	QuadraticTwists.Arithmetic.RankMixedSplit
 QuadraticTwists/RankNumeratorStrip.lean	23	QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff
 QuadraticTwists/RankNumeratorStrip.lean	40	QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth
 QuadraticTwists/RankNumeratorStrip.lean	64	QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift
+QuadraticTwists/RankOffLimit.lean	22	QuadraticTwists.Arithmetic.RankOffLimit.reordered
+QuadraticTwists/RankOffLimit.lean	40	QuadraticTwists.Arithmetic.RankOffLimit.box_limit
+QuadraticTwists/RankOffLimit.lean	52	QuadraticTwists.Arithmetic.RankOffLimit.limit
+QuadraticTwists/RankOffLimit.lean	69	QuadraticTwists.Arithmetic.RankOffLimit.diagonal_limit
+QuadraticTwists/RankOffLimit.lean	88	QuadraticTwists.Arithmetic.RankOffLimit.exact_split
+QuadraticTwists/RankOffLimit.lean	108	QuadraticTwists.Arithmetic.RankOffLimit.trace_split
 QuadraticTwists/RankOffSeries.lean	25	QuadraticTwists.Arithmetic.RankOffSeries.summand
 QuadraticTwists/RankOffSeries.lean	39	QuadraticTwists.Arithmetic.RankOffSeries.root_power
 QuadraticTwists/RankOffSeries.lean	48	QuadraticTwists.Arithmetic.RankOffSeries.root_summable
@@ -3220,6 +3226,11 @@ QuadraticTwists/RankScaledTower.lean	82	QuadraticTwists.Arithmetic.RankScaledTow
 QuadraticTwists/RankScaledTower.lean	90	QuadraticTwists.Arithmetic.RankScaledTower.tower_eq
 QuadraticTwists/RankScaledTower.lean	104	QuadraticTwists.Arithmetic.RankScaledTower.tower_bound
 QuadraticTwists/RankScaledTower.lean	152	QuadraticTwists.Arithmetic.RankScaledTower.lift_tower_bound
+QuadraticTwists/RankSecondStart.lean	27	QuadraticTwists.Arithmetic.RankSecondStart.insert
+QuadraticTwists/RankSecondStart.lean	60	QuadraticTwists.Arithmetic.RankSecondStart.finite
+QuadraticTwists/RankSecondStart.lean	82	QuadraticTwists.Arithmetic.RankSecondStart.pairing
+QuadraticTwists/RankSecondStart.lean	104	QuadraticTwists.Arithmetic.RankSecondStart.split_trace
+QuadraticTwists/RankSecondStart.lean	128	QuadraticTwists.Arithmetic.RankSecondStart.window
 QuadraticTwists/RankStripGrowth.lean	24	QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
 QuadraticTwists/RankStripGrowth.lean	31	QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
 QuadraticTwists/RankStripGrowth.lean	36	QuadraticTwists.Arithmetic.RankStripGrowth.growth_const

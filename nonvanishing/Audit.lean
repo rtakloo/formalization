@@ -3165,6 +3165,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff
 #print axioms QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth
 #print axioms QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift
+#print axioms QuadraticTwists.Arithmetic.RankOffLimit.reordered
+#print axioms QuadraticTwists.Arithmetic.RankOffLimit.box_limit
+#print axioms QuadraticTwists.Arithmetic.RankOffLimit.limit
+#print axioms QuadraticTwists.Arithmetic.RankOffLimit.diagonal_limit
+#print axioms QuadraticTwists.Arithmetic.RankOffLimit.exact_split
+#print axioms QuadraticTwists.Arithmetic.RankOffLimit.trace_split
 #print axioms QuadraticTwists.Arithmetic.RankOffSeries.summand
 #print axioms QuadraticTwists.Arithmetic.RankOffSeries.root_power
 #print axioms QuadraticTwists.Arithmetic.RankOffSeries.root_summable
@@ -3221,6 +3227,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankScaledTower.tower_eq
 #print axioms QuadraticTwists.Arithmetic.RankScaledTower.tower_bound
 #print axioms QuadraticTwists.Arithmetic.RankScaledTower.lift_tower_bound
+#print axioms QuadraticTwists.Arithmetic.RankSecondStart.insert
+#print axioms QuadraticTwists.Arithmetic.RankSecondStart.finite
+#print axioms QuadraticTwists.Arithmetic.RankSecondStart.pairing
+#print axioms QuadraticTwists.Arithmetic.RankSecondStart.split_trace
+#print axioms QuadraticTwists.Arithmetic.RankSecondStart.window
 #print axioms QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
 #print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
 #print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_const

@@ -3165,6 +3165,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff
 #check @QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth
 #check @QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift
+#check @QuadraticTwists.Arithmetic.RankOffLimit.reordered
+#check @QuadraticTwists.Arithmetic.RankOffLimit.box_limit
+#check @QuadraticTwists.Arithmetic.RankOffLimit.limit
+#check @QuadraticTwists.Arithmetic.RankOffLimit.diagonal_limit
+#check @QuadraticTwists.Arithmetic.RankOffLimit.exact_split
+#check @QuadraticTwists.Arithmetic.RankOffLimit.trace_split
 #check @QuadraticTwists.Arithmetic.RankOffSeries.summand
 #check @QuadraticTwists.Arithmetic.RankOffSeries.root_power
 #check @QuadraticTwists.Arithmetic.RankOffSeries.root_summable
@@ -3221,6 +3227,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankScaledTower.tower_eq
 #check @QuadraticTwists.Arithmetic.RankScaledTower.tower_bound
 #check @QuadraticTwists.Arithmetic.RankScaledTower.lift_tower_bound
+#check @QuadraticTwists.Arithmetic.RankSecondStart.insert
+#check @QuadraticTwists.Arithmetic.RankSecondStart.finite
+#check @QuadraticTwists.Arithmetic.RankSecondStart.pairing
+#check @QuadraticTwists.Arithmetic.RankSecondStart.split_trace
+#check @QuadraticTwists.Arithmetic.RankSecondStart.window
 #check @QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
 #check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
 #check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_const
