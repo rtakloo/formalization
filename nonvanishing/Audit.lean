@@ -3105,6 +3105,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DoublePoisson.Rank.error_bound
 #print axioms QuadraticTwists.DoublePoisson.Rank.scale_limits
 #print axioms QuadraticTwists.DoublePoisson.Rank.truncate
+#print axioms QuadraticTwists.DoublePoisson.Rank.wave_truncate
+#print axioms QuadraticTwists.DoublePoisson.Rank.wave_total
 #print axioms QuadraticTwists.Arithmetic.RankFirst.modified_integrable
 #print axioms QuadraticTwists.Arithmetic.RankFirst.terms
 #print axioms QuadraticTwists.Arithmetic.RankFirst.term_norm

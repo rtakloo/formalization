@@ -470,6 +470,19 @@ term being the residue at the origin.  That move is now in place.
   does not see the weight.
 
 
+  `window` is the window of the differentiated waves, `wave_truncate`
+  the truncation of one pair of divisors, and `wave_total` the
+  truncation of the whole oscillation: summing over the divisors of `r`
+  costs the divisor count, which `Window.summed` absorbs into one extra
+  power of the weight, so for every exponent
+
+      ‖oscillation r - exterior (window) r‖ ≤ C K^(-R)
+
+  whenever `q² r ≤ K`.  The differentiated oscillation of `trace_split`
+  is therefore reduced, to any power of the weight, to a finite sum of
+  dyadic boxes over a finite range of moduli.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

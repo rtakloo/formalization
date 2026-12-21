@@ -1,5 +1,6 @@
 import QuadraticTwists.RankDropBound
 import QuadraticTwists.FiniteWindow
+import QuadraticTwists.RankTransform
 
 /-! # The finite window of §21.1
 
@@ -85,5 +86,45 @@ theorem truncate (st : DiffTrace.StirlingRatio) (hgs : DiffTrace.GaussianShift)
   have ht' := apply_bound J hgs A i k hT hK hell j l hu hv (Window.boxes J Q v ξ)
     ha hb.1.1 hb.1.2 hb.2.1 hb.2.2
   exact (error_bound J i k j l u hd ht'.1).trans ht'.2
+
+/-- The finite window of the differentiated waves. -/
+def window (J : Instance) (j l u v : ℕ) (ξ : ℝ) : ℂ :=
+  finiteSum J (individual (Transform.datum J)) (individual (Transform.datum J))
+    j l u v ξ
+
+theorem wave_truncate (st : DiffTrace.StirlingRatio) (hgs : DiffTrace.GaussianShift)
+    (A : Formula) (j l : ℕ) {R : ℝ}
+    (hξ : 0 < ξ) (hsmall : ξ ≤ 1/20) (hR : 0 < R) :
+    ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ Sieve.K J → 2 < T J → 2 < Sieve.K J →
+      2 ≤ MellinBounds.ell J → ((⌈(R+4)/(ξ/2)+2⌉₊:ℝ)+1) ≤ MellinBounds.ell J →
+      ∀ u v : ℕ, 0 < u → 0 < v → (J.D.q:ℝ)^2*v ≤ Sieve.K J →
+      ‖Arithmetic.RankTransform.waves Dyadic.partition J j l u v - window J j l u v ξ‖
+        ≤ C * Sieve.K J^(-R) := by
+  obtain ⟨C,K₀,hC,h⟩ := truncate st hgs A j l hξ hsmall hR
+  refine ⟨C,K₀,hC,?_⟩
+  intro J hk hT hK hell hell' u v hu hv hs
+  unfold window Arithmetic.RankTransform.waves Arithmetic.RankTransform.term Arithmetic.RankTransform.wave
+  have h' := h J hk hT hK hell hell' (Transform.datum J).q (Transform.datum J)
+    (Transform.datum J) (individual (Transform.datum J))
+    (individual (Transform.datum J)) rfl rfl (Gauss.nat_value J.D)
+    (Gauss.nat_value J.D) u v hu hv hs
+  unfold full at h'
+  exact h'
+
+/-- **The finite window of the differentiated oscillation.** -/
+theorem wave_total (st : DiffTrace.StirlingRatio) (hgs : DiffTrace.GaussianShift)
+    (A : Formula) (j l : ℕ) {R : ℝ}
+    (hξ : 0 < ξ) (hsmall : ξ ≤ 1/20) (hR : 0 < R) :
+    ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ Sieve.K J → 2 < T J → 2 < Sieve.K J →
+      2 ≤ MellinBounds.ell J → ((⌈(R+1+4)/(ξ/2)+2⌉₊:ℝ)+1) ≤ MellinBounds.ell J →
+      ∀ r : ℕ, (J.D.q:ℝ)^2*r ≤ Sieve.K J →
+      ‖Arithmetic.RankTransform.oscillation Dyadic.partition J j l r -
+        Window.exterior J (fun u v => window J j l u v ξ) r‖ ≤ C * Sieve.K J^(-R) := by
+  obtain ⟨C,K₀,hC,h⟩ := wave_truncate st hgs A j l hξ hsmall (show 0 < R+1 by positivity)
+  refine ⟨8*π*C,K₀,by positivity,?_⟩
+  intro J hk hT hK hell hell' r hr
+  exact Window.summed J J.D.positive hr hC
+    (Arithmetic.RankTransform.waves Dyadic.partition J j l)
+    (fun u v => window J j l u v ξ) (fun u v => h J hk hT hK hell hell' u v)
 
 end QuadraticTwists.DoublePoisson.Rank

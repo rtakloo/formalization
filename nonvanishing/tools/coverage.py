@@ -1258,3 +1258,5 @@ check(rbw + "omitted", ["Arithmetic.RankDyadicTail.uniform", rbw + "apply_bound"
   rbw + "original_absolute", "DoublePoisson.guarded"])
 check(rbw + "truncate", ["Arithmetic.RankDyadicTail.uniform",
   rbw + "apply_bound", rbw + "error_bound", "DoublePoisson.Window.keep"])
+check(rbw + "wave_truncate", [rbw + "truncate"])
+check(rbw + "wave_total", [rbw + "wave_truncate", "DoublePoisson.Window.summed"])

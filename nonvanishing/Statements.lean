@@ -3105,6 +3105,8 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.error_bound
 #check @QuadraticTwists.DoublePoisson.Rank.scale_limits
 #check @QuadraticTwists.DoublePoisson.Rank.truncate
+#check @QuadraticTwists.DoublePoisson.Rank.wave_truncate
+#check @QuadraticTwists.DoublePoisson.Rank.wave_total
 #check @QuadraticTwists.Arithmetic.RankFirst.modified_integrable
 #check @QuadraticTwists.Arithmetic.RankFirst.terms
 #check @QuadraticTwists.Arithmetic.RankFirst.term_norm

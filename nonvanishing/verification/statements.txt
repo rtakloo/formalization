@@ -25234,6 +25234,53 @@ QuadraticTwists.Arithmetic.RankEulerZero.coprime_error : QuadraticTwists.DiffTra
                                                   ‖QuadraticTwists.DoublePoisson.Rank.full J i k j l u v -
                                                         QuadraticTwists.DoublePoisson.Rank.finiteSum J i k j l u v ξ‖ ≤
                                                     C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-R)
+@QuadraticTwists.DoublePoisson.Rank.wave_truncate : ∀ {ξ : ℝ},
+  QuadraticTwists.DiffTrace.StirlingRatio →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      QuadraticTwists.DoublePoisson.Formula →
+        ∀ (j l : ℕ) {R : ℝ},
+          0 < ξ →
+            ξ ≤ 1 / 20 →
+              0 < R →
+                ∃ C K₀,
+                  0 < C ∧
+                    ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                      K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                          2 < QuadraticTwists.Arithmetic.Sieve.K J →
+                            2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                              ↑⌈(R + 4) / (ξ / 2) + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                ∀ (u v : ℕ),
+                                  0 < u →
+                                    0 < v →
+                                      ↑J.D.q ^ 2 * ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                                        ‖QuadraticTwists.Arithmetic.RankTransform.waves
+                                                QuadraticTwists.DoublePoisson.Dyadic.partition J j l u v -
+                                              QuadraticTwists.DoublePoisson.Rank.window J j l u v ξ‖ ≤
+                                          C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-R)
+@QuadraticTwists.DoublePoisson.Rank.wave_total : ∀ {ξ : ℝ},
+  QuadraticTwists.DiffTrace.StirlingRatio →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      QuadraticTwists.DoublePoisson.Formula →
+        ∀ (j l : ℕ) {R : ℝ},
+          0 < ξ →
+            ξ ≤ 1 / 20 →
+              0 < R →
+                ∃ C K₀,
+                  0 < C ∧
+                    ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                      K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                          2 < QuadraticTwists.Arithmetic.Sieve.K J →
+                            2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                              ↑⌈(R + 1 + 4) / (ξ / 2) + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                ∀ (r : ℕ),
+                                  ↑J.D.q ^ 2 * ↑r ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                                    ‖QuadraticTwists.Arithmetic.RankTransform.oscillation
+                                            QuadraticTwists.DoublePoisson.Dyadic.partition J j l r -
+                                          QuadraticTwists.DoublePoisson.Window.exterior J
+                                            (fun u v => QuadraticTwists.DoublePoisson.Rank.window J j l u v ξ) r‖ ≤
+                                      C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-R)
 QuadraticTwists.Arithmetic.RankFirst.modified_integrable : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
   1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
     MeasureTheory.Integrable (QuadraticTwists.Arithmetic.RankFirst.modified J j) MeasureTheory.volume
