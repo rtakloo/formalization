@@ -1344,3 +1344,14 @@ check("SaddleSum.Rank.entry_bound", ["SaddleSum.Rank.summed_remainder",
 check(rrd + "expansion_at", [spr + "expansion"])
 check(rrd + "remainder_estimate", ["SaddleSum.Rank.entry_bound",
   rrd + "expansion_at", "Arithmetic.Reduction.amp"])
+
+rhy = "Arithmetic.RankHyperbola."
+check(rhy + "split_index", ["Arithmetic.RankOffLimit.trace_split", rhy + "as_entry"])
+check(rhy + "split_dual", [rhy + "split_index", rhy + "entry_split", "Arithmetic.Hyperbola.reindex"])
+check(rrd + "split_uniform", ["Arithmetic.RankWeightData.data_pair",
+  "Arithmetic.RankDiagonalWeight.inner_weight", rhy + "split_dual",
+  spr + "tilt_large"])
+check(rrd + "rank_deduction", ["Aggregate.weighted_bound"])
+check(rrd + "construct_of_expansion", [rrd + "split_uniform",
+  rrd + "remainder_estimate_of_expansion", "Arithmetic.Reduction.enlarge"])
+check(rrd + "equation_rank", [rrd + "rank_deduction", rrd + "construct_of_expansion"])

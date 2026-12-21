@@ -3030,6 +3030,11 @@ QuadraticTwists/RankComplement.lean	176	QuadraticTwists.Arithmetic.RankComplemen
 QuadraticTwists/RankComplement.lean	191	QuadraticTwists.Arithmetic.RankComplement.complex_complement
 QuadraticTwists/RankComplement.lean	219	QuadraticTwists.Arithmetic.RankComplement.bessel_complement
 QuadraticTwists/RankComplement.lean	244	QuadraticTwists.Arithmetic.RankComplement.absolute
+QuadraticTwists/RankConstruction.lean	45	QuadraticTwists.Arithmetic.RankReduction.split_uniform
+QuadraticTwists/RankConstruction.lean	77	QuadraticTwists.Arithmetic.RankReduction.rank_saddle_range
+QuadraticTwists/RankConstruction.lean	122	QuadraticTwists.Arithmetic.RankReduction.rank_deduction
+QuadraticTwists/RankConstruction.lean	133	QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion
+QuadraticTwists/RankConstruction.lean	177	QuadraticTwists.Arithmetic.RankReduction.equation_rank
 QuadraticTwists/RankDiagonalGrowth.lean	21	QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured
 QuadraticTwists/RankDiagonalGrowth.lean	36	QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale
 QuadraticTwists/RankDiagonalGrowth.lean	57	QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth
@@ -3364,6 +3369,9 @@ QuadraticTwists/RankSecondStart.lean	60	QuadraticTwists.Arithmetic.RankSecondSta
 QuadraticTwists/RankSecondStart.lean	82	QuadraticTwists.Arithmetic.RankSecondStart.pairing
 QuadraticTwists/RankSecondStart.lean	104	QuadraticTwists.Arithmetic.RankSecondStart.split_trace
 QuadraticTwists/RankSecondStart.lean	128	QuadraticTwists.Arithmetic.RankSecondStart.window
+QuadraticTwists/RankSplitDual.lean	35	QuadraticTwists.Arithmetic.RankHyperbola.as_entry
+QuadraticTwists/RankSplitDual.lean	44	QuadraticTwists.Arithmetic.RankHyperbola.split_index
+QuadraticTwists/RankSplitDual.lean	71	QuadraticTwists.Arithmetic.RankHyperbola.split_dual
 QuadraticTwists/RankStationWeight.lean	28	QuadraticTwists.StationWeight.Rank.A_one
 QuadraticTwists/RankStationWeight.lean	33	QuadraticTwists.StationWeight.Rank.B_one
 QuadraticTwists/RankStationWeight.lean	38	QuadraticTwists.StationWeight.Rank.A_le

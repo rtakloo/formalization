@@ -24673,6 +24673,52 @@ QuadraticTwists.Arithmetic.RankComplement.absolute : ∀ (J : QuadraticTwists.Ar
                     (4 * Real.pi * √(r * y) / ↑J.D.q) /
                 √y)
             (Set.Ioi 0) MeasureTheory.volume
+QuadraticTwists.Arithmetic.RankReduction.split_uniform : QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+  ∀ (j l : ℕ),
+    ∃ K₀,
+      ∀ (J : QuadraticTwists.Arithmetic.Instance),
+        K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+          QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+            QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ l →
+              ∀ (R : ℝ),
+                0 ≤ R →
+                  ∀ (β : ℕ → ℝ),
+                    QuadraticTwists.Aggregate.dual R β (QuadraticTwists.Arithmetic.RankHyperbola.pairError J j l) =
+                      QuadraticTwists.Aggregate.test R β (QuadraticTwists.Arithmetic.RankHyperbola.diagonal J j l) +
+                          QuadraticTwists.Arithmetic.Hyperbola.pairSum R β
+                            (QuadraticTwists.Arithmetic.RankHyperbola.residual J j l) +
+                        QuadraticTwists.Arithmetic.Hyperbola.pairSum R β
+                          (QuadraticTwists.Arithmetic.RankHyperbola.entry J
+                            (QuadraticTwists.Arithmetic.RankHyperbola.model J j l))
+@QuadraticTwists.Arithmetic.RankReduction.rank_saddle_range : ∀ {j l : ℕ} {J : QuadraticTwists.Arithmetic.Instance}
+  {η R : ℝ},
+  QuadraticTwists.Arithmetic.RankReduction.RankRange J j l η R →
+    ∀ {u v : ℕ},
+      u ∈ QuadraticTwists.Aggregate.indices R →
+        v ∈ QuadraticTwists.Aggregate.indices (R / ↑u) →
+          ↑J.D.q ^ 2 * (↑u * ↑v) ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η)
+@QuadraticTwists.Arithmetic.RankReduction.rank_deduction : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < ε →
+    QuadraticTwists.Arithmetic.RankReduction.RankConstruction j l η (ε / 2) →
+      QuadraticTwists.Arithmetic.RankReduction.RankConclusion j l η ε
+@QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion : ∀ {η δ : ℝ} {j l : ℕ},
+  0 < η →
+    0 < δ →
+      QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+        QuadraticTwists.Arithmetic.Cost.DivisorBound →
+          QuadraticTwists.Arithmetic.RankReduction.DiagonalBound j l η →
+            QuadraticTwists.Arithmetic.RankReduction.ExpansionAt j l η →
+              QuadraticTwists.Arithmetic.RankReduction.Separated j l η δ →
+                QuadraticTwists.Arithmetic.RankReduction.RankConstruction j l η δ
+@QuadraticTwists.Arithmetic.RankReduction.equation_rank : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+        QuadraticTwists.Arithmetic.Cost.DivisorBound →
+          QuadraticTwists.Arithmetic.RankReduction.DiagonalBound j l η →
+            QuadraticTwists.Arithmetic.RankReduction.ExpansionAt j l η →
+              QuadraticTwists.Arithmetic.RankReduction.Separated j l η (ε / 2) →
+                QuadraticTwists.Arithmetic.RankReduction.RankConclusion j l η ε
 @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured : ∀ {s t : ℝ} {f : ℂ → ℂ} {w : ℂ} {C : ℝ} {d : ℕ},
   0 ≤ C →
     (∀ (z : ℂ), z.re ∈ Set.Icc s t → z ≠ w → ‖f z‖ ≤ C * (1 + ‖z‖ ^ d)) →
@@ -27790,6 +27836,66 @@ QuadraticTwists.Arithmetic.RankSecondStart.window : ∀ (J : QuadraticTwists.Ari
                     (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tracePair J
                       (QuadraticTwists.Arithmetic.RankFirst.value J j) (QuadraticTwists.Arithmetic.RankFirst.value J l)
                       r))
+QuadraticTwists.Arithmetic.RankHyperbola.as_entry : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l u v : ℕ),
+  (QuadraticTwists.Arithmetic.RankTransform.part QuadraticTwists.DoublePoisson.Dyadic.partition J j l u v).re /
+      √↑(u * v) =
+    QuadraticTwists.Arithmetic.RankHyperbola.entry J (QuadraticTwists.Arithmetic.RankHyperbola.raw J j l) u v
+QuadraticTwists.Arithmetic.RankHyperbola.split_index : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ)
+  {η A M C : ℝ} {V W : ℕ → ℝ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.Arithmetic.SecondStart.Hecke →
+      QuadraticTwists.DoublePoisson.Formula →
+        QuadraticTwists.Arithmetic.Complement.DLMF →
+          2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+            4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+              4 < QuadraticTwists.Arithmetic.Sieve.K J →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                  QuadraticTwists.Arithmetic.Petersson.Inputs →
+                    QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+                      QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+                        QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+                          (∀ (n : ℕ), V n = QuadraticTwists.Arithmetic.RankKernel.V J j ↑n) →
+                            (∀ (n : ℕ), W n = QuadraticTwists.Arithmetic.RankKernel.V J l ↑n) →
+                              ∀ (r : ℕ),
+                                0 < r →
+                                  (∀ u ∈ r.divisors,
+                                      Summable (QuadraticTwists.Arithmetic.RankDiagonalWeight.innerV J j l u (r / u))) →
+                                    QuadraticTwists.Arithmetic.RankHyperbola.pairError J j l r / √↑r =
+                                      QuadraticTwists.Arithmetic.RankHyperbola.diagonal J j l r +
+                                        ∑ u ∈ r.divisors,
+                                          QuadraticTwists.Arithmetic.RankHyperbola.entry J
+                                            (QuadraticTwists.Arithmetic.RankHyperbola.raw J j l) u (r / u)
+QuadraticTwists.Arithmetic.RankHyperbola.split_dual : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ)
+  {η A M C : ℝ} {V W : ℕ → ℝ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.Arithmetic.SecondStart.Hecke →
+      QuadraticTwists.DoublePoisson.Formula →
+        QuadraticTwists.Arithmetic.Complement.DLMF →
+          2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+            4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+              4 < QuadraticTwists.Arithmetic.Sieve.K J →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                  QuadraticTwists.Arithmetic.Petersson.Inputs →
+                    QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+                      QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →
+                        QuadraticTwists.Arithmetic.RankFirst.Data J l W η A M C →
+                          (∀ (n : ℕ), V n = QuadraticTwists.Arithmetic.RankKernel.V J j ↑n) →
+                            (∀ (n : ℕ), W n = QuadraticTwists.Arithmetic.RankKernel.V J l ↑n) →
+                              (∀ (r u : ℕ),
+                                  u ∈ r.divisors →
+                                    Summable (QuadraticTwists.Arithmetic.RankDiagonalWeight.innerV J j l u (r / u))) →
+                                ∀ {R : ℝ},
+                                  0 ≤ R →
+                                    ∀ (β : ℕ → ℝ),
+                                      QuadraticTwists.Aggregate.dual R β
+                                          (QuadraticTwists.Arithmetic.RankHyperbola.pairError J j l) =
+                                        QuadraticTwists.Aggregate.test R β
+                                              (QuadraticTwists.Arithmetic.RankHyperbola.diagonal J j l) +
+                                            QuadraticTwists.Arithmetic.Hyperbola.pairSum R β
+                                              (QuadraticTwists.Arithmetic.RankHyperbola.residual J j l) +
+                                          QuadraticTwists.Arithmetic.Hyperbola.pairSum R β
+                                            (QuadraticTwists.Arithmetic.RankHyperbola.entry J
+                                              (QuadraticTwists.Arithmetic.RankHyperbola.model J j l))
 @QuadraticTwists.StationWeight.Rank.A_one : ∀ {Z : ℕ} {t : QuadraticTwists.SaddleSum.Triple},
   QuadraticTwists.SaddleSum.Candidate Z t → 1 ≤ QuadraticTwists.SaddleMellin.A t
 @QuadraticTwists.StationWeight.Rank.B_one : ∀ {Z : ℕ} {t : QuadraticTwists.SaddleSum.Triple},

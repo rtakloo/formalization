@@ -1,0 +1,91 @@
+RankHyperbola.as_entry : ∀ (J : Instance) (j l u v : ℕ),
+  (RankTransform.part QuadraticTwists.DoublePoisson.Dyadic.partition J j l u v).re / √↑(u * v) =
+    RankHyperbola.entry J (RankHyperbola.raw J j l) u v
+RankHyperbola.split_index : ∀ (J : Instance) (j l : ℕ) {η A M C : ℝ} {V W : ℕ → ℝ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    SecondStart.Hecke →
+      QuadraticTwists.DoublePoisson.Formula →
+        Complement.DLMF →
+          2 < Joint.LogTilt.RankProfile.T J →
+            4 ≤ Sieve.K J →
+              4 < Sieve.K J →
+                2 ≤ MellinBounds.ell J →
+                  Petersson.Inputs →
+                    sign J.F J.D = (-1) ^ j →
+                      RankFirst.Data J j V η A M C →
+                        RankFirst.Data J l W η A M C →
+                          (∀ (n : ℕ), V n = RankKernel.V J j ↑n) →
+                            (∀ (n : ℕ), W n = RankKernel.V J l ↑n) →
+                              ∀ (r : ℕ),
+                                0 < r →
+                                  (∀ u ∈ r.divisors, Summable (RankDiagonalWeight.innerV J j l u (r / u))) →
+                                    RankHyperbola.pairError J j l r / √↑r =
+                                      RankHyperbola.diagonal J j l r +
+                                        ∑ u ∈ r.divisors, RankHyperbola.entry J (RankHyperbola.raw J j l) u (r / u)
+RankHyperbola.split_dual : ∀ (J : Instance) (j l : ℕ) {η A M C : ℝ} {V W : ℕ → ℝ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    SecondStart.Hecke →
+      QuadraticTwists.DoublePoisson.Formula →
+        Complement.DLMF →
+          2 < Joint.LogTilt.RankProfile.T J →
+            4 ≤ Sieve.K J →
+              4 < Sieve.K J →
+                2 ≤ MellinBounds.ell J →
+                  Petersson.Inputs →
+                    sign J.F J.D = (-1) ^ j →
+                      RankFirst.Data J j V η A M C →
+                        RankFirst.Data J l W η A M C →
+                          (∀ (n : ℕ), V n = RankKernel.V J j ↑n) →
+                            (∀ (n : ℕ), W n = RankKernel.V J l ↑n) →
+                              (∀ (r u : ℕ), u ∈ r.divisors → Summable (RankDiagonalWeight.innerV J j l u (r / u))) →
+                                ∀ {R : ℝ},
+                                  0 ≤ R →
+                                    ∀ (β : ℕ → ℝ),
+                                      QuadraticTwists.Aggregate.dual R β (RankHyperbola.pairError J j l) =
+                                        QuadraticTwists.Aggregate.test R β (RankHyperbola.diagonal J j l) +
+                                            Hyperbola.pairSum R β (RankHyperbola.residual J j l) +
+                                          Hyperbola.pairSum R β (RankHyperbola.entry J (RankHyperbola.model J j l))
+RankReduction.SplitInputs : Prop
+RankReduction.RankRange : Instance → ℕ → ℕ → ℝ → ℝ → Prop
+RankReduction.split_uniform : RankReduction.SplitInputs →
+  ∀ (j l : ℕ),
+    ∃ K₀,
+      ∀ (J : Instance),
+        K₀ ≤ Sieve.K J →
+          sign J.F J.D = (-1) ^ j →
+            sign J.F J.D = (-1) ^ l →
+              ∀ (R : ℝ),
+                0 ≤ R →
+                  ∀ (β : ℕ → ℝ),
+                    QuadraticTwists.Aggregate.dual R β (RankHyperbola.pairError J j l) =
+                      QuadraticTwists.Aggregate.test R β (RankHyperbola.diagonal J j l) +
+                          Hyperbola.pairSum R β (RankHyperbola.residual J j l) +
+                        Hyperbola.pairSum R β (RankHyperbola.entry J (RankHyperbola.model J j l))
+RankReduction.Packets : Instance → ℕ → ℕ → ℝ → ℝ → QuadraticTwists.Aggregate.Expansion → Prop
+RankReduction.Separated : ℕ → ℕ → ℝ → ℝ → Prop
+RankReduction.DiagonalBound : ℕ → ℕ → ℝ → Prop
+RankReduction.RankConstruction : ℕ → ℕ → ℝ → ℝ → Prop
+RankReduction.RankConclusion : ℕ → ℕ → ℝ → ℝ → Prop
+@RankReduction.rank_deduction : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < ε → RankReduction.RankConstruction j l η (ε / 2) → RankReduction.RankConclusion j l η ε
+@RankReduction.construct_of_expansion : ∀ {η δ : ℝ} {j l : ℕ},
+  0 < η →
+    0 < δ →
+      RankReduction.SplitInputs →
+        Cost.DivisorBound →
+          RankReduction.DiagonalBound j l η →
+            RankReduction.ExpansionAt j l η → RankReduction.Separated j l η δ → RankReduction.RankConstruction j l η δ
+@RankReduction.equation_rank : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      RankReduction.SplitInputs →
+        Cost.DivisorBound →
+          RankReduction.DiagonalBound j l η →
+            RankReduction.ExpansionAt j l η →
+              RankReduction.Separated j l η (ε / 2) → RankReduction.RankConclusion j l η ε
+'QuadraticTwists.Arithmetic.RankHyperbola.split_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankReduction.split_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.RankReduction.equation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

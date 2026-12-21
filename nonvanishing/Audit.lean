@@ -3031,6 +3031,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankComplement.complex_complement
 #print axioms QuadraticTwists.Arithmetic.RankComplement.bessel_complement
 #print axioms QuadraticTwists.Arithmetic.RankComplement.absolute
+#print axioms QuadraticTwists.Arithmetic.RankReduction.split_uniform
+#print axioms QuadraticTwists.Arithmetic.RankReduction.rank_saddle_range
+#print axioms QuadraticTwists.Arithmetic.RankReduction.rank_deduction
+#print axioms QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion
+#print axioms QuadraticTwists.Arithmetic.RankReduction.equation_rank
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth
@@ -3365,6 +3370,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankSecondStart.pairing
 #print axioms QuadraticTwists.Arithmetic.RankSecondStart.split_trace
 #print axioms QuadraticTwists.Arithmetic.RankSecondStart.window
+#print axioms QuadraticTwists.Arithmetic.RankHyperbola.as_entry
+#print axioms QuadraticTwists.Arithmetic.RankHyperbola.split_index
+#print axioms QuadraticTwists.Arithmetic.RankHyperbola.split_dual
 #print axioms QuadraticTwists.StationWeight.Rank.A_one
 #print axioms QuadraticTwists.StationWeight.Rank.B_one
 #print axioms QuadraticTwists.StationWeight.Rank.A_le

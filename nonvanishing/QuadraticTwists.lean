@@ -385,6 +385,7 @@ import QuadraticTwists.RankCandidateExpansion
 import QuadraticTwists.RankCandidateSum
 import QuadraticTwists.RankCandidateTrace
 import QuadraticTwists.RankComplement
+import QuadraticTwists.RankConstruction
 import QuadraticTwists.RankDiagonalGrowth
 import QuadraticTwists.RankDiagonalInner
 import QuadraticTwists.RankDiagonalKernel
@@ -433,6 +434,7 @@ import QuadraticTwists.RankSaddle
 import QuadraticTwists.RankSaddleGeometry
 import QuadraticTwists.RankScaledTower
 import QuadraticTwists.RankSecondStart
+import QuadraticTwists.RankSplitDual
 import QuadraticTwists.RankStationWeight
 import QuadraticTwists.RankStationaryPhase
 import QuadraticTwists.RankStripGrowth

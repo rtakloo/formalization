@@ -3031,6 +3031,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankComplement.complex_complement
 #check @QuadraticTwists.Arithmetic.RankComplement.bessel_complement
 #check @QuadraticTwists.Arithmetic.RankComplement.absolute
+#check @QuadraticTwists.Arithmetic.RankReduction.split_uniform
+#check @QuadraticTwists.Arithmetic.RankReduction.rank_saddle_range
+#check @QuadraticTwists.Arithmetic.RankReduction.rank_deduction
+#check @QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion
+#check @QuadraticTwists.Arithmetic.RankReduction.equation_rank
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth
@@ -3365,6 +3370,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankSecondStart.pairing
 #check @QuadraticTwists.Arithmetic.RankSecondStart.split_trace
 #check @QuadraticTwists.Arithmetic.RankSecondStart.window
+#check @QuadraticTwists.Arithmetic.RankHyperbola.as_entry
+#check @QuadraticTwists.Arithmetic.RankHyperbola.split_index
+#check @QuadraticTwists.Arithmetic.RankHyperbola.split_dual
 #check @QuadraticTwists.StationWeight.Rank.A_one
 #check @QuadraticTwists.StationWeight.Rank.B_one
 #check @QuadraticTwists.StationWeight.Rank.A_le

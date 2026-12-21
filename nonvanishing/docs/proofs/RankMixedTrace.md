@@ -699,6 +699,29 @@ term being the residue at the origin.  That move is now in place.
   arithmetic summation of §7 asks for.
 
 
+* [RankSplitDual](../../QuadraticTwists/RankSplitDual.lean) normalizes the
+  split of `RankOffLimit.trace_split` by the Hecke index: `as_entry` reads one
+  divisor pair of the oscillation as one entry, `split_index` writes the error
+  at one index as a diagonal term plus the entries of its divisors, and
+  `split_dual` is the summed form -- the dual sum of the differentiated error
+  is a diagonal test sum, the residual of the stationary model, and the
+  stationary model itself.
+
+* [RankConstruction](../../QuadraticTwists/RankConstruction.lean) makes that
+  split uniform in the instance.  `SplitInputs` collects the premises of
+  §§5, 20 and 21.1 that it uses, and `split_uniform` discharges every
+  remaining hypothesis from them and a threshold on the weight:
+  `RankWeightData.data_pair` supplies both approximate functional equations,
+  `RankDiagonalWeight.inner_weight` the summability of the inner series, and
+  `StationaryPhase.Rank.tilt_large` the lower bound on the tilt.  What is left
+  is named: `Packets` and `Separated` for the lattice counting of §8 applied
+  to the differentiated stationary terms, and `DiagonalBound` for the
+  evaluation of the differentiated diagonal.  `construct_of_expansion` shows
+  that those two, with `remainder_estimate_of_expansion`, give
+  `Aggregate.Estimates` for the differentiated error, and `equation_rank`
+  concludes `weighted R (pairError J j l) ≤ C·K^(-1/3+ε)·q^(2/3)·√R`.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
