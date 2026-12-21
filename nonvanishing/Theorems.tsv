@@ -3350,6 +3350,15 @@ QuadraticTwists/RankUniform.lean	227	QuadraticTwists.Arithmetic.RankUniform.deca
 QuadraticTwists/RankWeightData.lean	19	QuadraticTwists.Arithmetic.RankWeightData.mono
 QuadraticTwists/RankWeightData.lean	43	QuadraticTwists.Arithmetic.RankWeightData.data
 QuadraticTwists/RankWeightData.lean	95	QuadraticTwists.Arithmetic.RankWeightData.data_pair
+QuadraticTwists/RankWeightJet.lean	24	QuadraticTwists.DiffTrace.RankWeight.E_smooth
+QuadraticTwists/RankWeightJet.lean	30	QuadraticTwists.DiffTrace.RankWeight.E_iter_smooth
+QuadraticTwists/RankWeightJet.lean	38	QuadraticTwists.DiffTrace.RankWeight.E_iter_add
+QuadraticTwists/RankWeightJet.lean	60	QuadraticTwists.DiffTrace.RankWeight.residue_smooth
+QuadraticTwists/RankWeightJet.lean	67	QuadraticTwists.DiffTrace.RankWeight.poly_smooth
+QuadraticTwists/RankWeightJet.lean	74	QuadraticTwists.DiffTrace.RankWeight.weight_smooth
+QuadraticTwists/RankWeightJet.lean	78	QuadraticTwists.DiffTrace.RankWeight.remainder_smooth
+QuadraticTwists/RankWeightJet.lean	91	QuadraticTwists.DiffTrace.RankWeight.B_smooth
+QuadraticTwists/RankWeightJet.lean	98	QuadraticTwists.DiffTrace.RankWeight.V_jets
 QuadraticTwists/RankWeightSmooth.lean	19	QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 QuadraticTwists/RankWeightSmooth.lean	27	QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 QuadraticTwists/RankWeightSmooth.lean	46	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

@@ -523,6 +523,25 @@ term being the residue at the origin.  That move is now in place.
   is the bound the amplitude of §§6-7 needs below the critical scale.
 
 
+* [RankWeightJet](../../QuadraticTwists/RankWeightJet.lean) carries that
+  bound to the weight itself.  Above the critical scale the high line at
+  the exponent one bounds every jet of the differentiated weight by an
+  absolute constant.  Below it the weight is the remainder of the low
+  line plus the residue polynomial; the remainder's jets carry the factor
+  `x/(Kq) ≤ 1` and the polynomial's are mild.  Splitting the Euler
+  derivatives over that sum is `E_iter_add`, which needs only smoothness
+  on the positive axis: `E_smooth` shows the Euler operator preserves it,
+  `remainder_smooth` reads the remainder off the vertical representation
+  at the line `-1`, and `B_smooth` transports the smoothness of the
+  polynomial along `poly_eq`.  The conclusion `V_jets` is that for every
+  order `d` there are `C` and `K₀` with
+
+      |E^[d] V(x)| ≤ C exp(|log x|/T)
+
+  for every instance of weight at least `K₀` and every positive `x`, the
+  constant absolute.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

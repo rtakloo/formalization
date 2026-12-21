@@ -3351,6 +3351,15 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankWeightData.mono
 #check @QuadraticTwists.Arithmetic.RankWeightData.data
 #check @QuadraticTwists.Arithmetic.RankWeightData.data_pair
+#check @QuadraticTwists.DiffTrace.RankWeight.E_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.E_iter_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.E_iter_add
+#check @QuadraticTwists.DiffTrace.RankWeight.residue_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.poly_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.weight_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.remainder_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.B_smooth
+#check @QuadraticTwists.DiffTrace.RankWeight.V_jets
 #check @QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 #check @QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

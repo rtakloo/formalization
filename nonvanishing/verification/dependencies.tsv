@@ -1287,3 +1287,6 @@ QuadraticTwists.Frequency.step_bound	Frequency.cost_pos Frequency.spacing	Arithm
 QuadraticTwists.Frequency.unit_spacing	Frequency.cost_pos Frequency.step_bound Frequency.swap	Arithmetic.Petersson.B_pos Frequency.cost_pos Frequency.spacing Frequency.step_bound Frequency.swap	Arithmetic.Petersson.B Frequency.Scales Frequency.Scales.mk Frequency.cost Frequency.step
 QuadraticTwists.Frequency.exponential_term			
 QuadraticTwists.Frequency.dphase	Frequency.exponential_term	Frequency.exponential_term	Frequency.center Frequency.phase Frequency.slice Frequency.terms
+QuadraticTwists.Frequency.dterms	Frequency.exponential_term	Frequency.exponential_term	Frequency.center Frequency.slice Frequency.terms
+QuadraticTwists.Frequency.center_le			Frequency.band Frequency.center
+QuadraticTwists.Frequency.term_bound			

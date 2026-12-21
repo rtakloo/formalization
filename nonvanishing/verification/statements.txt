@@ -27083,6 +27083,51 @@ QuadraticTwists.Arithmetic.RankWeightData.data_pair : QuadraticTwists.Arithmetic
                                         QuadraticTwists.DiffTrace.weighted J
                                           (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) k 2 ↑n)
                                       η A (↑m) C
+@QuadraticTwists.DiffTrace.RankWeight.E_smooth : ∀ {f : ℝ → ℝ},
+  ContDiffOn ℝ (↑⊤) f (Set.Ioi 0) → ContDiffOn ℝ (↑⊤) (QuadraticTwists.Arithmetic.SmoothMellin.E f) (Set.Ioi 0)
+@QuadraticTwists.DiffTrace.RankWeight.E_iter_smooth : ∀ {f : ℝ → ℝ},
+  ContDiffOn ℝ (↑⊤) f (Set.Ioi 0) →
+    ∀ (d : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.Arithmetic.SmoothMellin.E^[d] f) (Set.Ioi 0)
+@QuadraticTwists.DiffTrace.RankWeight.E_iter_add : ∀ {f g : ℝ → ℝ},
+  ContDiffOn ℝ (↑⊤) f (Set.Ioi 0) →
+    ContDiffOn ℝ (↑⊤) g (Set.Ioi 0) →
+      ∀ (d : ℕ) {x : ℝ},
+        0 < x →
+          QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (fun y => f y + g y) x =
+            QuadraticTwists.Arithmetic.SmoothMellin.E^[d] f x + QuadraticTwists.Arithmetic.SmoothMellin.E^[d] g x
+QuadraticTwists.DiffTrace.RankWeight.residue_smooth : ∀ (j : ℕ) (f : QuadraticTwists.DiffTrace.JetSeq),
+  ContDiff ℝ (↑⊤) (QuadraticTwists.DiffTrace.residue j f)
+QuadraticTwists.DiffTrace.RankWeight.poly_smooth : ∀ (f : QuadraticTwists.DiffTrace.JetSeq) (S : ℝ) (j : ℕ),
+  ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.RankResidue.poly f S j) (Set.Ioi 0)
+QuadraticTwists.DiffTrace.RankWeight.weight_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {S : ℝ},
+  1 ≤ S → ∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.weighted I S j 2) (Set.Ioi 0)
+QuadraticTwists.DiffTrace.RankWeight.remainder_smooth : QuadraticTwists.DiffTrace.GaussianShift →
+  ∀ (I : QuadraticTwists.Arithmetic.Instance) {S : ℝ},
+    1 ≤ S →
+      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+        ∀ (j : ℕ),
+          ContDiffOn ℝ (↑⊤)
+            (fun y => QuadraticTwists.DiffTrace.weighted I S j 2 y - QuadraticTwists.DiffTrace.B I S j y) (Set.Ioi 0)
+QuadraticTwists.DiffTrace.RankWeight.B_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {S : ℝ},
+  1 ≤ S →
+    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+      ∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.B I S j) (Set.Ioi 0)
+QuadraticTwists.DiffTrace.RankWeight.V_jets : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j d : ℕ),
+      ∃ C K₀,
+        0 ≤ C ∧
+          ∀ (I : QuadraticTwists.Arithmetic.Instance),
+            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+              1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I =
+                    Real.log (QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q) →
+                  2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                    ∀ (x : ℝ),
+                      0 < x →
+                        |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.Arithmetic.RankKernel.V I j)
+                              x| ≤
+                          C * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
 QuadraticTwists.DiffTrace.WeightSmooth.log_deriv : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
   1 ≤ T →
     1 / T ≤ |a| →

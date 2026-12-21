@@ -3351,6 +3351,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.mono
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.data
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.data_pair
+#print axioms QuadraticTwists.DiffTrace.RankWeight.E_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.E_iter_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.E_iter_add
+#print axioms QuadraticTwists.DiffTrace.RankWeight.residue_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.poly_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.weight_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.remainder_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.B_smooth
+#print axioms QuadraticTwists.DiffTrace.RankWeight.V_jets
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_deriv
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.log_smooth
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth

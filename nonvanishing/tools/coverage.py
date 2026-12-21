@@ -1268,3 +1268,7 @@ rrj = "DiffTrace.RankResidue."
 check(rrj + "E_iter_poly", [rrj + "poly_deriv", rrj + "residue_deriv"])
 check(rrj + "B_jets", [rrj + "E_poly_le", rrj + "poly_eq",
   "Arithmetic.RankUniform.jet_arch", rrj + "E_iter_congr"])
+rwj = "DiffTrace.RankWeight."
+check(rwj + "E_iter_add", [rwj + "E_iter_smooth", rwj + "E_smooth"])
+check(rwj + "V_jets", [rwj + "E_iter_add", rwj + "B_smooth",
+  rwj + "remainder_smooth", "DiffTrace.RankResidue.B_jets"])

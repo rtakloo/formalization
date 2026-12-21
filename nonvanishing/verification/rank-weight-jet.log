@@ -1,0 +1,31 @@
+@E_smooth : ∀ {f : ℝ → ℝ},
+  ContDiffOn ℝ (↑⊤) f (Set.Ioi 0) → ContDiffOn ℝ (↑⊤) (QuadraticTwists.Arithmetic.SmoothMellin.E f) (Set.Ioi 0)
+@E_iter_add : ∀ {f g : ℝ → ℝ},
+  ContDiffOn ℝ (↑⊤) f (Set.Ioi 0) →
+    ContDiffOn ℝ (↑⊤) g (Set.Ioi 0) →
+      ∀ (d : ℕ) {x : ℝ},
+        0 < x →
+          QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (fun y => f y + g y) x =
+            QuadraticTwists.Arithmetic.SmoothMellin.E^[d] f x + QuadraticTwists.Arithmetic.SmoothMellin.E^[d] g x
+B_smooth : ∀ (I : QuadraticTwists.Arithmetic.Instance) {S : ℝ},
+  1 ≤ S →
+    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+      ∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.B I S j) (Set.Ioi 0)
+V_jets : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j d : ℕ),
+      ∃ C K₀,
+        0 ≤ C ∧
+          ∀ (I : QuadraticTwists.Arithmetic.Instance),
+            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+              1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I =
+                    Real.log (QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q) →
+                  2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                    ∀ (x : ℝ),
+                      0 < x →
+                        |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.Arithmetic.RankKernel.V I j)
+                              x| ≤
+                          C * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
+'QuadraticTwists.DiffTrace.RankWeight.E_iter_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.DiffTrace.RankWeight.V_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
