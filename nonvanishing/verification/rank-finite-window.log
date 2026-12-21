@@ -1,0 +1,41 @@
+@error_bound : ∀ {D E : QuadraticTwists.Poisson.Primitive} {Q v : ℕ} {ξ : ℝ} (J : QuadraticTwists.Arithmetic.Instance)
+  (i : QuadraticTwists.Poisson.Period Q D) (k : QuadraticTwists.Poisson.Period Q E) (j l u : ℕ),
+  QuadraticTwists.DoublePoisson.Window.Data (QuadraticTwists.Arithmetic.Sieve.K J) (↑Q) (↑v) ξ →
+    Summable (lost J i k j l u v (QuadraticTwists.DoublePoisson.Window.boxes J Q v ξ)) →
+      ‖full J i k j l u v - finiteSum J i k j l u v ξ‖ ≤
+        ∑' (n : ℕ), ‖lost J i k j l u v (QuadraticTwists.DoublePoisson.Window.boxes J Q v ξ) n‖
+@scale_limits : ∀ {D : QuadraticTwists.Poisson.Primitive} {Q v : ℕ} {ξ : ℝ} (J : QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Poisson.Period Q D →
+    QuadraticTwists.DoublePoisson.Window.Data (QuadraticTwists.Arithmetic.Sieve.K J) (↑Q) (↑v) ξ →
+      D.q = J.D.q →
+        QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q ≤ QuadraticTwists.Arithmetic.Sieve.K J * ↑Q ∧
+          QuadraticTwists.Arithmetic.Sieve.K J * ↑Q ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ 2
+@truncate : ∀ {ξ : ℝ},
+  QuadraticTwists.DiffTrace.StirlingRatio →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      QuadraticTwists.DoublePoisson.Formula →
+        ∀ (j l : ℕ) {R : ℝ},
+          0 < ξ →
+            ξ ≤ 1 / 20 →
+              0 < R →
+                ∃ C K₀,
+                  0 < C ∧
+                    ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                      K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                          2 < QuadraticTwists.Arithmetic.Sieve.K J →
+                            2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                              ↑⌈(R + 4) / (ξ / 2) + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                ∀ (Q : ℕ) (D E : QuadraticTwists.Poisson.Primitive)
+                                  (i : QuadraticTwists.Poisson.Period Q D) (k : QuadraticTwists.Poisson.Period Q E),
+                                  D.q = J.D.q →
+                                    E.q = J.D.q →
+                                      (∀ (n : ℕ), D.χ ↑n = J.D.value n) →
+                                        (∀ (n : ℕ), E.χ ↑n = J.D.value n) →
+                                          ∀ (u v : ℕ),
+                                            0 < u →
+                                              0 < v →
+                                                ↑Q ^ 2 * ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                                                  ‖full J i k j l u v - finiteSum J i k j l u v ξ‖ ≤
+                                                    C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-R)
+'QuadraticTwists.DoublePoisson.Rank.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]

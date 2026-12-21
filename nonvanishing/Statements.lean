@@ -3102,6 +3102,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankEulerZero.summable
 #check @QuadraticTwists.Arithmetic.RankEulerZero.scale_ratio
 #check @QuadraticTwists.Arithmetic.RankEulerZero.coprime_error
+#check @QuadraticTwists.DoublePoisson.Rank.error_bound
+#check @QuadraticTwists.DoublePoisson.Rank.scale_limits
+#check @QuadraticTwists.DoublePoisson.Rank.truncate
 #check @QuadraticTwists.Arithmetic.RankFirst.modified_integrable
 #check @QuadraticTwists.Arithmetic.RankFirst.terms
 #check @QuadraticTwists.Arithmetic.RankFirst.term_norm

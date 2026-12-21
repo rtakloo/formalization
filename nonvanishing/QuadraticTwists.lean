@@ -394,6 +394,7 @@ import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankDyadicTail
 import QuadraticTwists.RankEnvelope
 import QuadraticTwists.RankEulerZero
+import QuadraticTwists.RankFiniteWindow
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound
 import QuadraticTwists.RankFirstShift

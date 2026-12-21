@@ -1256,3 +1256,5 @@ check(rbw + "lost_norm", [rbw + "packet_remainder", "DoublePoisson.orig_bound",
   "DoublePoisson.p_bound"])
 check(rbw + "omitted", ["Arithmetic.RankDyadicTail.uniform", rbw + "apply_bound",
   rbw + "original_absolute", "DoublePoisson.guarded"])
+check(rbw + "truncate", ["Arithmetic.RankDyadicTail.uniform",
+  rbw + "apply_bound", rbw + "error_bound", "DoublePoisson.Window.keep"])

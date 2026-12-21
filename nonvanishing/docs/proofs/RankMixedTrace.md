@@ -458,6 +458,18 @@ term being the residue at the origin.  That move is now in place.
   support criterion sum to at most `C K^(-R)`.
 
 
+* [RankFiniteWindow](../../QuadraticTwists/RankFiniteWindow.lean) is
+  the finite window.  `full` is the whole dual sum of one pair of
+  divisors and `finiteSum` its window: the moduli below `κ K^ξ √(Q² v)`
+  and, on each, the boxes the support criterion keeps.  `error_bound`
+  identifies the difference with the omitted packets, `scale_limits`
+  places the scale `K Q` between `K q` and `K²`, and `truncate` concludes
+  from `omitted`: for every exponent the window loses at most `C K^(-R)`,
+  with the constant preceding all weight, character, common period and
+  insertion data.  The dyadic geometry is the §§6-7 construction, which
+  does not see the weight.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

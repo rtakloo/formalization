@@ -1282,3 +1282,4 @@ QuadraticTwists.Frequency.cost_pos	Arithmetic.Petersson.B_pos	Arithmetic.Peterss
 QuadraticTwists.Frequency.of_retained	Arithmetic.Sieve.weight_gt	Arithmetic.Sieve.weight_gt	Arithmetic.DyadicTail.Removed Arithmetic.Instance Arithmetic.Instance.F Arithmetic.Petersson.B Arithmetic.Population Arithmetic.Population.halfWeight Arithmetic.Sieve.K Frequency.Scales Frequency.Scales.mk
 QuadraticTwists.Frequency.swap			Arithmetic.Petersson.B Frequency.Scales Frequency.Scales.mk
 QuadraticTwists.Frequency.angle_bounds	Arithmetic.Petersson.B_pos	Arithmetic.Petersson.B_pos	Arithmetic.Petersson.B Frequency.Scales Frequency.angular
+QuadraticTwists.Frequency.spacing	Frequency.cost_pos	Arithmetic.Petersson.B_pos Frequency.cost_pos	Arithmetic.Petersson.B Frequency.Scales Frequency.cost
