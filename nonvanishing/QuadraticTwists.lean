@@ -487,8 +487,10 @@ import QuadraticTwists.ScaledAtom
 import QuadraticTwists.ScaledBound
 import QuadraticTwists.ScaledCoeff
 import QuadraticTwists.ScaledCost
+import QuadraticTwists.ScaledFactors
 import QuadraticTwists.ScaledIndex
 import QuadraticTwists.ScaledSupport
+import QuadraticTwists.ScaledTotal
 import QuadraticTwists.ScaledTransfer
 import QuadraticTwists.SecondStart
 import QuadraticTwists.SemiMajorant

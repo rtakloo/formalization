@@ -1,0 +1,64 @@
+@total_bound : ∀ {Q : ℕ} {D E : QuadraticTwists.Poisson.Primitive} {K C T l R B : ℝ}
+  {i : QuadraticTwists.Poisson.Period Q D} {j : QuadraticTwists.Poisson.Period Q E},
+  2 ≤ K →
+    1 ≤ C →
+      0 < R →
+        0 < l →
+          ↑Q ≤ l →
+            l ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+              l ^ 2 * R ≤ K →
+                QuadraticTwists.Lattice.Differencing →
+                  QuadraticTwists.Lattice.FirstDerivative C →
+                    0 < T →
+                      (∀ (n : ℕ), ↑n ≤ 2 * K → QuadraticTwists.Arithmetic.TraceError.tau n ≤ T) →
+                        ↑Q ≤ 2 * K →
+                          Factors i j B →
+                            0 ≤ B →
+                              ∀ {f h γ : ℕ → ℕ → ℂ},
+                                (∀ (a b : ℕ), ‖f a b‖ ≤ 1) →
+                                  (∀ (c d : ℕ), ‖h c d‖ ≤ 1) →
+                                    (∀ u ∈ QuadraticTwists.Aggregate.indices R,
+                                        ∀ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                                          ‖γ u v‖ ≤ 8 * Real.pi / (↑u * √↑v)) →
+                                      ‖∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                                            ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                                              ∑ t ∈ QuadraticTwists.SaddleSum.candidates (Q ^ 2 * v),
+                                                QuadraticTwists.SaddleSum.coefficient i j v t *
+                                                  summand K i j f h γ u v t‖ ≤
+                                        bill K C T l R B
+@dual_estimate : ∀ {C T B : ℝ} (J : QuadraticTwists.Arithmetic.Instance) {η R : ℝ},
+  0 < η →
+    QuadraticTwists.Arithmetic.TraceError.InRange J η R →
+      1 < Real.log (QuadraticTwists.Arithmetic.Sieve.K J) →
+        QuadraticTwists.Arithmetic.MellinBounds.Inputs →
+          ∀ {χ ψ : QuadraticTwists.Poisson.Primitive} (i : QuadraticTwists.Poisson.Period J.D.q χ)
+            (j : QuadraticTwists.Poisson.Period J.D.q ψ) {β : ℕ → ℝ} {κ : ℕ → ℂ} {ω : ℂ},
+            (∀ (n : ℕ), |β n| ≤ 1) →
+              (∀ (n : ℕ), ‖κ n‖ ≤ 1) →
+                ‖ω‖ = 1 →
+                  1 ≤ C →
+                    QuadraticTwists.Lattice.Differencing →
+                      QuadraticTwists.Lattice.FirstDerivative C →
+                        0 < T →
+                          (∀ (n : ℕ),
+                              ↑n ≤ 2 * QuadraticTwists.Arithmetic.Sieve.K J →
+                                QuadraticTwists.Arithmetic.TraceError.tau n ≤ T) →
+                            ↑J.D.q ≤ 2 * QuadraticTwists.Arithmetic.Sieve.K J →
+                              Factors i j B →
+                                0 ≤ B →
+                                  |∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                                        ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                                          β (u * v) *
+                                            QuadraticTwists.SaddleSum.entry u v (κ u) ω
+                                              (QuadraticTwists.SaddleSum.main J J (QuadraticTwists.Arithmetic.Sieve.K J)
+                                                i j u v)| ≤
+                                    QuadraticTwists.SaddleMellin.constant *
+                                        (1 + Real.log (Real.log (QuadraticTwists.Arithmetic.Sieve.K J))) ^ 2 *
+                                      bill (QuadraticTwists.Arithmetic.Sieve.K J) C T (↑J.D.q) R B
+factors : ∀ (D : QuadraticTwists.Arithmetic.Twist) {ε : ℝ},
+  0 < ε →
+    Factors (QuadraticTwists.Poisson.individual (QuadraticTwists.Arithmetic.Gauss.data D))
+      (QuadraticTwists.Poisson.individual (QuadraticTwists.Arithmetic.Gauss.data D)) (4096 * 4 ^ ⌈4 ^ ε⁻¹⌉₊ * ↑D.q ^ ε)
+'QuadraticTwists.Scaled.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Scaled.dual_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Scaled.factors' depends on axioms: [propext, Classical.choice, Quot.sound]

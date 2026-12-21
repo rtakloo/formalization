@@ -3848,6 +3848,9 @@ QuadraticTwists/ScaledCost.lean	8	QuadraticTwists.Scaled.log_costs
 QuadraticTwists/ScaledCost.lean	32	QuadraticTwists.Scaled.divisor_cost
 QuadraticTwists/ScaledCost.lean	44	QuadraticTwists.Scaled.denom_cost
 QuadraticTwists/ScaledCost.lean	54	QuadraticTwists.Scaled.absorb
+QuadraticTwists/ScaledFactors.lean	17	QuadraticTwists.Scaled.signed_mul
+QuadraticTwists/ScaledFactors.lean	25	QuadraticTwists.Scaled.signed_coprime
+QuadraticTwists/ScaledFactors.lean	33	QuadraticTwists.Scaled.factors
 QuadraticTwists/ScaledIndex.lean	34	QuadraticTwists.Scaled.mem_rows
 QuadraticTwists/ScaledIndex.lean	38	QuadraticTwists.Scaled.index_y
 QuadraticTwists/ScaledIndex.lean	44	QuadraticTwists.Scaled.restores
@@ -3858,6 +3861,11 @@ QuadraticTwists/ScaledIndex.lean	107	QuadraticTwists.Scaled.row_exists
 QuadraticTwists/ScaledIndex.lean	135	QuadraticTwists.Scaled.covered
 QuadraticTwists/ScaledIndex.lean	161	QuadraticTwists.Scaled.reindex
 QuadraticTwists/ScaledSupport.lean	10	QuadraticTwists.Scaled.support
+QuadraticTwists/ScaledTotal.lean	20	QuadraticTwists.Scaled.card_divisors
+QuadraticTwists/ScaledTotal.lean	24	QuadraticTwists.Scaled.atom_nonneg
+QuadraticTwists/ScaledTotal.lean	34	QuadraticTwists.Scaled.total_bound
+QuadraticTwists/ScaledTotal.lean	87	QuadraticTwists.Scaled.contract_eq_sum
+QuadraticTwists/ScaledTotal.lean	99	QuadraticTwists.Scaled.dual_estimate
 QuadraticTwists/ScaledTransfer.lean	14	QuadraticTwists.Scaled.transfer
 QuadraticTwists/SecondStart.lean	16	QuadraticTwists.Arithmetic.SecondStart.alpha_mul
 QuadraticTwists/SecondStart.lean	23	QuadraticTwists.Arithmetic.SecondStart.multiples

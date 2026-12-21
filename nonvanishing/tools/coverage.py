@@ -1371,3 +1371,8 @@ rpf = "Arithmetic.Joint.LogTilt.RankProfile."
 check(rpf + "rank_theorem", [rpf + "rank_lower_upper", rpf + "mixed_all",
   rpf + "first_coefficients_hold", rpf + "mixed_coefficients_hold"])
 check(rpf + "derivative_theorem", [rpf + "derivative_lower", rpf + "mixed_all"])
+
+sc = "Scaled."
+check(sc + "total_bound", [sc + "atom_bound", sc + "reindex"])
+check(sc + "dual_estimate", [sc + "total_bound", "SaddleMellin.square_transfer"])
+check(sc + "factors", [sc + "lemma_7_1"])

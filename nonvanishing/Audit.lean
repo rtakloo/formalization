@@ -3849,6 +3849,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Scaled.divisor_cost
 #print axioms QuadraticTwists.Scaled.denom_cost
 #print axioms QuadraticTwists.Scaled.absorb
+#print axioms QuadraticTwists.Scaled.signed_mul
+#print axioms QuadraticTwists.Scaled.signed_coprime
+#print axioms QuadraticTwists.Scaled.factors
 #print axioms QuadraticTwists.Scaled.mem_rows
 #print axioms QuadraticTwists.Scaled.index_y
 #print axioms QuadraticTwists.Scaled.restores
@@ -3859,6 +3862,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Scaled.covered
 #print axioms QuadraticTwists.Scaled.reindex
 #print axioms QuadraticTwists.Scaled.support
+#print axioms QuadraticTwists.Scaled.card_divisors
+#print axioms QuadraticTwists.Scaled.atom_nonneg
+#print axioms QuadraticTwists.Scaled.total_bound
+#print axioms QuadraticTwists.Scaled.contract_eq_sum
+#print axioms QuadraticTwists.Scaled.dual_estimate
 #print axioms QuadraticTwists.Scaled.transfer
 #print axioms QuadraticTwists.Arithmetic.SecondStart.alpha_mul
 #print axioms QuadraticTwists.Arithmetic.SecondStart.multiples

@@ -3849,6 +3849,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Scaled.divisor_cost
 #check @QuadraticTwists.Scaled.denom_cost
 #check @QuadraticTwists.Scaled.absorb
+#check @QuadraticTwists.Scaled.signed_mul
+#check @QuadraticTwists.Scaled.signed_coprime
+#check @QuadraticTwists.Scaled.factors
 #check @QuadraticTwists.Scaled.mem_rows
 #check @QuadraticTwists.Scaled.index_y
 #check @QuadraticTwists.Scaled.restores
@@ -3859,6 +3862,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Scaled.covered
 #check @QuadraticTwists.Scaled.reindex
 #check @QuadraticTwists.Scaled.support
+#check @QuadraticTwists.Scaled.card_divisors
+#check @QuadraticTwists.Scaled.atom_nonneg
+#check @QuadraticTwists.Scaled.total_bound
+#check @QuadraticTwists.Scaled.contract_eq_sum
+#check @QuadraticTwists.Scaled.dual_estimate
 #check @QuadraticTwists.Scaled.transfer
 #check @QuadraticTwists.Arithmetic.SecondStart.alpha_mul
 #check @QuadraticTwists.Arithmetic.SecondStart.multiples

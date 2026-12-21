@@ -31627,6 +31627,14 @@ QuadraticTwists.Scaled.pairFactor_small : ∀ (g : ℕ) {f : ℕ → ℕ → ℂ
                                       QuadraticTwists.SaddleMellin.constant * (1 + Real.log (Real.log K)) ^ 2 *
                                           QuadraticTwists.Scaled.bill K C T l R B ≤
                                         D * K ^ (-(1 / 3) + ε) * l ^ (2 / 3) * √R
+QuadraticTwists.Scaled.signed_mul : ∀ (s : Bool) (a b : ℕ),
+  QuadraticTwists.Scaled.signed s a * QuadraticTwists.Scaled.signed s b = ↑(a * b)
+@QuadraticTwists.Scaled.signed_coprime : ∀ {s : Bool} {a c : ℕ},
+  a.Coprime c → IsCoprime (QuadraticTwists.Scaled.signed s a) ↑c
+QuadraticTwists.Scaled.factors : ∀ (D : QuadraticTwists.Arithmetic.Twist) {ε : ℝ},
+  0 < ε →
+    QuadraticTwists.Scaled.Factors (QuadraticTwists.Poisson.individual (QuadraticTwists.Arithmetic.Gauss.data D))
+      (QuadraticTwists.Poisson.individual (QuadraticTwists.Arithmetic.Gauss.data D)) (4096 * 4 ^ ⌈4 ^ ε⁻¹⌉₊ * ↑D.q ^ ε)
 @QuadraticTwists.Scaled.mem_rows : ∀ {g Q N : ℕ} {s : Bool} {r : QuadraticTwists.MobiusBox.Row},
   ⟨g, (s, r)⟩ ∈ QuadraticTwists.Scaled.rows Q N ↔
     g ∈ Q.divisors ∧
@@ -31688,6 +31696,79 @@ QuadraticTwists.Scaled.restore_inj : ∀ (Q N : ℕ),
         C.Coprime q →
           QuadraticTwists.SaddleSum.coefficient i j v (g * C, ↑g * a, ↑g * b) ≠ 0 →
             ↑C ∣ ↑q ^ 2 * ↑v - a * b ∧ b.natAbs.Coprime C
+QuadraticTwists.Scaled.card_divisors : ∀ (n : ℕ), ↑n.divisors.card = QuadraticTwists.Arithmetic.TraceError.tau n
+@QuadraticTwists.Scaled.atom_nonneg : ∀ {K C T l R B : ℝ},
+  2 ≤ K →
+    1 ≤ C →
+      0 < l →
+        0 ≤ B →
+          0 ≤
+            8 * Real.pi / √(2 * Real.pi * (K - 1)) * B *
+              (QuadraticTwists.MobiusBox.boxCount K * QuadraticTwists.MobiusBox.price K C T l R 1 1 *
+                QuadraticTwists.Aggregate.Z ^ 2)
+@QuadraticTwists.Scaled.total_bound : ∀ {Q : ℕ} {D E : QuadraticTwists.Poisson.Primitive} {K C T l R B : ℝ}
+  {i : QuadraticTwists.Poisson.Period Q D} {j : QuadraticTwists.Poisson.Period Q E},
+  2 ≤ K →
+    1 ≤ C →
+      0 < R →
+        0 < l →
+          ↑Q ≤ l →
+            l ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+              l ^ 2 * R ≤ K →
+                QuadraticTwists.Lattice.Differencing →
+                  QuadraticTwists.Lattice.FirstDerivative C →
+                    0 < T →
+                      (∀ (n : ℕ), ↑n ≤ 2 * K → QuadraticTwists.Arithmetic.TraceError.tau n ≤ T) →
+                        ↑Q ≤ 2 * K →
+                          QuadraticTwists.Scaled.Factors i j B →
+                            0 ≤ B →
+                              ∀ {f h γ : ℕ → ℕ → ℂ},
+                                (∀ (a b : ℕ), ‖f a b‖ ≤ 1) →
+                                  (∀ (c d : ℕ), ‖h c d‖ ≤ 1) →
+                                    (∀ u ∈ QuadraticTwists.Aggregate.indices R,
+                                        ∀ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                                          ‖γ u v‖ ≤ 8 * Real.pi / (↑u * √↑v)) →
+                                      ‖∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                                            ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                                              ∑ t ∈ QuadraticTwists.SaddleSum.candidates (Q ^ 2 * v),
+                                                QuadraticTwists.SaddleSum.coefficient i j v t *
+                                                  QuadraticTwists.Scaled.summand K i j f h γ u v t‖ ≤
+                                        QuadraticTwists.Scaled.bill K C T l R B
+@QuadraticTwists.Scaled.contract_eq_sum : ∀ {Q : ℕ} {D E : QuadraticTwists.Poisson.Primitive} (K : ℝ)
+  (i : QuadraticTwists.Poisson.Period Q D) (j : QuadraticTwists.Poisson.Period Q E) (f h γ : ℕ → ℕ → ℂ) (u v : ℕ),
+  ∑ t ∈ QuadraticTwists.SaddleSum.candidates (Q ^ 2 * v),
+      QuadraticTwists.SaddleSum.coefficient i j v t * QuadraticTwists.Scaled.summand K i j f h γ u v t =
+    γ u v * QuadraticTwists.SaddleMellin.contract K i j v f h
+@QuadraticTwists.Scaled.dual_estimate : ∀ {C T B : ℝ} (J : QuadraticTwists.Arithmetic.Instance) {η R : ℝ},
+  0 < η →
+    QuadraticTwists.Arithmetic.TraceError.InRange J η R →
+      1 < Real.log (QuadraticTwists.Arithmetic.Sieve.K J) →
+        QuadraticTwists.Arithmetic.MellinBounds.Inputs →
+          ∀ {χ ψ : QuadraticTwists.Poisson.Primitive} (i : QuadraticTwists.Poisson.Period J.D.q χ)
+            (j : QuadraticTwists.Poisson.Period J.D.q ψ) {β : ℕ → ℝ} {κ : ℕ → ℂ} {ω : ℂ},
+            (∀ (n : ℕ), |β n| ≤ 1) →
+              (∀ (n : ℕ), ‖κ n‖ ≤ 1) →
+                ‖ω‖ = 1 →
+                  1 ≤ C →
+                    QuadraticTwists.Lattice.Differencing →
+                      QuadraticTwists.Lattice.FirstDerivative C →
+                        0 < T →
+                          (∀ (n : ℕ),
+                              ↑n ≤ 2 * QuadraticTwists.Arithmetic.Sieve.K J →
+                                QuadraticTwists.Arithmetic.TraceError.tau n ≤ T) →
+                            ↑J.D.q ≤ 2 * QuadraticTwists.Arithmetic.Sieve.K J →
+                              QuadraticTwists.Scaled.Factors i j B →
+                                0 ≤ B →
+                                  |∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                                        ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                                          β (u * v) *
+                                            QuadraticTwists.SaddleSum.entry u v (κ u) ω
+                                              (QuadraticTwists.SaddleSum.main J J (QuadraticTwists.Arithmetic.Sieve.K J)
+                                                i j u v)| ≤
+                                    QuadraticTwists.SaddleMellin.constant *
+                                        (1 + Real.log (Real.log (QuadraticTwists.Arithmetic.Sieve.K J))) ^ 2 *
+                                      QuadraticTwists.Scaled.bill (QuadraticTwists.Arithmetic.Sieve.K J) C T (↑J.D.q) R
+                                        B
 @QuadraticTwists.Scaled.transfer : ∀ {Q : ℕ} {R X : ℝ} (J L : QuadraticTwists.Arithmetic.Instance),
   QuadraticTwists.Arithmetic.Sieve.K J = QuadraticTwists.Arithmetic.Sieve.K L →
     ∀ (i : QuadraticTwists.Poisson.Period Q (QuadraticTwists.Arithmetic.Gauss.data J.D))
