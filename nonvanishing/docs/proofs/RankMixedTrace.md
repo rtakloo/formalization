@@ -643,6 +643,23 @@ term being the residue at the origin.  That move is now in place.
   box off the critical scale.
 
 
+* [RankStationWeight](../../QuadraticTwists/RankStationWeight.lean) recovers
+  the differentiated weights at the stationary point of a candidate.  The
+  §6 recovery discards a candidate whose stationary point lies above the
+  scale cutoff `K·Q·K^ξ/2`, and the same dichotomy serves here.  Above the
+  cutoff `one_weight` runs the high line of `DiffTrace.V_high` at the
+  exponent `m = ⌈A/ξ⌉+1`, which is admissible because `ell J = K J/2` and
+  the threshold is `2m`; the ratio `K·q/x` is then at most `2/K^ξ`, so the
+  weight is `O(K^{-A})`.  Below it `bounded` observes that the jets are
+  mild, so an argument of logarithmic size `O(T)` gives a bound of
+  absolute size.  `star_core` is the arithmetic behind that: for any
+  candidate the two stationary scales lie between `1/K` and `K^3`, hence
+  `point_log` bounds the logarithm of either by `4T`, since `log K ≤ T`.
+  `uniform` combines the two and `partition`, `summed`, `pieces_bound` and
+  `main_truncation` then mirror §6 verbatim -- the dyadic mass of §6
+  carries no weight, so `mass`, `mass_bound` and `mass_eq` are reused.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

@@ -1314,3 +1314,12 @@ check(sgr + "small_delta", [fra + "near_decay", sgr + "normalization",
   sgr + "box_range"])
 check(sgr + "large_delta", [fra + "large_decay", sgr + "normalization",
   sgr + "box_range"])
+
+swr = "StationWeight.Rank."
+check(swr + "one_weight", ["DiffTrace.V_high"])
+check(swr + "bounded", ["DiffTrace.RankWeight.V_jets"])
+check(swr + "point_log", [swr + "star_core", swr + "star_range"])
+check(swr + "uniform", [swr + "one_weight", swr + "bounded", swr + "point_log"])
+check(swr + "pieces_bound", [swr + "partition", "StationWeight.mass_eq",
+  "StationWeight.split"])
+check(swr + "main_truncation", [swr + "summed", "StationWeight.mass_bound"])
