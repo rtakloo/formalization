@@ -423,6 +423,78 @@ QuadraticTwists.Aggregate.decay_sum : ∀ (s : Finset ℕ),
 @QuadraticTwists.Aggregate.insertion : ∀ {R : ℝ} {E a : ℕ → ℝ} {W : ℝ},
   (∀ r ∈ QuadraticTwists.Aggregate.indices R, |a r| ≤ W / √↑r) →
     |∑ r ∈ QuadraticTwists.Aggregate.indices R, a r * E r| ≤ W * QuadraticTwists.Aggregate.weighted R E
+@QuadraticTwists.Aggregate.diagonal_part : ∀ {K q R B : ℝ} {β diag : ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            (∀ r ∈ QuadraticTwists.Aggregate.indices R, |diag r| ≤ B / K) →
+              (∀ (r : ℕ), |β r| ≤ 1) →
+                |QuadraticTwists.Aggregate.test R β diag| ≤ B * QuadraticTwists.Aggregate.scale K q R
+@QuadraticTwists.Aggregate.error_part : ∀ {K q R B : ℝ} {β : ℕ → ℝ} {sadd : ℕ → ℕ → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            (∀ u ∈ QuadraticTwists.Aggregate.indices R,
+                ∀ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                  |sadd u v| ≤ B * K ^ (-(3 / 2)) * q ^ 2 * (√↑v / ↑u)) →
+              (∀ (r : ℕ), |β r| ≤ 1) →
+                |∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                      ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u), β (u * v) * sadd u v| ≤
+                  B * QuadraticTwists.Aggregate.scale K q R * QuadraticTwists.Aggregate.Z
+@QuadraticTwists.Aggregate.finite_bound_of_leading : ∀ {K q R B : ℝ} {E diag : ℕ → ℝ} {sadd : ℕ → ℕ → ℝ}
+  {L : (ℕ → ℝ) → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ B →
+          q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+            (∀ (β : ℕ → ℝ),
+                (∀ (r : ℕ), |β r| ≤ 1) →
+                  QuadraticTwists.Aggregate.dual R β E =
+                    QuadraticTwists.Aggregate.test R β diag +
+                        ∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                          ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u), β (u * v) * sadd u v +
+                      L β) →
+              (∀ r ∈ QuadraticTwists.Aggregate.indices R, |diag r| ≤ B / K) →
+                (∀ u ∈ QuadraticTwists.Aggregate.indices R,
+                    ∀ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                      |sadd u v| ≤ B * K ^ (-(3 / 2)) * q ^ 2 * (√↑v / ↑u)) →
+                  (∀ (β : ℕ → ℝ),
+                      (∀ (r : ℕ), |β r| ≤ 1) →
+                        |L β| ≤ B ^ 2 * QuadraticTwists.Aggregate.scale K q R * QuadraticTwists.Aggregate.Z ^ 2) →
+                    QuadraticTwists.Aggregate.weighted R E ≤
+                      B ^ 2 * (1 + QuadraticTwists.Aggregate.Z + QuadraticTwists.Aggregate.Z ^ 2) *
+                        QuadraticTwists.Aggregate.scale K q R
+@QuadraticTwists.Aggregate.weighted_bound_of_leading : ∀ {K q R : ℝ} {E diag : ℕ → ℝ} {sadd : ℕ → ℕ → ℝ} {ε C : ℝ}
+  {L : (ℕ → ℝ) → ℝ},
+  1 ≤ K →
+    1 ≤ q →
+      1 ≤ R →
+        1 ≤ C →
+          0 < ε →
+            q ^ (4 / 3) * R ≤ K ^ (2 / 3) →
+              (∀ (β : ℕ → ℝ),
+                  (∀ (r : ℕ), |β r| ≤ 1) →
+                    QuadraticTwists.Aggregate.dual R β E =
+                      QuadraticTwists.Aggregate.test R β diag +
+                          ∑ u ∈ QuadraticTwists.Aggregate.indices R,
+                            ∑ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u), β (u * v) * sadd u v +
+                        L β) →
+                (∀ r ∈ QuadraticTwists.Aggregate.indices R, |diag r| ≤ C * K ^ (ε / 2) / K) →
+                  (∀ u ∈ QuadraticTwists.Aggregate.indices R,
+                      ∀ v ∈ QuadraticTwists.Aggregate.indices (R / ↑u),
+                        |sadd u v| ≤ C * K ^ (ε / 2) * K ^ (-(3 / 2)) * q ^ 2 * (√↑v / ↑u)) →
+                    (∀ (β : ℕ → ℝ),
+                        (∀ (r : ℕ), |β r| ≤ 1) →
+                          |L β| ≤
+                            (C * K ^ (ε / 2)) ^ 2 * QuadraticTwists.Aggregate.scale K q R *
+                              QuadraticTwists.Aggregate.Z ^ 2) →
+                      QuadraticTwists.Aggregate.weighted R E ≤
+                        QuadraticTwists.Aggregate.constant C * K ^ (-(1 / 3) + ε) * q ^ (2 / 3) * √R
 @QuadraticTwists.Gaussian.linear_limit : ∀ {n : ℕ → ℕ} {x y ρ v : QuadraticTwists.Gaussian.Vector n} {m b : ℝ},
   (∀ (k : ℕ) (i : Fin (n k)), 0 ≤ ρ k i) →
     QuadraticTwists.Gaussian.Tested x y ρ m →
@@ -31688,6 +31760,33 @@ QuadraticTwists.Scaled.restore_inj : ∀ (Q N : ℕ),
             QuadraticTwists.SaddleSum.coefficient i j r.2.2 (QuadraticTwists.Scaled.triple g s r) *
               F r.2.2 (QuadraticTwists.Scaled.triple g s r)
           else 0
+@QuadraticTwists.Arithmetic.Reduction.logs_small : ∀ {ε M : ℝ},
+  0 < ε →
+    0 ≤ M →
+      ∀ᶠ (k : ℝ) in Filter.atTop,
+        M * ((1 + Real.log (Real.log k)) ^ 2 * (1 + Real.log k / Real.log 2) ^ 2 * √(Real.log (2 * k))) ≤ k ^ (ε / 2)
+@QuadraticTwists.Arithmetic.Reduction.bill_small : ∀ {ε C₀ D₀ B₀ k q R : ℝ},
+  0 < ε →
+    1 ≤ C₀ →
+      0 < D₀ →
+        0 < B₀ →
+          2 ≤ k →
+            QuadraticTwists.SaddleMellin.constant * (2 * (8 * Real.pi) * 240 * C₀ * D₀ ^ 3 * B₀) *
+                  ((1 + Real.log (Real.log k)) ^ 2 * (1 + Real.log k / Real.log 2) ^ 2 * √(Real.log (2 * k))) ≤
+                k ^ (ε / 2) →
+              1 ≤ q →
+                1 ≤ R →
+                  q ^ 2 ≤ k →
+                    QuadraticTwists.SaddleMellin.constant * (1 + Real.log (Real.log k)) ^ 2 *
+                        QuadraticTwists.Scaled.bill k C₀ (D₀ * k ^ (ε / 7)) q R (B₀ * q ^ (ε / 7)) ≤
+                      k ^ ε * (k ^ (-(1 / 3)) * q ^ (2 / 3) * √R) * QuadraticTwists.Aggregate.Z ^ 2
+@QuadraticTwists.Arithmetic.Reduction.equation_2_1_free : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      QuadraticTwists.Arithmetic.SquareTrace.External →
+        QuadraticTwists.Arithmetic.Cost.DivisorBound →
+          QuadraticTwists.Arithmetic.Reduction.ExpansionAt η →
+            QuadraticTwists.Arithmetic.MellinBounds.Inputs → QuadraticTwists.Arithmetic.TraceError.SquareConclusion η ε
 @QuadraticTwists.Scaled.support : ∀ {Q g C q : ℕ} {D E : QuadraticTwists.Poisson.Primitive}
   (i : QuadraticTwists.Poisson.Period Q D) (j : QuadraticTwists.Poisson.Period Q E) {v : ℕ} {a b : ℤ},
   0 < g →
@@ -41200,6 +41299,12 @@ QuadraticTwists.StationWeight.split : ∀ (J : QuadraticTwists.Arithmetic.Instan
                                 ‖QuadraticTwists.SaddleSum.main J L (QuadraticTwists.Arithmetic.Sieve.K J) i e u v -
                                       QuadraticTwists.StationWeight.cutMain J L i e u v ξ‖ ≤
                                   C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-A)
+@QuadraticTwists.Arithmetic.StationaryPhase.equation_2_1_free : ∀ {η ε : ℝ},
+  0 < η →
+    0 < ε →
+      QuadraticTwists.Arithmetic.SquareTrace.External →
+        QuadraticTwists.Active.Fourier →
+          QuadraticTwists.Arithmetic.Cost.DivisorBound → QuadraticTwists.Arithmetic.TraceError.SquareConclusion η ε
 @QuadraticTwists.Arithmetic.StationaryPhase.expansion : ∀ {η : ℝ},
   0 < η →
     QuadraticTwists.Arithmetic.StationaryPhase.Inputs →

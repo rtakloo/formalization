@@ -52,14 +52,38 @@ records the route now in place.
   reindexing of signed coordinates (`signed_mul`, `signed_coprime`). This was
   the last hypothesis of `atom_bound` with no proof attached.
 
+## What this completes
+
+`Reduction.logs_small` absorbs `(1+log log K)^2 (1+log K/log 2)^2 √(log 2K)`,
+and any constant, into `K^(ε/2)`; `Reduction.bill_small` then compares the bill
+with `Aggregate.scale K q R = K^(-1/3) q^(2/3) √R`. Since
+`price K C T l R 1 1` carries `K^(1/6) √(log 2K) l^(2/3) √R` and the Mellin
+norm carries `(2π(K-1))^(-1/2)`, the weight enters only as
+`K^(1/6-1/2) = K^(-1/3)`; the divisor bound `T = D K^(ε/7)` enters cubed and
+the separation cost `B = B₀ q^(ε/7)` once, and `q^(ε/7) ≤ K^(ε/14)` because
+`q² R ≤ K^(1-η)`, so the total loss is exactly `K^(ε/2) · K^(ε/2) = K^ε`.
+
+`Aggregate.weighted_bound_of_leading` replaces the `split`, `count`, `moduli`
+and `boxes` fields of `Aggregate.Estimates` by a direct bound on the leading
+functional, keeping the diagonal and saddle summations unchanged, so the
+packet representation of `Aggregate` is never instantiated.
+
+`Reduction.equation_2_1_free` assembles these with `Reduction.diagonal_estimate`
+and `Reduction.remainder_estimate_of_expansion`, and
+`StationaryPhase.equation_2_1_free` states (2.1) for the square moment with no
+internal obligation: its only hypotheses are `SquareTrace.External`,
+`Active.Fourier` and `Cost.DivisorBound`.
+
 ## What remains
 
-The bill has to be compared with `Aggregate.scale K q R = K^(-1/3) q^(2/3) √R`.
-Since `price K C T l R 1 1` carries `K^(1/6) √(log 2K) l^(2/3) √R` and the
-Mellin norm carries `(K-1)^(-1/2)`, the weight enters as
-`K^(1/6-1/2) = K^(-1/3)`, and the remaining factors — `T^3`, `B`,
-`boxCount K`, `√(log 2K)` and `(1+log log K)^2` — are absorbed into `K^ε`
-exactly as in `SaddleMellin.absorb`. With that comparison the diagonal and the
-saddle remainder are summed by the estimates already in `Reduction`, so the
-packet decomposition of `Aggregate` is not needed: a direct leading bound
-suffices for `weighted R E`.
+The same route has to be run twice more.
+
+* §9 (`MixedReduction.Separated`) needs a mixed form of
+  `SaddleMellin.square_transfer` — `uniform_bound` is already stated for two
+  instances and a common period — and, more substantially, `Factors` for the
+  two lifted periods `firstPeriod P` and `secondPeriod P`, which
+  `Scaled.lemma_7_1` supplies only for `individual (Gauss.data D)`. The scalar
+  `w` of `Factors` was put there for exactly this fixed-period expansion.
+* §21 (`RankSeparated`) needs the separation for the differentiated stationary
+  terms `StationWeight.Rank.rankMain`, that is the Mellin separation of the two
+  differentiated weights in place of `SaddleMellin.separation`.

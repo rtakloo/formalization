@@ -65,6 +65,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Aggregate.weighted_bound
 #check @QuadraticTwists.Aggregate.mixed_bound
 #check @QuadraticTwists.Aggregate.insertion
+#check @QuadraticTwists.Aggregate.diagonal_part
+#check @QuadraticTwists.Aggregate.error_part
+#check @QuadraticTwists.Aggregate.finite_bound_of_leading
+#check @QuadraticTwists.Aggregate.weighted_bound_of_leading
 #check @QuadraticTwists.Gaussian.linear_limit
 #check @QuadraticTwists.Gaussian.six_limits
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.mixed
@@ -3861,6 +3865,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Scaled.row_exists
 #check @QuadraticTwists.Scaled.covered
 #check @QuadraticTwists.Scaled.reindex
+#check @QuadraticTwists.Arithmetic.Reduction.logs_small
+#check @QuadraticTwists.Arithmetic.Reduction.bill_small
+#check @QuadraticTwists.Arithmetic.Reduction.equation_2_1_free
 #check @QuadraticTwists.Scaled.support
 #check @QuadraticTwists.Scaled.card_divisors
 #check @QuadraticTwists.Scaled.atom_nonneg
@@ -4787,6 +4794,7 @@ import QuadraticTwists
 #check @QuadraticTwists.StationWeight.split
 #check @QuadraticTwists.StationWeight.pieces_bound
 #check @QuadraticTwists.StationWeight.main_truncation
+#check @QuadraticTwists.Arithmetic.StationaryPhase.equation_2_1_free
 #check @QuadraticTwists.Arithmetic.StationaryPhase.expansion
 #check @QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1
 #check @QuadraticTwists.Arithmetic.StationaryPhase.insertion

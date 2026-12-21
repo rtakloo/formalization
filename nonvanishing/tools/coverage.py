@@ -1376,3 +1376,11 @@ sc = "Scaled."
 check(sc + "total_bound", [sc + "atom_bound", sc + "reindex"])
 check(sc + "dual_estimate", [sc + "total_bound", "SaddleMellin.square_transfer"])
 check(sc + "factors", [sc + "lemma_7_1"])
+check("Arithmetic.Reduction.logs_small", [])
+check("Arithmetic.Reduction.bill_small", ["MobiusBox.dyadic_count"])
+check("Arithmetic.Reduction.equation_2_1_free",
+  [sc + "dual_estimate", sc + "factors", "Arithmetic.Reduction.bill_small",
+   "Aggregate.weighted_bound_of_leading", "Lattice.firstDerivative",
+   "Lattice.differencing", "MobiusBox.divisor_estimate"])
+check("Arithmetic.StationaryPhase.equation_2_1_free",
+  ["Arithmetic.Reduction.equation_2_1_free"])

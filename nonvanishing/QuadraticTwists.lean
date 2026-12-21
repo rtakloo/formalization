@@ -6,6 +6,7 @@ import QuadraticTwists.ActiveIntegral
 import QuadraticTwists.ActiveLocal
 import QuadraticTwists.ActiveScale
 import QuadraticTwists.Aggregate
+import QuadraticTwists.AggregateDirect
 import QuadraticTwists.AllIntervals
 import QuadraticTwists.AllProjections
 import QuadraticTwists.Amplitude
@@ -489,6 +490,7 @@ import QuadraticTwists.ScaledCoeff
 import QuadraticTwists.ScaledCost
 import QuadraticTwists.ScaledFactors
 import QuadraticTwists.ScaledIndex
+import QuadraticTwists.ScaledSquare
 import QuadraticTwists.ScaledSupport
 import QuadraticTwists.ScaledTotal
 import QuadraticTwists.ScaledTransfer
@@ -568,6 +570,7 @@ import QuadraticTwists.SquareShift
 import QuadraticTwists.SquareTrace
 import QuadraticTwists.Squarefree
 import QuadraticTwists.StationWeight
+import QuadraticTwists.StationaryFree
 import QuadraticTwists.StationaryPhase
 import QuadraticTwists.TailLaw
 import QuadraticTwists.TaperCost

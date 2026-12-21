@@ -64,6 +64,10 @@ QuadraticTwists/Aggregate.lean	485	QuadraticTwists.Aggregate.constant_pos
 QuadraticTwists/Aggregate.lean	493	QuadraticTwists.Aggregate.weighted_bound
 QuadraticTwists/Aggregate.lean	509	QuadraticTwists.Aggregate.mixed_bound
 QuadraticTwists/Aggregate.lean	520	QuadraticTwists.Aggregate.insertion
+QuadraticTwists/AggregateDirect.lean	16	QuadraticTwists.Aggregate.diagonal_part
+QuadraticTwists/AggregateDirect.lean	33	QuadraticTwists.Aggregate.error_part
+QuadraticTwists/AggregateDirect.lean	64	QuadraticTwists.Aggregate.finite_bound_of_leading
+QuadraticTwists/AggregateDirect.lean	89	QuadraticTwists.Aggregate.weighted_bound_of_leading
 QuadraticTwists/AllIntervals.lean	18	QuadraticTwists.Gaussian.linear_limit
 QuadraticTwists/AllIntervals.lean	29	QuadraticTwists.Gaussian.six_limits
 QuadraticTwists/AllIntervals.lean	62	QuadraticTwists.Arithmetic.Joint.Intervals.mixed
@@ -3860,6 +3864,9 @@ QuadraticTwists/ScaledIndex.lean	92	QuadraticTwists.Scaled.scaled_pair
 QuadraticTwists/ScaledIndex.lean	107	QuadraticTwists.Scaled.row_exists
 QuadraticTwists/ScaledIndex.lean	135	QuadraticTwists.Scaled.covered
 QuadraticTwists/ScaledIndex.lean	161	QuadraticTwists.Scaled.reindex
+QuadraticTwists/ScaledSquare.lean	18	QuadraticTwists.Arithmetic.Reduction.logs_small
+QuadraticTwists/ScaledSquare.lean	83	QuadraticTwists.Arithmetic.Reduction.bill_small
+QuadraticTwists/ScaledSquare.lean	164	QuadraticTwists.Arithmetic.Reduction.equation_2_1_free
 QuadraticTwists/ScaledSupport.lean	10	QuadraticTwists.Scaled.support
 QuadraticTwists/ScaledTotal.lean	20	QuadraticTwists.Scaled.card_divisors
 QuadraticTwists/ScaledTotal.lean	24	QuadraticTwists.Scaled.atom_nonneg
@@ -4786,6 +4793,7 @@ QuadraticTwists/StationWeight.lean	236	QuadraticTwists.StationWeight.mass_eq
 QuadraticTwists/StationWeight.lean	243	QuadraticTwists.StationWeight.split
 QuadraticTwists/StationWeight.lean	249	QuadraticTwists.StationWeight.pieces_bound
 QuadraticTwists/StationWeight.lean	274	QuadraticTwists.StationWeight.main_truncation
+QuadraticTwists/StationaryFree.lean	17	QuadraticTwists.Arithmetic.StationaryPhase.equation_2_1_free
 QuadraticTwists/StationaryPhase.lean	18	QuadraticTwists.Arithmetic.StationaryPhase.expansion
 QuadraticTwists/StationaryPhase.lean	36	QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1
 QuadraticTwists/StationaryPhase.lean	61	QuadraticTwists.Arithmetic.StationaryPhase.insertion
