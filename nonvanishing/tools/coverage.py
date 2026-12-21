@@ -1208,3 +1208,7 @@ check(rc + "transformed", [rc + "shift", rc + "reflect_line", rc + "at_scale",
 check(rc + "bessel_complement", [rc + "complex_complement", rc + "real_weight",
                                  rc + "real_part", rc + "shift_B"])
 check(rc + "absolute", [rc + "product_integrable", rc + "at_scale"])
+rzf = "Arithmetic.RankZeroFrequency."
+check(rzf + "zero_integral", [rc + "bessel_complement"])
+check(rzf + "contribution", [rzf + "zero_integral", "Poisson.square_zero"])
+check(rzf + "zero_frequency", [rzf + "contribution"])

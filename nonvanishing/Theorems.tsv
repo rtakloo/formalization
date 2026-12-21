@@ -3276,6 +3276,9 @@ QuadraticTwists/RankWeightSmooth.lean	27	QuadraticTwists.DiffTrace.WeightSmooth.
 QuadraticTwists/RankWeightSmooth.lean	46	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
 QuadraticTwists/RankWeightSmooth.lean	50	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
 QuadraticTwists/RankWeightSmooth.lean	55	QuadraticTwists.DiffTrace.WeightSmooth.weight_two
+QuadraticTwists/RankZeroFrequency.lean	23	QuadraticTwists.Arithmetic.RankZeroFrequency.zero_integral
+QuadraticTwists/RankZeroFrequency.lean	62	QuadraticTwists.Arithmetic.RankZeroFrequency.contribution
+QuadraticTwists/RankZeroFrequency.lean	86	QuadraticTwists.Arithmetic.RankZeroFrequency.zero_frequency
 QuadraticTwists/RankZetaGrowth.lean	25	QuadraticTwists.Arithmetic.RankZetaGrowth.factor_eq
 QuadraticTwists/RankZetaGrowth.lean	35	QuadraticTwists.Arithmetic.RankZetaGrowth.euler_bound
 QuadraticTwists/RankZetaGrowth.lean	48	QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth

@@ -3277,6 +3277,9 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weight_two
+#check @QuadraticTwists.Arithmetic.RankZeroFrequency.zero_integral
+#check @QuadraticTwists.Arithmetic.RankZeroFrequency.contribution
+#check @QuadraticTwists.Arithmetic.RankZeroFrequency.zero_frequency
 #check @QuadraticTwists.Arithmetic.RankZetaGrowth.factor_eq
 #check @QuadraticTwists.Arithmetic.RankZetaGrowth.euler_bound
 #check @QuadraticTwists.Arithmetic.RankZetaGrowth.incomplete_growth

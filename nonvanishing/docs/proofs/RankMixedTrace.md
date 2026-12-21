@@ -315,6 +315,23 @@ term being the residue at the origin.  That move is now in place.
   integrability of the `y` integrand with no transform identity.
 
 
+* [RankZeroFrequency](../../QuadraticTwists/RankZeroFrequency.lean) is
+  the cancellation.  The inner integral of `RankKernel.I₀` is the
+  complement above, so
+
+      I₀(u,v) = (-1)^l (q/(2π√v)) ∫_0^∞ G(u,v,x) dx   (`zero_integral`),
+
+  and with the complete sum at the modulus of the twist
+  (`Poisson.square_zero`) one divisor pair of the zero frequency is
+
+      4 χ(u)/√u · 2π(-1)^k · P_q(v,0,0) · I₀(u,v)
+        = 4 χ(uv)/√(uv) · c_q · ((-1)^l ∫_0^∞ G(u,v,x) dx)
+
+  (`contribution`), summed over the divisor pairs in `zero_frequency`.
+  The term that the diagonal carries is therefore the zero frequency of
+  the dual sum, with the sign of the second pole factor.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
