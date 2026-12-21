@@ -284,6 +284,18 @@ term being the residue at the origin.  That move is now in place.
   carried: they are cancelled by the dual sum, not estimated.
 
 
+* [RankMixedSplit](../../QuadraticTwists/RankMixedSplit.lean) puts the
+  split and the evaluation together.  `mixed_split` is
+
+      |tracePair − mixedDiagonal + 4 α(r) c_q Σ_{uv=r} ∫_0^∞ G
+          − Σ'_{m,n} coeffV(m) coeffW(n) offWeight(r,m,n)|
+        ≤ 4 Σ_{uv=r} (the errors of inner_weight),
+
+  under the Hecke premise and the two data records, for `1 ≤ r ≤ K`.
+  What is left of §21.1 is the off-diagonal series and the zero
+  frequency of its dual, which cancels the sum of integrals carried here.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

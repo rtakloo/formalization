@@ -3147,6 +3147,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMixed.offWeight_le
 #check @QuadraticTwists.Arithmetic.RankMixed.off_summable
 #check @QuadraticTwists.Arithmetic.RankMixed.mixed_split
+#check @QuadraticTwists.Arithmetic.RankMixedSplit.mixed_split
 #check @QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff
 #check @QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth
 #check @QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift

@@ -3146,6 +3146,7 @@ QuadraticTwists/RankMixedDiagonal.lean	418	QuadraticTwists.Arithmetic.RankMixed.
 QuadraticTwists/RankMixedDiagonal.lean	423	QuadraticTwists.Arithmetic.RankMixed.offWeight_le
 QuadraticTwists/RankMixedDiagonal.lean	458	QuadraticTwists.Arithmetic.RankMixed.off_summable
 QuadraticTwists/RankMixedDiagonal.lean	538	QuadraticTwists.Arithmetic.RankMixed.mixed_split
+QuadraticTwists/RankMixedSplit.lean	28	QuadraticTwists.Arithmetic.RankMixedSplit.mixed_split
 QuadraticTwists/RankNumeratorStrip.lean	23	QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_diff
 QuadraticTwists/RankNumeratorStrip.lean	40	QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth
 QuadraticTwists/RankNumeratorStrip.lean	64	QuadraticTwists.Arithmetic.RankNumeratorStrip.diagonal_shift

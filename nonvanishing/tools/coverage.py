@@ -1195,3 +1195,7 @@ rdp = "Arithmetic.RankDiagonalPairs."
 check(rdp + "inner_eq", [])
 check(rdp + "diagonal_pairs", [rdw + "inner_weight", rdp + "regroup",
                                "Arithmetic.FirstMoment.character"])
+rms = "Arithmetic.RankMixedSplit."
+check(rms + "mixed_split", [rdp + "diagonal_pairs", rdp + "inner_eq",
+                            "Arithmetic.RankMixed.pair_split_coprime",
+                            "Arithmetic.RankMixed.off_summable"])
