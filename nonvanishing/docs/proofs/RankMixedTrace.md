@@ -444,6 +444,20 @@ term being the residue at the origin.  That move is now in place.
   the §21 form of `DyadicTail.uniform`.
 
 
+* [RankBoxWindow](../../QuadraticTwists/RankBoxWindow.lean) and
+  [RankDropBound](../../QuadraticTwists/RankDropBound.lean) carry the
+  tail estimate to the dual packets.  `kept_sum` and `orig_remainder`
+  subtract a finite window of boxes from the quadrant integral and from
+  the lattice series, and `packet_remainder` combines them: what the
+  window omits is exactly the kernel against the remainder of the
+  partition of unity, in both places.  `lost_norm` then bounds the
+  omitted packets by the lattice sum and the quadrant integral of
+  `dropped`, since a Kloosterman sum and a twisted period are at most
+  one in modulus, and `omitted` feeds in `RankDyadicTail.uniform`: for
+  every exponent the omitted packets of every window satisfying the
+  support criterion sum to at most `C K^(-R)`.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

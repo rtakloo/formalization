@@ -1249,3 +1249,10 @@ check(rdt + "setup", ["Arithmetic.RankUniform.decay_uniform",
   "Arithmetic.DyadicTail.exponential"])
 check(rdt + "uniform", [rdt + "setup", rdt + "lattice", rdt + "quadrant",
   rdt + "budget_le"])
+rbw = "DoublePoisson.Rank."
+check(rbw + "packet_remainder", [rbw + "boxes", rbw + "kept_sum",
+  rbw + "orig_remainder"])
+check(rbw + "lost_norm", [rbw + "packet_remainder", "DoublePoisson.orig_bound",
+  "DoublePoisson.p_bound"])
+check(rbw + "omitted", ["Arithmetic.RankDyadicTail.uniform", rbw + "apply_bound",
+  rbw + "original_absolute", "DoublePoisson.guarded"])

@@ -2983,6 +2983,9 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral
 #check @QuadraticTwists.DoublePoisson.Rank.square_integral_of
 #check @QuadraticTwists.DoublePoisson.Rank.square_boxes
+#check @QuadraticTwists.DoublePoisson.Rank.kept_sum
+#check @QuadraticTwists.DoublePoisson.Rank.orig_remainder
+#check @QuadraticTwists.DoublePoisson.Rank.packet_remainder
 #check @QuadraticTwists.Arithmetic.RankComplement.vertical_weight
 #check @QuadraticTwists.Arithmetic.RankComplement.real_part
 #check @QuadraticTwists.Arithmetic.RankComplement.shift
@@ -3049,6 +3052,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDiagonalZeta.pole_series
 #check @QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div
 #check @QuadraticTwists.Arithmetic.RankDiagonalZeta.lifted_series
+#check @QuadraticTwists.DoublePoisson.Rank.lost_norm
+#check @QuadraticTwists.DoublePoisson.Rank.apply_bound
+#check @QuadraticTwists.DoublePoisson.Rank.omitted
 #check @QuadraticTwists.DiffTrace.DyadicLog.geometric
 #check @QuadraticTwists.DiffTrace.DyadicLog.power_cost
 #check @QuadraticTwists.DiffTrace.DyadicLog.profile

@@ -376,6 +376,7 @@ import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
 import QuadraticTwists.RankApplyPoisson
+import QuadraticTwists.RankBoxWindow
 import QuadraticTwists.RankComplement
 import QuadraticTwists.RankDiagonalGrowth
 import QuadraticTwists.RankDiagonalInner
@@ -388,6 +389,7 @@ import QuadraticTwists.RankDiagonalSum
 import QuadraticTwists.RankDiagonalValue
 import QuadraticTwists.RankDiagonalWeight
 import QuadraticTwists.RankDiagonalZeta
+import QuadraticTwists.RankDropBound
 import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankDyadicTail
 import QuadraticTwists.RankEnvelope
