@@ -24010,6 +24010,132 @@ QuadraticTwists.DoublePoisson.Rank.square_integral_of : ∀ (J : QuadraticTwists
                               (QuadraticTwists.Arithmetic.RankKernel.F J j l u v c) p -
                           QuadraticTwists.Poisson.P c i i (↑v) 0 0 *
                             ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+QuadraticTwists.Arithmetic.RankComplement.vertical_weight : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) (y : ℝ),
+  QuadraticTwists.Arithmetic.RankComplement.Wc J j y =
+    QuadraticTwists.DiffTrace.gaussianLine j
+      (QuadraticTwists.DiffTrace.numerator (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j) 2
+      (QuadraticTwists.Arithmetic.Complement.F J y)
+QuadraticTwists.Arithmetic.RankComplement.real_part : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) {y : ℝ},
+  0 < y →
+    QuadraticTwists.Arithmetic.RankComplement.Wr J j y =
+      QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2 y
+QuadraticTwists.Arithmetic.RankComplement.shift : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ {y : ℝ},
+      0 < y →
+        2 < QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          QuadraticTwists.Arithmetic.RankComplement.Wc J j y -
+              QuadraticTwists.DiffTrace.gaussianLine j
+                (QuadraticTwists.DiffTrace.numerator (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j) (-2)
+                (QuadraticTwists.Arithmetic.Complement.F J y) =
+            iteratedDeriv j (QuadraticTwists.Arithmetic.Complement.F J y) 0 /
+              ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ j
+QuadraticTwists.Arithmetic.RankComplement.shift_B : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) {y : ℝ},
+  0 < y →
+    (iteratedDeriv j (QuadraticTwists.Arithmetic.Complement.F J y) 0 /
+          ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ j).re =
+      QuadraticTwists.DiffTrace.B J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j y
+QuadraticTwists.Arithmetic.RankComplement.product_integrable : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ {d : ℝ},
+      0 < d →
+        2 < QuadraticTwists.Arithmetic.MellinBounds.ell J →
+          MeasureTheory.Integrable (Function.uncurry (QuadraticTwists.Arithmetic.RankComplement.integrand J j d))
+            ((MeasureTheory.volume.restrict (Set.Ioi 0)).prod MeasureTheory.volume)
+QuadraticTwists.Arithmetic.RankComplement.at_scale : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) {d t : ℝ},
+  0 < d →
+    0 < t →
+      ∫ (u : ℝ), QuadraticTwists.Arithmetic.RankComplement.integrand J j d t u =
+        QuadraticTwists.Arithmetic.RankComplement.Wc J j ((d * t) ^ 2) *
+          ↑(QuadraticTwists.Arithmetic.Petersson.bessel (QuadraticTwists.Arithmetic.Petersson.order J) t)
+QuadraticTwists.Arithmetic.RankComplement.inner_transform : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) {r : ℝ},
+  0 < r →
+    2 < QuadraticTwists.Arithmetic.MellinBounds.ell J →
+      QuadraticTwists.Arithmetic.Complement.DLMF →
+        ∀ (u : ℝ),
+          ∫ (t : ℝ) in Set.Ioi 0,
+              QuadraticTwists.Arithmetic.RankComplement.integrand J j
+                (QuadraticTwists.Arithmetic.Complement.halfScale J r) t u =
+            -(QuadraticTwists.DiffTrace.modifier (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j
+                  (QuadraticTwists.Arithmetic.Functional.s u) *
+                (QuadraticTwists.Arithmetic.Functional.g (-QuadraticTwists.Arithmetic.Functional.s u) *
+                  QuadraticTwists.Arithmetic.Complement.F J r (-QuadraticTwists.Arithmetic.Functional.s u)))
+QuadraticTwists.Arithmetic.RankComplement.reflect_line : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) (y : ℝ),
+  ∫ (u : ℝ),
+      QuadraticTwists.DiffTrace.modifier (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j
+          (QuadraticTwists.Arithmetic.Functional.s u) *
+        (QuadraticTwists.Arithmetic.Functional.g (-QuadraticTwists.Arithmetic.Functional.s u) *
+          QuadraticTwists.Arithmetic.Complement.F J y (-QuadraticTwists.Arithmetic.Functional.s u)) =
+    (-1) ^ j *
+      QuadraticTwists.DiffTrace.gaussianLine j
+        (QuadraticTwists.DiffTrace.numerator (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j) (-2)
+        (QuadraticTwists.Arithmetic.Complement.F J y)
+QuadraticTwists.Arithmetic.RankComplement.transformed : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ {r : ℝ},
+        0 < r →
+          2 < QuadraticTwists.Arithmetic.MellinBounds.ell J →
+            QuadraticTwists.Arithmetic.Complement.DLMF →
+              ∫ (t : ℝ) in Set.Ioi 0,
+                  QuadraticTwists.Arithmetic.RankComplement.Wc J j
+                      ((QuadraticTwists.Arithmetic.Complement.halfScale J r * t) ^ 2) *
+                    ↑(QuadraticTwists.Arithmetic.Petersson.bessel (QuadraticTwists.Arithmetic.Petersson.order J) t) =
+                (-1) ^ j *
+                  (iteratedDeriv j (QuadraticTwists.Arithmetic.Complement.F J r) 0 /
+                      ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ j -
+                    QuadraticTwists.Arithmetic.RankComplement.Wc J j r)
+QuadraticTwists.Arithmetic.RankComplement.modifier_conj : ∀ (T : ℝ) (j : ℕ) (z : ℂ),
+  (starRingEnd ℂ) (QuadraticTwists.DiffTrace.modifier T j z) =
+    QuadraticTwists.DiffTrace.modifier T j ((starRingEnd ℂ) z)
+QuadraticTwists.Arithmetic.RankComplement.real_weight : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) {y : ℝ},
+  0 ≤ y → ↑(QuadraticTwists.Arithmetic.RankComplement.Wr J j y) = QuadraticTwists.Arithmetic.RankComplement.Wc J j y
+QuadraticTwists.Arithmetic.RankComplement.complex_complement : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ {r : ℝ},
+        0 < r →
+          2 < QuadraticTwists.Arithmetic.MellinBounds.ell J →
+            QuadraticTwists.Arithmetic.Complement.DLMF →
+              ∫ (y : ℝ) in Set.Ioi 0,
+                  QuadraticTwists.Arithmetic.RankComplement.Wc J j y *
+                      ↑(QuadraticTwists.Arithmetic.Petersson.bessel (QuadraticTwists.Arithmetic.Petersson.order J)
+                          (4 * Real.pi * √(r * y) / ↑J.D.q)) /
+                    ↑√y =
+                ↑(↑J.D.q / (2 * Real.pi * √r)) *
+                  ((-1) ^ j *
+                    (iteratedDeriv j (QuadraticTwists.Arithmetic.Complement.F J r) 0 /
+                        ↑(QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) ^ j -
+                      QuadraticTwists.Arithmetic.RankComplement.Wc J j r))
+QuadraticTwists.Arithmetic.RankComplement.bessel_complement : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ {r : ℝ},
+        0 < r →
+          4 < QuadraticTwists.Arithmetic.Sieve.K J →
+            QuadraticTwists.Arithmetic.Complement.DLMF →
+              ∫ (y : ℝ) in Set.Ioi 0,
+                  QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2
+                        y *
+                      QuadraticTwists.Arithmetic.Petersson.bessel (QuadraticTwists.Arithmetic.Petersson.order J)
+                        (4 * Real.pi * √(r * y) / ↑J.D.q) /
+                    √y =
+                (-1) ^ j * (↑J.D.q / (2 * Real.pi * √r)) *
+                  (QuadraticTwists.DiffTrace.B J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j r -
+                    QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2
+                      r)
+QuadraticTwists.Arithmetic.RankComplement.absolute : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ {r : ℝ},
+      0 < r →
+        4 < QuadraticTwists.Arithmetic.Sieve.K J →
+          MeasureTheory.IntegrableOn
+            (fun y =>
+              QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2 y *
+                  QuadraticTwists.Arithmetic.Petersson.bessel (QuadraticTwists.Arithmetic.Petersson.order J)
+                    (4 * Real.pi * √(r * y) / ↑J.D.q) /
+                √y)
+            (Set.Ioi 0) MeasureTheory.volume
 @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured : ∀ {s t : ℝ} {f : ℂ → ℂ} {w : ℂ} {C : ℝ} {d : ℕ},
   0 ≤ C →
     (∀ (z : ℂ), z.re ∈ Set.Icc s t → z ≠ w → ‖f z‖ ≤ C * (1 + ‖z‖ ^ d)) →

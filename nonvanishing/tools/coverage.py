@@ -1199,3 +1199,12 @@ rms = "Arithmetic.RankMixedSplit."
 check(rms + "mixed_split", [rdp + "diagonal_pairs", rdp + "inner_eq",
                             "Arithmetic.RankMixed.pair_split_coprime",
                             "Arithmetic.RankMixed.off_summable"])
+rc = "Arithmetic.RankComplement."
+check(rc + "vertical_weight", [])
+check(rc + "real_part", ["DiffTrace.line_aux"])
+check(rc + "shift", ["DiffTrace.shifted", rc + "vertical_weight"])
+check(rc + "transformed", [rc + "shift", rc + "reflect_line", rc + "at_scale",
+                           rc + "inner_transform", rc + "product_integrable"])
+check(rc + "bessel_complement", [rc + "complex_complement", rc + "real_weight",
+                                 rc + "real_part", rc + "shift_B"])
+check(rc + "absolute", [rc + "product_integrable", rc + "at_scale"])

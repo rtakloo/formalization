@@ -296,6 +296,25 @@ term being the residue at the origin.  That move is now in place.
   frequency of its dual, which cancels the sum of integrals carried here.
 
 
+* [RankComplement](../../QuadraticTwists/RankComplement.lean) is the
+  §21.1 analogue of [Complement](Complement.md).  For `K > 4`, `T ≥ 1`
+  and every real `r > 0`,
+
+      ∫_0^∞ V_j(y) J_ν(4π√(ry)/q) dy/√y
+        = (-1)^j (q/(2π√r)) (B_j(r) - V_j(r)),
+
+  with the same classical input `Complement.DLMF` and the Gaussian
+  residue rule `DiffTrace.GaussianShift`.  Two things differ from §5.
+  The shift from the line of real part two to the line of real part
+  minus two passes a pole of order `j+1`, so the residue is the
+  polynomial `DiffTrace.B` and not the constant one; and the pole factor
+  satisfies `modifier(-z) = (-1)^j modifier(z)`, so the reflected line
+  carries that sign.  The Bessel estimates of §5 (`bessel_absolute`,
+  `bessel_integral`) and the substitution lemma are reused verbatim,
+  since they do not involve the weight; `absolute` gives the
+  integrability of the `y` integrand with no transform identity.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
