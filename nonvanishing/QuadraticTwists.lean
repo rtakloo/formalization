@@ -412,6 +412,7 @@ import QuadraticTwists.RankSaddle
 import QuadraticTwists.RankScaledTower
 import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
+import QuadraticTwists.RankTraceDivisors
 import QuadraticTwists.RankTransform
 import QuadraticTwists.RankWeightData
 import QuadraticTwists.RankWeightSmooth

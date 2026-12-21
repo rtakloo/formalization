@@ -1,0 +1,48 @@
+zero_term : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ),
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.Arithmetic.Complement.DLMF →
+      1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+        4 < QuadraticTwists.Arithmetic.Sieve.K J →
+          QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+            ∀ {u v : ℕ},
+              0 < u →
+                0 < v →
+                  4 * ↑(QuadraticTwists.Arithmetic.Sieve.alpha J.D u) * QuadraticTwists.Arithmetic.OffSeries.outer J *
+                        QuadraticTwists.Arithmetic.Transform.coeff J v J.D.q *
+                      ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v) =
+                    ↑(4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D (u * v) *
+                        (QuadraticTwists.Arithmetic.TraceError.cq J.D * ((-1) ^ (j + l) * integral J j l u v)))
+@one_divisor : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) (J : QuadraticTwists.Arithmetic.Instance)
+  (j l : ℕ) [inst : Countable ι],
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.DoublePoisson.Formula →
+      QuadraticTwists.Arithmetic.Complement.DLMF →
+        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+          4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            4 < QuadraticTwists.Arithmetic.Sieve.K J →
+              2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+                  ∀ {u v : ℕ},
+                    0 < u →
+                      0 < v →
+                        4 *
+                            (↑(QuadraticTwists.Arithmetic.Sieve.alpha J.D u) *
+                              QuadraticTwists.Arithmetic.RankOffSeries.modTrace J j l
+                                (QuadraticTwists.Arithmetic.Transform.datum J)
+                                (QuadraticTwists.Arithmetic.Transform.datum J) u v) =
+                          QuadraticTwists.Arithmetic.RankTransform.part S J j l u v +
+                            ↑(4 * QuadraticTwists.Arithmetic.Sieve.alpha J.D (u * v) *
+                                (QuadraticTwists.Arithmetic.TraceError.cq J.D * ((-1) ^ (j + l) * integral J j l u v)))
+@all_divisors : ∀ {ι : Type} (S : QuadraticTwists.DoublePoisson.Partition ι) (J : QuadraticTwists.Arithmetic.Instance)
+  (j l : ℕ) [inst : Countable ι],
+  QuadraticTwists.DiffTrace.GaussianShift →
+    QuadraticTwists.DoublePoisson.Formula →
+      QuadraticTwists.Arithmetic.Complement.DLMF →
+        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+          4 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            4 < QuadraticTwists.Arithmetic.Sieve.K J →
+              2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                QuadraticTwists.Arithmetic.sign J.F J.D = (-1) ^ j →
+                  ∀ (r : ℕ),
+                    total J j l r = QuadraticTwists.Arithmetic.RankTransform.oscillation S J j l r + ↑(zero J j l r)
+'QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]

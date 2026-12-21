@@ -3268,6 +3268,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.RankTail.lower_one
 #print axioms QuadraticTwists.RankTail.exponential_rank
 #print axioms QuadraticTwists.RankTail.simple_zeros
+#print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.zero_term
+#print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
+#print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 #print axioms QuadraticTwists.Arithmetic.RankTransform.unweighted
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.mono
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.data

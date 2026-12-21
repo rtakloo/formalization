@@ -1212,3 +1212,7 @@ rzf = "Arithmetic.RankZeroFrequency."
 check(rzf + "zero_integral", [rc + "bessel_complement"])
 check(rzf + "contribution", [rzf + "zero_integral", "Poisson.square_zero"])
 check(rzf + "zero_frequency", [rzf + "contribution"])
+rtd = "Arithmetic.RankTraceDivisors."
+check(rtd + "zero_term", [rzf + "contribution"])
+check(rtd + "one_divisor", [rtd + "zero_term", "Arithmetic.RankTransform.unweighted"])
+check(rtd + "all_divisors", [rtd + "one_divisor"])

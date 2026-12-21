@@ -3268,6 +3268,9 @@ import QuadraticTwists
 #check @QuadraticTwists.RankTail.lower_one
 #check @QuadraticTwists.RankTail.exponential_rank
 #check @QuadraticTwists.RankTail.simple_zeros
+#check @QuadraticTwists.Arithmetic.RankTraceDivisors.zero_term
+#check @QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
+#check @QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 #check @QuadraticTwists.Arithmetic.RankTransform.unweighted
 #check @QuadraticTwists.Arithmetic.RankWeightData.mono
 #check @QuadraticTwists.Arithmetic.RankWeightData.data

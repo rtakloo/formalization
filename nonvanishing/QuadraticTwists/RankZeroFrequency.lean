@@ -61,12 +61,12 @@ coefficient supplied by the complete sum at the modulus of the twist.
 The sign of the second pole factor is carried on the integral. -/
 theorem contribution (hgs : DiffTrace.GaussianShift) (H : Arithmetic.Complement.DLMF)
     (J : Instance) (hT : 1 ≤ T J) (j l : ℕ) (D : Primitive) [NeZero D.q] (hq : D.q = J.D.q)
-    (hsgn : (-1:ℂ)^J.F.halfWeight * D.χ (-1) = 1)
+    (hsgn : (-1:ℂ)^J.F.halfWeight * D.χ (-1) = (-1:ℂ)^j)
     {u v : ℕ} (hu : 0 < u) (hv : 0 < v) (h : 4 < Sieve.K J) :
     4*D.χ u / (√(u:ℝ):ℂ) * (2*(π:ℂ)*(-1:ℂ)^J.F.halfWeight) *
         P D.q (individual D) (individual D) v 0 0 * (RankKernel.I₀ J j l u v:ℂ) =
     4*D.χ ((u:ℤ)*v) / (√((u:ℝ)*v):ℂ) * (TraceError.cq J.D:ℂ) *
-      (((-1:ℝ)^l * ∫ x in Ioi (0:ℝ), RankKernel.G J j l u v x :ℝ):ℂ) := by
+      (((-1:ℝ)^(j+l) * ∫ x in Ioi (0:ℝ), RankKernel.G J j l u v x :ℝ):ℂ) := by
   rw [square_zero additive,
     zero_integral hgs H J hT h j l (by exact_mod_cast hv : 0 < (v:ℝ))]
   rw [map_mul,Real.sqrt_mul (Nat.cast_nonneg _)]
@@ -85,13 +85,13 @@ theorem contribution (hgs : DiffTrace.GaussianShift) (H : Arithmetic.Complement.
 /-- **The zero frequency over the divisor pairs of the trace index.** -/
 theorem zero_frequency (hgs : DiffTrace.GaussianShift) (H : Arithmetic.Complement.DLMF)
     (J : Instance) (hT : 1 ≤ T J) (j l : ℕ) (D : Primitive) [NeZero D.q] (hq : D.q = J.D.q)
-    (hsgn : (-1:ℂ)^J.F.halfWeight * D.χ (-1) = 1) (r : ℕ) (h : 4 < Sieve.K J) :
+    (hsgn : (-1:ℂ)^J.F.halfWeight * D.χ (-1) = (-1:ℂ)^j) (r : ℕ) (h : 4 < Sieve.K J) :
     (∑ d ∈ r.divisorsAntidiagonal,
       4*D.χ d.1 / (√(d.1:ℝ):ℂ) * (2*(π:ℂ)*(-1:ℂ)^J.F.halfWeight) *
         P D.q (individual D) (individual D) d.2 0 0 * (RankKernel.I₀ J j l d.1 d.2:ℂ)) =
       4*D.χ r / (√(r:ℝ):ℂ) * (TraceError.cq J.D:ℂ) *
         ∑ d ∈ r.divisorsAntidiagonal,
-          (((-1:ℝ)^l * ∫ x in Ioi (0:ℝ), RankKernel.G J j l d.1 d.2 x :ℝ):ℂ) := by
+          (((-1:ℝ)^(j+l) * ∫ x in Ioi (0:ℝ), RankKernel.G J j l d.1 d.2 x :ℝ):ℂ) := by
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun d hd => ?_
   have hu := Nat.pos_of_ne_zero (Nat.left_ne_zero_of_mem_divisorsAntidiagonal hd)

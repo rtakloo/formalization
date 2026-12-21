@@ -1268,3 +1268,4 @@ QuadraticTwists.Arithmetic.Petersson.order_eq			Arithmetic.Instance Arithmetic.I
 QuadraticTwists.Arithmetic.Petersson.term_bound	Arithmetic.Petersson.kloosterman_bound	Arithmetic.Petersson.kloosterman_bound	Arithmetic.Instance Arithmetic.Instance.F Arithmetic.Petersson.argument Arithmetic.Petersson.bessel Arithmetic.Petersson.kloosterman Arithmetic.Petersson.order Arithmetic.Petersson.summand Arithmetic.Petersson.term Arithmetic.Population Arithmetic.Population.halfWeight
 QuadraticTwists.Arithmetic.Petersson.B_pos			Arithmetic.Petersson.B
 QuadraticTwists.Arithmetic.Petersson.height_pos	Arithmetic.Petersson.B_pos Arithmetic.Sieve.weight_gt	Arithmetic.Petersson.B_pos Arithmetic.Sieve.weight_gt	Arithmetic.Instance Arithmetic.Instance.F Arithmetic.Petersson.B Arithmetic.Petersson.height Arithmetic.Population Arithmetic.Population.halfWeight Arithmetic.Sieve.K
+QuadraticTwists.Arithmetic.Petersson.power_scale			

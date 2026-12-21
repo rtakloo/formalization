@@ -332,6 +332,20 @@ term being the residue at the origin.  That move is now in place.
   the dual sum, with the sign of the second pole factor.
 
 
+* [RankTraceDivisors](../../QuadraticTwists/RankTraceDivisors.lean)
+  repeats the §5 passage of [Transform](Transform.md) for the two
+  differentiated weights.  `zero_term` writes the zero frequency of one
+  divisor pair in the trace's own normalization, `one_divisor` is
+
+      4 α(u) · modTrace(u,v) = part(u,v) + 4 α(uv) c_q (-1)^(j+l) ∫_0^∞ G,
+
+  and `all_divisors` sums it over the divisors of the trace index:
+  `total = oscillation + zero`.  The sign hypothesis is
+  `sign J.F J.D = (-1)^j`, the one the differentiated functional
+  equation of order `j` needs; the zero term carries `(-1)^(j+l)`, which
+  is one for the two orders of `Rank.indices n`.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
