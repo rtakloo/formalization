@@ -3254,6 +3254,16 @@ QuadraticTwists/RankQuadratureNodes.lean	93	QuadraticTwists.Arithmetic.Joint.Log
 QuadraticTwists/RankQuadraturePrime.lean	8	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_cost
 QuadraticTwists/RankQuadraturePrime.lean	20	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_error
 QuadraticTwists/RankQuadraturePrime.lean	65	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy
+QuadraticTwists/RankResidueJet.lean	22	QuadraticTwists.DiffTrace.RankResidue.E_iter_congr
+QuadraticTwists/RankResidueJet.lean	36	QuadraticTwists.DiffTrace.RankResidue.poly_zero
+QuadraticTwists/RankResidueJet.lean	39	QuadraticTwists.DiffTrace.RankResidue.residue_deriv
+QuadraticTwists/RankResidueJet.lean	77	QuadraticTwists.DiffTrace.RankResidue.poly_deriv
+QuadraticTwists/RankResidueJet.lean	83	QuadraticTwists.DiffTrace.RankResidue.E_poly
+QuadraticTwists/RankResidueJet.lean	90	QuadraticTwists.DiffTrace.RankResidue.E_iter_poly
+QuadraticTwists/RankResidueJet.lean	128	QuadraticTwists.DiffTrace.RankResidue.poly_eq
+QuadraticTwists/RankResidueJet.lean	135	QuadraticTwists.DiffTrace.RankResidue.poly_le
+QuadraticTwists/RankResidueJet.lean	142	QuadraticTwists.DiffTrace.RankResidue.E_poly_le
+QuadraticTwists/RankResidueJet.lean	168	QuadraticTwists.DiffTrace.RankResidue.B_jets
 QuadraticTwists/RankResidueModel.lean	25	QuadraticTwists.Arithmetic.RankResidueModel.arch_factor
 QuadraticTwists/RankResidueModel.lean	45	QuadraticTwists.Arithmetic.RankResidueModel.model_analytic
 QuadraticTwists/RankResidueModel.lean	54	QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model

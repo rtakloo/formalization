@@ -1264,3 +1264,7 @@ rlc = "Frequency.Rank."
 check(rlc + "log_all", [rlc + "source_point", rlc + "window_continuous",
   rlc + "window_compact", "Frequency.change_two", "Frequency.reorder"])
 check(rlc + "log_form", [rlc + "log_all"])
+rrj = "DiffTrace.RankResidue."
+check(rrj + "E_iter_poly", [rrj + "poly_deriv", rrj + "residue_deriv"])
+check(rrj + "B_jets", [rrj + "E_poly_le", rrj + "poly_eq",
+  "Arithmetic.RankUniform.jet_arch", rrj + "E_iter_congr"])

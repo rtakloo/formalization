@@ -3255,6 +3255,16 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_cost
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_error
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy
+#print axioms QuadraticTwists.DiffTrace.RankResidue.E_iter_congr
+#print axioms QuadraticTwists.DiffTrace.RankResidue.poly_zero
+#print axioms QuadraticTwists.DiffTrace.RankResidue.residue_deriv
+#print axioms QuadraticTwists.DiffTrace.RankResidue.poly_deriv
+#print axioms QuadraticTwists.DiffTrace.RankResidue.E_poly
+#print axioms QuadraticTwists.DiffTrace.RankResidue.E_iter_poly
+#print axioms QuadraticTwists.DiffTrace.RankResidue.poly_eq
+#print axioms QuadraticTwists.DiffTrace.RankResidue.poly_le
+#print axioms QuadraticTwists.DiffTrace.RankResidue.E_poly_le
+#print axioms QuadraticTwists.DiffTrace.RankResidue.B_jets
 #print axioms QuadraticTwists.Arithmetic.RankResidueModel.arch_factor
 #print axioms QuadraticTwists.Arithmetic.RankResidueModel.model_analytic
 #print axioms QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model

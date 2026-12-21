@@ -1,0 +1,33 @@
+residue_deriv : ∀ (j : ℕ) (f : QuadraticTwists.DiffTrace.JetSeq) (u : ℝ),
+  HasDerivAt (QuadraticTwists.DiffTrace.residue (j + 1) f) (-(↑j + 1) * QuadraticTwists.DiffTrace.residue j f u) u
+E_iter_poly : ∀ (f : QuadraticTwists.DiffTrace.JetSeq) {T : ℝ},
+  0 < T →
+    ∀ (d j : ℕ) {x : ℝ},
+      0 < x →
+        QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (poly f T j) x =
+          (-1 / T) ^ d * ↑(j.descFactorial d) * poly f T (j - d) x
+@E_poly_le : ∀ {f : QuadraticTwists.DiffTrace.JetSeq} {M : ℝ},
+  (∀ (i : ℕ), |f i| ≤ M * 2 ^ i) →
+    ∀ {T : ℝ},
+      1 ≤ T →
+        ∀ (d j : ℕ) {x : ℝ},
+          0 < x →
+            |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (poly f T j) x| ≤
+              ↑(j.descFactorial d) * ↑(j - d).factorial * (M * 2 ^ (j - d)) * Real.exp (|Real.log x| / T)
+B_jets : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∀ (j d : ℕ),
+    ∃ C K₀,
+      0 ≤ C ∧
+        ∀ (I : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+            1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I =
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q) →
+                ∀ (x : ℝ),
+                  0 < x →
+                    |QuadraticTwists.Arithmetic.SmoothMellin.E^[d]
+                          (QuadraticTwists.DiffTrace.B I (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I) j)
+                          x| ≤
+                      C * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
+'QuadraticTwists.DiffTrace.RankResidue.E_iter_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.DiffTrace.RankResidue.B_jets' depends on axioms: [propext, Classical.choice, Quot.sound]

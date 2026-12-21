@@ -26386,6 +26386,71 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy : ∀ (I 
         (2 * m + 2 + 16 * QuadraticTwists.Aggregate.Z) *
             QuadraticTwists.Harmonic.ℒ (QuadraticTwists.Arithmetic.Sieve.budget I P) /
           QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I
+@QuadraticTwists.DiffTrace.RankResidue.E_iter_congr : ∀ {g h : ℝ → ℝ},
+  (∀ (y : ℝ), 0 < y → g y = h y) →
+    ∀ (d : ℕ) {x : ℝ},
+      0 < x → QuadraticTwists.Arithmetic.SmoothMellin.E^[d] g x = QuadraticTwists.Arithmetic.SmoothMellin.E^[d] h x
+QuadraticTwists.DiffTrace.RankResidue.poly_zero : ∀ (f : QuadraticTwists.DiffTrace.JetSeq) (T x : ℝ),
+  QuadraticTwists.DiffTrace.RankResidue.poly f T 0 x = f 0
+QuadraticTwists.DiffTrace.RankResidue.residue_deriv : ∀ (j : ℕ) (f : QuadraticTwists.DiffTrace.JetSeq) (u : ℝ),
+  HasDerivAt (QuadraticTwists.DiffTrace.residue (j + 1) f) (-(↑j + 1) * QuadraticTwists.DiffTrace.residue j f u) u
+QuadraticTwists.DiffTrace.RankResidue.poly_deriv : ∀ (f : QuadraticTwists.DiffTrace.JetSeq) (T : ℝ) (j : ℕ) {x : ℝ},
+  0 < x →
+    HasDerivAt (QuadraticTwists.DiffTrace.RankResidue.poly f T (j + 1))
+      (-(↑j + 1) * QuadraticTwists.DiffTrace.residue j f (Real.log x / T) * (x⁻¹ / T)) x
+QuadraticTwists.DiffTrace.RankResidue.E_poly : ∀ (f : QuadraticTwists.DiffTrace.JetSeq) {T : ℝ},
+  0 < T →
+    ∀ (j : ℕ) {x : ℝ},
+      0 < x →
+        QuadraticTwists.Arithmetic.SmoothMellin.E (QuadraticTwists.DiffTrace.RankResidue.poly f T (j + 1)) x =
+          -(↑j + 1) / T * QuadraticTwists.DiffTrace.RankResidue.poly f T j x
+QuadraticTwists.DiffTrace.RankResidue.E_iter_poly : ∀ (f : QuadraticTwists.DiffTrace.JetSeq) {T : ℝ},
+  0 < T →
+    ∀ (d j : ℕ) {x : ℝ},
+      0 < x →
+        QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.DiffTrace.RankResidue.poly f T j) x =
+          (-1 / T) ^ d * ↑(j.descFactorial d) * QuadraticTwists.DiffTrace.RankResidue.poly f T (j - d) x
+QuadraticTwists.DiffTrace.RankResidue.poly_eq : ∀ (I : QuadraticTwists.Arithmetic.Instance) {S : ℝ},
+  1 ≤ S →
+    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+      ∀ (j : ℕ) {x : ℝ},
+        0 < x →
+          QuadraticTwists.DiffTrace.B I S j x =
+            QuadraticTwists.DiffTrace.RankResidue.poly
+              (QuadraticTwists.DiffTrace.jet
+                (QuadraticTwists.DiffTrace.arch (QuadraticTwists.Arithmetic.Sieve.K I) (↑I.D.q) S))
+              S j x
+@QuadraticTwists.DiffTrace.RankResidue.poly_le : ∀ {f : QuadraticTwists.DiffTrace.JetSeq} {M : ℝ},
+  (∀ (i : ℕ), |f i| ≤ M * 2 ^ i) →
+    ∀ {T : ℝ},
+      0 < T →
+        ∀ (j : ℕ) {x : ℝ},
+          0 < x →
+            |QuadraticTwists.DiffTrace.RankResidue.poly f T j x| ≤
+              ↑j.factorial * (M * 2 ^ j) * Real.exp (|Real.log x| / T)
+@QuadraticTwists.DiffTrace.RankResidue.E_poly_le : ∀ {f : QuadraticTwists.DiffTrace.JetSeq} {M : ℝ},
+  (∀ (i : ℕ), |f i| ≤ M * 2 ^ i) →
+    ∀ {T : ℝ},
+      1 ≤ T →
+        ∀ (d j : ℕ) {x : ℝ},
+          0 < x →
+            |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.DiffTrace.RankResidue.poly f T j) x| ≤
+              ↑(j.descFactorial d) * ↑(j - d).factorial * (M * 2 ^ (j - d)) * Real.exp (|Real.log x| / T)
+QuadraticTwists.DiffTrace.RankResidue.B_jets : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∀ (j d : ℕ),
+    ∃ C K₀,
+      0 ≤ C ∧
+        ∀ (I : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+            1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I =
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q) →
+                ∀ (x : ℝ),
+                  0 < x →
+                    |QuadraticTwists.Arithmetic.SmoothMellin.E^[d]
+                          (QuadraticTwists.DiffTrace.B I (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I) j)
+                          x| ≤
+                      C * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
 QuadraticTwists.Arithmetic.RankResidueModel.arch_factor : ∀ (J : QuadraticTwists.Arithmetic.Instance),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≠ 0 →
     ∀ (z : ℂ),

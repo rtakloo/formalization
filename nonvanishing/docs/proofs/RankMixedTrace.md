@@ -500,6 +500,29 @@ term being the residue at the origin.  That move is now in place.
   `window_compact` its dyadic support.
 
 
+* [RankResidueJet](../../QuadraticTwists/RankResidueJet.lean) bounds
+  every jet of the residue polynomial.  Below the critical scale the
+  differentiated weight is `B` plus a remainder the low line controls,
+  and `B` is a polynomial of degree at most `j` in `log x / T`:
+  `residue_deriv` differentiates it once,
+
+      d/du residue (j+1) f u = -(j+1) · residue j f u,
+
+  and `E_iter_poly` iterates in the multiplicative variable,
+
+      E^[d] (poly f T j) x = (-1/T)^d · (j)_d · poly f T (j-d) x,
+
+  so each Euler derivative lowers the degree and divides by the tilt; for
+  `d > j` the jet vanishes.  With the uniform jet bound of the archimedean
+  factor, `B_jets` concludes that for every order `d` there is one
+  constant with
+
+      |E^[d] B(x)| ≤ C exp(|log x|/T)
+
+  for every instance of large enough weight and every positive `x`.  This
+  is the bound the amplitude of §§6-7 needs below the critical scale.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

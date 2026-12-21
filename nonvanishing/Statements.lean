@@ -3255,6 +3255,16 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.shift_cost
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_error
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prime_discrepancy
+#check @QuadraticTwists.DiffTrace.RankResidue.E_iter_congr
+#check @QuadraticTwists.DiffTrace.RankResidue.poly_zero
+#check @QuadraticTwists.DiffTrace.RankResidue.residue_deriv
+#check @QuadraticTwists.DiffTrace.RankResidue.poly_deriv
+#check @QuadraticTwists.DiffTrace.RankResidue.E_poly
+#check @QuadraticTwists.DiffTrace.RankResidue.E_iter_poly
+#check @QuadraticTwists.DiffTrace.RankResidue.poly_eq
+#check @QuadraticTwists.DiffTrace.RankResidue.poly_le
+#check @QuadraticTwists.DiffTrace.RankResidue.E_poly_le
+#check @QuadraticTwists.DiffTrace.RankResidue.B_jets
 #check @QuadraticTwists.Arithmetic.RankResidueModel.arch_factor
 #check @QuadraticTwists.Arithmetic.RankResidueModel.model_analytic
 #check @QuadraticTwists.Arithmetic.RankResidueModel.dnumerator_model
