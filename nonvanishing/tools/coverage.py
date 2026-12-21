@@ -1337,3 +1337,10 @@ check("Active.Rank.local_data", [sgr + "profile_jets", sgr + "as_quadratic",
   "Active.assemble", "Active.omit", "Active.fresnel"])
 check(spr + "expansion", [ctr + "expansion", "Active.Rank.local_data"])
 check(spr + "lemma_rank", [spr + "expansion", "SaddleSum.Rank.summed_remainder"])
+
+rrd = "Arithmetic.RankReduction."
+check("SaddleSum.Rank.entry_bound", ["SaddleSum.Rank.summed_remainder",
+  "SaddleSum.exterior"])
+check(rrd + "expansion_at", [spr + "expansion"])
+check(rrd + "remainder_estimate", ["SaddleSum.Rank.entry_bound",
+  rrd + "expansion_at", "Arithmetic.Reduction.amp"])

@@ -25351,6 +25351,76 @@ QuadraticTwists.Arithmetic.RankDyadicTail.uniform : QuadraticTwists.DiffTrace.St
                                                         QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k
                                                           p ≤
                                                     D * QuadraticTwists.Arithmetic.Sieve.K I ^ (-A)
+@QuadraticTwists.SaddleSum.Rank.entry_bound : ∀ {B H ε : ℝ},
+  QuadraticTwists.Arithmetic.Cost.DivisorBound →
+    0 < ε →
+      0 < B →
+        0 ≤ H →
+          ∃ C,
+            0 < C ∧
+              ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                2 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                  ∀ (Q u v : ℕ),
+                    0 < u →
+                      0 < v →
+                        ↑(Q ^ 2 * v) ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                          ∀ {D E : QuadraticTwists.Poisson.Primitive} (i : QuadraticTwists.Poisson.Period Q D)
+                            (e : QuadraticTwists.Poisson.Period Q E) (j l : ℕ)
+                            (I : QuadraticTwists.SaddleSum.Triple → ℂ) (V χ phase : ℂ),
+                            ‖χ‖ ≤ 1 →
+                              ‖phase‖ = 1 →
+                                QuadraticTwists.SaddleSum.Rank.Expansion J j l B H i e u v I V →
+                                  |QuadraticTwists.SaddleSum.entry u v χ phase
+                                        (V - QuadraticTwists.StationWeight.Rank.rankMain J j l i e u v)| ≤
+                                    C * QuadraticTwists.SaddleSum.amp Q D E * QuadraticTwists.Arithmetic.Sieve.K J ^ ε *
+                                          QuadraticTwists.Arithmetic.Sieve.K J ^ (-(3 / 2)) *
+                                        ↑Q ^ 2 *
+                                      (√↑v / ↑u)
+QuadraticTwists.Arithmetic.RankHyperbola.entry_split : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l u v : ℕ),
+  QuadraticTwists.Arithmetic.RankHyperbola.entry J (QuadraticTwists.Arithmetic.RankHyperbola.raw J j l) u v =
+    QuadraticTwists.Arithmetic.RankHyperbola.residual J j l u v +
+      QuadraticTwists.Arithmetic.RankHyperbola.entry J (QuadraticTwists.Arithmetic.RankHyperbola.model J j l) u v
+@QuadraticTwists.Arithmetic.RankReduction.expansion_at : ∀ {η : ℝ},
+  0 < η →
+    QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+      ∀ (j l : ℕ), QuadraticTwists.Arithmetic.RankReduction.ExpansionAt j l η
+@QuadraticTwists.Arithmetic.RankReduction.remainder_estimate_of_expansion : ∀ {η δ : ℝ} {j l : ℕ},
+  0 < η →
+    0 < δ →
+      QuadraticTwists.Arithmetic.Cost.DivisorBound →
+        QuadraticTwists.Arithmetic.RankReduction.ExpansionAt j l η →
+          ∃ C K₀,
+            0 < C ∧
+              ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                  ∀ (u v : ℕ),
+                    0 < u →
+                      0 < v →
+                        ↑J.D.q ^ 2 * (↑u * ↑v) ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η) →
+                          |QuadraticTwists.Arithmetic.RankHyperbola.residual J j l u v| ≤
+                            C * QuadraticTwists.Arithmetic.Sieve.K J ^ δ *
+                                  QuadraticTwists.Arithmetic.Sieve.K J ^ (-(3 / 2)) *
+                                ↑J.D.q ^ 2 *
+                              (√↑v / ↑u)
+@QuadraticTwists.Arithmetic.RankReduction.remainder_estimate : ∀ {η δ : ℝ},
+  0 < η →
+    0 < δ →
+      QuadraticTwists.Arithmetic.Cost.DivisorBound →
+        QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+          ∀ (j l : ℕ),
+            ∃ C K₀,
+              0 < C ∧
+                ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                  K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                    ∀ (u v : ℕ),
+                      0 < u →
+                        0 < v →
+                          ↑J.D.q ^ 2 * (↑u * ↑v) ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η) →
+                            |QuadraticTwists.Arithmetic.RankHyperbola.residual J j l u v| ≤
+                              C * QuadraticTwists.Arithmetic.Sieve.K J ^ δ *
+                                    QuadraticTwists.Arithmetic.Sieve.K J ^ (-(3 / 2)) *
+                                  ↑J.D.q ^ 2 *
+                                (√↑v / ↑u)
 @QuadraticTwists.Arithmetic.RankEnvelope.envelope : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j : ℕ} {x y S C M : ℝ},
   1 ≤ y →
     0 < x →

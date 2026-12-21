@@ -3101,6 +3101,11 @@ QuadraticTwists/RankDyadicTail.lean	159	QuadraticTwists.Arithmetic.RankDyadicTai
 QuadraticTwists/RankDyadicTail.lean	169	QuadraticTwists.Arithmetic.RankDyadicTail.budget_le
 QuadraticTwists/RankDyadicTail.lean	181	QuadraticTwists.Arithmetic.RankDyadicTail.setup
 QuadraticTwists/RankDyadicTail.lean	202	QuadraticTwists.Arithmetic.RankDyadicTail.uniform
+QuadraticTwists/RankEntry.lean	21	QuadraticTwists.SaddleSum.Rank.entry_bound
+QuadraticTwists/RankEntry.lean	55	QuadraticTwists.Arithmetic.RankHyperbola.entry_split
+QuadraticTwists/RankEntry.lean	78	QuadraticTwists.Arithmetic.RankReduction.expansion_at
+QuadraticTwists/RankEntry.lean	101	QuadraticTwists.Arithmetic.RankReduction.remainder_estimate_of_expansion
+QuadraticTwists/RankEntry.lean	124	QuadraticTwists.Arithmetic.RankReduction.remainder_estimate
 QuadraticTwists/RankEnvelope.lean	26	QuadraticTwists.Arithmetic.RankEnvelope.envelope
 QuadraticTwists/RankEnvelope.lean	61	QuadraticTwists.Arithmetic.RankEnvelope.entry
 QuadraticTwists/RankEulerZero.lean	27	QuadraticTwists.Arithmetic.RankEulerZero.iter_diff

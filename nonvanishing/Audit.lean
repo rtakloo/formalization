@@ -3102,6 +3102,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankDyadicTail.budget_le
 #print axioms QuadraticTwists.Arithmetic.RankDyadicTail.setup
 #print axioms QuadraticTwists.Arithmetic.RankDyadicTail.uniform
+#print axioms QuadraticTwists.SaddleSum.Rank.entry_bound
+#print axioms QuadraticTwists.Arithmetic.RankHyperbola.entry_split
+#print axioms QuadraticTwists.Arithmetic.RankReduction.expansion_at
+#print axioms QuadraticTwists.Arithmetic.RankReduction.remainder_estimate_of_expansion
+#print axioms QuadraticTwists.Arithmetic.RankReduction.remainder_estimate
 #print axioms QuadraticTwists.Arithmetic.RankEnvelope.envelope
 #print axioms QuadraticTwists.Arithmetic.RankEnvelope.entry
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.iter_diff

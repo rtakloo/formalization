@@ -3102,6 +3102,11 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDyadicTail.budget_le
 #check @QuadraticTwists.Arithmetic.RankDyadicTail.setup
 #check @QuadraticTwists.Arithmetic.RankDyadicTail.uniform
+#check @QuadraticTwists.SaddleSum.Rank.entry_bound
+#check @QuadraticTwists.Arithmetic.RankHyperbola.entry_split
+#check @QuadraticTwists.Arithmetic.RankReduction.expansion_at
+#check @QuadraticTwists.Arithmetic.RankReduction.remainder_estimate_of_expansion
+#check @QuadraticTwists.Arithmetic.RankReduction.remainder_estimate
 #check @QuadraticTwists.Arithmetic.RankEnvelope.envelope
 #check @QuadraticTwists.Arithmetic.RankEnvelope.entry
 #check @QuadraticTwists.Arithmetic.RankEulerZero.iter_diff

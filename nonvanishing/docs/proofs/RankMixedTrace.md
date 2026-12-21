@@ -686,6 +686,19 @@ term being the residue at the origin.  That move is now in place.
   parameter is a threshold on the weight alone.
 
 
+* [RankEntry](../../QuadraticTwists/RankEntry.lean) normalizes one entry of
+  the differentiated dual trace by its Hecke index.  That normalization is
+  weight-free, so `entry_bound` is the §6 statement with the differentiated
+  expansion.  `RankHyperbola` names the three objects of the dual trace --
+  the oscillatory sum `raw`, its stationary model `rankMain`, and their
+  difference -- and `RankReduction.expansion_at` discharges, from
+  `StationaryPhase.Rank.expansion`, the hypothesis that §21.1 was to supply:
+  each pair of divisors has a differentiated expansion over the retained
+  dyadic pieces.  `remainder_estimate` is the consequence: every normalized
+  entry of the residual saves `K^{-3/2+δ}·q²·√v/u`, which is the input the
+  arithmetic summation of §7 asks for.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

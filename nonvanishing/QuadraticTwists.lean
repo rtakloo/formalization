@@ -399,6 +399,7 @@ import QuadraticTwists.RankDiagonalZeta
 import QuadraticTwists.RankDropBound
 import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankDyadicTail
+import QuadraticTwists.RankEntry
 import QuadraticTwists.RankEnvelope
 import QuadraticTwists.RankEulerZero
 import QuadraticTwists.RankExpansion
