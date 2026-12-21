@@ -1,0 +1,62 @@
+@QuadraticTwists.SaddleGeometry.Rank.as_quadratic : ∀ {Q u v : ℕ} {t : QuadraticTwists.SaddleSum.Triple}
+  (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ),
+      QuadraticTwists.SaddleSum.Candidate (Q ^ 2 * v) t →
+        0 < u →
+          ∀ (b : QuadraticTwists.SaddleGeometry.Grid),
+            QuadraticTwists.SaddleGeometry.Rank.normalized J j l Q u v t b =
+              ∫ (h : ℝ),
+                ∫ (w : ℝ) in Set.Ioi 0,
+                  QuadraticTwists.SaddleGeometry.Rank.profile J j l Q u t b w h *
+                    ∫ (r : ℝ) in -Real.pi..Real.pi,
+                      QuadraticTwists.Saddle.wave (QuadraticTwists.SaddleGeometry.quadratic J Q v t b w h r)
+@QuadraticTwists.SaddleGeometry.Rank.local_of_estimates : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l Q u v : ℕ}
+  {t : QuadraticTwists.SaddleSum.Triple} {b : QuadraticTwists.SaddleGeometry.Grid} {B S : ℝ},
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    QuadraticTwists.SaddleSum.Candidate (Q ^ 2 * v) t →
+      0 < u →
+        4 ≤ B →
+          0 ≤ S →
+            2 ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+              S * (1 + QuadraticTwists.CandidateSum.bound) / QuadraticTwists.SaddleSum.unitCost B ≤
+                  QuadraticTwists.Arithmetic.Sieve.K J →
+                (QuadraticTwists.SaddleGeometry.Active B (QuadraticTwists.Arithmetic.Sieve.K J) Q v t b →
+                    Nonempty (QuadraticTwists.SaddleGeometry.Rank.LocalData B J j l Q u v t b)) →
+                  (¬QuadraticTwists.SaddleGeometry.Active B (QuadraticTwists.Arithmetic.Sieve.K J) Q v t b →
+                      ‖QuadraticTwists.CandidateSum.Rank.piece J j l Q u v t b‖ ≤
+                        S * QuadraticTwists.Arithmetic.Sieve.K J ^ (-5)) →
+                    ∀ (ξ : ℝ),
+                      QuadraticTwists.CandidateBoxes.Local B (QuadraticTwists.Arithmetic.Sieve.K J) Q (Q ^ 2 * v) t
+                        (QuadraticTwists.CandidateSum.boxes J Q v ξ t).card
+                        (QuadraticTwists.CandidateSum.Rank.piece J j l Q u v t b)
+                        (QuadraticTwists.SaddleGeometry.Rank.value J j l Q u v t b)
+QuadraticTwists.SaddleGeometry.Rank.profile_jets : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) (A : ℝ),
+      ∃ D R K₀,
+        1 ≤ R ∧
+          ∀ (J : QuadraticTwists.Arithmetic.Instance),
+            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+              1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                    Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                  2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                    ∀ (Q u : ℕ),
+                      0 < u →
+                        ∀ (t : QuadraticTwists.SaddleSum.Triple) (b : QuadraticTwists.SaddleGeometry.Grid),
+                          |QuadraticTwists.SaddleGeometry.center Q t b| ≤ 2 →
+                            |Real.log (↑u * QuadraticTwists.SaddleGeometry.M b)| ≤
+                                A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                              |Real.log (QuadraticTwists.SaddleGeometry.N b)| ≤
+                                  A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                ∃ f,
+                                  f 0 0 = QuadraticTwists.SaddleGeometry.Rank.profile J j l Q u t b ∧
+                                    (∀ (i k : ℕ), Continuous (Function.uncurry (f i k))) ∧
+                                      (∀ (i k : ℕ) (w h : ℝ), f i k w h ≠ 0 → 1 / 2 ≤ w ∧ w ≤ 2 ∧ |h| ≤ R) ∧
+                                        (∀ (i k : ℕ) (w h : ℝ), HasDerivAt (fun x => f i k x h) (f (i + 1) k w h) w) ∧
+                                          (∀ (i k : ℕ) (w h : ℝ), HasDerivAt (f i k w) (f i (k + 1) w h) h) ∧
+                                            ∀ (i k : ℕ) (w h : ℝ), ‖f i k w h‖ ≤ D i k
+'QuadraticTwists.SaddleGeometry.Rank.as_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.SaddleGeometry.Rank.local_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.SaddleGeometry.Rank.profile_jets' depends on axioms: [propext, Classical.choice, Quot.sound]

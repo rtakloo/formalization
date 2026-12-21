@@ -614,6 +614,22 @@ term being the residue at the origin.  That move is now in place.
   combinatorial step.
 
 
+* [RankSaddleGeometry](../../QuadraticTwists/RankSaddleGeometry.lean) and
+  [RankProfileJets](../../QuadraticTwists/RankProfileJets.lean) set up the
+  local saddle.  The geometry of a candidate — its frequencies, its
+  curvature, its stationary point — carries no weight at all, so it is
+  taken from §6 unchanged; only the normalized integral, the value at the
+  saddle and the radial profile are differentiated.  `as_quadratic` puts
+  the differentiated candidate integral in the quadratic coordinates of
+  §6 and `local_of_estimates` turns a local Fourier datum into a piece of
+  the candidate sum.  `profile_jets` then bounds every mixed derivative
+  of the transformed profile by one array of constants.  Because the
+  constants of the differentiated weight depend on the order and on the
+  logarithmic size of the box, the parameters of a candidate carry the
+  jet bounds themselves, and the conclusion is uniform over all
+  candidates whose boxes have bounded logarithmic size.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

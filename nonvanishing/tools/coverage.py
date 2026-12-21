@@ -1298,3 +1298,10 @@ check("Arithmetic.Angular.Rank.transform_angular",
    "Arithmetic.Angular.radial"])
 check("CandidateSum.Rank.regroup",
   ["CandidateSum.Rank.row", "CandidateSum.Rank.column"])
+sgr = "SaddleGeometry.Rank."
+check(sgr + "as_quadratic", [sgr + "as_angular", sgr + "normalization",
+  "Arithmetic.Angular.Rank.transform_angular", "SaddleGeometry.phase_eq"])
+check(sgr + "local_of_estimates", [sgr + "normalization", "SaddleGeometry.off_support",
+  "CandidateBoxes.inactive"])
+check(sgr + "profile_jets", [sgr + "Profile.formula", sgr + "Profile.controlled",
+  sgr + "Profile.first_w", sgr + "Profile.first_h", "DiffTrace.RankWeight.V_jets"])

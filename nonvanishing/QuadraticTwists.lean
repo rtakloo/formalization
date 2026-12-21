@@ -415,6 +415,7 @@ import QuadraticTwists.RankMixedSplit
 import QuadraticTwists.RankNumeratorStrip
 import QuadraticTwists.RankOffLimit
 import QuadraticTwists.RankOffSeries
+import QuadraticTwists.RankProfileJets
 import QuadraticTwists.RankQuadrature
 import QuadraticTwists.RankQuadratureApprox
 import QuadraticTwists.RankQuadratureMeasures
@@ -423,6 +424,7 @@ import QuadraticTwists.RankQuadraturePrime
 import QuadraticTwists.RankResidueJet
 import QuadraticTwists.RankResidueModel
 import QuadraticTwists.RankSaddle
+import QuadraticTwists.RankSaddleGeometry
 import QuadraticTwists.RankScaledTower
 import QuadraticTwists.RankSecondStart
 import QuadraticTwists.RankStripGrowth
