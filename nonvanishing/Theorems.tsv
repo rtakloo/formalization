@@ -3002,9 +3002,16 @@ QuadraticTwists/RankApplyPoisson.lean	238	QuadraticTwists.DoublePoisson.Rank.squ
 QuadraticTwists/RankBoxWindow.lean	17	QuadraticTwists.DoublePoisson.Rank.kept_sum
 QuadraticTwists/RankBoxWindow.lean	36	QuadraticTwists.DoublePoisson.Rank.orig_remainder
 QuadraticTwists/RankBoxWindow.lean	56	QuadraticTwists.DoublePoisson.Rank.packet_remainder
+QuadraticTwists/RankCandidateDecay.lean	24	QuadraticTwists.Frequency.Rank.plane_estimate
+QuadraticTwists/RankCandidateDecay.lean	56	QuadraticTwists.Frequency.Rank.near_radial
+QuadraticTwists/RankCandidateDecay.lean	87	QuadraticTwists.Frequency.Rank.near_decay
+QuadraticTwists/RankCandidateDecay.lean	125	QuadraticTwists.Frequency.Rank.large_decay
 QuadraticTwists/RankCandidateSum.lean	23	QuadraticTwists.CandidateSum.Rank.row
 QuadraticTwists/RankCandidateSum.lean	46	QuadraticTwists.CandidateSum.Rank.column
 QuadraticTwists/RankCandidateSum.lean	67	QuadraticTwists.CandidateSum.Rank.regroup
+QuadraticTwists/RankCandidateTrace.lean	20	QuadraticTwists.SaddleGeometry.Rank.box_range
+QuadraticTwists/RankCandidateTrace.lean	29	QuadraticTwists.SaddleGeometry.Rank.small_delta
+QuadraticTwists/RankCandidateTrace.lean	62	QuadraticTwists.SaddleGeometry.Rank.large_delta
 QuadraticTwists/RankComplement.lean	35	QuadraticTwists.Arithmetic.RankComplement.vertical_weight
 QuadraticTwists/RankComplement.lean	47	QuadraticTwists.Arithmetic.RankComplement.real_part
 QuadraticTwists/RankComplement.lean	58	QuadraticTwists.Arithmetic.RankComplement.shift

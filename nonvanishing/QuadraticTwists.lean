@@ -379,7 +379,9 @@ import QuadraticTwists.RankAmplitude
 import QuadraticTwists.RankAngular
 import QuadraticTwists.RankApplyPoisson
 import QuadraticTwists.RankBoxWindow
+import QuadraticTwists.RankCandidateDecay
 import QuadraticTwists.RankCandidateSum
+import QuadraticTwists.RankCandidateTrace
 import QuadraticTwists.RankComplement
 import QuadraticTwists.RankDiagonalGrowth
 import QuadraticTwists.RankDiagonalInner

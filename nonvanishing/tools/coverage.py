@@ -1305,3 +1305,12 @@ check(sgr + "local_of_estimates", [sgr + "normalization", "SaddleGeometry.off_su
   "CandidateBoxes.inactive"])
 check(sgr + "profile_jets", [sgr + "Profile.formula", sgr + "Profile.controlled",
   sgr + "Profile.first_w", sgr + "Profile.first_h", "DiffTrace.RankWeight.V_jets"])
+check(fra + "near_decay", [fra + "near_radial", fra + "l1",
+  "Frequency.Near.derivative", "Frequency.Transition.combine"])
+check(fra + "large_decay", [fra + "plane_estimate", fra + "l1",
+  "Frequency.mid_decay", "Frequency.plane_gap"])
+check(fra + "plane_estimate", [fra + "window_jets", "Frequency.Plane.iterate"])
+check(sgr + "small_delta", [fra + "near_decay", sgr + "normalization",
+  sgr + "box_range"])
+check(sgr + "large_delta", [fra + "large_decay", sgr + "normalization",
+  sgr + "box_range"])

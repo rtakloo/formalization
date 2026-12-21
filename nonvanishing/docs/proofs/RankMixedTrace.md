@@ -630,6 +630,19 @@ term being the residue at the origin.  That move is now in place.
   candidates whose boxes have bounded logarithmic size.
 
 
+* [RankCandidateDecay](../../QuadraticTwists/RankCandidateDecay.lean) and
+  [RankCandidateTrace](../../QuadraticTwists/RankCandidateTrace.lean) dispose
+  of the candidates whose discriminant is far from the critical size.  All
+  three regimes are generic in the amplitude: the plane estimate needs the
+  mixed derivatives of the window, the small and the large discriminant
+  need its radial test data and its total mass, and §21.1 supplies each of
+  them for the differentiated window.  `box_range` observes that a retained
+  box of a candidate lies in the dyadic window, so its logarithmic size is
+  at most four times the tilt, which is the hypothesis those estimates
+  carry; `small_delta` and `large_delta` then give `K^{-5}` for every such
+  box off the critical scale.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

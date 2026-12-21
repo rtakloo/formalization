@@ -3003,9 +3003,16 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DoublePoisson.Rank.kept_sum
 #print axioms QuadraticTwists.DoublePoisson.Rank.orig_remainder
 #print axioms QuadraticTwists.DoublePoisson.Rank.packet_remainder
+#print axioms QuadraticTwists.Frequency.Rank.plane_estimate
+#print axioms QuadraticTwists.Frequency.Rank.near_radial
+#print axioms QuadraticTwists.Frequency.Rank.near_decay
+#print axioms QuadraticTwists.Frequency.Rank.large_decay
 #print axioms QuadraticTwists.CandidateSum.Rank.row
 #print axioms QuadraticTwists.CandidateSum.Rank.column
 #print axioms QuadraticTwists.CandidateSum.Rank.regroup
+#print axioms QuadraticTwists.SaddleGeometry.Rank.box_range
+#print axioms QuadraticTwists.SaddleGeometry.Rank.small_delta
+#print axioms QuadraticTwists.SaddleGeometry.Rank.large_delta
 #print axioms QuadraticTwists.Arithmetic.RankComplement.vertical_weight
 #print axioms QuadraticTwists.Arithmetic.RankComplement.real_part
 #print axioms QuadraticTwists.Arithmetic.RankComplement.shift

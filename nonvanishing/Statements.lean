@@ -3003,9 +3003,16 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.kept_sum
 #check @QuadraticTwists.DoublePoisson.Rank.orig_remainder
 #check @QuadraticTwists.DoublePoisson.Rank.packet_remainder
+#check @QuadraticTwists.Frequency.Rank.plane_estimate
+#check @QuadraticTwists.Frequency.Rank.near_radial
+#check @QuadraticTwists.Frequency.Rank.near_decay
+#check @QuadraticTwists.Frequency.Rank.large_decay
 #check @QuadraticTwists.CandidateSum.Rank.row
 #check @QuadraticTwists.CandidateSum.Rank.column
 #check @QuadraticTwists.CandidateSum.Rank.regroup
+#check @QuadraticTwists.SaddleGeometry.Rank.box_range
+#check @QuadraticTwists.SaddleGeometry.Rank.small_delta
+#check @QuadraticTwists.SaddleGeometry.Rank.large_delta
 #check @QuadraticTwists.Arithmetic.RankComplement.vertical_weight
 #check @QuadraticTwists.Arithmetic.RankComplement.real_part
 #check @QuadraticTwists.Arithmetic.RankComplement.shift
