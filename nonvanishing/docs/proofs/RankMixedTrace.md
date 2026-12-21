@@ -419,6 +419,19 @@ term being the residue at the origin.  That move is now in place.
   absolute factor the small power costs.
 
 
+* [RankDyadicTail](../../QuadraticTwists/RankDyadicTail.lean) is the
+  tail estimate of `DyadicTail` for the two differentiated weights.
+  `Data` collects the hypotheses of one discarded window — the size of
+  the weight, the tilt, the scale between `K q` and `K²`, the power
+  `(1/2)^(K-3) ≤ K^(-R)`, and `Decay` for the two indices.
+  `section_bound` telescopes the Bessel profile against the pointwise
+  bound of `RankEnvelope.entry`, so the discarded mass of one point is
+  at most `budget · mildProduct`.  `lattice` then applies the §5 counting
+  unchanged, because `mildProduct ≤ product` at the lattice points, and
+  `quadrant` integrates, where `mildProduct_integral` pays the absolute
+  factor nine.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

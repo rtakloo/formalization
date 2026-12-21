@@ -24614,6 +24614,46 @@ QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div : ∀ (F : ℂ → ℂ)
               0 < T →
                 Summable (QuadraticTwists.DiffTrace.DyadicLog.term a b d T) ∧
                   ∑' (m : ℤ), QuadraticTwists.DiffTrace.DyadicLog.term a b d T m ≤ C * T ^ a
+@QuadraticTwists.Arithmetic.RankDyadicTail.Data.one_le : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ}, QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C → 1 ≤ S
+@QuadraticTwists.Arithmetic.RankDyadicTail.Data.pos : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ}, QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C → 0 < S
+@QuadraticTwists.Arithmetic.RankDyadicTail.Data.u_one : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ}, QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C → 1 ≤ ↑u
+@QuadraticTwists.Arithmetic.RankDyadicTail.section_bound : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+      ∀ (p : ℝ × ℝ) (N : ℕ),
+        ∑ k ∈ Finset.range N, QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p ≤
+          QuadraticTwists.Arithmetic.DyadicTail.budget I C R * QuadraticTwists.Arithmetic.RankMild.mildProduct I S p
+@QuadraticTwists.Arithmetic.RankDyadicTail.discarded : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+      ∀ (p : ℝ × ℝ),
+        (Summable fun k => QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p) ∧
+          ∑' (k : ℕ), QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p ≤
+            QuadraticTwists.Arithmetic.DyadicTail.budget I C R * QuadraticTwists.Arithmetic.RankMild.mildProduct I S p
+@QuadraticTwists.Arithmetic.RankDyadicTail.lattice : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+      (Summable fun z => QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w z.1 (↑z.2.1, ↑z.2.2)) ∧
+        ∑' (k : ℕ) (z : ℕ × ℕ), QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k (↑z.1, ↑z.2) ≤
+          QuadraticTwists.Arithmetic.DyadicTail.budget I C R * S ^ 2
+@QuadraticTwists.Arithmetic.RankDyadicTail.quadrant : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+          QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C →
+            QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+              (∀ (k : ℕ), Measurable (w k)) →
+                (Summable fun k => ∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p) ∧
+                  ∑' (k : ℕ), ∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p ≤
+                    QuadraticTwists.Arithmetic.DyadicTail.budget I C R * (9 * S ^ 2)
 @QuadraticTwists.Arithmetic.RankEnvelope.envelope : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j : ℕ} {x y S C M : ℝ},
   1 ≤ y →
     0 < x →
@@ -25286,6 +25326,9 @@ QuadraticTwists.Arithmetic.RankMild.mild_nonneg : ∀ (I : QuadraticTwists.Arith
         ∑ m ∈ Finset.range N,
             QuadraticTwists.Arithmetic.DyadicTail.radial S ↑m * QuadraticTwists.Arithmetic.RankMild.mild I ↑m ≤
           S
+@QuadraticTwists.Arithmetic.RankMild.mild_nat_le_one : ∀ {I : QuadraticTwists.Arithmetic.Instance},
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+    ∀ (m : ℕ), QuadraticTwists.Arithmetic.RankMild.mild I ↑m ≤ 1
 QuadraticTwists.Arithmetic.RankMild.mild_eq : ∀ (I : QuadraticTwists.Arithmetic.Instance) (S : ℝ),
   (fun x => QuadraticTwists.Arithmetic.DyadicTail.radial S x * QuadraticTwists.Arithmetic.RankMild.mild I x) =
     (Set.Ioi 0).indicator fun x =>
@@ -25349,6 +25392,11 @@ QuadraticTwists.Arithmetic.RankMild.mildProduct_eq : ∀ (I : QuadraticTwists.Ar
   1 ≤ S →
     2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
       ∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankMild.mildProduct I S p ≤ 9 * S ^ 2
+@QuadraticTwists.Arithmetic.RankMild.mildProduct_nat_le : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+    ∀ (m n : ℕ),
+      QuadraticTwists.Arithmetic.RankMild.mildProduct I S (↑m, ↑n) ≤
+        QuadraticTwists.Arithmetic.DyadicTail.product S (↑m, ↑n)
 @QuadraticTwists.Arithmetic.RankMixed.pair_series : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ} {V W : ℕ → ℝ}
   {η A M C : ℝ},
   QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →

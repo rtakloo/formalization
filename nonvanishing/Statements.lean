@@ -3054,6 +3054,13 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.DyadicLog.profile
 #check @QuadraticTwists.DiffTrace.DyadicLog.shift
 #check @QuadraticTwists.DiffTrace.DyadicLog.dyadic_sum
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.Data.one_le
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.Data.pos
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.Data.u_one
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.section_bound
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.discarded
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.lattice
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.quadrant
 #check @QuadraticTwists.Arithmetic.RankEnvelope.envelope
 #check @QuadraticTwists.Arithmetic.RankEnvelope.entry
 #check @QuadraticTwists.Arithmetic.RankEulerZero.iter_diff
@@ -3144,6 +3151,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMild.mild_le_one
 #check @QuadraticTwists.Arithmetic.RankMild.profile_le_one
 #check @QuadraticTwists.Arithmetic.RankMild.mild_sum
+#check @QuadraticTwists.Arithmetic.RankMild.mild_nat_le_one
 #check @QuadraticTwists.Arithmetic.RankMild.mild_eq
 #check @QuadraticTwists.Arithmetic.RankMild.near_integrable
 #check @QuadraticTwists.Arithmetic.RankMild.measurable_mild
@@ -3156,6 +3164,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMild.mildProduct_eq
 #check @QuadraticTwists.Arithmetic.RankMild.mildProduct_integrable
 #check @QuadraticTwists.Arithmetic.RankMild.mildProduct_integral
+#check @QuadraticTwists.Arithmetic.RankMild.mildProduct_nat_le
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_series
 #check @QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_inj

@@ -3054,6 +3054,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.profile
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.shift
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.dyadic_sum
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.Data.one_le
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.Data.pos
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.Data.u_one
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.section_bound
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.discarded
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.lattice
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.quadrant
 #print axioms QuadraticTwists.Arithmetic.RankEnvelope.envelope
 #print axioms QuadraticTwists.Arithmetic.RankEnvelope.entry
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.iter_diff
@@ -3144,6 +3151,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankMild.mild_le_one
 #print axioms QuadraticTwists.Arithmetic.RankMild.profile_le_one
 #print axioms QuadraticTwists.Arithmetic.RankMild.mild_sum
+#print axioms QuadraticTwists.Arithmetic.RankMild.mild_nat_le_one
 #print axioms QuadraticTwists.Arithmetic.RankMild.mild_eq
 #print axioms QuadraticTwists.Arithmetic.RankMild.near_integrable
 #print axioms QuadraticTwists.Arithmetic.RankMild.measurable_mild
@@ -3156,6 +3164,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankMild.mildProduct_eq
 #print axioms QuadraticTwists.Arithmetic.RankMild.mildProduct_integrable
 #print axioms QuadraticTwists.Arithmetic.RankMild.mildProduct_integral
+#print axioms QuadraticTwists.Arithmetic.RankMild.mildProduct_nat_le
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series
 #print axioms QuadraticTwists.Arithmetic.RankMixed.triple_hecke
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj

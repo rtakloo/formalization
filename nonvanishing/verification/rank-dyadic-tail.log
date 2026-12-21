@@ -1,0 +1,32 @@
+@section_bound : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ} {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+      ∀ (p : ℝ × ℝ) (N : ℕ),
+        ∑ k ∈ Finset.range N, dropped I j l u v w k p ≤
+          QuadraticTwists.Arithmetic.DyadicTail.budget I C R * QuadraticTwists.Arithmetic.RankMild.mildProduct I S p
+@discarded : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ} {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+      ∀ (p : ℝ × ℝ),
+        (Summable fun k => dropped I j l u v w k p) ∧
+          ∑' (k : ℕ), dropped I j l u v w k p ≤
+            QuadraticTwists.Arithmetic.DyadicTail.budget I C R * QuadraticTwists.Arithmetic.RankMild.mildProduct I S p
+@lattice : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ} {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+      (Summable fun z => dropped I j l u v w z.1 (↑z.2.1, ↑z.2.2)) ∧
+        ∑' (k : ℕ) (z : ℕ × ℕ), dropped I j l u v w k (↑z.1, ↑z.2) ≤
+          QuadraticTwists.Arithmetic.DyadicTail.budget I C R * S ^ 2
+@quadrant : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ} {S ξ R C : ℝ} {w : ℕ → ℝ × ℝ → ℂ},
+  QuadraticTwists.DiffTrace.GaussianShift →
+    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+        2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+          Data I j l u v S ξ R C →
+            QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+              (∀ (k : ℕ), Measurable (w k)) →
+                (Summable fun k => ∫ (p : ℝ × ℝ), dropped I j l u v w k p) ∧
+                  ∑' (k : ℕ), ∫ (p : ℝ × ℝ), dropped I j l u v w k p ≤
+                    QuadraticTwists.Arithmetic.DyadicTail.budget I C R * (9 * S ^ 2)
+'QuadraticTwists.Arithmetic.RankDyadicTail.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankDyadicTail.quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]

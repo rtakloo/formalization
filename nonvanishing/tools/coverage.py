@@ -1238,3 +1238,10 @@ rmi = "Arithmetic.RankMild."
 check(rmi + "mild_sum", ["Arithmetic.DyadicTail.profile_sum"])
 check(rmi + "mild_integral", [rmi + "near_integral", rmi + "far_integral"])
 check(rmi + "mildProduct_integral", [rmi + "mild_integral"])
+rdt = "Arithmetic.RankDyadicTail."
+check(rdt + "section_bound", ["Arithmetic.RankEnvelope.entry",
+  "Arithmetic.DyadicTail.budget_pos"])
+check(rdt + "lattice", [rdt + "discarded", "Arithmetic.DyadicTail.array",
+  "Arithmetic.RankMild.mildProduct_nat_le"])
+check(rdt + "quadrant", [rdt + "section_bound",
+  "Arithmetic.RankMild.mildProduct_integral", "Arithmetic.RankKernel.integrable"])

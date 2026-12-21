@@ -47,6 +47,11 @@ theorem mild_sum (hS : 0 < S) (hT : 1 ≤ T I) (N : ℕ) :
   · have hm' : (1:ℝ) ≤ (m:ℝ) := by exact_mod_cast hm
     exact mul_le_of_le_one_right (radial_nonneg _ _) (mild_le_one hT hm')
 
+theorem mild_nat_le_one (hT : 1 ≤ T I) (m : ℕ) : mild I (m:ℝ) ≤ 1 := by
+  rcases Nat.eq_zero_or_pos m with hm|hm
+  · simp [hm, mild]
+  · exact mild_le_one hT (by exact_mod_cast hm)
+
 theorem mild_eq (I : Instance) (S : ℝ) :
     (fun x => radial S x * mild I x)
       = (Ioi (0:ℝ)).indicator (fun x => profile S x * x^(-(1/T I))) := by
@@ -191,5 +196,13 @@ theorem mildProduct_integral (hS : 1 ≤ S) (hT : 2 ≤ T I) :
   calc (∫ x, radial S x * mild I x) * ∫ y, radial S y * mild I y
       ≤ (3*S) * (3*S) := mul_le_mul h h h0 (by linarith)
     _ = 9*S^2 := by ring
+
+/-- **At the lattice points the small power only helps.** -/
+theorem mildProduct_nat_le (hT : 1 ≤ T I) (m n : ℕ) :
+    mildProduct I S ((m:ℝ),(n:ℝ)) ≤ product S ((m:ℝ),(n:ℝ)) := by
+  have hp : 0 ≤ product S ((m:ℝ),(n:ℝ)) :=
+    mul_nonneg (radial_nonneg _ _) (radial_nonneg _ _)
+  refine mul_le_of_le_one_right hp ?_
+  exact mul_le_one₀ (mild_nat_le_one hT m) (mild_nonneg _ _) (mild_nat_le_one hT n)
 
 end QuadraticTwists.Arithmetic.RankMild
