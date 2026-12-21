@@ -95,15 +95,16 @@ theorem B_smooth (I : Instance) {S : ℝ} (ht : 1 ≤ S) (hK : 2 < K I) (j : ℕ
 
 /-- **Every jet of the differentiated weight is mild**, with a constant
 that precedes the instance. -/
-theorem V_jets (st : StirlingRatio) (hs : GaussianShift) (j d : ℕ) :
-    ∃ C K₀ : ℝ, 0 ≤ C ∧ ∀ I : Instance, K₀ ≤ K I → 1 ≤ T I →
+theorem V_jets (st : StirlingRatio) (hs : GaussianShift) (j : ℕ) :
+    ∃ C : ℕ → ℝ, ∃ K₀ : ℝ, (∀ d, 0 ≤ C d) ∧ ∀ I : Instance, K₀ ≤ K I → 1 ≤ T I →
       T I = Real.log (K I * (I.D.q:ℝ)) → 2 ≤ ell I →
-      ∀ x : ℝ, 0 < x →
-        |E^[d] (Arithmetic.RankKernel.V I j) x| ≤ C * Real.exp (|Real.log x| / T I) := by
-  obtain ⟨C,K₀,hC,h⟩ := RankResidue.B_jets st j d
+      ∀ (d : ℕ) (x : ℝ), 0 < x →
+        |E^[d] (Arithmetic.RankKernel.V I j) x| ≤ C d * Real.exp (|Real.log x| / T I) := by
+  obtain ⟨C,K₀,hC,h⟩ := RankResidue.B_jets st j
   have hcap0 := cap_nonneg j
-  refine ⟨C + cap j * (|lowerAt d 1| + |upperAt d 1|),max K₀ 3,by positivity,?_⟩
-  intro I hk hT hTe hell x hx
+  refine ⟨fun d => C d + cap j * (|lowerAt d 1| + |upperAt d 1|),max K₀ 3,
+    fun d => by have := hC d; positivity,?_⟩
+  intro I hk hT hTe hell d x hx
   obtain ⟨ha,hb⟩ := max_le_iff.mp hk
   have hq : (0:ℝ) < (I.D.q:ℝ) := by exact_mod_cast I.D.positive
   have hK : (0:ℝ) < K I := by linarith
@@ -111,8 +112,9 @@ theorem V_jets (st : StirlingRatio) (hs : GaussianShift) (j d : ℕ) :
   have hone : (1:ℝ) ≤ Real.exp (|Real.log x| / T I) :=
     Real.one_le_exp (by positivity)
   have hcap := cap_nonneg j
-  have hBn : 0 ≤ C * Real.exp (|Real.log x| / T I) := by positivity
-  set Cfull := C + cap j * (|lowerAt d 1| + |upperAt d 1|) with hCfull
+  have hC0 := hC d
+  have hBn : 0 ≤ C d * Real.exp (|Real.log x| / T I) := by positivity
+  set Cfull := C d + cap j * (|lowerAt d 1| + |upperAt d 1|) with hCfull
   have hCf : 0 ≤ Cfull := by rw [hCfull]; positivity
   rcases le_total (K I * (I.D.q:ℝ)) x with hcase|hcase
   · have hV := V_high I hs hT j d (m := 1) (by norm_num) (by push_cast; linarith) hx
@@ -132,7 +134,7 @@ theorem V_jets (st : StirlingRatio) (hs : GaussianShift) (j d : ℕ) :
         _ = Cfull * 1 := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left hone hCf
     exact hV.trans (h₂.trans h₃)
-  · have hB := h I ha hT hTe x hx
+  · have hB := h I ha hT hTe d x hx
     have hR : |E^[d] (fun y => weighted I (T I) j 2 y - B I (T I) j y) x|
         ≤ cap j * (lowerAt d 1 * (x/(K I * (I.D.q:ℝ)))^1) :=
       V_low I hs hT j d (m := 1) (by norm_num) (by push_cast; linarith) hx
@@ -165,7 +167,7 @@ theorem V_jets (st : StirlingRatio) (hs : GaussianShift) (j d : ℕ) :
     calc |E^[d] (fun y => weighted I (T I) j 2 y - B I (T I) j y) x|
           + |E^[d] (B I (T I) j) x|
         ≤ cap j * |lowerAt d 1| * Real.exp (|Real.log x| / T I)
-          + C * Real.exp (|Real.log x| / T I) := add_le_add (hW.trans hE) hB
+          + C d * Real.exp (|Real.log x| / T I) := add_le_add (hW.trans hE) hB
       _ ≤ Cfull * Real.exp (|Real.log x| / T I) := by rw [hCfull]; nlinarith [hU]
 
 end QuadraticTwists.DiffTrace.RankWeight

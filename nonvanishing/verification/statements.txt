@@ -23839,6 +23839,107 @@ QuadraticTwists.Rank.Legendre.sharp : ∀ (L : QuadraticTwists.Rank.Legendre) {a
   L.InSpan n F →
     Continuous (Function.uncurry F) →
       0 ≤ a → QuadraticTwists.Rank.Mean a F ^ 2 ≤ L.S n a * QuadraticTwists.Rank.inner a F F
+@QuadraticTwists.Frequency.Rank.Jets.cutoff_support : ∀ {x : ℝ},
+  QuadraticTwists.Frequency.Amplitude.cutoff x ≠ 0 → x ∈ Set.Icc (Real.log (1 / 2)) (Real.log 2)
+QuadraticTwists.Frequency.Rank.Jets.jet_tsupport : ∀ (n : ℕ),
+  tsupport (deriv^[n] QuadraticTwists.Frequency.Amplitude.cutoff) ⊆ Set.Icc (Real.log (1 / 2)) (Real.log 2)
+QuadraticTwists.Frequency.Rank.Jets.cutoff_vanish : ∀ (n : ℕ) {x : ℝ},
+  Real.log 2 < |x| → deriv^[n] QuadraticTwists.Frequency.Amplitude.cutoff x = 0
+QuadraticTwists.Frequency.Rank.Jets.leibniz_zero : ∀ (n : ℕ) {a b : ℕ → ℝ},
+  (∀ (j : ℕ), a j = 0) → QuadraticTwists.Frequency.Amplitude.leibniz n a b = 0
+QuadraticTwists.Frequency.Rank.Jets.leibniz_nonneg : ∀ (n : ℕ) {A B : ℕ → ℝ},
+  (∀ (j : ℕ), 0 ≤ A j) → (∀ (j : ℕ), 0 ≤ B j) → 0 ≤ QuadraticTwists.Frequency.Amplitude.leibniz n A B
+@QuadraticTwists.Frequency.Rank.Jets.multiplied_support : ∀ {a b : ℕ → ℝ × ℝ → ℝ} {A B : ℕ → ℝ} {S : Set (ℝ × ℝ)},
+  (∀ (n : ℕ), ∀ p ∉ S, a n p = 0) →
+    (∀ (n : ℕ), ∀ p ∈ S, |a n p| ≤ A n) →
+      (∀ (n : ℕ), ∀ p ∈ S, |b n p| ≤ B n) →
+        (∀ (n : ℕ), 0 ≤ A n) →
+          (∀ (n : ℕ), 0 ≤ B n) →
+            ∀ (n : ℕ) (p : ℝ × ℝ),
+              |QuadraticTwists.Frequency.Amplitude.mul a b n p| ≤ QuadraticTwists.Frequency.Amplitude.combine A B n
+QuadraticTwists.Frequency.Rank.Amp.V_fun : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ),
+  QuadraticTwists.Arithmetic.RankKernel.V J j =
+    QuadraticTwists.DiffTrace.weighted J (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J) j 2
+QuadraticTwists.Frequency.Rank.Amp.W_diff : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j : ℕ) {a : ℝ},
+      0 < a →
+        ∀ (n : ℕ) (x : ℝ),
+          HasDerivAt (QuadraticTwists.Frequency.Rank.Amp.W J j a n)
+            (QuadraticTwists.Frequency.Rank.Amp.W J j a (n + 1) x) x
+QuadraticTwists.Frequency.Rank.Amp.W_bound : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) {C : ℕ → ℝ},
+  (∀ (d : ℕ) (y : ℝ),
+      0 < y →
+        |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.Arithmetic.RankKernel.V J j) y| ≤
+          C d * Real.exp (|Real.log y| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+      ∀ {a : ℝ},
+        0 < a →
+          ∀ {A : ℝ},
+            |Real.log a| ≤ A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+              ∀ (n : ℕ) {x : ℝ},
+                |x| ≤ Real.log 2 → |QuadraticTwists.Frequency.Rank.Amp.W J j a n x| ≤ C n * Real.exp (A + Real.log 2)
+QuadraticTwists.Frequency.Rank.Amp.profile_diff : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j : ℕ) {a : ℝ},
+      0 < a →
+        ∀ {X : ℝ × ℝ → ℝ} {d : ℝ × ℝ},
+          (∀ (p : ℝ × ℝ) (s : ℝ), X (QuadraticTwists.Frequency.slice p d s) = X p + s * X d) →
+            QuadraticTwists.Frequency.Jet d (QuadraticTwists.Frequency.Rank.Amp.profile J j a X d)
+QuadraticTwists.Frequency.Rank.Amp.profile_zero : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j : ℕ) (a : ℝ)
+  (X : ℝ × ℝ → ℝ) (d p : ℝ × ℝ),
+  QuadraticTwists.Frequency.Rank.Amp.profile J j a X d 0 p =
+    QuadraticTwists.DoublePoisson.Dyadic.bump (Real.exp (X p)) * Real.exp (X p / 2) *
+      QuadraticTwists.Arithmetic.RankKernel.V J j (a * Real.exp (X p))
+QuadraticTwists.Frequency.Rank.Amp.profile_coeff : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j : ℕ) {a : ℝ},
+      0 < a →
+        ∀ {A : ℝ},
+          |Real.log a| ≤ A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+            ∀ {C : ℕ → ℝ},
+              (∀ (d : ℕ) (y : ℝ),
+                  0 < y →
+                    |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.Arithmetic.RankKernel.V J j) y| ≤
+                      C d * Real.exp (|Real.log y| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J)) →
+                (∀ (n : ℕ), 0 ≤ C n) →
+                  ∀ {Cut : ℕ → ℝ},
+                    (∀ (n : ℕ) (x : ℝ), |deriv^[n] QuadraticTwists.Frequency.Amplitude.cutoff x| ≤ Cut n) →
+                      (∀ (n : ℕ), 0 ≤ Cut n) →
+                        ∀ {X : ℝ × ℝ → ℝ} {d : ℝ × ℝ},
+                          |X d| ≤ 1 →
+                            ∀ (n : ℕ) (p : ℝ × ℝ),
+                              |QuadraticTwists.Frequency.Rank.Amp.profile J j a X d n p| ≤
+                                QuadraticTwists.Frequency.Amplitude.combine Cut
+                                  (fun n => C n * Real.exp (A + Real.log 2)) n
+QuadraticTwists.Frequency.Rank.Amp.product_zero : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ) {u : ℕ},
+  0 < u →
+    ∀ (b : ℤ × ℤ) (d p : ℝ × ℝ),
+      ↑(QuadraticTwists.Frequency.Rank.Amp.product J j l u b d 0 p) = QuadraticTwists.Frequency.Rank.window J j l u b p
+QuadraticTwists.Frequency.Rank.Amp.product_diff : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ) {u : ℕ},
+      0 < u →
+        ∀ (b : ℤ × ℤ) (d : ℝ × ℝ),
+          QuadraticTwists.Frequency.Jet d (QuadraticTwists.Frequency.Rank.Amp.product J j l u b d)
+QuadraticTwists.Frequency.Rank.amplitudes : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) (A : ℝ),
+      ∃ D₀ K₀,
+        ∀ (J : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                  ∀ (u : ℕ),
+                    0 < u →
+                      ∀ (b : ℤ × ℤ),
+                        |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                            A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                          |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                              A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                            QuadraticTwists.Frequency.amplitude (QuadraticTwists.Frequency.Rank.window J j l u b) D₀
 QuadraticTwists.DoublePoisson.Rank.support_kernel : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l u v c : ℕ)
   (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p ≠ 0 → 0 < p.1 ∧ 0 < p.2
 @QuadraticTwists.DoublePoisson.Rank.regular : ∀ {ι : Type} {u v : ℕ} (S : QuadraticTwists.DoublePoisson.Partition ι)
@@ -26437,20 +26538,20 @@ QuadraticTwists.DiffTrace.RankResidue.poly_eq : ∀ (I : QuadraticTwists.Arithme
             |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.DiffTrace.RankResidue.poly f T j) x| ≤
               ↑(j.descFactorial d) * ↑(j - d).factorial * (M * 2 ^ (j - d)) * Real.exp (|Real.log x| / T)
 QuadraticTwists.DiffTrace.RankResidue.B_jets : QuadraticTwists.DiffTrace.StirlingRatio →
-  ∀ (j d : ℕ),
+  ∀ (j : ℕ),
     ∃ C K₀,
-      0 ≤ C ∧
+      (∀ (d : ℕ), 0 ≤ C d) ∧
         ∀ (I : QuadraticTwists.Arithmetic.Instance),
           K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
             1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
               QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I =
                   Real.log (QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q) →
-                ∀ (x : ℝ),
+                ∀ (d : ℕ) (x : ℝ),
                   0 < x →
                     |QuadraticTwists.Arithmetic.SmoothMellin.E^[d]
                           (QuadraticTwists.DiffTrace.B I (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I) j)
                           x| ≤
-                      C * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
+                      C d * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
 QuadraticTwists.Arithmetic.RankResidueModel.arch_factor : ∀ (J : QuadraticTwists.Arithmetic.Instance),
   QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J ≠ 0 →
     ∀ (z : ℂ),
@@ -27114,20 +27215,20 @@ QuadraticTwists.DiffTrace.RankWeight.B_smooth : ∀ (I : QuadraticTwists.Arithme
       ∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (QuadraticTwists.DiffTrace.B I S j) (Set.Ioi 0)
 QuadraticTwists.DiffTrace.RankWeight.V_jets : QuadraticTwists.DiffTrace.StirlingRatio →
   QuadraticTwists.DiffTrace.GaussianShift →
-    ∀ (j d : ℕ),
+    ∀ (j : ℕ),
       ∃ C K₀,
-        0 ≤ C ∧
+        (∀ (d : ℕ), 0 ≤ C d) ∧
           ∀ (I : QuadraticTwists.Arithmetic.Instance),
             K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
               1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
                 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I =
                     Real.log (QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q) →
                   2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
-                    ∀ (x : ℝ),
+                    ∀ (d : ℕ) (x : ℝ),
                       0 < x →
                         |QuadraticTwists.Arithmetic.SmoothMellin.E^[d] (QuadraticTwists.Arithmetic.RankKernel.V I j)
                               x| ≤
-                          C * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
+                          C d * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
 QuadraticTwists.DiffTrace.WeightSmooth.log_deriv : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
   1 ≤ T →
     1 / T ≤ |a| →

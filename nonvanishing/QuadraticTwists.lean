@@ -375,6 +375,7 @@ import QuadraticTwists.RadialDecay
 import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
+import QuadraticTwists.RankAmplitude
 import QuadraticTwists.RankApplyPoisson
 import QuadraticTwists.RankBoxWindow
 import QuadraticTwists.RankComplement

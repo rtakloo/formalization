@@ -1272,3 +1272,7 @@ rwj = "DiffTrace.RankWeight."
 check(rwj + "E_iter_add", [rwj + "E_iter_smooth", rwj + "E_smooth"])
 check(rwj + "V_jets", [rwj + "E_iter_add", rwj + "B_smooth",
   rwj + "remainder_smooth", "DiffTrace.RankResidue.B_jets"])
+fra = "Frequency.Rank."
+check(fra + "amplitudes", [fra + "Amp.product_zero", fra + "Amp.product_diff",
+  fra + "Amp.profile_coeff", fra + "Jets.multiplied_support",
+  "DiffTrace.RankWeight.V_jets", fra + "window_band"])

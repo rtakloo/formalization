@@ -542,6 +542,27 @@ term being the residue at the origin.  That move is now in place.
   constant absolute.
 
 
+* [RankAmplitude](../../QuadraticTwists/RankAmplitude.lean) assembles the
+  logarithmic amplitude of §21 in the shape the saddle analysis of §§6-7
+  asks for: one sequence of constants bounding every directional
+  derivative.  The jets of the differentiated weight are not bounded on
+  the whole axis -- they grow like a small power -- so the §5 Leibniz
+  bound no longer applies termwise.  `Jets.multiplied_support` repairs
+  this: if one factor vanishes off a set, the whole Leibniz product may
+  be estimated on that set alone, the product being zero elsewhere.  The
+  cutoff of the dyadic box is that factor, and `Jets.cutoff_vanish` shows
+  all its derivatives vanish off the logarithmic box, the supports of the
+  derivatives being nested.  On the box the variable is `a e^x` with
+  `|x| ≤ log 2`, so `Amp.W_bound` turns the mild bound of `V_jets` into
+  the absolute constant `C_n exp(A + log 2)` as soon as the box satisfies
+
+      |log a| ≤ A · T,
+
+  which is where the small power `1/T` of the differentiated envelope
+  pays for itself.  `amplitudes` concludes with one sequence `D₀` and one
+  threshold `K₀` serving every instance, twist and box of that range.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

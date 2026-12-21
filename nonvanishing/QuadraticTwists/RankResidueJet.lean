@@ -165,14 +165,15 @@ theorem E_poly_le {f : JetSeq} {M : ℝ} (hb : ∀ i, |f i| ≤ M * 2^i) {T : �
 
 /-- **Every jet of the residue polynomial of the differentiated weight is
 mild**, with a constant that precedes the instance. -/
-theorem B_jets (st : DiffTrace.StirlingRatio) (j d : ℕ) :
-    ∃ C K₀ : ℝ, 0 ≤ C ∧ ∀ I : Instance, K₀ ≤ Arithmetic.Sieve.K I → 1 ≤ T I →
+theorem B_jets (st : DiffTrace.StirlingRatio) (j : ℕ) :
+    ∃ C : ℕ → ℝ, ∃ K₀ : ℝ, (∀ d, 0 ≤ C d) ∧ ∀ I : Instance,
+      K₀ ≤ Arithmetic.Sieve.K I → 1 ≤ T I →
       T I = Real.log (Arithmetic.Sieve.K I * (I.D.q:ℝ)) →
-      ∀ x : ℝ, 0 < x → |E^[d] (B I (T I) j) x| ≤ C * Real.exp (|Real.log x| / T I) := by
+      ∀ (d : ℕ) (x : ℝ), 0 < x → |E^[d] (B I (T I) j) x| ≤ C d * Real.exp (|Real.log x| / T I) := by
   obtain ⟨M,K₀,hM,h⟩ := Arithmetic.RankUniform.jet_arch st
-  refine ⟨((j.descFactorial d : ℕ):ℝ) * (((j-d).factorial : ℕ):ℝ) * (M*2^(j-d)),
-    max K₀ 3,by positivity,?_⟩
-  intro I hk hT hTe x hx
+  refine ⟨fun d => ((j.descFactorial d : ℕ):ℝ) * (((j-d).factorial : ℕ):ℝ) * (M*2^(j-d)),
+    max K₀ 3,fun d => by positivity,?_⟩
+  intro I hk hT hTe d x hx
   obtain ⟨ha,hb⟩ := max_le_iff.mp hk
   have hq : (0:ℝ) < (I.D.q:ℝ) := by exact_mod_cast I.D.positive
   have hjet := h (Arithmetic.Sieve.K I) (I.D.q:ℝ) (T I) ha hq hT hTe

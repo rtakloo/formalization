@@ -1290,3 +1290,6 @@ QuadraticTwists.Frequency.dphase	Frequency.exponential_term	Frequency.exponentia
 QuadraticTwists.Frequency.dterms	Frequency.exponential_term	Frequency.exponential_term	Frequency.center Frequency.slice Frequency.terms
 QuadraticTwists.Frequency.center_le			Frequency.band Frequency.center
 QuadraticTwists.Frequency.term_bound			
+QuadraticTwists.Frequency.small_z			Frequency.radius
+QuadraticTwists.Frequency.direction	Frequency.center_le Frequency.small_z Frequency.term_bound	Frequency.center_le Frequency.small_z Frequency.term_bound	Frequency.Regular Frequency.bad Frequency.band Frequency.center Frequency.radius Frequency.terms Frequency.vector
+QuadraticTwists.Frequency.jet_phase	Frequency.dphase Frequency.dterms	Frequency.dphase Frequency.dterms Frequency.exponential_term	Frequency.Jet Frequency.center Frequency.jets Frequency.jets.match_1 Frequency.phase Frequency.slice Frequency.terms
