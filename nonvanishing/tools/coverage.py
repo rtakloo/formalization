@@ -1276,3 +1276,8 @@ fra = "Frequency.Rank."
 check(fra + "amplitudes", [fra + "Amp.product_zero", fra + "Amp.product_diff",
   fra + "Amp.profile_coeff", fra + "Jets.multiplied_support",
   "DiffTrace.RankWeight.V_jets", fra + "window_band"])
+check(fra + "box_log", [fra + "log_abs_le", "DoublePoisson.Window.lower_index",
+  "DoublePoisson.Window.criterion"])
+check(fra + "represented", [fra + "box_log"])
+check(fra + "summed", [fra + "represented", fra + "frequency_tail",
+  fra + "amplitudes", fra + "log_form", fra + "restrict_sum"])

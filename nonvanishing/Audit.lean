@@ -3143,6 +3143,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankFirst.first_series
 #print axioms QuadraticTwists.Arithmetic.RankFirst.twisted_tail
 #print axioms QuadraticTwists.Arithmetic.RankFirst.first_finite
+#print axioms QuadraticTwists.Frequency.Rank.log_abs_le
+#print axioms QuadraticTwists.Frequency.Rank.box_log
+#print axioms QuadraticTwists.Frequency.Rank.represented
+#print axioms QuadraticTwists.Frequency.Rank.frequency_tail
+#print axioms QuadraticTwists.Frequency.Rank.restrict_sum
+#print axioms QuadraticTwists.Frequency.Rank.summed
 #print axioms QuadraticTwists.DiffTrace.JetBound.jet_le
 #print axioms QuadraticTwists.DiffTrace.JetBound.jet_le_ball
 #print axioms QuadraticTwists.DiffTrace.JetBound.jet_geometric

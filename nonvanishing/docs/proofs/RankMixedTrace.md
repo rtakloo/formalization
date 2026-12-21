@@ -563,6 +563,24 @@ term being the residue at the origin.  That move is now in place.
   threshold `K₀` serving every instance, twist and box of that range.
 
 
+* [RankFrequencyWindow](../../QuadraticTwists/RankFrequencyWindow.lean)
+  presents the differentiated packets in the form the elimination of the
+  nonstationary frequencies expects.  The elimination itself is generic
+  in the amplitude data, so only the range of the boxes is new:
+  `box_log` shows that a box the window keeps satisfies
+
+      |log(u·M)| ≤ 4 log K ≤ 4·T,   |log N| ≤ 4·T,
+
+  the upper bound from the window's own cutoff and the lower one from the
+  modulus condition, which forces the product of the two scales to be
+  large.  `represented` then feeds the amplitude of `RankAmplitude` and
+  the logarithmic form of `RankLogCoordinates` into the angular
+  representation, `frequency_tail` discards the nonstationary
+  frequencies, and `summed` carries the bound across the divisors of the
+  level, the restriction to `u ≤ K` being free because the exterior sum
+  runs over divisors of a level below the weight.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

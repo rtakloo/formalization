@@ -3143,6 +3143,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankFirst.first_series
 #check @QuadraticTwists.Arithmetic.RankFirst.twisted_tail
 #check @QuadraticTwists.Arithmetic.RankFirst.first_finite
+#check @QuadraticTwists.Frequency.Rank.log_abs_le
+#check @QuadraticTwists.Frequency.Rank.box_log
+#check @QuadraticTwists.Frequency.Rank.represented
+#check @QuadraticTwists.Frequency.Rank.frequency_tail
+#check @QuadraticTwists.Frequency.Rank.restrict_sum
+#check @QuadraticTwists.Frequency.Rank.summed
 #check @QuadraticTwists.DiffTrace.JetBound.jet_le
 #check @QuadraticTwists.DiffTrace.JetBound.jet_le_ball
 #check @QuadraticTwists.DiffTrace.JetBound.jet_geometric
