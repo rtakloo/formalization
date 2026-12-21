@@ -3283,6 +3283,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 #print axioms QuadraticTwists.Arithmetic.RankTransform.unweighted
+#print axioms QuadraticTwists.Arithmetic.RankUniform.arch_norm
+#print axioms QuadraticTwists.Arithmetic.RankUniform.jet_arch
+#print axioms QuadraticTwists.Arithmetic.RankUniform.B_uniform
+#print axioms QuadraticTwists.Arithmetic.RankUniform.V_near_uniform
+#print axioms QuadraticTwists.Arithmetic.RankUniform.V_mid_uniform
+#print axioms QuadraticTwists.Arithmetic.RankUniform.decay_uniform
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.mono
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.data
 #print axioms QuadraticTwists.Arithmetic.RankWeightData.data_pair

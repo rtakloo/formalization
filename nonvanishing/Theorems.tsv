@@ -3282,6 +3282,12 @@ QuadraticTwists/RankTraceDivisors.lean	34	QuadraticTwists.Arithmetic.RankTraceDi
 QuadraticTwists/RankTraceDivisors.lean	55	QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 QuadraticTwists/RankTraceDivisors.lean	71	QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 QuadraticTwists/RankTransform.lean	32	QuadraticTwists.Arithmetic.RankTransform.unweighted
+QuadraticTwists/RankUniform.lean	25	QuadraticTwists.Arithmetic.RankUniform.arch_norm
+QuadraticTwists/RankUniform.lean	69	QuadraticTwists.Arithmetic.RankUniform.jet_arch
+QuadraticTwists/RankUniform.lean	89	QuadraticTwists.Arithmetic.RankUniform.B_uniform
+QuadraticTwists/RankUniform.lean	113	QuadraticTwists.Arithmetic.RankUniform.V_near_uniform
+QuadraticTwists/RankUniform.lean	166	QuadraticTwists.Arithmetic.RankUniform.V_mid_uniform
+QuadraticTwists/RankUniform.lean	227	QuadraticTwists.Arithmetic.RankUniform.decay_uniform
 QuadraticTwists/RankWeightData.lean	19	QuadraticTwists.Arithmetic.RankWeightData.mono
 QuadraticTwists/RankWeightData.lean	43	QuadraticTwists.Arithmetic.RankWeightData.data
 QuadraticTwists/RankWeightData.lean	95	QuadraticTwists.Arithmetic.RankWeightData.data_pair

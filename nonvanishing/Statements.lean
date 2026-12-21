@@ -3283,6 +3283,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 #check @QuadraticTwists.Arithmetic.RankTransform.unweighted
+#check @QuadraticTwists.Arithmetic.RankUniform.arch_norm
+#check @QuadraticTwists.Arithmetic.RankUniform.jet_arch
+#check @QuadraticTwists.Arithmetic.RankUniform.B_uniform
+#check @QuadraticTwists.Arithmetic.RankUniform.V_near_uniform
+#check @QuadraticTwists.Arithmetic.RankUniform.V_mid_uniform
+#check @QuadraticTwists.Arithmetic.RankUniform.decay_uniform
 #check @QuadraticTwists.Arithmetic.RankWeightData.mono
 #check @QuadraticTwists.Arithmetic.RankWeightData.data
 #check @QuadraticTwists.Arithmetic.RankWeightData.data_pair

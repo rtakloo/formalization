@@ -1224,3 +1224,10 @@ rol = "Arithmetic.RankOffLimit."
 check(rol + "limit", [rol + "box_limit", rol + "reordered"])
 check(rol + "exact_split", [rol + "limit", rol + "diagonal_limit", rss + "window", rss + "split_trace"])
 check(rol + "trace_split", [rol + "exact_split", rtd + "all_divisors"])
+ru = "Arithmetic.RankUniform."
+check(ru + "arch_norm", ["DiffTrace.arch_eq"])
+check(ru + "jet_arch", [ru + "arch_norm", "DiffTrace.JetBound.jet_le"])
+check(ru + "B_uniform", [ru + "jet_arch", "DiffTrace.B_eq"])
+check(ru + "V_near_uniform", [ru + "B_uniform", "DiffTrace.V_low"])
+check(ru + "V_mid_uniform", [ru + "B_uniform", "DiffTrace.V_low"])
+check(ru + "decay_uniform", [ru + "V_near_uniform", ru + "V_mid_uniform", "DiffTrace.V_high"])

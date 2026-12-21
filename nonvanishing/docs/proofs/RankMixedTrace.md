@@ -370,6 +370,26 @@ term being the residue at the origin.  That move is now in place.
   diagonal estimates use.
 
 
+* [RankUniform](../../QuadraticTwists/RankUniform.lean) gives the
+  envelope the tail estimates of §§6-7 need, with a constant that
+  precedes the instance.  `RankJetBound.B_bound` bounds the residue
+  polynomial for one instance through compactness; here the uniform
+  Stirling formula of `StirlingRatio` bounds the archimedean factor on
+  the half disc by an absolute constant (`arch_norm`), Cauchy's estimate
+  bounds its jets geometrically with that constant (`jet_arch`), and the
+  residue polynomial follows (`B_uniform`).  `V_near_uniform` and
+  `V_mid_uniform` then bound the differentiated weight near the origin
+  and in the middle range, and `decay_uniform` assembles
+
+      |V_j(x)| ≤ C x^(-1/T) (1 + x/(Kq))^(-(M+2))     for all x > 0,
+
+  the §21 form of `DyadicTail.Decay`.  The extra factor `x^(-1/T)` is
+  what the residue polynomial leaves at the origin; it is at most one
+  beyond `x = 1`, so the lattice sums feel it not at all and the
+  integrals over the quadrant only through an absolute constant.  No new
+  premise is used.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

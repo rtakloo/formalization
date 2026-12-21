@@ -1,0 +1,65 @@
+arch_norm : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∃ C K₀,
+    0 ≤ C ∧
+      ∀ (K q T : ℝ),
+        K₀ ≤ K →
+          0 < q → 1 ≤ T → T = Real.log (K * q) → ∀ (z : ℂ), ‖z‖ ≤ 1 / 2 → ‖QuadraticTwists.DiffTrace.arch K q T z‖ ≤ C
+jet_arch : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∃ C K₀,
+    0 ≤ C ∧
+      ∀ (K q T : ℝ),
+        K₀ ≤ K →
+          0 < q →
+            1 ≤ T →
+              T = Real.log (K * q) →
+                ∀ (i : ℕ), |QuadraticTwists.DiffTrace.jet (QuadraticTwists.DiffTrace.arch K q T) i| ≤ C * 2 ^ i
+B_uniform : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∀ (j : ℕ),
+    ∃ M K₀,
+      0 ≤ M ∧
+        ∀ (I : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+            1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+              ∀ (x : ℝ),
+                0 < x →
+                  |QuadraticTwists.DiffTrace.B I (QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I) j x| ≤
+                    M * Real.exp (|Real.log x| / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)
+V_near_uniform : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j : ℕ),
+      ∃ M K₀,
+        0 ≤ M ∧
+          ∀ (I : QuadraticTwists.Arithmetic.Instance),
+            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+              1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                  ∀ (x : ℝ),
+                    0 < x →
+                      x ≤ 1 →
+                        |QuadraticTwists.Arithmetic.RankKernel.V I j x| ≤
+                          M * x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I))
+V_mid_uniform : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j : ℕ),
+      ∃ M K₀,
+        0 ≤ M ∧
+          ∀ (I : QuadraticTwists.Arithmetic.Instance),
+            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+              1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                  ∀ (x : ℝ),
+                    1 ≤ x →
+                      x ≤ QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q →
+                        |QuadraticTwists.Arithmetic.RankKernel.V I j x| ≤ M
+decay_uniform : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j : ℕ) {M : ℝ},
+      0 ≤ M →
+        ∃ C K₀,
+          0 ≤ C ∧
+            ∀ (I : QuadraticTwists.Arithmetic.Instance),
+              K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+                1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                  2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                    ↑⌈M + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I → Decay I j C M
+'QuadraticTwists.Arithmetic.RankUniform.decay_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -416,6 +416,7 @@ import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
 import QuadraticTwists.RankTraceDivisors
 import QuadraticTwists.RankTransform
+import QuadraticTwists.RankUniform
 import QuadraticTwists.RankWeightData
 import QuadraticTwists.RankWeightSmooth
 import QuadraticTwists.RankZeroFrequency
