@@ -25272,6 +25272,83 @@ QuadraticTwists.Arithmetic.RankLiftBound.ladder_nonneg : ∀ (d b : ℕ),
         QuadraticTwists.Arithmetic.RankLiftBound.boundOn (s - ↑b) (t + ↑b) C d G →
           QuadraticTwists.Arithmetic.RankLiftBound.boundOn s t (C * QuadraticTwists.Arithmetic.RankLiftBound.ladder d b)
             (d + b) (QuadraticTwists.DiffTrace.lift G b)
+QuadraticTwists.Arithmetic.RankMild.mild_nonneg : ∀ (I : QuadraticTwists.Arithmetic.Instance) (x : ℝ),
+  0 ≤ QuadraticTwists.Arithmetic.RankMild.mild I x
+@QuadraticTwists.Arithmetic.RankMild.mild_le_one : ∀ {I : QuadraticTwists.Arithmetic.Instance} {x : ℝ},
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+    1 ≤ x → QuadraticTwists.Arithmetic.RankMild.mild I x ≤ 1
+@QuadraticTwists.Arithmetic.RankMild.profile_le_one : ∀ {S x : ℝ},
+  0 < S → 0 ≤ x → QuadraticTwists.Arithmetic.DyadicTail.profile S x ≤ 1
+@QuadraticTwists.Arithmetic.RankMild.mild_sum : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∀ (N : ℕ),
+        ∑ m ∈ Finset.range N,
+            QuadraticTwists.Arithmetic.DyadicTail.radial S ↑m * QuadraticTwists.Arithmetic.RankMild.mild I ↑m ≤
+          S
+QuadraticTwists.Arithmetic.RankMild.mild_eq : ∀ (I : QuadraticTwists.Arithmetic.Instance) (S : ℝ),
+  (fun x => QuadraticTwists.Arithmetic.DyadicTail.radial S x * QuadraticTwists.Arithmetic.RankMild.mild I x) =
+    (Set.Ioi 0).indicator fun x =>
+      QuadraticTwists.Arithmetic.DyadicTail.profile S x *
+        x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I))
+@QuadraticTwists.Arithmetic.RankMild.near_integrable : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      MeasureTheory.IntegrableOn
+        (fun x =>
+          QuadraticTwists.Arithmetic.DyadicTail.profile S x *
+            x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)))
+        (Set.Ioc 0 1) MeasureTheory.volume
+QuadraticTwists.Arithmetic.RankMild.measurable_mild : ∀ (I : QuadraticTwists.Arithmetic.Instance) (S : ℝ),
+  Measurable fun x =>
+    QuadraticTwists.Arithmetic.DyadicTail.profile S x *
+      x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I))
+@QuadraticTwists.Arithmetic.RankMild.far_integrable : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      MeasureTheory.IntegrableOn
+        (fun x =>
+          QuadraticTwists.Arithmetic.DyadicTail.profile S x *
+            x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)))
+        (Set.Ioi 1) MeasureTheory.volume
+@QuadraticTwists.Arithmetic.RankMild.quadrant_integrable : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      MeasureTheory.Integrable
+        (fun x => QuadraticTwists.Arithmetic.DyadicTail.radial S x * QuadraticTwists.Arithmetic.RankMild.mild I x)
+        MeasureTheory.volume
+@QuadraticTwists.Arithmetic.RankMild.near_integral : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∫ (x : ℝ) in Set.Ioc 0 1,
+          QuadraticTwists.Arithmetic.DyadicTail.profile S x *
+            x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)) ≤
+        2
+@QuadraticTwists.Arithmetic.RankMild.far_integral : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∫ (x : ℝ) in Set.Ioi 1,
+          QuadraticTwists.Arithmetic.DyadicTail.profile S x *
+            x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)) ≤
+        S
+@QuadraticTwists.Arithmetic.RankMild.mild_integral : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  1 ≤ S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∫ (x : ℝ), QuadraticTwists.Arithmetic.DyadicTail.radial S x * QuadraticTwists.Arithmetic.RankMild.mild I x ≤ 3 * S
+QuadraticTwists.Arithmetic.RankMild.mildProduct_nonneg : ∀ (I : QuadraticTwists.Arithmetic.Instance) (S : ℝ)
+  (p : ℝ × ℝ), 0 ≤ QuadraticTwists.Arithmetic.RankMild.mildProduct I S p
+QuadraticTwists.Arithmetic.RankMild.mildProduct_eq : ∀ (I : QuadraticTwists.Arithmetic.Instance) (S : ℝ) (p : ℝ × ℝ),
+  QuadraticTwists.Arithmetic.RankMild.mildProduct I S p =
+    QuadraticTwists.Arithmetic.DyadicTail.radial S p.1 * QuadraticTwists.Arithmetic.RankMild.mild I p.1 *
+      (QuadraticTwists.Arithmetic.DyadicTail.radial S p.2 * QuadraticTwists.Arithmetic.RankMild.mild I p.2)
+@QuadraticTwists.Arithmetic.RankMild.mildProduct_integrable : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      MeasureTheory.Integrable (QuadraticTwists.Arithmetic.RankMild.mildProduct I S) MeasureTheory.volume
+@QuadraticTwists.Arithmetic.RankMild.mildProduct_integral : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  1 ≤ S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankMild.mildProduct I S p ≤ 9 * S ^ 2
 @QuadraticTwists.Arithmetic.RankMixed.pair_series : ∀ {J : QuadraticTwists.Arithmetic.Instance} {j l : ℕ} {V W : ℕ → ℝ}
   {η A M C : ℝ},
   QuadraticTwists.Arithmetic.RankFirst.Data J j V η A M C →

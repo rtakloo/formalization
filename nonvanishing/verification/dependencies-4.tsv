@@ -1,4 +1,8 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
+QuadraticTwists.Arithmetic.Joint.LogTilt.size_liminf	Arithmetic.Transfer.satoTate_probability	Arithmetic.Transfer.U_continuous Arithmetic.Transfer.cheb_rec Arithmetic.Transfer.satoTate_integral Arithmetic.Transfer.satoTate_ortho Arithmetic.Transfer.satoTate_probability Arithmetic.Transfer.stCoord_continuous Arithmetic.Transfer.stWeight_continuous Arithmetic.Transfer.stWeight_nonneg Arithmetic.Transfer.st_cosine Arithmetic.Transfer.st_product Typical.ChebyshevRule.sine_U	Arithmetic.Transfer.Cube Arithmetic.Transfer.LocalResult Arithmetic.Transfer.Segment Arithmetic.Transfer.satoTate Arithmetic.Transfer.stCoord Arithmetic.Transfer.stWeight Gaussian.Event Gaussian.Laws Law Law.w Moments.Lower Typical.U Typical.U.match_1
+QuadraticTwists.Saddle.ShortArc.continuous_term			Saddle.ShortArc.term Saddle.wave
+QuadraticTwists.Saddle.ShortArc.interior			Saddle.ArcData
+QuadraticTwists.Saddle.ShortArc.gap_ne	Saddle.ShortArc.interior Saddle.short	Saddle.ShortArc.interior Saddle.short	Saddle.ArcData Saddle.gap
 QuadraticTwists.Saddle.ShortArc.jacobian_cont	Saddle.ShortArc.gap_ne	Saddle.ShortArc.gap_ne Saddle.ShortArc.interior Saddle.short	Saddle.ArcData Saddle.gap
 QuadraticTwists.Saddle.ShortArc.continuous_main	Saddle.ShortArc.jacobian_cont	Saddle.ShortArc.gap_ne Saddle.ShortArc.interior Saddle.ShortArc.jacobian_cont Saddle.short	Saddle.ArcData Saddle.arc Saddle.gap Saddle.integrand Saddle.wave
 QuadraticTwists.Saddle.ShortArc.integrable_main	Saddle.ShortArc.continuous_main	Saddle.ShortArc.continuous_main Saddle.ShortArc.gap_ne Saddle.ShortArc.interior Saddle.ShortArc.jacobian_cont Saddle.short	Saddle.ArcData Saddle.arc Saddle.gap Saddle.integrand Saddle.wave

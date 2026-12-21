@@ -1,0 +1,16 @@
+@mild_sum : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∀ (N : ℕ), ∑ m ∈ Finset.range N, QuadraticTwists.Arithmetic.DyadicTail.radial S ↑m * mild I ↑m ≤ S
+@mild_integral : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  1 ≤ S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      ∫ (x : ℝ), QuadraticTwists.Arithmetic.DyadicTail.radial S x * mild I x ≤ 3 * S
+@mildProduct_integrable : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  0 < S →
+    2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+      MeasureTheory.Integrable (mildProduct I S) MeasureTheory.volume
+@mildProduct_integral : ∀ {I : QuadraticTwists.Arithmetic.Instance} {S : ℝ},
+  1 ≤ S → 2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I → ∫ (p : ℝ × ℝ), mildProduct I S p ≤ 9 * S ^ 2
+'QuadraticTwists.Arithmetic.RankMild.mild_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankMild.mildProduct_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

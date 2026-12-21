@@ -1234,3 +1234,7 @@ check(ru + "decay_uniform", [ru + "V_near_uniform", ru + "V_mid_uniform", "DiffT
 re_ = "Arithmetic.RankEnvelope."
 check(re_ + "entry", [re_ + "envelope", "Arithmetic.DyadicTail.discard_gain",
   "Arithmetic.DyadicTail.radial_modulus"])
+rmi = "Arithmetic.RankMild."
+check(rmi + "mild_sum", ["Arithmetic.DyadicTail.profile_sum"])
+check(rmi + "mild_integral", [rmi + "near_integral", rmi + "far_integral"])
+check(rmi + "mildProduct_integral", [rmi + "mild_integral"])

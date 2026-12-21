@@ -403,6 +403,22 @@ term being the residue at the origin.  That move is now in place.
   weight.
 
 
+* [RankMild](../../QuadraticTwists/RankMild.lean) prices the small
+  power.  `mild I x` is `x^(-1/T)` on the positive axis and zero
+  elsewhere.  `mild_sum` shows the lattice does not feel it: at an index
+  at least one the power is at most one, and the index zero contributes
+  nothing, so the sums of §§6-7 keep their bound.  Over the quadrant
+  `mild_integral` splits the axis at one: below it the radial profile is
+  at most one and the power is integrable because `1/T ≤ 1/2`, above it
+  the power is at most one and the profile integrates to the scale, so
+
+      ∫ radial S · mild ≤ 2 + S ≤ 3 S        (1 ≤ S),
+
+  and `mildProduct_integral` squares this: the profile of the quadrant
+  with the power on each coordinate integrates to at most `9 S²`, the
+  absolute factor the small power costs.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
