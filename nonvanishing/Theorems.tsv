@@ -3053,6 +3053,8 @@ QuadraticTwists/RankDyadic.lean	20	QuadraticTwists.DiffTrace.DyadicLog.power_cos
 QuadraticTwists/RankDyadic.lean	30	QuadraticTwists.DiffTrace.DyadicLog.profile
 QuadraticTwists/RankDyadic.lean	52	QuadraticTwists.DiffTrace.DyadicLog.shift
 QuadraticTwists/RankDyadic.lean	69	QuadraticTwists.DiffTrace.DyadicLog.dyadic_sum
+QuadraticTwists/RankEnvelope.lean	26	QuadraticTwists.Arithmetic.RankEnvelope.envelope
+QuadraticTwists/RankEnvelope.lean	61	QuadraticTwists.Arithmetic.RankEnvelope.entry
 QuadraticTwists/RankEulerZero.lean	27	QuadraticTwists.Arithmetic.RankEulerZero.iter_diff
 QuadraticTwists/RankEulerZero.lean	42	QuadraticTwists.Arithmetic.RankEulerZero.line_two
 QuadraticTwists/RankEulerZero.lean	46	QuadraticTwists.Arithmetic.RankEulerZero.line_one

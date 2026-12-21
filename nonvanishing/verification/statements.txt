@@ -24614,6 +24614,45 @@ QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div : ∀ (F : ℂ → ℂ)
               0 < T →
                 Summable (QuadraticTwists.DiffTrace.DyadicLog.term a b d T) ∧
                   ∑' (m : ℤ), QuadraticTwists.DiffTrace.DyadicLog.term a b d T m ≤ C * T ^ a
+@QuadraticTwists.Arithmetic.RankEnvelope.envelope : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j : ℕ} {x y S C M : ℝ},
+  1 ≤ y →
+    0 < x →
+      1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+        QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q ≤ S →
+          0 ≤ C →
+            0 < M →
+              QuadraticTwists.Arithmetic.RankUniform.Decay I j C M →
+                |QuadraticTwists.Arithmetic.RankKernel.V I j (y * x)| ≤
+                  C * x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)) *
+                      QuadraticTwists.Arithmetic.DyadicTail.radial S x *
+                    (1 + x / S) ^ (-M)
+@QuadraticTwists.Arithmetic.RankEnvelope.entry : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l : ℕ} {x y S C ξ R : ℝ}
+  {u v : ℕ},
+  1 ≤ ↑u →
+    0 < v →
+      4 ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+        1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+          QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q ≤ S →
+            0 < S →
+              0 ≤ C →
+                0 < R →
+                  0 < ξ →
+                    (1 / 2) ^ (QuadraticTwists.Arithmetic.Sieve.K I - 3) ≤ QuadraticTwists.Arithmetic.Sieve.K I ^ (-R) →
+                      QuadraticTwists.Arithmetic.RankUniform.Decay I j C (R / ξ) →
+                        QuadraticTwists.Arithmetic.RankUniform.Decay I l C (R / ξ) →
+                          0 < x →
+                            0 < y →
+                              ∀ (k : ℕ),
+                                QuadraticTwists.Arithmetic.DyadicTail.Discard I v S ξ x y k →
+                                  ‖QuadraticTwists.Arithmetic.RankKernel.F I j l u v (k + 1) (x, y)‖ ≤
+                                    C ^ 2 *
+                                              (x ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I)) *
+                                                y ^ (-(1 / QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I))) *
+                                            QuadraticTwists.Arithmetic.DyadicTail.product S (x, y) *
+                                          QuadraticTwists.Arithmetic.Sieve.K I ^ (-R) /
+                                        √(x * y) *
+                                      QuadraticTwists.Arithmetic.Petersson.diff
+                                        (QuadraticTwists.Arithmetic.DyadicTail.heightR I v x y) k
 QuadraticTwists.Arithmetic.RankEulerZero.iter_diff : ∀ (I : QuadraticTwists.Arithmetic.Instance) {T a : ℝ},
   1 ≤ T →
     1 / T ≤ |a| →

@@ -390,6 +390,19 @@ term being the residue at the origin.  That move is now in place.
   premise is used.
 
 
+* [RankEnvelope](../../QuadraticTwists/RankEnvelope.lean) carries the
+  envelope into the kernel.  `envelope` is `DyadicTail.envelope` for the
+  differentiated weight: an index at least one only helps, so
+
+      |V_j(y x)| ≤ C x^(-1/T) · radial S x · (1 + x/S)^(-M)     (1 ≤ y),
+
+  and `entry` is the pointwise bound of `DyadicTail.entry` for
+  `RankKernel.F` inside a discarded window, with the extra factor
+  `x^(-1/T) y^(-1/T)`.  The radial modulus of the Bessel factor and the
+  gain of a discarded window are the §5 lemmas, which do not see the
+  weight.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

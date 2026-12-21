@@ -3054,6 +3054,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.profile
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.shift
 #print axioms QuadraticTwists.DiffTrace.DyadicLog.dyadic_sum
+#print axioms QuadraticTwists.Arithmetic.RankEnvelope.envelope
+#print axioms QuadraticTwists.Arithmetic.RankEnvelope.entry
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.iter_diff
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.line_two
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.line_one

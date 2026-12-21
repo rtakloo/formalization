@@ -3054,6 +3054,8 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.DyadicLog.profile
 #check @QuadraticTwists.DiffTrace.DyadicLog.shift
 #check @QuadraticTwists.DiffTrace.DyadicLog.dyadic_sum
+#check @QuadraticTwists.Arithmetic.RankEnvelope.envelope
+#check @QuadraticTwists.Arithmetic.RankEnvelope.entry
 #check @QuadraticTwists.Arithmetic.RankEulerZero.iter_diff
 #check @QuadraticTwists.Arithmetic.RankEulerZero.line_two
 #check @QuadraticTwists.Arithmetic.RankEulerZero.line_one

@@ -1231,3 +1231,6 @@ check(ru + "B_uniform", [ru + "jet_arch", "DiffTrace.B_eq"])
 check(ru + "V_near_uniform", [ru + "B_uniform", "DiffTrace.V_low"])
 check(ru + "V_mid_uniform", [ru + "B_uniform", "DiffTrace.V_low"])
 check(ru + "decay_uniform", [ru + "V_near_uniform", ru + "V_mid_uniform", "DiffTrace.V_high"])
+re_ = "Arithmetic.RankEnvelope."
+check(re_ + "entry", [re_ + "envelope", "Arithmetic.DyadicTail.discard_gain",
+  "Arithmetic.DyadicTail.radial_modulus"])
