@@ -3249,6 +3249,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankMild.mildProduct_nat_le
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_series
 #check @QuadraticTwists.Arithmetic.RankMixed.triple_hecke
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sign_index
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_inj
 #check @QuadraticTwists.Arithmetic.RankMixed.pair_inj_all
 #check @QuadraticTwists.Arithmetic.RankMixed.diagonal_mem

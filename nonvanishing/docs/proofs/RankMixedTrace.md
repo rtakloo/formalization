@@ -738,6 +738,19 @@ term being the residue at the origin.  That move is now in place.
   as the only obligation of §21.1 that is still open.
 
 
+* [RankMixedBound](../../QuadraticTwists/RankMixedBound.lean) passes to the
+  sequence.  `mixed_all` is the obligation `MixedTrace` of
+  [SimpleZeroBridge](../../QuadraticTwists/SimpleZeroBridge.lean): the
+  thresholds on the weight become eventual conditions along a sequence whose
+  weight tends to infinity, the sign of the functional equation is the one
+  assumed of the sequence, and `sign_index` shows that the orders of
+  `Rank.indices n` share the parity of `n`, which is exactly what the
+  cancellation of the zero frequency in `RankDiagonalBound` needs.  Its one
+  remaining hypothesis is `RankSeparated`, the lattice counting of §8 for the
+  differentiated stationary terms -- the §21 analogue of `Reduction.Separated`,
+  which §§6-8 also carry as a standing internal obligation.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

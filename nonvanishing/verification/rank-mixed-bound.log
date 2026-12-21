@@ -1,0 +1,13 @@
+RankSeparated : Prop
+@sign_index : ∀ {n m : ℕ}, m ∈ QuadraticTwists.Rank.indices n → (-1) ^ n = (-1) ^ m
+mixed_all : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+    QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+      QuadraticTwists.Arithmetic.Cost.DivisorBound →
+        RankSeparated →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            ∀ (n : ℕ),
+              (∀ᶠ (k : ℕ) in Filter.atTop, QuadraticTwists.Arithmetic.sign (J k).F (J k).D = (-1) ^ n) → MixedTrace J n
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

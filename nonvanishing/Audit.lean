@@ -3249,6 +3249,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankMild.mildProduct_nat_le
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_series
 #print axioms QuadraticTwists.Arithmetic.RankMixed.triple_hecke
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sign_index
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj
 #print axioms QuadraticTwists.Arithmetic.RankMixed.pair_inj_all
 #print axioms QuadraticTwists.Arithmetic.RankMixed.diagonal_mem

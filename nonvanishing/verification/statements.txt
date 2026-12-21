@@ -26692,6 +26692,17 @@ QuadraticTwists.Arithmetic.RankMixed.triple_hecke : QuadraticTwists.Arithmetic.S
       0 < n →
         QuadraticTwists.Arithmetic.RankMixed.tripleTrace J r m n =
           ∑ b ∈ m.divisors, if b ∣ n then QuadraticTwists.Arithmetic.TraceError.trace J r (m / b * (n / b)) else 0
+@QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sign_index : ∀ {n m : ℕ},
+  m ∈ QuadraticTwists.Rank.indices n → (-1) ^ n = (-1) ^ m
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+    QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+      QuadraticTwists.Arithmetic.Cost.DivisorBound →
+        QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.RankSeparated →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop Filter.atTop →
+            ∀ (n : ℕ),
+              (∀ᶠ (k : ℕ) in Filter.atTop, QuadraticTwists.Arithmetic.sign (J k).F (J k).D = (-1) ^ n) →
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.MixedTrace J n
 @QuadraticTwists.Arithmetic.RankMixed.pair_inj : ∀ {r b b' u v u' v' : ℕ},
   0 < r → u * v = r → u' * v' = r → b * u = b' * u' → b * v = b' * v' → b = b'
 @QuadraticTwists.Arithmetic.RankMixed.pair_inj_all : ∀ {r b b' u v u' v' : ℕ},

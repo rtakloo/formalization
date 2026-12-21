@@ -1363,3 +1363,6 @@ check(rdb + "diagonal_estimate", ["Arithmetic.RankDiagonalPairs.diagonal_pairs",
 check(rrd + "diagonal_bound", [rdb + "diagonal_estimate"])
 check(rrd + "equation_rank_of_inputs", [rrd + "equation_rank",
   rrd + "expansion_at", rrd + "diagonal_bound"])
+
+check("Arithmetic.Joint.LogTilt.RankProfile.mixed_all",
+  [rrd + "equation_rank_of_inputs", "Arithmetic.RankFirst.value_eq"])

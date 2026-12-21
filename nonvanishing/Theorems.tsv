@@ -3248,6 +3248,8 @@ QuadraticTwists/RankMild.lean	185	QuadraticTwists.Arithmetic.RankMild.mildProduc
 QuadraticTwists/RankMild.lean	201	QuadraticTwists.Arithmetic.RankMild.mildProduct_nat_le
 QuadraticTwists/RankMixedAFE.lean	27	QuadraticTwists.Arithmetic.RankMixed.pair_series
 QuadraticTwists/RankMixedAFE.lean	62	QuadraticTwists.Arithmetic.RankMixed.triple_hecke
+QuadraticTwists/RankMixedBound.lean	29	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sign_index
+QuadraticTwists/RankMixedBound.lean	36	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all
 QuadraticTwists/RankMixedDiagonal.lean	20	QuadraticTwists.Arithmetic.RankMixed.pair_inj
 QuadraticTwists/RankMixedDiagonal.lean	31	QuadraticTwists.Arithmetic.RankMixed.pair_inj_all
 QuadraticTwists/RankMixedDiagonal.lean	41	QuadraticTwists.Arithmetic.RankMixed.diagonal_mem
