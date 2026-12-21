@@ -1323,3 +1323,17 @@ check(swr + "uniform", [swr + "one_weight", swr + "bounded", swr + "point_log"])
 check(swr + "pieces_bound", [swr + "partition", "StationWeight.mass_eq",
   "StationWeight.split"])
 check(swr + "main_truncation", [swr + "summed", "StationWeight.mass_bound"])
+
+ctr = "Arithmetic.CandidateTrace.Rank."
+spr = "Arithmetic.StationaryPhase.Rank."
+check("SaddleSum.Rank.summed_remainder", ["SaddleSum.uniform_difference",
+  "SaddleSum.assembled"])
+check("CandidateBoxes.Rank.build", ["CandidateBoxes.assemble", "CandidateSum.count"])
+check(ctr + "truncate", ["Frequency.Rank.truncate", "CandidateSum.Rank.regroup"])
+check(ctr + "inactive", [sgr + "small_delta", sgr + "large_delta"])
+check(ctr + "expansion", [ctr + "truncate", ctr + "inactive",
+  "CandidateBoxes.Rank.build", swr + "pieces_bound", sgr + "normalization"])
+check("Active.Rank.local_data", [sgr + "profile_jets", sgr + "as_quadratic",
+  "Active.assemble", "Active.omit", "Active.fresnel"])
+check(spr + "expansion", [ctr + "expansion", "Active.Rank.local_data"])
+check(spr + "lemma_rank", [spr + "expansion", "SaddleSum.Rank.summed_remainder"])

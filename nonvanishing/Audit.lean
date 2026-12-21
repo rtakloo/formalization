@@ -2967,6 +2967,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Rank.Legendre.reproduces
 #print axioms QuadraticTwists.Rank.Legendre.tangent
 #print axioms QuadraticTwists.Rank.Legendre.sharp
+#print axioms QuadraticTwists.Active.Rank.local_data
 #print axioms QuadraticTwists.Frequency.Rank.Jets.cutoff_support
 #print axioms QuadraticTwists.Frequency.Rank.Jets.jet_tsupport
 #print axioms QuadraticTwists.Frequency.Rank.Jets.cutoff_vanish
@@ -3007,6 +3008,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Frequency.Rank.near_radial
 #print axioms QuadraticTwists.Frequency.Rank.near_decay
 #print axioms QuadraticTwists.Frequency.Rank.large_decay
+#print axioms QuadraticTwists.Arithmetic.CandidateTrace.Rank.truncate
+#print axioms QuadraticTwists.Arithmetic.CandidateTrace.Rank.inactive
+#print axioms QuadraticTwists.Arithmetic.CandidateTrace.Rank.expansion
 #print axioms QuadraticTwists.CandidateSum.Rank.row
 #print axioms QuadraticTwists.CandidateSum.Rank.column
 #print axioms QuadraticTwists.CandidateSum.Rank.regroup
@@ -3129,6 +3133,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.summable
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.scale_ratio
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.coprime_error
+#print axioms QuadraticTwists.SaddleSum.Rank.summed_remainder
+#print axioms QuadraticTwists.CandidateBoxes.Rank.build
 #print axioms QuadraticTwists.DoublePoisson.Rank.error_bound
 #print axioms QuadraticTwists.DoublePoisson.Rank.scale_limits
 #print axioms QuadraticTwists.DoublePoisson.Rank.truncate
@@ -3371,6 +3377,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.StationWeight.Rank.summed
 #print axioms QuadraticTwists.StationWeight.Rank.pieces_bound
 #print axioms QuadraticTwists.StationWeight.Rank.main_truncation
+#print axioms QuadraticTwists.Arithmetic.StationaryPhase.Rank.tilt_eq
+#print axioms QuadraticTwists.Arithmetic.StationaryPhase.Rank.exp_two
+#print axioms QuadraticTwists.Arithmetic.StationaryPhase.Rank.tilt_large
+#print axioms QuadraticTwists.Arithmetic.StationaryPhase.Rank.expansion
+#print axioms QuadraticTwists.Arithmetic.StationaryPhase.Rank.lemma_rank
 #print axioms QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
 #print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
 #print axioms QuadraticTwists.Arithmetic.RankStripGrowth.growth_const

@@ -375,11 +375,13 @@ import QuadraticTwists.RadialDecay
 import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
+import QuadraticTwists.RankActiveLocal
 import QuadraticTwists.RankAmplitude
 import QuadraticTwists.RankAngular
 import QuadraticTwists.RankApplyPoisson
 import QuadraticTwists.RankBoxWindow
 import QuadraticTwists.RankCandidateDecay
+import QuadraticTwists.RankCandidateExpansion
 import QuadraticTwists.RankCandidateSum
 import QuadraticTwists.RankCandidateTrace
 import QuadraticTwists.RankComplement
@@ -399,6 +401,7 @@ import QuadraticTwists.RankDyadic
 import QuadraticTwists.RankDyadicTail
 import QuadraticTwists.RankEnvelope
 import QuadraticTwists.RankEulerZero
+import QuadraticTwists.RankExpansion
 import QuadraticTwists.RankFiniteWindow
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound
@@ -430,6 +433,7 @@ import QuadraticTwists.RankSaddleGeometry
 import QuadraticTwists.RankScaledTower
 import QuadraticTwists.RankSecondStart
 import QuadraticTwists.RankStationWeight
+import QuadraticTwists.RankStationaryPhase
 import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
 import QuadraticTwists.RankTraceDivisors

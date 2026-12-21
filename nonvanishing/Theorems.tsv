@@ -2966,6 +2966,7 @@ QuadraticTwists/Rank.lean	520	QuadraticTwists.Rank.Twists.density_tail
 QuadraticTwists/Rank.lean	554	QuadraticTwists.Rank.Legendre.reproduces
 QuadraticTwists/Rank.lean	566	QuadraticTwists.Rank.Legendre.tangent
 QuadraticTwists/Rank.lean	588	QuadraticTwists.Rank.Legendre.sharp
+QuadraticTwists/RankActiveLocal.lean	23	QuadraticTwists.Active.Rank.local_data
 QuadraticTwists/RankAmplitude.lean	31	QuadraticTwists.Frequency.Rank.Jets.cutoff_support
 QuadraticTwists/RankAmplitude.lean	39	QuadraticTwists.Frequency.Rank.Jets.jet_tsupport
 QuadraticTwists/RankAmplitude.lean	47	QuadraticTwists.Frequency.Rank.Jets.cutoff_vanish
@@ -3006,6 +3007,9 @@ QuadraticTwists/RankCandidateDecay.lean	24	QuadraticTwists.Frequency.Rank.plane_
 QuadraticTwists/RankCandidateDecay.lean	56	QuadraticTwists.Frequency.Rank.near_radial
 QuadraticTwists/RankCandidateDecay.lean	87	QuadraticTwists.Frequency.Rank.near_decay
 QuadraticTwists/RankCandidateDecay.lean	125	QuadraticTwists.Frequency.Rank.large_decay
+QuadraticTwists/RankCandidateExpansion.lean	21	QuadraticTwists.Arithmetic.CandidateTrace.Rank.truncate
+QuadraticTwists/RankCandidateExpansion.lean	43	QuadraticTwists.Arithmetic.CandidateTrace.Rank.inactive
+QuadraticTwists/RankCandidateExpansion.lean	91	QuadraticTwists.Arithmetic.CandidateTrace.Rank.expansion
 QuadraticTwists/RankCandidateSum.lean	23	QuadraticTwists.CandidateSum.Rank.row
 QuadraticTwists/RankCandidateSum.lean	46	QuadraticTwists.CandidateSum.Rank.column
 QuadraticTwists/RankCandidateSum.lean	67	QuadraticTwists.CandidateSum.Rank.regroup
@@ -3128,6 +3132,8 @@ QuadraticTwists/RankEulerZero.lean	406	QuadraticTwists.Arithmetic.RankEulerZero.
 QuadraticTwists/RankEulerZero.lean	414	QuadraticTwists.Arithmetic.RankEulerZero.summable
 QuadraticTwists/RankEulerZero.lean	421	QuadraticTwists.Arithmetic.RankEulerZero.scale_ratio
 QuadraticTwists/RankEulerZero.lean	433	QuadraticTwists.Arithmetic.RankEulerZero.coprime_error
+QuadraticTwists/RankExpansion.lean	35	QuadraticTwists.SaddleSum.Rank.summed_remainder
+QuadraticTwists/RankExpansion.lean	73	QuadraticTwists.CandidateBoxes.Rank.build
 QuadraticTwists/RankFiniteWindow.lean	30	QuadraticTwists.DoublePoisson.Rank.error_bound
 QuadraticTwists/RankFiniteWindow.lean	50	QuadraticTwists.DoublePoisson.Rank.scale_limits
 QuadraticTwists/RankFiniteWindow.lean	62	QuadraticTwists.DoublePoisson.Rank.truncate
@@ -3370,6 +3376,11 @@ QuadraticTwists/RankStationWeight.lean	362	QuadraticTwists.StationWeight.Rank.pa
 QuadraticTwists/RankStationWeight.lean	404	QuadraticTwists.StationWeight.Rank.summed
 QuadraticTwists/RankStationWeight.lean	445	QuadraticTwists.StationWeight.Rank.pieces_bound
 QuadraticTwists/RankStationWeight.lean	475	QuadraticTwists.StationWeight.Rank.main_truncation
+QuadraticTwists/RankStationaryPhase.lean	27	QuadraticTwists.Arithmetic.StationaryPhase.Rank.tilt_eq
+QuadraticTwists/RankStationaryPhase.lean	29	QuadraticTwists.Arithmetic.StationaryPhase.Rank.exp_two
+QuadraticTwists/RankStationaryPhase.lean	35	QuadraticTwists.Arithmetic.StationaryPhase.Rank.tilt_large
+QuadraticTwists/RankStationaryPhase.lean	46	QuadraticTwists.Arithmetic.StationaryPhase.Rank.expansion
+QuadraticTwists/RankStationaryPhase.lean	79	QuadraticTwists.Arithmetic.StationaryPhase.Rank.lemma_rank
 QuadraticTwists/RankStripGrowth.lean	24	QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
 QuadraticTwists/RankStripGrowth.lean	31	QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
 QuadraticTwists/RankStripGrowth.lean	36	QuadraticTwists.Arithmetic.RankStripGrowth.growth_const

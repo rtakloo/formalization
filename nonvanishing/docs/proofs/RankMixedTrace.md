@@ -660,6 +660,32 @@ term being the residue at the origin.  That move is now in place.
   carries no weight, so `mass`, `mass_bound` and `mass_eq` are reused.
 
 
+* [RankExpansion](../../QuadraticTwists/RankExpansion.lean),
+  [RankCandidateExpansion](../../QuadraticTwists/RankCandidateExpansion.lean),
+  [RankActiveLocal](../../QuadraticTwists/RankActiveLocal.lean) and
+  [RankStationaryPhase](../../QuadraticTwists/RankStationaryPhase.lean) assemble
+  the differentiated analogue of Lemma 6.1.  The arithmetic of §6 -- the count
+  of candidates, the divisor bound, the summation of the per-candidate
+  allowance -- touches the two weights only through their value at the
+  stationary point, so `Expansion` and `summed_remainder` are the §6
+  statements with the differentiated pair in place of the Mellin pair, and
+  the weight-free assembly of a candidate out of its retained boxes is reused
+  as it stands.  `CandidateTrace.Rank.expansion` then collects the four
+  obligations: the frequency truncation supplies the omitted part,
+  `regroup` the grouping by candidate triples, `inactive` the boxes away
+  from the critical discriminant, and `StationWeight.Rank.pieces_bound` the
+  dyadic partition of the stationary weights.  `Active.Rank.local_data`
+  discharges the local Fourier datum on every retained active box, the §6
+  construction being generic in the radial profile and `RankProfileJets`
+  supplying a smooth family of bounded jets for the differentiated one.
+  `lemma_rank` is the conclusion: the differentiated window differs from
+  the explicit signed sum over all candidate triples, with both
+  differentiated weights at the stationary point, by
+  `O(amp·K^{-3/2+ε}·Q²v)`.  Because `T J = log (K J · q)` by definition and
+  `ell J = K J/2`, every auxiliary hypothesis on the tilt and on the weight
+  parameter is a threshold on the weight alone.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

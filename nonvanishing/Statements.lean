@@ -2967,6 +2967,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Rank.Legendre.reproduces
 #check @QuadraticTwists.Rank.Legendre.tangent
 #check @QuadraticTwists.Rank.Legendre.sharp
+#check @QuadraticTwists.Active.Rank.local_data
 #check @QuadraticTwists.Frequency.Rank.Jets.cutoff_support
 #check @QuadraticTwists.Frequency.Rank.Jets.jet_tsupport
 #check @QuadraticTwists.Frequency.Rank.Jets.cutoff_vanish
@@ -3007,6 +3008,9 @@ import QuadraticTwists
 #check @QuadraticTwists.Frequency.Rank.near_radial
 #check @QuadraticTwists.Frequency.Rank.near_decay
 #check @QuadraticTwists.Frequency.Rank.large_decay
+#check @QuadraticTwists.Arithmetic.CandidateTrace.Rank.truncate
+#check @QuadraticTwists.Arithmetic.CandidateTrace.Rank.inactive
+#check @QuadraticTwists.Arithmetic.CandidateTrace.Rank.expansion
 #check @QuadraticTwists.CandidateSum.Rank.row
 #check @QuadraticTwists.CandidateSum.Rank.column
 #check @QuadraticTwists.CandidateSum.Rank.regroup
@@ -3129,6 +3133,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankEulerZero.summable
 #check @QuadraticTwists.Arithmetic.RankEulerZero.scale_ratio
 #check @QuadraticTwists.Arithmetic.RankEulerZero.coprime_error
+#check @QuadraticTwists.SaddleSum.Rank.summed_remainder
+#check @QuadraticTwists.CandidateBoxes.Rank.build
 #check @QuadraticTwists.DoublePoisson.Rank.error_bound
 #check @QuadraticTwists.DoublePoisson.Rank.scale_limits
 #check @QuadraticTwists.DoublePoisson.Rank.truncate
@@ -3371,6 +3377,11 @@ import QuadraticTwists
 #check @QuadraticTwists.StationWeight.Rank.summed
 #check @QuadraticTwists.StationWeight.Rank.pieces_bound
 #check @QuadraticTwists.StationWeight.Rank.main_truncation
+#check @QuadraticTwists.Arithmetic.StationaryPhase.Rank.tilt_eq
+#check @QuadraticTwists.Arithmetic.StationaryPhase.Rank.exp_two
+#check @QuadraticTwists.Arithmetic.StationaryPhase.Rank.tilt_large
+#check @QuadraticTwists.Arithmetic.StationaryPhase.Rank.expansion
+#check @QuadraticTwists.Arithmetic.StationaryPhase.Rank.lemma_rank
 #check @QuadraticTwists.Arithmetic.RankStripGrowth.pow_le_aux
 #check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_mono
 #check @QuadraticTwists.Arithmetic.RankStripGrowth.growth_const
