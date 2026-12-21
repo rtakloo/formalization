@@ -3161,6 +3161,13 @@ QuadraticTwists/RankLiftBound.lean	71	QuadraticTwists.Arithmetic.RankLiftBound.b
 QuadraticTwists/RankLiftBound.lean	89	QuadraticTwists.Arithmetic.RankLiftBound.deriv_bound
 QuadraticTwists/RankLiftBound.lean	128	QuadraticTwists.Arithmetic.RankLiftBound.ladder_nonneg
 QuadraticTwists/RankLiftBound.lean	136	QuadraticTwists.Arithmetic.RankLiftBound.lift_bound
+QuadraticTwists/RankLogCoordinates.lean	27	QuadraticTwists.Frequency.Rank.window_band
+QuadraticTwists/RankLogCoordinates.lean	44	QuadraticTwists.Frequency.Rank.window_continuous
+QuadraticTwists/RankLogCoordinates.lean	61	QuadraticTwists.Frequency.Rank.window_compact
+QuadraticTwists/RankLogCoordinates.lean	76	QuadraticTwists.Frequency.Rank.source_support
+QuadraticTwists/RankLogCoordinates.lean	81	QuadraticTwists.Frequency.Rank.source_point
+QuadraticTwists/RankLogCoordinates.lean	104	QuadraticTwists.Frequency.Rank.log_all
+QuadraticTwists/RankLogCoordinates.lean	134	QuadraticTwists.Frequency.Rank.log_form
 QuadraticTwists/RankMild.lean	24	QuadraticTwists.Arithmetic.RankMild.mild_nonneg
 QuadraticTwists/RankMild.lean	30	QuadraticTwists.Arithmetic.RankMild.mild_le_one
 QuadraticTwists/RankMild.lean	37	QuadraticTwists.Arithmetic.RankMild.profile_le_one

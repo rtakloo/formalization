@@ -402,6 +402,7 @@ import QuadraticTwists.RankFirstTrace
 import QuadraticTwists.RankJetBound
 import QuadraticTwists.RankKernel
 import QuadraticTwists.RankLiftBound
+import QuadraticTwists.RankLogCoordinates
 import QuadraticTwists.RankMild
 import QuadraticTwists.RankMixedAFE
 import QuadraticTwists.RankMixedDiagonal

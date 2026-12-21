@@ -3162,6 +3162,13 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankLiftBound.deriv_bound
 #check @QuadraticTwists.Arithmetic.RankLiftBound.ladder_nonneg
 #check @QuadraticTwists.Arithmetic.RankLiftBound.lift_bound
+#check @QuadraticTwists.Frequency.Rank.window_band
+#check @QuadraticTwists.Frequency.Rank.window_continuous
+#check @QuadraticTwists.Frequency.Rank.window_compact
+#check @QuadraticTwists.Frequency.Rank.source_support
+#check @QuadraticTwists.Frequency.Rank.source_point
+#check @QuadraticTwists.Frequency.Rank.log_all
+#check @QuadraticTwists.Frequency.Rank.log_form
 #check @QuadraticTwists.Arithmetic.RankMild.mild_nonneg
 #check @QuadraticTwists.Arithmetic.RankMild.mild_le_one
 #check @QuadraticTwists.Arithmetic.RankMild.profile_le_one

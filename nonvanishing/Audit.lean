@@ -3162,6 +3162,13 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankLiftBound.deriv_bound
 #print axioms QuadraticTwists.Arithmetic.RankLiftBound.ladder_nonneg
 #print axioms QuadraticTwists.Arithmetic.RankLiftBound.lift_bound
+#print axioms QuadraticTwists.Frequency.Rank.window_band
+#print axioms QuadraticTwists.Frequency.Rank.window_continuous
+#print axioms QuadraticTwists.Frequency.Rank.window_compact
+#print axioms QuadraticTwists.Frequency.Rank.source_support
+#print axioms QuadraticTwists.Frequency.Rank.source_point
+#print axioms QuadraticTwists.Frequency.Rank.log_all
+#print axioms QuadraticTwists.Frequency.Rank.log_form
 #print axioms QuadraticTwists.Arithmetic.RankMild.mild_nonneg
 #print axioms QuadraticTwists.Arithmetic.RankMild.mild_le_one
 #print axioms QuadraticTwists.Arithmetic.RankMild.profile_le_one

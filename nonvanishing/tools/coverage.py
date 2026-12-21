@@ -1260,3 +1260,7 @@ check(rbw + "truncate", ["Arithmetic.RankDyadicTail.uniform",
   rbw + "apply_bound", rbw + "error_bound", "DoublePoisson.Window.keep"])
 check(rbw + "wave_truncate", [rbw + "truncate"])
 check(rbw + "wave_total", [rbw + "wave_truncate", "DoublePoisson.Window.summed"])
+rlc = "Frequency.Rank."
+check(rlc + "log_all", [rlc + "source_point", rlc + "window_continuous",
+  rlc + "window_compact", "Frequency.change_two", "Frequency.reorder"])
+check(rlc + "log_form", [rlc + "log_all"])

@@ -483,6 +483,23 @@ term being the residue at the origin.  That move is now in place.
   dyadic boxes over a finite range of moduli.
 
 
+* [RankLogCoordinates](../../QuadraticTwists/RankLogCoordinates.lean)
+  puts the differentiated kernel in logarithmic coordinates.  `window`
+  is the amplitude of one dyadic box — the box cutoff, the square-root
+  Jacobian `exp((x+y)/2)` and the two differentiated weights — and
+  `log_all` is the exact formula
+
+      transform (c q) (cut F b) z
+        = √(M N)/(2π) · integral (window) (angular v M N c) (step M · z₁)
+            (step N · z₂) (order),
+
+  the zero frequency included.  The change of variables, the angular
+  integral and the Jacobian are the §§6-7 computation, which does not see
+  the weight; only the amplitude changed.  `window_continuous` uses the
+  smoothness of the differentiated weight on the positive axis, and
+  `window_compact` its dyadic support.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
