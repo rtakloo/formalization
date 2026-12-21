@@ -3150,6 +3150,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankEulerZero.coprime_error
 #check @QuadraticTwists.SaddleSum.Rank.summed_remainder
 #check @QuadraticTwists.CandidateBoxes.Rank.build
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem
 #check @QuadraticTwists.DoublePoisson.Rank.error_bound
 #check @QuadraticTwists.DoublePoisson.Rank.scale_limits
 #check @QuadraticTwists.DoublePoisson.Rank.truncate

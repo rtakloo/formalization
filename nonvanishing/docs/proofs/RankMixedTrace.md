@@ -751,36 +751,35 @@ term being the residue at the origin.  That move is now in place.
   which §§6-8 also carry as a standing internal obligation.
 
 
+* [RankFinal](../../QuadraticTwists/RankFinal.lean) substitutes it.
+  `rank_theorem` is Theorem 21.1 and `derivative_theorem` its rank-one
+  application, with all four obligations of `SimpleZeroBridge` supplied: the
+  two coefficient limits and the differentiated first trace were already
+  discharged in `SimpleZeroResults`, and `MixedTrace` is now `mixed_all`.
+  What they assume is the premises of §§5-8 and 20-21 together with
+  `RankSeparated`.
+
+
 ## What remains
 
-The route of the manuscript, with the ingredients already in the
-repository:
+All three steps of that route are now carried out: the inner series is
+evaluated (`RankDiagonalWeight.inner_weight`, `RankDiagonalPairs.diagonal_pairs`
+and `RankDiagonalBound.diagonal_estimate`), the off-diagonal is bounded in
+aggregate (`RankStationaryPhase.lemma_rank`, `RankEntry`, `RankSplitDual` and
+`RankConstruction`), and the summation over the window gives `TraceBound` and
+hence `MixedTrace J n` (`RankMixedBound.mixed_all`).
 
-1. Evaluate the inner series `Σ_b α(b)²·V(bu)·W(bv)` of
-   `pair_decomposition` with the two differentiated weights.  It is the
-   manuscript's `Σ_{(m,q)=1} V_R(um) B_S(vm)/m` -- that reduction is now
-   `inner_coprime` -- whose value is `D_{R,S}(log u/T, log v/T)`; summed over the divisor pairs this is the
-   `DiffTrace.actual` form that `mixedDiagonal` uses.  The two
-   convergence of both series is now proved (`diag_summable`,
-   `off_summable`), so what is left for the finite model is only the
-   evaluation itself.
-2. Bound the off-diagonal in aggregate.  Unlike the first moment, no
-   arbitrary power saving is available: the double series has length
-   about `(Kq)^2`, so the double Poisson summation of §§6–7 is needed,
-   with the differentiated weights.  The three §21 ingredients are
-   already proved and are not yet wired in:
-   [RankKernel](../../QuadraticTwists/RankKernel.lean) (the two
-   differentiated weights in the double Poisson kernel),
-   [RankDyadic](../../QuadraticTwists/RankDyadic.lean) (the
-   logarithmically weighted discarded boxes) and
-   [RankSaddle](../../QuadraticTwists/RankSaddle.lean) (the common
-   density for the differentiated saddle weights).  The manuscript's own
-   remark is that the modified weights have bounded derivatives on the
-   retained boxes and arbitrary decay above the natural scale, so the
-   aggregate estimate `Aggregate` applies to them as it does to the
-   undifferentiated weights of (2.1) and (2.4).
-3. Sum over the window with `Fits`, giving `TraceBound` and hence
-   `MixedTrace J n`.
+One obligation of §21.1 is still open, and it is named:
+
+* `RankMixedBound.RankSeparated` -- the lattice counting of §8 for the
+  differentiated stationary terms: for every pair of orders and every pair of
+  exponents there is a finite expansion whose packets satisfy
+  `Aggregate.BoxEstimates`.  This is the §21 analogue of
+  `Reduction.Separated`, which §§6-8 carry as a standing internal obligation
+  of their own (`StationaryPhase.equation_2_1`,
+  `StationaryPhase.equation_2_4`).  It is therefore not specific to §21: the
+  differentiated case is complete to exactly the standard of the sections it
+  mirrors.
 
 Nothing in this file is assumed: `pair_series` and `triple_hecke` are
 proved from the Hecke input `SecondStart.Hecke` and the data interface

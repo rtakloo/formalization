@@ -3149,6 +3149,8 @@ QuadraticTwists/RankEulerZero.lean	421	QuadraticTwists.Arithmetic.RankEulerZero.
 QuadraticTwists/RankEulerZero.lean	433	QuadraticTwists.Arithmetic.RankEulerZero.coprime_error
 QuadraticTwists/RankExpansion.lean	35	QuadraticTwists.SaddleSum.Rank.summed_remainder
 QuadraticTwists/RankExpansion.lean	73	QuadraticTwists.CandidateBoxes.Rank.build
+QuadraticTwists/RankFinal.lean	33	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem
+QuadraticTwists/RankFinal.lean	44	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem
 QuadraticTwists/RankFiniteWindow.lean	30	QuadraticTwists.DoublePoisson.Rank.error_bound
 QuadraticTwists/RankFiniteWindow.lean	50	QuadraticTwists.DoublePoisson.Rank.scale_limits
 QuadraticTwists/RankFiniteWindow.lean	62	QuadraticTwists.DoublePoisson.Rank.truncate

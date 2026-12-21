@@ -1366,3 +1366,8 @@ check(rrd + "equation_rank_of_inputs", [rrd + "equation_rank",
 
 check("Arithmetic.Joint.LogTilt.RankProfile.mixed_all",
   [rrd + "equation_rank_of_inputs", "Arithmetic.RankFirst.value_eq"])
+
+rpf = "Arithmetic.Joint.LogTilt.RankProfile."
+check(rpf + "rank_theorem", [rpf + "rank_lower_upper", rpf + "mixed_all",
+  rpf + "first_coefficients_hold", rpf + "mixed_coefficients_hold"])
+check(rpf + "derivative_theorem", [rpf + "derivative_lower", rpf + "mixed_all"])

@@ -1,0 +1,73 @@
+rank_theorem : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (J k).F) →
+    QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+      QuadraticTwists.Arithmetic.Petersson.Inputs →
+        QuadraticTwists.Arithmetic.SecondStart.Hecke →
+          QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+            QuadraticTwists.DiffTrace.StirlingRatio →
+              QuadraticTwists.Arithmetic.RankFirst.Lau →
+                QuadraticTwists.DiffTrace.GaussianShift →
+                  (∀ (I : QuadraticTwists.Arithmetic.Instance),
+                      QuadraticTwists.Arithmetic.Functional.RealCoefficients I) →
+                    QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+                      QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+                        QuadraticTwists.Arithmetic.Cost.DivisorBound →
+                          RankSeparated →
+                            ∀ {δ m : ℝ},
+                              0 ≤ δ →
+                                0 < m →
+                                  Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop
+                                      Filter.atTop →
+                                    (∀ᶠ (k : ℕ) in Filter.atTop,
+                                        ↑(J k).D.q ≤ m * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+                                      ∀ (G : QuadraticTwists.Rank.Legendre),
+                                        QuadraticTwists.Residue.Leibniz →
+                                          δ < 1 / 2 →
+                                            ∀ (n : ℕ) (b : ℕ → ℝ),
+                                              Filter.Tendsto b Filter.atTop Filter.atTop →
+                                                (∀ᶠ (k : ℕ) in Filter.atTop,
+                                                    QuadraticTwists.Arithmetic.sign (J k).F (J k).D = (-1) ^ n) →
+                                                  bothLower J (rankSet J n b)
+                                                      (G.S n (QuadraticTwists.Residue.length δ) /
+                                                        (1 + G.S n (QuadraticTwists.Residue.length δ))) ∧
+                                                    Filter.limsup (upperMass J (highOrder J n)) Filter.atTop ≤
+                                                      1 / (1 + G.S n (QuadraticTwists.Residue.length δ))
+derivative_theorem : ∀ (J : ℕ → QuadraticTwists.Arithmetic.Instance),
+  (QuadraticTwists.Arithmetic.Transfer.Inputs fun k => (J k).F) →
+    QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+      QuadraticTwists.Arithmetic.Petersson.Inputs →
+        QuadraticTwists.Arithmetic.SecondStart.Hecke →
+          QuadraticTwists.Arithmetic.Transfer.Ramanujan →
+            QuadraticTwists.DiffTrace.StirlingRatio →
+              QuadraticTwists.Arithmetic.RankFirst.Lau →
+                QuadraticTwists.DiffTrace.GaussianShift →
+                  (∀ (I : QuadraticTwists.Arithmetic.Instance),
+                      QuadraticTwists.Arithmetic.Functional.RealCoefficients I) →
+                    QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+                      QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+                        QuadraticTwists.Arithmetic.Cost.DivisorBound →
+                          RankSeparated →
+                            ∀ {δ m : ℝ},
+                              0 ≤ δ →
+                                0 < m →
+                                  Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (J k)) Filter.atTop
+                                      Filter.atTop →
+                                    (∀ᶠ (k : ℕ) in Filter.atTop,
+                                        ↑(J k).D.q ≤ m * QuadraticTwists.Arithmetic.Sieve.K (J k) ^ δ) →
+                                      ∀ (G : QuadraticTwists.Rank.Legendre),
+                                        QuadraticTwists.Residue.Leibniz →
+                                          δ < 1 / 2 →
+                                            QuadraticTwists.RankTail.Bonnet G →
+                                              (∀ (k : ℕ), QuadraticTwists.Arithmetic.sign (J k).F (J k).D = -1) →
+                                                (∀ (b : ℕ → ℝ),
+                                                    Filter.Tendsto b Filter.atTop Filter.atTop →
+                                                      bothLower J (derivativeSet J b)
+                                                        (1 - ((3 + 3 * δ) / (4 + δ)) ^ 3)) ∧
+                                                  ∀ (ε : ℝ),
+                                                    0 < ε → bothLower J (powerSet J ε) (1 - ((3 + 3 * δ) / (4 + δ)) ^ 3)
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

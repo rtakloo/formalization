@@ -405,6 +405,7 @@ import QuadraticTwists.RankEntry
 import QuadraticTwists.RankEnvelope
 import QuadraticTwists.RankEulerZero
 import QuadraticTwists.RankExpansion
+import QuadraticTwists.RankFinal
 import QuadraticTwists.RankFiniteWindow
 import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound
