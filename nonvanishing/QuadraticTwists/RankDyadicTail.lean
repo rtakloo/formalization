@@ -156,4 +156,77 @@ theorem quadrant (hs : DiffTrace.GaussianShift) (hK2 : 2 < Sieve.K I)
     (fun k => integral_nonneg (fun _ => norm_nonneg _)) h
   exact ⟨hs',hs'.tsum_le_of_sum_range_le h⟩
 
+theorem decay_mono {C' : ℝ} {M : ℝ} (h : Decay I j C M) (hC : C ≤ C') : Decay I j C' M := by
+  intro x hx
+  refine (h x hx).trans ?_
+  have h1 : (0:ℝ) ≤ x^(-(1/T I)) := Real.rpow_nonneg hx.le _
+  have hk := zero_lt_one.trans (Sieve.weight_gt I)
+  have hq : (0:ℝ) < (I.D.q:ℝ) := by exact_mod_cast I.D.positive
+  have h2 : (0:ℝ) ≤ (1+x/(Sieve.K I * (I.D.q:ℝ)))^(-(M+2)) :=
+    Real.rpow_nonneg (by positivity) _
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC h1) h2
+
+theorem budget_le (d : Data I j l u v S ξ R C) :
+    budget I C R * S^2 ≤ (4*Petersson.B*C^2) * Sieve.K I ^ (4-R) := by
+  have h := d.maxscale
+  have hp := d.pos
+  have hk := zero_lt_one.trans (Sieve.weight_gt I)
+  apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le h 2) (budget_pos I C R)).trans_eq
+  rw [budget,mul_assoc (4*Petersson.B*C^2),← pow_mul,show (2:ℕ)*2 = 4 by decide,
+    ← Real.rpow_natCast (Sieve.K I) 4,← Real.rpow_add hk]
+  push_cast
+  ring_nf
+
+/-- **The data of §21 holds uniformly.** -/
+theorem setup (st : DiffTrace.StirlingRatio) (hs : DiffTrace.GaussianShift) (j l : ℕ)
+    {ξ A : ℝ} (hξ : 0 < ξ) (hA : 0 < A) :
+    ∃ C K₀ : ℝ, 0 < C ∧ ∀ I : Instance, K₀ ≤ Sieve.K I → 2 ≤ T I →
+      2 ≤ MellinBounds.ell I → ((⌈(A+4)/ξ+2⌉₊:ℝ)+1) ≤ MellinBounds.ell I →
+      ∀ u v : ℕ, 0 < u → 0 < v → (v:ℝ) ≤ Sieve.K I →
+      ∀ S : ℝ, Sieve.K I * (I.D.q:ℝ) ≤ S → S ≤ Sieve.K I^2 →
+      Data I j l u v S ξ (A+4) C := by
+  obtain ⟨C₁,K₁,hC₁,h₁⟩ := decay_uniform st hs j (M := (A+4)/ξ) (by positivity)
+  obtain ⟨C₂,K₂,hC₂,h₂⟩ := decay_uniform st hs l (M := (A+4)/ξ) (by positivity)
+  obtain ⟨K₃,h₃⟩ := eventually_atTop.mp (exponential (A+4))
+  refine ⟨max C₁ C₂ + 1,max (max K₁ K₂) (max K₃ 4),by positivity,?_⟩
+  intro I hk hT hell hell' u v hu hv hv' S hS hS'
+  obtain ⟨hab,hcd⟩ := max_le_iff.mp hk
+  obtain ⟨ha,hb⟩ := max_le_iff.mp hab
+  obtain ⟨hc,hd⟩ := max_le_iff.mp hcd
+  have hT1 : (1:ℝ) ≤ T I := by linarith
+  exact ⟨hd,hT,hu,hv,hv',hS,hS',by positivity,hξ,by positivity,h₃ _ hc,
+    decay_mono (h₁ I ha hT1 hell hell') (by linarith [le_max_left C₁ C₂]),
+    decay_mono (h₂ I hb hT1 hell hell') (by linarith [le_max_right C₁ C₂])⟩
+
+/-- **The discarded windows of §21 cost a power of the weight.** -/
+theorem uniform (st : DiffTrace.StirlingRatio) (hs : DiffTrace.GaussianShift) (j l : ℕ)
+    {ξ A : ℝ} (hξ : 0 < ξ) (hA : 0 < A) :
+    ∃ D K₀ : ℝ, 0 < D ∧ ∀ I : Instance, K₀ ≤ Sieve.K I → 2 < T I → 2 < Sieve.K I →
+      2 ≤ MellinBounds.ell I → ((⌈(A+4)/ξ+2⌉₊:ℝ)+1) ≤ MellinBounds.ell I →
+      ∀ u v : ℕ, 0 < u → 0 < v → (v:ℝ) ≤ Sieve.K I →
+      ∀ S : ℝ, Sieve.K I * (I.D.q:ℝ) ≤ S → S ≤ Sieve.K I^2 →
+      ∀ w : ℕ → ℝ × ℝ → ℂ, Guard I v S ξ w → (∀ k, Measurable (w k)) →
+      (Summable (fun z : ℕ × ℕ × ℕ => dropped I j l u v w z.1 (z.2.1,z.2.2)) ∧
+       (∑' k : ℕ, ∑' z : ℕ × ℕ, dropped I j l u v w k (z.1,z.2))
+         ≤ D * Sieve.K I^(-A)) ∧
+      (Summable (fun k => ∫ p, dropped I j l u v w k p) ∧
+       (∑' k, ∫ p, dropped I j l u v w k p) ≤ D * Sieve.K I^(-A)) := by
+  obtain ⟨C,K₀,hC,h⟩ := setup st hs j l hξ hA
+  have hb := Petersson.B_pos
+  refine ⟨36*Petersson.B*C^2,K₀,by positivity,?_⟩
+  intro I hk hTI hK hell hell' u v hu hv hv' S hS hS' w hw hw'
+  have d := h I hk (le_of_lt hTI) hell hell' u v hu hv hv' S hS hS'
+  have hkk := zero_lt_one.trans (Sieve.weight_gt I)
+  have hpow : (0:ℝ) < Sieve.K I^(-A) := Real.rpow_pos_of_pos hkk _
+  have h₃ := budget_le d
+  rw [show 4-(A+4) = -A by ring] at h₃
+  have h₁ := lattice d hw
+  have h₂ := quadrant hs hK hell hTI d hw hw'
+  have hmon : (0:ℝ) < Petersson.B*C^2*Sieve.K I^(-A) := by positivity
+  refine ⟨⟨h₁.1,h₁.2.trans (h₃.trans ?_)⟩,⟨h₂.1,h₂.2.trans ?_⟩⟩
+  · nlinarith [hmon]
+  · have he : budget I C (A+4) * (9*S^2) = 9*(budget I C (A+4) * S^2) := by ring
+    rw [he]
+    nlinarith [hmon,mul_le_mul_of_nonneg_left h₃ (by norm_num : (0:ℝ) ≤ 9)]
+
 end QuadraticTwists.Arithmetic.RankDyadicTail

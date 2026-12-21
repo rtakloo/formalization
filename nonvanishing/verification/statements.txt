@@ -24654,6 +24654,73 @@ QuadraticTwists.Arithmetic.RankDiagonalZeta.iterated_div : ∀ (F : ℂ → ℂ)
                 (Summable fun k => ∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p) ∧
                   ∑' (k : ℕ), ∫ (p : ℝ × ℝ), QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k p ≤
                     QuadraticTwists.Arithmetic.DyadicTail.budget I C R * (9 * S ^ 2)
+@QuadraticTwists.Arithmetic.RankDyadicTail.decay_mono : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j : ℕ}
+  {C C' M : ℝ},
+  QuadraticTwists.Arithmetic.RankUniform.Decay I j C M → C ≤ C' → QuadraticTwists.Arithmetic.RankUniform.Decay I j C' M
+@QuadraticTwists.Arithmetic.RankDyadicTail.budget_le : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j l u v : ℕ}
+  {S ξ R C : ℝ},
+  QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ R C →
+    QuadraticTwists.Arithmetic.DyadicTail.budget I C R * S ^ 2 ≤
+      4 * QuadraticTwists.Arithmetic.Petersson.B * C ^ 2 * QuadraticTwists.Arithmetic.Sieve.K I ^ (4 - R)
+QuadraticTwists.Arithmetic.RankDyadicTail.setup : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) {ξ A : ℝ},
+      0 < ξ →
+        0 < A →
+          ∃ C K₀,
+            0 < C ∧
+              ∀ (I : QuadraticTwists.Arithmetic.Instance),
+                K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+                  2 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                    2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                      ↑⌈(A + 4) / ξ + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                        ∀ (u v : ℕ),
+                          0 < u →
+                            0 < v →
+                              ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+                                ∀ (S : ℝ),
+                                  QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q ≤ S →
+                                    S ≤ QuadraticTwists.Arithmetic.Sieve.K I ^ 2 →
+                                      QuadraticTwists.Arithmetic.RankDyadicTail.Data I j l u v S ξ (A + 4) C
+QuadraticTwists.Arithmetic.RankDyadicTail.uniform : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) {ξ A : ℝ},
+      0 < ξ →
+        0 < A →
+          ∃ D K₀,
+            0 < D ∧
+              ∀ (I : QuadraticTwists.Arithmetic.Instance),
+                K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+                  2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T I →
+                    2 < QuadraticTwists.Arithmetic.Sieve.K I →
+                      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                        ↑⌈(A + 4) / ξ + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell I →
+                          ∀ (u v : ℕ),
+                            0 < u →
+                              0 < v →
+                                ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K I →
+                                  ∀ (S : ℝ),
+                                    QuadraticTwists.Arithmetic.Sieve.K I * ↑I.D.q ≤ S →
+                                      S ≤ QuadraticTwists.Arithmetic.Sieve.K I ^ 2 →
+                                        ∀ (w : ℕ → ℝ × ℝ → ℂ),
+                                          QuadraticTwists.Arithmetic.DyadicTail.Guard I v S ξ w →
+                                            (∀ (k : ℕ), Measurable (w k)) →
+                                              ((Summable fun z =>
+                                                    QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w z.1
+                                                      (↑z.2.1, ↑z.2.2)) ∧
+                                                  ∑' (k : ℕ) (z : ℕ × ℕ),
+                                                      QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k
+                                                        (↑z.1, ↑z.2) ≤
+                                                    D * QuadraticTwists.Arithmetic.Sieve.K I ^ (-A)) ∧
+                                                (Summable fun k =>
+                                                    ∫ (p : ℝ × ℝ),
+                                                      QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k
+                                                        p) ∧
+                                                  ∑' (k : ℕ),
+                                                      ∫ (p : ℝ × ℝ),
+                                                        QuadraticTwists.Arithmetic.RankDyadicTail.dropped I j l u v w k
+                                                          p ≤
+                                                    D * QuadraticTwists.Arithmetic.Sieve.K I ^ (-A)
 @QuadraticTwists.Arithmetic.RankEnvelope.envelope : ∀ {I : QuadraticTwists.Arithmetic.Instance} {j : ℕ} {x y S C M : ℝ},
   1 ≤ y →
     0 < x →

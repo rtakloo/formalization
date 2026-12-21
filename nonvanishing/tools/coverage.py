@@ -1245,3 +1245,7 @@ check(rdt + "lattice", [rdt + "discarded", "Arithmetic.DyadicTail.array",
   "Arithmetic.RankMild.mildProduct_nat_le"])
 check(rdt + "quadrant", [rdt + "section_bound",
   "Arithmetic.RankMild.mildProduct_integral", "Arithmetic.RankKernel.integrable"])
+check(rdt + "setup", ["Arithmetic.RankUniform.decay_uniform",
+  "Arithmetic.DyadicTail.exponential"])
+check(rdt + "uniform", [rdt + "setup", rdt + "lattice", rdt + "quadrant",
+  rdt + "budget_le"])

@@ -1,5 +1,4 @@
 theorem	uses_public_proofs	all_public_proof_dependencies	project_definitions
-QuadraticTwists.Frequency.of_retained	Arithmetic.Sieve.weight_gt	Arithmetic.Sieve.weight_gt	Arithmetic.DyadicTail.Removed Arithmetic.Instance Arithmetic.Instance.F Arithmetic.Petersson.B Arithmetic.Population Arithmetic.Population.halfWeight Arithmetic.Sieve.K Frequency.Scales Frequency.Scales.mk
 QuadraticTwists.Frequency.swap			Arithmetic.Petersson.B Frequency.Scales Frequency.Scales.mk
 QuadraticTwists.Frequency.angle_bounds	Arithmetic.Petersson.B_pos	Arithmetic.Petersson.B_pos	Arithmetic.Petersson.B Frequency.Scales Frequency.angular
 QuadraticTwists.Frequency.spacing	Frequency.cost_pos	Arithmetic.Petersson.B_pos Frequency.cost_pos	Arithmetic.Petersson.B Frequency.Scales Frequency.cost
@@ -1280,3 +1279,5 @@ QuadraticTwists.Frequency.Plane.scale_diff			Frequency.Plane.Test Frequency.Plan
 QuadraticTwists.Frequency.Plane.compact	Frequency.Transition.compact Frequency.Transition.in_square	Frequency.Transition.compact Frequency.Transition.in_square	Frequency.Jets Frequency.Jets.f Frequency.Plane.Test Frequency.Transition.square Frequency.band
 QuadraticTwists.Frequency.Plane.basic	Frequency.Transition.compact Frequency.Transition.in_square Saddle.wave_norm	Frequency.Transition.compact Frequency.Transition.in_square Saddle.wave_norm	Frequency.Jets Frequency.Jets.f Frequency.Plane.Test Frequency.Plane.cost Frequency.Plane.factor Frequency.Plane.scale Frequency.Transition.square Frequency.band Frequency.oscillate Saddle.wave
 QuadraticTwists.Frequency.Plane.identity			Frequency.Plane.factor Frequency.center Frequency.terms
+QuadraticTwists.Frequency.Plane.integrable			Frequency.Plane.Test Frequency.center Frequency.phase Saddle.wave
+QuadraticTwists.Frequency.Plane.grad_int	Frequency.Plane.compact Frequency.Plane.integrable Frequency.Plane.scale_compact Frequency.Plane.scale_cont	Frequency.Plane.compact Frequency.Plane.integrable Frequency.Plane.scale_compact Frequency.Plane.scale_cont Frequency.Transition.compact Frequency.Transition.in_square	Frequency.Jets Frequency.Jets.f Frequency.Plane.Test Frequency.Plane.factor Frequency.Plane.grad Frequency.Plane.scale Frequency.Transition.square Frequency.band Frequency.center Frequency.phase Frequency.terms Saddle.wave

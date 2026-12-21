@@ -3061,6 +3061,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankDyadicTail.discarded
 #print axioms QuadraticTwists.Arithmetic.RankDyadicTail.lattice
 #print axioms QuadraticTwists.Arithmetic.RankDyadicTail.quadrant
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.decay_mono
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.budget_le
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.setup
+#print axioms QuadraticTwists.Arithmetic.RankDyadicTail.uniform
 #print axioms QuadraticTwists.Arithmetic.RankEnvelope.envelope
 #print axioms QuadraticTwists.Arithmetic.RankEnvelope.entry
 #print axioms QuadraticTwists.Arithmetic.RankEulerZero.iter_diff

@@ -3061,6 +3061,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankDyadicTail.discarded
 #check @QuadraticTwists.Arithmetic.RankDyadicTail.lattice
 #check @QuadraticTwists.Arithmetic.RankDyadicTail.quadrant
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.decay_mono
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.budget_le
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.setup
+#check @QuadraticTwists.Arithmetic.RankDyadicTail.uniform
 #check @QuadraticTwists.Arithmetic.RankEnvelope.envelope
 #check @QuadraticTwists.Arithmetic.RankEnvelope.entry
 #check @QuadraticTwists.Arithmetic.RankEulerZero.iter_diff

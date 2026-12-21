@@ -432,6 +432,18 @@ term being the residue at the origin.  That move is now in place.
   factor nine.
 
 
+  `setup` then produces that data uniformly from `decay_uniform` and the
+  elementary `exponential`, and `uniform` combines the lattice and the
+  quadrant: for every exponent `A > 0` and every window width `ξ > 0`
+  there are `C` and `K₀` with
+
+      ∑ₖ ∑_{m,n} dropped ≤ C K^(-A)   and   ∑ₖ ∫ dropped ≤ C K^(-A)
+
+  for every instance of weight at least `K₀` whose Mellin depth carries
+  the exponent, every pair of divisors and every guarded weight.  This is
+  the §21 form of `DyadicTail.uniform`.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the
