@@ -24697,6 +24697,10 @@ QuadraticTwists.Arithmetic.RankReduction.split_uniform : QuadraticTwists.Arithme
       u ∈ QuadraticTwists.Aggregate.indices R →
         v ∈ QuadraticTwists.Aggregate.indices (R / ↑u) →
           ↑J.D.q ^ 2 * (↑u * ↑v) ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η)
+@QuadraticTwists.Arithmetic.RankReduction.diagonal_bound : ∀ {η : ℝ} {j l : ℕ},
+  0 < η →
+    QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+      Even (j + l) → QuadraticTwists.Arithmetic.RankReduction.DiagonalBound j l η
 @QuadraticTwists.Arithmetic.RankReduction.rank_deduction : ∀ {η ε : ℝ} {j l : ℕ},
   0 < ε →
     QuadraticTwists.Arithmetic.RankReduction.RankConstruction j l η (ε / 2) →
@@ -24715,10 +24719,49 @@ QuadraticTwists.Arithmetic.RankReduction.split_uniform : QuadraticTwists.Arithme
     0 < ε →
       QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
         QuadraticTwists.Arithmetic.Cost.DivisorBound →
-          QuadraticTwists.Arithmetic.RankReduction.DiagonalBound j l η →
+          Even (j + l) →
             QuadraticTwists.Arithmetic.RankReduction.ExpansionAt j l η →
               QuadraticTwists.Arithmetic.RankReduction.Separated j l η (ε / 2) →
                 QuadraticTwists.Arithmetic.RankReduction.RankConclusion j l η ε
+@QuadraticTwists.Arithmetic.RankReduction.equation_rank_of_inputs : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      QuadraticTwists.Arithmetic.RankReduction.SplitInputs →
+        QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs →
+          QuadraticTwists.Arithmetic.Cost.DivisorBound →
+            Even (j + l) →
+              QuadraticTwists.Arithmetic.RankReduction.Separated j l η (ε / 2) →
+                QuadraticTwists.Arithmetic.RankReduction.RankConclusion j l η ε
+QuadraticTwists.Arithmetic.RankDiagonalBound.wcoeff_sum : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∀ (k : ℕ),
+    ∃ C K₀,
+      0 ≤ C ∧
+        ∀ (J : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            ∀ (v : ℝ),
+              |v| ≤ 1 →
+                ∑ b ∈ Finset.range (k + 1), |QuadraticTwists.Arithmetic.RankDiagonalInner.wcoeff J k b v| * ↑J.D.q ^ b ≤
+                  C * ↑J.D.q ^ k
+@QuadraticTwists.Arithmetic.RankDiagonalBound.tail_power : ∀ {x η : ℝ},
+  1 ≤ x → ∀ {N m : ℕ}, ↑m + 1 ≤ η * ↑N → x ^ m * (x ^ (-η)) ^ N ≤ 1 / x
+@QuadraticTwists.Arithmetic.RankDiagonalBound.diagonal_estimate : ∀ {η : ℝ},
+  0 < η →
+    QuadraticTwists.DiffTrace.StirlingRatio →
+      QuadraticTwists.DiffTrace.PolyShift →
+        QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth →
+          QuadraticTwists.DiffTrace.GaussianShift →
+            QuadraticTwists.Arithmetic.EulerZero.EulerMaclaurin →
+              ∀ (j l : ℕ),
+                Even (j + l) →
+                  ∃ C K₀,
+                    0 < C ∧
+                      ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                        K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                          ∀ (r : ℕ),
+                            0 < r →
+                              ↑J.D.q ^ 2 * ↑r ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η) →
+                                |QuadraticTwists.Arithmetic.RankHyperbola.diagonal J j l r| ≤
+                                  C / QuadraticTwists.Arithmetic.Sieve.K J
 @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured : ∀ {s t : ℝ} {f : ℂ → ℂ} {w : ℂ} {C : ℝ} {d : ℕ},
   0 ≤ C →
     (∀ (z : ℂ), z.re ∈ Set.Icc s t → z ≠ w → ‖f z‖ ≤ C * (1 + ‖z‖ ^ d)) →

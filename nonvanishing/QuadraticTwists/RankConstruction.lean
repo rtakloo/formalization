@@ -1,5 +1,6 @@
 import QuadraticTwists.RankSplitDual
 import QuadraticTwists.RankWeightData
+import QuadraticTwists.RankDiagonalBound
 import QuadraticTwists.Reduction
 
 /-! # What remains of §21.1 after the differentiated trace calculation
@@ -33,6 +34,7 @@ structure SplitInputs : Prop where
   poly : DiffTrace.PolyShift
   zeta : RankZetaGrowth.ZetaGrowth
   euler : Arithmetic.EulerZero.EulerMaclaurin
+  stirling : DiffTrace.StirlingRatio
 
 /-- The second range of §21.1, with the sign condition of both orders. -/
 def RankRange (J : Instance) (j l : ℕ) (η R : ℝ) : Prop :=
@@ -105,7 +107,12 @@ of the dual sum, less the product action of the manuscript, saves one
 power of the weight.  An internal obligation of §21.1. -/
 def DiagonalBound (j l : ℕ) (η : ℝ) : Prop :=
   ∃ C K₀ : ℝ, 0 < C ∧ ∀ J : Instance, K₀ ≤ K J → ∀ r : ℕ, 0 < r →
-    (r:ℝ) ≤ K J ^ (1-η) → |diagonal J j l r| ≤ C / K J
+    (J.D.q:ℝ)^2*(r:ℝ) ≤ K J ^ (1-η) → |diagonal J j l r| ≤ C / K J
+
+/-- **§21.1 discharges it.** -/
+theorem diagonal_bound (hη : 0 < η) (H : SplitInputs) (hjl : Even (j+l)) :
+    DiagonalBound j l η :=
+  RankDiagonalBound.diagonal_estimate hη H.stirling H.poly H.zeta H.shift H.euler j l hjl
 
 /-- The aggregate estimates of §8 for the differentiated error. -/
 def RankConstruction (j l : ℕ) (η δ : ℝ) : Prop :=
@@ -155,10 +162,9 @@ theorem construct_of_expansion (hη : 0 < η) (hd : 0 < δ) (H : SplitInputs)
     rfl
   · intro r hri
     have hq := conductor_ge J.D
-    have hr' : (r:ℝ) ≤ K J ^ (1-η) :=
-      (le_index hri (zero_le_one.trans hr.2.2.1)).trans
-        ((le_mul_of_one_le_left (zero_le_one.trans hr.2.2.1) (one_le_pow₀ hq)).trans
-          hr.2.2.2.1)
+    have hr' : (J.D.q:ℝ)^2*(r:ℝ) ≤ K J ^ (1-η) :=
+      (mul_le_mul_of_nonneg_left (le_index hri (zero_le_one.trans hr.2.2.1))
+        (by positivity)).trans hr.2.2.2.1
     exact (ha J h₁ r (mem_Icc.mp hri).1 hr').trans
       (div_le_div_of_nonneg_right ((show A ≤ L by unfold L; linarith).trans
         (le_mul_of_one_le_right (zero_le_one.trans hL) ht)) (by linarith))
@@ -175,9 +181,20 @@ theorem construct_of_expansion (hη : 0 < η) (hd : 0 < δ) (H : SplitInputs)
 /-- **§21.1 for one pair of orders, up to its two internal
 obligations.** -/
 theorem equation_rank (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
-    (h : Cost.DivisorBound) (hdiag : DiagonalBound j l η)
+    (h : Cost.DivisorBound) (hjl : Even (j+l))
     (hs : ExpansionAt j l η) (hp : Separated j l η (ε/2)) :
     RankConclusion j l η ε :=
-  rank_deduction he (construct_of_expansion hη (by positivity) H h hdiag hs hp)
+  rank_deduction he (construct_of_expansion hη (by positivity) H h
+    (diagonal_bound hη H hjl) hs hp)
+
+/-- **§21.1 for one pair of orders, up to the lattice counting of
+§8.**  The differentiated expansion, the differentiated diagonal and
+the residual estimate are all discharged; `Separated` is the only
+obligation left. -/
+theorem equation_rank_of_inputs (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
+    (Hi : StationaryPhase.Rank.Inputs) (h : Cost.DivisorBound) (hjl : Even (j+l))
+    (hp : Separated j l η (ε/2)) :
+    RankConclusion j l η ε :=
+  equation_rank hη he H h hjl (expansion_at hη Hi j l) hp
 
 end QuadraticTwists.Arithmetic.RankReduction

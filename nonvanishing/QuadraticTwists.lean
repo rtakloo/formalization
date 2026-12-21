@@ -386,6 +386,7 @@ import QuadraticTwists.RankCandidateSum
 import QuadraticTwists.RankCandidateTrace
 import QuadraticTwists.RankComplement
 import QuadraticTwists.RankConstruction
+import QuadraticTwists.RankDiagonalBound
 import QuadraticTwists.RankDiagonalGrowth
 import QuadraticTwists.RankDiagonalInner
 import QuadraticTwists.RankDiagonalKernel

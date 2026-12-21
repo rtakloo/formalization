@@ -1319,3 +1319,4 @@ QuadraticTwists.Active.SmoothFamily.continuous			Active.SmoothFamily
 QuadraticTwists.Active.SmoothFamily.support			Active.SmoothFamily
 QuadraticTwists.Active.SmoothFamily.smooth			Active.SmoothFamily
 QuadraticTwists.Active.SmoothFamily.compact	Active.SmoothFamily.support	Active.SmoothFamily.support	Active.SmoothFamily
+QuadraticTwists.Active.SmoothFamily.gaussian	Active.SmoothFamily.compact Active.SmoothFamily.smooth	Active.SmoothFamily.compact Active.SmoothFamily.smooth Active.SmoothFamily.support	Active.Fourier Active.SmoothFamily Active.fourier Active.hat Active.radial Saddle.wave

@@ -1,0 +1,50 @@
+RankDiagonalBound.wcoeff_sum : QuadraticTwists.DiffTrace.StirlingRatio →
+  ∀ (k : ℕ),
+    ∃ C K₀,
+      0 ≤ C ∧
+        ∀ (J : Instance),
+          K₀ ≤ Sieve.K J →
+            ∀ (v : ℝ),
+              |v| ≤ 1 → ∑ b ∈ Finset.range (k + 1), |RankDiagonalInner.wcoeff J k b v| * ↑J.D.q ^ b ≤ C * ↑J.D.q ^ k
+@RankDiagonalBound.tail_power : ∀ {x η : ℝ}, 1 ≤ x → ∀ {N m : ℕ}, ↑m + 1 ≤ η * ↑N → x ^ m * (x ^ (-η)) ^ N ≤ 1 / x
+@RankDiagonalBound.diagonal_estimate : ∀ {η : ℝ},
+  0 < η →
+    QuadraticTwists.DiffTrace.StirlingRatio →
+      QuadraticTwists.DiffTrace.PolyShift →
+        RankZetaGrowth.ZetaGrowth →
+          QuadraticTwists.DiffTrace.GaussianShift →
+            EulerZero.EulerMaclaurin →
+              ∀ (j l : ℕ),
+                Even (j + l) →
+                  ∃ C K₀,
+                    0 < C ∧
+                      ∀ (J : Instance),
+                        K₀ ≤ Sieve.K J →
+                          ∀ (r : ℕ),
+                            0 < r →
+                              ↑J.D.q ^ 2 * ↑r ≤ Sieve.K J ^ (1 - η) → |RankHyperbola.diagonal J j l r| ≤ C / Sieve.K J
+RankReduction.DiagonalBound : ℕ → ℕ → ℝ → Prop
+@RankReduction.diagonal_bound : ∀ {η : ℝ} {j l : ℕ},
+  0 < η → RankReduction.SplitInputs → Even (j + l) → RankReduction.DiagonalBound j l η
+@RankReduction.equation_rank : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      RankReduction.SplitInputs →
+        Cost.DivisorBound →
+          Even (j + l) →
+            RankReduction.ExpansionAt j l η →
+              RankReduction.Separated j l η (ε / 2) → RankReduction.RankConclusion j l η ε
+@RankReduction.equation_rank_of_inputs : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      RankReduction.SplitInputs →
+        StationaryPhase.Rank.Inputs →
+          Cost.DivisorBound →
+            Even (j + l) → RankReduction.Separated j l η (ε / 2) → RankReduction.RankConclusion j l η ε
+'QuadraticTwists.Arithmetic.RankDiagonalBound.diagonal_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.RankReduction.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.RankReduction.equation_rank_of_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

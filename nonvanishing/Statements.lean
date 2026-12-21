@@ -3033,9 +3033,14 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankComplement.absolute
 #check @QuadraticTwists.Arithmetic.RankReduction.split_uniform
 #check @QuadraticTwists.Arithmetic.RankReduction.rank_saddle_range
+#check @QuadraticTwists.Arithmetic.RankReduction.diagonal_bound
 #check @QuadraticTwists.Arithmetic.RankReduction.rank_deduction
 #check @QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion
 #check @QuadraticTwists.Arithmetic.RankReduction.equation_rank
+#check @QuadraticTwists.Arithmetic.RankReduction.equation_rank_of_inputs
+#check @QuadraticTwists.Arithmetic.RankDiagonalBound.wcoeff_sum
+#check @QuadraticTwists.Arithmetic.RankDiagonalBound.tail_power
+#check @QuadraticTwists.Arithmetic.RankDiagonalBound.diagonal_estimate
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale
 #check @QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth

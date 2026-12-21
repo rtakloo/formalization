@@ -1355,3 +1355,11 @@ check(rrd + "rank_deduction", ["Aggregate.weighted_bound"])
 check(rrd + "construct_of_expansion", [rrd + "split_uniform",
   rrd + "remainder_estimate_of_expansion", "Arithmetic.Reduction.enlarge"])
 check(rrd + "equation_rank", [rrd + "rank_deduction", rrd + "construct_of_expansion"])
+
+rdb = "Arithmetic.RankDiagonalBound."
+check(rdb + "wcoeff_sum", ["Arithmetic.RankUniform.jet_arch", spr + "tilt_large"])
+check(rdb + "diagonal_estimate", ["Arithmetic.RankDiagonalPairs.diagonal_pairs",
+  rdb + "wcoeff_sum", rdb + "tail_power"])
+check(rrd + "diagonal_bound", [rdb + "diagonal_estimate"])
+check(rrd + "equation_rank_of_inputs", [rrd + "equation_rank",
+  rrd + "expansion_at", rrd + "diagonal_bound"])

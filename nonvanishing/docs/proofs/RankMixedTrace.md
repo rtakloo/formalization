@@ -722,6 +722,22 @@ term being the residue at the origin.  That move is now in place.
   concludes `weighted R (pairError J j l) ≤ C·K^(-1/3+ε)·q^(2/3)·√R`.
 
 
+* [RankDiagonalBound](../../QuadraticTwists/RankDiagonalBound.lean) discharges
+  the differentiated diagonal.  `wcoeff_sum` bounds the weight coefficients of
+  the residue polynomial on the unit interval: `RankUniform.jet_arch` makes
+  the jets of the archimedean factor geometric with an absolute constant, the
+  coefficients of `exp(-v)` are at most one, and the logarithm of a divisor of
+  the index is at most the tilt, so the whole coefficient sum is at most a
+  constant times `q^l`.  `diagonal_estimate` then takes the power of
+  `RankDiagonalPairs.diagonal_pairs` large enough against the second range:
+  the main terms cancel -- the zero frequency of the dual sum is exactly the
+  integral the diagonal leaves, since the sign `(-1)^(j+l)` is one on the
+  common parity -- and the remaining error is at most `C/K`.  With
+  `RankReduction.diagonal_bound` the obligation `DiagonalBound` is proved, and
+  `equation_rank_of_inputs` leaves `Separated`, the lattice counting of §8,
+  as the only obligation of §21.1 that is still open.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

@@ -3033,9 +3033,14 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankComplement.absolute
 #print axioms QuadraticTwists.Arithmetic.RankReduction.split_uniform
 #print axioms QuadraticTwists.Arithmetic.RankReduction.rank_saddle_range
+#print axioms QuadraticTwists.Arithmetic.RankReduction.diagonal_bound
 #print axioms QuadraticTwists.Arithmetic.RankReduction.rank_deduction
 #print axioms QuadraticTwists.Arithmetic.RankReduction.construct_of_expansion
 #print axioms QuadraticTwists.Arithmetic.RankReduction.equation_rank
+#print axioms QuadraticTwists.Arithmetic.RankReduction.equation_rank_of_inputs
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalBound.wcoeff_sum
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalBound.tail_power
+#print axioms QuadraticTwists.Arithmetic.RankDiagonalBound.diagonal_estimate
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_of_punctured
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.growth_scale
 #print axioms QuadraticTwists.Arithmetic.RankDiagonalGrowth.factor_growth
