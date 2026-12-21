@@ -1,0 +1,50 @@
+QuadraticTwists.Frequency.Rank.window_jets : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) (A : ℝ),
+      ∃ D K₀,
+        ∀ (J : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                  ∀ (u : ℕ),
+                    0 < u →
+                      ∀ (b : ℤ × ℤ),
+                        |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                            A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                          |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                              A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                            Nonempty
+                              (QuadraticTwists.Frequency.Jets (QuadraticTwists.Frequency.Rank.window J j l u b) D)
+QuadraticTwists.Arithmetic.Angular.Rank.transform_angular : ∀ (J : QuadraticTwists.Arithmetic.Instance),
+  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+    ∀ (j l : ℕ) {u v : ℕ},
+      0 < u →
+        0 < v →
+          ∀ (c q : ℕ) (W : ℝ × ℝ → ℂ),
+            ContDiff ℝ (↑⊤) W →
+              HasCompactSupport W →
+                tsupport W ⊆ {p | 0 < p.1 ∧ 0 < p.2} →
+                  ∀ (a b : ℤ) {M N : ℝ},
+                    0 < M →
+                      0 < N →
+                        QuadraticTwists.DoublePoisson.transform (c * q)
+                            (fun p => W p * QuadraticTwists.Arithmetic.RankKernel.F J j l u v c p) (a, b) =
+                          ↑(√(M * N) / Real.pi) *
+                            ∫ (z : ℝ),
+                              ∫ (w : ℝ) in Set.Ioi 0,
+                                QuadraticTwists.Arithmetic.Angular.Rank.amp J j l u W M N w z *
+                                  ∫ (t : ℝ) in -Real.pi..Real.pi,
+                                    QuadraticTwists.Saddle.wave
+                                      (QuadraticTwists.Arithmetic.Angular.phase
+                                        (QuadraticTwists.Arithmetic.Petersson.order J) v c q a b M N w z t)
+QuadraticTwists.CandidateSum.Rank.regroup : ∀ (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ)
+  {D E : QuadraticTwists.Poisson.Primitive} {Q : ℕ} (i : QuadraticTwists.Poisson.Period Q D)
+  (e : QuadraticTwists.Poisson.Period Q E) (u v : ℕ) (ξ : ℝ),
+  QuadraticTwists.Frequency.Rank.interior J j l i e u v ξ =
+    QuadraticTwists.SaddleSum.sum i e v (QuadraticTwists.SaddleSum.candidates (Q ^ 2 * v))
+      (QuadraticTwists.CandidateSum.Rank.integral J j l Q u v ξ)
+'QuadraticTwists.Frequency.Rank.window_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Angular.Rank.transform_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.CandidateSum.Rank.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]

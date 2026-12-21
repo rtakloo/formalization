@@ -2982,6 +2982,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Frequency.Rank.Amp.product_zero
 #print axioms QuadraticTwists.Frequency.Rank.Amp.product_diff
 #print axioms QuadraticTwists.Frequency.Rank.amplitudes
+#print axioms QuadraticTwists.Arithmetic.Angular.Rank.pointwise
+#print axioms QuadraticTwists.Arithmetic.Angular.Rank.transform_angular
 #print axioms QuadraticTwists.DoublePoisson.Rank.support_kernel
 #print axioms QuadraticTwists.DoublePoisson.Rank.regular
 #print axioms QuadraticTwists.DoublePoisson.Rank.integral_sum
@@ -3001,6 +3003,9 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DoublePoisson.Rank.kept_sum
 #print axioms QuadraticTwists.DoublePoisson.Rank.orig_remainder
 #print axioms QuadraticTwists.DoublePoisson.Rank.packet_remainder
+#print axioms QuadraticTwists.CandidateSum.Rank.row
+#print axioms QuadraticTwists.CandidateSum.Rank.column
+#print axioms QuadraticTwists.CandidateSum.Rank.regroup
 #print axioms QuadraticTwists.Arithmetic.RankComplement.vertical_weight
 #print axioms QuadraticTwists.Arithmetic.RankComplement.real_part
 #print axioms QuadraticTwists.Arithmetic.RankComplement.shift
@@ -3396,6 +3401,15 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
 #print axioms QuadraticTwists.DiffTrace.WeightSmooth.weight_two
+#print axioms QuadraticTwists.Frequency.Rank.Amp.axis_zero
+#print axioms QuadraticTwists.Frequency.Rank.Amp.axis_diff
+#print axioms QuadraticTwists.Frequency.Rank.Amp.axis_cont
+#print axioms QuadraticTwists.Frequency.Rank.Amp.axis_supp
+#print axioms QuadraticTwists.Frequency.Rank.Amp.axis_bound
+#print axioms QuadraticTwists.Frequency.Rank.Amp.separated_zero
+#print axioms QuadraticTwists.Frequency.Rank.Amp.separated_dx
+#print axioms QuadraticTwists.Frequency.Rank.Amp.separated_dy
+#print axioms QuadraticTwists.Frequency.Rank.window_jets
 #print axioms QuadraticTwists.Arithmetic.RankZeroFrequency.zero_integral
 #print axioms QuadraticTwists.Arithmetic.RankZeroFrequency.contribution
 #print axioms QuadraticTwists.Arithmetic.RankZeroFrequency.zero_frequency

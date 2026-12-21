@@ -2982,6 +2982,8 @@ import QuadraticTwists
 #check @QuadraticTwists.Frequency.Rank.Amp.product_zero
 #check @QuadraticTwists.Frequency.Rank.Amp.product_diff
 #check @QuadraticTwists.Frequency.Rank.amplitudes
+#check @QuadraticTwists.Arithmetic.Angular.Rank.pointwise
+#check @QuadraticTwists.Arithmetic.Angular.Rank.transform_angular
 #check @QuadraticTwists.DoublePoisson.Rank.support_kernel
 #check @QuadraticTwists.DoublePoisson.Rank.regular
 #check @QuadraticTwists.DoublePoisson.Rank.integral_sum
@@ -3001,6 +3003,9 @@ import QuadraticTwists
 #check @QuadraticTwists.DoublePoisson.Rank.kept_sum
 #check @QuadraticTwists.DoublePoisson.Rank.orig_remainder
 #check @QuadraticTwists.DoublePoisson.Rank.packet_remainder
+#check @QuadraticTwists.CandidateSum.Rank.row
+#check @QuadraticTwists.CandidateSum.Rank.column
+#check @QuadraticTwists.CandidateSum.Rank.regroup
 #check @QuadraticTwists.Arithmetic.RankComplement.vertical_weight
 #check @QuadraticTwists.Arithmetic.RankComplement.real_part
 #check @QuadraticTwists.Arithmetic.RankComplement.shift
@@ -3396,6 +3401,15 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weighted_smoothAt
 #check @QuadraticTwists.DiffTrace.WeightSmooth.weight_two
+#check @QuadraticTwists.Frequency.Rank.Amp.axis_zero
+#check @QuadraticTwists.Frequency.Rank.Amp.axis_diff
+#check @QuadraticTwists.Frequency.Rank.Amp.axis_cont
+#check @QuadraticTwists.Frequency.Rank.Amp.axis_supp
+#check @QuadraticTwists.Frequency.Rank.Amp.axis_bound
+#check @QuadraticTwists.Frequency.Rank.Amp.separated_zero
+#check @QuadraticTwists.Frequency.Rank.Amp.separated_dx
+#check @QuadraticTwists.Frequency.Rank.Amp.separated_dy
+#check @QuadraticTwists.Frequency.Rank.window_jets
 #check @QuadraticTwists.Arithmetic.RankZeroFrequency.zero_integral
 #check @QuadraticTwists.Arithmetic.RankZeroFrequency.contribution
 #check @QuadraticTwists.Arithmetic.RankZeroFrequency.zero_frequency

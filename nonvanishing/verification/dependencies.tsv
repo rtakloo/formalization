@@ -1297,3 +1297,7 @@ QuadraticTwists.Frequency.decay	Frequency.direction Frequency.jet_phase	Frequenc
 QuadraticTwists.Frequency.weight_nonneg			Frequency.weight
 QuadraticTwists.Frequency.weight_sum	Frequency.weight_nonneg	Frequency.weight_nonneg	Frequency.weight
 QuadraticTwists.Frequency.envelope_sum	Frequency.weight_nonneg Frequency.weight_sum	Frequency.weight_nonneg Frequency.weight_sum	Frequency.envelope Frequency.weight
+QuadraticTwists.Frequency.pair_bound			Frequency.weight
+QuadraticTwists.Frequency.tail_major	Frequency.pair_bound	Frequency.pair_bound	Frequency.envelope Frequency.weight
+QuadraticTwists.Frequency.points			Frequency.R Frequency.radius
+QuadraticTwists.Frequency.radius_ge			Frequency.R Frequency.radius

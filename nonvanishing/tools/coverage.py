@@ -1291,3 +1291,10 @@ check(fra + "exterior_tail", [fra + "exterior_packet", fra + "finite_to_interior
   fra + "box_log"])
 check(fra + "truncate", [fra + "exterior_tail", fra + "window_to_finite",
   "DoublePoisson.Rank.truncate"])
+check(fra + "window_jets", [fra + "Amp.axis_bound", fra + "Amp.axis_supp",
+  fra + "Amp.separated_zero", "DiffTrace.RankWeight.V_jets"])
+check("Arithmetic.Angular.Rank.transform_angular",
+  ["Arithmetic.Angular.Rank.pointwise", "Arithmetic.RankKernel.smooth_cut",
+   "Arithmetic.Angular.radial"])
+check("CandidateSum.Rank.regroup",
+  ["CandidateSum.Rank.row", "CandidateSum.Rank.column"])

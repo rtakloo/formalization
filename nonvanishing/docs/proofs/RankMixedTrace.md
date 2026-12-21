@@ -601,6 +601,19 @@ term being the residue at the origin.  That move is now in place.
   divisor indices.
 
 
+* [RankWindowJets](../../QuadraticTwists/RankWindowJets.lean),
+  [RankAngular](../../QuadraticTwists/RankAngular.lean) and
+  [RankCandidateSum](../../QuadraticTwists/RankCandidateSum.lean) prepare
+  the saddle analysis.  The differentiated amplitude separates along the
+  two logarithmic axes, so `window_jets` produces one array of constants
+  bounding all its mixed derivatives, on boxes of bounded logarithmic
+  size.  `transform_angular` repeats the passage to the angular variables
+  for the differentiated kernel, which enters only through its Bessel
+  factor and its two weights, and `regroup` collects the retained
+  frequencies of the differentiated window by candidate triple, a purely
+  combinatorial step.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

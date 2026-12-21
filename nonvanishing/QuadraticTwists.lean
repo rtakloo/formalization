@@ -376,8 +376,10 @@ import QuadraticTwists.RadialDirect
 import QuadraticTwists.RamifiedFactors
 import QuadraticTwists.Rank
 import QuadraticTwists.RankAmplitude
+import QuadraticTwists.RankAngular
 import QuadraticTwists.RankApplyPoisson
 import QuadraticTwists.RankBoxWindow
+import QuadraticTwists.RankCandidateSum
 import QuadraticTwists.RankComplement
 import QuadraticTwists.RankDiagonalGrowth
 import QuadraticTwists.RankDiagonalInner
@@ -432,6 +434,7 @@ import QuadraticTwists.RankUniform
 import QuadraticTwists.RankWeightData
 import QuadraticTwists.RankWeightJet
 import QuadraticTwists.RankWeightSmooth
+import QuadraticTwists.RankWindowJets
 import QuadraticTwists.RankZeroFrequency
 import QuadraticTwists.RankZetaGrowth
 import QuadraticTwists.RatioMajorant
