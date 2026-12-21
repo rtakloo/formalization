@@ -3149,6 +3149,12 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Frequency.Rank.frequency_tail
 #print axioms QuadraticTwists.Frequency.Rank.restrict_sum
 #print axioms QuadraticTwists.Frequency.Rank.summed
+#print axioms QuadraticTwists.Frequency.Rank.dichotomy
+#print axioms QuadraticTwists.Frequency.Rank.finite_to_interior
+#print axioms QuadraticTwists.Frequency.Rank.exterior_packet
+#print axioms QuadraticTwists.Frequency.Rank.exterior_tail
+#print axioms QuadraticTwists.Frequency.Rank.window_to_finite
+#print axioms QuadraticTwists.Frequency.Rank.truncate
 #print axioms QuadraticTwists.DiffTrace.JetBound.jet_le
 #print axioms QuadraticTwists.DiffTrace.JetBound.jet_le_ball
 #print axioms QuadraticTwists.DiffTrace.JetBound.jet_geometric
@@ -3363,6 +3369,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 #print axioms QuadraticTwists.Arithmetic.RankTransform.unweighted
+#print axioms QuadraticTwists.Frequency.Rank.radial_amplitudes
+#print axioms QuadraticTwists.Frequency.Rank.l1
+#print axioms QuadraticTwists.Frequency.Rank.radial_decay
+#print axioms QuadraticTwists.Frequency.Rank.decay
 #print axioms QuadraticTwists.Arithmetic.RankUniform.arch_norm
 #print axioms QuadraticTwists.Arithmetic.RankUniform.jet_arch
 #print axioms QuadraticTwists.Arithmetic.RankUniform.B_uniform

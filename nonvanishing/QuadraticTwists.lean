@@ -401,6 +401,7 @@ import QuadraticTwists.RankFirstBound
 import QuadraticTwists.RankFirstShift
 import QuadraticTwists.RankFirstTrace
 import QuadraticTwists.RankFrequencyWindow
+import QuadraticTwists.RankInteriorWindow
 import QuadraticTwists.RankJetBound
 import QuadraticTwists.RankKernel
 import QuadraticTwists.RankLiftBound
@@ -426,6 +427,7 @@ import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
 import QuadraticTwists.RankTraceDivisors
 import QuadraticTwists.RankTransform
+import QuadraticTwists.RankTransitionBound
 import QuadraticTwists.RankUniform
 import QuadraticTwists.RankWeightData
 import QuadraticTwists.RankWeightJet

@@ -581,6 +581,26 @@ term being the residue at the origin.  That move is now in place.
   runs over divisors of a level below the weight.
 
 
+* [RankTransitionBound](../../QuadraticTwists/RankTransitionBound.lean)
+  and [RankInteriorWindow](../../QuadraticTwists/RankInteriorWindow.lean)
+  carry the differentiated window through the transition region and down
+  to the stationary candidates.  The radial integration by parts and the
+  angular decay of §6 are generic in the amplitude, so only the radial
+  test data has to be presented (`radial_amplitudes`), after which
+  `radial_decay`, `l1` and `decay` follow the §6 argument verbatim and
+  bound every oscillatory integral of the differentiated window up to the
+  degenerate phase.  `exterior_packet` turns that into a bound for one
+  packet, `finite_to_interior` and `exterior_tail` sum it over the
+  polynomially many frequencies the window keeps, and `truncate` chains
+  the three estimates -- discarded boxes, nonstationary frequencies,
+  exterior modes -- into
+
+      ‖full − interior‖ ≤ C·K^(−R)
+
+  for every fixed R, uniformly in the instance, the period and the two
+  divisor indices.
+
+
 ## What remains
 
 The route of the manuscript, with the ingredients already in the

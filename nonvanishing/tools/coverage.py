@@ -1281,3 +1281,13 @@ check(fra + "box_log", [fra + "log_abs_le", "DoublePoisson.Window.lower_index",
 check(fra + "represented", [fra + "box_log"])
 check(fra + "summed", [fra + "represented", fra + "frequency_tail",
   fra + "amplitudes", fra + "log_form", fra + "restrict_sum"])
+check(fra + "radial_amplitudes", ["DiffTrace.RankWeight.V_jets",
+  fra + "Amp.profile_coeff", fra + "window_continuous"])
+check(fra + "decay", [fra + "radial_decay", fra + "l1", "Frequency.angle_decay",
+  "Frequency.Transition.combine"])
+check(fra + "exterior_packet", [fra + "decay", fra + "log_form",
+  "Frequency.Transition.criterion"])
+check(fra + "exterior_tail", [fra + "exterior_packet", fra + "finite_to_interior",
+  fra + "box_log"])
+check(fra + "truncate", [fra + "exterior_tail", fra + "window_to_finite",
+  "DoublePoisson.Rank.truncate"])

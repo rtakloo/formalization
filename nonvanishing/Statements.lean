@@ -3149,6 +3149,12 @@ import QuadraticTwists
 #check @QuadraticTwists.Frequency.Rank.frequency_tail
 #check @QuadraticTwists.Frequency.Rank.restrict_sum
 #check @QuadraticTwists.Frequency.Rank.summed
+#check @QuadraticTwists.Frequency.Rank.dichotomy
+#check @QuadraticTwists.Frequency.Rank.finite_to_interior
+#check @QuadraticTwists.Frequency.Rank.exterior_packet
+#check @QuadraticTwists.Frequency.Rank.exterior_tail
+#check @QuadraticTwists.Frequency.Rank.window_to_finite
+#check @QuadraticTwists.Frequency.Rank.truncate
 #check @QuadraticTwists.DiffTrace.JetBound.jet_le
 #check @QuadraticTwists.DiffTrace.JetBound.jet_le_ball
 #check @QuadraticTwists.DiffTrace.JetBound.jet_geometric
@@ -3363,6 +3369,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 #check @QuadraticTwists.Arithmetic.RankTransform.unweighted
+#check @QuadraticTwists.Frequency.Rank.radial_amplitudes
+#check @QuadraticTwists.Frequency.Rank.l1
+#check @QuadraticTwists.Frequency.Rank.radial_decay
+#check @QuadraticTwists.Frequency.Rank.decay
 #check @QuadraticTwists.Arithmetic.RankUniform.arch_norm
 #check @QuadraticTwists.Arithmetic.RankUniform.jet_arch
 #check @QuadraticTwists.Arithmetic.RankUniform.B_uniform

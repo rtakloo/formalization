@@ -25633,6 +25633,160 @@ QuadraticTwists.Arithmetic.RankFirst.raw_eq : ∀ (J : ℕ → QuadraticTwists.A
                                           QuadraticTwists.DoublePoisson.Window.exterior J
                                             (fun u v => QuadraticTwists.Frequency.Rank.finite J j l i e u v ξ) r‖ ≤
                                       C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-A)
+@QuadraticTwists.Frequency.Rank.dichotomy : ∀ {D E : QuadraticTwists.Poisson.Primitive} {Q : ℕ}
+  {J : QuadraticTwists.Arithmetic.Instance} {u v c j l : ℕ} {b z : ℤ × ℤ} (i : QuadraticTwists.Poisson.Period Q D)
+  (e : QuadraticTwists.Poisson.Period Q E),
+  z ∈ QuadraticTwists.Frequency.kept J Q v c b →
+    QuadraticTwists.DoublePoisson.Rank.packet QuadraticTwists.DoublePoisson.Dyadic.partition J i e j l u v (c + 1) b z ≠
+        0 →
+      (c + 1, z) ∈ QuadraticTwists.SaddleSum.candidates (Q ^ 2 * v) ∨
+        ↑(Q ^ 2 * v) ≤ z.1 * z.2 ∧ z.1 * z.2 < 256 * ↑Q ^ 2 * ↑v
+@QuadraticTwists.Frequency.Rank.finite_to_interior : ∀ {D E : QuadraticTwists.Poisson.Primitive} {Q : ℕ}
+  (J : QuadraticTwists.Arithmetic.Instance) (j l : ℕ) (i : QuadraticTwists.Poisson.Period Q D)
+  (e : QuadraticTwists.Poisson.Period Q E) (u v : ℕ) (ξ : ℝ) {F : ℝ},
+  0 ≤ F →
+    QuadraticTwists.DoublePoisson.Window.Data (QuadraticTwists.Arithmetic.Sieve.K J) (↑Q) (↑v) ξ →
+      (∀ c ∈ QuadraticTwists.DoublePoisson.Window.moduli (QuadraticTwists.Arithmetic.Sieve.K J) (↑Q) (↑v) ξ,
+          ∀ b ∈ QuadraticTwists.DoublePoisson.Window.boxes J Q v ξ c,
+            ∀ z ∈ QuadraticTwists.Frequency.kept J Q v c b,
+              ↑(Q ^ 2 * v) ≤ z.1 * z.2 →
+                ‖QuadraticTwists.DoublePoisson.Rank.packet QuadraticTwists.DoublePoisson.Dyadic.partition J i e j l u v
+                      (c + 1) b z‖ ≤
+                  F) →
+        ‖QuadraticTwists.Frequency.Rank.finite J j l i e u v ξ -
+              QuadraticTwists.Frequency.Rank.interior J j l i e u v ξ‖ ≤
+          (QuadraticTwists.DoublePoisson.Window.κ + 1) * QuadraticTwists.Frequency.boxConstant ^ 2 * 515 ^ 2 *
+              QuadraticTwists.Arithmetic.Sieve.K J ^ 6 *
+            F
+QuadraticTwists.Frequency.Rank.exterior_packet : QuadraticTwists.Frequency.RadialIBP →
+  QuadraticTwists.DiffTrace.StirlingRatio →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      ∀ (j l : ℕ) (A : ℝ) {s : ℝ},
+        0 < s →
+          ∃ C K₀,
+            0 < C ∧
+              ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                        Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                        ∀ {Q : ℕ} {D E : QuadraticTwists.Poisson.Primitive} (i : QuadraticTwists.Poisson.Period Q D)
+                          (e : QuadraticTwists.Poisson.Period Q E) (u v : ℕ),
+                          0 < u →
+                            0 < v →
+                              ∀ (c : ℕ) (b z : ℤ × ℤ),
+                                |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                                    A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                  |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                                      A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                    0 <
+                                        QuadraticTwists.Frequency.angular (↑v)
+                                          (QuadraticTwists.DoublePoisson.Dyadic.scale b.1)
+                                          (QuadraticTwists.DoublePoisson.Dyadic.scale b.2) ↑(c + 1) →
+                                      QuadraticTwists.Frequency.angular (↑v)
+                                            (QuadraticTwists.DoublePoisson.Dyadic.scale b.1)
+                                            (QuadraticTwists.DoublePoisson.Dyadic.scale b.2) ↑(c + 1) ≤
+                                          4 * Real.pi * QuadraticTwists.Arithmetic.Sieve.K J ^ (3 / 2) →
+                                        √(QuadraticTwists.DoublePoisson.Dyadic.scale b.1 *
+                                                QuadraticTwists.DoublePoisson.Dyadic.scale b.2) ≤
+                                            QuadraticTwists.Arithmetic.Sieve.K J ^ 3 →
+                                          ↑(Q ^ 2 * v) ≤ z.1 * z.2 →
+                                            ‖QuadraticTwists.DoublePoisson.Rank.packet
+                                                  QuadraticTwists.DoublePoisson.Dyadic.partition J i e j l u v (c + 1) b
+                                                  z‖ ≤
+                                              C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-s)
+@QuadraticTwists.Frequency.Rank.exterior_tail : ∀ {η ξ : ℝ},
+  QuadraticTwists.Frequency.RadialIBP →
+    QuadraticTwists.DiffTrace.StirlingRatio →
+      QuadraticTwists.DiffTrace.GaussianShift →
+        ∀ (j l : ℕ) {A : ℝ},
+          0 < A →
+            0 < ξ →
+              ξ ≤ 1 / 20 →
+                2 * ξ < η →
+                  ∃ C K₀,
+                    0 < C ∧
+                      ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                        K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                          1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                                Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                              2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                ∀ {Q : ℕ} {D E : QuadraticTwists.Poisson.Primitive}
+                                  (i : QuadraticTwists.Poisson.Period Q D) (e : QuadraticTwists.Poisson.Period Q E)
+                                  (u v : ℕ),
+                                  0 < u →
+                                    ↑u ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                                      0 < v →
+                                        ↑Q ^ 2 * ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η) →
+                                          ‖QuadraticTwists.Frequency.Rank.finite J j l i e u v ξ -
+                                                QuadraticTwists.Frequency.Rank.interior J j l i e u v ξ‖ ≤
+                                            C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-A)
+@QuadraticTwists.Frequency.Rank.window_to_finite : ∀ {η ξ : ℝ},
+  QuadraticTwists.Frequency.Nonstationary →
+    QuadraticTwists.DiffTrace.StirlingRatio →
+      QuadraticTwists.DiffTrace.GaussianShift →
+        ∀ (j l : ℕ) {R : ℝ},
+          0 < ξ →
+            ξ ≤ 1 / 20 →
+              2 * ξ < η →
+                0 < R →
+                  ∃ C K₀,
+                    0 < C ∧
+                      ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                        K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                          1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                            QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                                Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                              2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                ∀ {Q : ℕ} {D E : QuadraticTwists.Poisson.Primitive}
+                                  (i : QuadraticTwists.Poisson.Period Q D) (e : QuadraticTwists.Poisson.Period Q E)
+                                  (u v : ℕ),
+                                  0 < u →
+                                    ↑u ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                                      0 < v →
+                                        ↑Q ^ 2 * ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η) →
+                                          ‖QuadraticTwists.DoublePoisson.Rank.finiteSum J i e j l u v ξ -
+                                                QuadraticTwists.Frequency.Rank.finite J j l i e u v ξ‖ ≤
+                                            C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-R)
+@QuadraticTwists.Frequency.Rank.truncate : ∀ {η ξ : ℝ},
+  QuadraticTwists.Frequency.RadialIBP →
+    QuadraticTwists.Frequency.Nonstationary →
+      QuadraticTwists.DiffTrace.StirlingRatio →
+        QuadraticTwists.DiffTrace.GaussianShift →
+          QuadraticTwists.DoublePoisson.Formula →
+            ∀ (j l : ℕ) {R : ℝ},
+              0 < ξ →
+                ξ ≤ 1 / 20 →
+                  2 * ξ < η →
+                    0 < R →
+                      ∃ C K₀,
+                        0 < C ∧
+                          ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                              2 < QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                2 < QuadraticTwists.Arithmetic.Sieve.K J →
+                                  2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                    ↑⌈(R + 4) / (ξ / 2) + 2⌉₊ + 1 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                                      QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                                          Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                                        ∀ (Q : ℕ) (D E : QuadraticTwists.Poisson.Primitive)
+                                          (i : QuadraticTwists.Poisson.Period Q D)
+                                          (e : QuadraticTwists.Poisson.Period Q E),
+                                          D.q = J.D.q →
+                                            E.q = J.D.q →
+                                              (∀ (n : ℕ), D.χ ↑n = J.D.value n) →
+                                                (∀ (n : ℕ), E.χ ↑n = J.D.value n) →
+                                                  ∀ (u v : ℕ),
+                                                    0 < u →
+                                                      ↑u ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                                                        0 < v →
+                                                          ↑Q ^ 2 * ↑v ≤ QuadraticTwists.Arithmetic.Sieve.K J ^ (1 - η) →
+                                                            ‖QuadraticTwists.DoublePoisson.Rank.full J i e j l u v -
+                                                                  QuadraticTwists.Frequency.Rank.interior J j l i e u v
+                                                                    ξ‖ ≤
+                                                              C * QuadraticTwists.Arithmetic.Sieve.K J ^ (-R)
 @QuadraticTwists.DiffTrace.JetBound.jet_le : ∀ {f : ℂ → ℂ} {M r : ℝ},
   0 < r →
     DifferentiableOn ℂ f (Metric.closedBall 0 r) →
@@ -27161,6 +27315,100 @@ QuadraticTwists.Arithmetic.RankTraceDivisors.zero_term : ∀ (J : QuadraticTwist
                           (QuadraticTwists.Arithmetic.RankKernel.F J j l u v (k + 1)) p -
                       QuadraticTwists.Arithmetic.Transform.coeff J v J.D.q *
                         ↑(QuadraticTwists.Arithmetic.RankKernel.I₀ J j l ↑u ↑v))
+QuadraticTwists.Frequency.Rank.radial_amplitudes : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) (A : ℝ),
+      ∃ D₀ K₀,
+        ∀ (J : QuadraticTwists.Arithmetic.Instance),
+          K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+            1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+              QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                  Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                  ∀ (u : ℕ),
+                    0 < u →
+                      ∀ (b : ℤ × ℤ),
+                        |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                            A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                          |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                              A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                            QuadraticTwists.Frequency.RadialTest (QuadraticTwists.Frequency.Rank.window J j l u b) D₀
+QuadraticTwists.Frequency.Rank.l1 : QuadraticTwists.DiffTrace.StirlingRatio →
+  QuadraticTwists.DiffTrace.GaussianShift →
+    ∀ (j l : ℕ) (A : ℝ),
+      ∃ M K₀,
+        0 < M ∧
+          ∀ (J : QuadraticTwists.Arithmetic.Instance),
+            K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+              1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                    Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                  2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                    ∀ (u : ℕ),
+                      0 < u →
+                        ∀ (b : ℤ × ℤ),
+                          |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                              A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                            |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                                A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                              ∫ (p : ℝ × ℝ), ‖QuadraticTwists.Frequency.Rank.window J j l u b p‖ ≤ M
+QuadraticTwists.Frequency.Rank.radial_decay : QuadraticTwists.Frequency.RadialIBP →
+  QuadraticTwists.DiffTrace.StirlingRatio →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      ∀ (j l : ℕ) (A : ℝ) {s : ℝ},
+        0 < s →
+          ∃ D K₀,
+            0 < D ∧
+              ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                        Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                        ∀ (u : ℕ),
+                          0 < u →
+                            ∀ (b : ℤ × ℤ),
+                              |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                                  A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                                    A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                  ∀ (C X Y t ν : ℝ),
+                                    0 < C →
+                                      C ≤ 4 * Real.pi * QuadraticTwists.Arithmetic.Sieve.K J ^ (3 / 2) →
+                                        C ^ 2 ≤ 4 * X * Y →
+                                          QuadraticTwists.Arithmetic.Sieve.K J / 16 ≤ |C * Real.cos t| →
+                                            ‖QuadraticTwists.Frequency.oscillate
+                                                  (QuadraticTwists.Frequency.Rank.window J j l u b)
+                                                  (QuadraticTwists.Frequency.phase C X Y t ν)‖ ≤
+                                              D * QuadraticTwists.Arithmetic.Sieve.K J ^ (-s)
+QuadraticTwists.Frequency.Rank.decay : QuadraticTwists.Frequency.RadialIBP →
+  QuadraticTwists.DiffTrace.StirlingRatio →
+    QuadraticTwists.DiffTrace.GaussianShift →
+      ∀ (j l : ℕ) (A : ℝ) {s : ℝ},
+        0 < s →
+          ∃ D K₀,
+            0 < D ∧
+              ∀ (J : QuadraticTwists.Arithmetic.Instance),
+                K₀ ≤ QuadraticTwists.Arithmetic.Sieve.K J →
+                  1 ≤ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J =
+                        Real.log (QuadraticTwists.Arithmetic.Sieve.K J * ↑J.D.q) →
+                      2 ≤ QuadraticTwists.Arithmetic.MellinBounds.ell J →
+                        ∀ (u : ℕ),
+                          0 < u →
+                            ∀ (b : ℤ × ℤ),
+                              |Real.log (↑u * QuadraticTwists.DoublePoisson.Dyadic.scale b.1)| ≤
+                                  A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                |Real.log (QuadraticTwists.DoublePoisson.Dyadic.scale b.2)| ≤
+                                    A * QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.T J →
+                                  ∀ (C X Y : ℝ),
+                                    0 < C →
+                                      C ≤ 4 * Real.pi * QuadraticTwists.Arithmetic.Sieve.K J ^ (3 / 2) →
+                                        C ^ 2 ≤ 4 * X * Y →
+                                          ‖QuadraticTwists.Frequency.integral
+                                                (QuadraticTwists.Frequency.Rank.window J j l u b) C X Y
+                                                ↑(QuadraticTwists.Arithmetic.Petersson.order J)‖ ≤
+                                            D * QuadraticTwists.Arithmetic.Sieve.K J ^ (-s)
 QuadraticTwists.Arithmetic.RankUniform.arch_norm : QuadraticTwists.DiffTrace.StirlingRatio →
   ∃ C K₀,
     0 ≤ C ∧

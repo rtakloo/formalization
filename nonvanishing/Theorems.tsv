@@ -3148,6 +3148,12 @@ QuadraticTwists/RankFrequencyWindow.lean	88	QuadraticTwists.Frequency.Rank.repre
 QuadraticTwists/RankFrequencyWindow.lean	117	QuadraticTwists.Frequency.Rank.frequency_tail
 QuadraticTwists/RankFrequencyWindow.lean	169	QuadraticTwists.Frequency.Rank.restrict_sum
 QuadraticTwists/RankFrequencyWindow.lean	200	QuadraticTwists.Frequency.Rank.summed
+QuadraticTwists/RankInteriorWindow.lean	23	QuadraticTwists.Frequency.Rank.dichotomy
+QuadraticTwists/RankInteriorWindow.lean	46	QuadraticTwists.Frequency.Rank.finite_to_interior
+QuadraticTwists/RankInteriorWindow.lean	75	QuadraticTwists.Frequency.Rank.exterior_packet
+QuadraticTwists/RankInteriorWindow.lean	111	QuadraticTwists.Frequency.Rank.exterior_tail
+QuadraticTwists/RankInteriorWindow.lean	155	QuadraticTwists.Frequency.Rank.window_to_finite
+QuadraticTwists/RankInteriorWindow.lean	185	QuadraticTwists.Frequency.Rank.truncate
 QuadraticTwists/RankJetBound.lean	20	QuadraticTwists.DiffTrace.JetBound.jet_le
 QuadraticTwists/RankJetBound.lean	66	QuadraticTwists.DiffTrace.JetBound.jet_le_ball
 QuadraticTwists/RankJetBound.lean	81	QuadraticTwists.DiffTrace.JetBound.jet_geometric
@@ -3362,6 +3368,10 @@ QuadraticTwists/RankTraceDivisors.lean	34	QuadraticTwists.Arithmetic.RankTraceDi
 QuadraticTwists/RankTraceDivisors.lean	55	QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 QuadraticTwists/RankTraceDivisors.lean	71	QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors
 QuadraticTwists/RankTransform.lean	32	QuadraticTwists.Arithmetic.RankTransform.unweighted
+QuadraticTwists/RankTransitionBound.lean	21	QuadraticTwists.Frequency.Rank.radial_amplitudes
+QuadraticTwists/RankTransitionBound.lean	51	QuadraticTwists.Frequency.Rank.l1
+QuadraticTwists/RankTransitionBound.lean	79	QuadraticTwists.Frequency.Rank.radial_decay
+QuadraticTwists/RankTransitionBound.lean	111	QuadraticTwists.Frequency.Rank.decay
 QuadraticTwists/RankUniform.lean	25	QuadraticTwists.Arithmetic.RankUniform.arch_norm
 QuadraticTwists/RankUniform.lean	69	QuadraticTwists.Arithmetic.RankUniform.jet_arch
 QuadraticTwists/RankUniform.lean	89	QuadraticTwists.Arithmetic.RankUniform.B_uniform
