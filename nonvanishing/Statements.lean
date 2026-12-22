@@ -5425,3 +5425,4 @@ import QuadraticTwists
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exponential_from_formulas
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simple_from_formulas
 #check @QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1_from_formulas
+#check @QuadraticTwists.Arithmetic.Joint.Intervals.windows_from_formulas

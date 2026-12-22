@@ -16,7 +16,7 @@ source line, full type hash, graph hash and predicate names. The complete
 types in [statements.txt](../verification/statements.txt) determine the exact
 quantifiers. See [Status.md](Status.md) for limitations.
 
-The wider set of 652 checks includes internal results. The 77 names
+The wider set of 656 checks includes internal results. The 77 names
 in [Premises.md](Premises.md) refer to that set. Data and general
 mathematical assumptions remain to be supplied. The classification
 concerns a relative proof, with a narrower profile class in 21.2.
@@ -26,14 +26,14 @@ classical verification claim.
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
 | [Theorem 1.1](#item-1-1) | 2 | Relative | [Joint.theorem_1_1](proofs/PairReduction.md) gives simultaneous nonvanishing and the strict size bound with lower limit at least $10^{-16}$ in both normalized measures. The detector estimates are derived at the required length. |
-| [Theorem 1.2](#item-1-2) | 2 | Relative | [Intervals.theorem_1_2](proofs/CountingWindows.md) proves the counting bound for all open rectangles and arbitrary fixed finite prime sets. Both twists are fixed. The central-value sign consequence of Kohnen–Zagier and the standard method of moments are explicit inputs.
+| [Theorem 1.2](#item-1-2) | 2 | Relative | [Intervals.theorem_1_2](proofs/CountingWindows.md) proves the counting bound for all open rectangles and arbitrary fixed finite prime sets. Both twists are fixed. [windows_from_formulas](../QuadraticTwists/ZWindowLaws.lean) supplies the transfer estimates and gives both local laws via window_laws. The raw harmonic total tends to one, so division gives the normalized lower bound. The central-value sign consequence of Kohnen–Zagier and the standard method of moments are explicit inputs. |
 | [Corollary 1.3](#item-1-3) | 3 | Relative | [PlusSpace](proofs/PlusSpace.md) proves the two eigenline bounds from Theorem 1.1, Kohnen–Zagier and Su. |
 | [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
 | [Corollary 1.5](#item-1-5) | 3 | Relative | [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved. |
 | [Theorem 2.1](#item-2-1) | 7 | Relative | [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed. |
 | [Lemma 2.2](#item-2-2) | 8 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
 | [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
-| [Lemma 4.1](#item-4-1) | 10 | Relative | ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. |
+| [Lemma 4.1](#item-4-1) | 10 | Relative | ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. The separate amplitude_bound supplies the amplitude estimate for positive even half-weight. |
 | [Lemma 6.1](#item-6-1) | 16 | Relative | The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis. |
 | [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
 | [Lemma 10.1](#item-10-1) | 28 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
@@ -43,9 +43,9 @@ classical verification claim.
 | [Lemma 14.1](#item-14-1) | 35 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
 | [Lemma 16.1](#item-16-1) | 40 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
 | [Lemma 16.2](#item-16-2) | 42 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
-| [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
+| [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit. |
 | [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
-| [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
+| [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) gives the eventual dimension proportion for 0 < α < 1/2. In the same file bounded_loss gives the bounded codimension on (X, 2X], span_count gives the sub-square-root counts, and linear_count uses the joint log windows for the linear count. The dimension proof here uses harmonic mass on rays and restricted trace energy. It implies the printed range α < 1/3 but does not check the independent mixed-trace argument in the text. |
 | [Theorem 20.1](#item-20-1) | 49 | Relative | Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs. |
 | [Corollary 20.2](#item-20-2) | 53 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
 | [Theorem 20.3](#item-20-3) | 53 | Relative | VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters. |
@@ -81,7 +81,7 @@ $(\log K)^{-1/2-\varepsilon_0}$ for any fixed $\varepsilon_0>0$.
 
 ## Item 1.2
 
-Theorem 1.2, page 2, TeX lines 157–169. **Relative.** [Intervals.theorem_1_2](proofs/CountingWindows.md) proves the counting bound for all open rectangles and arbitrary fixed finite prime sets. Both twists are fixed. The central-value sign consequence of Kohnen–Zagier and the standard method of moments are explicit inputs.
+Theorem 1.2, page 2, TeX lines 157–169. **Relative.** [Intervals.theorem_1_2](proofs/CountingWindows.md) proves the counting bound for all open rectangles and arbitrary fixed finite prime sets. Both twists are fixed. [windows_from_formulas](../QuadraticTwists/ZWindowLaws.lean) supplies the transfer estimates and gives both local laws via window_laws. The raw harmonic total tends to one, so division gives the normalized lower bound. The central-value sign consequence of Kohnen–Zagier and the standard method of moments are explicit inputs.
 
 ```tex
 \begin{theorem}\label{thm:joint}
@@ -251,7 +251,7 @@ $F(y,x)=\pi/2-F(x,y)$.
 
 ## Item 4.1
 
-Lemma 4.1, page 10, TeX lines 699–719. **Relative.** ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data.
+Lemma 4.1, page 10, TeX lines 699–719. **Relative.** ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. The separate amplitude_bound supplies the amplitude estimate for positive even half-weight.
 
 ```tex
 \begin{lemma}\label{lem:bkernel}
@@ -522,7 +522,7 @@ among the first $t(K)$ tends to one for each fixed $s$.
 
 ## Item 19.2
 
-Theorem 19.2, page 48, TeX lines 3514–3524. **Relative.** [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law.
+Theorem 19.2, page 48, TeX lines 3514–3524. **Relative.** [PrimeSpan](proofs/PrimeSpan.md) gives the eventual dimension proportion for 0 < α < 1/2. In the same file bounded_loss gives the bounded codimension on (X, 2X], span_count gives the sub-square-root counts, and linear_count uses the joint log windows for the linear count. The dimension proof here uses harmonic mass on rays and restricted trace energy. It implies the printed range α < 1/3 but does not check the independent mixed-trace argument in the text.
 
 ```tex
 \begin{theorem}\label{thm:Bsimul}

@@ -49111,3 +49111,41 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simple_from_formulas : ∀
                                   QuadraticTwists.SaddleSum.main J L (QuadraticTwists.Arithmetic.Sieve.K J) i e u v‖ ≤
                               C * (↑Q / √(↑J.D.q * ↑L.D.q)) * QuadraticTwists.Arithmetic.Sieve.K J ^ (-(3 / 2) + ε) *
                                 (↑Q ^ 2 * ↑v)
+QuadraticTwists.Arithmetic.Joint.Intervals.windows_from_formulas : ∀ (U : ℕ → QuadraticTwists.Arithmetic.Pair),
+  QuadraticTwists.Arithmetic.Sieve.PrimeEstimates →
+    QuadraticTwists.Arithmetic.SquareTrace.External →
+      QuadraticTwists.Active.Fourier →
+        QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport →
+          Filter.Tendsto (fun k => QuadraticTwists.Arithmetic.Sieve.K (QuadraticTwists.Arithmetic.Joint.first (U k)))
+              Filter.atTop Filter.atTop →
+            (∀ (k : ℕ), (U k).D₁ = (U 0).D₁) →
+              (∀ (k : ℕ), (U k).D₂ = (U 0).D₂) →
+                ∀ (D : QuadraticTwists.Arithmetic.Transfer.Ramanujan),
+                  QuadraticTwists.Gaussian.MethodOfMoments →
+                    QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                        (QuadraticTwists.Arithmetic.Joint.left U) →
+                      QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative
+                          (QuadraticTwists.Arithmetic.Joint.right U) →
+                        ∀ (I J : Set ℝ),
+                          I.OrdConnected →
+                            J.OrdConnected →
+                              IsOpen I →
+                                IsOpen J →
+                                  (∀ (k : ℕ) (i : Fin (U k).F.d),
+                                      0 < QuadraticTwists.Arithmetic.TraceError.weight (U k).F i) →
+                                    ∀ {L : (k : ℕ) → Fin (U k).F.d → ℝ} {A : ℤ → ℝ},
+                                      QuadraticTwists.Arithmetic.Transfer.EichlerSelberg (fun k => (U k).F) A →
+                                        QuadraticTwists.Arithmetic.Transfer.SymmetricSquare (fun k => (U k).F) L →
+                                          ∀ (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p),
+                                            let x := fun k => QuadraticTwists.Arithmetic.Transfer.coords P hp D (U k).F;
+                                            let s := fun k =>
+                                              QuadraticTwists.Arithmetic.Joint.Intervals.centralWindow (U k) I J;
+                                            QuadraticTwists.Arithmetic.Transfer.LocalResult
+                                                QuadraticTwists.Arithmetic.Transfer.satoTate P (fun x => 1) x
+                                                (fun k => QuadraticTwists.Arithmetic.TraceError.weight (U k).F) s
+                                                (QuadraticTwists.Arithmetic.Joint.Intervals.rate I J) ∧
+                                              QuadraticTwists.Arithmetic.Transfer.LocalResult
+                                                QuadraticTwists.Arithmetic.Transfer.satoTate P
+                                                (QuadraticTwists.Arithmetic.Transfer.cubeDensity P) x
+                                                (fun k x => 1 / ↑(U k).F.d) s
+                                                (QuadraticTwists.Arithmetic.Joint.Intervals.rate I J)

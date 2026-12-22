@@ -29,8 +29,8 @@ coefficient vectors of common parity and an arbitrary finite local Hecke
 test. The paper's sharp endpoint case is discussed separately in the
 analytic supplement.
 
-The 652 distinct declarations checked by \lean{tools/coverage.py}
-include the 53 entries of \lean{docs/Final.tsv} for the 28 numbered
+The 656 distinct declarations checked by \lean{tools/coverage.py}
+include the 59 entries of \lean{docs/Final.tsv} for the 28 numbered
 classical results and their applications. The broader list includes
 intermediate steps and alternative proofs. The predicate audit reports
 \textbf{77} names on this broader list. Of these, 31 name external inputs,
@@ -213,7 +213,7 @@ continuity of the Dirichlet series there. No uniform rate in $N$ is
 assumed in this premise.
 
 \pname{Arithmetic.Joint.PrimeSpan.DyadicPrimes}
-For every $b<1$, eventually in $x$, the primes in $[x,2x)$ number at
+For every $b<1$, eventually in $x$, the primes in $(x,2x]$ number at
 least $x^{b}$.
 \emph{Well known}, and far weaker than the prime number theorem:
 Chebyshev-strength, since $\pi(2x)-\pi(x)\gg x/\log x$.  Mathlib has

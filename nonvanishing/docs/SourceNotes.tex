@@ -1,0 +1,299 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183951}\definecolor{sea}{HTML}{126273}
+\usepackage[unicode,colorlinks,allcolors=sea,pdftitle={Cubic moments, trace normalizations and zero estimates}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{\color{ink}Quadratic twists in a single weight}}
+\fancyhead[R]{\small\color{ink}Supplementary notes\quad\thepage}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ad}{\mathrm{Ad}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Cubic moments, trace normalizations\\[2pt] and zero estimates}\\[5pt]
+{\small Supplement to \emph{Quadratic twists of modular and Hilbert modular forms in a single weight}}
+\end{center}
+Section numbers refer to the article unless accompanied by a citation.
+References to preprints use the versions listed at the end.
+
+\section{The cubic input to Theorems 20.4 and 20.5}
+Let $q$ be the absolute value of a fundamental discriminant, $\chi$ the corresponding
+primitive character, and $K$ a sufficiently large even integer with $K\ge q$.
+In unitary normalization the estimate needed is
+\[
+ \sum_{f\in\mathcal B_K}L(1/2,f\otimes\chi)^3
+       \ll_\eps (Kq)^{1+\eps}.
+\]
+Here $\mathcal B_K$ consists of normalized level-one Hecke eigenforms.
+Petrow and Young \cite[Theorem~1.5, (1.8)]{PY1} give this estimate with the sum
+extended to levels dividing $q$ when $q$ is cube-free. Take $T=K$ and
+$\delta=1$ in the hypothesis $T\gg q^\delta$. The interval $[T,T+1)$
+selects exactly weight $K$. The central character is
+trivial since $\chi^2$ is principal. The nonquadratic restriction in their
+Theorem~1.1 concerns the continuous spectrum and is absent from Theorem~1.5.
+For each twist here the exterior square is trivial. The nonnegativity
+theorem of Lapid and Rallis \cite[pp.~891--892]{LR} therefore permits discarding
+the other levels, including when the central values are taken with Euler
+factors omitted. The trivial character is allowed at $q=1$.
+
+The only remaining case is $8\mid q$. The reduction in
+\cite[remark after Conjecture~8.2, p.~21]{PY1} applies to \emph{all} the cubic
+estimates once the relevant bounds on the four-variable series $Z$ are known.
+We give the specialization of \cite[\S4]{PY2}, including the shifts of the Mellin
+variables in \cite[pp.~36--38]{PY1}. The trace reduction and the estimates for the
+archimedean kernels used below are from those papers and
+Young \cite[\S\S5, 7--8]{Young}.
+
+\subsection*{The shifted estimate}
+Write $Z=Z_0+Z_1$ for the principal and nonprincipal parts of
+\cite[(4.1)]{PY2}. Fix $1/2<\sigma<1$, put
+$s_j=\sigma+i(v_j+\epsilon_j t)$ with $\epsilon_j=\pm1$, and
+$H'=1+H+\max_j|v_j|$. Then
+\begin{equation}\label{shift}
+ \int_{-H}^H |Z_b(s_1,s_2,s_3,s_4)|\,dt
+ \ll_{\sigma,\eps} q^{1/2+b+\eps}(H')^{1+\eps}
+ \qquad(b=0,1).
+\end{equation}
+Indeed at an odd prime dividing $q$ the exponent is one.
+By \cite[Theorem~6.9]{PY1} and \cite[Lemma~4.1, (4.2)]{PY2}
+the local finite factor is $\ll_{\sigma,\eps}p^{3/2+\eps}$.
+At $2$ the modulus is at most eight, so its finite factor is bounded.
+Multiplying and absorbing a constant per prime by the divisor bound gives
+$|Z_{\rm fin}|\ll_{\sigma,\eps}q^{3/2+\eps}$. The prefactor $1/\varphi(q)$
+reduces this to $O_{\sigma,\eps}(q^{1/2+\eps})$ after decreasing the
+auxiliary exponent. The reciprocal incomplete zeta factor is bounded by
+absolute convergence at $2\sigma>1$.
+
+For $D\ge1$, take $d=q$ in \cite[Theorem~1.4, (1.8)]{PY2}. Multiplication
+by $\chi$ permutes the characters and $q^*\mid q$ there. Hence
+\[
+ \int_{-D}^{D}\sum_{\psi\bmod q}|L(1/2+it,\psi)|^4\,dt
+ \ll_\eps qD(qD)^\eps .
+\]
+The same estimate holds on $\Re s=\sigma$. To see this, integrate
+$L(w,\psi)e^{(w-s)^2}/(w-s)$ on the two sides $\Re w=1/2,2$, with
+$s=\sigma+it$. The horizontal integrals vanish by polynomial growth.
+The right integral is bounded. The extra residue at one for the principal
+character is $O_\sigma(e^{-t^2})$. By H\"older the fourth power of the left
+integral is bounded by a constant times the Gaussian average with weight
+$e^{-u^2}$ of $|L(1/2+i(t+u),\psi)|^4$. Apply the critical-line estimate
+with $D+|u|$ and integrate in $u$.
+
+Apply H\"older to the four factors in \cite[(4.6)]{PY2} over the characters and
+the common variable $t$. Translation and reflection of each interval enlarge
+the required height to at most $H'$. This proves \eqref{shift} for $Z_1$.
+For $Z_0$ use the fourth moment just proved with $q=1$ and
+$L(s,\psi_0)=\zeta(s)\prod_{p\mid q}(1-p^{-s})$.
+The four finite products together cost $O_\eps(q^\eps)$.
+On lines to the right of one use instead \cite[(4.4)]{PY2}.
+
+\subsection*{The two real phases}
+Let $N=N_1N_2N_3$, $M=M_1M_2M_3$, $c=qr\asymp C$ and $X=M/C$ in the
+notation of \cite[\S13]{PY1}. The lengths $N_i$ are bounded below by a
+positive constant, and \cite[(4.8)]{PY1} gives
+$N_1\ll(qT)^{1+\eps}$ and $N_2N_3\ll(qT)^{2+\eps}$.
+Write $\Delta$ for the short weight window, a small positive power of $T$.
+The center in \cite[\S4]{Young} is $2T+1$ with the smooth window shifted
+by $O(\Delta)$. Placing the window to include the prescribed weight
+changes $T$ by a bounded factor in the estimates.
+The two phases use $\pm\cos v$ and $\pm\sin v$ by
+\cite[(7.15)--(7.22)]{Young}. The two sets of parameters of
+\cite[Lemma~8.1]{Young} thus apply to holomorphic forms.
+
+For nonzero frequencies, after separating the variables as on
+\cite[p.~36]{PY1}, the bound from a $Z_b$ term on the common line
+$\Re s_j=\gamma$ is
+\begin{equation}\label{dyadic}
+ \ll_\eps (qT)^\eps
+ \frac{\Delta T}{q\sqrt{CM}\,V}
+ \left(\frac{MC}{q}\right)^\gamma
+ \sup_{v_j}\int_{|t|\ll U}|Z_b(\gamma+i(v_j+\epsilon_j t))|\,dt .
+\end{equation}
+Here the notation inside $Z_b$ denotes the four arguments. The factor
+$1/(C\sqrt N)$ in \cite[(4.14)]{PY1}, the factor $1/(cq)$ in (5.3)
+and the kernel factor $C^{3/2}\Delta T\sqrt{N/M}/V$ give the prefactor.
+Use the larger truncation $|v_j|\ll(qT)^\rho$ throughout, as in the first
+integral on p.~36. Since $q\le T$, any fixed number of these losses is
+absorbed by decreasing $\rho$.
+
+Here are details of that separation, including the sine case.
+For $m_i=\delta_i|m_i|$ with $\delta_i=\pm1$, replace the two summation
+variables in $H_\chi$ just above \cite[(5.3)]{PY1} by
+$\delta_2 t,\delta_1 u$. The character factors are unchanged and
+the additive phase is multiplied by $\delta_1\delta_2\delta_3$.
+Since $\chi$ is real, this gives the positive-index coefficients or
+their complex conjugates. The latter use $\overline{Z(\bar s)}$ and
+satisfy the same estimates.
+
+Keep the bounded density of \cite[(8.5)]{Young} on its original lines,
+with its four auxiliary frequencies $O(T^\xi)$, $0<\xi<\rho$.
+Multiply by smooth dyadic cutoffs in $|m_i|/M_i$ and $c/C$, absorbing
+$C/c$ in the last cutoff. Their Mellin transforms are entire and decay
+faster than any power in bounded vertical strips by integration by parts.
+Invert the cutoffs on $\Re s_j=1+\eps$. Absolute convergence permits
+summing first, giving \cite[(5.4)]{PY1} with the four imaginary arguments
+translated by the old frequencies and by $\pm t$. Shift only these
+new Mellin contours, truncated at height $(qT)^\rho$. The initial tails
+and horizontal edges are negligible to arbitrary order by the rapid
+decay, since the scales and the series away from poles have at most
+polynomial growth in $qT$ by \cite[(4.1)--(4.2)]{PY2} and the bounds
+below. For $Z_0$ perform this shift only on the large-height support
+specified below. Thus no analytic extension of Young's density is
+required. The real scale factors multiply to $(MC/q)^\gamma$.
+
+Suppressing factors $(qT)^\eps$ in the following size comparisons, the three
+ranges in \cite[(8.6)--(8.9)]{Young} give
+\[
+\begin{array}{c|c|c|c}
+ &\text{restrictions}& U & V\\ \hline
+ \cos v & M\asymp\sqrt N,\ C\ll\sqrt N/(\Delta T)
+   & T^2 C/\sqrt N&T\\
+ \sin v,\ \max_i M_iN_i/C>T^\xi
+   &C\asymp\sqrt N/T,\ M\ll\sqrt N/\Delta^3
+   & X^{1/3}T^{2/3}&T\\
+ \sin v,\ \max_i M_iN_i/C\le T^\xi
+   &C\asymp\sqrt N/T,\ M\ll C^3/N
+   &1&X^{-1/2}
+\end{array}
+\]
+Here $\xi>0$ is sufficiently small. The last row absorbs the auxiliary
+powers in $U,V$ in Young's lemma. The restriction on $C$
+there follows by integration by parts in $v$ since the linear frequency
+has size $T$ and $(\sin v)'$ is near one.
+In all rows $(1+U)/V\ll 1$ up to these powers. In the second row
+$X\ll T/\Delta^3$, and in the third $X\ll T^{-2}$.
+
+On $\gamma=1/2+\eps$, \eqref{shift} in \eqref{dyadic} bounds the
+$Z_1$ term by $\ll\Delta T(1+U)/V$ up to the small powers.
+For $Z_0$ separate $U>T^\beta$ with $2\rho<\beta$, choosing these
+exponents sufficiently small and $\xi$ small compared with $\rho$.
+On this range the common height has $|t|\asymp U$ up to negligible tails.
+For cosine this is \cite[p.~37]{PY1}. For sine it follows from
+\cite[(8.23)--(8.26)]{Young}, where $|t|\asymp X/|v_0|^2$ and
+$|v_0|\asymp(X/T)^{1/3}$. In that case the sign of the extracted
+additive phase may be chosen to cancel the arithmetic phase in (5.3).
+Changing the constant term in $\pm1-(\sin v)^{-2}$ leaves its size
+$\asymp |v|^{-2}$ and the leading logarithmic derivative $-2/v$ unchanged.
+Thus the possible poles at $s_j=1$ stay outside the contour shifts,
+and \eqref{shift} again suffices.
+
+For $U\le T^\beta$ keep $Z_0$ on $\gamma=1+\eps$. After extracting
+$\Delta T$ and allowing the factor $T^\beta$, the remaining bound is
+$\sqrt{CM}/(q^2V)$. In the three rows it is bounded respectively by
+\[
+ \frac{\sqrt N\, U^{1/2}}{q^2T^2},\qquad
+ \frac{\sqrt N\, U^{3/2}}{q^2T^3},\qquad
+ \frac{\sqrt N}{q^2T^3}.
+\]
+For the middle expression use $X=U^3/T^2$ and $C\asymp\sqrt N/T$.
+For the last one use $\sqrt{CM}\sqrt X=M$.
+All are admissible since $N\ll(qT)^{3+\eps}$.
+
+\subsection*{The zero frequencies}
+In the cosine term a zero frequency allows integration by parts in the
+corresponding real variable, since $|\cos v|$ is bounded below and
+$\sqrt N/C\gg T$. In the sine term this gives $T|v|\ll T^\eps$, using
+$C\asymp\sqrt N/T$. The $v$-integral thus costs $O(T^{-1+\eps})$.
+Further integrations in the remaining variables give
+$|m_i|\ll (C/N_i)T^\eps$ for nonzero coordinates. These are the
+holomorphic versions of \cite[(13.1) and the ensuing bounds]{PY1}.
+In particular the real kernel is $\ll\Delta NT^\eps$.
+
+Let $z$ be the number of zero coordinates, $1\le z\le3$. By
+\cite[(5.3), (6.9)]{PY1},
+\[
+ |G|\ll_\eps\frac{q^\eps}{Cq^2}\prod_i(m_i,q),
+ \qquad G=0 \text{ if } (m_1,r)>1 .
+\]
+Each zero contributes $q$, and
+$\sum_{0<|m|\le B}(m,q)\le 2B\tau(q)$ by summing divisors.
+Use $O(C/q)$ choices of $r$ and the factor $1/(C\sqrt N)$ in (4.15).
+The contribution with a given zero pattern is
+\[
+ \ll_\eps (qT)^\eps\Delta T
+      \frac{(C/q)^{3-z}}{\prod_{m_i\ne0}N_i}.
+\]
+For $z=1$ the quotient is $\asymp N_j/(qT)^2$ at the missing coordinate
+$j$. For $z=2$ and $m_1\ne0$ it is
+$\asymp\sqrt{N_2N_3/N_1}/(qT)$. If $m_1=0$, the support condition forces
+$r=1$, so $C\asymp q$. For $z=3$ the quotient is one.
+These bounds use (4.8) even when $N_2$ or $N_3$ individually exceeds $qT$.
+The dyadic subdivisions and divisor sums in \cite[(4.10)]{PY1}
+cost only small powers. Taking the window and auxiliary exponents small
+gives the required bounds in the cited reduction.
+
+\section{Trace conventions}
+The level-one harmonic Petersson formula \cite[(2.1)]{Lau} uses
+$\lambda_f(n)=a_f(n)n^{-(K-1)/2}$ and
+$\omega_f=\Gamma(K-1)(4\pi)^{1-K}/\langle f,f\rangle$.
+Its Bessel order is $K-1$, and $i^{-K}=i^K$ for even $K$.
+For the trace on the full vector space in Section~11 take $w=K-2>0$ and
+$m=n^2$ in \cite[pp.~107, 110, Corollary~1]{PZ}.
+The two traces on the left sum to $2\operatorname{tr}(T_m\mid S_K)+
+\sigma_{K-1}(m)$. The endpoints $t=\pm2n$ together give
+$(K-1)n^{K-2}/6$ on the right. The exterior contributions for the two
+signs of $t=d+d'$ with $dd'=m$, $d<d'$, sum to
+$(d')^{K-1}-d^{K-1}$. After subtraction of $\sigma_{K-1}(m)$ they leave
+$-2\sum_{d\mid m,\,d<n}d^{K-1}-n^{K-1}$. The finitely many interior terms
+are $O_n(n^{K-2})$. Halving and dividing by $n^{K-1}$ gives
+$(K-1)/(12n)+O_n(1)$, including the dimension estimate for $n=1$.
+
+At a spherical place of residue size $q_v$,
+\cite[Proposition~4.4]{KL} gives the eigenvalue
+$q_v^{r/2}\sum_{j=0}^r\alpha^{2j-r}$ for reciprocal Satake parameters.
+The test in Section~24 contains $q_v^{-r/2}$. Its value at the identity
+is zero for odd $r$, and $q_v^{-r/2}$ for even $r$.
+The normalized Kirillov integral in \cite[(2.2)--(2.5), Lemma~2.2.3]{MV}
+divides the squared norm by $\zeta_v(1)L_v(1,\Ad\pi)/\zeta_v(2)$.
+Moving the place into $S$ replaces the old vector by the indicator of
+the units of norm one. The squared global scalar thus gains the divisor
+above, while $Z_S$ gains just $\zeta_v(1)$. The mass ratio is exactly
+$L_v(1,\Ad\pi)/\zeta_v(2)$. These identities use multiplicative measure
+assigning mass one to the units. Under the separate self-dual additive
+measure a pair of translates of the local integer ring has mass
+$q_v^{-d_v}$ for different exponent $d_v$.
+
+\section{Two uses of zero estimates}
+In Section~20, put $U=\theta\log K$, $R=\sqrt{\log t}$ for list length $t$
+and $\beta=1+R/U$. For a primitive nonprincipal product character
+use \cite[(2.3), Lemma~5.2]{TZ} with degree one, base field $\mathbb Q$,
+height zero, conductor bound $O(K)$ and displacement $R/U$.
+The bound on $\sum_\rho\Re(\beta-\rho)^{-1}$ is
+$O_\theta(U+U/R)=O_\theta(U)$.
+Since $\beta-\Re\rho\ge R/U$, this gives
+$\sum_\rho|\beta-\rho|^{-2}\ll_\theta U^2/R$.
+For a nonexceptional character and $|s-1|\le R/(2U)$,
+\[
+ |s-\rho|\ge\tfrac12|1-\rho|\ge\tfrac14|\beta-\rho|.
+\]
+The twice differentiated Hadamard product for the logarithm therefore
+converges normally there. The gamma contribution is bounded.
+On $\Re s\ge1$ the removed Euler factors cost $O((1+\log\log K)^2)$
+in the second derivative, by splitting their primes at $(\log K)^2$.
+Integrating on the two segments of lengths $|z|/U$ and $|w|/U$ bounds
+the mixed logarithmic difference by $O_{\theta,z,w}(1/R)$ on compact sets.
+The density count uses $1-2R/U$ in \cite[Theorem~1.2]{TZ}, so zeros
+on the boundary of the exceptional disk are included.
+
+In Section~29 the same density estimate is used in degree three,
+after the cuspidality and twist restrictions of
+\cite[Lemma~3.2]{ThZ} and \cite[Theorem~4.1.2]{Ram}.
+For a nonexceptional adjoint write $h=\log L^{S_0}(s,\Ad\pi)$
+on the disk about $s_0=2+it$ of radius $r_3=1+3\eta/4$.
+The real part is bounded above by $O(\log K)$ and $h(s_0)=O(1)$.
+For $r_2=1+\eta/2$, the bound on $|h|$ there follows from Schwarz's lemma
+applied to $g/(2A-g)$, where $g=h-h(s_0)$ and $A>0$ bounds $\Re g$.
+On radius $r_0=1/2$ one has $|h|\ll1$ by absolute convergence.
+On the intermediate circle $r_1=1+\eta/4$ the maximum principle for
+$\log|h|$ minus a function affine in $\log|s-s_0|$ yields
+\[
+ \max_{|s-s_0|\le r_1}|h(s)|\ll_\eta(\log K)^b,\qquad
+ b=\frac{\log(r_1/r_0)}{\log(r_2/r_0)}<1.
+\]
+This gives $|L^{S_0}|\le K^{o(1)}$ on the displaced contour,
+with no balance condition on the individual weights.
+
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{Submission}
+\end{document}

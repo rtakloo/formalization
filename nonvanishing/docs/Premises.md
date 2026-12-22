@@ -1,6 +1,6 @@
 # Premises for the classical results
 
-The broader regression suite checks **652 distinct declarations**. Its predicate list
+The broader regression suite checks **656 distinct declarations**. Its predicate list
 has **77 entries**. It contains 31 external inputs, six bundles, 32 conditions,
 seven internal proof steps appearing as parameters and one witness. See
 [Final.tsv](Final.tsv) for the separate list of declarations used to compare the
@@ -86,7 +86,6 @@ formula. The three newly reported heads are recorded below. The original
 | `Arithmetic.Joint.WalkTrace.Stable` | configuration | One such comparison, for a given pair of instances. |
 | `Gaussian.Valid` | configuration | A rectangle whose sides clear the margin. |
 | `General.Estimates` | configuration | Size, mixed, residual and cubic conditions on one sequence of experiments. |
-XREMOVEX A rectangle whose sides clear the margin. |
 | `Arithmetic.Joint.LogTilt.RankProfile.Atoms.Regular` | configuration | Regularity of one jet on the band. |
 | `Arithmetic.Joint.LogTilt.RankProfile.VanishPast` | configuration | A test vanishing from `a` on; `Rank.Test` gives it. |
 | `Arithmetic.Joint.ProjectedEstimates` | configuration | The limits assumed of one projected pair. |
@@ -98,7 +97,7 @@ XREMOVEX A rectangle whose sides clear the margin. |
 | `CandidateBoxes.Local` | configuration | The inactive alternative for one candidate box. |
 | `DoublePoisson.Window.Data` | configuration | Size conditions on one finite window. |
 | `Exceptions.PairEuler.MovingPair.good` | configuration | The large coordinates of one moving pair. |
-| `Frequency.amplitude` | configuration | A scale factor of the plus space. |
+| `Frequency.amplitude` | configuration | Support in the prescribed band and bounds on every iterated directional derivative of the oscillatory amplitude. |
 | `Rank.Test` | configuration | A smooth real function on the line identically zero from some c < a onwards. This restricts Proposition 21.2. |
 | `SaddleGeometry.Active` | configuration | The active range of one grid box. |
 | `SaddleSum.Candidate` | configuration | The candidate condition on one triple. |

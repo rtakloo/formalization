@@ -5424,3 +5424,4 @@ QuadraticTwists/ZPolynomialMoments.lean	213	QuadraticTwists.Arithmetic.Joint.Log
 QuadraticTwists/ZPolynomialMoments.lean	222	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exponential_from_formulas
 QuadraticTwists/ZPolynomialMoments.lean	235	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simple_from_formulas
 QuadraticTwists/ZStationaryPhase.lean	11	QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1_from_formulas
+QuadraticTwists/ZWindowLaws.lean	22	QuadraticTwists.Arithmetic.Joint.Intervals.windows_from_formulas

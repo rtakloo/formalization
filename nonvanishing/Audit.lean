@@ -5425,3 +5425,4 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.exponential_from_formulas
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simple_from_formulas
 #print axioms QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1_from_formulas
+#print axioms QuadraticTwists.Arithmetic.Joint.Intervals.windows_from_formulas

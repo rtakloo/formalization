@@ -5,18 +5,32 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 The source for this review is the December 22, 02:14:57 CST revision
 (SHA-256 `fa316e6148fe0c4b86975dadc2b7c10dd676298a1bf2debeef2b18e6017e6a6d`).
 The Lean parent is `39b17423aaca9bf3fc7146a3598a541395fffa5d`.
-All 679 original module sources are preserved. The two new modules
-add 16 public results, giving 681 modules and 5,425 indexed theorems.
+All 679 original module sources are preserved. The three new modules
+add 17 public results, giving 682 modules and 5,426 indexed theorems.
 Historical notes and logs elsewhere in this project apply to their own dates.
 
 ## Reading the results
 
 - [Claims](Claims.md) preserves all 38 statement blocks in the original register, including the ten outside the classical part. [Submission.tsv](Submission.tsv) gives current line ranges.
-- [Final.tsv](Final.tsv) is a list of 53 declarations associated with the 28 classical items. A single item can have several components or alternative formulations. The table includes supporting identities. The broader regression set includes 652 declarations.
+- [Final.tsv](Final.tsv) is a list of 59 declarations associated with the 28 classical items. A single item can have several components or alternative formulations. The table includes supporting identities. The broader regression set includes 656 declarations.
 - [The exact theorem types](../verification/statements.txt), [the hypotheses](Premises.tex) and [the application evidence](../verification/final.tsv) must be read together. The proof checker verifies deductions under the supplied hypotheses. A successful check does not establish a number theoretic interpretation.
 - A sequence in these results may vary arbitrarily with the admissible weight and twist. To read a uniform conclusion, fix the constants and tests first. Failure of uniformity at a fixed positive tolerance gives an increasing sequence of bad weights with an admissible choice at each weight, contradicting the sequential assertion. This argument requires all such sequences in the intended family to admit the stated data and external inputs. No construction of the Hecke basis, analytic continuation or Legendre family is claimed.
 
 ## Main changes
+
+[ZWindowLaws](../QuadraticTwists/ZWindowLaws.lean) obtains the two
+laws for the joint windows from the source formulas. The harmonic
+weights are raw in this declaration. Their total tends to one by
+Petersson at the fixed index 1. Positivity and boundedness of a fixed
+continuous local test show that dividing by the total changes the
+weighted event expectation by a quantity tending to zero.
+The inventory also includes the amplitude bound in Lemma 4.1 and
+the dimension and counting conclusions of Theorem 19.2. In that theorem
+the paper uses the mixed trace for 0 < α < 1/3 independently of the
+logarithm theorem. The Lean dimension proof uses the positive harmonic
+mass on rays and restricted trace energy for 0 < α < 1/2. This gives
+the stated dimension bound on the entire printed range by a different
+argument. It does not verify the independence of the mixed-trace proof.
 
 [ZStationaryPhase](../QuadraticTwists/ZStationaryPhase.lean) supplies
 `Cost.divisorBound` and `MellinBounds.inputs_hold` for Lemma 6.1.

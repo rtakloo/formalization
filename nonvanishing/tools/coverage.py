@@ -1484,3 +1484,12 @@ check("Arithmetic.Joint.LogTilt.RankProfile.exponential_from_formulas", ["Arithm
 check("Arithmetic.Joint.LogTilt.RankProfile.polyE_formula", [])
 check("Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments", ["Arithmetic.Joint.LogTilt.RankProfile.poly_first", "Arithmetic.Joint.LogTilt.RankProfile.poly_mixed", "Arithmetic.Joint.LogTilt.RankProfile.Modes.polynomial", "Arithmetic.Joint.LogTilt.RankProfile.harmonic_modes", "Arithmetic.Joint.LogTilt.RankProfile.first_all", "Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free", "Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold", "Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold", "Residue.identify", "Rank.boundary", "Rank.cov_add"])
 check("Arithmetic.Joint.LogTilt.RankProfile.polyY_formula", [])
+
+# Auxiliary conclusions of 1.2, 4.1 and 19.2, including both local laws.
+check("Arithmetic.Joint.Intervals.window_laws",
+      ["Arithmetic.Joint.Intervals.ordinary_surplus", "Arithmetic.Joint.Intervals.harmonic_surplus"])
+check("Arithmetic.Joint.Intervals.windows_from_formulas",
+      ["Arithmetic.Joint.Intervals.window_laws", "Arithmetic.Transfer.from_formulas"])
+check("ClassicalFour.amplitude_bound", ["ClassicalFour.ratio_step"])
+check("Arithmetic.Joint.PrimeSpan.bounded_loss",
+      ["Arithmetic.Joint.PrimeSpan.ray_mass", "Arithmetic.Joint.PrimeSpan.short_trace", "Span.Row.mass_codimension"])

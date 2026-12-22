@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183951}\definecolor{sea}{HTML}{126273}
+\usepackage[unicode,colorlinks,allcolors=sea,pdftitle={Reciprocal prime sums and the domain of the derivative moments}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{\color{ink}Quadratic twists in a single weight}}
+\fancyhead[R]{\small\color{ink}Analytic details\quad\thepage}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Reciprocal prime sums and the domain\\[2pt] of the derivative moments}\\[5pt]
+{\small Companion to \emph{Quadratic twists of modular and Hilbert modular forms in a single weight}}
+\end{center}
+
+\section{Two inputs to the moving-pair argument}
+We give the precise estimates underlying \texttt{SW} and \texttt{EulerAtOne}
+in the proof of Theorem~20.3. Write $\chi$ for a nonprincipal Dirichlet
+character of modulus $N$. Primitivity is unnecessary in this argument.
+
+\paragraph{Uniform reciprocal sums.}
+Fix $A>0$ and suppose $2\le z\le y$, $N\le(\log z)^A$. For every $x\ge z$,
+the Siegel--Walfisz theorem in \cite[\S11.3, Corollary~21, (37)]{V}
+gives, for every reduced residue class $b\bmod N$,
+\[
+ \pi(x;N,b)=\frac{\operatorname{li}(x)}{\varphi(N)}
+ +O_A\big(x\exp(-c_1\sqrt{\log x})\big).
+\]
+Multiply by $\chi(b)$ and sum over the reduced classes. The main terms
+sum to zero, while the error is multiplied by at most $(\log x)^A$.
+Thus $P_\chi(x)=\sum_{p\le x}\chi(p)\ll_A x/(\log x)^2$. Partial summation gives
+\[
+ \left|\sum_{z<p\le y}\frac{\chi(p)}p\right|
+ \le \frac{|P_\chi(y)|}y+\frac{|P_\chi(z)|}z
+       +\int_z^y\frac{|P_\chi(t)|}{t^2}\,dt
+ \ll_A\frac{1}{\log z}.
+\]
+Taking real parts gives the required assertion for complex characters.
+No effective implied constant is required.
+
+\paragraph{The ordinary Euler product at one.}
+Now fix $N$ and suppose $\chi$ is real.
+For $z$ sufficiently large the preceding bound for $P_\chi$ applies
+with $A=1$. Partial summation against $t^{-s}$ for real $1\le s\le2$
+bounds each tail $\sum_{z<p\le y}\chi(p)p^{-s}$ by $O(1/\log z)$
+uniformly in $y$ and $s$. Moreover
+$\sum_p\sum_{j\ge2}p^{-js}/j\le \sum_p 1/(p(p-1))<\infty$.
+Hence the real logarithms of the Euler products, in increasing prime
+order, converge uniformly on $[1,2]$. Their exponentials have a continuous,
+strictly positive limit. For $s>1$ absolute convergence and unique
+factorization identify it with $L(s,\chi)$. As the character sums over
+whole periods vanish, partial sums over integers are bounded by $N$.
+Partial summation gives a uniformly convergent Dirichlet series on
+$[1,2]$ and continuity at one. Consequently
+\[
+ \lim_{x\to\infty}\prod_{p\le x}\left(1-\frac{\chi(p)}p\right)^{-1}
+ = L(1,\chi)=|L(1,\chi)|.
+\]
+The limit is pointwise in $\chi$. At primes dividing the modulus the
+factor is one, including for an imprimitive character.
+
+\begin{thebibliography}{V}
+\bibitem[V]{V}
+R.~C. Vaughan, \href{https://personal.science.psu.edu/rcv4/568s20/568instructional.html}
+{Math 568 instructional files}, Penn State, Spring 2020,
+\href{https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf\#page=40}
+{Chapter 11, p.~378}.
+\end{thebibliography}
+
+\clearpage
+\section{Extension from cutoff profiles in Proposition 21.2}
+
+Use the notation of \S21, including $T=\log(Kq)$, $0<a<a_\delta$ and
+$X=e^{aT}$. Fix the local prime set $P$ and a monomial $R(y)=y^j$
+of the prescribed parity. The moment statements for smooth functions
+on $\mathbb R$ vanishing on $[c,\infty)$ for some $c<a$ suffice for the
+profile class in the article. We prove the necessary continuity estimate
+\begin{equation}\label{bound}
+ \limsup_{K\to\infty}\ \sup_D \E_K|Y(h,R)|^2
+ \ll_{a,\delta,C_0',P,j}\int_0^a |h(x)|^2\,dx
+\end{equation}
+for each fixed smooth real $h$ on $[0,a]$. The supremum ranges over
+fundamental discriminants of the specified sign and size.
+No moment limit for this $h$ is needed.
+
+\paragraph{Reduction to the generating function.}
+With $Q=\operatorname{rad}(q\prod_{p\in P}p)$, the trace calculation
+in \S21.1 through the \emph{exact} residue $D_{R,R,K}$ and the aggregate
+estimate give
+\[
+ \E_K|Y(h,R)|^2
+ =\frac{c_q}{c_Q^2T}
+  \left.D_{R,R,K}(-\partial_s,-\partial_t)
+   \big(B_P(s,t)F_{h,h}(s,t)\big)\right|_{s=t=0}
+  +o_h(1).
+\]
+Here $B_P$ is the finite sum obtained by expanding the local correction
+$T_P^2=\sum_r b_r\lambda_f(r)$ and taking
+$\sum_r b_r\chi_D(r)r^{-1/2}\sum_{uv=r}u^{-s/T}v^{-t/T}$.
+The supported indices have prime factors in $P$ and are bounded in terms
+of $P$. This separates the sum because all other indices are coprime to
+$P$. The residue has bounded degree and coefficients. For the error,
+the coefficient bound in \S10 gains at most the fixed factor $\|h\|_\infty$
+by the inversion formula there. Thus the trace error before normalization
+is $O_{h,\eps}(K^{-1/3+\eps}q^{2/3}X)=o(1)$ for small $\eps$ by the
+strict bound on $a$. In particular this reduction precedes any appeal
+to the coefficient limits of $F_{h,h}$.
+
+Write $\|\cdot\|_d$ for the sum of absolute Taylor coefficients through
+a fixed total degree $d$ at least the residue degree. It is submultiplicative.
+Since $\|B_P\|_d\ll_{P,d}1$ and $c_q/c_Q\le\prod_{p\in P}(1-1/p)^{-1}$,
+it remains to bound $\|F_{h,h}\|_d/(c_QT)$.
+
+\paragraph{A translated harmonic sum.}
+In the transformed local matrix of \S21.1, keep the $00$ entry $1$ and
+the constant term $1/(p-1)$ of the $11$ entry. The other entries and
+the remainder of the $11$ entry have zero constant term and norm
+$O_{a,d}(\ell_p/(p-1))$, with $\ell_p=\log p/T$. In a nonzero truncated
+product at most $d$ primes can supply such positive-degree entries.
+The sum of the norms of their products is $O_{a,d}(1)$, since
+$\sum_{p\le X}\ell_p/(p-1)\ll_a 1$ by Mertens' estimate.
+
+For fixed choices of these primes, the common constant terms give
+weights $1/\varphi(m)$ on squarefree $m$ coprime to $Q$ and to the
+chosen primes. The profile factors are
+$h(\log m/T+u)h(\log m/T+v)$, where $u,v\ge0$ are the sums of $\ell_p$
+over the additional primes on each index. Extend $h$ by zero above $a$.
+Using $2|AB|\le |A|^2+|B|^2$ and dropping coprimality to the additional
+primes in the resulting positive sums gives
+\[
+ \frac{\|F_{h,h}\|_d}{c_QT}
+ \ll_{a,d}\sup_{w\ge0}\int_{[0,a]}|h(x+w)|^2\,d\nu_{K,Q}(x),
+ \qquad
+ \nu_{K,Q}=\frac1{c_QT}\sum_{m\in\mathcal S}
+                \frac{\delta_{\log m/T}}{\varphi(m)} .
+\]
+Here $\mathcal S$ is the squarefree support of \S10, including $m=1$.
+The estimate there for $H_Q$ gives, uniformly on $[0,a]$,
+\[
+ |\nu_{K,Q}([0,t])-t|\ll
+ \frac{(1+\log\log(3Q))^3}{T}=o(1).
+\]
+For each $0\le w\le a$ integrate on the closed interval $[0,a-w]$.
+Partial summation against $|h(x+w)|^2$ costs at most the last discrepancy
+times $\|h\|_\infty^2+\int_0^a|(|h|^2)'|$. This handles an atom at
+$a-w$ as well as one at zero. For $w>a$ the integral is zero. The
+corresponding Lebesgue integrals are bounded by $\|h\|_2^2$.
+This proves \eqref{bound}, uniformly in the allowed discriminants.
+
+\paragraph{Passage to the limit.}
+Approximate a given smooth $g$ on $[0,a]$ in $L^2$ by globally smooth
+functions vanishing near and to the right of $a$, for example by
+polynomials multiplied by smooth cutoffs. For each approximation first take
+the upper limit in $K$ in \eqref{bound} applied to the difference.
+Cauchy--Schwarz controls the error in the first moment and, one factor
+at a time, in the mixed moment. Indeed $\E_K1=O(1)$, a fixed local
+polynomial test is bounded on $[-2,2]^P$, and the approximants have
+bounded $L^2$ norms. On the limiting side $J$ is bounded on $L^2[0,a]$
+and $Jg(0),J^2g(0)$ are bounded linear functionals there, so $m$ and
+$E$ have the required continuity. Sending the approximation error to
+zero proves the two formulas. Finite linear combinations in the orders
+give arbitrary real polynomial pairs of the specified parity. Products
+of local Hecke modes span the local polynomial tests by the monic
+Hecke recurrence.
+
+\paragraph{Scope.}
+This argument concerns the classical formulas. The repository's
+\texttt{Rank.Test} requires the cutoff, and \texttt{moments\_free}
+concludes \texttt{TestData} for those tests. The argument above does
+not change either declaration. Nor does it define the sampled
+mollifier on arbitrary $L^2$ equivalence classes. The union of the
+sampling grids over the integral parameters $K,q$ is countable.
+Its indicator and zero agree almost everywhere and can give different
+samples at every grid point.
+\end{document}

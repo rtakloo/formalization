@@ -679,3 +679,4 @@ import QuadraticTwists.ZetaLine
 import QuadraticTwists.ZetaPole
 import QuadraticTwists.ZPolynomialMoments
 import QuadraticTwists.ZStationaryPhase
+import QuadraticTwists.ZWindowLaws

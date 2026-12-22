@@ -8928,6 +8928,7 @@ D	QuadraticTwists.Active.fourier.eq_1	-
 D	QuadraticTwists.MixedSeries.evolve.eq_1	-	
 D	QuadraticTwists.Hilbert.limit_transfer	-	
 D	QuadraticTwists.Frequency.Periodic.high_active	-	QuadraticTwists.Frequency.band
+D	QuadraticTwists.Arithmetic.Joint.Intervals.windows_from_formulas	-	QuadraticTwists.Arithmetic.Transfer.SymmetricSquare,QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport,QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.EichlerSelberg,QuadraticTwists.Gaussian.MethodOfMoments,QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Saddle.gaussian_error	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simpleSet.eq_1	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.tail_from_below	-	QuadraticTwists.Moments.Lower
