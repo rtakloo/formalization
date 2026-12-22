@@ -1,0 +1,191 @@
+ClassicalFour.lemma_4_1 : ClassicalFour.BalkanovaFrolenkov →
+  ∀ {ε : ℝ},
+    0 < ε →
+      ∃ C K₁,
+        0 < C ∧
+          ∀ (J : Instance),
+            J.D.q = 1 →
+              Even J.F.halfWeight →
+                K₁ ≤ Sieve.K J →
+                  ∀ (r : ℕ),
+                    1 ≤ r →
+                      ↑r ≤ Sieve.K J →
+                        |TraceError.squareError J r -
+                              ClassicalFour.amplitude J.F.halfWeight / √2 * ClassicalFour.cosineSum (Sieve.K J) r| ≤
+                          C * Sieve.K J ^ (-(3 / 2)) * ↑r ^ (1 / 2 + ε)
+@Scaled.support : ∀ {Q g C q : ℕ} {D E : Poisson.Primitive} (i : Poisson.Period Q D) (j : Poisson.Period Q E) {v : ℕ}
+  {a b : ℤ},
+  0 < g →
+    0 < C →
+      Q = g * q →
+        C.Coprime q →
+          SaddleSum.coefficient i j v (g * C, ↑g * a, ↑g * b) ≠ 0 → ↑C ∣ ↑q ^ 2 * ↑v - a * b ∧ b.natAbs.Coprime C
+@Scaled.covered : ∀ {Q N : ℕ} {D E : Poisson.Primitive} (i : Poisson.Period Q D) (j : Poisson.Period Q E)
+  {z : Scaled.Frequency},
+  z ∈ Scaled.frequencies Q N → SaddleSum.coefficient i j z.fst z.snd ≠ 0 → z ∈ Scaled.restore '' ↑(Scaled.rows Q N)
+Residue.identify : Residue.Leibniz →
+  ∀ {n i j : ℕ},
+    i ∈ Rank.indices n →
+      j ∈ Rank.indices n →
+        ∀ {f g : ℝ → ℝ},
+          ContDiff ℝ (↑⊤) f →
+            ContDiff ℝ (↑⊤) g →
+              ∀ (a : ℝ),
+                Residue.action a i j f g =
+                  (Rank.J a f 0 + ↑i * Rank.J a (Rank.J a f) 0) * (Rank.J a g 0 + ↑j * Rank.J a (Rank.J a g) 0) +
+                    Rank.inner a (Rank.Form a f i) (Rank.Form a g j)
+Residue.conditional_rank : ∀ (X : ℕ → Instance) (μ : (k : ℕ) → Law (X k).F.d) (L : Rank.Legendre),
+  Residue.Leibniz →
+    ∀ (n : ℕ) (b : ℕ → ℝ) {δ : ℝ},
+      0 ≤ δ →
+        δ < 1 / 2 →
+          (∀ (a : ℝ),
+              0 < a → a < Residue.length δ → ∃ M, Residue.CoefficientLimits X μ n a (fun k => (X k).scale (b k)) M) →
+            L.S n (Residue.length δ) / (1 + L.S n (Residue.length δ)) ≤
+                Filter.liminf ((Instance.family X μ).mass (Rank.Twists.event X μ n fun k => (X k).scale (b k)))
+                  Filter.atTop ∧
+              Filter.limsup ((Instance.family X μ).mass (Rank.Twists.tail X μ n)) Filter.atTop ≤
+                1 / (1 + L.S n (Residue.length δ))
+@General.intersection_limit : ∀ {R : ℕ → General.Experiment} {C d : ℝ},
+  General.Estimates R d C →
+    0 < d →
+      d < 4 → 0 < C → ∃ L, Filter.Tendsto (General.lower R) (nhdsWithin 0 (Set.Ioi 0)) (nhds L) ∧ ((2 - √d) / C) ^ 6 ≤ L
+Large.theorem20_4 : FirstMoment.External →
+  DoublePoisson.Formula →
+    SecondStart.Hecke →
+      Active.Fourier →
+        Large.Siegel →
+          Sieve.OrderedAtOne →
+            Large.Cubic →
+              Large.Weight →
+                ∀ {η κ ε : ℝ},
+                  0 < η →
+                    0 < κ →
+                      κ < 2 →
+                        0 < ε →
+                          ∃ N,
+                            ∀ (R : Pair),
+                              N ≤ Sieve.K (TraceError.left R) →
+                                ↑R.D₁.q * ↑R.D₂.q ≤ Sieve.K (TraceError.left R) ^ (1 - η) →
+                                  ∀ (u v : ℝ),
+                                    0 < u →
+                                      0 < v →
+                                        u + v ≤ (2 - κ) * TraceError.Lproduct R →
+                                          Sieve.K (TraceError.left R) ^ (1 - ε) / (↑R.D₁.q * ↑R.D₂.q) ≤
+                                            ↑(Large.hits R u v).card
+Large.theorem20_5 : FirstMoment.External →
+  DoublePoisson.Formula →
+    SecondStart.Hecke →
+      Active.Fourier →
+        Large.Cubic →
+          Large.Weight →
+            Large.Siegel →
+              Sieve.OrderedAtOne →
+                Large.MertensAP →
+                  ∀ (P : Pair) {c ε : ℝ},
+                    0 < c →
+                      c < 1 / √2 →
+                        0 < ε →
+                          ∃ N,
+                            ∀ (R : Pair),
+                              N ≤ Sieve.K (TraceError.left R) →
+                                R.D₁ = P.D₁ →
+                                  R.D₂ = P.D₂ →
+                                    Sieve.K (TraceError.left R) ^ (1 - ε) ≤
+                                      ↑(Large.hits R (Large.threshold R c) (Large.threshold R c)).card
+@VariableList.small_products : ∀ {X : ℕ → Population} {n : ℕ} (U : VariableList.Data X n),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        Sieve.OrderedAtOne →
+          ∀ {C : ℝ},
+            Exceptions.Ratio.Hadamard C →
+              Sieve.SmallProduct.Siegel →
+                ∀ (T : Transfer.Inputs X),
+                  Transfer.Ramanujan →
+                    Filter.Tendsto (FixedList.length X) Filter.atTop Filter.atTop →
+                      ∀ (h : ℕ → ℝ),
+                        Filter.Tendsto h Filter.atTop Filter.atTop →
+                          ∀ {A : ℝ},
+                            0 < A →
+                              (∀ (i l : Fin n),
+                                  i ≠ l →
+                                    ∀ᶠ (k : ℕ) in Filter.atTop,
+                                      ↑(Exceptions.pairChar (U.D i k).χ (U.D l k).χ).conductor ≤
+                                        Real.log (FixedList.length X k) ^ A) →
+                                ↑n / (↑n + 3) ≤
+                                    Filter.liminf (FixedList.probability (FixedList.clipped T 1) (VariableList.Hit U h))
+                                      Filter.atTop ∧
+                                  ↑n / (↑n + 3) ≤
+                                    Filter.liminf
+                                      (FixedList.probability (fun k => Transfer.uniform (X k)) (VariableList.Hit U h))
+                                      Filter.atTop
+Exceptions.ListCharacters.Batch.theorem_20_1 : ∀ (b : ℕ → Exceptions.ListCharacters.Batch),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        Transfer.Ramanujan →
+          Sieve.OrderedAtOne →
+            ∀ {C : ℝ},
+              Exceptions.Ratio.Hadamard C →
+                Exceptions.Density Exceptions.ListCharacters.zeros →
+                  Filter.Tendsto (fun n => (b n).k) Filter.atTop Filter.atTop →
+                    Filter.Tendsto (fun n => ↑(b n).count) Filter.atTop Filter.atTop →
+                      ∀ (h : ℕ → ℝ),
+                        Filter.Tendsto h Filter.atTop Filter.atTop →
+                          (∀ (n : ℕ) (i : Fin (b n).count) (x : Fin ((b n).single i).F.d),
+                              0 ≤ TraceError.central ((b n).single i) x) →
+                            ∀ {L : (n : ℕ) → Fin (b n).F.d → ℝ} {A : ℤ → ℝ}
+                              (hw : ∀ (n : ℕ) (i : Fin (b n).F.d), 0 < TraceError.weight (b n).F i),
+                              Transfer.EichlerSelberg (fun n => (b n).F) A →
+                                Transfer.SymmetricSquare (fun n => (b n).F) L →
+                                  ∀ {δ M : ℝ},
+                                    0 < δ →
+                                      δ < 1 / 2 →
+                                        0 < M →
+                                          (∀ᶠ (n : ℕ) in Filter.atTop,
+                                              ∀ (i : Fin (b n).count), ↑((b n).twist i).q ≤ M * (b n).k ^ δ) →
+                                            (Exceptions.ListCharacters.Batch.Claim b h δ fun n =>
+                                                Transfer.tilted (b n).F 1 ⋯) ∧
+                                              Exceptions.ListCharacters.Batch.Claim b h δ fun n =>
+                                                Transfer.uniform (b n).F
+Exceptions.ListCharacters.Batch.corollary_20_2 : ∀ (b : ℕ → Exceptions.ListCharacters.Batch),
+  Sieve.PrimeEstimates →
+    SquareTrace.External →
+      Active.Fourier →
+        Transfer.Ramanujan →
+          Sieve.OrderedAtOne →
+            ∀ {C : ℝ},
+              Exceptions.Ratio.Hadamard C →
+                Exceptions.Density Exceptions.ListCharacters.zeros →
+                  Filter.Tendsto (fun n => (b n).k) Filter.atTop Filter.atTop →
+                    Filter.Tendsto (fun n => ↑(b n).count) Filter.atTop Filter.atTop →
+                      ∀ (h : ℕ → ℝ),
+                        Filter.Tendsto h Filter.atTop Filter.atTop →
+                          (∀ (n : ℕ) (i : Fin (b n).count) (x : Fin ((b n).single i).F.d),
+                              0 ≤ TraceError.central ((b n).single i) x) →
+                            ∀ {L : (n : ℕ) → Fin (b n).F.d → ℝ} {A : ℤ → ℝ}
+                              (hw : ∀ (n : ℕ) (i : Fin (b n).F.d), 0 < TraceError.weight (b n).F i),
+                              Transfer.EichlerSelberg (fun n => (b n).F) A →
+                                Transfer.SymmetricSquare (fun n => (b n).F) L →
+                                  ∀ {p : ℝ},
+                                    0 < p →
+                                      (∀ᶠ (n : ℕ) in Filter.atTop,
+                                          ∀ (i : Fin (b n).count), ↑((b n).twist i).q ≤ Real.log (b n).k ^ p) →
+                                        ∀ (s : ℕ → ℕ),
+                                          Filter.Tendsto (fun n => ↑(s n) / ↑(b n).count) Filter.atTop (nhds 0) →
+                                            Filter.Tendsto
+                                                (fun n =>
+                                                  ((b n).results (h n) (Transfer.tilted (b n).F 1 ⋯)).enough (s n))
+                                                Filter.atTop (nhds 1) ∧
+                                              Filter.Tendsto
+                                                (fun n => ((b n).results (h n) (Transfer.uniform (b n).F)).enough (s n))
+                                                Filter.atTop (nhds 1)
+'QuadraticTwists.Exceptions.ListCharacters.Batch.theorem_20_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Exceptions.ListCharacters.Batch.corollary_20_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Large.theorem20_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Residue.conditional_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

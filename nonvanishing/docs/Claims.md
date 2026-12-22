@@ -6,7 +6,7 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 **Relative** means the indicated argument was checked with its stated hypotheses and general external inputs. **Conditional** means that a deduction is proved with one or more manuscript-specific premises, sometimes for a subcase. **Partial** indicates supporting proofs or only part of the statement. **Open** means the manuscript claim still needs a proof in Lean. This classification assesses formal coverage only.
 
-The premises behind these entries are inventoried in [Premises.md](Premises.md): 54 predicates, of which 19 are results from the literature.  No endpoint named in this register assumes an argument of the manuscript as a hypothesis: the six such predicates in the development are carried only by the superseded packet route of §§8 and 21.1 and by `ProductTail.pointwise`.
+The premises behind these entries are inventoried in [Premises.md](Premises.md) and stated in human language in [Premises.tex](Premises.tex): 74 predicates, of which 29 are results from the literature.  No endpoint named in this register assumes an argument of the manuscript as a hypothesis: the six such predicates in the development are carried only by the superseded packet route of §§8 and 21.1 and by `ProductTail.pointwise`.
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|

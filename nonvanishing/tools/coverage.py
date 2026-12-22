@@ -1440,3 +1440,26 @@ check(dtx + "integrand_integrable", [dtx + "line_integrable_of_poly_bound",
 check(dtx + "polyshift_holds", [dtx + "truncated_split", dtx + "integrand_integrable",
   dtx + "pole_limit", dtx + "rem_horizontal_tendsto", dtx + "coeff_num"])
 check(dtx + "shift_holds", [dtx + "polyshift_holds", dtx + "shift_of_poly"])
+
+# Register claims that no check reached before 22 December 2026.  Their
+# premises were therefore absent from the surface computed by
+# tools/premises.py, which reads its endpoints from this file.
+check("ClassicalFour.lemma_4_1", ["ClassicalFour.bf_rapid",
+  "ClassicalFour.finite_error", "Arithmetic.Cost.divisorBound"])
+check("Scaled.support", ["Poisson.additive", "SaddleSum.coefficient_eq"])
+check("Scaled.covered", ["Scaled.row_exists", "SaddleSum.mem_candidates"])
+check("Residue.identify", ["Residue.pairing", "Residue.parity"])
+check("Residue.conditional_rank", ["Residue.estimates", "Rank.Twists.density_tail"])
+check("General.intersection_limit", ["General.threshold",
+  "General.Experiment.mass_le"])
+check("Arithmetic.Large.theorem20_4", ["Arithmetic.Large.count",
+  "Arithmetic.Large.cubic_uniform", "Arithmetic.Large.weight_uniform"])
+check("Arithmetic.Large.theorem20_5", ["Arithmetic.Large.exponential_sequence"])
+check("Arithmetic.VariableList.small_products",
+  ["Arithmetic.Sieve.SmallProduct.mixed", "Arithmetic.VariableList.finite_union"],
+  smoothing=True)
+check("Exceptions.ListCharacters.Batch.theorem_20_1",
+  ["Arithmetic.Transfer.from_formulas", "Exceptions.ListCharacters.Batch.both"],
+  smoothing=True)
+check("Exceptions.ListCharacters.Batch.corollary_20_2",
+  ["Exceptions.ListCharacters.Batch.theorem_20_1"], smoothing=True)

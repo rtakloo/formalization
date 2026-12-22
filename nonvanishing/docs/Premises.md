@@ -18,6 +18,19 @@ witness; the fixed point of `tools/premises.py` sees only the head of a
 conclusion, so such a predicate is reported as a premise although the
 mathematics is proved.
 
+**Correction, 22 December 2026.**  `tools/premises.py` read the tracked
+endpoints out of `tools/coverage.py` with a pattern that only understood a
+prefix assigned a bare string literal.  Forty-nine endpoints whose names
+are built from a prefix that is itself a concatenation, as in
+`intervals = joint + "Intervals."`, or from a loop over literal suffixes,
+were therefore skipped in silence, and eleven premises that those
+endpoints carry — among them `Gaussian.MethodOfMoments` and
+`Arithmetic.Joint.LogTilt.CentralNonnegative`, both genuine results from
+the literature — never reached the surface.  The resolver now follows
+chained prefixes and loop variables and *fails* on a name it cannot
+resolve, rather than dropping it.  The surface grew from 54 to 65 and the
+eleven are classified below; §§13–19 are where they live.
+
 Two entries of the table of 21 December 2026 have since been discharged
 in Lean: `Arithmetic.MellinBounds.Contour`, which was reached through the
 bundle `Arithmetic.MellinBounds.Inputs`, is now
@@ -42,6 +55,16 @@ definitions; see the correction at the end of
 | `Arithmetic.Transfer.EichlerSelberg` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Transfer.Ramanujan` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Transfer.SymmetricSquare` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Joint.LogTilt.CentralNonnegative` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Joint.PrimeSpan.DyadicPrimes` | external | Recorded in [External.md](External.md). |
+| `Gaussian.MethodOfMoments` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Large.Cubic` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Large.MertensAP` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Large.Siegel` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Large.Weight` | external | Recorded in [External.md](External.md). |
+| `Arithmetic.Sieve.SmallProduct.Siegel` | external | Recorded in [External.md](External.md). |
+| `ClassicalFour.BalkanovaFrolenkov` | external | Recorded in [External.md](External.md). |
+| `Exceptions.Density` | external | Recorded in [External.md](External.md). |
 | `DiffTrace.StirlingRatio` | external | Recorded in [External.md](External.md). |
 | `DoublePoisson.Formula` | external | Recorded in [External.md](External.md). |
 | `Exceptions.Ratio.Hadamard` | external | Recorded in [External.md](External.md). |
@@ -58,6 +81,7 @@ definitions; see the correction at the end of
 | `Arithmetic.RankReduction.DiagonalBound` | obligation | §21.1 differentiated diagonal. `diagonal_bound` proves it from premises; carried unconditionally only by `construct_of_expansion`. |
 | `Arithmetic.RankReduction.ExpansionAt` | obligation | §21.1 retained expansion. `expansion_at` proves it from premises; carried by `equation_rank`, `equation_rank_free` and `construct_of_expansion`, not by the register endpoints. |
 | `Arithmetic.RankReduction.RankConstruction` | obligation | §8 aggregate estimates for the differentiated error. Carried only by `rank_deduction`. |
+| `Residue.CoefficientLimits` | obligation | §21 residue calculation: the analytic input left after the local matrix. Carried only by `Residue.conditional_rank`, whose name records that it is conditional. |
 | `Arithmetic.RankReduction.Separated` | obligation | §§8 and 21.1 lattice counting for the packet route. Carried only by `equation_rank`, `equation_rank_of_inputs` and `construct_of_expansion`, which nothing reached from the register calls. |
 | `Arithmetic.CandidateTrace.Rank.Local` | configuration | The inactive alternative for one candidate box. |
 | `Arithmetic.DyadicTail.Discard` | configuration | The discard condition on one window. |
@@ -67,6 +91,16 @@ definitions; see the correction at the end of
 | `Arithmetic.Joint.DetectorCorrelations` | configuration | The tested correlations of the detector pass. |
 | `Arithmetic.Joint.DetectorPowers` | configuration | The high moments of the detector pass. |
 | `Arithmetic.Joint.FiniteProfile` | configuration | The unit local coefficient of one instance. |
+| `Arithmetic.Joint.Intervals.ComponentRows` | configuration | The tested Wick rows of one window, components only. |
+| `Arithmetic.Joint.Intervals.DetectorRows` | configuration | The tested Wick rows of one window with the detector pair. |
+| `Arithmetic.Joint.Intervals.RemainingRows` | configuration | The tested Wick rows left after the detector pass. |
+| `Arithmetic.Joint.LinearGaussian.SquareTests` | configuration | The tested limits of one squared box. |
+| `Arithmetic.Joint.PrimeMoment.Diffuse` | configuration | A square-summable envelope with infinitesimal entries on one prime set. |
+| `Arithmetic.Joint.WalkTrace.Comparisons` | configuration | The three finite main-term comparisons of one quadratic product. |
+| `Arithmetic.Joint.WalkTrace.Stable` | configuration | One such comparison, for a given pair of instances. |
+| `Gaussian.Valid` | configuration | A rectangle whose sides clear the margin. |
+| `General.Estimates` | configuration | Size, mixed, residual and cubic conditions on one sequence of experiments. |
+XREMOVEX A rectangle whose sides clear the margin. |
 | `Arithmetic.Joint.LogTilt.RankProfile.Atoms.Regular` | configuration | Regularity of one jet on the band. |
 | `Arithmetic.Joint.LogTilt.RankProfile.VanishPast` | configuration | A test vanishing from `a` on; `Rank.Test` gives it. |
 | `Arithmetic.Joint.ProjectedEstimates` | configuration | The limits assumed of one projected pair. |

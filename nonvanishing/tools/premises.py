@@ -44,23 +44,59 @@ def discharged(decls):
             return out
 
 
+def resolve(expr, names):
+    """A concatenation of string literals and already-known names, or None."""
+    whole = ""
+    for p in (q.strip() for q in expr.split("+")):
+        if len(p) > 1 and p[0] == '"' and p[-1] == '"':
+            whole += p[1:-1]
+        elif p in names:
+            whole += names[p]
+        else:
+            return None
+    return whole
+
+
 def endpoints(path):
-    src = open(path, encoding="utf-8").read()
-    names = dict(re.findall(r'^(\w+)\s*=\s*"([^"]*)"', src, re.M))
-    out = set()
-    for m in re.finditer(r"check\(\s*([^,]+?)\s*,", src):
-        parts = [p.strip() for p in m.group(1).split("+")]
-        whole = ""
-        for p in parts:
-            if p.startswith('"'):
-                whole += p.strip('"')
-            elif p in names:
-                whole += names[p]
-            else:
-                whole = None
-                break
-        if whole:
-            out.add(PREF + whole)
+    """Every name passed as the first argument of a `check` in coverage.py.
+
+    Prefixes are plain assignments, possibly built from earlier ones as in
+    `intervals = joint + "Intervals."`, and a few checks sit inside a loop
+    over literal suffixes.  A name that does not resolve is fatal: its
+    premises would otherwise go unaudited without any sign of it.
+    """
+    names, out, unresolved = {}, set(), []
+    loop = None            # (variable, values, indent of the `for` line)
+    for line in open(path, encoding="utf-8"):
+        stripped = line.strip()
+        indent = len(line) - len(line.lstrip())
+        if loop is not None and stripped and indent <= loop[2]:
+            loop = None
+        m = re.match(r"\s*for\s+(\w+)\s+in\s*\(([^)]*)\)\s*:", line)
+        if m:
+            vals = re.findall(r'"([^"]*)"', m.group(2))
+            if vals:
+                loop = (m.group(1), vals, indent)
+            continue
+        m = re.match(r"(\w+)\s*=\s*(.+)$", stripped)
+        if m and not stripped.startswith("def "):
+            val = resolve(m.group(2), names)
+            if val is not None:
+                names[m.group(1)] = val
+        for m in re.finditer(r"(?<!def )check\(\s*([^,]+?)\s*,", line):
+            exprs = [m.group(1)]
+            if loop is not None and loop[0] in {q.strip() for q in m.group(1).split("+")}:
+                exprs = [m.group(1).replace(loop[0], '"' + v + '"') for v in loop[1]]
+            for e in exprs:
+                whole = resolve(e, names)
+                if whole is None:
+                    unresolved.append(e)
+                else:
+                    out.add(PREF + whole)
+    if unresolved:
+        sys.exit("premises.py: endpoint names that do not resolve to a "
+                 "literal, so their premises would go unaudited: "
+                 + ", ".join(sorted(unresolved)))
     return out
 
 
