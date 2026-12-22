@@ -6,7 +6,22 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 **Relative** means the indicated argument was checked with its stated hypotheses and general external inputs. **Conditional** means that a deduction is proved with one or more manuscript-specific premises, sometimes for a subcase. **Partial** indicates supporting proofs or only part of the statement. **Open** means the manuscript claim still needs a proof in Lean. This classification assesses formal coverage only.
 
-The premises behind these entries are inventoried in [Premises.md](Premises.md) and stated in human language in [Premises.tex](Premises.tex): 74 predicates, of which 29 are results from the literature.  No endpoint named in this register assumes an argument of the manuscript as a hypothesis: the six such predicates in the development are carried only by the superseded packet route of §§8 and 21.1 and by `ProductTail.pointwise`.
+The 38 blocks below are the historical register. They are identical to the
+numbered statements in the December 22 revision. The pages and lines quoted
+under each item refer to the source identified above. See [Submission.tsv](Submission.tsv)
+for December 22 locations and statement hashes. [Final.tsv](Final.tsv)
+associates the 28 classical items with the explicit checks. The
+[verification table](../verification/final.tsv) links each of these to the
+source line, full type hash, graph hash and predicate names. The complete
+types in [statements.txt](../verification/statements.txt) determine the exact
+quantifiers. See [Status.md](Status.md) for limitations.
+
+The wider set of 652 checks includes internal results. The 77 names
+in [Premises.md](Premises.md) refer to that set. Data and general
+mathematical assumptions remain to be supplied. The classification
+concerns a relative proof, with a narrower profile class in 21.2.
+The Hilbert rows describe older experiments, outside this project's
+classical verification claim.
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
@@ -19,10 +34,10 @@ The premises behind these entries are inventoried in [Premises.md](Premises.md) 
 | [Lemma 2.2](#item-2-2) | 8 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
 | [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
 | [Lemma 4.1](#item-4-1) | 10 | Relative | ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. |
-| [Lemma 6.1](#item-6-1) | 16 | Relative | StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md). |
+| [Lemma 6.1](#item-6-1) | 16 | Relative | The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis. |
 | [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
 | [Lemma 10.1](#item-10-1) | 28 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
-| [Lemma 11.1](#item-11-1) | 30 | Relative | [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md). |
+| [Lemma 11.1](#item-11-1) | 30 | Relative | The finite-prime identity is Transfer.lemma_11_1. See [Premises.tex](Premises.tex) for the conversion of the Popa–Zagier formula at index (m+1)², the Lau–Wu moment at m = z = 2 and the evaluation ζ(2)³. The Lean trace and norm statements are supplied as parameters. |
 | [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
 | [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
 | [Lemma 14.1](#item-14-1) | 35 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
@@ -33,11 +48,11 @@ The premises behind these entries are inventoried in [Premises.md](Premises.md) 
 | [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) proves bounded codimension for α below one half and both counts using the joint law. |
 | [Theorem 20.1](#item-20-1) | 49 | Relative | Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs. |
 | [Corollary 20.2](#item-20-2) | 53 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
-| [Theorem 20.3](#item-20-3) | 53 | Relative | Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. VaryProjection.simultaneous_and_plus proves the moving pair and plus-space conclusions. VaryProjection.Trimmed.moving_joint proves the window bound and polylog_joint its specialization. |
+| [Theorem 20.3](#item-20-3) | 53 | Relative | VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters. |
 | [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
 | [Theorem 20.5](#item-20-5) | 57 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
-| [Theorem 21.1](#item-21-1) | 60 | Relative | Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. Both coefficient limits are proved: `first_coefficients_hold` discharges `FirstCoefficients` (21.4) and `mixed_coefficients_hold` discharges `MixedCoefficients` (21.5), each for every order, every finite set of excluded primes and every test. `mixed_all` discharges the mixed trace `MixedTrace`. [The §8 lattice counting for the differentiated terms](proofs/RankSeparated.md) is proved, so `rank_theorem_free` and `derivative_theorem_free` assume no `RankSeparated`: they carry the premises of §§5-8 and 20-21. The Mellin contour input of §§6-9 is no longer among them: `MellinBounds.contour_holds` proves it and `inputs_hold` discharges the bundle. Neither is the shift with a pole of order `j+1`: `DiffTrace.shift_holds` proves `GaussianShift`, and the free statements no longer take it or the divisor bound. Arithmetic transfer is still a premise. |
-| [Proposition 21.2](#item-21-2) | 61 | Relative | The two harmonic limits are proved in the monomial form `TestData`, which is what the rest of §21 consumes: `harmonic_modes` gives both, and all four of its obligations are discharged -- `first_all`, [`mixed_all_free`](proofs/RankSeparated.md), `first_coefficients_hold` and `mixed_coefficients_hold`. `moments_free` states it with none of them assumed. `Residue.identify` puts the mixed limit in the displayed shape, the product of the two means plus the inner product of the two forms on [0,a]x[0,1]. The passage from monomials to a general polynomial pair is by linearity and appears inside `Residue.conditional_rank` with the Legendre optimization, not as a separate statement of the proposition. |
+| [Theorem 21.1](#item-21-1) | 60 | Relative | [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles. |
+| [Proposition 21.2](#item-21-2) | 61 | Partial | [Polynomial moments](../QuadraticTwists/ZPolynomialMoments.lean) proves both limits for arbitrary finite real coefficient vectors on the common parity index set and all finite local Hecke sums. polyY_formula factors out the mollifier. polyE_formula identifies the kernel. poly_first and poly_mixed lift monomial limits for smooth functions without support assumptions. polynomial_moments obtains the actual arithmetic limits when each profile satisfies Rank.Test, hence vanishes from some c < a onwards. An arbitrary smooth profile on [0,a] can be nonzero at a. The supplementary argument for these profiles is on paper. Residue.CoefficientLimits pertains to a conditional rank route and is absent as a hypothesis of the polynomial result. |
 | [Theorem 22.1](#item-22-1) | 66 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
 | [Corollary 22.2](#item-22-2) | 67 | Open | The arithmetic specialization of the Hilbert result is open. |
 | [Corollary 22.3](#item-22-3) | 67 | Open | The local limiting law and conditioning on boxes are open. |
@@ -264,7 +279,7 @@ In particular $|A_K|\ll K^{-1/2}$.
 
 ## Item 6.1
 
-Lemma 6.1, page 16, TeX lines 1126–1155. **Relative.** StationaryPhase.lemma_6_1 proves the signed main term and uniform error for Q²v ≤ K^(1−η) and every positive u. See the [proof and precise external inputs](proofs/StationaryPhase.md).
+Lemma 6.1, page 16, TeX lines 1126–1155. **Relative.** The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis.
 
 ```tex
 \begin{lemma}\label{lem:saddle}
@@ -342,7 +357,7 @@ in the permitted twists,
 
 ## Item 11.1
 
-Lemma 11.1, page 30, TeX lines 2170–2176. **Relative.** [Transfer.lemma_11_1](proofs/EulerTruncation.md) proves the exact finite-prime identity. Transfer.eulerExpansion supplies the full truncation argument from Hecke multiplication and the prime bound. The trace and norm inputs are recorded in [Transfer](proofs/Transfer.md).
+Lemma 11.1, page 30, TeX lines 2170–2176. **Relative.** The finite-prime identity is Transfer.lemma_11_1. See [Premises.tex](Premises.tex) for the conversion of the Popa–Zagier formula at index (m+1)², the Lau–Wu moment at m = z = 2 and the evaluation ζ(2)³. The Lean trace and norm statements are supplied as parameters.
 
 ```tex
 \begin{lemma}\label{lem:Mlocalize}
@@ -558,7 +573,7 @@ tends to one in both measures.
 
 ## Item 20.3
 
-Theorem 20.3, page 53, TeX lines 3891–3904. **Relative.** Arithmetic.VariableList.small_products gives the fixed-size list bound for both laws. VaryProjection.simultaneous_and_plus proves the moving pair and plus-space conclusions. VaryProjection.Trimmed.moving_joint proves the window bound and polylog_joint its specialization.
+Theorem 20.3, page 53, TeX lines 3891–3904. **Relative.** VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters.
 
 ```tex
 \begin{theorem}\label{movingpair}
@@ -617,7 +632,7 @@ For each $\varepsilon>0$,
 
 ## Item 21.1
 
-Theorem 21.1, page 60, TeX lines 4443–4462. **Conditional.** Rank, DerivativeResidue and RankTail include the optimized bound, exponential decay and simple-zero deduction. The first coefficient limits (21.4) are proved at every order by [`first_coefficients_limit`](proofs/RankCoefficients.md), and `first_coefficients_hold` discharges the `FirstCoefficients` obligation of the bridge. The mixed coefficient limits (21.5) are proved at every pair of orders by `mixed_coefficients_limit`, and `mixed_coefficients_hold` discharges the `MixedCoefficients` obligation. The mixed trace `MixedTrace` is discharged by [`mixed_all`](proofs/RankMixedTrace.md): the double Poisson route of §§6-7 is run with the two differentiated weights, through `lemma_rank`, `RankSplitDual`, `RankDiagonalBound.diagonal_estimate` and `RankConstruction`.  `rank_theorem` and `derivative_theorem` therefore carry none of the four obligations.  [The lattice counting of §8 for the differentiated stationary terms](proofs/RankSeparated.md) is proved as well, so `rank_theorem_free` and `derivative_theorem_free` assume no `RankSeparated`.  The differentiated profile is the smooth profile of §6 against the same vertical line times the bounded modifier of the differentiated kernel, the line of §6 lies inside its strip because the tilt `T J = log (K J · q)` is at least `log (K J)`, and the Mellin mass costs only the two caps of the fixed orders; the §6 transfer is then applied with the density as a parameter, and the lattice estimate of §8 and the cost absorption of §6 are independent of the weights.  What the free statements assume is the premises of §§5-8 and 20-21, less the two contour inputs; arithmetic transfer is one of them, supplied as `Transfer.Inputs`.  [The shift with a pole of order `j+1`](proofs/GaussianShift.md), `DiffTrace.GaussianShift`, is proved, so `rank_theorem_free`, `derivative_theorem_free` and `mixed_all_free` no longer assume it; `DiffTrace.PolyShift`, its analogue for a polynomially growing test function and the form the diagonal estimate needs, is proved as well.  The Mellin contour input of §§6-9, `MellinBounds.Contour`, is no longer assumed: [it is proved](proofs/ContourShift.md) from Mathlib's Cauchy-Goursat theorem, `inputs_hold` discharges the bundle `MellinBounds.Inputs`, and the free statements no longer take it.
+Theorem 21.1, page 60, TeX lines 4443–4462. **Relative.** [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles.
 
 ```tex
 \begin{theorem}\label{thm:ranktails}
@@ -644,7 +659,7 @@ at least $37/64-o(1)$ of the forms have a simple central zero.
 
 ## Item 21.2
 
-Proposition 21.2, page 61, TeX lines 4516–4527. **Relative.** DerivativeResidue proves the residue calculation and polynomial identities. The two displayed limits are `TestData`, the monomial form of the two harmonic limits, and `harmonic_modes` proves both from the four obligations of §21.1. All four are now discharged: `first_all` gives `FirstTrace`, [`mixed_all_free`](proofs/RankSeparated.md) gives `MixedTrace`, and `first_coefficients_hold` and `mixed_coefficients_hold` give the coefficient limits (21.4) and (21.5) at every order and every pair of orders. `moments_free` states the proposition with none of the four assumed, carrying the premises of §§5-8 and 20-21; the Mellin contour input of §§6-9 is [proved](proofs/ContourShift.md) and the [shift with a pole of order `j+1`](proofs/GaussianShift.md) is proved, so neither is assumed. `Residue.identify` identifies the mixed limit `Residue.action` with the displayed expression: the product of the two means `Jg(0)+j J^2g(0)` and the inner product of the two forms `Rank.Form` over [0,a]x[0,1]. The earlier entry recorded the differentiated trace asymptotics and (21.5) as open; both are theorems. What is not stated as a single theorem is the proposition for an arbitrary real polynomial pair: the moments are linear and bilinear in the polynomials, and that linear combination is taken inside `Residue.conditional_rank` together with the Legendre optimization.
+Proposition 21.2, page 61, TeX lines 4516–4527. **Partial.** [Polynomial moments](../QuadraticTwists/ZPolynomialMoments.lean) proves both limits for arbitrary finite real coefficient vectors on the common parity index set and all finite local Hecke sums. polyY_formula factors out the mollifier. polyE_formula identifies the kernel. poly_first and poly_mixed lift monomial limits for smooth functions without support assumptions. polynomial_moments obtains the actual arithmetic limits when each profile satisfies Rank.Test, hence vanishes from some c < a onwards. An arbitrary smooth profile on [0,a] can be nonzero at a. The supplementary argument for these profiles is on paper. Residue.CoefficientLimits pertains to a conditional rank route and is absent as a hypothesis of the polynomial result.
 
 ```tex
 \begin{proposition}\label{prop:rankmom}

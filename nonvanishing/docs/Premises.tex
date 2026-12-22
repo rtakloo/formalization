@@ -4,106 +4,72 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 
-\title{What the formalization of \S\S1--21 takes for granted}
+\title{Premises and scope of the Lean proofs for Sections 1--21}
 \author{A register of premises, compiled from the Lean development}
 \date{22 December 2026}
 
 \newcommand{\lean}[1]{\texttt{\hyphenchar\font=`\-\relax #1}}
 \newcommand{\pname}[1]{\medskip\noindent\textbf{\lean{#1}}\par\nopagebreak}
 
-\sloppy
+\raggedright
 \emergencystretch=3em
 
 \begin{document}
 \maketitle
 
 \section{Scope and method}
+This register accompanies the relative Lean development of
+Ramin Takloo-Bighash's \emph{Quadratic twists of modular and Hilbert modular
+forms in a single weight}. The numbered statements are transcribed in
+\lean{docs/Claims.md}. The classical part ends at Section~21. Proposition~21.2
+uses a wider class of profiles in print than in Lean. In Lean each smooth
+profile vanishes from some $c<a$ onwards. For those profiles,
+\lean{polynomial\_moments} proves both limits for arbitrary fixed real
+coefficient vectors of common parity and an arbitrary finite local Hecke
+test. The paper's sharp endpoint case is discussed separately in the
+analytic supplement.
 
-The Lean development formalizes \S\S1--21 of \emph{Quadratic twists of
-modular and Hilbert modular forms in a single weight} (source SHA-256
-\texttt{0df8d62c\dots b456d9}) \emph{relative} to results from the
-literature.  Every original deduction of the manuscript is proved in
-Lean; standard and cited results may stand as hypotheses.  This document
-lists, in human language, every statement that is taken for granted.
-Sections 22--30 are out of scope.
+The 652 distinct declarations checked by \lean{tools/coverage.py}
+include the 53 entries of \lean{docs/Final.tsv} for the 28 numbered
+classical results and their applications. The broader list includes
+intermediate steps and alternative proofs. The predicate audit reports
+\textbf{77} names on this broader list. Of these, 31 name external inputs,
+six are bundles, 32 describe objects or test conditions, seven are
+internal proof steps taken as hypotheses in some auxiliary results, and
+one names a witness obtained by an existence proof.
 
-A premise here means a \emph{proposition-valued} predicate that no
-theorem of the development discharges and that some tracked endpoint
-takes as a hypothesis.  The list is computed by \lean{tools/premises.py}
-from a kernel-level dump of every declaration's hypotheses, as the least
-fixed point of ``concluded with all of its own hypotheses already
-discharged''; the endpoints are the 633 theorems with coverage
-checks in \lean{tools/coverage.py}, which after today's repairs include
-every entry of the claim register.  As of 22 December 2026 the surface
-has \textbf{74} entries: 29 results from the literature, 5 bundles of
-other premises, 7 arguments of the manuscript standing as hypotheses, 32
-conditions on the objects of a statement, and 1 artifact of the audit.  Section~2 below
-adds the assumptions that are \emph{data} rather than propositions, which
-a predicate-level audit cannot see.
+The script \lean{tools/premises.py} starts from project predicate names
+in the binder types of each declaration. It excludes a head if some
+declaration concludes it with all its own predicate heads already
+excluded, iterating from the empty set. This syntactic procedure does
+not resolve specializations, raw inequalities or data. Section~2
+discusses the latter. The separate check in \lean{tools/final.py} inspects
+direct predicate names before this exclusion. The last column of
+\lean{verification/final.tsv} records internal names in the dependency
+graph. Some occur in auxiliary lemmas whose arguments the final proof
+supplies. For quantifiers and conventions consult the Lean sources
+and \lean{verification/statements.txt}.
 
-Nothing else is assumed: the transitive axiom union of every theorem in
-the development is \lean{propext}, \lean{Classical.choice},
-\lean{Quot.sound} --- Lean's own axioms --- with no \lean{sorry}, no
-\lean{admit} and no project axiom.
+The transitive axiom union is \lean{propext}, \lean{Classical.choice}
+and \lean{Quot.sound}. The audit checks the project for proof
+placeholders and additional axioms. It does not construct parameters
+or verify a mathematical translation.
 
-\paragraph{Two corrections made while compiling this list.}
-The surface stood at 54 entries yesterday.  Compiling this document
-turned up two reasons it was short of the truth, both now repaired.
-
-First, \lean{tools/premises.py} resolved the tracked endpoints with a
-pattern that understood only a prefix assigned a bare string literal.
-Forty-nine endpoints whose names are built from a chained prefix, as in
-\lean{intervals = joint + "Intervals."}, or from a loop over literal
-suffixes, were skipped in silence, and eleven premises that those
-endpoints carry never reached the surface --- among them two genuine
-results from the literature, the Kohnen--Zagier sign and the Gaussian
-method of moments.  The resolver now follows chained prefixes and loop
-variables and \emph{fails} on a name it cannot resolve.
-
-Second, eleven theorems named in the claim register had no coverage check
-at all, so they were not tracked endpoints and their premises were
-invisible to the audit for the same reason: Theorem 20.1 and Corollary
-20.2, Theorems 20.4 and 20.5, Lemma 4.1, two scaled-sum items, two
-residue items, the intersection limit and the small products.  They are
-now checked, and nine further premises came with them, including Siegel's
-bound in two formulations, the Balkanova--Frolenkov formula and the
-Thorner--Zaman density --- all cited by the manuscript, none of them
-previously recorded as assumed.
-
-Together these took the surface from 54 to \textbf{74}.  Both repairs are
-in \lean{tools/premises.py} and \lean{tools/coverage.py}; the audit now
-fails rather than passing in silence in either situation.
-
-\paragraph{How to read the ratings.}
-Each item says whether the statement is well known, with a reference
-where it is.  Where it is not a standard citable result --- the
-manuscript's own arguments, and a few bespoke packagings --- there is an
-assessment of the work a Lean proof would take, in the environment this
-project uses (Lean 4.19.0, Mathlib v4.19.0).  \emph{Routine} means the
-pieces are in Mathlib and only assembly is needed; \emph{moderate} means
-a self-contained development of a few hundred lines; \emph{hard} means a
-substantial project; \emph{out of reach} means it needs theory that
-Mathlib does not have at all.
-
-\section{Assumed as data, not as propositions}
+\section{Input data}
 
 These are structures the theorems quantify over.  They are not
 predicates, so the premise audit does not see them, but a reader should
 know that the development never constructs one.
 
 \pname{Arithmetic.Population}
-A natural number $\ell>0$, a dimension $d>0$, and a basis
-$f_1,\dots,f_d$ of Mathlib's space $\mathrm{CuspForm}(\Gamma(1),2\ell)$
-of level-one cusp forms of weight $2\ell$, each of which is a normalized
-Hecke eigenform: $a_f(1)=1$ and
-$a_f(pm)+p^{2\ell-1}a_f(m/p)\,[p\mid m]=a_f(p)a_f(m)$ for every prime
-$p$ and every $m>0$.
-\emph{Well known} that such a basis exists (simultaneous
-diagonalization of the Hecke algebra on $S_{2\ell}(\mathrm{SL}_2(\mathbb
-Z))$; see any text, e.g.\ Diamond--Shurman, \S5.8).  It is not
-constructed here: the development is a statement about any family of
-such data.  Formalizing existence is \emph{out of reach} --- Mathlib has
-the space of cusp forms but no Hecke operators on it.
+Write $K=2\ell$ with $\ell>0$. Only weights with $d=\dim S_K>0$
+supply a population. In particular this excludes $K=14$.
+The input is a basis $f_1,\ldots,f_d$ of level-one cusp forms with
+$a_f(1)=1$ and $a_f(pm)+p^{2\ell-1}a_f(m/p)[p\mid m]=a_f(p)a_f(m)$
+for primes $p$ and $m>0$. The usual construction uses simultaneous
+diagonalization and normalization of Hecke eigenforms. This construction
+is external. The positive dimension restriction is automatic for
+sufficiently large even weights by the dimension formula.
 
 \pname{Arithmetic.Twist}
 A modulus $q>0$ with a primitive Dirichlet character $\chi$ modulo $q$
@@ -111,30 +77,28 @@ satisfying $\chi^2=1$.  Mathlib has all of this; instances exist and the
 development could construct them.  Taken as data only for uniformity.
 
 \pname{Arithmetic.Continued}
-For each form and twist, an entire continuation of the twisted
-$L$-function agreeing with a convergent Dirichlet series on a right
-half-plane, together with the estimates collected in \lean{PairData}.
-\emph{Well known} for twists of level-one eigenforms (Hecke's
-construction; see Iwaniec, \emph{Topics in Classical Automorphic Forms},
-Ch.~7).  The module's own docstring records that its construction
-``remains open in this project''.  \emph{Out of reach} in Mathlib, which
-has no functional equation for modular $L$-functions.
+For each basis form and the chosen twist, supply an entire function
+$L_f$ agreeing with $\sum_{m\ge1}\chi(m)a_f(m)m^{-s}$ for
+$\Re s>\ell+1$. Its central value is $L_f(\ell)$. Analytic continuation
+gives uniqueness, as checked in \lean{Continued.unique}.
+The functional equation and the joint estimates appear separately.
 
 \pname{Rank.Legendre}
-A family $P_0,P_1,\dots$ of smooth functions on $\mathbb R$ which, on
-each finite index set, spans the same space as the monomials and is
-orthogonal with $\int_0^1 P_iP_j = \delta_{ij}/(2j+1)$.  The shifted
-Legendre polynomials.
-\emph{Well known} (Szeg\H{o}, \emph{Orthogonal Polynomials}, \S4.1).
-Mathlib has no Legendre polynomials, so constructing the family is
-\emph{moderate} work (Gram--Schmidt on $L^2(0,1)$, or Rodrigues'
-formula and a direct computation of the normalization).
+Use the ordinary Legendre polynomials on $[-1,1]$ with $P_j(1)=1$.
+The fields of \lean{Rank.Legendre} require smoothness, membership in the
+monomial span indexed by $I_n=\{0\le j\le n:j\equiv n\bmod2\}$ for each
+$j\in I_n$, and
+$\int_0^1P_iP_j=\delta_{ij}/(2j+1)$ for $i,j\in I_n$.
+The product is even, so the integral is half its integral on $[-1,1]$.
+The restriction to a common parity matters, since
+$\int_0^1 P_0 P_1=1/2$. See [DLMF], Tables 18.3.1 and 18.9.1. The additional Bonnet recurrence fixes the standard normalization
+for the specializations that use it.
 
 \section{Results from the literature}
 
-Twenty-nine entries.  Every one is a statement the manuscript itself
-cites or calls standard; the bracketed keys are the manuscript's
-bibliography.
+The 31 entries below include general theorems and their specialized forms.
+Bracketed citation keys refer to the article bibliography. The precise Lean
+statements take precedence over the descriptions here.
 
 \subsection*{Automorphic input}
 
@@ -174,47 +138,79 @@ multiplicative structure of the eigenvalues; as stated for the supplied
 data it is \emph{moderate}.
 
 \pname{Arithmetic.Transfer.EichlerSelberg}
-A normalized square-index Eichler--Selberg trace formula: for each $m$,
-eventually in the family, twice the $m$-th index sum plus the divisor
-terms equals the weight term minus the elliptic sum
-$\sum_t H(m,t)\sin(k\theta_{m,t})$ plus the signed divisor terms, with
-the divisor and hyperbolic contributions kept separate.
-\emph{Well known}: Popa--Zagier [PZ], the elementary proof; Zagier's
-appendix in Lang, \emph{Introduction to Modular Forms}.  \emph{Out of
-reach.}  \textbf{Outstanding:} the specialized expressions in the Lean
-statement have not been compared clause by clause with the printed
-normalization.
+Set $n=m+1$, $h=K-1$ and $\cos\alpha_t=t/(2n)$ with
+$0<\alpha_t<\pi$. For each fixed $m\ge0$, eventually in the family,
+\begin{align*}
+ 2\sum_f\lambda_f(n^2)+\sum_{d\mid n^2}(d/n)^h
+ &=\frac h{6n}-\sum_{|t|<2n}\frac{\mathcal H(4n^2-t^2)\sin(h\alpha_t)}
+                                      {n\sin\alpha_t}\\
+ &\quad+\sum_{d\mid n^2}\operatorname{sgn}(d-n)(d/n)^h .
+\end{align*}
+In Popa--Zagier [PZ], pp.~107 and 110, Corollary~1, put
+$w=K-2>0$ and use index $n^2$. The difference between the full
+and cuspidal traces contributes the divisor sum on the left. Divide
+by $n^h$. Each repeated root contributes $h/(12n)$, since
+$\mathcal H(0)=-1/12$. In the interior the conjugate roots give the
+sine quotient. For $dd'=n^2$, $d<d'$, the two exterior signs of
+$d+d'$ together give $((d')^h-d^h)/n^h$. The last sum is zero for $n=1$.
 
 \pname{Arithmetic.Transfer.SymmetricSquare}
-The norm identity $\omega_i\,L_i=c\,Z$ and the second-moment limit
-$\operatorname{mean}_i L_i^2\to Z^3$, where $L_i$ is the
-symmetric-square $L$-value at one with the Euler product evaluated.
-\emph{Well known}: Lau--Wu [MLW], Prop.~6.1, at $m=z=2$.  \emph{Out of
-reach.}  \textbf{Outstanding:} as above, the evaluated Euler product
-and the constants have not been checked against the source.
+With $Z=\zeta(2)$ and $L_f=L(1,\operatorname{sym}^2 f)$, the two
+requirements are $\omega_f L_f=12Z/(K-1)$ and
+$\sum_f\omega_f L_f^2\to Z^3$. The first agrees with [BF], (2.12),
+and the definition before Lau--Wu [MLW], Proposition~6.1.
+Take $m=z=2$ and $0<\eta<1/31$ in that proposition. Its last
+clause gives the full family since $\Re z\ge0$. Dividing the local
+factor of $L_f$ by $(1-p^{-2})^{-1}$ gives
+$w_p=\sum_{j\ge0}p^{-j}\mathcal U_{2j}$ in the notation of Section~11.
+The Sato--Tate mean of $w_p^2$ is $\sum_{j\ge0}p^{-2j}$ by orthogonality.
+Multiplying the local means and restoring the two factors of $Z$
+gives $Z^3$. The limit uses the unnormalized Petersson sum.
 
 \pname{Arithmetic.Joint.LogTilt.CentralNonnegative}
 Eventually in the family, every central value of the instance is
 nonnegative.
 \emph{Well known}: the sign consequence of the Kohnen--Zagier formula
 [KZ], which expresses the central value as a square times a positive
-factor, with Waldspurger [Wal] behind it; the manuscript uses it in
+factor for the compatible sign ([KZ], Theorem~1, (3), pp.~176--177). The manuscript uses it in
 \S17.1 (``here $L_i\ge 0$ by the Kohnen--Zagier formula'').
 \emph{Out of reach.}
 
 \subsection*{Analytic number theory}
 
 \pname{Arithmetic.Sieve.PrimeEstimates}
-There is a constant $M$ with, for all real $x\ge 1$, Mertens' weighted
-sum $\left|\sum_{p\le x}\frac{\log p}{p}-\log x\right|\le M$ and the
-product bound $\prod_{p\le x}(1-1/p)^{-1}\le M\log x$ (with the matching
-lower bound).
-\emph{Well known}: Mertens' first and third theorems; Hardy--Wright,
-\emph{An Introduction to the Theory of Numbers}, Thms.~425--429;
-Iwaniec--Kowalski, \S2.  \textbf{Not in Mathlib at all.}  A Lean proof
-is \emph{hard} but elementary: Chebyshev's $\vartheta$ estimates, then
-partial summation.  This premise has the widest reach of any in the
-development.
+One $M\ge0$ works for every real $x\ge1$ in
+\[
+ \left|\sum_{p\le x}\frac{\log p}{p}-\log x\right|\le M,\qquad
+ \prod_{p\le x}(1-1/p)^{-1}\le (1+M)(1+\log x).
+\]
+These follow from Mertens' first and third theorems by enlarging the
+constant on a bounded interval. The product at $x=1$ is one.
+The code uses the logarithm of the upper bound and requires no lower bound.
+
+\pname{Arithmetic.Sieve.SmallProduct.SW}
+For every $A>0$ some $C_A\ge0$ works for every primitive nonprincipal
+character $\chi$ modulo $N$ and $2\le z\le y$, $N\le(\log z)^A$, in
+\[
+ \left|\sum_{z<p\le y}\frac{\Re\chi(p)}p\right|\le C_A/\log z .
+\]
+Use R.~C. Vaughan, \href{https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf}{Math 568, Chapter 11},
+p.~378, Corollary~21, (37). Sum over the reduced classes against $\chi$.
+The main term cancels. The factor $\varphi(N)\le(\log x)^A$ is absorbed
+in the exponential saving, giving $O_A(x/\log^2 x)$ for $x\ge z$.
+Partial summation costs two endpoint terms and
+$O_A(\int_z^y dx/(x\log^2x))$.
+
+\pname{Arithmetic.Sieve.SmallProduct.EulerAtOne}
+For every real nonprincipal character $\chi$ modulo $N$,
+$\prod_{p\le x}(1-\chi(p)/p)^{-1}\to |L(1,\chi)|$ in increasing prime
+order. At fixed modulus the preceding prime estimate applies eventually
+also to imprimitive characters. Abel summation gives uniform convergence
+of the linear logarithmic terms for real $1\le s\le2$. The higher powers
+converge absolutely and uniformly. The factors are positive, including
+the factors 1 at primes dividing $N$. Pass to $s=1$ from above by
+continuity of the Dirichlet series there. No uniform rate in $N$ is
+assumed in this premise.
 
 \pname{Arithmetic.Joint.PrimeSpan.DyadicPrimes}
 For every $b<1$, eventually in $x$, the primes in $[x,2x)$ number at
@@ -225,46 +221,54 @@ Bertrand's postulate and the central-binomial machinery but no
 Chebyshev lower bound in this form; \emph{moderate}.
 
 \pname{Arithmetic.MixedInput.AdditiveDavenport}
-There is $C>0$ with
-$\left|\sum_{n\le N}\mu(n)e(jn/q)\right|\le C\,N/(\log N)^3$,
-uniformly in the modulus $q$ and the residue $j$.
-\emph{Well known}: Davenport's estimate with exponent three, as cited by
-the manuscript through Green--Tao [GT], Example 3, (1.3) and \S5;
-Davenport, \emph{Multiplicative Number Theory}, \S25.  \emph{Hard} ---
-it needs Vinogradov's method or the zero-free region.
+There exists $C>0$ such that for all $q\ge1$, $j\bmod q$ and integers
+$N\ge0$,
+\[
+ \left|\sum_{1\le n\le N}\mu(n)\exp(2\pi ijn/q)\right|
+ \le C N/(1+\log(N+1))^3 .
+\]
+Use Davenport's estimate, as in Green--Tao [GT], Example~3, (1.3)
+and \S5. The frequencies are rational. The uniform estimate at large
+$N$ extends to bounded positive $N$ by enlarging the constant. At zero
+the sum is empty.
 
 \pname{Exceptions.Density}
-The Thorner--Zaman zero-density estimate [TZ], Thm.~1.2 in degree one,
-specialized to rational characters and height one.
-For a family of characters and all $Q\ge1$, $0\le\sigma\le1$:
-$\sum_{\chi}N(\chi,\sigma)\le B(AQ)^{C(1-\sigma)}$ with absolute
-$A\ge1$, $B,C>0$.
-\emph{Well known}: Thorner--Zaman [TZ], Thm.~1.2 in degree one,
-specialized to rational characters at height one.  \emph{Out of reach.}
-Carried by Theorem 20.1 and Corollary 20.2 of the register.
+Take the primitive Dirichlet characters of conductor at most $Q$
+and count nontrivial zeros with $\Re\rho>\sigma$ and $|\Im\rho|\le1$,
+with multiplicity. Thorner--Zaman [TZ], Theorem~1.2 in degree one at
+height one, gives constants $A\ge1$, $B,C>0$ with
+$\sum_\chi N(\chi,\sigma)\le B(AQ)^{C(1-\sigma)}$ for $Q\ge1$ and
+$0\le\sigma\le1$. The abstract \lean{Zeros} structure requires coverage
+of every such character and a count at least one for each character with
+such a zero. The displayed bound is a separate hypothesis for that
+structure. Applications use it in Theorem~20.1 and Corollary~20.2.
 
 \pname{Arithmetic.Large.Siegel}
-For every $t>0$ there is $d>0$, independent of the modulus, with
-$L(1,\chi)\ge d\,n^{-t}$ for every real nonprincipal $\chi$ modulo $n$.
-\emph{Well known}: Siegel's ineffective lower bound; Davenport,
-\emph{Multiplicative Number Theory}, Ch.~21.  \emph{Out of reach.}
+For every $t>0$ there is $d>0$ such that $L(1,\chi)\ge d n^{-t}$
+for every nonprincipal real character modulo $n$. Use Vaughan,
+Chapter~11, Theorem~14, p.~362. If one starts with the primitive
+inducing character, the additional Euler factors are bounded below by
+$\prod_{p\mid n}(1-1/p)\gg1/(1+\log n)$. Take exponent $t/2$ first.
 
 \pname{Arithmetic.Sieve.SmallProduct.Siegel}
-The same allowance as a zero-free disc: for every $\varepsilon>0$ there
-is $c>0$ with $L(s,\chi)\neq0$ whenever $|s-1|\,N^{\varepsilon}\le c$,
-for primitive nontrivial $\chi$ modulo $N$.  Ineffective, uniform in the
-modulus.
-\emph{Well known}: Davenport, Ch.~14 and 21.  \emph{Out of reach.}
+For each $\varepsilon>0$ there is an ineffective $c>0$ such that
+$L(s,\chi)\neq0$ if $|s-1|N^\varepsilon\le c$, for every primitive
+nonprincipal character modulo $N$, including complex characters.
+Vaughan, Chapter~11, Theorem~3, p.~342, excludes all but a possible
+real zero of a quadratic character. Since
+$\log(5N)\ll_\varepsilon N^\varepsilon$, choose $c$ small enough
+that the closed disc lies in that region. Corollary~15, p.~364,
+excludes the possible real zero after a further decrease of $c$.
 
 \pname{Arithmetic.Large.MertensAP}
-For a fixed modulus and any $\chi$:
-$\frac1t\sum_{p\le e^{t}}\mathrm{Re}\,\chi(p)\frac{\log p}{p}\to1$ if
-$\chi$ is principal and $\to0$ otherwise.  No uniformity in the modulus.
-\emph{Well known}: Mertens in arithmetic progressions in character form;
-Apostol, \emph{Introduction to Analytic Number Theory}, Thms.~4.10 and
-7.3.  The nonprincipal case is equivalent to $L(1,\chi)\neq0$, which
-Mathlib now has (\lean{LFunction\_ne\_zero\_of\_one\_le\_re}), so this is
-\emph{moderate to hard} rather than out of reach.
+For a fixed modulus and any $\chi$,
+$t^{-1}\sum_{p\le\exp t}\Re\chi(p)\log p/p$ tends to one for
+the principal character and to zero otherwise. For the principal
+character remove the finitely many primes dividing the modulus from
+Mertens' weighted sum. Otherwise apply the fixed-modulus consequence of
+Vaughan, Corollary~21, (37), as in the proof of \lean{SmallProduct.SW}.
+Partial summation with $(\log x)/x$ and the bound $O_\chi(x/\log^2 x)$
+gives $O_\chi(1+\log t)$ before division by $t$.
 
 \pname{Arithmetic.Large.Weight}
 There are $C>0$ and $K_0$ with $0<\omega_i\le C\log K/K$ for every
@@ -274,13 +278,15 @@ Lau--Tsang size bound, p.~232, (1.5).  \emph{Out of reach} (it is a
 statement about the Petersson norms).
 
 \pname{Arithmetic.Large.Cubic}
-For every $t>0$, eventually in the family, the central values embed in a
-finite nonnegative family $v_1,\dots,v_m$ with
-$\sum_i v_i^{3}\le C\,(Kq)^{1+t}$.
-\emph{Well known in its parts}: nonnegativity is Lapid--Rallis [LR]; the
-cubic moment bound follows Petrow--Young, Thm.~1.5, (1.8), with $T=K$ and
-$\delta=1$.  The packaging into one statement is this project's own.
-\emph{Out of reach}: it rests on subconvexity.
+For each $t>0$, constants $C>0,K_0$ work whenever $K\ge K_0$,
+$q\le K$ and the root number is positive. The central values embed
+in a finite nonnegative family $v$ with $\sum_i v_i^3\le C(Kq)^{1+t}$.
+Nonnegativity follows from [LR]. Use [PY1], Theorem~1.5, (1.8) with
+$T=K$, $\delta=1$ for cube-free $q$. For general fundamental discriminants
+the argument needs [PY1], Section~13 with [PY2], Section~4, Lemma~4.2
+and its proof. See the article's Section~20 and the accompanying source
+notes for the shifted estimate, the sine phase and the zero frequencies.
+This specialization remains an explicit analytic input in Lean.
 
 \pname{ClassicalFour.BalkanovaFrolenkov}
 At even half weight and trivial twist, the harmonic second moment of the
@@ -291,36 +297,43 @@ $\mathrm{mean}_i\,\lambda_i(r)L_i^2
 with the tail summable and bounded for $r\le(K/4)^2$, for some Legendre
 pair $\varphi,\Phi$ and constants chosen simultaneously.
 \emph{Well known}: Balkanova--Frolenkov [BF], pp.~1361--1362, (6.1) and
-(6.2), at exponent $1/4$ with kernel index $K/2$.  \emph{Out of reach.}
+(6.2), at exponent $1/4$, with kernel index $K/2$ and $k=K/4$ in the
+tail estimate. For even $K/2$ the factor two cancels the half in the
+finite term. The derivative at the midpoint, the differential equation
+and the midpoint value follow from [BF], Corollary~5.2 and Lemmas~5.4
+and 5.8, equations (5.7) and (5.15).
 
 \pname{Exceptions.Ratio.Hadamard}
-For primitive nontrivial $\chi$ modulo $N$ there is a zero set
-$\{\rho\}$ with $\mathrm{Re}\,\rho\le 1$ such that, for real
-$1<\beta\le 2$,
-$\left|\frac{L'}{L}(\beta,\chi)\right|\le\frac1{\beta-1}+C$ and
-$\mathrm{Re}\sum_\rho(\beta-\rho)^{-1}
- =\mathrm{Re}\frac{L'}{L}(\beta,\chi)+\tfrac12\log\frac N\pi+O(1)$,
-together with the differentiated form
-$\left(\frac{L'}{L}\right)'(s)=-\sum_\rho(s-\rho)^{-2}+O(1)$ on
-$\tfrac12\le\mathrm{Re}\,s\le2$, $|\mathrm{Im}\,s|\le1$, all with one
-absolute constant $C$.
-\emph{Well known} as mathematics: the Hadamard partial-fraction formula
-for the completed primitive $L$-function; Davenport,
-\emph{Multiplicative Number Theory}, Ch.~12, (17)--(18).  The Lean
-packaging of the three clauses under a single constant is this
-project's own, and it is \textbf{not instantiated}: it is the one open
-trust assumption recorded as such.  \emph{Out of reach} in Mathlib,
-which has no Hadamard factorization for $L$-functions.
+For each nonprincipal primitive $\chi$ modulo $N$, take the zeros $\rho$
+of its order-one completed function with multiplicity. The zeros lie
+in $0\le\Re\rho\le1$. The Euler product gives
+$|L'/L(\beta,\chi)|\le-\zeta'/\zeta(\beta)\le 1/(\beta-1)+C$
+for real $1<\beta\le2$. With parity $e=0,1$ the real parts satisfy
+\[
+ \sum_\rho\Re\frac1{\beta-\rho}
+ = \Re\frac{L'}L(\beta,\chi)+\tfrac12\log(N/\pi)
+   +\tfrac12\psi((\beta+e)/2).
+\]
+Indeed remove any central zeros and center the genus-one product at
+$1/2$. Reflection makes the real part of its exponential coefficient
+zero. Pair $\rho$ with $1-\bar\rho$ to cancel the real parts of the
+centering terms, absolutely summable by the bounded strip and the
+convergence of the inverse squares. Restore the central zeros. Off
+the zeros, differentiation yields
+$(L'/L)'(s)=-\sum_\rho(s-\rho)^{-2}-\psi'((s+e)/2)/4$.
+The digamma term above and the trigamma term on
+$1/2\le\Re s\le2$, $|\Im s|\le1$ have absolute bounds, so one
+constant suffices. This is the classical Hadamard product argument
+for primitive Dirichlet functions. The three clauses remain parameters
+of the formal proof. See Section~20.2 and the supplementary source notes.
 
 \pname{Arithmetic.Sieve.OrderedAtOne}
-For a nonprincipal Dirichlet character $\chi$ modulo $N$, the ordinary
-partial sums $\sum_{m\le n}\chi(m)/m$ converge to $L(\chi,1)$.  No
-absolute convergence is claimed.
-\emph{Well known}: Dirichlet's test with the boundary theorem for
-Dirichlet series; Apostol, \emph{Introduction to Analytic Number
-Theory}, Thm.~12.5.  Mathlib has the $L$-function, Abel summation and
-the nonvanishing at one; \emph{moderate}, and the statement already
-speaks Mathlib's language.
+For a nonprincipal Dirichlet character $\chi$ modulo $N$ the ordinary
+partial sums of $\sum_{m\ge1}\chi(m)/m$ converge to $L(1,\chi)$.
+A whole period sums to zero, so the character partial sums are bounded
+by $N$. Abel summation gives uniform convergence of the Dirichlet
+series for real $1\le s\le2$. Use the series identity above one
+and continuity at one.
 
 \pname{Arithmetic.RankZetaGrowth.ZetaGrowth}
 For every strip $a\le\mathrm{Re}\,s\le b$ with $a<1$ there are $C\ge0$
@@ -354,14 +367,20 @@ Mathlib has Bohr--Mollerup and the Gamma limit formula but no Stirling
 series for $\Gamma$ and no uniform statement, so this is \emph{hard}.
 
 \pname{Arithmetic.EulerZero.EulerMaclaurin}
-For each $j\ge2$ there is $D>0$ such that, for every smooth $f$ with
-$f(0)=0$ and vanishing boundary derivatives up to order $j-1$, and every
-modulus $q>0$ and residue $b$,
-$\left|\sum_{m\equiv b\,(q)}f(m)-\frac1q\int_0^\infty f\right|
- \le D\,q^{\,j-1}\int_0^\infty|f^{(j)}|$.
-\emph{Well known}: the Euler--Maclaurin remainder along an arithmetic
-progression; Olver, Ch.~8, \S3, or Iwaniec--Kowalski, \S4.
-\textbf{Not in Mathlib}; \emph{moderate to hard}.
+For every integer $j\ge2$ there is $D_j>0$ as follows.
+Let $f$ be real and smooth on $(0,\infty)$ with $f(0)=0$, and let
+$f,f^{(j)}$ be integrable there. For $0\le n<j$ require
+$f^{(n)}(x)=O(x)$ at zero and $O(x^{-2})$ at infinity.
+For $q\ge1$ and $b\bmod q$,
+\[
+ \left|\sum_{\substack{m\ge0\\m\equiv b\pmod q}}f(m)
+       -q^{-1}\int_0^\infty f(x)\,dx\right|
+ \le D_j q^{j-1}\int_0^\infty|f^{(j)}(x)|\,dx.
+\]
+Apply the shifted Euler--Maclaurin formula to $f(qx)$ with mesh one.
+The lower-order boundary terms vanish at both ends. The periodic
+Bernoulli remainder gives $D_j=\sup_{[0,1]}|B_j|/j!$ and the change of
+variable gives $q^{j-1}$. The zero residue class includes $m=0$.
 
 \pname{DoublePoisson.Formula}
 For smooth compactly supported $F$ on $\mathbb R^2$, every $N>0$ and all
@@ -374,18 +393,23 @@ negative Fourier kernel.
 one-dimensional Poisson summation; iterating it is \emph{moderate}.
 
 \pname{Active.Fourier}
-Two statements.  (i) Fourier inversion: for continuous integrable $g$
-with integrable transform, $g$ is recovered from $\widehat g$.
-(ii) The Fresnel identity: for smooth compactly supported $g$, $\sigma
-=\pm1$ and $a>0$,
-$\int g(h)e(-\sigma a h^2)\,dh
- = e(-\sigma/8)\sqrt{\pi/a}\int\widehat g(y)e(\sigma y^2/(4a))\,dy$.
-\emph{Well known}: inversion is textbook; the second is the Fourier
-transform of the oscillatory Gaussian (Fresnel integral), Stein--Shakarchi,
-\emph{Complex Analysis}, Ch.~2.  Mathlib \emph{has} (i) as
-\lean{Continuous.fourier\_inversion}, so that field is \emph{routine}.
-It has the Gaussian transform only for $\mathrm{Re}\,b>0$; the purely
-oscillatory boundary case needs a limiting argument, \emph{moderate}.
+Write $W(s)=\int_{\mathbb R}g(h)\exp(ihs)\,dh$. For continuous
+integrable $g$ with $W$ integrable, the inverse identity is
+$\int_{\mathbb R}W(s)\exp(-iws)\,ds=2\pi g(w)$.
+For smooth compactly supported $g$, put $\widehat g(y)=W(-y)/(2\pi)$.
+For $a>0$ and $\sigma=\pm1$ the second identity is
+\[
+ \int_{\mathbb R}g(h)\exp(-i\sigma a h^2)\,dh
+ =\exp(-i\sigma\pi/4)\sqrt{\pi/a}
+    \int_{\mathbb R}\widehat g(y)\exp(i\sigma y^2/(4a))\,dy .
+\]
+Insert the Fourier inversion of $g$ after inserting the damping
+$\exp(-\epsilon h^2)$. Fubini applies by absolute integrability and
+the Gaussian integral has parameter $\epsilon+i\sigma a$ in the right
+half-plane. Let $\epsilon\downarrow0$ using the principal square root.
+The transformed integrand is bounded by
+$\sqrt{\pi/a}|\widehat g(y)|$, integrable by repeated integration by
+parts. This normalization uses radians throughout.
 
 \pname{Gaussian.MethodOfMoments}
 For a sequence of laws whose joint moments converge to the Gaussian
@@ -437,8 +461,9 @@ assumed.
 \begin{itemize}[nosep]
 \item \lean{Arithmetic.Transfer.Inputs} --- growth of the weight, positive
 Petersson weights, the Gram limits, the trace bound and the square
-moment.  Supplied by \lean{Transfer.from\_formulas} from
-Eichler--Selberg and Lau--Wu.
+moment.  The proof of \lean{Transfer.from\_formulas} uses the Petersson
+estimate and growth of the weight to obtain \lean{fixed\_gram}. It also
+uses positivity of the weights, Eichler--Selberg and Lau--Wu.
 \item \lean{Arithmetic.RankReduction.SplitInputs} --- \lean{RankFirst.Lau},
 \lean{Petersson.Inputs}, \lean{Functional.RealCoefficients},
 \lean{SecondStart.Hecke}, \lean{DoublePoisson.Formula},
@@ -447,9 +472,12 @@ Eichler--Selberg and Lau--Wu.
 contour fields were removed on 22 December: both are theorems now.
 \item \lean{Arithmetic.MixedReduction.External} and
 \lean{Arithmetic.SquareTrace.External} --- \lean{FirstMoment.External},
-\lean{SecondStart.Hecke}, \lean{Complement.DLMF},
-\lean{DoublePoisson.Formula}, and for the second also
+\lean{SecondStart.Hecke} and \lean{DoublePoisson.Formula}.
+The second also takes \lean{Complement.DLMF},
 \lean{EulerZero.EulerMaclaurin} and \lean{DiagonalMellin.Inputs}.
+\item \lean{Arithmetic.StationaryPhase.Inputs} groups
+\lean{MellinBounds.Inputs} (proved by \lean{inputs\_hold}),
+\lean{DoublePoisson.Formula} and \lean{Active.Fourier}.
 \item \lean{Arithmetic.StationaryPhase.Rank.Inputs} ---
 \lean{DoublePoisson.Formula}, \lean{Active.Fourier},
 \lean{DiffTrace.StirlingRatio}; its radial, nonstationary and
@@ -458,34 +486,33 @@ Gaussian-shift fields are theorems.
 
 \section{Arguments of the manuscript standing as hypotheses}
 
-Seven predicates are the paper's own arguments, not literature.  Six of
-them are proved from premises somewhere in the development, or superseded
-by a proof that assumes less, and no endpoint of the claim register
-assumes one: they survive only because superseded routes still carry
-them.  The seventh, \lean{Residue.CoefficientLimits}, is different --- a
-register route does assume it.
+These seven names occur as parameters of intermediate or alternative
+deductions. A helper may occur in the proof of a final result when its
+caller supplies the required estimate. In particular, the status of a
+hypothesis is determined by the application and the final type.
 
 \pname{Arithmetic.RankReduction.ExpansionAt}
 For each pair of orders $j,l$ and each $\eta>0$ there are constants,
 before all instances, giving the retained saddle expansion of the
 differentiated hyperbolic sum on the range $q^2uv\le K^{1-\eta}$.
-\emph{The paper's \S21.1.}  \lean{expansion\_at} proves it from
-\lean{StationaryPhase.Rank.Inputs}; it is carried unconditionally only
-by \lean{equation\_rank} and \lean{construct\_of\_expansion}.
+In \lean{RankFree.lean}, \lean{equation\_rank\_of\_inputs\_free}
+passes \lean{expansion\_at} to \lean{equation\_rank\_free} using
+\lean{StationaryPhase.Rank.Inputs}.
 
 \pname{Arithmetic.RankReduction.DiagonalBound}
-For each $j,l$ and $\eta>0$ there are $C>0$ and $K_0$ with
+For $j+l$ even and $\eta>0$ there are $C>0$ and $K_0$ with
 $|\mathrm{diagonal}(J,j,l,r)|\le C/K$ for every instance of weight at
 least $K_0$ and every $r>0$ with $q^2r\le K^{1-\eta}$.
-\emph{The paper's \S21.1.}  \lean{diagonal\_bound} proves it from
-\lean{SplitInputs}; carried unconditionally only by
-\lean{construct\_of\_expansion}.
+The statement \lean{DiagonalBound} itself is parameterized by the
+two orders. Its application in \lean{equation\_rank\_free} uses
+\lean{diagonal\_bound} with the proof of even parity and \lean{SplitInputs}.
 
 \medskip\noindent\textbf{\lean{Arithmetic.RankReduction.Separated}} and\\
 \textbf{\lean{Arithmetic.Joint.LogTilt.RankProfile.RankSeparated}}\par\nopagebreak
 The lattice counting of \S\S8 and 21.1 for the differentiated stationary
-terms: a packet decomposition of the error with a power saving
-$C\,K^{\delta}$.
+terms permits a packet cost $C K^\delta$. This is a loss. Taking
+$\delta=\varepsilon/2$ in the aggregate estimate gives the bound
+$O_\varepsilon(K^{-1/3+\varepsilon}q^{2/3}\sqrt R)$ on the rank range.
 \emph{The paper's \S\S8 and 21.1.}  Discharged in substance by
 \lean{mixed\_all\_free}, which proves the same conclusion without them;
 carried only by the superseded \lean{rank\_theorem},
@@ -498,28 +525,32 @@ rank range.
 \emph{The paper's \S8.}  Carried only by \lean{rank\_deduction}.
 
 \pname{Arithmetic.ProductTail.IntegralBound}
-On the explicit grid of \S12, with the two Fourier spacings fixed, every
-candidate integral obeys
+Given $\eta,\xi,\varepsilon$, take constants $B>0,K_0$ before
+the choice of pair with $K\ge K_0$ and $q_2<q_1$. For $u,v>0$
+with $q_1q_2v\le K^{1-\eta}$ and each $t$ in the candidate set for
+$q_1q_2v$, the grid estimate reads
 $\|\,\mathrm{totalIntegral}\,\|\le t_1\sqrt{q_1q_2}\,
  B\,K^{-1/2+\varepsilon}/\mathrm{factor}$.
-\emph{The paper's \S12}, a grid-specific obligation marked as such in its
-docstring.  Carried only by \lean{ProductTail.pointwise}.  A Lean proof
-would be \emph{hard}: it is a genuine piece of the manuscript's
-stationary-phase analysis, not a citation.
+The proof of \lean{mixed\_trace} in \lean{ProductEstimate.lean}
+supplies this argument to \lean{ProductTail.pointwise} by
+\lean{integral\_bound}. It chooses $\xi=\min(\eta/20,1/40)$ and uses
+$\varepsilon/3$ in this application. The product estimate feeds
+Theorems~20.1, 20.4 and 20.5 and Corollary~20.2.
 
 \pname{Residue.CoefficientLimits}
-The analytic input left over after the local matrix of the \S21 residue
-calculation: for each order and each admissible test, the harmonic mean
-of the statistic tends to $\int_0^a(g+jJ[a,g])$, the mixed mean tends to
-the stated action, and each statistic has a typical-size bound.
-\emph{The paper's \S21.}  It is carried by
-\lean{Residue.conditional\_rank}, which the register cites for one thing
-only: Proposition 21.2 for an \emph{arbitrary real polynomial pair}.  The
-monomial form of the proposition --- what the rest of \S21 consumes ---
-is \lean{moments\_free}, which assumes none of it.  So the register's
-entry for 21.2 is unconditional in the form it uses, and conditional in
-the general polynomial form.  A Lean proof would be \emph{hard}: these
-are the remaining limits of the manuscript's own argument, not citations.
+This is a bundle of two monomial limits and a typical-size estimate for
+a chosen law and scale. The conditional rank implication
+\lean{Residue.conditional\_rank} takes it as input. The polynomial
+moment theorem works directly with harmonic modes. It sums the first
+limits, uses \lean{Residue.identify} in the mixed limits and distributes
+the two finite sums over \lean{Rank.Cov}. No clipped-law estimate is
+needed for that calculation. In the counting argument,
+\lean{clipped\_coefficients} supplies the bundle from \lean{TestData}
+and the typical-size theorem for the actual tilted laws.
+The argument passes through \lean{clips\_of\_modes},
+\lean{clips\_from\_four} and \lean{clips\_from\_three}.
+The uses of \lean{conditional\_rank} in \lean{rank\_count} and
+\lean{RankTail.lower\_one} apply it with this evidence.
 
 \section{Conditions on the objects of a statement}
 
@@ -566,106 +597,21 @@ a cubic envelope for one sequence of experiments).
 
 \pname{Lattice.FirstDerivative}
 For a finite interval of integers and a function whose derivative lies
-between $\lambda$ and $1/8$ and is nonincreasing,
+between $\lambda>0$ and $1/8$ and is nonincreasing,
 $\left\|\sum_m e(g(m))\right\|\le C/\lambda$.
 This is \textbf{proved}: \lean{Lattice.firstDerivative} gives
 $\exists C\ge1$ with the property.  It appears on the surface only
 because the fixed point reads the head of a conclusion, and the constant
 travels with the predicate.  Nothing is assumed.
 
-\section*{\centering What still needs to be formalized}
-\addcontentsline{toc}{section}{What still needs to be formalized}
 
-\noindent\textbf{Relative to the literature, \S\S1--21 are complete.}
-Every original deduction of the manuscript in those sections is proved in
-Lean, with Lean's own three axioms and no \lean{sorry}.  What follows is
-what would have to be formalized to remove the remaining trust, in the
-order the agent would attempt it.
-
-\paragraph{1. Within reach now.}
-\begin{enumerate}[nosep]
-\item \lean{Residue.Leibniz} --- the Leibniz rule with a moving lower
-limit.  Both halves are in Mathlib.  \emph{Routine to moderate.}
-\item The \lean{inverse} field of \lean{Active.Fourier} --- Fourier
-inversion, which is \lean{Continuous.fourier\_inversion} almost verbatim.
-Splitting the structure would discharge it at once.  \emph{Routine.}
-\item \lean{Arithmetic.Sieve.OrderedAtOne} --- convergence of
-$\sum\chi(m)/m$ to $L(\chi,1)$.  \emph{Moderate.}
-\item \lean{Arithmetic.Joint.PrimeSpan.DyadicPrimes} --- the weak dyadic
-prime count.  \emph{Moderate.}
-\end{enumerate}
-
-\paragraph{2. Real projects, each self-contained.}
-\begin{enumerate}[nosep,resume]
-\item \lean{Rank.Legendre} with \lean{RankTail.Bonnet} --- construct the
-shifted Legendre family and prove Bonnet's recursion.  \emph{Moderate.}
-\item The \lean{fresnel} field of \lean{Active.Fourier} --- the
-oscillatory Gaussian transform at the boundary $\mathrm{Re}\,b=0$.
-\emph{Moderate.}
-\item \lean{DoublePoisson.Formula} --- planar Poisson summation.
-\emph{Moderate.}
-\item \lean{Arithmetic.RankZetaGrowth.ZetaGrowth} and the zeta clauses of
-\lean{DiagonalMellin.Inputs} --- polynomial growth of $(s-1)\zeta(s)$ on
-strips.  \emph{Moderate to hard.}
-\item \lean{Arithmetic.EulerZero.EulerMaclaurin} --- the Euler--Maclaurin
-remainder along a progression.  \emph{Moderate to hard.}
-\item \lean{Arithmetic.Large.MertensAP} --- Mertens in progressions in
-character form; Mathlib's nonvanishing of $L(1,\chi)$ is the hard input
-and is available.  \emph{Moderate to hard.}
-\item \lean{Arithmetic.Sieve.PrimeEstimates} --- Mertens' theorems.
-\emph{Hard}, and the single largest reduction in trust: it is the most
-widely used premise in the development.
-\item \lean{DiffTrace.StirlingRatio} --- the uniform Stirling ratio.
-\emph{Hard.}
-\item \lean{Gaussian.MethodOfMoments} --- Fr\'echet--Shohat and
-Cram\'er--Wold.  \emph{Hard.}
-\item \lean{Arithmetic.ProductTail.IntegralBound} --- the \S12 grid
-obligation; the manuscript's own argument, not a citation.  \emph{Hard.}
-\item \lean{Residue.CoefficientLimits} --- the remaining limits of the
-\S21 residue calculation, again the manuscript's own.  Needed only for
-Proposition 21.2 in its arbitrary-polynomial form.  \emph{Hard.}
-\item \lean{Arithmetic.MixedInput.AdditiveDavenport} --- Davenport's
-M\"obius estimate.  \emph{Hard.}
-\item \lean{Arithmetic.Complement.DLMF} --- Bessel $J$ and its Mellin
-transform; the function itself is absent from Mathlib.  \emph{Hard.}
-\end{enumerate}
-
-\paragraph{3. Out of reach in Mathlib today.}
-\lean{Arithmetic.Population} and \lean{Arithmetic.Continued} as data,
-\lean{Petersson.Inputs}, \lean{RankFirst.Lau} with
-\lean{FirstMoment.External}, \lean{SecondStart.Hecke},
-\lean{Transfer.Ramanujan}, \lean{Transfer.EichlerSelberg},
-\lean{Transfer.SymmetricSquare},
-\lean{Joint.LogTilt.CentralNonnegative}, \lean{Exceptions.Density},
-\lean{Exceptions.Ratio.Hadamard}, \lean{ClassicalFour.BalkanovaFrolenkov},
-\lean{Arithmetic.Large.Weight}, \lean{Arithmetic.Large.Cubic},
-\lean{Arithmetic.Large.Siegel} and
-\lean{Arithmetic.Sieve.SmallProduct.Siegel}.  Most of these need a modular-forms
-library Mathlib does not have: it has the space of level-one cusp forms
-but no Hecke operators, no functional equation for modular
-$L$-functions, no trace formula and no Hadamard factorization.  The two
-Siegel entries need Siegel's ineffective bound, and
-\lean{Arithmetic.Large.Cubic} needs subconvexity; neither is in Mathlib
-either.  These are the paper's citations and
-are expected to remain so.
-
-\paragraph{4. Not a Lean task, but outstanding.}
-The Lean statements of \lean{Transfer.EichlerSelberg} and
-\lean{Transfer.SymmetricSquare} --- the specialized expressions, the
-evaluated Euler product and the constants --- have never been compared
-clause by clause with Popa--Zagier [PZ] and Lau--Wu [MLW].  Until that is
-done, those two premises are recorded faithfully but not verified against
-their sources.  \lean{Exceptions.Ratio.Hadamard} is likewise an open
-trust assumption: it is assumed with a constant and never instantiated.
-
-\paragraph{5. Five of the seven obligations are not required at all.}
-The arguments of the manuscript listed in \S5 are carried only by
-superseded routes, with two exceptions.  Deleting those routes would
-remove five of the seven from the surface without touching any claim of
-the register.  \lean{ProductTail.IntegralBound} would remain, and only
-for \lean{ProductTail.pointwise}; and
-\lean{Residue.CoefficientLimits} would remain, needed for Proposition
-21.2 in its arbitrary-polynomial form but not in the monomial form the
-rest of \S21 uses.
-
+\section*{Boundary of the verification}
+For Proposition~21.2 a constant profile equal to one shows the difference
+between smoothness on $[0,a]$ and \lean{Rank.Test}. No globally smooth
+extension equal to this profile on $[0,a]$ vanishes from some $c<a$ onwards.
+The passage to the larger class requires control of the contribution
+near the right endpoint before taking the weight limit. The paper
+uses the coefficient measures for this step. In Section~21.2 compactly
+supported profiles suffice for the variational bound. No formal coverage
+of Sections~22--30 is asserted.
 \end{document}

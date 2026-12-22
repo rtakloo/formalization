@@ -677,3 +677,5 @@ import QuadraticTwists.WindowScale
 import QuadraticTwists.WindowSurplus
 import QuadraticTwists.ZetaLine
 import QuadraticTwists.ZetaPole
+import QuadraticTwists.ZPolynomialMoments
+import QuadraticTwists.ZStationaryPhase

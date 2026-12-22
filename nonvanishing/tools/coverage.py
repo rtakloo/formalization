@@ -10,7 +10,7 @@ base = Path(__file__).resolve().parents[1]
 index = (base / "Theorems.tsv").read_text().splitlines()[1:]
 names = [row.split("\t")[2] for row in index]
 rows = (base / "verification/dependencies.tsv").read_text().splitlines()[1:]
-for i in (2, 3, 4):
+for i in (2, 3, 4, 5):
     rows.extend((base / f"verification/dependencies-{i}.tsv").read_text().splitlines()[1:])
 prefix = "QuadraticTwists."
 
@@ -1463,3 +1463,24 @@ check("Exceptions.ListCharacters.Batch.theorem_20_1",
   smoothing=True)
 check("Exceptions.ListCharacters.Batch.corollary_20_2",
   ["Exceptions.ListCharacters.Batch.theorem_20_1"], smoothing=True)
+
+# Every declaration in docs/Final.tsv must have a direct check.
+check("Arithmetic.TraceBounds.equation_2_2", ["Arithmetic.FirstMoment.equation_2_2"])
+check("Arithmetic.TraceBounds.equation_2_3", ["Arithmetic.StationaryPhase.equation_2_3"])
+check("Arithmetic.TraceBounds.equation_2_4_square", ["Arithmetic.TraceBounds.equation_2_1"])
+check("Arithmetic.StationaryPhase.lemma_6_1", ["Arithmetic.StationaryPhase.expansion"])
+check("Arithmetic.StationaryPhase.lemma_6_1_from_formulas", ["Arithmetic.StationaryPhase.lemma_6_1", "Arithmetic.MellinBounds.inputs_hold", "Arithmetic.Cost.divisorBound"])
+check("Arithmetic.Joint.VaryProjection.simultaneous_and_plus", ["Arithmetic.Transfer.from_formulas"], smoothing=True)
+check("Arithmetic.Joint.VaryProjection.Trimmed.moving_joint", ["Arithmetic.Transfer.from_formulas", "Arithmetic.Joint.VaryProjection.Trimmed.theorem_1_2"])
+check("Arithmetic.Joint.VaryProjection.Trimmed.polylog_joint", ["Arithmetic.Joint.VaryProjection.Trimmed.moving_joint"])
+check("Arithmetic.Joint.VaryProjection.individual_polylog", ["Arithmetic.Joint.VaryProjection.simultaneous_and_plus"], smoothing=True)
+check("Arithmetic.VariableList.individual_polylog", ["Arithmetic.VariableList.small_products"], smoothing=True)
+check("Arithmetic.Large.half_product", ["Arithmetic.Large.theorem20_4"])
+check("Arithmetic.Large.fixed_pair", ["Arithmetic.Large.theorem20_4"])
+check("Arithmetic.Joint.LogTilt.RankProfile.rank_from_formulas", ["Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free", "Arithmetic.Transfer.from_formulas", "Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free", "Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold", "Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold"])
+check("Arithmetic.Joint.LogTilt.RankProfile.derivative_from_formulas", ["Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free", "Arithmetic.Transfer.from_formulas", "Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free", "Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold", "Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold"])
+check("Arithmetic.Joint.LogTilt.RankProfile.simple_from_formulas", ["Arithmetic.Joint.LogTilt.RankProfile.simple_lower", "Arithmetic.Transfer.from_formulas", "Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free", "Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold", "Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold"])
+check("Arithmetic.Joint.LogTilt.RankProfile.exponential_from_formulas", ["Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free", "Arithmetic.Transfer.from_formulas", "Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free", "Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold", "Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold", "RankTail.tail_bound", "RankTail.expansion"])
+check("Arithmetic.Joint.LogTilt.RankProfile.polyE_formula", [])
+check("Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments", ["Arithmetic.Joint.LogTilt.RankProfile.poly_first", "Arithmetic.Joint.LogTilt.RankProfile.poly_mixed", "Arithmetic.Joint.LogTilt.RankProfile.Modes.polynomial", "Arithmetic.Joint.LogTilt.RankProfile.harmonic_modes", "Arithmetic.Joint.LogTilt.RankProfile.first_all", "Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free", "Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold", "Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold", "Residue.identify", "Rank.boundary", "Rank.cov_add"])
+check("Arithmetic.Joint.LogTilt.RankProfile.polyY_formula", [])

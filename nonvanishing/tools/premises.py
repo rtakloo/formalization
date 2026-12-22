@@ -142,7 +142,7 @@ def main():
     short = sorted(c[len(PREF):] if c.startswith(PREF) else c for c in surface)
     classes = table(os.path.join(HERE, "docs", "Premises.md"))
     ext = documented(os.path.join(HERE, "docs", "External.md"))
-    fail = []
+    fail = [f"Missing from Lean dump: {n}" for n in missing_eps]
     for name in short:
         kind = classes.get(name)
         if kind is None:
@@ -152,7 +152,7 @@ def main():
     for name, kind in sorted(classes.items()):
         if name not in short:
             fail.append(f"{name}: in docs/Premises.md, no longer in the premise surface")
-    print(f"{len(cands)} predicates, {len(done)} discharged, {len(prem)} premises")
+    print(f"{len(cands)} predicates, {len(done)} reached by head matching, {len(prem)} other heads")
     print(f"{len(eps)} tracked endpoints, {len(missing_eps)} absent from the dump")
     print(f"premise surface: {len(short)}")
     by = {}

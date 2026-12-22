@@ -3,7 +3,11 @@ from pathlib import Path
 import re,sys
 
 base = Path(__file__).resolve().parents[1]
-modules=sorted((base/'QuadraticTwists').glob('*.lean'))
+# Append the two new modules after the parent's inventory, so that
+# the original declarations retain their order and their shard boundaries.
+supplements = {'ZPolynomialMoments', 'ZStationaryPhase'}
+modules=sorted((base/'QuadraticTwists').glob('*.lean'),
+               key=lambda f: (f.stem in supplements, f.name))
 theorems=[]
 for f in modules:
     ns=[]

@@ -53,9 +53,13 @@ for name in names:
     all_used=visit(name,set())
     definitions=sorted(x for x in all_used-proofs if x.startswith('QuadraticTwists.') and '._' not in x)
     lines.append('\t'.join([name,relative_names(first&declared),relative_names(all_used&declared),relative_names(definitions)]))
-for i in range(4):
+# Keep the four historical shards stable and append new declarations.
+# Each build still regenerates every byte of every shard from Lean.
+cuts = [i * 5409 // 4 for i in range(5)] + [len(names)]
+assert len(names) >= cuts[-2]
+for i in range(5):
     filename = 'dependencies.tsv' if i == 0 else f'dependencies-{i+1}.tsv'
-    lo,hi = 1+i*len(names)//4,1+(i+1)*len(names)//4
+    lo,hi = 1+cuts[i],1+cuts[i+1]
     (out/filename).write_text('\n'.join([lines[0]] + lines[lo:hi])+'\n')
 status=(f'{len(names)} indexed public theorems present in the kernel environment.\n'
         f'{n} theorem declarations scanned, including private and generated helpers.\n'
