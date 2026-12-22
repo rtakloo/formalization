@@ -336,6 +336,7 @@ import QuadraticTwists.PlusCounts
 import QuadraticTwists.PlusNormalize
 import QuadraticTwists.Pointwise
 import QuadraticTwists.Poisson
+import QuadraticTwists.PolyGauss
 import QuadraticTwists.PositiveAngle
 import QuadraticTwists.Primary
 import QuadraticTwists.PrimeMajorant

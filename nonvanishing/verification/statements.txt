@@ -11109,15 +11109,29 @@ QuadraticTwists.DiffTrace.integrand_split : ∀ (p : ℕ → ℂ) (j : ℕ) (F :
               QuadraticTwists.Arithmetic.Functional.g (QuadraticTwists.Arithmetic.MellinBounds.line c t) *
                 G (QuadraticTwists.Arithmetic.MellinBounds.line c t))
             MeasureTheory.volume
+@QuadraticTwists.DiffTrace.line_integrable_of_poly_bound : ∀ {c : ℝ},
+  c ≠ 0 →
+    ∀ {G : ℂ → ℂ} {K : ℝ} {d : ℕ},
+      (Continuous fun t => G (QuadraticTwists.Arithmetic.MellinBounds.line c t)) →
+        (∀ (t : ℝ), ‖G (QuadraticTwists.Arithmetic.MellinBounds.line c t)‖ ≤ K * (1 + |t|) ^ d) →
+          MeasureTheory.Integrable
+            (fun t =>
+              QuadraticTwists.Arithmetic.Functional.g (QuadraticTwists.Arithmetic.MellinBounds.line c t) *
+                G (QuadraticTwists.Arithmetic.MellinBounds.line c t))
+            MeasureTheory.volume
 QuadraticTwists.DiffTrace.evenKernel_norm : ∀ (p : ℕ → ℂ) (j : ℕ) {s : ℂ},
   s ≠ 0 →
     ‖QuadraticTwists.DiffTrace.evenKernel j p s‖ ≤ (∑ h ∈ Finset.range (j / 2 + 1), ‖p h‖ * ‖s‖ ^ (2 * h)) / ‖s‖ ^ j
 QuadraticTwists.DiffTrace.evenKernel_big : ∀ (p : ℕ → ℂ) (j : ℕ) {s : ℂ},
   1 ≤ ‖s‖ → ‖QuadraticTwists.DiffTrace.evenKernel j p s‖ ≤ ∑ h ∈ Finset.range (j / 2 + 1), ‖p h‖
+@QuadraticTwists.DiffTrace.abs_le_max : ∀ {a x : ℝ}, x ∈ Set.uIcc 2 a → |x| ≤ max 2 |a|
+@QuadraticTwists.DiffTrace.F_poly_pt : ∀ {a : ℝ} {F : ℂ → ℂ} {C : ℝ} {d : ℕ},
+  (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ C * (1 + ‖z‖ ^ d)) →
+    0 ≤ C → ∀ {z : ℂ}, z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ C * (1 + (1 + max 2 |a|) ^ d) * (1 + |z.im|) ^ d
 @QuadraticTwists.DiffTrace.integrand_horizontal : ∀ {a B : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {x u : ℝ},
   x ∈ Set.uIcc 2 a →
     1 ≤ |u| →
-      (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) →
+      ‖F (↑x + ↑u * Complex.I)‖ ≤ B →
         ‖QuadraticTwists.DiffTrace.evenKernel j p (↑x + ↑u * Complex.I) *
               (QuadraticTwists.Arithmetic.Functional.g (↑x + ↑u * Complex.I) * F (↑x + ↑u * Complex.I))‖ ≤
           (∑ h ∈ Finset.range (j / 2 + 1), ‖p h‖) * (Real.exp (max 2 |a| ^ 2) / (2 * Real.pi)) * B *
@@ -11125,7 +11139,7 @@ QuadraticTwists.DiffTrace.evenKernel_big : ∀ (p : ℕ → ℂ) (j : ℕ) {s : 
 @QuadraticTwists.DiffTrace.rem_horizontal_le : ∀ {a B : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {x u : ℝ},
   x ∈ Set.uIcc 2 a →
     1 ≤ |u| →
-      (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) →
+      ‖F (↑x + ↑u * Complex.I)‖ ≤ B →
         ‖QuadraticTwists.Taylor.rem (QuadraticTwists.DiffTrace.num p j F) (j + 1) (↑x + ↑u * Complex.I) /
               (2 * ↑Real.pi)‖ ≤
           (∑ h ∈ Finset.range (j / 2 + 1), ‖p h‖) * (Real.exp (max 2 |a| ^ 2) / (2 * Real.pi)) * B *
@@ -11144,16 +11158,17 @@ QuadraticTwists.DiffTrace.evenKernel_big : ∀ (p : ℕ → ℂ) (j : ℕ) {s : 
       ∀ {z : ℂ},
         z.re ∈ Set.uIcc 2 a →
           DifferentiableAt ℂ (QuadraticTwists.Taylor.rem (QuadraticTwists.DiffTrace.num p j F) (j + 1)) z
-@QuadraticTwists.DiffTrace.rem_horizontal_tendsto : ∀ {a B : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ},
-  (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) →
-    ∀ (σ : ℝ),
-      |σ| = 1 →
-        Filter.Tendsto
-          (fun T =>
-            ∫ (x : ℝ) in 2 ..a,
-              QuadraticTwists.Taylor.rem (QuadraticTwists.DiffTrace.num p j F) (j + 1) (↑x + ↑(σ * T) * Complex.I) /
-                (2 * ↑Real.pi))
-          Filter.atTop (nhds 0)
+@QuadraticTwists.DiffTrace.rem_horizontal_tendsto : ∀ {a : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {C : ℝ} {d : ℕ},
+  (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ C * (1 + ‖z‖ ^ d)) →
+    0 ≤ C →
+      ∀ (σ : ℝ),
+        |σ| = 1 →
+          Filter.Tendsto
+            (fun T =>
+              ∫ (x : ℝ) in 2 ..a,
+                QuadraticTwists.Taylor.rem (QuadraticTwists.DiffTrace.num p j F) (j + 1) (↑x + ↑(σ * T) * Complex.I) /
+                  (2 * ↑Real.pi))
+            Filter.atTop (nhds 0)
 @QuadraticTwists.DiffTrace.continuous_evenKernel_line : ∀ {c : ℝ},
   c ≠ 0 →
     ∀ (p : ℕ → ℂ) (j : ℕ),
@@ -11163,17 +11178,18 @@ QuadraticTwists.DiffTrace.evenKernel_big : ∀ (p : ℕ → ℂ) (j : ℕ) {s : 
     (∀ (t : ℝ), (QuadraticTwists.Arithmetic.MellinBounds.line c t).re ∈ Set.uIcc 2 a) →
       (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → DifferentiableAt ℂ F z) →
         Continuous fun t => F (QuadraticTwists.Arithmetic.MellinBounds.line c t)
-@QuadraticTwists.DiffTrace.integrand_integrable : ∀ {a B : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {c : ℝ},
+@QuadraticTwists.DiffTrace.integrand_integrable : ∀ {a : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {c C : ℝ} {d : ℕ},
   c ≠ 0 →
     (∀ (t : ℝ), (QuadraticTwists.Arithmetic.MellinBounds.line c t).re ∈ Set.uIcc 2 a) →
       (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → DifferentiableAt ℂ F z) →
-        (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) →
-          MeasureTheory.Integrable
-            (fun t =>
-              QuadraticTwists.DiffTrace.evenKernel j p (QuadraticTwists.Arithmetic.MellinBounds.line c t) *
-                (QuadraticTwists.Arithmetic.Functional.g (QuadraticTwists.Arithmetic.MellinBounds.line c t) *
-                  F (QuadraticTwists.Arithmetic.MellinBounds.line c t)))
-            MeasureTheory.volume
+        (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ C * (1 + ‖z‖ ^ d)) →
+          0 ≤ C →
+            MeasureTheory.Integrable
+              (fun t =>
+                QuadraticTwists.DiffTrace.evenKernel j p (QuadraticTwists.Arithmetic.MellinBounds.line c t) *
+                  (QuadraticTwists.Arithmetic.Functional.g (QuadraticTwists.Arithmetic.MellinBounds.line c t) *
+                    F (QuadraticTwists.Arithmetic.MellinBounds.line c t)))
+              MeasureTheory.volume
 @QuadraticTwists.DiffTrace.truncated_split : ∀ {a : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {c : ℝ},
   a ≠ 0 →
     c ≠ 0 →
@@ -11197,8 +11213,8 @@ QuadraticTwists.DiffTrace.evenKernel_big : ∀ (p : ℕ → ℂ) (j : ℕ) {s : 
       k < j + 1 →
         Filter.Tendsto (fun T => ∫ (y : ℝ) in -T..T, QuadraticTwists.Arithmetic.MellinBounds.line c y ^ (-↑(j + 1 - k)))
           Filter.atTop (nhds (if k = j then if 0 < c then ↑Real.pi else ↑(-Real.pi) else 0))
+QuadraticTwists.DiffTrace.polyshift_holds : QuadraticTwists.DiffTrace.PolyShift
 QuadraticTwists.DiffTrace.shift_holds : QuadraticTwists.DiffTrace.GaussianShift
-QuadraticTwists.DiffTrace.polyShift_of_gaussian : QuadraticTwists.DiffTrace.GaussianShift
 QuadraticTwists.General.Experiment.mass_anti : ∀ (r : QuadraticTwists.General.Experiment), Antitone r.mass
 QuadraticTwists.General.Experiment.mass_nonneg : ∀ (r : QuadraticTwists.General.Experiment) (a : ℝ), 0 ≤ r.mass a
 QuadraticTwists.General.Experiment.mass_le : ∀ (r : QuadraticTwists.General.Experiment) (a : ℝ), r.mass a ≤ 1
@@ -21372,6 +21388,12 @@ QuadraticTwists.Poisson.additive : QuadraticTwists.Poisson.Orthogonality
                                                 QuadraticTwists.Poisson.P (g * C) (QuadraticTwists.Poisson.individual D)
                                                   (QuadraticTwists.Poisson.individual D) v (↑g * A) (↑g * B) =
                                               G (A, B) (C, L) v
+@QuadraticTwists.PolyGauss.pow_le_exp : ∀ {m : ℕ}, 1 ≤ m → ∀ {x : ℝ}, 0 ≤ x → x ^ m ≤ ↑m ^ m * Real.exp x
+QuadraticTwists.PolyGauss.poly_le_gauss : ∀ (d : ℕ), ∃ A, 1 ≤ A ∧ ∀ (t : ℝ), (1 + |t|) ^ d ≤ A * Real.exp (t ^ 2 / 2)
+QuadraticTwists.PolyGauss.integrable_poly_damping : ∀ (d : ℕ),
+  MeasureTheory.Integrable (fun t => (1 + |t|) ^ d * Real.exp (-t ^ 2)) MeasureTheory.volume
+QuadraticTwists.PolyGauss.tendsto_poly_gauss : ∀ (d : ℕ),
+  Filter.Tendsto (fun T => (1 + T) ^ d * Real.exp (-T ^ 2) / T) Filter.atTop (nhds 0)
 @QuadraticTwists.Frequency.positiveCut_zero : ∀ {x : ℝ}, x ≤ 1 / 8 → QuadraticTwists.Frequency.positiveCut x = 0
 @QuadraticTwists.Frequency.positiveCut_nonpos : ∀ {x : ℝ}, x ≤ 0 → QuadraticTwists.Frequency.positiveCut x = 0
 @QuadraticTwists.Frequency.positiveCut_high : ∀ {x : ℝ}, 1 / 4 ≤ x → QuadraticTwists.Frequency.positiveCut x = 1

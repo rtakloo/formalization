@@ -42,7 +42,6 @@ definitions; see the correction at the end of
 | `Arithmetic.Transfer.EichlerSelberg` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Transfer.Ramanujan` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Transfer.SymmetricSquare` | external | Recorded in [External.md](External.md). |
-| `DiffTrace.PolyShift` | external | Recorded in [External.md](External.md). |
 | `DiffTrace.StirlingRatio` | external | Recorded in [External.md](External.md). |
 | `DoublePoisson.Formula` | external | Recorded in [External.md](External.md). |
 | `Exceptions.Ratio.Hadamard` | external | Recorded in [External.md](External.md). |
@@ -50,7 +49,7 @@ definitions; see the correction at the end of
 | `RankTail.Bonnet` | external | Recorded in [External.md](External.md). |
 | `Residue.Leibniz` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.MixedReduction.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`. |
-| `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `Petersson.Inputs`, `Functional.RealCoefficients`, and the inputs of §§5 and 20; its `DiffTrace.GaussianShift` field is now discharged by `shift_holds`. |
+| `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `Petersson.Inputs`, `Functional.RealCoefficients`, and the inputs of §§5 and 20.  Its `DiffTrace.GaussianShift` and `DiffTrace.PolyShift` fields were removed: both are theorems. |
 | `Arithmetic.SquareTrace.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`. |
 | `Arithmetic.StationaryPhase.Rank.Inputs` | bundle | `DoublePoisson.Formula`, `Active.Fourier`, `DiffTrace.StirlingRatio`; its `Frequency.RadialIBP`, `Frequency.Nonstationary` and `DiffTrace.GaussianShift` fields are theorems. |
 | `Arithmetic.Transfer.Inputs` | bundle | Supplied by `Transfer.from_formulas`. |

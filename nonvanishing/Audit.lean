@@ -1436,8 +1436,11 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.integrand_split
 #print axioms QuadraticTwists.DiffTrace.evenKernel_bound
 #print axioms QuadraticTwists.DiffTrace.line_integrable_of_line_bound
+#print axioms QuadraticTwists.DiffTrace.line_integrable_of_poly_bound
 #print axioms QuadraticTwists.DiffTrace.evenKernel_norm
 #print axioms QuadraticTwists.DiffTrace.evenKernel_big
+#print axioms QuadraticTwists.DiffTrace.abs_le_max
+#print axioms QuadraticTwists.DiffTrace.F_poly_pt
 #print axioms QuadraticTwists.DiffTrace.integrand_horizontal
 #print axioms QuadraticTwists.DiffTrace.rem_horizontal_le
 #print axioms QuadraticTwists.DiffTrace.num_diff
@@ -1449,8 +1452,8 @@ import QuadraticTwists
 #print axioms QuadraticTwists.DiffTrace.integrand_integrable
 #print axioms QuadraticTwists.DiffTrace.truncated_split
 #print axioms QuadraticTwists.DiffTrace.pole_limit
+#print axioms QuadraticTwists.DiffTrace.polyshift_holds
 #print axioms QuadraticTwists.DiffTrace.shift_holds
-#print axioms QuadraticTwists.DiffTrace.polyShift_of_gaussian
 #print axioms QuadraticTwists.General.Experiment.mass_anti
 #print axioms QuadraticTwists.General.Experiment.mass_nonneg
 #print axioms QuadraticTwists.General.Experiment.mass_le
@@ -2678,6 +2681,10 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Poisson.five_seven
 #print axioms QuadraticTwists.Poisson.dyadic_cases
 #print axioms QuadraticTwists.Poisson.full_separation
+#print axioms QuadraticTwists.PolyGauss.pow_le_exp
+#print axioms QuadraticTwists.PolyGauss.poly_le_gauss
+#print axioms QuadraticTwists.PolyGauss.integrable_poly_damping
+#print axioms QuadraticTwists.PolyGauss.tendsto_poly_gauss
 #print axioms QuadraticTwists.Frequency.positiveCut_zero
 #print axioms QuadraticTwists.Frequency.positiveCut_nonpos
 #print axioms QuadraticTwists.Frequency.positiveCut_high

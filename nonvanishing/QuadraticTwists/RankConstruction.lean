@@ -1,3 +1,4 @@
+import QuadraticTwists.GaussianShiftProof
 import QuadraticTwists.RankSplitDual
 import QuadraticTwists.RankWeightData
 import QuadraticTwists.RankDiagonalBound
@@ -25,13 +26,11 @@ variable {η δ ε : ℝ} {j l : ℕ}
 differentiated dual trace uses. -/
 structure SplitInputs : Prop where
   lau : RankFirst.Lau
-  shift : DiffTrace.GaussianShift
   petersson : Petersson.Inputs
   coeff : ∀ J : Instance, Functional.RealCoefficients J
   hecke : SecondStart.Hecke
   formula : DoublePoisson.Formula
   dlmf : Arithmetic.Complement.DLMF
-  poly : DiffTrace.PolyShift
   zeta : RankZetaGrowth.ZetaGrowth
   euler : Arithmetic.EulerZero.EulerMaclaurin
   stirling : DiffTrace.StirlingRatio
@@ -50,10 +49,10 @@ theorem split_uniform (H : SplitInputs) (j l : ℕ) :
       dual R β (pairError J j l) =
         test R β (diagonal J j l) + pairSum R β (residual J j l)
           + pairSum R β (RankHyperbola.entry J (model J j l)) := by
-  obtain ⟨C,N,hC,hN,hdata⟩ := RankWeightData.data_pair H.lau H.shift H.petersson
+  obtain ⟨C,N,hC,hN,hdata⟩ := RankWeightData.data_pair H.lau DiffTrace.shift_holds H.petersson
     H.coeff j l (η := 1) (A := 1) one_pos one_pos (m := 10)
     (by norm_num) (by norm_num)
-  obtain ⟨C',hC',hinner⟩ := RankDiagonalWeight.inner_weight H.poly H.zeta H.shift
+  obtain ⟨C',hC',hinner⟩ := RankDiagonalWeight.inner_weight DiffTrace.polyshift_holds H.zeta DiffTrace.shift_holds
     H.euler j l (l+2) (by omega) (by omega)
   refine ⟨max (max 8 N) (4*((l+2+2:ℕ):ℝ)),?_⟩
   intro J hj hsj hsl R hR β
@@ -65,7 +64,7 @@ theorem split_uniform (H : SplitInputs) (j l : ℕ) :
     have := MellinBounds.twice_ell J
     linarith
   obtain ⟨H₁,H₂⟩ := hdata J hNk hsj hsl
-  refine RankHyperbola.split_dual J j l H.shift H.hecke H.formula H.dlmf hT hK
+  refine RankHyperbola.split_dual J j l DiffTrace.shift_holds H.hecke H.formula H.dlmf hT hK
     (by linarith) hell H.petersson hsj H₁ H₂ (fun _ => rfl) (fun _ => rfl)
     ?_ hR β
   intro r u hu
@@ -112,7 +111,7 @@ def DiagonalBound (j l : ℕ) (η : ℝ) : Prop :=
 /-- **§21.1 discharges it.** -/
 theorem diagonal_bound (hη : 0 < η) (H : SplitInputs) (hjl : Even (j+l)) :
     DiagonalBound j l η :=
-  RankDiagonalBound.diagonal_estimate hη H.stirling H.poly H.zeta H.shift H.euler j l hjl
+  RankDiagonalBound.diagonal_estimate hη H.stirling DiffTrace.polyshift_holds H.zeta DiffTrace.shift_holds H.euler j l hjl
 
 /-- The aggregate estimates of §8 for the differentiated error. -/
 def RankConstruction (j l : ℕ) (η δ : ℝ) : Prop :=

@@ -1423,11 +1423,20 @@ check(dtx + "coeff_num", [dtx + "coeff_base", ty + "coeff_comp_sq",
 check(dtx + "zpow_integral", [dtx + "line_zpow_deriv"])
 check(dtx + "zpow_tendsto", [dtx + "zpow_integral"])
 check(dtx + "truncated_split", [dtx + "integrand_eq", dtx + "integrand_split"])
-check(dtx + "integrand_integrable", [dtx + "evenKernel_bound",
-  dtx + "line_integrable_of_line_bound"])
 check(dtx + "rem_horizontal_le", [dtx + "integrand_horizontal"])
-check(dtx + "rem_horizontal_tendsto", [dtx + "rem_horizontal_le"])
 check(dtx + "pole_limit", [dtx + "zpow_tendsto"])
-check(dtx + "shift_holds", [dtx + "truncated_split", dtx + "integrand_integrable",
-  dtx + "pole_limit", dtx + "rem_horizontal_tendsto", dtx + "rem_num_diff",
-  dtx + "coeff_num"])
+
+# §21.1: the shift for a test function of polynomial growth
+pg = "PolyGauss."
+check(pg + "poly_le_gauss", [pg + "pow_le_exp"])
+check(pg + "integrable_poly_damping", [pg + "poly_le_gauss"])
+check(pg + "tendsto_poly_gauss", [pg + "poly_le_gauss"])
+check(dtx + "line_integrable_of_poly_bound", [pg + "integrable_poly_damping"])
+check(dtx + "F_poly_pt", [dtx + "abs_le_max"])
+check(dtx + "rem_horizontal_tendsto", [dtx + "rem_horizontal_le", dtx + "F_poly_pt",
+  pg + "tendsto_poly_gauss"])
+check(dtx + "integrand_integrable", [dtx + "line_integrable_of_poly_bound",
+  dtx + "F_poly_pt"])
+check(dtx + "polyshift_holds", [dtx + "truncated_split", dtx + "integrand_integrable",
+  dtx + "pole_limit", dtx + "rem_horizontal_tendsto", dtx + "coeff_num"])
+check(dtx + "shift_holds", [dtx + "polyshift_holds", dtx + "shift_of_poly"])

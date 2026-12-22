@@ -1,6 +1,7 @@
-import QuadraticTwists.DiffTraceShift
+import QuadraticTwists.RankDiagonalShift
 import QuadraticTwists.TaylorCoeff
 import QuadraticTwists.ContourShift
+import QuadraticTwists.PolyGauss
 
 /-! # §21.1: the shift with a pole of order `j+1`
 
@@ -257,6 +258,26 @@ theorem line_integrable_of_line_bound {c : ℝ} (hc : c ≠ 0) {G : ℂ → ℂ}
   exact (damping_integrable.const_mul _).mono'
     ((continuous_g_line hc).mul hcont).aestronglyMeasurable (Eventually.of_forall hbnd)
 
+/-- Integrability on a line, from a polynomial bound on the line: this
+is the only place in the shift where the growth of the test function
+across the strip enters the vertical integral. -/
+theorem line_integrable_of_poly_bound {c : ℝ} (hc : c ≠ 0) {G : ℂ → ℂ} {K : ℝ} {d : ℕ}
+    (hcont : Continuous (fun t : ℝ => G (line c t)))
+    (hK : ∀ t : ℝ, ‖G (line c t)‖ ≤ K * (1+|t|)^d) :
+    Integrable (fun t : ℝ => g (line c t) * G (line c t)) := by
+  have hKnn : 0 ≤ K := by simpa using (norm_nonneg (G (line c 0))).trans (hK 0)
+  have hcost : (0:ℝ) ≤ cost c := by unfold cost; positivity
+  have hint : Integrable (fun t : ℝ => (1+|t|)^d * damping t) := by
+    simpa [damping] using PolyGauss.integrable_poly_damping d
+  refine (hint.const_mul (cost c * K)).mono'
+    ((continuous_g_line hc).mul hcont).aestronglyMeasurable (Eventually.of_forall fun t => ?_)
+  rw [norm_mul]
+  calc ‖g (line c t)‖ * ‖G (line c t)‖
+      ≤ (cost c * damping t) * (K * (1+|t|)^d) :=
+        mul_le_mul (g_bound hc t) (hK t) (norm_nonneg _)
+          (mul_nonneg hcost (by unfold damping; positivity))
+    _ = (cost c * K) * ((1+|t|)^d * damping t) := by ring
+
 /-- The general bound on the even kernel. -/
 theorem evenKernel_norm (p : ℕ → ℂ) (j : ℕ) {s : ℂ} (hs : s ≠ 0) :
     ‖evenKernel j p s‖ ≤ (∑ h ∈ range (j/2+1), ‖p h‖ * ‖s‖^(2*h))/‖s‖^j := by
@@ -289,9 +310,39 @@ section
 
 variable {a B : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ}
 
+/-- A point of the strip has real part at most `max 2 |a|`. -/
+theorem abs_le_max {x : ℝ} (hx : x ∈ uIcc (2:ℝ) a) : |x| ≤ max 2 |a| := by
+  have hsub : uIcc (2:ℝ) a ⊆ Icc (-(max 2 |a|)) (max 2 |a|) := by
+    refine Set.uIcc_subset_Icc ⟨by linarith [le_max_left (2:ℝ) |a|], le_max_left (2:ℝ) |a|⟩ ?_
+    exact ⟨by linarith [neg_abs_le a, le_max_right (2:ℝ) |a|],
+      le_trans (le_abs_self a) (le_max_right (2:ℝ) |a|)⟩
+  exact abs_le.2 ⟨(hsub hx).1, (hsub hx).2⟩
+
+/-- Polynomial growth across the strip, read at a point in terms of its
+height alone: the real part is bounded there, so the modulus is at most
+`(1+max 2 |a|)(1+|Im z|)`. -/
+theorem F_poly_pt {C : ℝ} {d : ℕ}
+    (hG : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ C*(1+‖z‖^d)) (hC : 0 ≤ C)
+    {z : ℂ} (hz : z.re ∈ uIcc 2 a) :
+    ‖F z‖ ≤ (C*(1+(1+max 2 |a|)^d)) * (1+|z.im|)^d := by
+  have hM : |z.re| ≤ max 2 |a| := abs_le_max hz
+  have hM0 : (0:ℝ) ≤ max 2 |a| := le_trans (abs_nonneg _) hM
+  have him : (0:ℝ) ≤ |z.im| := abs_nonneg _
+  have hnorm : ‖z‖ ≤ (1+max 2 |a|)*(1+|z.im|) := by
+    have h := Complex.norm_le_abs_re_add_abs_im z
+    nlinarith
+  have h1 : ‖z‖^d ≤ ((1+max 2 |a|)*(1+|z.im|))^d :=
+    pow_le_pow_left₀ (norm_nonneg _) hnorm d
+  have h2 : (1:ℝ) ≤ (1+|z.im|)^d := one_le_pow₀ (by linarith)
+  have h3 : (0:ℝ) ≤ (1+max 2 |a|)^d := by positivity
+  calc ‖F z‖ ≤ C*(1+‖z‖^d) := hG z hz
+    _ ≤ C*(1+((1+max 2 |a|)*(1+|z.im|))^d) := by gcongr
+    _ = C*(1+(1+max 2 |a|)^d*(1+|z.im|)^d) := by rw [mul_pow]
+    _ ≤ (C*(1+(1+max 2 |a|)^d)) * (1+|z.im|)^d := by nlinarith
+
 /-- The bound on the integrand along a horizontal side. -/
 theorem integrand_horizontal {x u : ℝ} (hx : x ∈ uIcc (2:ℝ) a) (hu : 1 ≤ |u|)
-    (hB : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ B) :
+    (hB : ‖F ((x:ℂ)+(u:ℝ)*Complex.I)‖ ≤ B) :
     ‖evenKernel j p ((x:ℂ)+(u:ℝ)*Complex.I) *
         (g ((x:ℂ)+(u:ℝ)*Complex.I) * F ((x:ℂ)+(u:ℝ)*Complex.I))‖
       ≤ ((∑ h ∈ range (j/2+1), ‖p h‖) *
@@ -302,7 +353,7 @@ theorem integrand_horizontal {x u : ℝ} (hx : x ∈ uIcc (2:ℝ) a) (hu : 1 ≤
   have hs1 : 1 ≤ ‖s‖ := le_trans hu hnorm
   have hk := evenKernel_big p j hs1
   have hg := gauss_side (a := a) (lt_of_lt_of_le one_pos hu) hx
-  have hF := hB s (by rw [hre]; exact hx)
+  have hF : ‖F s‖ ≤ B := hB
   have hBnn : 0 ≤ B := (norm_nonneg _).trans hF
   have hsum : 0 ≤ ∑ h ∈ range (j/2+1), ‖p h‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
   rw [norm_mul, norm_mul]
@@ -319,7 +370,7 @@ theorem integrand_horizontal {x u : ℝ} (hx : x ∈ uIcc (2:ℝ) a) (hu : 1 ≤
 /-- The bound on the remainder along a horizontal side: the integrand
 decays, and each explicit pole is at most `1/|u|`. -/
 theorem rem_horizontal_le {x u : ℝ} (hx : x ∈ uIcc (2:ℝ) a) (hu : 1 ≤ |u|)
-    (hB : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ B) :
+    (hB : ‖F ((x:ℂ)+(u:ℝ)*Complex.I)‖ ≤ B) :
     ‖Taylor.rem (num p j F) (j+1) ((x:ℂ)+(u:ℝ)*Complex.I)/(2*(π:ℂ))‖
       ≤ ((∑ h ∈ range (j/2+1), ‖p h‖) *
           (Real.exp ((max 2 |a|)^2)/(2*π)) * B) * (Real.exp (-(|u|^2))/|u|)
@@ -417,19 +468,23 @@ theorem rem_num_diff (ha : a ≠ 0)
       (Metric.ball_mem_nhds _ hrpos)
   · exact rem_diff_ne hne (num_diff hd hz) (j+1)
 
-/-- The horizontal sides of the rectangle contribute nothing. -/
-theorem rem_horizontal_tendsto (hB : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ B)
+/-- The horizontal sides of the rectangle contribute nothing, even when
+the test function grows polynomially across the strip. -/
+theorem rem_horizontal_tendsto {C : ℝ} {d : ℕ}
+    (hG : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ C*(1+‖z‖^d)) (hC : 0 ≤ C)
     (σ : ℝ) (hσ : |σ| = 1) :
     Tendsto (fun T : ℝ => ∫ x in (2:ℝ)..a,
         Taylor.rem (num p j F) (j+1) ((x:ℂ)+((σ*T : ℝ):ℂ)*Complex.I)/(2*(π:ℂ)))
       atTop (𝓝 0) := by
+  set Cd : ℝ := C*(1+(1+max 2 |a|)^d) with hCd
   set C₁ : ℝ := (∑ h ∈ range (j/2+1), ‖p h‖) *
-    (Real.exp ((max 2 |a|)^2)/(2*π)) * B with hC₁
+    (Real.exp ((max 2 |a|)^2)/(2*π)) * Cd with hC₁
   set C₂ : ℝ := ∑ k ∈ range (j+1), ‖Taylor.coeff (num p j F) k‖/(2*π) with hC₂
   have hlim : Tendsto (fun T : ℝ =>
-      (C₁ * (Real.exp (-(T^2))/T) + C₂ * (1/T)) * |a - 2|) atTop (𝓝 0) := by
-    have h1 : Tendsto (fun T : ℝ => C₁ * (Real.exp (-(T^2))/T)) atTop (𝓝 0) := by
-      simpa using gauss_over_linear.const_mul C₁
+      (C₁ * ((1+T)^d * (Real.exp (-(T^2))/T)) + C₂ * (1/T)) * |a - 2|) atTop (𝓝 0) := by
+    have h1 : Tendsto (fun T : ℝ => C₁ * ((1+T)^d * (Real.exp (-(T^2))/T)))
+        atTop (𝓝 0) := by
+      simpa [mul_div_assoc] using (PolyGauss.tendsto_poly_gauss d).const_mul C₁
     have h2 : Tendsto (fun T : ℝ => C₂ * (1/T)) atTop (𝓝 0) := by
       simpa [one_div] using tendsto_inv_atTop_zero.const_mul C₂
     simpa using (h1.add h2).mul_const |a - 2|
@@ -439,14 +494,22 @@ theorem rem_horizontal_tendsto (hB : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z�
   have hu : (1:ℝ) ≤ |σ*T| := by rw [habs]; exact hT
   have hb : ∀ x : ℝ, x ∈ uIcc (2:ℝ) a →
       ‖Taylor.rem (num p j F) (j+1) ((x:ℂ)+((σ*T : ℝ):ℂ)*Complex.I)/(2*(π:ℂ))‖
-        ≤ C₁ * (Real.exp (-(T^2))/T) + C₂ * (1/T) := by
+        ≤ C₁ * ((1+T)^d * (Real.exp (-(T^2))/T)) + C₂ * (1/T) := by
     intro x hx
-    have h := rem_horizontal_le (a := a) (B := B) (p := p) (j := j) (F := F) hx hu hB
+    have hre : (((x:ℂ)+((σ*T : ℝ):ℂ)*Complex.I)).re ∈ uIcc 2 a := by simpa using hx
+    have him : (((x:ℂ)+((σ*T : ℝ):ℂ)*Complex.I)).im = σ*T := by simp
+    have hpt : ‖F ((x:ℂ)+((σ*T : ℝ):ℂ)*Complex.I)‖ ≤ Cd * (1+T)^d := by
+      have h := F_poly_pt hG hC hre
+      rw [him, habs] at h
+      exact h
+    have h := rem_horizontal_le (a := a) (B := Cd * (1+T)^d) (p := p) (j := j) (F := F)
+      hx hu hpt
     rw [habs] at h
-    exact h
-  have := horizontal_le (a := a)
+    refine h.trans (le_of_eq ?_)
+    rw [hC₁]
+    ring
+  exact horizontal_le (a := a)
     (f := fun w => Taylor.rem (num p j F) (j+1) w/(2*(π:ℂ))) (u := σ*T) hb
-  exact this
 
 end
 
@@ -470,22 +533,30 @@ theorem continuous_F_line (hc : c ≠ 0) (hmem : ∀ t : ℝ, (line c t).re ∈ 
 
 set_option maxHeartbeats 1000000 in
 /-- The integrand of `gaussianLine` is integrable on each line of the
-strip: the even kernel is bounded there and the Gaussian does the rest. -/
-theorem integrand_integrable (hc : c ≠ 0) (hmem : ∀ t : ℝ, (line c t).re ∈ uIcc 2 a)
+strip: the even kernel is bounded there and the Gaussian outweighs the
+growth of the test function. -/
+theorem integrand_integrable {C : ℝ} {d : ℕ} (hc : c ≠ 0)
+    (hmem : ∀ t : ℝ, (line c t).re ∈ uIcc 2 a)
     (hd : ∀ z : ℂ, z.re ∈ uIcc 2 a → DifferentiableAt ℂ F z)
-    (hB : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ B) :
+    (hG : ∀ z : ℂ, z.re ∈ uIcc 2 a → ‖F z‖ ≤ C*(1+‖z‖^d)) (hC : 0 ≤ C) :
     Integrable (fun t : ℝ => evenKernel j p (line c t) * (g (line c t) * F (line c t))) := by
   have hek := continuous_evenKernel_line hc p j
   have hF := continuous_F_line hc hmem hd
-  have hBnn : 0 ≤ B := (norm_nonneg _).trans (hB _ (hmem 0))
+  set Cd : ℝ := C*(1+(1+max 2 |a|)^d) with hCd
   have hKnn : 0 ≤ ∑ h ∈ range (j/2+1), ‖p h‖/|c|^(j-2*h) :=
     Finset.sum_nonneg fun _ _ => by positivity
   have hK : ∀ t : ℝ, ‖evenKernel j p (line c t) * F (line c t)‖
-      ≤ (∑ h ∈ range (j/2+1), ‖p h‖/|c|^(j-2*h)) * B := by
+      ≤ ((∑ h ∈ range (j/2+1), ‖p h‖/|c|^(j-2*h)) * Cd) * (1+|t|)^d := by
     intro t
+    have hpt : ‖F (line c t)‖ ≤ Cd * (1+|t|)^d := by
+      have h := F_poly_pt hG hC (hmem t)
+      simpa [line] using h
     rw [norm_mul]
-    exact mul_le_mul (evenKernel_bound hc p j t) (hB _ (hmem t)) (norm_nonneg _) hKnn
-  refine (line_integrable_of_line_bound (G := fun z => evenKernel j p z * F z) hc
+    calc ‖evenKernel j p (line c t)‖ * ‖F (line c t)‖
+        ≤ (∑ h ∈ range (j/2+1), ‖p h‖/|c|^(j-2*h)) * (Cd * (1+|t|)^d) :=
+          mul_le_mul (evenKernel_bound hc p j t) hpt (norm_nonneg _) hKnn
+      _ = ((∑ h ∈ range (j/2+1), ‖p h‖/|c|^(j-2*h)) * Cd) * (1+|t|)^d := by ring
+  refine (line_integrable_of_poly_bound (G := fun z => evenKernel j p z * F z) hc
     (hek.mul hF) hK).congr ?_
   filter_upwards with t
   ring
@@ -554,10 +625,11 @@ theorem pole_limit (hc : c ≠ 0) {k : ℕ} (hk : k < j+1) :
 end
 
 set_option maxHeartbeats 1000000 in
-/-- **The contour shift of §21.1 with a pole of order `j+1`.** -/
-theorem shift_holds : GaussianShift := by
-  intro a F j p ha hd hBex
-  obtain ⟨B, hB⟩ := hBex
+/-- **The contour shift of §21.1 with a pole of order `j+1`,** for a test
+function of polynomial growth across the strip. -/
+theorem polyshift_holds : PolyShift := by
+  intro a F j p ha hd hGex
+  obtain ⟨C, d, hC, hG⟩ := hGex
   have h2 : (2:ℝ) ≠ 0 := by norm_num
   have hmem2 : ∀ t : ℝ, (line 2 t).re ∈ uIcc 2 a := fun t => line_mem_two a t
   have hmema : ∀ t : ℝ, (line a t).re ∈ uIcc 2 a := fun t => line_mem a t
@@ -570,7 +642,7 @@ theorem shift_holds : GaussianShift := by
         (𝓝 (gaussianLine j p c F)) := by
     intro c hc hmem
     simpa [gaussianLine] using MeasureTheory.intervalIntegral_tendsto_integral
-      (integrand_integrable (B := B) hc hmem hd hB) tendsto_neg_atTop_atBot tendsto_id
+      (integrand_integrable (C := C) (d := d) hc hmem hd hG hC) tendsto_neg_atTop_atBot tendsto_id
   -- the limits of the explicit poles
   have hsingle : ∀ w : ℂ, (∑ k ∈ range (j+1), (Taylor.coeff (num p j F) k/(2*(π:ℂ)))
       * (if k = j then w else 0)) = (cj/(2*(π:ℂ))) * w := by
@@ -603,11 +675,11 @@ theorem shift_holds : GaussianShift := by
   have hh1 : Tendsto (fun T : ℝ => ∫ x in (2:ℝ)..a,
       Taylor.rem (num p j F) (j+1) ((x:ℂ)+((T : ℝ):ℂ)*Complex.I)/(2*(π:ℂ)))
       atTop (𝓝 0) := by
-    simpa using rem_horizontal_tendsto (a := a) (B := B) hB 1 (by norm_num)
+    simpa using rem_horizontal_tendsto (a := a) (C := C) (d := d) hG hC 1 (by norm_num)
   have hh2 : Tendsto (fun T : ℝ => ∫ x in (2:ℝ)..a,
       Taylor.rem (num p j F) (j+1) ((x:ℂ)+((-T : ℝ):ℂ)*Complex.I)/(2*(π:ℂ)))
       atTop (𝓝 0) := by
-    simpa using rem_horizontal_tendsto (a := a) (B := B) hB (-1) (by norm_num)
+    simpa using rem_horizontal_tendsto (a := a) (C := C) (d := d) hG hC (-1) (by norm_num)
   have hzero : Tendsto (fun T : ℝ => ((∫ x in (2:ℝ)..a,
       Taylor.rem (num p j F) (j+1) ((x:ℂ)+((-T : ℝ):ℂ)*Complex.I)/(2*(π:ℂ))) -
       (∫ x in (2:ℝ)..a,
@@ -667,7 +739,7 @@ theorem shift_holds : GaussianShift := by
     rw [if_neg (by linarith : ¬ a < 0)]
     linear_combination -hXY
 
-/-- The §21.1 inputs that the shift supplies. -/
-theorem polyShift_of_gaussian : GaussianShift := shift_holds
+/-- **The bounded case**, which the polynomial one contains. -/
+theorem shift_holds : GaussianShift := shift_of_poly polyshift_holds
 
 end QuadraticTwists.DiffTrace

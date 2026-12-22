@@ -5,7 +5,7 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 **Scope, 17 December 2026.** The author has set §§22-30, the Hilbert modular sections, outside the scope of this formalization. Section 21 is the last section in scope. The register entries for §§22-30 are unchanged: they record formal coverage, not intent, and the work listed for them is not being undertaken.
 
-**Premise audit, 22 December 2026.** Every predicate that no theorem discharges, and that a tracked endpoint assumes, is listed and classified in [Premises.md](Premises.md): 55 of them, of which 20 are results from the literature, 5 bundle other premises, 23 are conditions on the objects of a statement, 6 are arguments of the manuscript standing as hypotheses, and one is proved in existential form.  The six obligations are confined to the superseded packet route of §§8 and 21.1 and to `ProductTail.pointwise`; no endpoint of the claim register assumes one.  Twelve of the literature inputs had no record in [External.md](External.md) and now have one.  `tools/premises.py` recomputes the list in `check.sh` and fails if a premise is unclassified or an external one is unrecorded, so a new premise cannot enter the development without a record.
+**Premise audit, 22 December 2026.** Every predicate that no theorem discharges, and that a tracked endpoint assumes, is listed and classified in [Premises.md](Premises.md): 54 of them, of which 19 are results from the literature, 5 bundle other premises, 23 are conditions on the objects of a statement, 6 are arguments of the manuscript standing as hypotheses, and one is proved in existential form.  The six obligations are confined to the superseded packet route of §§8 and 21.1 and to `ProductTail.pointwise`; no endpoint of the claim register assumes one.  Twelve of the literature inputs had no record in [External.md](External.md) and now have one.  `tools/premises.py` recomputes the list in `check.sh` and fails if a premise is unclassified or an external one is unrecorded, so a new premise cannot enter the development without a record.
 
 The first audit, earlier the same day, reported 64 premises and five results of the development among them: the divisor bound, van der Corput differencing, the first derivative test and the two integration by parts inputs are theorems here, not assumptions.  `tools/Premises.lean` had unfolded Prop-valued definitions when it read a conclusion, so a theorem concluding one was not seen to discharge it.  The dump now uses `forallTelescope`; the five rows wrongly added to [External.md](External.md) have been removed, with the correction recorded there.
 
@@ -27,10 +27,21 @@ uniqueness, and the Cauchy product that follows from the two, with
 contour argument then splits the integrand into `j+1` explicit poles,
 integrated in closed form, and a remainder that is differentiable across
 the strip and vanishes on the horizontal sides.  See
-[GaussianShift.md](proofs/GaussianShift.md).  `DiffTrace.PolyShift`, the
-same statement for a polynomially growing `F`, is still a premise: only
-the integrability on a line and the horizontal decay use the bound, and
-both would then need a polynomial weighed against a Gaussian.
+[GaussianShift.md](proofs/GaussianShift.md).
+
+**The shift for a polynomially growing test function is proved.**
+`DiffTrace.PolyShift`, which is what the §21.1 diagonal needs because its
+integrand carries the zeta factor, relaxes the bound on the strip to
+`‖F z‖ ≤ C(1+‖z‖^d)`.  `DiffTrace.polyshift_holds` proves it and
+`shift_of_poly` recovers the bounded case, so the contour argument is
+carried out once under the weaker hypothesis.  Only the integrability on
+a line and the decay on the horizontal sides ever used the bound, and
+both now go through `QuadraticTwists/PolyGauss.lean`, which weighs a
+polynomial against `exp (-t^2)` from the single inequality
+`x^m ≤ m^m e^x`: no compactness or supremum argument, and every constant
+explicit.  The `GaussianShift` and `PolyShift` fields of
+`RankReduction.SplitInputs` were removed, so that bundle no longer
+carries a premise that is a theorem.
 
 **The relative formalization is incomplete.** A relative proof may use the hypotheses of the statement, general standard facts and the relevant results of other authors. Premises asserting further steps of this article count as unfinished work. A theorem count includes supporting lemmas, alternate formulations and conditional implications. The count gives no completion percentage.
 

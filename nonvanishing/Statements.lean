@@ -1436,8 +1436,11 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.integrand_split
 #check @QuadraticTwists.DiffTrace.evenKernel_bound
 #check @QuadraticTwists.DiffTrace.line_integrable_of_line_bound
+#check @QuadraticTwists.DiffTrace.line_integrable_of_poly_bound
 #check @QuadraticTwists.DiffTrace.evenKernel_norm
 #check @QuadraticTwists.DiffTrace.evenKernel_big
+#check @QuadraticTwists.DiffTrace.abs_le_max
+#check @QuadraticTwists.DiffTrace.F_poly_pt
 #check @QuadraticTwists.DiffTrace.integrand_horizontal
 #check @QuadraticTwists.DiffTrace.rem_horizontal_le
 #check @QuadraticTwists.DiffTrace.num_diff
@@ -1449,8 +1452,8 @@ import QuadraticTwists
 #check @QuadraticTwists.DiffTrace.integrand_integrable
 #check @QuadraticTwists.DiffTrace.truncated_split
 #check @QuadraticTwists.DiffTrace.pole_limit
+#check @QuadraticTwists.DiffTrace.polyshift_holds
 #check @QuadraticTwists.DiffTrace.shift_holds
-#check @QuadraticTwists.DiffTrace.polyShift_of_gaussian
 #check @QuadraticTwists.General.Experiment.mass_anti
 #check @QuadraticTwists.General.Experiment.mass_nonneg
 #check @QuadraticTwists.General.Experiment.mass_le
@@ -2678,6 +2681,10 @@ import QuadraticTwists
 #check @QuadraticTwists.Poisson.five_seven
 #check @QuadraticTwists.Poisson.dyadic_cases
 #check @QuadraticTwists.Poisson.full_separation
+#check @QuadraticTwists.PolyGauss.pow_le_exp
+#check @QuadraticTwists.PolyGauss.poly_le_gauss
+#check @QuadraticTwists.PolyGauss.integrable_poly_damping
+#check @QuadraticTwists.PolyGauss.tendsto_poly_gauss
 #check @QuadraticTwists.Frequency.positiveCut_zero
 #check @QuadraticTwists.Frequency.positiveCut_nonpos
 #check @QuadraticTwists.Frequency.positiveCut_high

@@ -84,11 +84,38 @@ limits to agree, and the difference of the two lines is what the explicit
 poles leave behind: `(coeff_j/2π)(π - (±π))`, which is `coeff_j` when
 `a < 0` and `0` when `a > 0`.
 
-## What remains
+## Polynomial growth
 
-`DiffTrace.PolyShift`, the same statement with `stripGrowth a F` in place
-of boundedness, is still a premise.  Only two steps of this proof use the
-bound: the integrability on a line and the horizontal decay.  Both would
-go through for a polynomially growing `F`, but they then need the
-integrability and the decay of a polynomial against a Gaussian, which
-this file is written to avoid.
+`DiffTrace.PolyShift`, the same statement with `stripGrowth a F` — that
+is, `‖F z‖ ≤ C(1+‖z‖^d)` across the strip — in place of boundedness, is
+what the §21.1 diagonal actually needs, because its integrand carries
+the zeta factor.  `DiffTrace.polyshift_holds` proves it, and
+`shift_of_poly` recovers the bounded case, so the whole contour argument
+above is carried out once, under the weaker hypothesis.
+
+Only two steps of the argument ever used the bound, and both are stated
+pointwise so that the polynomial passes through them.  The size of `F`
+at a point of the strip is converted into a function of the height alone
+by `F_poly_pt`: the real part there is at most `M = max 2 |a|`, so
+`‖z‖ ≤ (1+M)(1+|Im z|)` and `‖F z‖ ≤ C(1+(1+M)^d)·(1+|Im z|)^d`.
+
+What is then needed of a polynomial against `exp(-t²)` is proved in
+[PolyGauss](../../QuadraticTwists/PolyGauss.lean) from one explicit
+inequality, so that no compactness or supremum argument enters and every
+constant is visible.  `pow_le_exp` is `x^m ≤ m^m e^x` for `x ≥ 0`, which
+is `1+y ≤ e^y` at `y = x/m` raised to the `m`-th power.  With `m = d+1`
+it gives `poly_le_gauss`: `(1+|t|)^d ≤ A e^(t²/2)` with
+`A = 2^d (1 + 2^m m^m)`, splitting `|t| ≤ 1` from `|t| > 1` and using
+`|t|^d ≤ (t²)^m` on the second.  Multiplying by `e^(-t²)` leaves
+`A e^(-t²/2)`, whence
+
+* `integrable_poly_damping`: `(1+|t|)^d e^(-t²)` is integrable, which
+  with `g_bound` gives `line_integrable_of_poly_bound`, the vertical
+  integrability of the integrand on each line of the strip;
+* `tendsto_poly_gauss`: `(1+T)^d e^(-T²)/T → 0`, which bounds the
+  horizontal sides exactly as `gauss_over_linear` did in the bounded
+  case.
+
+Nothing else in the argument changes: the coefficient, the explicit
+poles, the differentiability of the remainder across the strip and the
+rectangle itself never saw the size of `F` at all.
