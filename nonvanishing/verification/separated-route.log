@@ -1,0 +1,61 @@
+@TraceBounds.equation_2_1 : ∀ {η ε : ℝ},
+  0 < η → 0 < ε → SquareTrace.External → Active.Fourier → TraceError.SquareConclusion η ε
+@TraceBounds.equation_2_4 : ∀ {ε : ℝ} (P : Pair),
+  0 < ε → MixedReduction.External → Active.Fourier → TraceError.MixedConclusion P.D₁ P.D₂ ε
+@TraceBounds.equation_2_4_square : ∀ {ε : ℝ} (D : Twist),
+  0 < ε →
+    SquareTrace.External →
+      Active.Fourier →
+        ∃ C K₀,
+          0 < C ∧
+            ∀ (J : Instance),
+              J.D = D →
+                K₀ ≤ Sieve.K J →
+                  sign J.F J.D = 1 →
+                    ∀ (Q R : ℝ),
+                      ↑D.q ≤ Q →
+                        1 ≤ R →
+                          R ≤ Q ^ (-(4 / 3)) * Sieve.K J ^ (2 / 3) →
+                            Aggregate.weighted R (TraceError.squareError J) ≤ C * Sieve.K J ^ (-(1 / 3) + ε) * √R
+@Scaled.main_bound : ∀ {C A ε : ℝ},
+  1 ≤ C →
+    0 ≤ A →
+      0 < ε →
+        Lattice.Differencing →
+          Lattice.FirstDerivative C →
+            MellinBounds.Inputs →
+              Cost.DivisorBound →
+                ∃ W K₀,
+                  0 ≤ W ∧
+                    ∀ (J L : Instance),
+                      Sieve.K J = Sieve.K L →
+                        K₀ ≤ Sieve.K J →
+                          ∀ {q : ℕ} (a : Poisson.Period q (Gauss.data J.D)) (b : Poisson.Period q (Gauss.data L.D))
+                            (R : ℝ),
+                            1 ≤ R →
+                              ↑q ^ (4 / 3) * R ≤ Sieve.K J ^ (2 / 3) →
+                                ↑q ^ 2 * R ≤ Sieve.K J →
+                                  ∀ (B : ℝ),
+                                    0 ≤ B →
+                                      B ≤ A * Sieve.K J ^ (ε / 2) →
+                                        Scaled.Factors a b B →
+                                          ∀ (β : ℕ → ℝ),
+                                            (∀ (r : ℕ), |β r| ≤ 1) →
+                                              |Hyperbola.pairSum R β
+                                                    (Hyperbola.entry J (SaddleSum.main J L (Sieve.K J) a b))| ≤
+                                                W * Sieve.K J ^ (-(1 / 3) + ε) * ↑q ^ (2 / 3) * √R
+@DualFinal.square_main : ∀ {η ε : ℝ}, 0 < η → 0 < ε → MellinBounds.Inputs → DualFinal.SquareMain η ε
+@DualFinal.mixed_main : ∀ {ε : ℝ} (X Y : Twist), 0 < ε → MellinBounds.Inputs → DualFinal.MixedMain X Y ε
+@Scaled.square_factors : ∀ {D : Poisson.Primitive},
+  Scaled.Primary D →
+    ∀ {ε : ℝ}, 0 < ε → Scaled.Factors (Poisson.individual D) (Poisson.individual D) (4096 * 4 ^ ⌈4 ^ ε⁻¹⌉₊ * ↑D.q ^ ε)
+@Scaled.mixed_factors : ∀ {Q : ℕ} {D E : Poisson.Primitive} (i : Poisson.Period Q D) (j : Poisson.Period Q E),
+  Scaled.Factors i j (↑Q ^ 5)
+'QuadraticTwists.Arithmetic.TraceBounds.equation_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.TraceBounds.equation_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.TraceBounds.equation_2_4_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Scaled.main_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.DualFinal.square_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.DualFinal.mixed_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Scaled.square_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Scaled.mixed_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

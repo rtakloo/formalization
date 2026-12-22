@@ -65,10 +65,6 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Aggregate.weighted_bound
 #print axioms QuadraticTwists.Aggregate.mixed_bound
 #print axioms QuadraticTwists.Aggregate.insertion
-#print axioms QuadraticTwists.Aggregate.diagonal_part
-#print axioms QuadraticTwists.Aggregate.error_part
-#print axioms QuadraticTwists.Aggregate.finite_bound_of_leading
-#print axioms QuadraticTwists.Aggregate.weighted_bound_of_leading
 #print axioms QuadraticTwists.Gaussian.linear_limit
 #print axioms QuadraticTwists.Gaussian.six_limits
 #print axioms QuadraticTwists.Arithmetic.Joint.Intervals.mixed
@@ -3853,9 +3849,6 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Scaled.divisor_cost
 #print axioms QuadraticTwists.Scaled.denom_cost
 #print axioms QuadraticTwists.Scaled.absorb
-#print axioms QuadraticTwists.Scaled.signed_mul
-#print axioms QuadraticTwists.Scaled.signed_coprime
-#print axioms QuadraticTwists.Scaled.factors
 #print axioms QuadraticTwists.Scaled.mem_rows
 #print axioms QuadraticTwists.Scaled.index_y
 #print axioms QuadraticTwists.Scaled.restores
@@ -3865,15 +3858,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.Scaled.row_exists
 #print axioms QuadraticTwists.Scaled.covered
 #print axioms QuadraticTwists.Scaled.reindex
-#print axioms QuadraticTwists.Arithmetic.Reduction.logs_small
-#print axioms QuadraticTwists.Arithmetic.Reduction.bill_small
-#print axioms QuadraticTwists.Arithmetic.Reduction.equation_2_1_free
 #print axioms QuadraticTwists.Scaled.support
-#print axioms QuadraticTwists.Scaled.card_divisors
-#print axioms QuadraticTwists.Scaled.atom_nonneg
-#print axioms QuadraticTwists.Scaled.total_bound
-#print axioms QuadraticTwists.Scaled.contract_eq_sum
-#print axioms QuadraticTwists.Scaled.dual_estimate
 #print axioms QuadraticTwists.Scaled.transfer
 #print axioms QuadraticTwists.Arithmetic.SecondStart.alpha_mul
 #print axioms QuadraticTwists.Arithmetic.SecondStart.multiples
@@ -4794,7 +4779,6 @@ import QuadraticTwists
 #print axioms QuadraticTwists.StationWeight.split
 #print axioms QuadraticTwists.StationWeight.pieces_bound
 #print axioms QuadraticTwists.StationWeight.main_truncation
-#print axioms QuadraticTwists.Arithmetic.StationaryPhase.equation_2_1_free
 #print axioms QuadraticTwists.Arithmetic.StationaryPhase.expansion
 #print axioms QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1
 #print axioms QuadraticTwists.Arithmetic.StationaryPhase.insertion

@@ -65,10 +65,6 @@ import QuadraticTwists
 #check @QuadraticTwists.Aggregate.weighted_bound
 #check @QuadraticTwists.Aggregate.mixed_bound
 #check @QuadraticTwists.Aggregate.insertion
-#check @QuadraticTwists.Aggregate.diagonal_part
-#check @QuadraticTwists.Aggregate.error_part
-#check @QuadraticTwists.Aggregate.finite_bound_of_leading
-#check @QuadraticTwists.Aggregate.weighted_bound_of_leading
 #check @QuadraticTwists.Gaussian.linear_limit
 #check @QuadraticTwists.Gaussian.six_limits
 #check @QuadraticTwists.Arithmetic.Joint.Intervals.mixed
@@ -3853,9 +3849,6 @@ import QuadraticTwists
 #check @QuadraticTwists.Scaled.divisor_cost
 #check @QuadraticTwists.Scaled.denom_cost
 #check @QuadraticTwists.Scaled.absorb
-#check @QuadraticTwists.Scaled.signed_mul
-#check @QuadraticTwists.Scaled.signed_coprime
-#check @QuadraticTwists.Scaled.factors
 #check @QuadraticTwists.Scaled.mem_rows
 #check @QuadraticTwists.Scaled.index_y
 #check @QuadraticTwists.Scaled.restores
@@ -3865,15 +3858,7 @@ import QuadraticTwists
 #check @QuadraticTwists.Scaled.row_exists
 #check @QuadraticTwists.Scaled.covered
 #check @QuadraticTwists.Scaled.reindex
-#check @QuadraticTwists.Arithmetic.Reduction.logs_small
-#check @QuadraticTwists.Arithmetic.Reduction.bill_small
-#check @QuadraticTwists.Arithmetic.Reduction.equation_2_1_free
 #check @QuadraticTwists.Scaled.support
-#check @QuadraticTwists.Scaled.card_divisors
-#check @QuadraticTwists.Scaled.atom_nonneg
-#check @QuadraticTwists.Scaled.total_bound
-#check @QuadraticTwists.Scaled.contract_eq_sum
-#check @QuadraticTwists.Scaled.dual_estimate
 #check @QuadraticTwists.Scaled.transfer
 #check @QuadraticTwists.Arithmetic.SecondStart.alpha_mul
 #check @QuadraticTwists.Arithmetic.SecondStart.multiples
@@ -4794,7 +4779,6 @@ import QuadraticTwists
 #check @QuadraticTwists.StationWeight.split
 #check @QuadraticTwists.StationWeight.pieces_bound
 #check @QuadraticTwists.StationWeight.main_truncation
-#check @QuadraticTwists.Arithmetic.StationaryPhase.equation_2_1_free
 #check @QuadraticTwists.Arithmetic.StationaryPhase.expansion
 #check @QuadraticTwists.Arithmetic.StationaryPhase.lemma_6_1
 #check @QuadraticTwists.Arithmetic.StationaryPhase.insertion
