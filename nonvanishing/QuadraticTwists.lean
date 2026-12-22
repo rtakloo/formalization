@@ -245,6 +245,7 @@ import QuadraticTwists.LogWindow
 import QuadraticTwists.MainTerm
 import QuadraticTwists.MarkedDetector
 import QuadraticTwists.MellinBounds
+import QuadraticTwists.MellinTransfer
 import QuadraticTwists.MixedBudget
 import QuadraticTwists.MixedCenter
 import QuadraticTwists.MixedCharacter
@@ -411,6 +412,7 @@ import QuadraticTwists.RankFirstAFE
 import QuadraticTwists.RankFirstBound
 import QuadraticTwists.RankFirstShift
 import QuadraticTwists.RankFirstTrace
+import QuadraticTwists.RankFree
 import QuadraticTwists.RankFrequencyWindow
 import QuadraticTwists.RankInteriorWindow
 import QuadraticTwists.RankJetBound
@@ -421,6 +423,7 @@ import QuadraticTwists.RankMild
 import QuadraticTwists.RankMixedAFE
 import QuadraticTwists.RankMixedBound
 import QuadraticTwists.RankMixedDiagonal
+import QuadraticTwists.RankMixedFree
 import QuadraticTwists.RankMixedSplit
 import QuadraticTwists.RankNumeratorStrip
 import QuadraticTwists.RankOffLimit
@@ -435,13 +438,17 @@ import QuadraticTwists.RankResidueJet
 import QuadraticTwists.RankResidueModel
 import QuadraticTwists.RankSaddle
 import QuadraticTwists.RankSaddleGeometry
+import QuadraticTwists.RankSaddleMellin
+import QuadraticTwists.RankScaledBound
 import QuadraticTwists.RankScaledTower
+import QuadraticTwists.RankScaledTransfer
 import QuadraticTwists.RankSecondStart
 import QuadraticTwists.RankSplitDual
 import QuadraticTwists.RankStationWeight
 import QuadraticTwists.RankStationaryPhase
 import QuadraticTwists.RankStripGrowth
 import QuadraticTwists.RankTail
+import QuadraticTwists.RankTheoremFree
 import QuadraticTwists.RankTraceDivisors
 import QuadraticTwists.RankTransform
 import QuadraticTwists.RankTransitionBound

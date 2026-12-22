@@ -1371,3 +1371,21 @@ rpf = "Arithmetic.Joint.LogTilt.RankProfile."
 check(rpf + "rank_theorem", [rpf + "rank_lower_upper", rpf + "mixed_all",
   rpf + "first_coefficients_hold", rpf + "mixed_coefficients_hold"])
 check(rpf + "derivative_theorem", [rpf + "derivative_lower", rpf + "mixed_all"])
+
+sm = "SaddleMellin."
+check(sm + "gen_uniform", [sm + "gen_weighted", sm + "contract_eq"])
+check(sm + "Rank.separation", [sm + "Rank.separated_eq", sm + "Rank.V_eq"])
+check(sm + "Rank.common_mass", [sm + "Rank.density_mass", sm + "log_loss"])
+check("Scaled.Rank.transfer", [sm + "gen_uniform", sm + "Rank.separation",
+  sm + "Rank.common_mass"])
+check("Scaled.Rank.main_bound", ["Scaled.Rank.transfer", "Scaled.contract_bound",
+  "Scaled.absorb"])
+check(rrd + "rank_main", ["Scaled.Rank.main_bound", "Scaled.square_factors"])
+check(rrd + "equation_rank_free", [rrd + "rank_main", rrd + "diagonal_bound",
+  rrd + "split_uniform", "Arithmetic.DualFinal.sum_bound"])
+check(rrd + "equation_rank_of_inputs_free", [rrd + "equation_rank_free",
+  rrd + "expansion_at"])
+check(rpf + "mixed_all_free", [rrd + "equation_rank_of_inputs_free",
+  "Arithmetic.RankFirst.value_eq"])
+check(rpf + "rank_theorem_free", [rpf + "rank_lower_upper", rpf + "mixed_all_free"])
+check(rpf + "derivative_theorem_free", [rpf + "derivative_lower", rpf + "mixed_all_free"])
