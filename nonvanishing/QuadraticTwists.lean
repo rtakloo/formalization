@@ -55,6 +55,7 @@ import QuadraticTwists.ConductorPrimes
 import QuadraticTwists.ConductorShape
 import QuadraticTwists.ConductorSplit
 import QuadraticTwists.ContinuitySet
+import QuadraticTwists.ContourShift
 import QuadraticTwists.CorollaryPlus
 import QuadraticTwists.CorrelationWick
 import QuadraticTwists.CorrelationWindow

@@ -16,14 +16,13 @@ variable (J : ℕ → Instance) (R : Transfer.Inputs (fun k => (J k).F))
     (D : Transfer.Ramanujan) (st : StirlingRatio) (L : RankFirst.Lau) (hs : GaussianShift)
     (hc : ∀ I, Functional.RealCoefficients I)
     (Hs : RankReduction.SplitInputs) (Hi : Arithmetic.StationaryPhase.Rank.Inputs)
-    (Hm : Arithmetic.MellinBounds.Inputs)
     (hdiv : Arithmetic.Cost.DivisorBound)
     {δ m : ℝ} (hd : 0 ≤ δ) (hm : 0 < m)
     (hw : Tendsto (fun k => K (J k)) atTop atTop)
     (hq : ∀ᶠ k in atTop, ((J k).D.q:ℝ) ≤ m*K (J k)^δ)
     (G : Rank.Legendre) (rule : Residue.Leibniz) (hd' : δ < 1/2)
 
-include R E H Hh D st L hs hc Hs Hi Hm hdiv hd hm hw hq rule hd'
+include R E H Hh D st L hs hc Hs Hi hdiv hd hm hw hq rule hd'
 
 /-- **Theorem 21.1**, with every obligation of §21.1 supplied. -/
 theorem rank_theorem_free (n : ℕ) (b : ℕ → ℝ) (hb : Tendsto b atTop atTop)
@@ -34,7 +33,7 @@ theorem rank_theorem_free (n : ℕ) (b : ℕ → ℝ) (hb : Tendsto b atTop atTo
         1/(1+G.S n (Residue.length δ)) :=
   rank_lower_upper J R E H Hh D st L hs hc hd hm hw hq G rule hd'
     (first_coefficients_hold J E hd hm hw hq) (mixed_coefficients_hold J E hd hm hw hq)
-    n b hb hsgn (mixed_all_free J Hs Hi Hm hdiv hw n hsgn)
+    n b hb hsgn (mixed_all_free J Hs Hi hdiv hw n hsgn)
 
 /-- **The rank-one application**, with the same substitution. -/
 theorem derivative_theorem_free (he : RankTail.Bonnet G)
@@ -44,7 +43,7 @@ theorem derivative_theorem_free (he : RankTail.Bonnet G)
     (∀ ε : ℝ, 0 < ε → bothLower J (powerSet J ε) (1 - ((3+3*δ)/(4+δ))^3)) :=
   derivative_lower J R E H Hh D st L hs hc hd hm hw hq G he rule hd'
     (first_coefficients_hold J E hd hm hw hq) (mixed_coefficients_hold J E hd hm hw hq)
-    neg (mixed_all_free J Hs Hi Hm hdiv hw 1
+    neg (mixed_all_free J Hs Hi hdiv hw 1
       (Eventually.of_forall fun k => by rw [pow_one,neg]))
 
 /-- **Proposition 21.2**, in the monomial form of `TestData`: the two
@@ -55,7 +54,7 @@ theorem moments_free (n : ℕ)
     (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) {a : ℝ}
     (ha : 0 < a) (ha' : a < Residue.length δ) : TestData J P a n :=
   harmonic_modes J E Hh st hd hm hw hq n (first_all J H L hs hc hw n hsgn)
-    (mixed_all_free J Hs Hi Hm hdiv hw n hsgn)
+    (mixed_all_free J Hs Hi hdiv hw n hsgn)
     (first_coefficients_hold J E hd hm hw hq)
     (mixed_coefficients_hold J E hd hm hw hq) P hp ha ha'
 

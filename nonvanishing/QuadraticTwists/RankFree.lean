@@ -25,7 +25,7 @@ def RankMain (j l : ℕ) (η ε : ℝ) : Prop :=
 
 /-- **The differentiated leading sum is bounded.** -/
 theorem rank_main (hs : DiffTrace.GaussianShift) (j l : ℕ) (hη : 0 < η) (he : 0 < ε)
-    (H : MellinBounds.Inputs) : RankMain j l η ε := by
+    : RankMain j l η ε := by
   obtain ⟨C,hc,cf⟩ := Lattice.firstDerivative
   set A : ℝ := 4096 * 4^⌈(4:ℝ)^(ε/2)⁻¹⌉₊ with hA
   have ha : 0 ≤ A := by rw [hA]; positivity
@@ -45,11 +45,11 @@ theorem rank_main (hs : DiffTrace.GaussianShift) (j l : ℕ) (hη : 0 < η) (he 
 
 /-- **§21.1 for one pair of orders.** -/
 theorem equation_rank_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
-    (Hm : MellinBounds.Inputs) (h : Cost.DivisorBound) (hjl : Even (j+l))
+    (h : Cost.DivisorBound) (hjl : Even (j+l))
     (hsx : ExpansionAt j l η) : RankConclusion j l η ε := by
   obtain ⟨A,K₁,hA,ha⟩ := diagonal_bound hη H hjl
   obtain ⟨B,K₂,hB,hb⟩ := remainder_estimate_of_expansion hη he h hsx
-  obtain ⟨C,K₃,hC,hc⟩ := rank_main (η := η) H.shift j l hη he Hm
+  obtain ⟨C,K₃,hC,hc⟩ := rank_main (η := η) H.shift j l hη he
   obtain ⟨K₄,hsplit⟩ := split_uniform H j l
   have hz := Z_nonneg
   refine ⟨A+B*Z+C,max (max 6 K₁) (max (max K₂ K₃) K₄),by positivity,?_⟩
@@ -72,8 +72,8 @@ theorem equation_rank_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
 
 /-- **§21.1 for one pair of orders, from the premises alone.** -/
 theorem equation_rank_of_inputs_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
-    (Hi : StationaryPhase.Rank.Inputs) (Hm : MellinBounds.Inputs)
+    (Hi : StationaryPhase.Rank.Inputs)
     (h : Cost.DivisorBound) (hjl : Even (j+l)) : RankConclusion j l η ε :=
-  equation_rank_free hη he H Hm h hjl (expansion_at hη Hi j l)
+  equation_rank_free hη he H h hjl (expansion_at hη Hi j l)
 
 end QuadraticTwists.Arithmetic.RankReduction

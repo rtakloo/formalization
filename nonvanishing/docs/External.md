@@ -71,20 +71,28 @@ printed source.
 
 | Interface | Intended general input and conventions | Use |
 |---|---|---|
-| `Arithmetic.Cost.DivisorBound` | The divisor bound in the form: for every `t > 0` there is `D > 0` with `tau n ≤ D*n^t` for all `n ≥ 1`. Standard. | The cost estimates of §§7, 8 and 21. |
 | `Arithmetic.Sieve.OrderedAtOne` | For a nonprincipal Dirichlet character mod `N`, the ordinary partial sums of `χ(m)/m` converge to `L(χ,1)`. Abel summation at the boundary; no absolute convergence is claimed. | The cross-character sums of §10. |
 | `Arithmetic.Petersson.Inputs` | The Petersson identity with the unnormalized trace, even weight, positive indices and level one: (2.1) of Lau [25], cited in §5, with the angular representation following his (2.2). | §5 and everything downstream of the harmonic average. Already described inside the `FirstMoment.External` row; named here because it is a premise in its own right. |
-| `Arithmetic.MellinBounds.Contour` | The residue theorem for a Gaussian-weighted vertical integral between the lines `Re = 2` and `Re = a`, both oriented upwards, under strip boundedness and with no uniformity in `F`. | §6, and through `MellinBounds.Inputs` every Mellin estimate. |
+| `Arithmetic.MellinBounds.Contour` | The residue theorem for a Gaussian-weighted vertical integral between the lines `Re = 2` and `Re = a`, both oriented upwards, under strip boundedness and with no uniformity in `F`. | **No longer assumed.** `MellinBounds.contour_holds` proves it from Mathlib's Cauchy-Goursat theorem for a rectangle; see [the contour shift](proofs/ContourShift.md). `inputs_hold` discharges `MellinBounds.Inputs` with it. |
 | `DiffTrace.GaussianShift` | The same residue theorem for `e^(s^2) P(s^2) F(s)/s^(j+1)` with `deg P ≤ j/2`, the right side being the ordinary Taylor coefficient at order `j`, under strip boundedness. | §21: `DiffTrace.move_line`, and so every differentiated profile. |
 | `DiffTrace.PolyShift` | The same with `F` of polynomial growth across the strip in place of boundedness. | §21, where the differentiated diagonal is shifted. |
 | `DiffTrace.StirlingRatio` | The uniform Stirling formula on the bounded shifts `‖s‖ ≤ 1`: the ratio tends to one uniformly as the argument grows. | §§20 and 21, the archimedean factor of the differentiated kernel. |
 | `Arithmetic.RankZetaGrowth.ZetaGrowth` | Polynomial growth of `(s-1)ζ(s)` on each strip of finite width. Standard, and marked a premise in its own docstring. | §21, the lift of the differentiated first trace. |
-| `Frequency.RadialIBP` | Repeated integration by parts along a fixed direction, with the estimate below one supplied by the trivial bound. | §§7 and 21, the radial decay of the Fourier transform. |
-| `Frequency.Nonstationary` | Uniform repeated integration by parts along a constant direction on a fixed compact set. The derivative hypotheses concern the phase along each line. | §§7 and 21, the nonstationary ranges. |
-| `Lattice.Differencing` | The discrete van der Corput differencing inequality with an invariant weight of modulus at most one, the rectangle containing every translate of the support by `-t d` for `0 ≤ t < H`. | §8, the lattice counting, and §21 through it. |
-| `Lattice.FirstDerivative` | The classical first derivative test with phase in radians on a finite interval of consecutive integers, the derivative between `λ` and `1/8` and nonincreasing on the convex hull. | §8, and §21 through it. |
 | `RankTail.Bonnet` | Bonnet's Legendre recurrence, including `j = 0`, for the family supplied as `Rank.Legendre`. | §21, the tail estimate of the rank application. |
 | `Residue.Leibniz` | Differentiation of an integral with a variable lower limit: the ordinary rule, independent of the convolution and of the moment hypotheses. | §21, the residue identities. A proof in Lean would remove it. |
 | `Arithmetic.RankFirst.Lau` | Nonemptiness of `Completion I i` for every instance and index: the completed functional equation with its strip bound, in the normalization of Lau [25], (1.1)–(1.3). | §§20 and 21, the functional equation of the differentiated trace. |
 | `Arithmetic.Transfer.EichlerSelberg` | A normalized square-index Eichler–Selberg formula with the divisor and hyperbolic terms kept separate, in the Popa–Zagier form [36], using the conjugate root formula in the elliptic range and the pairing `t = ±(d+d')` with `dd' = (m+1)^2` outside it. | §4, through `Transfer.from_formulas`. The identification with the printed form needs checking against the source normalizations. |
 | `Arithmetic.Transfer.SymmetricSquare` | The normalization formula and the positive second moment of Lau–Wu [26], Proposition 6.1 at `m = z = 2`, with the Euler product evaluated; the supplied values are the symmetric-square `L`-values at one. | §4, through `Transfer.from_formulas`. The evaluation of the source Euler product needs checking against the source normalizations. |
+
+### Correction, 21 December 2026
+
+Five rows added earlier on the same day have been removed: the divisor
+bound, van der Corput differencing, the first derivative test and the two
+integration by parts inputs are **theorems of this development**, not
+premises. `tools/Premises.lean` had used `forallTelescopeReducing`, which
+unfolds a Prop-valued definition, so a theorem concluding one was not
+seen to discharge it, and `tools/premises.py` reported five discharged
+predicates as premises. The dump now uses `forallTelescope`. Their
+producers are `Cost.divisorBound`, `Lattice.differencing`,
+`Lattice.firstDerivative` (in the existential form that supplies the
+constant), `Frequency.Radial.direct` and `Frequency.Directions.direct`.

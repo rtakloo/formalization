@@ -42,7 +42,10 @@ run_cmd liftTermElabM do
       | .defnInfo _ => true
       | _ => false
     unless keep do continue
-    let out ← forallTelescopeReducing ci.type fun xs concl => do
+    -- `forallTelescope`, not the reducing form: a Prop-valued definition
+    -- must not be unfolded, or a theorem that concludes it is not seen to
+    -- discharge it.
+    let out ← forallTelescope ci.type fun xs concl => do
       let head := match concl.getAppFn.constName? with
         | some h => if cands.contains h then toString h else "-"
         | none => "-"

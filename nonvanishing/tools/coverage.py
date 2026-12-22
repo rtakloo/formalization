@@ -1391,3 +1391,19 @@ check(rpf + "rank_theorem_free", [rpf + "rank_lower_upper", rpf + "mixed_all_fre
 check(rpf + "derivative_theorem_free", [rpf + "derivative_lower", rpf + "mixed_all_free"])
 check(rpf + "moments_free", [rpf + "harmonic_modes", rpf + "mixed_all_free",
   rpf + "first_all", rpf + "first_coefficients_hold", rpf + "mixed_coefficients_hold"])
+
+# §5: the vertical contour shift, no longer a premise
+mb = "Arithmetic.MellinBounds."
+check(mb + "contour_pos", [mb + "rect_zero", mb + "horizontal_tendsto",
+  mb + "line_integrable_of_bounded"])
+check(mb + "contour_neg", [mb + "rect_zero", mb + "polePart_horizontal",
+  mb + "vertical_split", mb + "two_arctan_pos", mb + "two_arctan_neg"])
+check(mb + "vertical_split", [mb + "dslope_eq", mb + "pole_integral"])
+check(mb + "dslope_eq", [mb + "dslope_quot"])
+check(mb + "pole_integral", [mb + "pole_deriv"])
+check(mb + "polePart_horizontal", [mb + "dslope_side", mb + "horizontal_le"])
+check(mb + "polePart_diff", [mb + "dslope_diff"])
+check(mb + "horizontal_tendsto", [mb + "gauss_side", mb + "horizontal_le",
+  mb + "gauss_over_linear"])
+check(mb + "contour_holds", [mb + "contour_pos", mb + "contour_neg"])
+check(mb + "inputs_hold", [mb + "contour_holds"])

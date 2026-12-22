@@ -12,13 +12,24 @@ structure whose fields are other premises.  `configuration` is a
 condition on the objects of a statement, discharged where the statement
 is applied, not an assumption about mathematics outside the paper.
 `obligation` is an argument of the manuscript standing as a hypothesis;
-each one names the theorems that carry it.
+each one names the theorems that carry it.  `witness` is a predicate the
+development proves in existential form, the hypothesis carrying the
+witness; the fixed point of `tools/premises.py` sees only the head of a
+conclusion, so such a predicate is reported as a premise although the
+mathematics is proved.
+
+Two entries of the table of 21 December 2026 have since been discharged
+in Lean: `Arithmetic.MellinBounds.Contour`, which was reached through the
+bundle `Arithmetic.MellinBounds.Inputs`, is now
+`MellinBounds.contour_holds`, and the bundle is `inputs_hold`.  Seven
+more left the surface when the dump stopped unfolding Prop-valued
+definitions; see the correction at the end of
+[External.md](External.md).
 
 | Predicate | Class | Note |
 |---|---|---|
 | `Active.Fourier` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Complement.DLMF` | external | Recorded in [External.md](External.md). |
-| `Arithmetic.Cost.DivisorBound` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.EulerZero.EulerMaclaurin` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.FirstMoment.External` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.MixedInput.AdditiveDavenport` | external | Recorded in [External.md](External.md). |
@@ -36,13 +47,9 @@ each one names the theorems that carry it.
 | `DiffTrace.StirlingRatio` | external | Recorded in [External.md](External.md). |
 | `DoublePoisson.Formula` | external | Recorded in [External.md](External.md). |
 | `Exceptions.Ratio.Hadamard` | external | Recorded in [External.md](External.md). |
-| `Frequency.Nonstationary` | external | Recorded in [External.md](External.md). |
-| `Frequency.RadialIBP` | external | Recorded in [External.md](External.md). |
-| `Lattice.Differencing` | external | Recorded in [External.md](External.md). |
-| `Lattice.FirstDerivative` | external | Recorded in [External.md](External.md). |
+| `Lattice.FirstDerivative` | witness | `Lattice.firstDerivative` proves `∃ C, 1 ≤ C ∧ FirstDerivative C`; the predicate for a fixed `C` is a hypothesis only because the constant travels with it. |
 | `RankTail.Bonnet` | external | Recorded in [External.md](External.md). |
 | `Residue.Leibniz` | external | Recorded in [External.md](External.md). |
-| `Arithmetic.MellinBounds.Inputs` | bundle | `MellinBounds.Contour`. |
 | `Arithmetic.MixedReduction.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`. |
 | `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `DiffTrace.GaussianShift`, `Petersson.Inputs`, `Functional.RealCoefficients`, and the inputs of §§5 and 20. |
 | `Arithmetic.SquareTrace.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`. |
@@ -62,7 +69,6 @@ each one names the theorems that carry it.
 | `Arithmetic.Joint.DetectorCorrelations` | configuration | The tested correlations of the detector pass. |
 | `Arithmetic.Joint.DetectorPowers` | configuration | The high moments of the detector pass. |
 | `Arithmetic.Joint.FiniteProfile` | configuration | The unit local coefficient of one instance. |
-| `Arithmetic.Joint.LogTilt.RankProfile.Atoms.On` | configuration | Support and sign of one atomic measure. |
 | `Arithmetic.Joint.LogTilt.RankProfile.Atoms.Regular` | configuration | Regularity of one jet on the band. |
 | `Arithmetic.Joint.LogTilt.RankProfile.VanishPast` | configuration | A test vanishing from `a` on; `Rank.Test` gives it. |
 | `Arithmetic.Joint.ProjectedEstimates` | configuration | The limits assumed of one projected pair. |
@@ -71,11 +77,9 @@ each one names the theorems that carry it.
 | `Arithmetic.RankLiftBound.boundOn` | configuration | A polynomial bound on one strip. |
 | `Arithmetic.RankUniform.Decay` | configuration | The envelope of one differentiated weight. |
 | `Arithmetic.Sieve.Smoothing` | configuration | The mollifier estimates of §10 for one exceptional set. |
-| `Arithmetic.Sieve.onBox` | configuration | The cut condition on one box. |
 | `CandidateBoxes.Local` | configuration | The inactive alternative for one candidate box. |
 | `DoublePoisson.Window.Data` | configuration | Size conditions on one finite window. |
 | `Exceptions.PairEuler.MovingPair.good` | configuration | The large coordinates of one moving pair. |
-| `Frequency.Rank.LogForm` | configuration | The transform of one cut kernel. |
 | `Frequency.amplitude` | configuration | A scale factor of the plus space. |
 | `Rank.Test` | configuration | The test family: smoothness, support, derivatives and decay. |
 | `SaddleGeometry.Active` | configuration | The active range of one grid box. |
