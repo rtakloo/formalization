@@ -1,0 +1,53 @@
+% A statement for the manuscript, recording the formalization of
+% sections 1-21.  Written 22 December 2026, against commit 7088318 of
+% github.com/rtakloo/formalization.  Three forms: a remark for the
+% introduction, a short footnote, and one sentence for an abstract.
+
+%%% 1. For the introduction, as a numbered or unnumbered remark.
+
+\begin{remark}[Formal verification]
+The results of Sections~1--21 of this paper have been formalized
+in Lean~4 (toolchain 4.19.0, Mathlib at commit
+\texttt{c44e0c8}) in the repository
+\url{https://github.com/rtakloo/formalization}, under
+\texttt{nonvanishing/}.  The formalization is \emph{relative}: every
+deduction original to this paper is proved in Lean, while results drawn
+from the literature are taken as hypotheses.  Each such hypothesis is
+recorded with its exact statement, normalization and source in
+\texttt{docs/Premises.tex} of that repository, which lists all
+\textbf{74} of them---twenty-nine results from the literature, five
+bundles of these, thirty-two conditions on the objects of a statement,
+seven arguments of this paper, six of them carried only by routes that
+proofs assuming less have superseded, and one entry that is in fact
+proved.  The development
+contains no \texttt{sorry}, no \texttt{admit} and no axiom of its own:
+the transitive axiom set of every theorem is Lean's
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Two qualifications are worth stating.  Proposition~\ref{prop:rankmom}
+is unconditional in the monomial form on which the rest of
+Section~\ref{sec:ranktails} depends, while its statement for an arbitrary real
+polynomial pair additionally assumes the coefficient limits recorded as
+\texttt{Residue.CoefficientLimits}; and the Hecke basis, the analytic
+continuations and the Legendre family enter the Lean statements as data
+satisfying the stated axioms, which the development does not construct.
+Whether each Lean statement faithfully renders the corresponding
+statement here is, as always, a matter for the reader rather than for
+the kernel; \texttt{docs/Claims.md} records the correspondence
+item by item, with the line of this paper that each theorem formalizes.
+\end{remark}
+
+%%% 2. As a footnote to the introduction.
+
+\footnote{Sections~1--21 have been formalized in
+Lean~4 relative to results from the literature, at
+\url{https://github.com/rtakloo/formalization}; the hypotheses taken
+from the literature are listed, with their sources, in
+\texttt{docs/Premises.tex} there.  The development uses no
+\texttt{sorry} and no axiom beyond Lean's own three.}
+
+%%% 3. One sentence, for an abstract or a cover letter.
+
+The arguments of Sections~1--21 have been formalized in Lean~4 relative
+to results from the literature, with every such result recorded as an
+explicit hypothesis in \texttt{docs/Premises.tex} of
+\url{https://github.com/rtakloo/formalization}.
