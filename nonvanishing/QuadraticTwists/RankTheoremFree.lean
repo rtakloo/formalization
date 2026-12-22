@@ -47,4 +47,16 @@ theorem derivative_theorem_free (he : RankTail.Bonnet G)
     neg (mixed_all_free J Hs Hi Hm hdiv hw 1
       (Eventually.of_forall fun k => by rw [pow_one,neg]))
 
+/-- **Proposition 21.2**, in the monomial form of `TestData`: the two
+harmonic limits against every local Hecke mode, with all four
+obligations of §21.1 supplied. -/
+theorem moments_free (n : ℕ)
+    (hsgn : ∀ᶠ k in atTop, sign (J k).F (J k).D = (-1:ℂ)^n)
+    (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p) {a : ℝ}
+    (ha : 0 < a) (ha' : a < Residue.length δ) : TestData J P a n :=
+  harmonic_modes J E Hh st hd hm hw hq n (first_all J H L hs hc hw n hsgn)
+    (mixed_all_free J Hs Hi Hm hdiv hw n hsgn)
+    (first_coefficients_hold J E hd hm hw hq)
+    (mixed_coefficients_hold J E hd hm hw hq) P hp ha ha'
+
 end QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile

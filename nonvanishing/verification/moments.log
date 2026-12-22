@@ -1,0 +1,113 @@
+moments_free : ∀ (J : ℕ → Instance),
+  (Transfer.Inputs fun k => (J k).F) →
+    Sieve.PrimeEstimates →
+      Petersson.Inputs →
+        SecondStart.Hecke →
+          Transfer.Ramanujan →
+            DiffTrace.StirlingRatio →
+              RankFirst.Lau →
+                DiffTrace.GaussianShift →
+                  (∀ (I : Instance), Functional.RealCoefficients I) →
+                    RankReduction.SplitInputs →
+                      StationaryPhase.Rank.Inputs →
+                        MellinBounds.Inputs →
+                          Cost.DivisorBound →
+                            ∀ {δ m : ℝ},
+                              0 ≤ δ →
+                                0 < m →
+                                  Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                                    (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) →
+                                      Residue.Leibniz →
+                                        δ < 1 / 2 →
+                                          ∀ (n : ℕ),
+                                            (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = (-1) ^ n) →
+                                              ∀ (P : Finset ℕ),
+                                                (∀ p ∈ P, Nat.Prime p) →
+                                                  ∀ {a : ℝ}, 0 < a → a < Residue.length δ → TestData J P a n
+harmonic_modes : ∀ (J : ℕ → Instance),
+  Sieve.PrimeEstimates →
+    SecondStart.Hecke →
+      DiffTrace.StirlingRatio →
+        ∀ {δ m : ℝ},
+          0 ≤ δ →
+            0 < m →
+              Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) →
+                  ∀ (n : ℕ),
+                    FirstTrace J n →
+                      MixedTrace J n →
+                        FirstCoefficients J δ →
+                          MixedCoefficients J δ →
+                            ∀ (P : Finset ℕ),
+                              (∀ p ∈ P, Nat.Prime p) → ∀ {a : ℝ}, 0 < a → a < Residue.length δ → TestData J P a n
+first_all : ∀ (J : ℕ → Instance),
+  Petersson.Inputs →
+    RankFirst.Lau →
+      DiffTrace.GaussianShift →
+        (∀ (I : Instance), Functional.RealCoefficients I) →
+          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+            ∀ (n : ℕ), (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = (-1) ^ n) → FirstTrace J n
+first_coefficients_hold : ∀ (J : ℕ → Instance),
+  Sieve.PrimeEstimates →
+    ∀ {δ m : ℝ},
+      0 ≤ δ →
+        0 < m →
+          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) → FirstCoefficients J δ
+mixed_coefficients_hold : ∀ (J : ℕ → Instance),
+  Sieve.PrimeEstimates →
+    ∀ {δ m : ℝ},
+      0 ≤ δ →
+        0 < m →
+          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) → MixedCoefficients J δ
+mixed_all_free : ∀ (J : ℕ → Instance),
+  RankReduction.SplitInputs →
+    StationaryPhase.Rank.Inputs →
+      MellinBounds.Inputs →
+        Cost.DivisorBound →
+          Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+            ∀ (n : ℕ), (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = (-1) ^ n) → MixedTrace J n
+Residue.identify : Residue.Leibniz →
+  ∀ {n i j : ℕ},
+    i ∈ Rank.indices n →
+      j ∈ Rank.indices n →
+        ∀ {f g : ℝ → ℝ},
+          ContDiff ℝ (↑⊤) f →
+            ContDiff ℝ (↑⊤) g →
+              ∀ (a : ℝ),
+                Residue.action a i j f g =
+                  (Rank.J a f 0 + ↑i * Rank.J a (Rank.J a f) 0) * (Rank.J a g 0 + ↑j * Rank.J a (Rank.J a g) 0) +
+                    Rank.inner a (Rank.Form a f i) (Rank.Form a g j)
+Residue.conditional_rank : ∀ (X : ℕ → Instance) (μ : (k : ℕ) → Law (X k).F.d) (L : Rank.Legendre),
+  Residue.Leibniz →
+    ∀ (n : ℕ) (b : ℕ → ℝ) {δ : ℝ},
+      0 ≤ δ →
+        δ < 1 / 2 →
+          (∀ (a : ℝ),
+              0 < a → a < Residue.length δ → ∃ M, Residue.CoefficientLimits X μ n a (fun k => (X k).scale (b k)) M) →
+            L.S n (Residue.length δ) / (1 + L.S n (Residue.length δ)) ≤
+                Filter.liminf ((Instance.family X μ).mass (Rank.Twists.event X μ n fun k => (X k).scale (b k)))
+                  Filter.atTop ∧
+              Filter.limsup ((Instance.family X μ).mass (Rank.Twists.tail X μ n)) Filter.atTop ≤
+                1 / (1 + L.S n (Residue.length δ))
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.harmonic_modes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Residue.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Residue.conditional_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

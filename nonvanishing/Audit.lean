@@ -3480,6 +3480,7 @@ import QuadraticTwists
 #print axioms QuadraticTwists.RankTail.simple_zeros
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free
 #print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free
+#print axioms QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.zero_term
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 #print axioms QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors

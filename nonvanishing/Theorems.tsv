@@ -3479,6 +3479,7 @@ QuadraticTwists/RankTail.lean	422	QuadraticTwists.RankTail.exponential_rank
 QuadraticTwists/RankTail.lean	429	QuadraticTwists.RankTail.simple_zeros
 QuadraticTwists/RankTheoremFree.lean	29	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free
 QuadraticTwists/RankTheoremFree.lean	40	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free
+QuadraticTwists/RankTheoremFree.lean	53	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free
 QuadraticTwists/RankTraceDivisors.lean	34	QuadraticTwists.Arithmetic.RankTraceDivisors.zero_term
 QuadraticTwists/RankTraceDivisors.lean	55	QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 QuadraticTwists/RankTraceDivisors.lean	71	QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors

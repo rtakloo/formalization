@@ -3480,6 +3480,7 @@ import QuadraticTwists
 #check @QuadraticTwists.RankTail.simple_zeros
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free
 #check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free
+#check @QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.zero_term
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.one_divisor
 #check @QuadraticTwists.Arithmetic.RankTraceDivisors.all_divisors

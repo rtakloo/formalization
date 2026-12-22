@@ -1389,3 +1389,5 @@ check(rpf + "mixed_all_free", [rrd + "equation_rank_of_inputs_free",
   "Arithmetic.RankFirst.value_eq"])
 check(rpf + "rank_theorem_free", [rpf + "rank_lower_upper", rpf + "mixed_all_free"])
 check(rpf + "derivative_theorem_free", [rpf + "derivative_lower", rpf + "mixed_all_free"])
+check(rpf + "moments_free", [rpf + "harmonic_modes", rpf + "mixed_all_free",
+  rpf + "first_all", rpf + "first_coefficients_hold", rpf + "mixed_coefficients_hold"])
