@@ -16,7 +16,6 @@ open Arithmetic.RankReduction
 /-- **The mixed trace estimate of §21.1, with no separation premise.** -/
 theorem mixed_all_free (J : ℕ → Instance) (H : SplitInputs)
     (Hi : Arithmetic.StationaryPhase.Rank.Inputs)
-    (h : Arithmetic.Cost.DivisorBound)
     (hw : Tendsto (fun k => K (J k)) atTop atTop) (n : ℕ)
     (hsgn : ∀ᶠ k in atTop, sign (J k).F (J k).D = (-1:ℂ)^n) :
     MixedTrace J n := by
@@ -27,7 +26,7 @@ theorem mixed_all_free (J : ℕ → Instance) (H : SplitInputs)
     rw [Nat.even_add,Nat.even_iff,Nat.even_iff]
     omega
   obtain ⟨C,K₀,hC,hcon⟩ := equation_rank_of_inputs_free (η := η) (ε := t) (j := j) (l := i)
-    hη ht H Hi h hpar
+    hη ht H Hi hpar
   refine ⟨C,hC,?_⟩
   filter_upwards [hw.eventually_ge_atTop K₀, hsgn] with k hk hs
   intro R hFits

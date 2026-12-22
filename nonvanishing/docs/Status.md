@@ -5,11 +5,32 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 **Scope, 17 December 2026.** The author has set §§22-30, the Hilbert modular sections, outside the scope of this formalization. Section 21 is the last section in scope. The register entries for §§22-30 are unchanged: they record formal coverage, not intent, and the work listed for them is not being undertaken.
 
-**Premise audit, 21 December 2026.** Every predicate that no theorem discharges, and that a tracked endpoint assumes, is listed and classified in [Premises.md](Premises.md): 56 of them, of which 21 are results from the literature, 5 bundle other premises, 23 are conditions on the objects of a statement, 6 are arguments of the manuscript standing as hypotheses, and one is proved in existential form.  The six obligations are confined to the superseded packet route of §§8 and 21.1 and to `ProductTail.pointwise`; no endpoint of the claim register assumes one.  Twelve of the literature inputs had no record in [External.md](External.md) and now have one.  `tools/premises.py` recomputes the list in `check.sh` and fails if a premise is unclassified or an external one is unrecorded, so a new premise cannot enter the development without a record.
+**Premise audit, 22 December 2026.** Every predicate that no theorem discharges, and that a tracked endpoint assumes, is listed and classified in [Premises.md](Premises.md): 55 of them, of which 20 are results from the literature, 5 bundle other premises, 23 are conditions on the objects of a statement, 6 are arguments of the manuscript standing as hypotheses, and one is proved in existential form.  The six obligations are confined to the superseded packet route of §§8 and 21.1 and to `ProductTail.pointwise`; no endpoint of the claim register assumes one.  Twelve of the literature inputs had no record in [External.md](External.md) and now have one.  `tools/premises.py` recomputes the list in `check.sh` and fails if a premise is unclassified or an external one is unrecorded, so a new premise cannot enter the development without a record.
 
 The first audit, earlier the same day, reported 64 premises and five results of the development among them: the divisor bound, van der Corput differencing, the first derivative test and the two integration by parts inputs are theorems here, not assumptions.  `tools/Premises.lean` had unfolded Prop-valued definitions when it read a conclusion, so a theorem concluding one was not seen to discharge it.  The dump now uses `forallTelescope`; the five rows wrongly added to [External.md](External.md) have been removed, with the correction recorded there.
 
 **The contour shift of §5 is proved.** `Arithmetic.MellinBounds.Contour` was a premise, reached through the bundle `MellinBounds.Inputs` by every Mellin estimate of §§5-9 and §21.  `MellinBounds.contour_holds` now proves it from Mathlib's Cauchy-Goursat theorem for a rectangle, the Gaussian factor killing the horizontal sides and `dslope` removing the pole when the target line lies to the left of the origin; see [ContourShift.md](proofs/ContourShift.md).  `inputs_hold` discharges the bundle, and the §21 theorems `equation_rank_free`, `equation_rank_of_inputs_free`, `mixed_all_free`, `rank_theorem_free`, `derivative_theorem_free` and `moments_free` no longer take it.  The higher-order shifts `DiffTrace.GaussianShift` and `DiffTrace.PolyShift` remain premises.
+
+**The shift with a pole of order `j+1` is proved.**
+`DiffTrace.GaussianShift`, the contour shift for `e^(s²) P(s²) F(s)/s^(j+1)`
+with `deg P ≤ j/2`, was the premise behind every line move of §21.1.
+`DiffTrace.shift_holds` now proves it, and the §21 theorems
+`equation_rank_free`, `equation_rank_of_inputs_free`, `mixed_all_free`,
+`rank_theorem_free`, `derivative_theorem_free` and `moments_free` no
+longer take it, nor `Cost.DivisorBound`.  The residue is the Taylor
+coefficient of order `j` of a product of three series, and Mathlib has
+no Leibniz rule for `iteratedDeriv`, so `QuadraticTwists/TaylorCoeff.lean`
+develops the coefficients as iterated difference quotients: the
+expansion `Taylor.peel`, which is an identity with no hypothesis, its
+uniqueness, and the Cauchy product that follows from the two, with
+`Taylor.coeff_eq_deriv` reconciling them with `iteratedDeriv`.  The
+contour argument then splits the integrand into `j+1` explicit poles,
+integrated in closed form, and a remainder that is differentiable across
+the strip and vanishes on the horizontal sides.  See
+[GaussianShift.md](proofs/GaussianShift.md).  `DiffTrace.PolyShift`, the
+same statement for a polynomially growing `F`, is still a premise: only
+the integrability on a line and the horizontal decay use the bound, and
+both would then need a polynomial weighed against a Gaussian.
 
 **The relative formalization is incomplete.** A relative proof may use the hypotheses of the statement, general standard facts and the relevant results of other authors. Premises asserting further steps of this article count as unfinished work. A theorem count includes supporting lemmas, alternate formulations and conditional implications. The count gives no completion percentage.
 

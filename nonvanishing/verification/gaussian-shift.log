@@ -1,0 +1,164 @@
+Taylor.peel : ∀ (f : ℂ → ℂ) (m : ℕ) (z : ℂ),
+  f z = ∑ k ∈ Finset.range m, Taylor.coeff f k * z ^ k + z ^ m * Taylor.rem f m z
+@Taylor.coeff_eq_of_expansion : ∀ {f G : ℂ → ℂ} {r : ℝ} {m : ℕ} {c : ℕ → ℂ},
+  0 < r →
+    DifferentiableOn ℂ f (Metric.ball 0 r) →
+      ContinuousAt G 0 →
+        (∀ z ∈ Metric.ball 0 r, z ≠ 0 → f z = ∑ k ∈ Finset.range m, c k * z ^ k + z ^ m * G z) →
+          ∀ k ∈ Finset.range m, Taylor.coeff f k = c k
+@Taylor.coeff_mul' : ∀ {f g : ℂ → ℂ} {r : ℝ},
+  0 < r →
+    DifferentiableOn ℂ f (Metric.ball 0 r) →
+      DifferentiableOn ℂ g (Metric.ball 0 r) →
+        ∀ (j : ℕ),
+          Taylor.coeff (fun z => f z * g z) j = ∑ k ∈ Finset.range (j + 1), Taylor.coeff f k * Taylor.coeff g (j - k)
+@Taylor.coeff_eq_deriv : ∀ {r : ℝ},
+  0 < r →
+    ∀ (k : ℕ) (f : ℂ → ℂ),
+      DifferentiableOn ℂ f (Metric.ball 0 r) → Taylor.coeff f k = iteratedDeriv k f 0 / ↑k.factorial
+DiffTrace.coeff_num : ∀ (p : ℕ → ℂ) (j : ℕ) {F : ℂ → ℂ} {r : ℝ},
+  0 < r →
+    DifferentiableOn ℂ F (Metric.ball 0 r) →
+      Taylor.coeff (DiffTrace.num p j F) j =
+        ∑ n ∈ Finset.range (j / 2 + 1),
+          DiffTrace.gaussianCoeff p n * (iteratedDeriv (j - 2 * n) F 0 / ↑(j - 2 * n).factorial)
+@DiffTrace.truncated_split : ∀ {a : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ} {c : ℝ},
+  a ≠ 0 →
+    c ≠ 0 →
+      (∀ (t : ℝ), (MellinBounds.line c t).re ∈ Set.uIcc 2 a) →
+        (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → DifferentiableAt ℂ F z) →
+          ∀ (T : ℝ),
+            ∫ (y : ℝ) in -T..T,
+                DiffTrace.evenKernel j p (MellinBounds.line c y) *
+                  (Functional.g (MellinBounds.line c y) * F (MellinBounds.line c y)) =
+              (∑ k ∈ Finset.range (j + 1),
+                  Taylor.coeff (DiffTrace.num p j F) k / (2 * ↑Real.pi) *
+                    ∫ (y : ℝ) in -T..T, MellinBounds.line c y ^ (-↑(j + 1 - k))) +
+                ∫ (y : ℝ) in -T..T, Taylor.rem (DiffTrace.num p j F) (j + 1) (MellinBounds.line c y) / (2 * ↑Real.pi)
+@DiffTrace.pole_limit : ∀ {j : ℕ} {c : ℝ},
+  c ≠ 0 →
+    ∀ {k : ℕ},
+      k < j + 1 →
+        Filter.Tendsto (fun T => ∫ (y : ℝ) in -T..T, MellinBounds.line c y ^ (-↑(j + 1 - k))) Filter.atTop
+          (nhds (if k = j then if 0 < c then ↑Real.pi else ↑(-Real.pi) else 0))
+@DiffTrace.rem_horizontal_tendsto : ∀ {a B : ℝ} {p : ℕ → ℂ} {j : ℕ} {F : ℂ → ℂ},
+  (∀ (z : ℂ), z.re ∈ Set.uIcc 2 a → ‖F z‖ ≤ B) →
+    ∀ (σ : ℝ),
+      |σ| = 1 →
+        Filter.Tendsto
+          (fun T =>
+            ∫ (x : ℝ) in 2 ..a, Taylor.rem (DiffTrace.num p j F) (j + 1) (↑x + ↑(σ * T) * Complex.I) / (2 * ↑Real.pi))
+          Filter.atTop (nhds 0)
+DiffTrace.shift_holds : DiffTrace.GaussianShift
+@RankReduction.rank_main : ∀ {η ε : ℝ} (j l : ℕ), 0 < η → 0 < ε → RankReduction.RankMain j l η ε
+@RankReduction.equation_rank_free : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      RankReduction.SplitInputs → Even (j + l) → RankReduction.ExpansionAt j l η → RankReduction.RankConclusion j l η ε
+@RankReduction.equation_rank_of_inputs_free : ∀ {η ε : ℝ} {j l : ℕ},
+  0 < η →
+    0 < ε →
+      RankReduction.SplitInputs → StationaryPhase.Rank.Inputs → Even (j + l) → RankReduction.RankConclusion j l η ε
+Joint.LogTilt.RankProfile.mixed_all_free : ∀ (J : ℕ → Instance),
+  RankReduction.SplitInputs →
+    StationaryPhase.Rank.Inputs →
+      Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+        ∀ (n : ℕ),
+          (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = (-1) ^ n) → Joint.LogTilt.RankProfile.MixedTrace J n
+Joint.LogTilt.RankProfile.rank_theorem_free : ∀ (J : ℕ → Instance),
+  (Transfer.Inputs fun k => (J k).F) →
+    Sieve.PrimeEstimates →
+      Petersson.Inputs →
+        SecondStart.Hecke →
+          Transfer.Ramanujan →
+            DiffTrace.StirlingRatio →
+              RankFirst.Lau →
+                (∀ (I : Instance), Functional.RealCoefficients I) →
+                  RankReduction.SplitInputs →
+                    StationaryPhase.Rank.Inputs →
+                      ∀ {δ m : ℝ},
+                        0 ≤ δ →
+                          0 < m →
+                            Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                              (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) →
+                                ∀ (G : Rank.Legendre),
+                                  Residue.Leibniz →
+                                    δ < 1 / 2 →
+                                      ∀ (n : ℕ) (b : ℕ → ℝ),
+                                        Filter.Tendsto b Filter.atTop Filter.atTop →
+                                          (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = (-1) ^ n) →
+                                            Joint.LogTilt.RankProfile.bothLower J
+                                                (Joint.LogTilt.RankProfile.rankSet J n b)
+                                                (G.S n (Residue.length δ) / (1 + G.S n (Residue.length δ))) ∧
+                                              Filter.limsup
+                                                  (Joint.LogTilt.RankProfile.upperMass J
+                                                    (Joint.LogTilt.RankProfile.highOrder J n))
+                                                  Filter.atTop ≤
+                                                1 / (1 + G.S n (Residue.length δ))
+Joint.LogTilt.RankProfile.derivative_theorem_free : ∀ (J : ℕ → Instance),
+  (Transfer.Inputs fun k => (J k).F) →
+    Sieve.PrimeEstimates →
+      Petersson.Inputs →
+        SecondStart.Hecke →
+          Transfer.Ramanujan →
+            DiffTrace.StirlingRatio →
+              RankFirst.Lau →
+                (∀ (I : Instance), Functional.RealCoefficients I) →
+                  RankReduction.SplitInputs →
+                    StationaryPhase.Rank.Inputs →
+                      ∀ {δ m : ℝ},
+                        0 ≤ δ →
+                          0 < m →
+                            Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                              (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) →
+                                ∀ (G : Rank.Legendre),
+                                  Residue.Leibniz →
+                                    δ < 1 / 2 →
+                                      RankTail.Bonnet G →
+                                        (∀ (k : ℕ), sign (J k).F (J k).D = -1) →
+                                          (∀ (b : ℕ → ℝ),
+                                              Filter.Tendsto b Filter.atTop Filter.atTop →
+                                                Joint.LogTilt.RankProfile.bothLower J
+                                                  (Joint.LogTilt.RankProfile.derivativeSet J b)
+                                                  (1 - ((3 + 3 * δ) / (4 + δ)) ^ 3)) ∧
+                                            ∀ (ε : ℝ),
+                                              0 < ε →
+                                                Joint.LogTilt.RankProfile.bothLower J
+                                                  (Joint.LogTilt.RankProfile.powerSet J ε)
+                                                  (1 - ((3 + 3 * δ) / (4 + δ)) ^ 3)
+Joint.LogTilt.RankProfile.moments_free : ∀ (J : ℕ → Instance),
+  (Transfer.Inputs fun k => (J k).F) →
+    Sieve.PrimeEstimates →
+      Petersson.Inputs →
+        SecondStart.Hecke →
+          Transfer.Ramanujan →
+            DiffTrace.StirlingRatio →
+              RankFirst.Lau →
+                (∀ (I : Instance), Functional.RealCoefficients I) →
+                  RankReduction.SplitInputs →
+                    StationaryPhase.Rank.Inputs →
+                      ∀ {δ m : ℝ},
+                        0 ≤ δ →
+                          0 < m →
+                            Filter.Tendsto (fun k => Sieve.K (J k)) Filter.atTop Filter.atTop →
+                              (∀ᶠ (k : ℕ) in Filter.atTop, ↑(J k).D.q ≤ m * Sieve.K (J k) ^ δ) →
+                                Residue.Leibniz →
+                                  δ < 1 / 2 →
+                                    ∀ (n : ℕ),
+                                      (∀ᶠ (k : ℕ) in Filter.atTop, sign (J k).F (J k).D = (-1) ^ n) →
+                                        ∀ (P : Finset ℕ),
+                                          (∀ p ∈ P, Nat.Prime p) →
+                                            ∀ {a : ℝ},
+                                              0 < a → a < Residue.length δ → Joint.LogTilt.RankProfile.TestData J P a n
+'QuadraticTwists.DiffTrace.shift_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.DiffTrace.coeff_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Taylor.coeff_eq_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

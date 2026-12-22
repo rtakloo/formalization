@@ -176,6 +176,7 @@ import QuadraticTwists.Fresnel
 import QuadraticTwists.Functional
 import QuadraticTwists.GaussTilt
 import QuadraticTwists.Gaussian
+import QuadraticTwists.GaussianShiftProof
 import QuadraticTwists.General
 import QuadraticTwists.GrowingLaw
 import QuadraticTwists.GrowingPair
@@ -579,6 +580,7 @@ import QuadraticTwists.TailLaw
 import QuadraticTwists.TaperCost
 import QuadraticTwists.TaperFourier
 import QuadraticTwists.TaperInversion
+import QuadraticTwists.TaylorCoeff
 import QuadraticTwists.TestApprox
 import QuadraticTwists.TestTangent
 import QuadraticTwists.TestedLinear

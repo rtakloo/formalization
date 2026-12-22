@@ -1,6 +1,7 @@
 import QuadraticTwists.RankScaledBound
 import QuadraticTwists.RankConstruction
 import QuadraticTwists.LeadingSums
+import QuadraticTwists.GaussianShiftProof
 
 /-! # §21.1 with no separation premise
 
@@ -24,12 +25,12 @@ def RankMain (j l : ℕ) (η ε : ℝ) : Prop :=
         C * K J ^ (-(1/3:ℝ)+ε) * (J.D.q:ℝ)^(2/3:ℝ) * √R
 
 /-- **The differentiated leading sum is bounded.** -/
-theorem rank_main (hs : DiffTrace.GaussianShift) (j l : ℕ) (hη : 0 < η) (he : 0 < ε)
+theorem rank_main (j l : ℕ) (hη : 0 < η) (he : 0 < ε)
     : RankMain j l η ε := by
   obtain ⟨C,hc,cf⟩ := Lattice.firstDerivative
   set A : ℝ := 4096 * 4^⌈(4:ℝ)^(ε/2)⁻¹⌉₊ with hA
   have ha : 0 ≤ A := by rw [hA]; positivity
-  obtain ⟨W,K₀,hW,hw⟩ := Scaled.Rank.main_bound hs j l hc ha he Lattice.differencing cf
+  obtain ⟨W,K₀,hW,hw⟩ := Scaled.Rank.main_bound DiffTrace.shift_holds j l hc ha he Lattice.differencing cf
     Cost.divisorBound
   refine ⟨W,K₀,hW,?_⟩
   intro J hK R hr β hb
@@ -44,12 +45,11 @@ theorem rank_main (hs : DiffTrace.GaussianShift) (j l : ℕ) (hη : 0 < η) (he 
     hf β hb
 
 /-- **§21.1 for one pair of orders.** -/
-theorem equation_rank_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
-    (h : Cost.DivisorBound) (hjl : Even (j+l))
+theorem equation_rank_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs) (hjl : Even (j+l))
     (hsx : ExpansionAt j l η) : RankConclusion j l η ε := by
   obtain ⟨A,K₁,hA,ha⟩ := diagonal_bound hη H hjl
-  obtain ⟨B,K₂,hB,hb⟩ := remainder_estimate_of_expansion hη he h hsx
-  obtain ⟨C,K₃,hC,hc⟩ := rank_main (η := η) H.shift j l hη he
+  obtain ⟨B,K₂,hB,hb⟩ := remainder_estimate_of_expansion hη he Cost.divisorBound hsx
+  obtain ⟨C,K₃,hC,hc⟩ := rank_main (η := η) j l hη he
   obtain ⟨K₄,hsplit⟩ := split_uniform H j l
   have hz := Z_nonneg
   refine ⟨A+B*Z+C,max (max 6 K₁) (max (max K₂ K₃) K₄),by positivity,?_⟩
@@ -72,8 +72,7 @@ theorem equation_rank_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
 
 /-- **§21.1 for one pair of orders, from the premises alone.** -/
 theorem equation_rank_of_inputs_free (hη : 0 < η) (he : 0 < ε) (H : SplitInputs)
-    (Hi : StationaryPhase.Rank.Inputs)
-    (h : Cost.DivisorBound) (hjl : Even (j+l)) : RankConclusion j l η ε :=
-  equation_rank_free hη he H h hjl (expansion_at hη Hi j l)
+    (Hi : StationaryPhase.Rank.Inputs) (hjl : Even (j+l)) : RankConclusion j l η ε :=
+  equation_rank_free hη he H hjl (expansion_at hη Hi j l)
 
 end QuadraticTwists.Arithmetic.RankReduction

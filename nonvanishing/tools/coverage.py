@@ -1407,3 +1407,27 @@ check(mb + "horizontal_tendsto", [mb + "gauss_side", mb + "horizontal_le",
   mb + "gauss_over_linear"])
 check(mb + "contour_holds", [mb + "contour_pos", mb + "contour_neg"])
 check(mb + "inputs_hold", [mb + "contour_holds"])
+
+# §21.1: the shift with a pole of order j+1, no longer a premise
+ty = "Taylor."
+dtx = "DiffTrace."
+check(ty + "peel", [ty + "rem_step"])
+check(ty + "coeff_eq_of_expansion", [ty + "peel", ty + "poly_eq_zero"])
+check(ty + "coeff_mul'", [ty + "prod_truncate", ty + "coeff_eq_of_expansion"])
+check(ty + "coeff_comp_sq", [ty + "sum_even_pow", ty + "coeff_eq_of_expansion"])
+check(ty + "coeff_eq_deriv", [ty + "iteratedDeriv_id_mul"])
+check(ty + "iteratedDeriv_id_mul", [ty + "diff_iteratedDeriv"])
+check(dtx + "coeff_base", [ty + "coeff_mul'", ty + "coeff_poly", ty + "coeff_exp"])
+check(dtx + "coeff_num", [dtx + "coeff_base", ty + "coeff_comp_sq",
+  ty + "sum_even_weight", ty + "coeff_eq_deriv", ty + "coeff_mul'"])
+check(dtx + "zpow_integral", [dtx + "line_zpow_deriv"])
+check(dtx + "zpow_tendsto", [dtx + "zpow_integral"])
+check(dtx + "truncated_split", [dtx + "integrand_eq", dtx + "integrand_split"])
+check(dtx + "integrand_integrable", [dtx + "evenKernel_bound",
+  dtx + "line_integrable_of_line_bound"])
+check(dtx + "rem_horizontal_le", [dtx + "integrand_horizontal"])
+check(dtx + "rem_horizontal_tendsto", [dtx + "rem_horizontal_le"])
+check(dtx + "pole_limit", [dtx + "zpow_tendsto"])
+check(dtx + "shift_holds", [dtx + "truncated_split", dtx + "integrand_integrable",
+  dtx + "pole_limit", dtx + "rem_horizontal_tendsto", dtx + "rem_num_diff",
+  dtx + "coeff_num"])

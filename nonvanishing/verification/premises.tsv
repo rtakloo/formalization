@@ -541,6 +541,7 @@ D	QuadraticTwists.Scaled.map_negative_one	-
 D	QuadraticTwists.Arithmetic.Sieve.crossRaw_squareSum	-	
 D	QuadraticTwists.DiffTrace.freq	-	
 D	QuadraticTwists.Arithmetic.Joint.Cross.good_box	QuadraticTwists.Arithmetic.Joint.Cross.Good	
+D	QuadraticTwists.Taylor.rem_diffOn	-	
 D	QuadraticTwists.Arithmetic.Joint.PrimeMoment.majorize	-	
 D	QuadraticTwists.Arithmetic.RankDiagonalBound.wcoeff_sum	-	QuadraticTwists.DiffTrace.StirlingRatio
 D	QuadraticTwists.MixedSeries.den_evolve	-	
@@ -617,6 +618,7 @@ D	QuadraticTwists.Arithmetic.Joint.DetectorCorrelations.yv	QuadraticTwists.Arith
 D	QuadraticTwists.Gaussian.Coordinate.Upper.degree	-	QuadraticTwists.Gaussian.Coordinate.Upper
 D	QuadraticTwists.Residue.action.eq_1	-	
 D	QuadraticTwists.ClassicalFour.gammaRatio.eq_1	-	
+D	QuadraticTwists.DiffTrace.polyShift_of_gaussian	QuadraticTwists.DiffTrace.GaussianShift	
 D	QuadraticTwists.Separation.CRT.parametrization	-	
 D	QuadraticTwists.Arithmetic.Transfer.places	-	
 D	QuadraticTwists.Arithmetic.Sieve.MixedKernel.block.eq_3	-	
@@ -786,7 +788,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_block_limit	-	Quadra
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_lower_upper	-	QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.MixedTrace,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.MixedCoefficients,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.FirstCoefficients,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Frequency.center.eq_1	-	
 D	QuadraticTwists.Arithmetic.Sieve.mixedCorrection_eq	-	
-D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free	-	QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.RankTail.Bonnet,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.derivative_theorem_free	-	QuadraticTwists.RankTail.Bonnet,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.MobiusBox.scales	-	
 D	QuadraticTwists.DiffTrace.RankSaddle.sep	-	QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.SaddleSum.Candidate
 D	QuadraticTwists.Arithmetic.MixedReduction.Packets.moduli	-	QuadraticTwists.Arithmetic.MixedReduction.Packets
@@ -1038,6 +1040,7 @@ D	QuadraticTwists.Arithmetic.Joint.detector_gram_fixed	-	QuadraticTwists.Arithme
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.profile_mass	-	QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.Sieve.typical_raw_aux	-	QuadraticTwists.Typical.UniformBoundsFor,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Exceptions.ListCharacters.Batch.base	-	
+D	QuadraticTwists.Taylor.iteratedDeriv_id_mul	-	
 D	QuadraticTwists.Arithmetic.Joint.ShortGaussian.self_limit	-	QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
 D	QuadraticTwists.Frequency.Periodic.smoothA	-	
 D	QuadraticTwists.Span.Row.trace_loss	-	
@@ -1067,6 +1070,7 @@ D	QuadraticTwists.Arithmetic.Instance.simple_lower	-	QuadraticTwists.Moments.Fam
 D	QuadraticTwists.Arithmetic.Sieve.sharp_atom_pair	-	QuadraticTwists.Arithmetic.SecondStart.Hecke
 D	QuadraticTwists.Lattice.corr_two	-	
 D	QuadraticTwists.Arithmetic.MixedReduction.Stationary.toExpansionAt	QuadraticTwists.Arithmetic.MixedReduction.ExpansionAt	QuadraticTwists.Arithmetic.MixedReduction.Stationary
+D	QuadraticTwists.Taylor.rem_succ'	-	
 D	QuadraticTwists.Gaussian.monomial_errors	-	
 D	QuadraticTwists.ClassicalFour.amplitude	-	
 D	QuadraticTwists.Active.radial_integrable	-	
@@ -1470,6 +1474,7 @@ D	QuadraticTwists.ClassicalFour.potential	-
 D	QuadraticTwists.Arithmetic.Joint.DetectorLength.a	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.z.eq_1	-	
 D	QuadraticTwists.Arithmetic.MellinBounds.polynomial_bound	-	
+D	QuadraticTwists.Taylor.coeff_comp_sq	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Atoms.recOn	-	
 D	QuadraticTwists.Arithmetic.Transfer.density	QuadraticTwists.Moments.Lower	QuadraticTwists.Arithmetic.Sieve.Smoothing,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Sieve.Remainder,QuadraticTwists.Arithmetic.Transfer.Inputs
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pure_of_disjoint	-	
@@ -1567,6 +1572,7 @@ D	QuadraticTwists.SaddleSum.sum_one	-	QuadraticTwists.SaddleSum.Candidate
 D	QuadraticTwists.SaddleGeometry.Rank.as_quadratic	-	QuadraticTwists.SaddleSum.Candidate
 D	QuadraticTwists.Poisson.other_moduli	-	
 D	QuadraticTwists.Exceptions.Laplace.lap_eq_fourier	-	
+D	QuadraticTwists.Taylor.coeff_succ	-	
 D	QuadraticTwists.Typical.product_bound_precise	-	
 D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.radius_cost	-	
 D	QuadraticTwists.Arithmetic.Joint.Offset.volume.eq_1	-	
@@ -1787,6 +1793,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.local_average	-
 D	QuadraticTwists.Exceptions.Ratio.lfac	-	
 D	QuadraticTwists.Span.Row.Inputs.casesOn	-	
 D	QuadraticTwists.Arithmetic.Joint.Offset.volume	-	
+D	QuadraticTwists.DiffTrace.evenKernel_big	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.combine_range	-	
 D	QuadraticTwists.Gaussian.cutoff_limit	-	
 D	QuadraticTwists.Squarefree.mass	-	
@@ -2057,7 +2064,7 @@ D	QuadraticTwists.Arithmetic.SmoothMellin.iterated	-
 D	QuadraticTwists.Typical.Model.mk.inj	-	QuadraticTwists.Typical.Hecke
 D	QuadraticTwists.Arithmetic.Joint.VaryProjection.partial_integrable	-	
 D	QuadraticTwists.Exceptions.Ratio.F1	-	
-D	QuadraticTwists.Arithmetic.RankReduction.equation_rank_of_inputs_free	QuadraticTwists.Arithmetic.RankReduction.RankConclusion	QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Arithmetic.RankReduction.SplitInputs
+D	QuadraticTwists.Arithmetic.RankReduction.equation_rank_of_inputs_free	QuadraticTwists.Arithmetic.RankReduction.RankConclusion	QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.RankReduction.SplitInputs
 D	QuadraticTwists.Squarefree.energy	-	
 D	QuadraticTwists.Arithmetic.Transfer.cheb_even	-	
 D	QuadraticTwists.Arithmetic.PlusSpace.System.Data.casesOn	-	QuadraticTwists.Arithmetic.PlusSpace.System.chosen
@@ -2237,6 +2244,7 @@ D	QuadraticTwists.Lists.Row.mk.inj	-
 D	QuadraticTwists.ClassicalFour.convolution_sum	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime_shift	-	
 D	QuadraticTwists.SaddleSum.sign_choice	-	
+D	QuadraticTwists.DiffTrace.gaussianLine.eq_1	-	
 D	QuadraticTwists.Arithmetic.HarmonicBox.p	-	
 D	QuadraticTwists.Arithmetic.SmoothMellin.moment_bound	-	
 D	QuadraticTwists.Saddle.wave_diff	-	
@@ -2301,6 +2309,7 @@ D	QuadraticTwists.Arithmetic.Sieve.threshold_of_leakage	-	QuadraticTwists.Arithm
 D	QuadraticTwists.Rank.Data.casesOn	-	QuadraticTwists.Rank.Test,QuadraticTwists.Rank.Data
 D	QuadraticTwists.DiffTrace.WeightSmooth.weighted_smooth	-	
 D	QuadraticTwists.Arithmetic.Joint.LinearGaussian.linear_test	-	QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Sieve.LocalIndex,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.FirstMoment.External
+D	QuadraticTwists.DiffTrace.integrand_split	-	
 D	QuadraticTwists.Arithmetic.EulerZero.LR	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs
 D	QuadraticTwists.Frequency.Transition.split	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_tuples	-	
@@ -2420,7 +2429,7 @@ D	QuadraticTwists.Exceptions.Laplace.lap_decay	-
 D	QuadraticTwists.Arithmetic.MellinBounds.gamma_bound	-	
 D	QuadraticTwists.DoublePoisson.residue.eq_1	-	
 D	QuadraticTwists.SaddleSum.Piece.value	-	
-D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.MixedTrace	QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Arithmetic.RankReduction.SplitInputs
+D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.MixedTrace	QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.RankReduction.SplitInputs
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_shift	-	
 D	QuadraticTwists.Arithmetic.Sieve.CrossPad.smooth_box	QuadraticTwists.Arithmetic.Sieve.onBox	
 D	QuadraticTwists.Arithmetic.Sieve.localGap.eq_1	-	
@@ -2747,6 +2756,7 @@ D	QuadraticTwists.CandidateSum.piece	-
 D	QuadraticTwists.Arithmetic.DiagonalMellin.Inputs.noConfusion	-	QuadraticTwists.Arithmetic.DiagonalMellin.Inputs
 D	QuadraticTwists.Arithmetic.Functional.Completion.recOn	-	QuadraticTwists.Arithmetic.Functional.strip
 D	QuadraticTwists.Scaled.signed	-	
+D	QuadraticTwists.Taylor.coeff_exp	-	
 D	QuadraticTwists.Arithmetic.MixedTrace.swap	-	
 D	QuadraticTwists.Frequency.Directions.derivative	-	QuadraticTwists.Frequency.vector
 D	QuadraticTwists.Scaled.signed.eq_1	-	
@@ -3275,6 +3285,7 @@ D	QuadraticTwists.PairData.uncondition	-	QuadraticTwists.PairData
 D	QuadraticTwists.Arithmetic.Cost.fibre_bound	-	
 D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.isometry	-	
 D	QuadraticTwists.Detection.two	-	
+D	QuadraticTwists.DiffTrace.differentiable_base	-	
 D	QuadraticTwists.Arithmetic.RankEulerZero.jet	-	
 D	QuadraticTwists.Arithmetic.Petersson.short	-	QuadraticTwists.Arithmetic.Petersson.Inputs
 D	QuadraticTwists.DoublePoisson.Window.κ	-	
@@ -3323,6 +3334,7 @@ D	QuadraticTwists.Arithmetic.Large.pool_mono	-
 D	QuadraticTwists.Exceptions.ListCharacters.primitive	-	
 D	QuadraticTwists.Resonance.Local.mk.sizeOf_spec	-	
 D	QuadraticTwists.DiffTrace.weighted.eq_1	-	
+D	QuadraticTwists.DiffTrace.num_diff	-	
 D	QuadraticTwists.Gaussian.Coordinate.Upper.noConfusionType	-	QuadraticTwists.Gaussian.Coordinate.Upper
 D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.ambient_mass	-	QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
 D	QuadraticTwists.Arithmetic.Joint.I1	-	
@@ -3332,6 +3344,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mollifier	-
 D	QuadraticTwists.Arithmetic.RankDyadicTail.lattice	-	QuadraticTwists.Arithmetic.RankDyadicTail.Data,QuadraticTwists.Arithmetic.DyadicTail.Guard
 D	QuadraticTwists.Arithmetic.MellinBounds.smooth	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs
 D	QuadraticTwists.Arithmetic.Sieve.projection_remainder_on	QuadraticTwists.Arithmetic.Sieve.Remainder	QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.DiffTrace.pole_limit	-	
 D	QuadraticTwists.Arithmetic.Sieve.insert_local_monomial	-	QuadraticTwists.Arithmetic.SecondStart.Hecke
 D	QuadraticTwists.Arithmetic.Joint.VaryProjection.diag_bound	QuadraticTwists.Arithmetic.Joint.Third.Bound	QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Gaussian.Coordinate.Control.casesOn	-	QuadraticTwists.Gaussian.Coordinate.Control
@@ -3381,6 +3394,7 @@ D	QuadraticTwists.MixedSeries.controlled_swap	QuadraticTwists.MixedSeries.Contro
 D	QuadraticTwists.Frequency.jets	-	
 D	QuadraticTwists.Arithmetic.MixedReduction.residual	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_two_le	-	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast
+D	QuadraticTwists.DiffTrace.num	-	
 D	QuadraticTwists.Gaussian.SixLimits.casesOn	-	QuadraticTwists.Gaussian.LawLimit,QuadraticTwists.Gaussian.SixLimits
 D	QuadraticTwists.Arithmetic.Joint.Offset.compress	-	
 D	QuadraticTwists.DoublePoisson.Window.mixed_truncate	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs,QuadraticTwists.DoublePoisson.Formula
@@ -3449,7 +3463,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sideFun	-
 D	QuadraticTwists.Arithmetic.Joint.Intervals.linear	QuadraticTwists.Gaussian.Tested	QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport,QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Gaussian.MethodOfMoments,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.Gauss.data	-	
 D	QuadraticTwists.Arithmetic.Joint.PairRemainder.r	QuadraticTwists.Arithmetic.Sieve.Remainder	QuadraticTwists.Arithmetic.Joint.PairRemainder
-D	QuadraticTwists.Arithmetic.RankReduction.equation_rank_free	QuadraticTwists.Arithmetic.RankReduction.RankConclusion	QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.RankReduction.ExpansionAt
+D	QuadraticTwists.Arithmetic.RankReduction.equation_rank_free	QuadraticTwists.Arithmetic.RankReduction.RankConclusion	QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.RankReduction.ExpansionAt
 D	QuadraticTwists.DoublePoisson.Window.Data.noConfusion	-	QuadraticTwists.DoublePoisson.Window.Data
 D	QuadraticTwists.Frequency.Periodic.power_tail	-	
 D	QuadraticTwists.Residue.Jet.mk.sizeOf_spec	-	QuadraticTwists.Residue.C1
@@ -3548,6 +3562,7 @@ D	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.Fixed.add	QuadraticTwists.Ari
 D	QuadraticTwists.Frequency.small_z	-	
 D	QuadraticTwists.Arithmetic.Diagonal.error.eq_1	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.share_pair_le	-	
+D	QuadraticTwists.Taylor.rem_succ	-	
 D	QuadraticTwists.Arithmetic.Transfer.Inputs.grow	-	QuadraticTwists.Arithmetic.Transfer.Inputs
 D	QuadraticTwists.SaddleGeometry.Rank.Profile.raw.eq_1	-	
 D	QuadraticTwists.Arithmetic.RankDiagonalLine.dpacket_integrable	-	
@@ -3665,6 +3680,7 @@ D	QuadraticTwists.Aggregate.Packet.U	-
 D	QuadraticTwists.Arithmetic.Joint.VarySquare.squareTerm	-	
 D	QuadraticTwists.Frequency.direction	-	QuadraticTwists.Frequency.bad
 D	QuadraticTwists.Arithmetic.RankStripGrowth.lift_growth	QuadraticTwists.Arithmetic.RankStripGrowth.growthOn	QuadraticTwists.Arithmetic.RankStripGrowth.growthOn
+D	QuadraticTwists.Taylor.analytic_iteratedDeriv	-	
 D	QuadraticTwists.DoublePoisson.zeroPart.eq_1	-	
 D	QuadraticTwists.Exceptions.Ratio.fC_near	-	
 D	QuadraticTwists.Arithmetic.OffSeries.outer_ne	-	
@@ -3726,6 +3742,7 @@ D	QuadraticTwists.Arithmetic.Sieve.Box.J	-
 D	QuadraticTwists.Lattice.xdiff	-	
 D	QuadraticTwists.Arithmetic.MellinBounds.gaussTimes_diff	-	
 D	QuadraticTwists.Arithmetic.Functional.weightAt	-	
+D	QuadraticTwists.Taylor.rem_zero	-	
 D	QuadraticTwists.Arithmetic.Instance.mk.inj	-	
 D	QuadraticTwists.Saddle.ShortArc.continuous_main	-	QuadraticTwists.Saddle.ArcData
 D	QuadraticTwists.Gaussian.conditioned	-	
@@ -3843,6 +3860,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Approx.add	QuadraticTwist
 D	QuadraticTwists.MobiusBox.pairSum	-	
 D	QuadraticTwists.SaddleGeometry.center.eq_1	-	
 D	QuadraticTwists.Chirp.power	-	
+D	QuadraticTwists.DiffTrace.rem_horizontal_le	-	
 D	QuadraticTwists.Frequency.Rank.l1	-	QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.DiffTrace.StirlingRatio
 D	QuadraticTwists.SaddleSum.Piece.L	-	
 D	QuadraticTwists.Typical.Fourier.rotations	-	
@@ -3943,6 +3961,7 @@ D	QuadraticTwists.Moments.Family.mass	-
 D	QuadraticTwists.Arithmetic.Sieve.profile_log	-	QuadraticTwists.Arithmetic.Sieve.onBox,QuadraticTwists.Arithmetic.HarmonicBox.MertensProduct
 D	QuadraticTwists.Active.reorder	-	
 D	QuadraticTwists.SaddleCut.v_pos	-	QuadraticTwists.SaddleSum.Candidate
+D	QuadraticTwists.DiffTrace.zpow_tendsto	-	
 D	QuadraticTwists.Arithmetic.DyadicTail.profile_sum	-	
 D	QuadraticTwists.Exceptions.Ratio.fac.eq_1	-	
 D	QuadraticTwists.Frequency.LowerArc.smooth_B	-	
@@ -4093,6 +4112,7 @@ D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.primitive_bound	-	QuadraticTwist
 D	QuadraticTwists.Arithmetic.Large.Table.squares	-	
 D	QuadraticTwists.DiffTrace.JetBound.residue_le	-	
 D	QuadraticTwists.Arithmetic.Sieve.local_conditions	-	QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.Taylor.peel	-	
 D	QuadraticTwists.Arithmetic.Joint.VaryProjection.Trimmed.square_with_powers	QuadraticTwists.Arithmetic.Joint.BoundedRow	QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Joint.PrimeMoment.WickRows,QuadraticTwists.Arithmetic.Joint.ShortGaussian.TraceLimit
 D	QuadraticTwists.Arithmetic.FixedList.Series.distinct	-	
 D	QuadraticTwists.Arithmetic.DyadicTail.Data.k	-	QuadraticTwists.Arithmetic.DyadicTail.Data
@@ -4104,6 +4124,7 @@ D	QuadraticTwists.Arithmetic.Twist.casesOn	-
 D	QuadraticTwists.Arithmetic.Joint.WalkTrace.normalize_error	-	
 D	QuadraticTwists.Arithmetic.MixedReduction.amp_le	-	
 D	QuadraticTwists.Arithmetic.Joint.Cross.removeRow	-	
+D	QuadraticTwists.Taylor.coeff_eq_deriv	-	
 D	QuadraticTwists.Span.Row.spanSpace	-	
 D	QuadraticTwists.SaddleGeometry.Profile.Params.mk.injEq	-	
 D	QuadraticTwists.Arithmetic.TraceError.firstMain.eq_1	-	
@@ -4173,6 +4194,7 @@ D	QuadraticTwists.Arithmetic.RankReduction.SplitInputs.zeta	QuadraticTwists.Arit
 D	QuadraticTwists.Exceptions.PairEuler.MovingPair.nz	-	
 D	QuadraticTwists.SaddleSum.multiplicity	-	QuadraticTwists.SaddleSum.Candidate
 D	QuadraticTwists.Row.expand	-	
+D	QuadraticTwists.Taylor.coeff.eq_1	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.denominator	-	QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
 D	QuadraticTwists.Frequency.Near.derivative	-	QuadraticTwists.Frequency.band
 D	QuadraticTwists.Arithmetic.Joint.VarySquare.mixed_remainder	-	QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Arithmetic.Sieve.LocalIndex,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Joint.VarySquare.RowBound
@@ -4181,6 +4203,7 @@ D	QuadraticTwists.RankTail.T_cont	-
 D	QuadraticTwists.Saddle.ArcData.noConfusion	-	QuadraticTwists.Saddle.ArcData
 D	QuadraticTwists.SaddleGeometry.Rank.Profile.F	-	
 D	QuadraticTwists.Arithmetic.MixedTrace.tracePiece.eq_1	-	
+D	QuadraticTwists.Taylor.coeff	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.before	-	
 D	QuadraticTwists.Arithmetic.Transfer.density_mass	-	
 D	QuadraticTwists.Arithmetic.Joint.I0	-	
@@ -4203,6 +4226,7 @@ D	QuadraticTwists.Exceptions.Products.conductor	-
 D	QuadraticTwists.Arithmetic.Kernel.tensor_nonneg	-	
 D	QuadraticTwists.Arithmetic.RankOffSeries.full	-	
 D	QuadraticTwists.Arithmetic.Joint.Intervals.PureRows.vv	QuadraticTwists.Gaussian.WickRows	QuadraticTwists.Arithmetic.Joint.Intervals.PureRows
+D	QuadraticTwists.DiffTrace.coeff_base	-	
 D	QuadraticTwists.SaddleMellin.exact_factorization	-	
 D	QuadraticTwists.Arithmetic.DyadicTail.budget.eq_1	-	
 D	QuadraticTwists.DiffTrace.RankSaddle.values	-	
@@ -4321,6 +4345,7 @@ D	QuadraticTwists.Gaussian.WindowData.noConfusion	-
 D	QuadraticTwists.Arithmetic.Joint.Intervals.lemma_16_2	-	QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport,QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Gaussian.MethodOfMoments,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Typical.coefficient.eq_1	-	
 D	QuadraticTwists.General.Estimates.recOn	-	QuadraticTwists.General.Estimates
+D	QuadraticTwists.Taylor.sum_even_weight	-	
 D	QuadraticTwists.Arithmetic.Joint.Cross.block.match_1	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tupleInt_one_eq	-	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.VanishPast
 D	QuadraticTwists.Typical.Fourier.rotation_integrable	-	
@@ -4374,6 +4399,7 @@ D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.mask	-
 D	QuadraticTwists.Resonance.Local.mass	-	
 D	QuadraticTwists.Arithmetic.MellinBounds.envelope.eq_1	-	
 D	QuadraticTwists.Arithmetic.RankHyperbola.as_entry	-	
+D	QuadraticTwists.DiffTrace.rem_num_diff	-	
 D	QuadraticTwists.Arithmetic.Joint.PrimeMoment.full	-	
 D	QuadraticTwists.CommonPeriod.Datum.casesOn	-	
 D	QuadraticTwists.Arithmetic.MixedTrace.firstPeriod	-	
@@ -5308,6 +5334,7 @@ D	QuadraticTwists.Resonance.theorem20_5	-	QuadraticTwists.Resonance.Inputs
 D	QuadraticTwists.Arithmetic.MellinBounds.product_bound	-	
 D	QuadraticTwists.SaddleSum.y	-	
 D	QuadraticTwists.Arithmetic.Sieve.index_count	-	
+D	QuadraticTwists.DiffTrace.zpow_integral	-	
 D	QuadraticTwists.Arithmetic.Kernel.vr_smooth	-	
 D	QuadraticTwists.Arithmetic.RankDyadicTail.Data.k	-	QuadraticTwists.Arithmetic.RankDyadicTail.Data
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.prod_flipSet	-	
@@ -5654,6 +5681,7 @@ D	QuadraticTwists.Arithmetic.Joint.edge_weight	-
 D	QuadraticTwists.Arithmetic.Transfer.test_bound	-	QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_set_le_half	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.entry_prod	-	
+D	QuadraticTwists.DiffTrace.coeff_num	-	
 D	QuadraticTwists.Arithmetic.Joint.Cross.main_error	-	QuadraticTwists.Arithmetic.MixedInput.AdditiveDavenport,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
 D	QuadraticTwists.Squarefree.D.eq_1	-	
 D	QuadraticTwists.Arithmetic.Joint.Third.separated_left	QuadraticTwists.Arithmetic.Joint.HighOn	QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
@@ -5921,6 +5949,7 @@ D	QuadraticTwists.Harmonic.ℒ	-
 D	QuadraticTwists.Exceptions.Laplace.laplace_recip	-	
 D	QuadraticTwists.Arithmetic.Joint.Offset.iterate_control	QuadraticTwists.Arithmetic.Joint.Offset.Controlled	QuadraticTwists.Arithmetic.Joint.Offset.Controlled
 D	QuadraticTwists.StationWeight.summed	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs
+D	QuadraticTwists.Taylor.rem_continuousAt	-	
 D	QuadraticTwists.Arithmetic.MixedCharacter.character_weight_step	-	
 D	QuadraticTwists.Arithmetic.Transform.waves.eq_1	-	
 D	QuadraticTwists.Arithmetic.DyadicTail.entry	-	QuadraticTwists.Arithmetic.DyadicTail.Discard,QuadraticTwists.Arithmetic.DyadicTail.Data
@@ -5935,6 +5964,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult_eq_multi	-
 D	QuadraticTwists.DoublePoisson.Partition.mk.sizeOf_spec	-	
 D	QuadraticTwists.Gaussian.Coordinate.Control.noConfusion	-	QuadraticTwists.Gaussian.Coordinate.Control
 D	QuadraticTwists.SaddleSum.x.eq_1	-	
+D	QuadraticTwists.DiffTrace.continuous_evenKernel_line	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.TestData.mixed	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Modes	QuadraticTwists.Rank.Test,QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.TestData
 D	QuadraticTwists.Typical.profileOf.eq_1	-	
 D	QuadraticTwists.Exceptions.Ratio.changeLevel_primitive	-	
@@ -6062,6 +6092,7 @@ D	QuadraticTwists.MobiusBox.mem_grid	-
 D	QuadraticTwists.SaddleSum.envelope_nonneg	-	
 D	QuadraticTwists.Gaussian.exp_ratio	-	
 D	QuadraticTwists.Arithmetic.Joint.WalkTrace.replace_trace	-	QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Sieve.LocalIndex
+D	QuadraticTwists.Taylor.coeff_zero	-	
 D	QuadraticTwists.Rank.make_sum	-	QuadraticTwists.Rank.Reach
 D	QuadraticTwists.CandidateSum.row	-	
 D	QuadraticTwists.SaddleGeometry.Rank.Profile.controlled	QuadraticTwists.SaddleGeometry.Rank.Profile.Controlled	
@@ -6078,6 +6109,7 @@ D	QuadraticTwists.DoublePoisson.Partition.mk.injEq	-
 D	QuadraticTwists.SaddleSum.Piece.I	-	
 D	QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.noConfusionType	-	QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short
 D	QuadraticTwists.Chirp.pulse.eq_1	-	
+D	QuadraticTwists.DiffTrace.evenKernel_norm	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_sum	-	
 D	QuadraticTwists.DiffTrace.DyadicLog.geo	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.interval_surplus	-	QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Gaussian.MethodOfMoments,QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
@@ -6351,6 +6383,7 @@ D	QuadraticTwists.Gaussian.window	-
 D	QuadraticTwists.DoublePoisson.Dyadic.bump_bounds	-	
 D	QuadraticTwists.Projection.b₂.eq_1	-	
 D	QuadraticTwists.Arithmetic.ProductTail.regroup	-	
+D	QuadraticTwists.Taylor.sum_even_pow	-	
 D	QuadraticTwists.Arithmetic.Gauss.nat_value	-	
 D	QuadraticTwists.Arithmetic.Sieve.harmonic_sharp	-	QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
 D	QuadraticTwists.Arithmetic.Transfer.basis_integral	-	QuadraticTwists.Arithmetic.Sieve.LocalIndex
@@ -6740,6 +6773,7 @@ D	QuadraticTwists.Typical.Fourier.tapered_eq	-
 D	QuadraticTwists.Arithmetic.Joint.window	-	
 D	QuadraticTwists.Scaled.summand	-	
 D	QuadraticTwists.SaddleMellin.density_int	-	
+D	QuadraticTwists.Taylor.diff_iteratedDeriv	-	
 D	QuadraticTwists.Arithmetic.Instance.casesOn	-	
 D	QuadraticTwists.Frequency.Amplitude.get	-	
 D	QuadraticTwists.Aggregate.Packet.mk.injEq	-	
@@ -6749,6 +6783,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.oneTerm	-
 D	QuadraticTwists.RankTail.simple_zeros	-	QuadraticTwists.RankTail.Bonnet,QuadraticTwists.Arithmetic.Instance.FE,QuadraticTwists.RankTail.Input,QuadraticTwists.Residue.Leibniz
 D	QuadraticTwists.Arithmetic.VariableList.individual_polylog	-	QuadraticTwists.Arithmetic.Sieve.SmallProduct.Siegel,QuadraticTwists.Arithmetic.Sieve.OrderedAtOne,QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Exceptions.Ratio.Hadamard,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.SaddleMellin.near	-	
+D	QuadraticTwists.DiffTrace.integrand_eq	-	
 D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.truncated	-	QuadraticTwists.Arithmetic.Sieve.OrderedAtOne,QuadraticTwists.Arithmetic.HarmonicBox.MertensProduct,QuadraticTwists.Arithmetic.Sieve.SmallProduct.EulerAtOne
 D	QuadraticTwists.Exceptions.Ratio.wterm_nonneg	-	
 D	QuadraticTwists.Separation.flag	-	
@@ -6763,6 +6798,7 @@ D	QuadraticTwists.Arithmetic.Joint.WalkTrace.step_weight	-
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.bounded_mul_zero	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.theorem_18_1	-	QuadraticTwists.Arithmetic.Transfer.SymmetricSquare,QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.EichlerSelberg,QuadraticTwists.Gaussian.MethodOfMoments,QuadraticTwists.Arithmetic.Joint.LogTilt.CentralNonnegative,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Gaussian.restrict_mass	-	
+D	QuadraticTwists.DiffTrace.line_hasDeriv	-	
 D	QuadraticTwists.Arithmetic.Transfer.CubeSpan.pair	QuadraticTwists.Arithmetic.Transfer.CubeSpan	QuadraticTwists.Arithmetic.Sieve.LocalIndex
 D	QuadraticTwists.Arithmetic.Joint.Intervals.raw_window	-	QuadraticTwists.PairData
 D	QuadraticTwists.Arithmetic.RankReduction.SplitInputs.recOn	-	QuadraticTwists.Arithmetic.EulerZero.EulerMaclaurin,QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.DiffTrace.PolyShift,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth,QuadraticTwists.DoublePoisson.Formula,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Complement.DLMF
@@ -6830,6 +6866,7 @@ D	QuadraticTwists.Frequency.TwoScales.hv	-	QuadraticTwists.Frequency.TwoScales
 D	QuadraticTwists.Arithmetic.RankNumeratorStrip.dnumerator_growth	QuadraticTwists.Arithmetic.RankStripGrowth.growthOn	QuadraticTwists.Arithmetic.RankZetaGrowth.ZetaGrowth
 D	QuadraticTwists.ClassicalFour.lemma_4_1	-	QuadraticTwists.ClassicalFour.BalkanovaFrolenkov
 D	QuadraticTwists.Lattice.chord	-	
+D	QuadraticTwists.Taylor.rem_step	-	
 D	QuadraticTwists.Aggregate.scale	-	
 D	QuadraticTwists.CandidateSum.boxes.eq_1	-	
 D	QuadraticTwists.Arithmetic.Transfer.approximate_pullback	QuadraticTwists.Arithmetic.Transfer.Approximable	QuadraticTwists.Arithmetic.Transfer.HeckeSpan,QuadraticTwists.Arithmetic.SecondStart.Hecke
@@ -6925,11 +6962,13 @@ D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.prefixMass	-
 D	QuadraticTwists.Arithmetic.Joint.cross_expand	-	
 D	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.Fixed.scale	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.Fixed	QuadraticTwists.Arithmetic.Sieve.MixedCorrection.Fixed
 D	QuadraticTwists.Poisson.ProductPeriod.slice.eq_1	-	
+D	QuadraticTwists.Taylor.coeff_mul'	-	
 D	QuadraticTwists.Arithmetic.Sieve.Remainder.noConfusionType	-	QuadraticTwists.Arithmetic.Sieve.Remainder
 D	QuadraticTwists.Arithmetic.MixedReduction.Packets.noConfusionType	-	QuadraticTwists.Arithmetic.MixedReduction.Packets
 D	QuadraticTwists.Harmonic.floor_error	-	
 D	QuadraticTwists.Law.norm_le_full	-	
 D	QuadraticTwists.Arithmetic.Joint.Majorant.diag_bound	QuadraticTwists.Arithmetic.Joint.Majorant.Bound	QuadraticTwists.Arithmetic.Joint.Majorant.TransferRows,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.Taylor.coeff_eq_of_expansion	-	
 D	QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short.casesOn	-	QuadraticTwists.Arithmetic.Joint.PrimeMoment.Short
 D	QuadraticTwists.Arithmetic.Joint.Offset.mass_pos	-	
 D	QuadraticTwists.Arithmetic.DyadicTail.radial_integral	-	
@@ -7054,6 +7093,7 @@ D	QuadraticTwists.MobiusBox.bounded	-	QuadraticTwists.MobiusBox.free
 D	QuadraticTwists.Arithmetic.Joint.WalkTrace.Comparisons.xx	QuadraticTwists.Arithmetic.Joint.WalkTrace.Stable	QuadraticTwists.Arithmetic.Joint.WalkTrace.Comparisons
 D	QuadraticTwists.Gaussian.tail	-	
 D	QuadraticTwists.Frequency.Radial.quotient	-	
+D	QuadraticTwists.DiffTrace.evenKernel_bound	-	
 D	QuadraticTwists.Arithmetic.FirstMoment.External.casesOn	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.FirstMoment.External
 D	QuadraticTwists.ClassicalFour.to_oscillator	QuadraticTwists.ClassicalFour.Oscillator	QuadraticTwists.ClassicalFour.Legendre
 D	QuadraticTwists.Arithmetic.EulerZero.derivative_at	-	
@@ -7101,6 +7141,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.before.eq_3	-
 D	QuadraticTwists.Projection.secondCost_lt	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.dST_derivT	-	
 D	QuadraticTwists.Arithmetic.Joint.DetectorPowers.noConfusion	-	QuadraticTwists.Arithmetic.Joint.DetectorPowers
+D	QuadraticTwists.Taylor.rem.eq_1	-	
 D	QuadraticTwists.SaddleSum.Piece.mk.injEq	-	QuadraticTwists.Saddle.Geometry
 D	QuadraticTwists.Arithmetic.RankEnvelope.envelope	-	QuadraticTwists.Arithmetic.RankUniform.Decay
 D	QuadraticTwists.Arithmetic.StationaryPhase.equation_2_4	QuadraticTwists.Arithmetic.TraceError.MixedConclusion	QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Arithmetic.MixedTrace.Classification,QuadraticTwists.Arithmetic.MixedReduction.External,QuadraticTwists.Arithmetic.MixedReduction.Separated
@@ -7428,6 +7469,7 @@ D	QuadraticTwists.Span.Row.Inputs.mk.sizeOf_spec	-
 D	QuadraticTwists.Exceptions.Ratio.norm_ep	-	
 D	QuadraticTwists.CommonPeriod.Datum.nz	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem	-	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.RankSeparated,QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.Taylor.rem	-	
 D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.walk_estimate	-	QuadraticTwists.Arithmetic.Sieve.SmallProduct.Fits
 D	QuadraticTwists.General.Experiment.casesOn	-	
 D	QuadraticTwists.DiffTrace.diagonal_eq	-	
@@ -7634,6 +7676,7 @@ D	QuadraticTwists.MobiusBox.domain.eq_1	-
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.Modes	QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Sieve.LocalIndex,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.TraceBound
 D	QuadraticTwists.Rank.cross_zero	QuadraticTwists.Rank.Cross	
 D	QuadraticTwists.Arithmetic.Sieve.profile_second_tested	-	QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Sieve.LocalIndex,QuadraticTwists.Arithmetic.Sieve.onBox
+D	QuadraticTwists.DiffTrace.continuous_F_line	-	
 D	QuadraticTwists.Typical.ProductRule.law.eq_1	-	
 D	QuadraticTwists.Arithmetic.RankResidueModel.residue_model	-	
 D	QuadraticTwists.Arithmetic.Joint.Offset.push_control	QuadraticTwists.Arithmetic.Joint.Offset.Controlled	QuadraticTwists.Arithmetic.Joint.Offset.Controlled
@@ -7846,6 +7889,7 @@ D	QuadraticTwists.Arithmetic.Joint.PrimeMoment.Diffuse.noConfusionType	-	Quadrat
 D	QuadraticTwists.Arithmetic.MixedTrace.secondPeriod	-	
 D	QuadraticTwists.Projection.log_four_thirds_bounds	-	
 D	QuadraticTwists.Arithmetic.RankComplement.integrand.eq_1	-	
+D	QuadraticTwists.DiffTrace.rem_diff_ne	-	
 D	QuadraticTwists.Arithmetic.FirstMoment.External.recOn	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.FirstMoment.External
 D	QuadraticTwists.Arithmetic.DyadicTail.Data.pos	-	QuadraticTwists.Arithmetic.DyadicTail.Data
 D	QuadraticTwists.Arithmetic.HarmonicBox.ix_pos	-	
@@ -8060,6 +8104,7 @@ D	QuadraticTwists.Arithmetic.Complement.at_scale	-
 D	QuadraticTwists.MobiusBox.down.eq_1	-	
 D	QuadraticTwists.Arithmetic.Continued.central	-	
 D	QuadraticTwists.Arithmetic.Joint.Offset.untouched_bound	-	QuadraticTwists.Arithmetic.Joint.Offset.Budget,QuadraticTwists.Arithmetic.Joint.Offset.LogBudget
+D	QuadraticTwists.DiffTrace.pow_div_pow	-	
 D	QuadraticTwists.Arithmetic.Functional.Completion.mk.inj	-	QuadraticTwists.Arithmetic.Functional.strip
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.boxAt_J	-	
 D	QuadraticTwists.Frequency.finite.eq_1	-	
@@ -8160,6 +8205,7 @@ D	QuadraticTwists.Exceptions.Laplace.laplace_recip_sq	-
 D	QuadraticTwists.SaddleMellin.gamma_ratio	-	
 D	QuadraticTwists.Poisson.full_separation	-	QuadraticTwists.Separation.CRT.CharacterProduct
 D	QuadraticTwists.Hilbert.subset_error	-	
+D	QuadraticTwists.DiffTrace.line_zpow_deriv	-	
 D	QuadraticTwists.Arithmetic.Pair.D₁	-	
 D	QuadraticTwists.Rank.Legendre.S_cont	-	
 D	QuadraticTwists.Law.recOn	-	
@@ -8233,6 +8279,7 @@ D	QuadraticTwists.Frequency.Directions.direct	QuadraticTwists.Frequency.Nonstati
 D	QuadraticTwists.Frequency.Scales.recOn	-	QuadraticTwists.Frequency.Scales
 D	QuadraticTwists.Arithmetic.MixedInput.weighted_limit	-	QuadraticTwists.Arithmetic.MixedInput.Cancellation
 D	QuadraticTwists.SaddleMellin.Rank.common_mass	-	
+D	QuadraticTwists.Taylor.poly_eq_zero	-	
 D	QuadraticTwists.Arithmetic.Transfer.HeckeSpan.mul	QuadraticTwists.Arithmetic.Transfer.HeckeSpan	QuadraticTwists.Arithmetic.Transfer.HeckeSpan,QuadraticTwists.Arithmetic.SecondStart.Hecke
 D	QuadraticTwists.Saddle.arcData	QuadraticTwists.Saddle.ArcData	QuadraticTwists.Saddle.Geometry
 D	QuadraticTwists.Arithmetic.Transfer.mean_square	-	QuadraticTwists.Arithmetic.Transfer.Inputs
@@ -8373,7 +8420,7 @@ D	QuadraticTwists.DoublePoisson.Rank.error_bound	-	QuadraticTwists.DoublePoisson
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.diagonal_first	-	
 D	QuadraticTwists.Rank.reach_cont	-	QuadraticTwists.Rank.Reach
 D	QuadraticTwists.SaddleGeometry.Rank.normalized	-	
-D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.TestData	QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.TestData	QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.RankFirst.Completion.right	-	
 D	QuadraticTwists.Active.Partial.Test.recOn	-	QuadraticTwists.Active.Partial.Test
 D	QuadraticTwists.Arithmetic.Sieve.MixedKernel.block.eq_4	-	
@@ -8507,6 +8554,7 @@ D	QuadraticTwists.Arithmetic.Large.Table.mk.sizeOf_spec	-
 D	QuadraticTwists.Aggregate.IntegralBox.s	-	
 D	QuadraticTwists.Arithmetic.MellinBounds.polynomial_integrable	-	
 D	QuadraticTwists.Projection.fourth_root_bound	-	
+D	QuadraticTwists.DiffTrace.rem_horizontal_tendsto	-	
 D	QuadraticTwists.Exceptions.ListCharacters.Batch.clipped_pair	-	QuadraticTwists.Arithmetic.Sieve.OrderedAtOne,QuadraticTwists.Arithmetic.SquareTrace.External,QuadraticTwists.Active.Fourier,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Exceptions.Ratio.Hadamard,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.DiagonalMellin.sift.eq_1	-	
 D	QuadraticTwists.Exceptions.LogData.casesOn	-	QuadraticTwists.Exceptions.LogData
@@ -8680,6 +8728,7 @@ D	QuadraticTwists.Arithmetic.Sieve.threshold	-	QuadraticTwists.Arithmetic.Sieve.
 D	QuadraticTwists.Harmonic.Mertens.recOn	-	QuadraticTwists.Harmonic.Mertens
 D	QuadraticTwists.DiffTrace.twisted.eq_1	-	
 D	QuadraticTwists.Hilbert.Comparison.mk.sizeOf_spec	-	
+D	QuadraticTwists.DiffTrace.base	-	
 D	QuadraticTwists.Frequency.Amplitude.pull.eq_1	-	
 D	QuadraticTwists.Arithmetic.MixedInput.endpoint	-	QuadraticTwists.Arithmetic.MixedInput.Cancellation
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gated_divisor	-	
@@ -8963,6 +9012,7 @@ D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedPrime.match_1	-
 D	QuadraticTwists.Harmonic.weight.eq_1	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.sum_pair_factor'	-	
 D	QuadraticTwists.Arithmetic.Instance.recOn	-	
+D	QuadraticTwists.DiffTrace.line_integrable_of_line_bound	-	
 D	QuadraticTwists.Arithmetic.RankEulerZero.line_one	-	
 D	QuadraticTwists.Arithmetic.RankDyadicTail.Data.maxscale	-	QuadraticTwists.Arithmetic.RankDyadicTail.Data
 D	QuadraticTwists.Arithmetic.Joint.LinearGaussian.omitAt.eq_1	-	
@@ -9077,6 +9127,7 @@ D	QuadraticTwists.Gaussian.Coordinate.Upper.casesOn	-	QuadraticTwists.Gaussian.C
 D	QuadraticTwists.MixedSeries.localMass	-	
 D	QuadraticTwists.Arithmetic.Joint.Cross.Good.left	-	QuadraticTwists.Arithmetic.Joint.Cross.Good
 D	QuadraticTwists.Arithmetic.Joint.VaryProjection.finite_profile	QuadraticTwists.Arithmetic.Joint.FiniteProfile	QuadraticTwists.Arithmetic.Sieve.PrimeEstimates
+D	QuadraticTwists.DiffTrace.shift_holds	QuadraticTwists.DiffTrace.GaussianShift	
 D	QuadraticTwists.Arithmetic.Joint.Intervals.ComponentRows.casesOn	-	QuadraticTwists.Gaussian.MajorizedRows,QuadraticTwists.Arithmetic.Joint.Intervals.ComponentRows
 D	QuadraticTwists.Exceptions.Products.mk.injEq	-	
 D	QuadraticTwists.DiffTrace.vertical_diff	-	
@@ -9132,7 +9183,7 @@ D	QuadraticTwists.Resonance.Row.mixed	-
 D	QuadraticTwists.Lists.Row.μ	-	
 D	QuadraticTwists.Law.avg	-	
 D	QuadraticTwists.Arithmetic.Joint.Offset.model_form	-	
-D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free	-	QuadraticTwists.DiffTrace.GaussianShift,QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Cost.DivisorBound,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
+D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.rank_theorem_free	-	QuadraticTwists.Arithmetic.Functional.RealCoefficients,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.RankFirst.Lau,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.StationaryPhase.Rank.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Residue.Leibniz,QuadraticTwists.DiffTrace.StirlingRatio,QuadraticTwists.Arithmetic.RankReduction.SplitInputs,QuadraticTwists.Arithmetic.Transfer.Inputs,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.Transfer.Z_limit	-	
 D	QuadraticTwists.Arithmetic.Sieve.rawTaper	-	
 D	QuadraticTwists.Arithmetic.Angular.original	-	
@@ -9152,6 +9203,7 @@ D	QuadraticTwists.SaddleGeometry.Rank.normalization	-
 D	QuadraticTwists.SaddleGeometry.Rank.Profile.raw_control	QuadraticTwists.SaddleGeometry.Rank.Profile.Controlled	QuadraticTwists.SaddleGeometry.Profile.Good
 D	QuadraticTwists.ClassicalFour.Legendre.rest	-	QuadraticTwists.ClassicalFour.Legendre
 D	QuadraticTwists.DiffTrace.x_pow	-	
+D	QuadraticTwists.DiffTrace.truncated_split	-	
 D	QuadraticTwists.Lattice.reciprocal_bound	-	
 D	QuadraticTwists.Arithmetic.Joint.PrimeSpan.primeAt_injective	-	
 D	QuadraticTwists.Arithmetic.Joint.window_limits	QuadraticTwists.Arithmetic.Joint.WindowMoments	
@@ -9167,6 +9219,7 @@ D	QuadraticTwists.Arithmetic.Sieve.leakage_limit	-	QuadraticTwists.Arithmetic.Si
 D	QuadraticTwists.DiffTrace.pairing.eq_1	-	
 D	QuadraticTwists.Harmonic.Mertens.weighted	-	QuadraticTwists.Harmonic.Mertens
 D	QuadraticTwists.Arithmetic.Joint.DetectorCorrelations.xv	QuadraticTwists.Arithmetic.Joint.Tested	QuadraticTwists.Arithmetic.Joint.DetectorCorrelations
+D	QuadraticTwists.DiffTrace.integrand_integrable	-	
 D	QuadraticTwists.Arithmetic.Joint.VaryProjection.Trimmed.combined	QuadraticTwists.Arithmetic.Joint.Majorant.Bound	QuadraticTwists.Arithmetic.Joint.Majorant.TransferRows,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Petersson.Inputs,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Exceptions.counted	-	QuadraticTwists.Exceptions.disk
 D	QuadraticTwists.Arithmetic.Exterior.unitary	-	
@@ -9772,7 +9825,7 @@ D	QuadraticTwists.Arithmetic.Joint.DetectorLength.high	-
 D	QuadraticTwists.Resonance.Local.exp_gain	-	
 D	QuadraticTwists.Frequency.Radial.Test.size	-	QuadraticTwists.Frequency.Radial.Test
 D	QuadraticTwists.SaddleGeometry.C	-	
-D	QuadraticTwists.Arithmetic.RankReduction.rank_main	QuadraticTwists.Arithmetic.RankReduction.RankMain	QuadraticTwists.DiffTrace.GaussianShift
+D	QuadraticTwists.Arithmetic.RankReduction.rank_main	QuadraticTwists.Arithmetic.RankReduction.RankMain	
 D	QuadraticTwists.Arithmetic.Large.table_identity	-	
 D	QuadraticTwists.Exceptions.PairEuler.pairF_twist	-	
 D	QuadraticTwists.PairData.t2	-	QuadraticTwists.PairData
@@ -10048,6 +10101,7 @@ D	QuadraticTwists.Arithmetic.Sieve.MixedKernel.divisorSum_right	-
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.gate_collapse	-	
 D	QuadraticTwists.Arithmetic.Transfer.U_continuous	-	
 D	QuadraticTwists.Rank.Twists.estimates_data	QuadraticTwists.Rank.Data	QuadraticTwists.Rank.Twists.Estimates
+D	QuadraticTwists.Taylor.coeff_poly	-	
 D	QuadraticTwists.Arithmetic.Joint.LogTilt.first_error_range	-	QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.FirstMoment.External,QuadraticTwists.Arithmetic.Transfer.Ramanujan
 D	QuadraticTwists.Arithmetic.Kernel.integrable	-	QuadraticTwists.Arithmetic.MellinBounds.Inputs
 D	QuadraticTwists.Arithmetic.Sieve.smoothing_of_domination	QuadraticTwists.Arithmetic.Sieve.Smoothing	QuadraticTwists.Arithmetic.Sieve.Smoothing
@@ -10174,6 +10228,7 @@ D	QuadraticTwists.Exceptions.PairEuler.hasProd_inv	-
 D	QuadraticTwists.Arithmetic.Sieve.SmallProduct.basis.eq_4	-	
 D	QuadraticTwists.Squarefree.cut.eq_1	-	
 D	QuadraticTwists.Span.Row.Inputs.ψ1	-	
+D	QuadraticTwists.Taylor.prod_truncate	-	
 D	QuadraticTwists.Arithmetic.Joint.VarySquare.linear_basis	-	QuadraticTwists.Arithmetic.Joint.VarySquare.ReturnLimit,QuadraticTwists.Arithmetic.SecondStart.Hecke,QuadraticTwists.Arithmetic.Sieve.LocalIndex,QuadraticTwists.Arithmetic.Sieve.PrimeEstimates,QuadraticTwists.Arithmetic.FirstMoment.External,QuadraticTwists.Arithmetic.Joint.VarySquare.RowBound
 D	QuadraticTwists.Lists.Row.concentration	-	
 D	QuadraticTwists.CommonPeriod.Datum.code	-	
@@ -10396,6 +10451,7 @@ D	QuadraticTwists.Arithmetic.RankReduction.SplitInputs.formula	QuadraticTwists.D
 D	QuadraticTwists.DiffTrace.lift.match_1	-	
 D	QuadraticTwists.Arithmetic.Hyperbola.entry_split	-	
 D	QuadraticTwists.Arithmetic.Large.bits_cons	-	
+D	QuadraticTwists.DiffTrace.integrand_horizontal	-	
 D	QuadraticTwists.Arithmetic.Sieve.Smoothing.noConfusionType	-	QuadraticTwists.Arithmetic.Sieve.Smoothing
 D	QuadraticTwists.Typical.support_alpha	-	
 D	QuadraticTwists.SaddleGeometry.Rank.Profile.Params.mk.inj	-	

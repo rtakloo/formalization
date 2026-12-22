@@ -42,7 +42,6 @@ definitions; see the correction at the end of
 | `Arithmetic.Transfer.EichlerSelberg` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Transfer.Ramanujan` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.Transfer.SymmetricSquare` | external | Recorded in [External.md](External.md). |
-| `DiffTrace.GaussianShift` | external | Recorded in [External.md](External.md). |
 | `DiffTrace.PolyShift` | external | Recorded in [External.md](External.md). |
 | `DiffTrace.StirlingRatio` | external | Recorded in [External.md](External.md). |
 | `DoublePoisson.Formula` | external | Recorded in [External.md](External.md). |
@@ -51,9 +50,9 @@ definitions; see the correction at the end of
 | `RankTail.Bonnet` | external | Recorded in [External.md](External.md). |
 | `Residue.Leibniz` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.MixedReduction.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`. |
-| `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `DiffTrace.GaussianShift`, `Petersson.Inputs`, `Functional.RealCoefficients`, and the inputs of §§5 and 20. |
+| `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `Petersson.Inputs`, `Functional.RealCoefficients`, and the inputs of §§5 and 20; its `DiffTrace.GaussianShift` field is now discharged by `shift_holds`. |
 | `Arithmetic.SquareTrace.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`. |
-| `Arithmetic.StationaryPhase.Rank.Inputs` | bundle | `DoublePoisson.Formula`, `Active.Fourier`, `Frequency.RadialIBP`, `Frequency.Nonstationary`, `DiffTrace.StirlingRatio`, `DiffTrace.GaussianShift`. |
+| `Arithmetic.StationaryPhase.Rank.Inputs` | bundle | `DoublePoisson.Formula`, `Active.Fourier`, `DiffTrace.StirlingRatio`; its `Frequency.RadialIBP`, `Frequency.Nonstationary` and `DiffTrace.GaussianShift` fields are theorems. |
 | `Arithmetic.Transfer.Inputs` | bundle | Supplied by `Transfer.from_formulas`. |
 | `Arithmetic.Joint.LogTilt.RankProfile.RankSeparated` | obligation | §21.1 lattice counting. Discharged in substance by `mixed_all_free`; carried only by the superseded `rank_theorem`, `derivative_theorem` and `mixed_all`. |
 | `Arithmetic.ProductTail.IntegralBound` | obligation | A paper-specific obligation on the explicit grid of §12, so marked in its docstring. Carried only by `ProductTail.pointwise`. |
