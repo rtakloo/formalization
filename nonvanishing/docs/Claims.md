@@ -6,6 +6,8 @@ This register reproduces the 38 numbered statement environments. Read each excer
 
 **Relative** means the indicated argument was checked with its stated hypotheses and general external inputs. **Conditional** means that a deduction is proved with one or more manuscript-specific premises, sometimes for a subcase. **Partial** indicates supporting proofs or only part of the statement. **Open** means the manuscript claim still needs a proof in Lean. This classification assesses formal coverage only.
 
+The premises behind these entries are inventoried in [Premises.md](Premises.md).  No endpoint named in this register assumes an argument of the manuscript as a hypothesis: the six such predicates in the development are carried only by the superseded packet route of §§8 and 21.1 and by `ProductTail.pointwise`.
+
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
 | [Theorem 1.1](#item-1-1) | 2 | Relative | [Joint.theorem_1_1](proofs/PairReduction.md) gives simultaneous nonvanishing and the strict size bound with lower limit at least $10^{-16}$ in both normalized measures. The detector estimates are derived at the required length. |

@@ -1,0 +1,8 @@
+378 predicates, 32 discharged, 346 premises
+541 tracked endpoints, 0 absent from the dump
+premise surface: 64
+  bundle: 6
+  configuration: 26
+  external: 26
+  obligation: 6
+Every premise of the surface is classified, and every external one is recorded.

@@ -5,6 +5,8 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 **Scope, 17 December 2026.** The author has set §§22-30, the Hilbert modular sections, outside the scope of this formalization. Section 21 is the last section in scope. The register entries for §§22-30 are unchanged: they record formal coverage, not intent, and the work listed for them is not being undertaken.
 
+**Premise audit, 21 December 2026.** Every predicate that no theorem discharges, and that a tracked endpoint assumes, is listed and classified in [Premises.md](Premises.md): 64 of them, of which 26 are results from the literature, 6 bundle other premises, 26 are conditions on the objects of a statement, and 6 are arguments of the manuscript standing as hypotheses.  The last six are confined to the superseded packet route of §§8 and 21.1 and to `ProductTail.pointwise`; no endpoint of the claim register assumes one.  Seventeen of the literature inputs had no record in [External.md](External.md) and now have one.  `tools/premises.py` recomputes the list in `check.sh` and fails if a premise is unclassified or an external one is unrecorded, so a new premise cannot enter the development without a record.
+
 **The relative formalization is incomplete.** A relative proof may use the hypotheses of the statement, general standard facts and the relevant results of other authors. Premises asserting further steps of this article count as unfinished work. A theorem count includes supporting lemmas, alternate formulations and conditional implications. The count gives no completion percentage.
 
 ## What to inspect first
