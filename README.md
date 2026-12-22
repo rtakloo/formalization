@@ -2,7 +2,7 @@
 
 Lean 4 formalization of the classical results in Ramin Takloo-Bighash’s
 *Quadratic twists of modular and Hilbert modular forms in a single weight*,
-22 December 2026.
+22 December 2026, 10:41:37 CST. The [source notes on earlier work](nonvanishing/docs/External.md#iwaniec-and-sarnak) explain the comparison with Iwaniec and Sarnak and the origins of the methods used in the paper.
 
 **Scope.** The [claim register](nonvanishing/docs/Claims.md) covers all 28 numbered results in
 Sections 1–21. The proofs are relative to the [stated inputs](nonvanishing/docs/Premises.pdf).
@@ -19,8 +19,8 @@ The [manuscript guide](nonvanishing/docs/Status.md) identifies the exact source 
 | --- | --- | --- |
 | Theorem 1.1, p. 2 | Simultaneous nonvanishing and a common lower bound for two fixed twists | [`theorem_1_1`](nonvanishing/QuadraticTwists/SemiPowers.lean#L364) |
 | Theorem 1.2, p. 2 | Joint logarithmic windows and local tests | [`theorem_1_2`](nonvanishing/QuadraticTwists/CountingWindows.lean#L75) and [local laws](nonvanishing/QuadraticTwists/ZWindowLaws.lean) |
-| Theorem 21.1, p. 61 | Rank bounds and a lower limit of at least 37/64 for the proportion of simple central zeros for each fixed twist of negative root number | [Rank bounds](nonvanishing/QuadraticTwists/ZPolynomialMoments.lean#L203) and [simple zeros](nonvanishing/QuadraticTwists/ZPolynomialMoments.lean#L235) |
-| Proposition 21.2, p. 62 | First and mixed moments for two independent smooth profiles | [`polynomial_moments_smooth`](nonvanishing/QuadraticTwists/ZZPolynomialProfiles.lean#L95) |
+| Theorem 21.1, p. 59 | Rank bounds and a lower limit of at least 37/64 for the proportion of simple central zeros for each fixed twist of negative root number | [Rank bounds](nonvanishing/QuadraticTwists/ZPolynomialMoments.lean#L203) and [simple zeros](nonvanishing/QuadraticTwists/ZPolynomialMoments.lean#L235) |
+| Proposition 21.2, p. 60 | First and mixed moments for two independent smooth profiles | [`polynomial_moments_smooth`](nonvanishing/QuadraticTwists/ZZPolynomialProfiles.lean#L95) |
 
 Proposition 21.2 allows nonzero values at the right endpoint. Lean proves both
 limits for [continuous profiles](nonvanishing/QuadraticTwists/ZZPolynomialProfiles.lean#L68)

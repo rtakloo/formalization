@@ -2,115 +2,142 @@ key	section	submission_line	locator
 Deligne	1	103	Th\'eor\`eme~8.2
 Lau	1	106	(1.1)
 KZ	1	111	Theorem~1
-Serre	1	155	Th\'eor\`eme~3
-KZ	1	194	pp.~176--177
-Su	1	200	pp.~2--3 and Corollary~11.3
-Su	1	205	p.~3
-BF	1	312	Theorems~1.1 and~8.7
-BF	1	314	Lemma~8.5
-WYZ	1	315	Corollary~B, (1.5)
-LT	1	324	Corollary~3(i)
-Yang	1	331	Corollary~1.2
-Jaa	1	336	Proposition~2.1 and (10.1)
-KLNNX	1	344	Theorem~1.2
-RTB	1	347	Theorem~1.1, (2)--(3), and Corollary~1.2
-KMV4	1	357	discussion following Theorem~1.5
-IS	1	358	
-KMV4	1	361	Theorem~1.5 and \S7
-MVK	1	362	Theorem~1.1
-Hough	1	367	Corollary~1.1 and Theorem~1.5
-RS1	1	372	Theorem~2
-RS2	1	373	Theorem~1
-LS	1	374	Theorem~2
-BELP	1	376	Theorem~1.4 and Corollary~1.5
-LT	2	537	Theorem~2
-Xiao	3	575	Theorem~1.3 and \S2
-GX	3	576	\S1
-Li	3	576	\S5, (5-6)--(5-7)
-BF	4	726	
-BF	4	727	before Theorem~4.2
-Fro	4	729	Conjecture~1.2 and Theorem~1.3
-BF	4	756	Lemma~6.1, (6.1)
-WYZ	4	767	Proposition~7.7 and Remark~7.8
-BF	4	769	Lemma~6.2, (6.2)
-BF	4	774	Corollary~5.2, Lemmas~5.4 and~5.8
-Lau	5	852	\S1, (1.2)--(1.3)
-Lau	5	860	
-DLMF	5	880	\S5.11
-Lau	5	893	(2.1)
-Lau	5	895	\S2, (i)--(ii) after (2.2)
-DLMF	5	994	(10.22.43)
-BF	10	1764	\S8.1, (8.1)--(8.3)
-IS	10	1765	
-KMV	10	1766	(8)--(9)
-BF	11	2193	(2.12)
-MLW	11	2195	before Proposition~6.1
-PZ	11	2224	p.~107
-PZ	11	2225	p.~110
-MLW	11	2259	Proposition 6.1
-ST	12	2422	Theorem~1.1
-GT	12	2504	Example~3, (1.3) and \S5
-KZ	17	3268	Theorem~1
-TZ	20	3716	Theorem~1.2 with $n=1$
-GT	20	3959	Example~3, (1.3) and \S5
-LT	20	4147	Theorem~2
-Young	20	4159	Theorem~1.1, (1.6)
-PY1	20	4161	\S13, pp.~37--38
-PY1	20	4163	Theorem~1.5, (1.8)
-PY1	20	4171	Proposition~2.1
-PY1	20	4173	\S1.2
-PY1	20	4173	Conjecture~8.2
-PY2	20	4176	\S4, Lemma~4.2
-PY1	20	4178	Lemma~8.1
-PY1	20	4181	\S\S12--13, pp.~34--35, 37
-PY1	20	4187	(1.8)
-LR	20	4195	Theorem~1 and the discussion for $n=2$, pp.~891--892
-PY1	20	4196	\S1.1
-LT	20	4202	(1.5)
-GT	20	4210	Example~3, (1.3) and \S5
-Sound	20	4269	\S2, proof of Theorem~2.1, and \S4
-HL	20	4271	discussion of (1.5)
-LiuTh	21	4452	Theorems~1.1 and~2.2
-JobTh	21	4453	Theorem~2.3.1
-Job	21	4455	
-KMV	21	4457	Theorem~6.1, (32)
-HBM	21	4521	Theorem~0.1 and Corollary~0.2
-BFKMMS	21	4523	Theorem~1.13
-KMV	21	4542	(32)
-Sch	22	4957	\S\S1.1, 3.1--3.2
-Tro	22	4976	Th\'eor\`emes~1.1 and~1.3
-WYZ	22	4978	Corollary B and Theorems C, E
-KL	22	4982	
-BF	22	4987	Theorem 1.1
-Bl	22	5017	Theorem 1
-Sch	23	5059	Theorem 1.2.1, \S2.4 and Theorem 3.2.2
-Mora	23	5166	Theorems 28 and 30
-Mora	23	5168	Theorem 1
-Wal	23	5168	\S VIII.1
-WYZ	24	5249	\S1.4.4
-WYZ	24	5282	\S3.1
-WYZ	24	5315	\S2.1, (2.1)
-KL	24	5315	(16)
-KL	24	5324	\S3.2 and (16)
-KL	24	5328	Proposition~4.4
-KL	24	5340	Proposition 4.1 and \S5
-WYZ	24	5340	(2.5)--(2.6)
-KL	24	5341	Proposition~4.1
-KL	24	5352	Proposition~4.1
-WYZ	25	5505	\S9.2
-WYZ	26	5600	(2.11)
-WYZ	27	5816	\S7
-Xiao	27	5821	Theorem 1.3 and \S2
-GX	27	5822	\S1
-Li	27	5823	\S5, (5-6)--(5-7)
-BF	28	6313	\S8.1
-MV	29	6552	(2.2)--(2.5), Lemma 2.2.3
-WYZ	29	6626	\S11
-GJ	29	6657	Theorem~(9.3)
-ThZ	29	6658	Lemma~3.2(1)--(2)
-Sch	29	6668	\S1.2, conductor table
-GJ	29	6677	\S3.7
-Sch	29	6682	Theorem~2.3.2
-Ram	29	6708	Theorem 4.1.2
-TZ	29	6715	Theorem 1.2
-PY	30	6849	\S8.1, (8.1)--(8.2)
+Serre	1	156	Th\'eor\`eme~3
+KZ	1	195	pp.~176--177
+Su	1	201	pp.~2--3 and Corollary~11.3
+Su	1	206	p.~3
+IS	1	312	Theorem~9, (2.34), p.~166
+IS	1	324	Theorem~7, (2.32)
+ILS	1	328	Corollary~1.6, (1.51)--(1.52)
+BF	1	334	Theorems~1.1 and~8.7
+BF	1	336	Lemma~8.5
+WYZ	1	337	Corollary~B, (1.5)
+LT	1	346	Corollary~3(i)
+Yang	1	353	Corollary~1.2
+Jaa	1	358	Proposition~2.1 and (10.1)
+KLNNX	1	366	Theorem~1.2
+RTB	1	369	Theorem~1.1, (2)--(3), and Corollary~1.2
+IS	1	379	Theorem~10, (2.35), pp.~166--167
+KMV4	1	390	discussion following Theorem~1.5
+KMV4	1	393	Theorem~1.5 and \S7
+MVK	1	394	Theorem~1.1
+Hough	1	399	Corollary~1.1 and Theorem~1.5
+RS1	1	404	Theorem~2
+RS2	1	405	Theorem~1
+LS	1	406	Theorem~2
+BELP	1	408	Theorem~1.4 and Corollary~1.5
+LT	2	569	Theorem~2
+Xiao	3	607	Theorem~1.3 and \S2
+GX	3	608	\S1
+Li	3	608	\S5, (5-6)--(5-7)
+BF	4	759	Theorem~4.2 and preceding paragraph
+IS	4	761	Theorem~17, (4.1)
+Fro	4	763	Conjecture~1.2 and Theorem~1.3
+BF	4	790	Lemma~6.1, (6.1)
+WYZ	4	801	Proposition~7.7 and Remark~7.8
+BF	4	803	Lemma~6.2, (6.2)
+BF	4	808	Corollary~5.2, Lemmas~5.4 and~5.8
+Lau	5	872	end of \S1 and Lemma~2.1
+LT	5	875	pp.~235--236
+Lau	5	894	\S1, (1.2)--(1.3)
+Lau	5	902	
+DLMF	5	922	\S5.11
+Lau	5	935	(2.1)
+Lau	5	937	\S2, (i)--(ii) after (2.2)
+CI	5	987	\S8, (8.1)
+Young	5	987	\S8, (8.1)
+DLMF	5	1039	(10.22.43)
+IS	10	1809	pp.~162--163, (2.22)--(2.25)
+KMV	10	1815	\S2, (8)--(9)
+BF	10	1818	\S8.1, (8.1)--(8.3)
+KM99	11	2219	\S3.3, Proposition~2
+IS	11	2222	p.~165, before Theorem~7
+BF	11	2223	\S8.6
+BF	11	2254	(2.12)
+MLW	11	2256	before Proposition~6.1
+PZ	11	2285	p.~107
+PZ	11	2286	p.~110
+MLW	11	2320	Proposition 6.1
+IS	12	2386	p.~166
+RR	12	2489	p.~702
+ST	12	2490	Theorem~1.1
+GT	12	2572	Example~3, (1.3) and \S5
+Hough	16	2983	Proposition~3.1 and (18)
+BELP	16	2985	pp.~2484--2485
+RS1	17	3320	\S4, (11)--(12)
+KZ	17	3348	Theorem~1
+LT	20	3696	Theorem~2
+TZ	20	3801	Theorem~1.2 with $n=1$
+GT	20	4044	Example~3, (1.3) and \S5
+LT	20	4232	Theorem~2
+Young	20	4244	Theorem~1.1, (1.6)
+PY1	20	4246	\S13, pp.~37--38
+PY1	20	4248	Theorem~1.5, (1.8)
+PY1	20	4256	Proposition~2.1
+PY1	20	4258	\S1.2
+PY1	20	4258	Conjecture~8.2
+PY2	20	4261	\S4, Lemma~4.2
+PY1	20	4263	Lemma~8.1
+PY1	20	4266	\S\S12--13, pp.~34--35, 37
+PY1	20	4272	(1.8)
+LR	20	4280	Theorem~1 and the discussion for $n=2$, pp.~891--892
+PY1	20	4281	\S1.1
+LT	20	4287	(1.5)
+GT	20	4295	Example~3, (1.3) and \S5
+Sound	20	4354	\S2, proof of Theorem~2.1, and \S4
+HL	20	4356	discussion of (1.5)
+LiuTh	21	4537	Theorems~1.1 and~2.2
+JobTh	21	4538	Theorem~2.3.1
+Job	21	4540	
+KMV	21	4542	Theorem~6.1, (32)
+KMV	21	4545	Lemma~8.2
+DLMF	21	4602	(18.2.13) and Table~18.3.1
+HBM	21	4613	Theorem~0.1 and Corollary~0.2
+BFKMMS	21	4615	Theorem~1.13
+KMV	21	4634	(32)
+KMV	21	4898	\S8.3
+Sch	22	5056	\S\S1.1, 3.1--3.2
+Tro	22	5075	Th\'eor\`emes~1.1 and~1.3
+WYZ	22	5077	Corollary B and Theorems C, E
+KL	22	5081	
+BF	22	5086	Theorem 1.1
+Bl	22	5116	Theorem 1
+Nelson	23	5142	Theorem~4 and Corollary~5
+Sch	23	5165	Theorem~1.2.1(ii)
+Sch	23	5168	\S2.4 and Theorem~3.2.2
+Mora	23	5275	Theorems~28 and~30
+Mora	23	5277	Theorem~1
+Wal	23	5278	\S VIII.1
+WYZ	24	5359	\S1.4.4
+WYZ	24	5392	\S3.1
+WYZ	24	5426	\S2.1, (2.1)
+KL	24	5427	(16)
+KL	24	5436	\S3.2 and (16)
+KL	24	5440	Proposition~4.4
+KL	24	5452	Proposition 4.1 and \S5
+WYZ	24	5452	(2.5)--(2.6)
+KL	24	5453	Proposition~4.1
+KL	24	5464	Proposition~4.1
+KL10	25	5613	\S\S3.1--3.2, (4)--(6)
+WYZ	25	5622	\S9.2
+Jacquet	26	5719	\S7
+RR	26	5720	Lemma~1, p.~707, and \S2.7
+WYZ	26	5723	(2.11)
+Yang	26	5725	Theorem~3.2 and Corollary~3.3
+WYZ	27	5942	Proposition~7.7 and Remark~7.8
+Xiao	27	5947	Theorem 1.3 and \S2
+GX	27	5948	\S1
+Li	27	5949	\S5, (5-6)--(5-7)
+WYZ	28	6438	\S1.4.8, (1.20)--(1.21), and \S8.3
+BF	28	6440	\S8.1
+MV	29	6681	(2.2)--(2.5), Lemma 2.2.3
+WYZ	29	6754	\S\S1.2.4, 11.1
+KM99	29	6756	\S3.3, Proposition~2
+GJ	29	6788	Theorem~(9.3)
+ThZ	29	6789	Lemma~3.2(1)--(2)
+Sch	29	6799	\S1.2, conductor table
+GJ	29	6808	\S3.7
+Sch	29	6813	Theorem~2.3.2
+Ram	29	6839	Theorem 4.1.2
+TZ	29	6846	Theorem 1.2
+PY	30	6980	\S8.1, (8.1)--(8.2)

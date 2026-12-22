@@ -1,6 +1,6 @@
 # Quadratic twists in a single weight
 
-The [claim register](docs/Claims.md) follows the December 22, 2026 submission of
+The [claim register](docs/Claims.md) follows the December 22, 2026 attribution revision of
 Ramin Takloo-Bighash’s *Quadratic twists of modular and Hilbert modular forms in
 a single weight*. Remark 1.6 cites [`64f7b49167`](https://github.com/rtakloo/formalization/tree/64f7b49167c2e230a89b7a0c44d179080fa2a5ca/nonvanishing). See [Status.md](docs/Status.md)
 for the source hash and a guide to the proofs.
@@ -61,14 +61,13 @@ The correspondence can also be checked against a local copy of the manuscript.
 From this directory, pass the December 22 TeX source to the following command.
 
 ```bash
-python3 tools/check_manuscript.py /path/to/Quadratic_Twists_Submission_2026-12-22_09-35-46_CST.tex
+python3 tools/check_manuscript.py /path/to/Quadratic_Twists_Submission_2026-12-22_10-41-37_CST.tex
 ```
 
 This compares the source hash, the 38 statements, their line ranges, the
 verification remark, citation locations and the declaration register. To
 check page numbers, supply the article’s compiled `.aux` file as the second
-argument. The test does not assess the mathematical interpretation of a
-Lean statement.
+argument. Use `--bib /path/to/Quadratic_Twists_References_2026-12-22_10-41-37_CST.bib` to check the local bibliography as well. The test checks file identity and the registers. Interpreting the Lean statements still requires mathematical judgment.
 
 The original single-file distribution, recovery reports, proof notes and
 build logs document earlier stages. Use [Status.md](docs/Status.md) and

@@ -4,22 +4,30 @@ Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in 
 
 ## Manuscript revision
 
-The current manuscript is `Quadratic_Twists_Submission_2026-12-22_09-35-46_CST.tex` (96 pages).
-Its source SHA-256 is `fbb29864f77bfe0c5057c756126e45c04cfd07e0afab2633083897f410131417`.
+The current manuscript is `Quadratic_Twists_Submission_2026-12-22_10-41-37_CST.tex` (94 pages).
+Its source SHA-256 is `187c6a9f43aa7fac0dc0346617cb036c74308a9f25ef9764b5b0c23820be444a`.
+The corresponding bibliography is `Quadratic_Twists_References_2026-12-22_10-41-37_CST.bib`, archived as [Submission.bib](Submission.bib), SHA-256 `c6c661331423212b43f532239b5571b6a5735e917499e3d19d819e84c44a5d97`.
 Remark 1.6 on page 6 cites proof revision [`64f7b49167`](https://github.com/rtakloo/formalization/tree/64f7b49167c2e230a89b7a0c44d179080fa2a5ca/nonvanishing).
 The full commit is `64f7b49167c2e230a89b7a0c44d179080fa2a5ca`.
 The current documentation uses the page numbers and line ranges of that manuscript.
 
 | Manuscript location | Corresponding record |
 | --- | --- |
-| Remark 1.6, p. 6, lines 424–456 | [Verification notice](PaperStatement.tex) and [premise register](Premises.pdf) |
-| Theorem 21.1, p. 61, lines 4477–4496 | [Rank bounds](Claims.md#item-21-1) |
-| Proposition 21.2, p. 62, lines 4550–4561 | [Smooth profiles](../QuadraticTwists/ZZPolynomialProfiles.lean#L95) and [continuous profiles](../QuadraticTwists/ZZPolynomialProfiles.lean#L68) |
+| Remark 1.6, p. 6, lines 456–488 | [Verification notice](PaperStatement.tex) and [premise register](Premises.pdf) |
+| Theorem 21.1, p. 59, lines 4564–4583 | [Rank bounds](Claims.md#item-21-1) |
+| Proposition 21.2, p. 60, lines 4642–4653 | [Smooth profiles](../QuadraticTwists/ZZPolynomialProfiles.lean#L95) and [continuous profiles](../QuadraticTwists/ZZPolynomialProfiles.lean#L68) |
 
-The earlier 08:33:31 CST source has SHA-256
+The 10:41:37 CST revision adds [direct citations and comparisons](External.md#iwaniec-and-sarnak)
+and uses one-inch margins. The register records 142 [citation locations](SubmissionCitations.tsv)
+for 60 entries. The [09:35:46 CST revision](https://github.com/rtakloo/formalization/tree/a5c513aa131ad6a13fb78c79a65f587eded8fe22/nonvanishing/docs)
+has source SHA-256 `fbb29864f77bfe0c5057c756126e45c04cfd07e0afab2633083897f410131417`.
+The 38 result statements, 451 displays and formal verification remark are byte-identical across the two versions. All original inline formulas occur in order, and the 190 labels retain their numbering. Page numbers refer to the distributed PDF. Typesetting with another engine can change pagination.
+
+The `December22_input_lines` column of [Submission.tsv](Submission.tsv) refers to
+the 08:33:31 CST source, SHA-256
 `7394055dc4a0206de4eb24866110bef1be1cca97f572eac92801621c00804355`.
-The December 22 revision changed the verification notice and the bibliography
-filename. All 38 mathematical statements and the proof text are unchanged.
+Use `submission_lines` for the current source.
+
 The proof commit extends `ada147a29d0cbaba8a769eb0891bab76b1af3584`
 by nine modules and 54 indexed theorems. The 682 earlier module sources are
 unchanged. The project now has 691 modules and 5,480 indexed theorems.

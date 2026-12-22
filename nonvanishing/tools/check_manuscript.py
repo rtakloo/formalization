@@ -14,8 +14,8 @@ import re
 base = Path(__file__).resolve().parents[1]
 docs = base / "docs"
 revision = "64f7b49167c2e230a89b7a0c44d179080fa2a5ca"
-source_sha = "fbb29864f77bfe0c5057c756126e45c04cfd07e0afab2633083897f410131417"
-bib_sha = "7779956fda76ba47a80797baf2ab1cf7028cf1a1c127b6b98b901cf2fe46fa6a"
+source_sha = "187c6a9f43aa7fac0dc0346617cb036c74308a9f25ef9764b5b0c23820be444a"
+bib_sha = "c6c661331423212b43f532239b5571b6a5735e917499e3d19d819e84c44a5d97"
 
 
 def require(test, message):
@@ -32,16 +32,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tex", type=Path)
     parser.add_argument("aux", type=Path, nargs="?")
+    parser.add_argument("--bib", type=Path, help="also compare the local BibTeX file")
     args = parser.parse_args()
     raw = args.tex.read_bytes()
-    require(sha256(raw).hexdigest() == source_sha, "Source differs from the December 22, 09:35:46 CST submission.")
+    require(sha256(raw).hexdigest() == source_sha, "Source differs from the December 22, 10:41:37 CST submission.")
     tex = raw.decode("utf-8")
     lines = tex.splitlines()
     claims = (docs / "Claims.md").read_text(encoding="utf-8")
     status = (docs / "Status.md").read_text(encoding="utf-8")
     require(revision in status and source_sha in status, "Check the source identifiers in Status.md.")
     notice = (docs / "PaperStatement.tex").read_text(encoding="utf-8").split("\n", 1)[1].strip()
-    require(notice == "\n".join(lines[423:456]) and revision[:10] in notice, "Remark 1.6 differs.")
+    require(notice == "\n".join(lines[455:488]) and revision[:10] in notice, "Remark 1.6 differs.")
     locations = table(docs / "Submission.tsv")
     require(len(locations) == len({r["item"] for r in locations}) == 38, "Expected 38 distinct items.")
     if args.aux:
@@ -71,13 +72,16 @@ def main():
             citations[key.strip(), section, line, " ".join((match[1] or "").split())] += 1
     ledger = Counter((r["key"], r["section"], r["submission_line"], r["locator"])
                      for r in table(docs / "SubmissionCitations.tsv"))
-    require(ledger == citations and sum(ledger.values()) == 115, "Check SubmissionCitations.tsv.")
+    require(ledger == citations and sum(ledger.values()) == 142, "Check SubmissionCitations.tsv.")
     bib_raw = (docs / "Submission.bib").read_bytes()
     require(sha256(bib_raw).hexdigest() == bib_sha, "The archived submission bibliography differs.")
+    if args.bib:
+        require(args.bib.read_bytes() == bib_raw, "Local bibliography differs from the archived copy.")
+        print("Local and archived bibliographies agree.")
     bib = bib_raw.decode("utf-8")
     keys = re.findall(r"^@\w+\s*\{\s*([^,\s]+)\s*,", bib, re.M)
-    require(len(keys) == 53 and set(keys) == {c[0] for c in citations}, "Check the bibliography keys.")
-    print("Verified all 115 citation locations and 53 bibliography keys.")
+    require(len(keys) == 60 and set(keys) == {c[0] for c in citations}, "Check the bibliography keys.")
+    print("Verified all 142 citation locations and 60 bibliography keys.")
 
     classical = {r["item"] for r in locations if int(r["item"].split(".")[0]) <= 21}
     targets = table(docs / "Final.tsv")

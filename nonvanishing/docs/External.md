@@ -4,32 +4,37 @@ See [Citations.tsv](Citations.tsv) for the December 13 source’s 109 citation r
 
 ## Iwaniec and Sarnak
 
-The two citations to [Iwaniec and Sarnak, *Israel J. Math.* **120** (2000), 155–177](https://doi.org/10.1007/s11856-000-1275-9)
-give historical comparisons. Neither supplies a hypothesis in the Lean proof.
-The article announces the results and describes the method. Its abstract
-explains that the full proofs were to appear separately.
+The [December 22 paper](Status.md) cites H. Iwaniec and P. Sarnak,
+[*The non-vanishing of central values of automorphic L-functions and Landau–Siegel zeros*](https://doi.org/10.1007/s11856-000-1275-9),
+*Israel J. Math.* **120** (2000), 155–177, at seven points.
+The article announces results and describes the arguments. Its abstract
+says that full proofs were in preparation. The comparisons below give
+context for the methods and supply no additional Lean hypotheses.
 
-* **Section 1, line 358.** Theorem 10, pp. 166–167, (2.35), gives a positive
-  proportion of newforms with both central values nonzero for fixed even weight
-  and two distinct fixed real primitive characters. The level is sufficiently
-  large and squarefree, coprime to both conductors, with matching character
-  values at $-N$ and $\varphi(N)\ge (1-\delta)N$. Page 160, (2.6)–(2.7),
-  allows the trivial character and gives the sign rule. Taking $k=2$, the
-  trivial character and a nontrivial $\chi$ gives $\chi(-N)=1$. For primes
-  $N$, the totient condition follows from $\varphi(N)/N=1-1/N$.
-  The paragraph before Theorem 9 describes the mixed mollified moment.
-* **Comparison with Theorem 1.1.** At level one, Theorem 9, p. 166, (2.34),
-  averages the proportions for two distinct fixed real primitive characters of
-  equal parity over compatible weights up to a bound. A positive average allows
-  individual weights to have small proportions. Theorem 1.1 of the manuscript
-  bounds the liminf along all compatible weights, in both measures, even
-  with the stated lower bounds on the sizes of the two values.
-* **Section 10, line 1765.** Equations (2.22)–(2.25), pp. 162–163,
-  describe a mollifier with coefficients multiplying
-  $\lambda_f(m)\chi_D(m)/\sqrt m$ and discuss its optimization. The
-  manuscript makes its own squarefree coefficient choice, excludes conductor
-  and test primes, and introduces the local factor $T_P$. The comparison
-  concerns the shape of the sum. It requires no identity of coefficients.
+| Manuscript section and TeX line | Location in Iwaniec and Sarnak | Comparison |
+| --- | --- | --- |
+| §1, line 312 | Theorem 9, p. 166, (2.34) | At level one the two fixed, distinct, real primitive characters have equal parity. The average of the proportions over compatible weights is bounded below. [Theorem 1.1](Claims.md#item-1-1) bounds the liminf along all compatible weights, including with the stated size conditions. |
+| §1, line 324 | Theorem 7, p. 165, (2.32) | For one fixed character the lower bound of one half at threshold $(\log k)^{-2}$ also averages over compatible weights. |
+| §1, line 379 | Theorem 10, pp. 166–167, (2.35) | The weight is fixed. Large squarefree levels $N$ coprime to the conductors satisfy $\chi_1(-N)=\chi_2(-N)$ and $\varphi(N)\ge (1-\delta)N$. At weight two, the trivial character is allowed by p. 160. With the other character $\chi$ and prime level, the sign condition becomes $\chi(-N)=1$ and $\varphi(N)/N=1-1/N$. |
+| §4, line 761 | Theorem 17, p. 173, (4.1) | A related fixed-weight formula involves shifted divisor sums and Bessel transforms. The paper uses Kuznetsov’s formula as stated by Balkanova and Frolenkov. |
+| §10, line 1809 | pp. 162–163, (2.22)–(2.25) | The twisted Hecke mollifier is optimized with a prescribed first moment. The manuscript makes its own squarefree coefficient choice and separates conductor and test primes. |
+| §11, line 2222 | p. 165, before Theorem 7 | Short approximations to the symmetric-square value allow removal of harmonic weights. The manuscript uses a finite Euler product and takes the weight limit first. |
+| §12, line 2386 | p. 166, before Theorem 9 | Each central value has its own mollifier. The projection in §14 measures an additional contribution from primes and semiprimes. |
+
+## Sources of the methods
+
+The [citation register](SubmissionCitations.tsv) records all 142 uses of the
+60 [bibliography entries](Submission.bib). The following examples distinguish
+earlier arguments from their use in the manuscript.
+
+| Sections | Earlier work and its role |
+| --- | --- |
+| 1, 4–5 | Iwaniec, Luo and Sarnak, Corollary 1.6, use low-lying zeros under GRH. Lau treats the saddle point in a fixed weight. Lau and Tsang use a twisted Estermann series. Conrey and Iwaniec and subsequently Young use three Poisson summations in a cubic moment. Section 5 keeps the Hecke index free. |
+| 3, 27 | The continuous trilinear estimates of Li, Xiao, and Gressman and Xiao motivate the directions of differencing. The arguments on congruence and ideal lattices are discrete. |
+| 10–12, 28–29 | Kowalski and Michel, §3.3, Proposition 2, use a short symmetric-square sum. Balkanova and Frolenkov treat harmonic weights in the weight aspect. Wei, Yang and Zhao give the Hilbert ideal mollifier and adapt the removal of weights. Section 29 approximates the incomplete adjoint value with the local tests in place. |
+| 16–17 | Hough treats the short prime sum by moments. Bui, Evans, Lester and Pratt compare two logarithms with two prime sums in a weighted setting under GRH. Radziwiłł and Soundararajan use a truncated exponential for the upper tail. The binomial polynomial in §17 serves this last purpose. |
+| 20–21 | Soundararajan supplies the resonator model and Heap and Li suggest the simultaneous application. Kowalski, Michel and VanderKam, §§6–8, propose optimizing the derivative polynomial with one common profile. Section 21 allows separate profiles and uses the Legendre kernel on a parity subspace. |
+| 23–26 | Schmidt gives the local newvector formulas. Nelson isolates newvectors at conductor exponent at least three. The common line here carries tests for both a representation and its twist. Knightly and Li pair a Fourier coefficient with a torus period. Jacquet, Ramakrishnan and Rogawski, Yang, and Wei, Yang and Zhao give the antecedents of the two-period trace. The manuscript truncates directly at the center. |
 
 ## General results supplied explicitly
 
