@@ -75,8 +75,21 @@ for i,n in entries:
         require(key in supply and supply[key]<=path,f'{n} lacks an approved supplier for {key}')
     if 'Residue.conditional_rank' in path:
         require(path & {rp+'rank_count','RankTail.lower_one'} and supply['Residue.CoefficientLimits']<=path, 'Rank route lacks its clipped law')
-    if n.endswith('polynomial_moments'):
+    if n.endswith(('polynomial_moments','polynomial_moments_continuous','polynomial_moments_smooth')):
         require('Residue.CoefficientLimits' not in defs,'Clipped-law premise in polynomial proof')
+    if n.endswith(('polynomial_moments_continuous','polynomial_moments_smooth')):
+        require(p.PREF+'Rank.Test' not in hyps[n] and 'Rank.Test' not in types[n],
+                f'Cutoff assumption at {n}')
+        # Compare the entire elaborated statement with the parent, permitting
+        # only the theorem name and the two profile conditions to change.
+        old=p.PREF+rp+'polynomial_moments'
+        signature = 'ContinuousOn' if n.endswith('_continuous') else 'ContDiffOn ℝ (↑⊤)'
+        normalized=types[n].replace(n,old,1)
+        for x in ('g','f'):
+            param=f'{signature} {x} (Set.Icc 0 a)'
+            require(normalized.count(param)==1, f'Review the closed interval binder for {x} in {n}')
+            normalized=normalized.replace(param,f'QuadraticTwists.Rank.Test a {x}')
+        require(normalized.split()==types[old].split(),f'Unexpected statement change in {n}')
     out.append('\t'.join([i,n,*loc[n],digest(types[n]),digest('\t'.join(d[n])),str(len(path)),
                         ' '.join(sorted(hyps[n])),' '.join(internal)]))
 data='\n'.join(out)+'\n'

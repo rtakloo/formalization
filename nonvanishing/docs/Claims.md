@@ -16,10 +16,10 @@ source line, full type hash, graph hash and predicate names. The complete
 types in [statements.txt](../verification/statements.txt) determine the exact
 quantifiers. See [Status.md](Status.md) for limitations.
 
-The wider set of 656 checks includes internal results. The 77 names
+The wider set of 658 checks includes internal results. The 75 names
 in [Premises.md](Premises.md) refer to that set. Data and general
 mathematical assumptions remain to be supplied. The classification
-concerns a relative proof, with a narrower profile class in 21.2.
+concerns a relative proof, including the closed interval in 21.2.
 The Hilbert rows describe older experiments, outside this project's
 classical verification claim.
 
@@ -52,7 +52,7 @@ classical verification claim.
 | [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
 | [Theorem 20.5](#item-20-5) | 57 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
 | [Theorem 21.1](#item-21-1) | 60 | Relative | [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles. |
-| [Proposition 21.2](#item-21-2) | 61 | Partial | [Polynomial moments](../QuadraticTwists/ZPolynomialMoments.lean) proves both limits for arbitrary finite real coefficient vectors on the common parity index set and all finite local Hecke sums. polyY_formula factors out the mollifier. polyE_formula identifies the kernel. poly_first and poly_mixed lift monomial limits for smooth functions without support assumptions. polynomial_moments obtains the actual arithmetic limits when each profile satisfies Rank.Test, hence vanishes from some c < a onwards. An arbitrary smooth profile on [0,a] can be nonzero at a. The supplementary argument for these profiles is on paper. Residue.CoefficientLimits pertains to a conditional rank route and is absent as a hypothesis of the polynomial result. |
+| [Proposition 21.2](#item-21-2) | 61 | Relative | [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`. |
 | [Theorem 22.1](#item-22-1) | 66 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
 | [Corollary 22.2](#item-22-2) | 67 | Open | The arithmetic specialization of the Hilbert result is open. |
 | [Corollary 22.3](#item-22-3) | 67 | Open | The local limiting law and conditioning on boxes are open. |
@@ -659,7 +659,7 @@ at least $37/64-o(1)$ of the forms have a simple central zero.
 
 ## Item 21.2
 
-Proposition 21.2, page 61, TeX lines 4516–4527. **Partial.** [Polynomial moments](../QuadraticTwists/ZPolynomialMoments.lean) proves both limits for arbitrary finite real coefficient vectors on the common parity index set and all finite local Hecke sums. polyY_formula factors out the mollifier. polyE_formula identifies the kernel. poly_first and poly_mixed lift monomial limits for smooth functions without support assumptions. polynomial_moments obtains the actual arithmetic limits when each profile satisfies Rank.Test, hence vanishes from some c < a onwards. An arbitrary smooth profile on [0,a] can be nonzero at a. The supplementary argument for these profiles is on paper. Residue.CoefficientLimits pertains to a conditional rank route and is absent as a hypothesis of the polynomial result.
+Proposition 21.2, page 61, TeX lines 4516–4527. **Relative.** [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`.
 
 ```tex
 \begin{proposition}\label{prop:rankmom}

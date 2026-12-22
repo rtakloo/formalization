@@ -58,3 +58,5 @@ item	declaration
 21.2	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polyE_formula
 21.2	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments
 21.2	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polyY_formula
+21.2	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments_continuous
+21.2	QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments_smooth

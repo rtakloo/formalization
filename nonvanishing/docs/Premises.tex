@@ -21,20 +21,19 @@
 This register accompanies the relative Lean development of
 Ramin Takloo-Bighash's \emph{Quadratic twists of modular and Hilbert modular
 forms in a single weight}. The numbered statements are transcribed in
-\lean{docs/Claims.md}. The classical part ends at Section~21. Proposition~21.2
-uses a wider class of profiles in print than in Lean. In Lean each smooth
-profile vanishes from some $c<a$ onwards. For those profiles,
-\lean{polynomial\_moments} proves both limits for arbitrary fixed real
-coefficient vectors of common parity and an arbitrary finite local Hecke
-test. The paper's sharp endpoint case is discussed separately in the
-analytic supplement.
+\lean{docs/Claims.md}. The classical part ends at Section~21. For
+Proposition~21.2, \lean{polynomial\_moments\_smooth} proves both limits
+for arbitrary smooth profiles on $[0,a]$, fixed real coefficient vectors
+of the prescribed parity and a finite local Hecke test. The proof
+applies \lean{polynomial\_moments\_continuous}, which only assumes
+continuity of the two profiles on that interval.
 
-The 656 distinct declarations checked by \lean{tools/coverage.py}
-include the 59 entries of \lean{docs/Final.tsv} for the 28 numbered
+The 658 distinct declarations checked by \lean{tools/coverage.py}
+include the 61 entries of \lean{docs/Final.tsv} for the 28 numbered
 classical results and their applications. The broader list includes
 intermediate steps and alternative proofs. The predicate audit reports
-\textbf{77} names on this broader list. Of these, 31 name external inputs,
-six are bundles, 32 describe objects or test conditions, seven are
+\textbf{75} names on this broader list. Of these, 31 name external inputs,
+six are bundles, 30 describe objects or test conditions, seven are
 internal proof steps taken as hypotheses in some auxiliary results, and
 one names a witness obtained by an existence proof.
 
@@ -49,6 +48,13 @@ direct predicate names before this exclusion. The last column of
 graph. Some occur in auxiliary lemmas whose arguments the final proof
 supplies. For quantifiers and conventions consult the Lean sources
 and \lean{verification/statements.txt}.
+
+The previous count of 77 included two more test conditions.
+The lemma \lean{tapered\_test} constructs \lean{Rank.Test} for
+particular smooth cutoffs, and \lean{jay\_vanishPast} yields
+\lean{RankProfile.VanishPast}. The exclusion rule therefore
+removes both names even though they still occur in auxiliary
+statements. The external inputs are unchanged.
 
 The transitive axiom union is \lean{propext}, \lean{Classical.choice}
 and \lean{Quot.sound}. The audit checks the project for proof
@@ -554,11 +560,8 @@ The uses of \lean{conditional\_rank} in \lean{rank\_count} and
 
 \section{Conditions on the objects of a statement}
 
-Thirty-two entries.  These are not assumptions about mathematics: each
-is a hypothesis on the particular window, box, test function, instance
-or family that the statement speaks about, and is discharged where the
-statement is applied.  They are listed for completeness, by what they
-constrain.
+These thirty conditions concern a particular window, box, test function,
+instance or family. They must hold wherever the statement is applied.
 
 \begin{itemize}[nosep]
 \item \emph{The instance or family:} \lean{Functional.RealCoefficients}
@@ -568,9 +571,7 @@ local coefficient), \lean{RankFirst.Data} and \lean{RankDyadicTail.Data}
 window), \lean{RankUniform.Decay} (the envelope of one weight),
 \lean{Sieve.Smoothing} (the \S10 mollifier estimates for one exceptional
 set).
-\item \emph{Test functions and boxes:} \lean{Rank.Test} (smooth, with
-support ending before $a$), \lean{RankProfile.VanishPast} (a test
-vanishing from $a$ on), \lean{Gaussian.Valid} (a rectangle whose sides
+\item \emph{Test functions and boxes:} \lean{Gaussian.Valid} (a rectangle whose sides
 clear the margin), \lean{RankLiftBound.boundOn} (a polynomial bound on
 one strip), \lean{Frequency.amplitude} (the band and derivative bounds of
 one amplitude), \lean{DoublePoisson.Window.Data} (size conditions on one
@@ -606,12 +607,12 @@ travels with the predicate.  Nothing is assumed.
 
 
 \section*{Boundary of the verification}
-For Proposition~21.2 a constant profile equal to one shows the difference
-between smoothness on $[0,a]$ and \lean{Rank.Test}. No globally smooth
-extension equal to this profile on $[0,a]$ vanishes from some $c<a$ onwards.
-The passage to the larger class requires control of the contribution
-near the right endpoint before taking the weight limit. The paper
-uses the coefficient measures for this step. In Section~21.2 compactly
-supported profiles suffice for the variational bound. No formal coverage
-of Sections~22--30 is asserted.
+For Proposition~21.2, \lean{Rank.Test} enters the intermediate
+coefficient estimates. A constant profile equal to one does not
+satisfy that condition. It is covered by the final theorem.
+The proof controls the mass of every translate of the discarded
+interval before passing to the limit. The indices at the exact
+endpoint are included. The variational argument for Theorem~21.1
+continues to use cutoff profiles. Sections~22--30 lie outside this
+formal verification.
 \end{document}

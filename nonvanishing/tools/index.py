@@ -3,11 +3,11 @@ from pathlib import Path
 import re,sys
 
 base = Path(__file__).resolve().parents[1]
-# Append the three new modules after the parent's inventory, so that
+# Append the supplementary modules after the parent's inventory, so that
 # the original declarations retain their order and their shard boundaries.
 supplements = {'ZPolynomialMoments', 'ZStationaryPhase', 'ZWindowLaws'}
 modules=sorted((base/'QuadraticTwists').glob('*.lean'),
-               key=lambda f: (f.stem in supplements, f.name))
+               key=lambda f: (2 if f.stem.startswith("ZZ") else int(f.stem in supplements), f.name))
 theorems=[]
 for f in modules:
     ns=[]

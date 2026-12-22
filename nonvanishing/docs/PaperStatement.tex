@@ -8,22 +8,22 @@ The proofs take results from the literature as hypotheses.
 The Hecke basis, analytic continuations and Legendre family
 are supplied as data satisfying the indicated conditions.
 
-For Proposition~\ref{prop:rankmom}, the Lean proof gives both
-limits for arbitrary fixed real polynomial pairs of the prescribed
-parity and finite linear combinations of local Hecke modes.
-It uses smooth profiles on the real line that vanish on $[c,\infty)$
-for some $c<a$. This class suffices for the optimization in
-Theorem~\ref{thm:ranktails}. The extension to all smooth profiles on
-$[0,a]$ in the proposition uses the argument in
-Section~\ref{sec:ranktails}, also detailed in the accompanying
-analytic supplement. That extension is outside the formal proof.
+For Proposition~\ref{prop:rankmom}, Lean verifies both moment
+limits for arbitrary smooth profiles on $[0,a]$, fixed real
+polynomial pairs of the prescribed parity and finite linear
+combinations of local Hecke modes. Neither profile is required
+to vanish at $a$. The proof bounds the mass of a short interval
+uniformly under translation. It first takes the weight limit with
+the approximation fixed and then lets the width of the interval
+tend to zero. The details of this step are recorded in
+\texttt{docs/Status.md}.
 
 The file \texttt{docs/Claims.md} relates the numbered statements
 to the Lean declarations. The correspondence, including the
 normalizations and the scope of the hypotheses, requires mathematical
-judgment. The broader check of 656 declarations records 77 predicate
+judgment. The broader check of 658 declarations records 75 predicate
 names in \texttt{docs/Premises.tex}. These include 31 external inputs,
-six bundles, 32 conditions, seven intermediate proof obligations and
+six bundles, 30 conditions, seven intermediate proof obligations and
 one predicate for which a witness is proved. The seven intermediate
 obligations do not occur as direct hypotheses of the final declarations
 listed in \texttt{docs/Final.tsv}. The development contains no

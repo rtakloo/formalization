@@ -1,7 +1,7 @@
 # Premises for the classical results
 
-The broader regression suite checks **656 distinct declarations**. Its predicate list
-has **77 entries**. It contains 31 external inputs, six bundles, 32 conditions,
+The broader regression suite checks **658 distinct declarations**. Its predicate list
+has **75 entries**. It contains 31 external inputs, six bundles, 30 conditions,
 seven internal proof steps appearing as parameters and one witness. See
 [Final.tsv](Final.tsv) for the separate list of declarations used to compare the
 article with Lean. The list includes supporting results.
@@ -16,6 +16,16 @@ checked in the [elaborated types](../verification/statements.txt) and sources.
 The [final audit](../verification/final.tsv) also tests the direct hypotheses
 before this removal and records the internal names in each transitive proof.
 An internal lemma can take a hypothesis which the caller supplies.
+
+The previous 656 checks reported 77 names. Two configuration names
+now fall out of the syntactic list. The proof `tapered_test` constructs
+`Rank.Test` for the chosen smooth cutoffs. The lemma `jay_vanishPast`
+then accounts for `RankProfile.VanishPast`. These predicates still occur
+in earlier auxiliary statements. The former requires a smooth function
+on the line vanishing from some c < a onwards, the latter a function
+zero for every x ≥ a. This change in the count removes no external
+mathematical input. Both final closed interval statements are checked
+directly for absence of a cutoff hypothesis.
 
 The earlier 633 checks omitted seven direct endpoints for §§2, 6 and 20.3.
 The enlarged list also covers the specializations in §§20–21 and the polynomial
@@ -67,7 +77,7 @@ formula. The three newly reported heads are recorded below. The original
 | `Arithmetic.RankReduction.DiagonalBound` | obligation | The use in RankFree.lean, line 50, supplies diagonal_bound with the evenness of j+l. |
 | `Arithmetic.RankReduction.ExpansionAt` | obligation | RankFree.lean, line 76, supplies expansion_at from StationaryPhase.Rank.Inputs. |
 | `Arithmetic.RankReduction.RankConstruction` | obligation | §8 aggregate estimates for the differentiated error. Carried only by `rank_deduction`. |
-| `Residue.CoefficientLimits` | obligation | Residue.conditional_rank is applied under tilted laws in rank_count and RankTail.lower_one. The caller provides clipped_coefficients via clips_of_modes. No such predicate occurs in polynomial_moments. |
+| `Residue.CoefficientLimits` | obligation | Residue.conditional_rank is applied under tilted laws in rank_count and RankTail.lower_one. The caller provides clipped_coefficients via clips_of_modes. No such predicate occurs in the polynomial moment results, including polynomial_moments_smooth and polynomial_moments_continuous. |
 | `Arithmetic.RankReduction.Separated` | obligation | §§8 and 21.1 lattice counting for the packet route. Carried only by `equation_rank`, `equation_rank_of_inputs` and `construct_of_expansion`, which nothing reached from the register calls. |
 | `Arithmetic.CandidateTrace.Rank.Local` | configuration | The inactive alternative for one candidate box. |
 | `Arithmetic.DyadicTail.Discard` | configuration | The discard condition on one window. |
@@ -87,7 +97,6 @@ formula. The three newly reported heads are recorded below. The original
 | `Gaussian.Valid` | configuration | A rectangle whose sides clear the margin. |
 | `General.Estimates` | configuration | Size, mixed, residual and cubic conditions on one sequence of experiments. |
 | `Arithmetic.Joint.LogTilt.RankProfile.Atoms.Regular` | configuration | Regularity of one jet on the band. |
-| `Arithmetic.Joint.LogTilt.RankProfile.VanishPast` | configuration | A test vanishing from `a` on; `Rank.Test` gives it. |
 | `Arithmetic.Joint.ProjectedEstimates` | configuration | The limits assumed of one projected pair. |
 | `Arithmetic.RankDyadicTail.Data` | configuration | Size and range conditions on one discarded window, differentiated weights. |
 | `Arithmetic.RankFirst.Data` | configuration | Size and range conditions for one differentiated first trace. |
@@ -98,6 +107,5 @@ formula. The three newly reported heads are recorded below. The original
 | `DoublePoisson.Window.Data` | configuration | Size conditions on one finite window. |
 | `Exceptions.PairEuler.MovingPair.good` | configuration | The large coordinates of one moving pair. |
 | `Frequency.amplitude` | configuration | Support in the prescribed band and bounds on every iterated directional derivative of the oscillatory amplitude. |
-| `Rank.Test` | configuration | A smooth real function on the line identically zero from some c < a onwards. This restricts Proposition 21.2. |
 | `SaddleGeometry.Active` | configuration | The active range of one grid box. |
 | `SaddleSum.Candidate` | configuration | The candidate condition on one triple. |

@@ -2,21 +2,75 @@
 
 Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*.
 
-The source for this review is the December 22, 02:14:57 CST revision
-(SHA-256 `fa316e6148fe0c4b86975dadc2b7c10dd676298a1bf2debeef2b18e6017e6a6d`).
-The Lean parent is `39b17423aaca9bf3fc7146a3598a541395fffa5d`.
-All 679 original module sources are preserved. The three new modules
-add 17 public results, giving 682 modules and 5,426 indexed theorems.
+The input is the December 22, 08:33:31 CST submission source
+(SHA-256 `7394055dc4a0206de4eb24866110bef1be1cca97f572eac92801621c00804355`).
+The Lean parent is `ada147a29d0cbaba8a769eb0891bab76b1af3584`.
+All 682 module sources from that revision are preserved. Nine modules
+add 54 indexed theorems, giving 691 modules and 5,480 indexed theorems.
+The current submission has the same mathematical text and numbered
+statements as the input. The verification remark has been updated.
 Historical notes and logs elsewhere in this project apply to their own dates.
 
 ## Reading the results
 
 - [Claims](Claims.md) preserves all 38 statement blocks in the original register, including the ten outside the classical part. [Submission.tsv](Submission.tsv) gives current line ranges.
-- [Final.tsv](Final.tsv) is a list of 59 declarations associated with the 28 classical items. A single item can have several components or alternative formulations. The table includes supporting identities. The broader regression set includes 656 declarations.
+- [Final.tsv](Final.tsv) is a list of 61 declarations associated with the 28 classical items. A single item can have several components or alternative formulations. The table includes supporting identities. The broader regression set includes 658 declarations.
 - [The exact theorem types](../verification/statements.txt), [the hypotheses](Premises.tex) and [the application evidence](../verification/final.tsv) must be read together. The proof checker verifies deductions under the supplied hypotheses. A successful check does not establish a number theoretic interpretation.
 - A sequence in these results may vary arbitrarily with the admissible weight and twist. To read a uniform conclusion, fix the constants and tests first. Failure of uniformity at a fixed positive tolerance gives an increasing sequence of bad weights with an admissible choice at each weight, contradicting the sequential assertion. This argument requires all such sequences in the intended family to admit the stated data and external inputs. No construction of the Hecke basis, analytic continuation or Legendre family is claimed.
 
-## Main changes
+## Proposition 21.2 on the closed interval
+
+[ZZPolynomialProfiles](../QuadraticTwists/ZZPolynomialProfiles.lean)
+states the two conclusions together in `polynomial_moments_smooth`.
+The profiles g and f are independent real functions with
+`ContDiffOn ℝ ∞` on `Set.Icc 0 a`. No condition is imposed at either
+endpoint or on the values outside the interval. The proof applies
+`polynomial_moments_continuous`, which needs only continuity on that
+interval. In particular it includes g = 1. The printed assertion retains
+smoothness. The construction of local modes and the sequential meaning
+of uniformity are described above and below.
+
+1. [ZZBase](../QuadraticTwists/ZZBase.lean) and
+   [ZZStrip](../QuadraticTwists/ZZStrip.lean) keep the value at a.
+   The divisor cutoff includes equality. Replacing a profile by zero
+   strictly above a leaves each sampled coefficient unchanged.
+2. For any d > 0, the common measure eventually has mass at most a+1
+   and CDF F satisfying |F(t)−t| ≤ d on [0,a]. With F zero for t < 0,
+   the mass F(t)−F(t−d) is at most 3d for every t ≤ a. This includes
+   the case t−d < 0 ≤ t, where the upper bound F(t) ≤ t+d suffices.
+   At t = a−u this controls the strip after every shift u ≥ 0.
+   For profiles bounded by C and differing by at most d before the
+   strip, the common weighted absolute error is at most (a+1+6C)d.
+   The mixed bound applies the product difference identity separately
+   at the two shifts.
+3. [ZZSingle](../QuadraticTwists/ZZSingle.lean) and
+   [ZZMixed](../QuadraticTwists/ZZMixed.lean) use the exact arithmetic
+   expansions. Removing excluded indices in an absolute sum is legitimate
+   by positivity. At each fixed derivative order the total absolute tuple
+   weight stays bounded independently of profiles and shifts. This gives
+   the uniform bound required by [ZZTransfer](../QuadraticTwists/ZZTransfer.lean).
+4. [ZZApprox](../QuadraticTwists/ZZApprox.lean) controls the limiting
+   integrals by dominated convergence, including repeated primitives.
+   First taper a globally smooth profile near a. Take the arithmetic
+   limit for each fixed taper and then send its width to zero.
+   Next approximate any continuous profile on [0,a] uniformly by
+   polynomials using Mathlib's `exists_polynomial_near_of_continuousOn`.
+   The same comparison now has a small error everywhere. There is no
+   premise about the rate of convergence for a moving cutoff.
+5. [ZZModeLimits](../QuadraticTwists/ZZModeLimits.lean) passes through
+   the finite residue sums before identifying them.
+   [ZZIdentify](../QuadraticTwists/ZZIdentify.lean) transports the
+   identities for the mean and the mixed integral by uniform polynomial
+   approximation. The final declarations use the existing arithmetic
+   trace estimates. Neither takes `Rank.Test`, a coefficient limit,
+   or the supplementary mean-square estimate as a hypothesis.
+
+The separate [analytic supplement](AnalyticDetails.tex) retains the
+mean-square proof for comparison. The verification above concerns both
+limits themselves. It makes no claim about point sampling on equivalence
+classes in L².
+
+## Other classical results
 
 [ZWindowLaws](../QuadraticTwists/ZWindowLaws.lean) obtains the two
 laws for the joint windows from the source formulas. The harmonic
@@ -62,15 +116,8 @@ trace and coefficient estimates, with the same profile restriction as
 
 ## Limits of the correspondence
 
-`Rank.Test a g` requires smoothness on the line and a c < a with g = 0
-on [c,∞). The constant profile 1 on [0,a] has no such extension.
-The manuscript's monomial and polynomial statements both allow this
-example. For that wider class consult the analytic supplement. A formal
-extension would need, for example, a uniform bound for the translated
-squarefree measures against the zero extension, followed by the
-mean-square approximation argument. The limit for a fixed cutoff alone
-does not justify taking the cutoff to depend on the weight. The
-optimization for Theorem 21.1 only requires the existing cutoff family.
+The preceding cutoff result is retained as an intermediate theorem.
+The optimization in Theorem 21.1 continues to use that family.
 
 The seven internal names in the full regression suite are separately
 checked against direct binder types. A helper can occur inside a final

@@ -15,7 +15,7 @@ lake build
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env lean Dependencies.lean >"$tmp/environment.tsv"
-lake env lean Statements.lean >"$tmp/statements.txt"
+lake env lean -s65536 Statements.lean >"$tmp/statements.txt"
 lake env lean tools/Premises.lean >"$tmp/premises.tsv"
 python3 tools/report.py "$tmp/environment.tsv" "$tmp"
 for f in "$tmp"/{statements.txt,audit.txt,dependencies*.tsv,premises.tsv}; do
@@ -26,6 +26,6 @@ python3 tools/premises.py
 python3 tools/coverage.py
 if ((record)); then python3 tools/final.py --record; else python3 tools/final.py; fi
 if ((individual)); then
-    lake env lean Audit.lean >"$tmp/axioms.txt"
+    lake env lean -s65536 Audit.lean >"$tmp/axioms.txt"
     python3 verify.py "$tmp/axioms.txt"
 fi

@@ -1030,6 +1030,7 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber._proof
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber._proof_2	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_injective_fiber._proof_3	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.card_sdiff_univ	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cdf_strip	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clip	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clip._proof_1	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clip_bilinear	Classical.choice Quot.sound propext
@@ -1038,6 +1039,10 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clipped_coefficients	Classi
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clips_from_four	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clips_from_three	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.clips_of_modes	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.closedProfile.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.closedProfile_eq	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.closedProfile_past	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.closed_bound	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.commonAtoms.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.commonAtoms_eval	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.common_on	Classical.choice Quot.sound propext
@@ -1092,6 +1097,7 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_set_le	Classical.choic
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_set_le_half	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.corr_tendsto	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cross_of_not_disjoint	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_past	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flipSet_profile	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flip_le	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.cut_flip_profile	Classical.choice Quot.sound propext
@@ -1155,25 +1161,33 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_apply	Classical.choi
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_apply._proof_1	propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extend_zero	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension_continuousOn	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension_eq	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.extension_test	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.fiber_compl_ne	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstDiagonal._proof_1	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstDiagonal.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstPiece.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstValue_eq	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstValue_limit	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstValue_sum	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstValue_sum._proof_1	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.firstWeight.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_all	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_one	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficient_zero	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_hold	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_coefficients_limit	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_continuous	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_divided	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_from_coefficients	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_mode_continuous	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_modes	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_modes._proof_2	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_modes._proof_3	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_numerator	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_numerator._proof_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_smooth	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.first_split	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.fits	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.flat.eq_1	Classical.choice Quot.sound propext
@@ -1215,8 +1229,11 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_pair	Classical.ch
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_div_set	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_flip	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_global	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_pair_diff_le	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_pair_diff_le._proof_1	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shifted	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shiftedSet	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_shifted_past	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_uniform	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.insertionBound	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.insertionError.eq_1	Classical.choice Quot.sound propext
@@ -1259,30 +1276,42 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mem_support_self	Classical.
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedDiagonal._proof_4	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedDiagonal.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedGenerating.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedValue.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedValue_eq	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedValue_limit	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixedValue_sum	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all._proof_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_all_free._proof_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_closed	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coeff	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_hold	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_coefficients_limit	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_continuous	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_exact	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_exact_past	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_expansion	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_expansion._proof_2	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_from_coefficients	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_generating_blocks	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_jet	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_mode_continuous	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes._proof_1	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_modes._proof_2	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_regroup	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_right_jet	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_smooth	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_strip_bound	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mixed_strip_finite	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.modes_sum	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_exact	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_grouped	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_limit	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_separable	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_shifted_past	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moment_tuples	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.moments_free	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.mult.eq_1	Classical.choice Quot.sound propext
@@ -1304,6 +1333,15 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multi_support_sum._proof_1	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_factorial_sum	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_reindex	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.multinomial_restrict	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby._proof_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_close	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_coeff	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_error	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_inner	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_polyM	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_smooth	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nearby_source	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt.eq_2	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.nestedInt_factorial	Classical.choice Quot.sound propext
@@ -1360,11 +1398,14 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_eval	Classical.c
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_power_tuples	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_prod_bound	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_profiles	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_profiles_past	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_regroup	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_scale	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_split	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_tensor	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pair_tensor._proof_3	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pass_first	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pass_mixed	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_prod	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.pick_sum	Classical.choice Quot.sound propext
@@ -1395,8 +1436,12 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polyY.eq_1	Classical.choice
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polyY_formula	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.poly_first	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.poly_first._proof_1	Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.poly_first_continuous	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.poly_mixed	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.poly_mixed_continuous	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments_continuous	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_moments_smooth	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.powerSet._proof_2	
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.powerSet.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.power_count	Classical.choice Quot.sound propext
@@ -1537,6 +1582,7 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simple_from_formulas	Classi
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.simple_lower	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleGenerating.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.singleMoment.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_closed	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_coeff	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_expansion	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_first	Classical.choice Quot.sound propext
@@ -1546,6 +1592,11 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_jet	Classical.choice
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_mass	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_product	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_regroup	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_restrict_le	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_restrict_le._proof_1	Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_restrict_le._proof_2	
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_restrict_le._proof_3	propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_strip_bound	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_tensor	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_tensor._proof_1	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.single_translate	Classical.choice Quot.sound propext
@@ -1570,6 +1621,13 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_flip._proof_3	Quot.so
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_flip._proof_4	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_subsets_disjoint	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.split_tuple_subsets	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.strip_eval	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.strip_eval._proof_1	Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.strip_eval._proof_2	Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.strip_pair_eval	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.strip_pair_eval._proof_1	Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.strip_transfer	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pair_diff_le	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow._proof_1	Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.subset_pow._proof_2	Classical.choice Quot.sound propext
@@ -1605,6 +1663,15 @@ QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.support_union_split	Classic
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.supports_disjoint	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.surjSum_multinomial	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.taperWidth_pos	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.taperWidth_top	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.taper_close	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tapered.eq_1	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tapered_abs	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tapered_coeff	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tapered_eq	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tapered_source	Classical.choice Quot.sound propext
+QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tapered_test	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tensorG	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.test_bound	Classical.choice Quot.sound propext
 QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.tiltedProfile.eq_1	Classical.choice Quot.sound propext
@@ -7687,6 +7754,7 @@ QuadraticTwists.Rank.Legendre.K_norm	Classical.choice Quot.sound propext
 QuadraticTwists.Rank.Legendre.S.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Rank.Legendre.S_cont	Classical.choice Quot.sound propext
 QuadraticTwists.Rank.Legendre.S_nonneg	Classical.choice Quot.sound propext
+QuadraticTwists.Rank.Legendre.cut.eq_1	Classical.choice Quot.sound propext
 QuadraticTwists.Rank.Legendre.cut_left	Classical.choice Quot.sound propext
 QuadraticTwists.Rank.Legendre.cut_right	Classical.choice Quot.sound propext
 QuadraticTwists.Rank.Legendre.cut_smooth	Classical.choice Quot.sound propext
@@ -9259,3 +9327,22 @@ _private.QuadraticTwists.WickWalk.0.QuadraticTwists.Arithmetic.Joint.PrimeMoment
 _private.QuadraticTwists.WickWalk.0.QuadraticTwists.Arithmetic.Joint.PrimeMoment.mixed.match_1.eq_1	
 _private.QuadraticTwists.WickWalk.0.QuadraticTwists.Arithmetic.Joint.PrimeMoment.mixed.match_1.eq_2	
 _private.QuadraticTwists.WindowIntegral.0.QuadraticTwists.Arithmetic.Joint.window_product	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.add	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.bound	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.coeff	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.const	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.integral	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.limit	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.mul	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.of_nearby	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.of_taper	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.primitive	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.smooth	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.source	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.SmoothRows.sub	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.bracket.eq_1	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.inner_formula	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.integral_bilinear	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.polynomial_smooth	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.secondPoly_cont	Classical.choice Quot.sound propext
+_private.QuadraticTwists.ZZApprox.0.QuadraticTwists.Arithmetic.Joint.LogTilt.RankProfile.valuePoly_cont	Classical.choice Quot.sound propext

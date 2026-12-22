@@ -4,8 +4,10 @@ Relative Lean 4 verification for the classical part of Ramin Takloo-Bighash's
 article, reviewed on 22 December 2026. Read the [scope and limits](docs/Status.md),
 [claim register](docs/Claims.md) and [premise register](docs/Premises.pdf)
 together. In particular, the polynomial moment proof covers arbitrary
-fixed real coefficient pairs with a common parity for cutoff profiles.
-The ordinary argument for the larger profile class is separate.
+fixed real coefficient pairs with a common parity and arbitrary smooth
+profiles on the closed interval. The [two final theorems](QuadraticTwists/ZZPolynomialProfiles.lean)
+give the printed case and the same limits for continuous profiles. Neither
+requires a cutoff or a hypothesis about coefficient limits.
 The Hilbert part is outside this verification.
 
 ## Reproduce
@@ -17,6 +19,7 @@ Use the pinned Lean 4.19.0 toolchain and the checked-in manifest (Mathlib
 lake exe cache get
 bash check.sh
 bash tools/check-axioms.sh
+lake env lean tools/Edge.lean
 sha256sum -c SHA256SUMS
 ```
 
@@ -26,8 +29,9 @@ the dumps with the tracked files and runs the regression and
 [final declaration](docs/Final.tsv) checks. The second script records every dependency edge reached by Lean’s
 axiom collector and traverses the graph in reverse from the three axioms.
 It reproduces [each proof’s axiom set](verification/per-theorem.tsv) and
-compares the 59 selected sets with direct Lean `#print axioms` output.
-The longer command `bash check.sh --individual` uses separate Lean
+compares the 61 selected sets with direct Lean `#print axioms` output.
+The separate Edge.lean test checks eight applications, including a nonzero
+endpoint and an exact degree-zero calculation. The longer command `bash check.sh --individual` uses separate Lean
 reports for all indexed public theorems. To refresh evidence after a reviewed source
 change, run `python3 tools/index.py`, then `bash check.sh --record`.
 Review every changed type and the [final evidence](verification/final.tsv)

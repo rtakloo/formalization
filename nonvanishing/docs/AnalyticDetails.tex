@@ -164,13 +164,19 @@ give arbitrary real polynomial pairs of the specified parity. Products
 of local Hecke modes span the local polynomial tests by the monic
 Hecke recurrence.
 
-\paragraph{Scope.}
-This argument concerns the classical formulas. The repository's
-\texttt{Rank.Test} requires the cutoff, and \texttt{moments\_free}
-concludes \texttt{TestData} for those tests. The argument above does
-not change either declaration. Nor does it define the sampled
-mollifier on arbitrary $L^2$ equivalence classes. The union of the
-sampling grids over the integral parameters $K,q$ is countable.
-Its indicator and zero agree almost everywhere and can give different
-samples at every grid point.
+\paragraph{Relation to the formal proof.}
+The Lean proof of \texttt{polynomial\_moments\_smooth} uses a direct
+estimate on each coefficient. If a positive atomic measure on $[0,a]$
+has distribution function $F$ with $|F(t)-t|\le d$ there, then
+$F(t)-F(t-d)\le 3d$ for all $t\le a$, with $F=0$ on the negative
+half-line. This controls the error from a cutoff of width $d$ after
+every nonnegative shift, including a possible atom at the right
+endpoint. The proof passes to the weight limit at fixed cutoff
+and then removes the cutoff. Uniform polynomial approximation
+handles profiles given only on the closed interval.
+
+Neither argument defines point samples on arbitrary $L^2$ equivalence
+classes. The union of the sampling grids over the integral parameters
+$K,q$ is countable. Its indicator and zero agree almost everywhere
+and can give different samples at every grid point.
 \end{document}

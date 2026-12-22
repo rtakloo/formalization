@@ -47,7 +47,7 @@ This historical list includes intermediate stages. The current scopes and source
 * GrowingTheorem uses the original trace, prime, ordered Euler product, Hadamard, transfer and positivity inputs plus the zero-density bound on primitive characters and central-value nonnegativity. ListCharacters constructs the primitive indices.
 * SmallProduct.Siegel gives an ineffective zero-free disk for all primitive nonprincipal characters. Only a quadratic character may have an exceptional real zero. SmallProduct.SW is reciprocal-weighted Siegel–Walfisz. VariableListResult uses the former and has no Gaussian hypothesis.
 * Arithmetic.Large uses Cubic (Petrow–Young short interval estimate with general-modulus extension and nonnegativity), Weight (Lau–Tsang), and Siegel (ineffective lower bound). The lower bound replaces the Davenport route in 20.4.
-* The gamma jet uses a compact-shift Stirling ratio. The differentiated traces and arithmetic harmonic limits are proved for Rank.Test profiles. The general profile boundary is described in [Status.md](Status.md).
+* The gamma jet uses a compact-shift Stirling ratio. The arithmetic harmonic limits for Rank.Test profiles are extended to continuous profiles on the closed interval by translated strip estimates and polynomial approximation. See [Status.md](Status.md).
 
 * Large.MertensAP, used in ResonatorMertens, is the first Mertens theorem in fixed progressions in character form. ResonatorWindow, Table, Tune and Rows construct the finite rows of 20.5 internally.
 * SmallProduct.EulerAtOne in VaryEuler is convergence of the ordered Euler product for each real nonprincipal Dirichlet character. The uniform estimate truncated_uniform follows by applying SW beyond the cutoff. No uniform convergence is assumed.
