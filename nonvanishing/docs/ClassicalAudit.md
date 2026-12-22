@@ -1,5 +1,7 @@
 # Statement audit, Sections 1–19
 
+> **Historical note.** This audit uses December 13 numbering. The [current register](Claims.md) links each classical item to the verified declarations for December 22.
+
 Source `Quadratic_Twists_2026-12-13_18-02-00_CST.tex`, SHA-256 `0df8d62c4ac05a088b90b023aab2f1190eb265af470ef0161aa775663ab456d9`. The 21 numbered statement blocks each matched the TeX lines indicated by Claims.md exactly, comparing lines joined by newline characters against the corresponding fenced TeX block. All conclusions retain the explicit inputs of the indicated Lean declaration.
 
 | Claim | Endpoint | Checks and qualifications |

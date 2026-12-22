@@ -1,5 +1,7 @@
 ## Derivatives and rank bounds, §§21.1–21.2
 
+> **Historical note.** The conditional lemma described below is an intermediate result. See the [rank applications](../Claims.md#item-21-1) and the [closed interval moments](../Claims.md#item-21-2) for the completed arguments.
+
 The endpoint is `QuadraticTwists.Residue.conditional_rank` in `DerivativeResidue.lean`. For any integer n ≥ 0 and 0 ≤ δ < 1/2 it proves (21.1) and the first upper bound in (21.3) for actual iterated complex derivatives of the completed twists, conditional on the arithmetic estimates described below. The rank event means that all derivatives through order n+1 vanish. The implementation uses any specified sequence of normalized finite laws. It does not construct these laws from the arithmetic family.
 
 **Standard inputs.** `Rank.Legendre` requires the usual smoothness, parity-compatible monomial expansion and pairwise orthogonality on [0,1] of the classical Legendre polynomials of the same parity, with squared norms 1/(2j+1). Their expansion and orthogonality are parameters. No particular Mathlib realization of the Legendre sequence is assumed. `Residue.Leibniz` is the general rule for differentiating an integral of a jointly continuous integrand with jointly continuous parameter derivative and variable differentiable lower limit. It is stated for arbitrary functions on the real plane. These classical facts enter at the same steps as in §21 of the supplied paper.

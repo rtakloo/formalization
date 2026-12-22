@@ -1,5 +1,7 @@
 # The differentiated mixed trace of §21.1
 
+> **Historical note.** The December 22 manuscript numbers the moment statement [Proposition 21.2](../Claims.md#item-21-2). The [final proof](../../QuadraticTwists/ZZPolynomialProfiles.lean#L68) supplies the mixed trace via `mixed_all_free`.
+
 R. Takloo-Bighash, *Quadratic twists of modular and Hilbert modular
 forms in a single weight*, §21.1, the second display in the proof of
 Proposition 21.3: for the two differentiated statistics `A_R`, `A_S`,
@@ -333,7 +335,7 @@ term being the residue at the origin.  That move is now in place.
 
 
 * [RankTraceDivisors](../../QuadraticTwists/RankTraceDivisors.lean)
-  repeats the §5 passage of [Transform](Transform.md) for the two
+  repeats the §5 passage of [Transform](../../QuadraticTwists/Transform.lean) for the two
   differentiated weights.  `zero_term` writes the zero frequency of one
   divisor pair in the trace's own normalization, `one_divisor` is
 
@@ -348,7 +350,7 @@ term being the residue at the origin.  That move is now in place.
 
 * [RankSecondStart](../../QuadraticTwists/RankSecondStart.lean) and
   [RankOffLimit](../../QuadraticTwists/RankOffLimit.lean) repeat the §5
-  window of [SecondStart](SecondStart.md) and
+  window of [SecondStart](../../QuadraticTwists/SecondStart.lean) and
   [OffSeries](OffSeries.md) for the two differentiated weights.
   `insert` is Hecke multiplication of the eigenvalue at the trace index
   against the partial sums of the first weight, `finite` is the window

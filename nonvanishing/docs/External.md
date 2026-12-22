@@ -2,6 +2,35 @@
 
 See [Citations.tsv](Citations.tsv) for the December 13 source’s 109 citation records and [Bibliography.tex](Bibliography.tex) for its original 53 entries. These are taken from the final December 13 text. The locators belong to that article. A blank locator means the particular citation supplied none. This inventory includes historical comparisons. It is neither a list of axioms nor a fresh source audit of the entire bibliography. The proof notes identify uses and changes in proof. See the [full statement index](../verification/statements.txt) for current assumptions. The [new citation table](SubmissionCitations.tsv) and [BibTeX database](Submission.bib) refer to the December 22 submission text. The earlier tables are retained for comparison.
 
+## Iwaniec and Sarnak
+
+The two citations to [Iwaniec and Sarnak, *Israel J. Math.* **120** (2000), 155–177](https://doi.org/10.1007/s11856-000-1275-9)
+give historical comparisons. Neither supplies a hypothesis in the Lean proof.
+The article announces the results and describes the method. Its abstract
+explains that the full proofs were to appear separately.
+
+* **Section 1, line 358.** Theorem 10, pp. 166–167, (2.35), gives a positive
+  proportion of newforms with both central values nonzero for fixed even weight
+  and two distinct fixed real primitive characters. The level is sufficiently
+  large and squarefree, coprime to both conductors, with matching character
+  values at $-N$ and $\varphi(N)\ge (1-\delta)N$. Page 160, (2.6)–(2.7),
+  allows the trivial character and gives the sign rule. Taking $k=2$, the
+  trivial character and a nontrivial $\chi$ gives $\chi(-N)=1$. For primes
+  $N$, the totient condition follows from $\varphi(N)/N=1-1/N$.
+  The paragraph before Theorem 9 describes the mixed mollified moment.
+* **Comparison with Theorem 1.1.** At level one, Theorem 9, p. 166, (2.34),
+  averages the proportions for two distinct fixed real primitive characters of
+  equal parity over compatible weights up to a bound. A positive average allows
+  individual weights to have small proportions. Theorem 1.1 of the manuscript
+  bounds the liminf along all compatible weights, in both measures, even
+  with the stated lower bounds on the sizes of the two values.
+* **Section 10, line 1765.** Equations (2.22)–(2.25), pp. 162–163,
+  describe a mollifier with coefficients multiplying
+  $\lambda_f(m)\chi_D(m)/\sqrt m$ and discuss its optimization. The
+  manuscript makes its own squarefree coefficient choice, excludes conductor
+  and test primes, and introduces the local factor $T_P$. The comparison
+  concerns the shape of the sum. It requires no identity of coefficients.
+
 ## General results supplied explicitly
 
 No custom axiom declarations are used. These are input propositions, data or known specializations. A Lean application checks their formal hypotheses. Identifying an external theorem with the mathematical object and normalization of its Lean statement requires a separate argument.
@@ -39,15 +68,15 @@ The [single-twist size proof](proofs/SingleDensity.md) derives `Sieve.Smoothing`
 
 The grouped audit follows Lean definitions and proofs through dependencies, including private helpers. It rules out unexpected axioms in the proof terms. It does not check consistency of every possible input bundle or certify completeness of the translation. The original distribution is retained as a historical artifact and is outside the current build.
 
-## Classical additions on 2026-12-15
+## Classical inputs and updates
 
-This historical list includes intermediate stages. The current scopes and source checks are in [Premises.tex](Premises.tex) and the submission supplements.
+The December 15 list below includes subsequent changes through December 22. The current scopes and source checks are in [Premises.tex](Premises.tex) and the submission supplements.
 
 * ClassicalFour.BalkanovaFrolenkov uses BF (6.1), (6.2) at exponent 1/4, the Legendre equation and midpoint data. Full weight K, kernel index K/2.
 * GrowingTheorem uses the original trace, prime, ordered Euler product, Hadamard, transfer and positivity inputs plus the zero-density bound on primitive characters and central-value nonnegativity. ListCharacters constructs the primitive indices.
 * SmallProduct.Siegel gives an ineffective zero-free disk for all primitive nonprincipal characters. Only a quadratic character may have an exceptional real zero. SmallProduct.SW is reciprocal-weighted Siegel–Walfisz. VariableListResult uses the former and has no Gaussian hypothesis.
 * Arithmetic.Large uses Cubic (Petrow–Young short interval estimate with general-modulus extension and nonnegativity), Weight (Lau–Tsang), and Siegel (ineffective lower bound). The lower bound replaces the Davenport route in 20.4.
-* The gamma jet uses a compact-shift Stirling ratio. The arithmetic harmonic limits for Rank.Test profiles are extended to continuous profiles on the closed interval by translated strip estimates and polynomial approximation. See [Status.md](Status.md).
+* The gamma jet uses a compact-shift Stirling ratio. The December 22 proof extends the arithmetic harmonic limits for `Rank.Test` profiles to continuous profiles on the closed interval by translated strip estimates and polynomial approximation. See [Status.md](Status.md).
 
 * Large.MertensAP, used in ResonatorMertens, is the first Mertens theorem in fixed progressions in character form. ResonatorWindow, Table, Tune and Rows construct the finite rows of 20.5 internally.
 * SmallProduct.EulerAtOne in VaryEuler is convergence of the ordered Euler product for each real nonprincipal Dirichlet character. The uniform estimate truncated_uniform follows by applying SW beyond the cutoff. No uniform convergence is assumed.

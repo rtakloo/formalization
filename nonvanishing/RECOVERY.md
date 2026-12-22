@@ -1,5 +1,7 @@
 # Classical Lean recovery • 2026-12-15 12:25 CST
 
+> **Historical note.** The active build and coverage information are in the [project guide](README.md) and [current status](docs/Status.md). The recovery instructions below describe December 15.
+
 Baseline faf2a24352ffdaa2a009658eee02ec62e1a06ba5 was rebuilt with byte-identical inventories. See docs/Claims.md for the source fingerprint and TeX claims. Sections 1–21 only. Incomplete. This file supersedes older progress notes.
 
 Restore nonvanishing from verified main. Use Lean 4.19 and pinned lake-manifest.json. Run lake exe cache get followed by bash check.sh and python3 tools/coverage.py. After editing run python3 tools/index.py, bash check.sh --record, python3 tools/coverage.py and refresh SHA256SUMS. The expanded dependency inventory now has four contiguous parts, dependencies.tsv then dependencies-2.tsv through dependencies-4.tsv, each with the same header. Reading all four reproduces the original coverage checks.

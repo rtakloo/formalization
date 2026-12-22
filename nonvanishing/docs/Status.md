@@ -2,18 +2,32 @@
 
 Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*.
 
-The input is the December 22, 08:33:31 CST submission source
-(SHA-256 `7394055dc4a0206de4eb24866110bef1be1cca97f572eac92801621c00804355`).
-The Lean parent is `ada147a29d0cbaba8a769eb0891bab76b1af3584`.
-All 682 module sources from that revision are preserved. Nine modules
-add 54 indexed theorems, giving 691 modules and 5,480 indexed theorems.
-The current submission has the same mathematical text and numbered
-statements as the input. The verification remark has been updated.
-Historical notes and logs elsewhere in this project apply to their own dates.
+## Manuscript revision
+
+The current manuscript is `Quadratic_Twists_Submission_2026-12-22_09-35-46_CST.tex` (96 pages).
+Its source SHA-256 is `fbb29864f77bfe0c5057c756126e45c04cfd07e0afab2633083897f410131417`.
+Remark 1.6 on page 6 cites proof revision [`64f7b49167`](https://github.com/rtakloo/formalization/tree/64f7b49167c2e230a89b7a0c44d179080fa2a5ca/nonvanishing).
+The full commit is `64f7b49167c2e230a89b7a0c44d179080fa2a5ca`.
+The current documentation uses the page numbers and line ranges of that manuscript.
+
+| Manuscript location | Corresponding record |
+| --- | --- |
+| Remark 1.6, p. 6, lines 424–456 | [Verification notice](PaperStatement.tex) and [premise register](Premises.pdf) |
+| Theorem 21.1, p. 61, lines 4477–4496 | [Rank bounds](Claims.md#item-21-1) |
+| Proposition 21.2, p. 62, lines 4550–4561 | [Smooth profiles](../QuadraticTwists/ZZPolynomialProfiles.lean#L95) and [continuous profiles](../QuadraticTwists/ZZPolynomialProfiles.lean#L68) |
+
+The earlier 08:33:31 CST source has SHA-256
+`7394055dc4a0206de4eb24866110bef1be1cca97f572eac92801621c00804355`.
+The December 22 revision changed the verification notice and the bibliography
+filename. All 38 mathematical statements and the proof text are unchanged.
+The proof commit extends `ada147a29d0cbaba8a769eb0891bab76b1af3584`
+by nine modules and 54 indexed theorems. The 682 earlier module sources are
+unchanged. The project now has 691 modules and 5,480 indexed theorems.
+Older notes and logs refer to their own revisions.
 
 ## Reading the results
 
-- [Claims](Claims.md) preserves all 38 statement blocks in the original register, including the ten outside the classical part. [Submission.tsv](Submission.tsv) gives current line ranges.
+- [Claims](Claims.md) reproduces all 38 statement blocks with the current page numbers, including the ten outside the classical part. [Submission.tsv](Submission.tsv) gives current line ranges.
 - [Final.tsv](Final.tsv) is a list of 61 declarations associated with the 28 classical items. A single item can have several components or alternative formulations. The table includes supporting identities. The broader regression set includes 658 declarations.
 - [The exact theorem types](../verification/statements.txt), [the hypotheses](Premises.tex) and [the application evidence](../verification/final.tsv) must be read together. The proof checker verifies deductions under the supplied hypotheses. A successful check does not establish a number theoretic interpretation.
 - A sequence in these results may vary arbitrarily with the admissible weight and twist. To read a uniform conclusion, fix the constants and tests first. Failure of uniformity at a fixed positive tolerance gives an increasing sequence of bad weights with an admissible choice at each weight, contradicting the sequential assertion. This argument requires all such sequences in the intended family to admit the stated data and external inputs. No construction of the Hecke basis, analytic continuation or Legendre family is claimed.
@@ -27,8 +41,7 @@ The profiles g and f are independent real functions with
 endpoint or on the values outside the interval. The proof applies
 `polynomial_moments_continuous`, which needs only continuity on that
 interval. In particular it includes g = 1. The printed assertion retains
-smoothness. The construction of local modes and the sequential meaning
-of uniformity are described above and below.
+smoothness. See the discussion of uniformity above and the description of local modes below.
 
 1. [ZZBase](../QuadraticTwists/ZZBase.lean) and
    [ZZStrip](../QuadraticTwists/ZZStrip.lean) keep the value at a.
@@ -116,7 +129,8 @@ trace and coefficient estimates, with the same profile restriction as
 
 ## Limits of the correspondence
 
-The preceding cutoff result is retained as an intermediate theorem.
+The earlier theorem `polynomial_moments` retains its cutoff hypothesis.
+The two results in `ZZPolynomialProfiles.lean` remove this restriction.
 The optimization in Theorem 21.1 continues to use that family.
 
 The seven internal names in the full regression suite are separately
@@ -138,6 +152,7 @@ syntactic head matching.
 Use the commands in the [README](../README.md) with the pinned
 manifest. The final table is a change detector. Reasons for each
 assertion must still be checked against the definitions, hypotheses and
-article. The axiom test takes the union over project theorems including
-private and generated proofs. It is compatible with arbitrary explicit
-parameters. Sections 22–30 have no coverage claim in this review.
+article. The audit computes an axiom set for each of the 9,347 project proofs,
+including private and generated declarations. Their union consists of
+`propext`, `Classical.choice` and `Quot.sound`. Explicit theorem parameters
+remain hypotheses. Sections 22–30 have no coverage claim in this review.

@@ -68,7 +68,7 @@ formula. The three newly reported heads are recorded below. The original
 | `RankTail.Bonnet` | external | Recorded in [External.md](External.md). |
 | `Residue.Leibniz` | external | Recorded in [External.md](External.md). |
 | `Arithmetic.MixedReduction.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `DoublePoisson.Formula`. |
-| `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `Petersson.Inputs`, `Functional.RealCoefficients`, and the inputs of §§5 and 20.  Its `DiffTrace.GaussianShift` and `DiffTrace.PolyShift` fields were removed: both are theorems. |
+| `Arithmetic.RankReduction.SplitInputs` | bundle | `RankFirst.Lau`, `Petersson.Inputs`, `Functional.RealCoefficients`, `SecondStart.Hecke`, `DoublePoisson.Formula`, `Complement.DLMF`, `RankZetaGrowth.ZetaGrowth`, `EulerZero.EulerMaclaurin` and `DiffTrace.StirlingRatio`. See [RankConstruction](../QuadraticTwists/RankConstruction.lean#L27). |
 | `Arithmetic.SquareTrace.External` | bundle | `FirstMoment.External`, `SecondStart.Hecke`, `Complement.DLMF`, `DoublePoisson.Formula`, `EulerZero.EulerMaclaurin`, `DiagonalMellin.Inputs`. |
 | `Arithmetic.StationaryPhase.Rank.Inputs` | bundle | `DoublePoisson.Formula`, `Active.Fourier`, `DiffTrace.StirlingRatio`; its `Frequency.RadialIBP`, `Frequency.Nonstationary` and `DiffTrace.GaussianShift` fields are theorems. |
 | `Arithmetic.Transfer.Inputs` | bundle | Supplied by `Transfer.from_formulas` from Petersson, weight growth, positivity, Eichler–Selberg and the symmetric-square moment. |
@@ -79,33 +79,33 @@ formula. The three newly reported heads are recorded below. The original
 | `Arithmetic.RankReduction.RankConstruction` | obligation | §8 aggregate estimates for the differentiated error. Carried only by `rank_deduction`. |
 | `Residue.CoefficientLimits` | obligation | Residue.conditional_rank is applied under tilted laws in rank_count and RankTail.lower_one. The caller provides clipped_coefficients via clips_of_modes. No such predicate occurs in the polynomial moment results, including polynomial_moments_smooth and polynomial_moments_continuous. |
 | `Arithmetic.RankReduction.Separated` | obligation | §§8 and 21.1 lattice counting for the packet route. Carried only by `equation_rank`, `equation_rank_of_inputs` and `construct_of_expansion`, which nothing reached from the register calls. |
-| `Arithmetic.CandidateTrace.Rank.Local` | configuration | The inactive alternative for one candidate box. |
+| `Arithmetic.CandidateTrace.Rank.Local` | configuration | For each retained active box at the prescribed scales, differentiated local data exist. See [RankCandidateExpansion](../QuadraticTwists/RankCandidateExpansion.lean#L74). |
 | `Arithmetic.DyadicTail.Discard` | configuration | The discard condition on one window. |
 | `Arithmetic.DyadicTail.Guard` | configuration | Modulus at most one, and discard where the weight is nonzero. |
 | `Arithmetic.Functional.RealCoefficients` | configuration | The normalization of the instance: real coefficients at every index. |
-| `Arithmetic.Joint.Cov` | configuration | A named limit of one covariance. |
+| `Arithmetic.Joint.Cov` | configuration | Convergence of the weighted mean of the product to the specified value. See [Projected](../QuadraticTwists/Projected.lean#L88). |
 | `Arithmetic.Joint.DetectorCorrelations` | configuration | The tested correlations of the detector pass. |
 | `Arithmetic.Joint.DetectorPowers` | configuration | The high moments of the detector pass. |
-| `Arithmetic.Joint.FiniteProfile` | configuration | The unit local coefficient of one instance. |
-| `Arithmetic.Joint.Intervals.ComponentRows` | configuration | The tested Wick rows of one window, components only. |
+| `Arithmetic.Joint.FiniteProfile` | configuration | For every ε > 0, the error at local index 1 is eventually at most ε/√idx uniformly over active indices. See [MovingCorrelations](../QuadraticTwists/MovingCorrelations.lean#L162). |
+| `Arithmetic.Joint.Intervals.ComponentRows` | configuration | Upper bounds for prime fourth powers and semiprime third powers for both twists. See [CorrelationWindow](../QuadraticTwists/CorrelationWindow.lean#L20). |
 | `Arithmetic.Joint.Intervals.DetectorRows` | configuration | The tested Wick rows of one window with the detector pair. |
-| `Arithmetic.Joint.Intervals.RemainingRows` | configuration | The tested Wick rows left after the detector pass. |
+| `Arithmetic.Joint.Intervals.RemainingRows` | configuration | The four mixed Wick rows and the bounds on the prime and semiprime components. See [PureWindow](../QuadraticTwists/PureWindow.lean#L15). |
 | `Arithmetic.Joint.LinearGaussian.SquareTests` | configuration | The tested limits of one squared box. |
 | `Arithmetic.Joint.PrimeMoment.Diffuse` | configuration | A square-summable envelope with infinitesimal entries on one prime set. |
 | `Arithmetic.Joint.WalkTrace.Comparisons` | configuration | The three finite main-term comparisons of one quadratic product. |
 | `Arithmetic.Joint.WalkTrace.Stable` | configuration | One such comparison, for a given pair of instances. |
 | `Gaussian.Valid` | configuration | A rectangle whose sides clear the margin. |
 | `General.Estimates` | configuration | Size, mixed, residual and cubic conditions on one sequence of experiments. |
-| `Arithmetic.Joint.LogTilt.RankProfile.Atoms.Regular` | configuration | Regularity of one jet on the band. |
+| `Arithmetic.Joint.LogTilt.RankProfile.Atoms.Regular` | configuration | Nonnegative atomic weights supported on [0,a] with distribution functions converging uniformly to the identity there. See [RankQuadratureMeasures](../QuadraticTwists/RankQuadratureMeasures.lean#L8). |
 | `Arithmetic.Joint.ProjectedEstimates` | configuration | The limits assumed of one projected pair. |
 | `Arithmetic.RankDyadicTail.Data` | configuration | Size and range conditions on one discarded window, differentiated weights. |
 | `Arithmetic.RankFirst.Data` | configuration | Size and range conditions for one differentiated first trace. |
 | `Arithmetic.RankLiftBound.boundOn` | configuration | A polynomial bound on one strip. |
 | `Arithmetic.RankUniform.Decay` | configuration | The envelope of one differentiated weight. |
-| `Arithmetic.Sieve.Smoothing` | configuration | The mollifier estimates of §10 for one exceptional set. |
-| `CandidateBoxes.Local` | configuration | The inactive alternative for one candidate box. |
+| `Arithmetic.Sieve.Smoothing` | configuration | Vanishing mean-square approximation cost and exceptional-set control for the prescribed mollifier thresholds. See [Threshold](../QuadraticTwists/Threshold.lean#L98). |
+| `CandidateBoxes.Local` | configuration | A piece realizes the integral and weight, or the weight is zero and the integral satisfies the allocated error bound. See [CandidateBoxes](../QuadraticTwists/CandidateBoxes.lean#L36). |
 | `DoublePoisson.Window.Data` | configuration | Size conditions on one finite window. |
-| `Exceptions.PairEuler.MovingPair.good` | configuration | The large coordinates of one moving pair. |
+| `Exceptions.PairEuler.MovingPair.good` | configuration | The character is nonprincipal, ij ≤ K and the associated primitive L-function has no zeros in the specified closed disk about 1. See [CrossLimit](../QuadraticTwists/CrossLimit.lean#L34). |
 | `Frequency.amplitude` | configuration | Support in the prescribed band and bounds on every iterated directional derivative of the oscillatory amplitude. |
 | `SaddleGeometry.Active` | configuration | The active range of one grid box. |
 | `SaddleSum.Candidate` | configuration | The candidate condition on one triple. |

@@ -565,12 +565,13 @@ instance or family. They must hold wherever the statement is applied.
 
 \begin{itemize}[nosep]
 \item \emph{The instance or family:} \lean{Functional.RealCoefficients}
-(real coefficients at every index), \lean{Joint.FiniteProfile} (the unit
-local coefficient), \lean{RankFirst.Data} and \lean{RankDyadicTail.Data}
+(real coefficients at every index), \lean{Joint.FiniteProfile} (for every $\varepsilon>0$, the error
+at local index one is eventually at most $\varepsilon/\sqrt{\mathrm{idx}(a)}$
+uniformly over active $a$), \lean{RankFirst.Data} and \lean{RankDyadicTail.Data}
 (size and range conditions for one differentiated trace or discarded
 window), \lean{RankUniform.Decay} (the envelope of one weight),
-\lean{Sieve.Smoothing} (the \S10 mollifier estimates for one exceptional
-set).
+\lean{Sieve.Smoothing} (vanishing mean-square approximation cost
+and control of the exceptional set in \S10).
 \item \emph{Test functions and boxes:} \lean{Gaussian.Valid} (a rectangle whose sides
 clear the margin), \lean{RankLiftBound.boundOn} (a polynomial bound on
 one strip), \lean{Frequency.amplitude} (the band and derivative bounds of
@@ -578,20 +579,28 @@ one amplitude), \lean{DoublePoisson.Window.Data} (size conditions on one
 finite window), \lean{DyadicTail.Discard} and \lean{DyadicTail.Guard}
 (the discard condition on one window).
 \item \emph{Grids, boxes and candidates:} \lean{SaddleGeometry.Active},
-\lean{SaddleSum.Candidate}, \lean{CandidateBoxes.Local},
-\lean{CandidateTrace.Rank.Local} (the active range, the candidate
-condition, and the inactive alternative for one box).
+\lean{SaddleSum.Candidate} (the active range and the candidate
+condition), \lean{CandidateBoxes.Local} (a piece realizing the integral
+and the weight, or zero weight with the allocated bound for the integral),
+\lean{CandidateTrace.Rank.Local} (existence of differentiated local data
+on every retained active box with $K/32\le\Delta\le32K$).
 \item \emph{Tested limits of the joint distribution} (\S\S13--19):
-\lean{Joint.Cov}, \lean{Joint.ProjectedEstimates},
+\lean{Joint.Cov} (convergence of the weighted mean of a product),
+\lean{Joint.ProjectedEstimates},
 \lean{Joint.DetectorCorrelations}, \lean{Joint.DetectorPowers},
-\lean{Intervals.ComponentRows}, \lean{Intervals.DetectorRows},
-\lean{Intervals.RemainingRows}, \lean{LinearGaussian.SquareTests},
+\lean{Intervals.ComponentRows} (bounds on fourth powers for primes
+and third powers for semiprimes), \lean{Intervals.DetectorRows},
+\lean{Intervals.RemainingRows} (the component bounds and four mixed Wick rows), \lean{LinearGaussian.SquareTests},
 \lean{WalkTrace.Comparisons}, \lean{WalkTrace.Stable},
-\lean{PrimeMoment.Diffuse}, \lean{RankProfile.Atoms.Regular},
+\lean{PrimeMoment.Diffuse},
 \lean{General.Estimates} (bounded size, the mixed and residual limits and
 a cubic envelope for one sequence of experiments).
-\item \emph{One moving pair:} \lean{Exceptions.PairEuler.MovingPair.good}
-(nonprincipal, bounded index product, and no zero in a disc).
+\item For one moving pair, \lean{Exceptions.PairEuler.MovingPair.good}
+requires $\psi\ne1$, $ij\le K$ and no zero of the associated primitive
+$L$-function in the specified closed disk about $1$.
+\item In \S21, \lean{RankProfile.Atoms.Regular} requires nonnegative
+atomic weights supported on $[0,a]$ with distribution functions converging
+uniformly to $t\mapsto t$ there.
 \end{itemize}
 
 \section{An artifact of the audit}

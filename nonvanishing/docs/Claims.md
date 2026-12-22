@@ -1,27 +1,26 @@
-# Claim register
+# Claim register for 22 December 2026
 
-Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*, Quadratic_Twists_2026-12-13_18-02-00_CST.tex. Source SHA-256 0df8d62c4ac05a088b90b023aab2f1190eb265af470ef0161aa775663ab456d9.
+Ramin Takloo-Bighash, *Quadratic twists of modular and Hilbert modular forms in a single weight*.
 
-This register reproduces the 38 numbered statement environments. Read each excerpt with the surrounding definitions, macros and standing assumptions in the article. The numbers and first pages come from its LaTeX labels. The entries below it give the original TeX. For the exact propositions checked by Lean use [statements.txt](../verification/statements.txt).
+The page numbers and inclusive TeX line ranges below refer to the 96-page
+December 22 submission identified in [Status.md](Status.md). Each of the 38
+statements is reproduced verbatim. Read it with the definitions and standing
+assumptions in the article. The [source table](Submission.tsv) gives the label
+and SHA-256 of each block. The [verification table](../verification/final.tsv)
+records source locations, statement hashes and dependencies for 61 Lean
+declarations corresponding to the 28 numbered results through Section 21.
 
-**Relative** means the indicated argument was checked with its stated hypotheses and general external inputs. **Conditional** means that a deduction is proved with one or more manuscript-specific premises, sometimes for a subcase. **Partial** indicates supporting proofs or only part of the statement. **Open** means the manuscript claim still needs a proof in Lean. This classification assesses formal coverage only.
+**Relative** means that Lean checks the deduction under the stated hypotheses
+and external inputs. The ten entries for Sections 22–30 describe earlier work
+outside the classical verification. **Partial** indicates a subresult,
+**Conditional** an argument with a remaining manuscript-specific premise,
+and **Open** an assertion for which this project supplies no Lean proof.
+These labels concern formal coverage.
 
-The 38 blocks below are the historical register. They are identical to the
-numbered statements in the December 22 revision. The pages and lines quoted
-under each item refer to the source identified above. See [Submission.tsv](Submission.tsv)
-for December 22 locations and statement hashes. [Final.tsv](Final.tsv)
-associates the 28 classical items with the explicit checks. The
-[verification table](../verification/final.tsv) links each of these to the
-source line, full type hash, graph hash and predicate names. The complete
-types in [statements.txt](../verification/statements.txt) determine the exact
-quantifiers. See [Status.md](Status.md) for limitations.
-
-The wider set of 658 checks includes internal results. The 75 names
-in [Premises.md](Premises.md) refer to that set. Data and general
-mathematical assumptions remain to be supplied. The classification
-concerns a relative proof, including the closed interval in 21.2.
-The Hilbert rows describe older experiments, outside this project's
-classical verification claim.
+The [full types](../verification/statements.txt) determine the quantifiers.
+See the [premise register](Premises.md) for the 75 predicate names in the
+broader set of 658 checks. The [earlier register](https://github.com/rtakloo/formalization/blob/64f7b49167c2e230a89b7a0c44d179080fa2a5ca/nonvanishing/docs/Claims.md)
+preserves the December 13 pagination of the same mathematical statements.
 
 | Claim | Page | Status | Evidence and limitations |
 |---|---|---|---|
@@ -30,43 +29,49 @@ classical verification claim.
 | [Corollary 1.3](#item-1-3) | 3 | Relative | [PlusSpace](proofs/PlusSpace.md) proves the two eigenline bounds from Theorem 1.1, Kohnen–Zagier and Su. |
 | [Theorem 1.4](#item-1-4) | 3 | Relative | [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved. |
 | [Corollary 1.5](#item-1-5) | 3 | Relative | [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved. |
-| [Theorem 2.1](#item-2-1) | 7 | Relative | [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed. |
-| [Lemma 2.2](#item-2-2) | 8 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
-| [Lemma 3.1](#item-3-1) | 8 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
-| [Lemma 4.1](#item-4-1) | 10 | Relative | ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. The separate amplitude_bound supplies the amplitude estimate for positive even half-weight. |
-| [Lemma 6.1](#item-6-1) | 16 | Relative | The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis. |
-| [Lemma 7.1](#item-7-1) | 19 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
-| [Lemma 10.1](#item-10-1) | 28 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
-| [Lemma 11.1](#item-11-1) | 30 | Relative | The finite-prime identity is Transfer.lemma_11_1. See [Premises.tex](Premises.tex) for the conversion of the Popa–Zagier formula at index (m+1)², the Lau–Wu moment at m = z = 2 and the evaluation ζ(2)³. The Lean trace and norm statements are supplied as parameters. |
-| [Proposition 12.1](#item-12-1) | 33 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
-| [Lemma 13.1](#item-13-1) | 35 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
-| [Lemma 14.1](#item-14-1) | 35 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
-| [Lemma 16.1](#item-16-1) | 40 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
-| [Lemma 16.2](#item-16-2) | 42 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
-| [Theorem 18.1](#item-18-1) | 46 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit. |
-| [Theorem 19.1](#item-19-1) | 48 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
-| [Theorem 19.2](#item-19-2) | 48 | Relative | [PrimeSpan](proofs/PrimeSpan.md) gives the eventual dimension proportion for 0 < α < 1/2. In the same file bounded_loss gives the bounded codimension on (X, 2X], span_count gives the sub-square-root counts, and linear_count uses the joint log windows for the linear count. The dimension proof here uses harmonic mass on rays and restricted trace energy. It implies the printed range α < 1/3 but does not check the independent mixed-trace argument in the text. |
-| [Theorem 20.1](#item-20-1) | 49 | Relative | Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs. |
-| [Corollary 20.2](#item-20-2) | 53 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
-| [Theorem 20.3](#item-20-3) | 53 | Relative | VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters. |
-| [Theorem 20.4](#item-20-4) | 55 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
-| [Theorem 20.5](#item-20-5) | 57 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
-| [Theorem 21.1](#item-21-1) | 60 | Relative | [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles. |
-| [Proposition 21.2](#item-21-2) | 61 | Relative | [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`. |
-| [Theorem 22.1](#item-22-1) | 66 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
-| [Corollary 22.2](#item-22-2) | 67 | Open | The arithmetic specialization of the Hilbert result is open. |
-| [Corollary 22.3](#item-22-3) | 67 | Open | The local limiting law and conditioning on boxes are open. |
-| [Lemma 23.1](#item-23-1) | 68 | Open | Local representation theory and construction of test functions remain. |
-| [Lemma 23.2](#item-23-2) | 69 | Open | The local scalar and its arithmetic realization remain. |
-| [Proposition 24.1](#item-24-1) | 71 | Open | The three Hilbert trace expansions, with the given normalization, are open. |
-| [Proposition 27.1](#item-27-1) | 77 | Partial | Hilbert proves shift length selection, bandwidth and final inequalities. Ideal lattice counts and the oscillatory trace argument are open. |
-| [Lemma 29.1](#item-29-1) | 86 | Partial | Hilbert.norm_cancel and change_places prove cancellations after evaluation of local factors. The norm formula and evaluations are open. |
-| [Lemma 29.2](#item-29-2) | 86 | Conditional | Hilbert.Comparison.uniform derives the limit once the analytic approximation and exceptional-set estimates hold. |
-| [Corollary 30.1](#item-30-1) | 89 | Conditional | Hilbert.sign_split and all_patterns prove the counting deduction. Arithmetic sign realization, measure invariance and the quarter on each positive pattern are open. |
+| [Theorem 2.1](#item-2-1) | 8 | Relative | [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed. |
+| [Lemma 2.2](#item-2-2) | 9 | Relative | TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters. |
+| [Lemma 3.1](#item-3-1) | 9 | Relative | Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly. |
+| [Lemma 4.1](#item-4-1) | 11 | Relative | ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. The separate amplitude_bound supplies the amplitude estimate for positive even half-weight. |
+| [Lemma 6.1](#item-6-1) | 17 | Relative | The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis. |
+| [Lemma 7.1](#item-7-1) | 20 | Relative | Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition. |
+| [Lemma 10.1](#item-10-1) | 29 | Relative | [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate. |
+| [Lemma 11.1](#item-11-1) | 31 | Relative | The finite-prime identity is Transfer.lemma_11_1. See [Premises.tex](Premises.tex) for the conversion of the Popa–Zagier formula at index (m+1)², the Lau–Wu moment at m = z = 2 and the evaluation ζ(2)³. The Lean trace and norm statements are supplied as parameters. |
+| [Proposition 12.1](#item-12-1) | 34 | Relative | [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate. |
+| [Lemma 13.1](#item-13-1) | 36 | Relative | General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses. |
+| [Lemma 14.1](#item-14-1) | 37 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
+| [Lemma 16.1](#item-16-1) | 41 | Relative | [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles. |
+| [Lemma 16.2](#item-16-2) | 44 | Relative | [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third. |
+| [Theorem 18.1](#item-18-1) | 47 | Relative | [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit. |
+| [Theorem 19.1](#item-19-1) | 49 | Relative | [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs. |
+| [Theorem 19.2](#item-19-2) | 49 | Relative | [PrimeSpan](proofs/PrimeSpan.md) gives the eventual dimension proportion for 0 < α < 1/2. In the same file bounded_loss gives the bounded codimension on (X, 2X], span_count gives the sub-square-root counts, and linear_count uses the joint log windows for the linear count. The dimension proof here uses harmonic mass on rays and restricted trace energy. It implies the printed range α < 1/3 but does not check the independent mixed-trace argument in the text. |
+| [Theorem 20.1](#item-20-1) | 50 | Relative | Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs. |
+| [Corollary 20.2](#item-20-2) | 54 | Relative | Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family. |
+| [Theorem 20.3](#item-20-3) | 54 | Relative | VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters. |
+| [Theorem 20.4](#item-20-4) | 57 | Relative | Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound. |
+| [Theorem 20.5](#item-20-5) | 58 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
+| [Theorem 21.1](#item-21-1) | 61 | Relative | [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles. |
+| [Proposition 21.2](#item-21-2) | 62 | Relative | [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`. |
+| [Theorem 22.1](#item-22-1) | 67 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
+| [Corollary 22.2](#item-22-2) | 68 | Open | The arithmetic specialization of the Hilbert result is open. |
+| [Corollary 22.3](#item-22-3) | 68 | Open | The local limiting law and conditioning on boxes are open. |
+| [Lemma 23.1](#item-23-1) | 69 | Open | Local representation theory and construction of test functions remain. |
+| [Lemma 23.2](#item-23-2) | 71 | Open | The local scalar and its arithmetic realization remain. |
+| [Proposition 24.1](#item-24-1) | 72 | Open | The three Hilbert trace expansions, with the given normalization, are open. |
+| [Proposition 27.1](#item-27-1) | 79 | Partial | Hilbert proves shift length selection, bandwidth and final inequalities. Ideal lattice counts and the oscillatory trace argument are open. |
+| [Lemma 29.1](#item-29-1) | 89 | Partial | Hilbert.norm_cancel and change_places prove cancellations after evaluation of local factors. The norm formula and evaluations are open. |
+| [Lemma 29.2](#item-29-2) | 90 | Conditional | Hilbert.Comparison.uniform derives the limit once the analytic approximation and exceptional-set estimates hold. |
+| [Corollary 30.1](#item-30-1) | 93 | Conditional | Hilbert.sign_split and all_patterns prove the counting deduction. Arithmetic sign realization, measure invariance and the quarter on each positive pattern are open. |
+
+<a name="item-1-1"></a>
 
 ## Item 1.1
 
 Theorem 1.1, page 2, TeX lines 121–128. **Relative.** [Joint.theorem_1_1](proofs/PairReduction.md) gives simultaneous nonvanishing and the strict size bound with lower limit at least $10^{-16}$ in both normalized measures. The detector estimates are derived at the required length.
+
+**Registered Lean declarations**
+
+[`theorem_1_1`](../QuadraticTwists/SemiPowers.lean#L364)
 
 ```tex
 \begin{theorem}\label{thm:pair}
@@ -79,9 +84,15 @@ $(\log K)^{-1/2-\varepsilon_0}$ for any fixed $\varepsilon_0>0$.
 \end{theorem}
 ```
 
+<a name="item-1-2"></a>
+
 ## Item 1.2
 
 Theorem 1.2, page 2, TeX lines 157–169. **Relative.** [Intervals.theorem_1_2](proofs/CountingWindows.md) proves the counting bound for all open rectangles and arbitrary fixed finite prime sets. Both twists are fixed. [windows_from_formulas](../QuadraticTwists/ZWindowLaws.lean) supplies the transfer estimates and gives both local laws via window_laws. The raw harmonic total tends to one, so division gives the normalized lower bound. The central-value sign consequence of Kohnen–Zagier and the standard method of moments are explicit inputs.
+
+**Registered Lean declarations**
+
+[`theorem_1_2`](../QuadraticTwists/CountingWindows.lean#L75) · [`window_laws`](../QuadraticTwists/CountingWindows.lean#L56) · [`windows_from_formulas`](../QuadraticTwists/ZWindowLaws.lean#L22)
 
 ```tex
 \begin{theorem}\label{thm:joint}
@@ -99,9 +110,15 @@ line, so zeros are always excluded.
 \end{theorem}
 ```
 
+<a name="item-1-3"></a>
+
 ## Item 1.3
 
 Corollary 1.3, page 3, TeX lines 183–189. **Relative.** [PlusSpace](proofs/PlusSpace.md) proves the two eigenline bounds from Theorem 1.1, Kohnen–Zagier and Su.
+
+**Registered Lean declarations**
+
+[`corollary_1_3`](../QuadraticTwists/CorollaryPlus.lean#L18)
 
 ```tex
 \begin{corollary}\label{cor:plus}
@@ -113,9 +130,15 @@ holds in the full holomorphic plus space $M^+_{\ell+1/2}(4)$.
 \end{corollary}
 ```
 
+<a name="item-1-4"></a>
+
 ## Item 1.4
 
 Theorem 1.4, page 3, TeX lines 217–235. **Relative.** [Sieve.density_from_formulas](proofs/SingleDensity.md) gives the stated threshold for every positive ε₀ in both measures, with the original conductor range and constant. Sieve.quarter gives 1/4 for subpower conductors. Both smoothing estimates are proved.
+
+**Registered Lean declarations**
+
+[`density_from_formulas`](../QuadraticTwists/SingleDensity.lean#L69) · [`quarter`](../QuadraticTwists/SingleDensity.lean#L87)
 
 ```tex
 \begin{theorem}\label{thm:density}
@@ -139,9 +162,15 @@ limit at each fixed $\delta>0$ and then letting $\delta\downarrow0$.
 \end{theorem}
 ```
 
+<a name="item-1-5"></a>
+
 ## Item 1.5
 
 Corollary 1.5, page 3, TeX lines 244–257. **Relative.** [Sieve.local_from_formulas](proofs/LocalConditions.md) includes the two explicit product laws, all fixed nonnegative continuous tests, arbitrary interval boxes and the two within-box bounds. Sato–Tate orthogonality, atomlessness and positive mass on open sets are proved.
+
+**Registered Lean declarations**
+
+[`local_from_formulas`](../QuadraticTwists/LocalConditions.lean#L47)
 
 ```tex
 \begin{corollary}\label{cor:local}
@@ -160,9 +189,15 @@ least $\rho_\delta$ in each measure.
 \end{corollary}
 ```
 
+<a name="item-2-1"></a>
+
 ## Item 2.1
 
-Theorem 2.1, page 7, TeX lines 441–456. **Relative.** [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed.
+Theorem 2.1, page 8, TeX lines 475–490. **Relative.** [TraceBounds](proofs/TraceBounds.md) proves both (2.1) and (2.2) with the original ranges and the following pointwise estimate (2.3). No leading-sum decomposition is assumed.
+
+**Registered Lean declarations**
+
+[`equation_2_1`](../QuadraticTwists/TraceBounds.lean#L18) · [`equation_2_2`](../QuadraticTwists/TraceBounds.lean#L25) · [`equation_2_3`](../QuadraticTwists/TraceBounds.lean#L32)
 
 ```tex
 \begin{theorem}\label{thm:aggregate}
@@ -183,9 +218,15 @@ $qr\le K^{1-\eta}$ and every $A>0$, one also has
 \end{theorem}
 ```
 
+<a name="item-2-2"></a>
+
 ## Item 2.2
 
-Lemma 2.2, page 8, TeX lines 508–536. **Relative.** TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters.
+Lemma 2.2, page 9, TeX lines 542–570. **Relative.** TraceBounds.equation_2_4 and equation_2_4_square cover the unequal and equal twists respectively, with the original common-period range for fixed characters.
+
+**Registered Lean declarations**
+
+[`equation_2_4`](../QuadraticTwists/TraceBounds.lean#L40) · [`equation_2_4_square`](../QuadraticTwists/TraceBounds.lean#L48)
 
 ```tex
 \begin{lemma}\label{lem:mixedA}
@@ -219,9 +260,15 @@ $\eta>0$ and all sufficiently large $K$.
 \end{lemma}
 ```
 
+<a name="item-3-1"></a>
+
 ## Item 3.1
 
-Lemma 3.1, page 8, TeX lines 559–581. **Relative.** Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly.
+Lemma 3.1, page 9, TeX lines 593–615. **Relative.** Lattice.lemma_3_1 in FiniteBounds proves both signs and both bounds. Differencing and the first derivative estimate are proved directly.
+
+**Registered Lean declarations**
+
+[`lemma_3_1`](../QuadraticTwists/FiniteBounds.lean#L10)
 
 ```tex
 \begin{lemma}\label{lem:trilinear}
@@ -249,9 +296,15 @@ $F(y,x)=\pi/2-F(x,y)$.
 \end{lemma}
 ```
 
+<a name="item-4-1"></a>
+
 ## Item 4.1
 
-Lemma 4.1, page 10, TeX lines 699–719. **Relative.** ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. The separate amplitude_bound supplies the amplitude estimate for positive even half-weight.
+Lemma 4.1, page 11, TeX lines 733–753. **Relative.** ClassicalFour.lemma_4_1 derives the oscillatory estimate from the BF formulas, kernel equation and midpoint data. The separate amplitude_bound supplies the amplitude estimate for positive even half-weight.
+
+**Registered Lean declarations**
+
+[`lemma_4_1`](../QuadraticTwists/ClassicalFour.lean#L65) · [`amplitude_bound`](../QuadraticTwists/ClassicalFourAmplitude.lean#L32)
 
 ```tex
 \begin{lemma}\label{lem:bkernel}
@@ -277,9 +330,15 @@ In particular $|A_K|\ll K^{-1/2}$.
 \end{lemma}
 ```
 
+<a name="item-6-1"></a>
+
 ## Item 6.1
 
-Lemma 6.1, page 16, TeX lines 1126–1155. **Relative.** The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis.
+Lemma 6.1, page 17, TeX lines 1160–1189. **Relative.** The final declaration [lemma_6_1_from_formulas](../QuadraticTwists/ZStationaryPhase.lean) supplies the proved Mellin shift and divisor bound to the stationary phase estimate. The external arguments are planar Poisson summation and Fourier analysis.
+
+**Registered Lean declarations**
+
+[`lemma_6_1`](../QuadraticTwists/StationaryPhase.lean#L36) · [`lemma_6_1_from_formulas`](../QuadraticTwists/ZStationaryPhase.lean#L11)
 
 ```tex
 \begin{lemma}\label{lem:saddle}
@@ -314,9 +373,15 @@ excludes all exterior factors, including $2\pi i^{-K}$.
 \end{lemma}
 ```
 
+<a name="item-7-1"></a>
+
 ## Item 7.1
 
-Lemma 7.1, page 19, TeX lines 1343–1361. **Relative.** Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition.
+Lemma 7.1, page 20, TeX lines 1377–1395. **Relative.** Scaled.support and Scaled.covered prove the lattice constraints for contributing frequencies. Scaled.lemma_7_1 proves the signed expansion on the entire domain, including zeros, using the actual primary decomposition.
+
+**Registered Lean declarations**
+
+[`lemma_7_1`](../QuadraticTwists/FiniteBounds.lean#L32) · [`covered`](../QuadraticTwists/ScaledIndex.lean#L135) · [`support`](../QuadraticTwists/ScaledSupport.lean#L10)
 
 ```tex
 \begin{lemma}\label{lem:separation}
@@ -340,9 +405,15 @@ The formula also holds when the left side vanishes on this domain.
 \end{lemma}
 ```
 
+<a name="item-10-1"></a>
+
 ## Item 10.1
 
-Lemma 10.1, page 28, TeX lines 1951–1958. **Relative.** [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate.
+Lemma 10.1, page 29, TeX lines 1985–1992. **Relative.** [Sieve.lemma_10_1](proofs/SingleDensity.md) proves the unnormalized harmonic assertion for every fixed smooth compactly supported profile vanishing on [1,∞) and every positive ε. The choice of parameters differs from the article. The finer scale in the subsequent prose is separate.
+
+**Registered Lean declarations**
+
+[`lemma_10_1`](../QuadraticTwists/SingleDensity.lean#L20)
 
 ```tex
 \begin{lemma}\label{lem:btypical}
@@ -355,9 +426,15 @@ in the permitted twists,
 \end{lemma}
 ```
 
+<a name="item-11-1"></a>
+
 ## Item 11.1
 
-Lemma 11.1, page 30, TeX lines 2170–2176. **Relative.** The finite-prime identity is Transfer.lemma_11_1. See [Premises.tex](Premises.tex) for the conversion of the Popa–Zagier formula at index (m+1)², the Lau–Wu moment at m = z = 2 and the evaluation ζ(2)³. The Lean trace and norm statements are supplied as parameters.
+Lemma 11.1, page 31, TeX lines 2204–2210. **Relative.** The finite-prime identity is Transfer.lemma_11_1. See [Premises.tex](Premises.tex) for the conversion of the Popa–Zagier formula at index (m+1)², the Lau–Wu moment at m = z = 2 and the evaluation ζ(2)³. The Lean trace and norm statements are supplied as parameters.
+
+**Registered Lean declarations**
+
+[`lemma_11_1`](../QuadraticTwists/EulerTruncation.lean#L114)
 
 ```tex
 \begin{lemma}\label{lem:Mlocalize}
@@ -369,9 +446,15 @@ For each fixed \(P\),
 \end{lemma}
 ```
 
+<a name="item-12-1"></a>
+
 ## Item 12.1
 
-Proposition 12.1, page 33, TeX lines 2340–2347. **Relative.** [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate.
+Proposition 12.1, page 34, TeX lines 2374–2381. **Relative.** [Sieve.proposition_12_1](proofs/MixedLimit.md) proves all five limits for fixed distinct admissible twists, every fixed common excluded prime set as in §12, every 0 < θ < 1/3 and continuous real local tests. [Finite prime replacements](proofs/MixedReplace.md) evaluate the mixed main term from the rational-frequency Davenport estimate.
+
+**Registered Lean declarations**
+
+[`proposition_12_1`](../QuadraticTwists/MixedLimit.lean#L75)
 
 ```tex
 \begin{proposition}\label{prop:V}
@@ -384,9 +467,15 @@ For any fixed real polynomial $B$ in the coordinates at $P$,
 \end{proposition}
 ```
 
+<a name="item-13-1"></a>
+
 ## Item 13.1
 
-Lemma 13.1, page 35, TeX lines 2513–2527. **Relative.** General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses.
+Lemma 13.1, page 36, TeX lines 2547–2561. **Relative.** General.intersection_limit on varying probability spaces, with a separate finite version in Overlap. The moment inequalities in the lemma are hypotheses.
+
+**Registered Lean declarations**
+
+[`intersection_limit`](../QuadraticTwists/General.lean#L183)
 
 ```tex
 \begin{lemma}\label{lem:overlap}
@@ -406,9 +495,15 @@ If $0<\theta^{-1}-c<2$, then
 \end{lemma}
 ```
 
+<a name="item-14-1"></a>
+
 ## Item 14.1
 
-Lemma 14.1, page 35, TeX lines 2563–2581. **Relative.** [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third.
+Lemma 14.1, page 37, TeX lines 2597–2615. **Relative.** [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third.
+
+**Registered Lean declarations**
+
+[`lemma_14_1`](../QuadraticTwists/AllProjections.lean#L10)
 
 ```tex
 \begin{lemma}\label{lem:projection}
@@ -432,9 +527,15 @@ two fixed discriminants. The error terms may depend on the fixed data.
 \end{lemma}
 ```
 
+<a name="item-16-1"></a>
+
 ## Item 16.1
 
-Lemma 16.1, page 40, TeX lines 2895–2912. **Relative.** [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles.
+Lemma 16.1, page 41, TeX lines 2929–2946. **Relative.** [Intervals.lemma_16_1](proofs/AllIntervals.md) proves the polynomial and arbitrary interval rectangle limits for $1,V_1,V_2,V_1^2,V_2^2,V_1V_2$ with nonnegative continuous local tests. The standard moment criterion is assumed only for probabilities on bounded open rectangles.
+
+**Registered Lean declarations**
+
+[`lemma_16_1`](../QuadraticTwists/AllIntervals.lean#L75)
 
 ```tex
 \begin{lemma}\label{lem:AGauss}
@@ -457,9 +558,15 @@ allowing infinite endpoints, we also have
 \end{lemma}
 ```
 
+<a name="item-16-2"></a>
+
 ## Item 16.2
 
-Lemma 16.2, page 42, TeX lines 3117–3122. **Relative.** [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third.
+Lemma 16.2, page 44, TeX lines 3151–3156. **Relative.** [Variable length](proofs/VariableLength.md) covers every fixed exponent strictly between zero and one third.
+
+**Registered Lean declarations**
+
+[`lemma_16_2`](../QuadraticTwists/ConditionalProjection.lean#L51) · [`lemma_16_2_fixed`](../QuadraticTwists/ConditionalProjection.lean#L82)
 
 ```tex
 \begin{lemma}\label{lem:cond}
@@ -470,9 +577,15 @@ $\mathbb E_K[B\,\cdot\,]$.
 \end{lemma}
 ```
 
+<a name="item-18-1"></a>
+
 ## Item 18.1
 
-Theorem 18.1, page 46, TeX lines 3380–3404. **Relative.** [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
+Theorem 18.1, page 47, TeX lines 3414–3438. **Relative.** [LogTilt.theorem_18_1](proofs/Theorem18.md) proves the interval lower bound, Gaussian upper tail and sharper size bound for varying admissible twists under both normalized laws. The method of moments and central-value sign input remain explicit.
+
+**Registered Lean declarations**
+
+[`theorem_18_1`](../QuadraticTwists/Theorem18.lean#L20)
 
 ```tex
 \begin{theorem}\label{thm:gaussian}
@@ -502,9 +615,15 @@ every fixed $\epsilon_0>0$.
 \end{theorem}
 ```
 
+<a name="item-19-1"></a>
+
 ## Item 19.1
 
-Theorem 19.1, page 48, TeX lines 3487–3497. **Relative.** [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs.
+Theorem 19.1, page 49, TeX lines 3521–3531. **Relative.** [FixedList](proofs/FixedList.md) proves both bounds for both laws from the fixed-twist arithmetic inputs.
+
+**Registered Lean declarations**
+
+[`theorem_19_1_fixed`](../QuadraticTwists/Theorem19List.lean#L18) · [`theorem_19_1_growing`](../QuadraticTwists/Theorem19List.lean#L32)
 
 ```tex
 \begin{theorem}\label{fixedunion}
@@ -520,9 +639,15 @@ among the first $t(K)$ tends to one for each fixed $s$.
 \end{theorem}
 ```
 
+<a name="item-19-2"></a>
+
 ## Item 19.2
 
-Theorem 19.2, page 48, TeX lines 3514–3524. **Relative.** [PrimeSpan](proofs/PrimeSpan.md) gives the eventual dimension proportion for 0 < α < 1/2. In the same file bounded_loss gives the bounded codimension on (X, 2X], span_count gives the sub-square-root counts, and linear_count uses the joint log windows for the linear count. The dimension proof here uses harmonic mass on rays and restricted trace energy. It implies the printed range α < 1/3 but does not check the independent mixed-trace argument in the text.
+Theorem 19.2, page 49, TeX lines 3548–3558. **Relative.** [PrimeSpan](proofs/PrimeSpan.md) gives the eventual dimension proportion for 0 < α < 1/2. In the same file bounded_loss gives the bounded codimension on (X, 2X], span_count gives the sub-square-root counts, and linear_count uses the joint log windows for the linear count. The dimension proof here uses harmonic mass on rays and restricted trace energy. It implies the printed range α < 1/3 but does not check the independent mixed-trace argument in the text.
+
+**Registered Lean declarations**
+
+[`theorem_19_2`](../QuadraticTwists/Theorem19Span.lean#L63) · [`bounded_loss`](../QuadraticTwists/Theorem19Span.lean#L49) · [`span_count`](../QuadraticTwists/Theorem19Span.lean#L76) · [`linear_count`](../QuadraticTwists/Theorem19Span.lean#L96)
 
 ```tex
 \begin{theorem}\label{thm:Bsimul}
@@ -538,9 +663,15 @@ gives the stronger count of order $K$ by exhausting the plane.
 \end{theorem}
 ```
 
+<a name="item-20-1"></a>
+
 ## Item 20.1
 
-Theorem 20.1, page 49, TeX lines 3563–3575. **Relative.** Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs.
+Theorem 20.1, page 50, TeX lines 3597–3609. **Relative.** Exceptions.ListCharacters.Batch.theorem_20_1 covers the two probability laws, with the explicit density and other standard inputs.
+
+**Registered Lean declarations**
+
+[`theorem_20_1`](../QuadraticTwists/GrowingTheorem.lean#L26)
 
 ```tex
 \begin{theorem}\label{thm:lists}
@@ -558,9 +689,15 @@ $\Pr(N_t\ge s(K))\to1$.
 \end{theorem}
 ```
 
+<a name="item-20-2"></a>
+
 ## Item 20.2
 
-Corollary 20.2, page 53, TeX lines 3876–3881. **Relative.** Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family.
+Corollary 20.2, page 54, TeX lines 3910–3915. **Relative.** Exceptions.ListCharacters.Batch.corollary_20_2 uses a fixed power margin for each polylogarithmic family.
+
+**Registered Lean declarations**
+
+[`corollary_20_2`](../QuadraticTwists/GrowingTheorem.lean#L32)
 
 ```tex
 \begin{corollary}\label{cor:Xuniform}
@@ -571,9 +708,15 @@ tends to one in both measures.
 \end{corollary}
 ```
 
+<a name="item-20-3"></a>
+
 ## Item 20.3
 
-Theorem 20.3, page 53, TeX lines 3891–3904. **Relative.** VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters.
+Theorem 20.3, page 54, TeX lines 3925–3938. **Relative.** VariableList.small_products covers lists. VaryProjection.simultaneous_and_plus covers moving pairs and the plus space. Trimmed.moving_joint and Trimmed.polylog_joint give the windows. Both individual_polylog specializations are checked. SmallProduct.SW is the reciprocal-prime estimate for primitive nonprincipal characters. SmallProduct.EulerAtOne is a pointwise identity for real nonprincipal characters.
+
+**Registered Lean declarations**
+
+[`small_products`](../QuadraticTwists/VariableListResult.lean#L19) · [`simultaneous_and_plus`](../QuadraticTwists/VaryProjectionResult.lean#L25) · [`moving_joint`](../QuadraticTwists/VaryProjectionJoint.lean#L24) · [`polylog_joint`](../QuadraticTwists/VaryProjectionJoint.lean#L48) · [`individual_polylog`](../QuadraticTwists/VaryProjectionResult.lean#L61) · [`individual_polylog`](../QuadraticTwists/VaryProjectionUnion.lean#L23)
 
 ```tex
 \begin{theorem}\label{movingpair}
@@ -592,9 +735,15 @@ at most $(\log K)^{2A}$.
 \end{theorem}
 ```
 
+<a name="item-20-4"></a>
+
 ## Item 20.4
 
-Theorem 20.4, page 55, TeX lines 4098–4110. **Relative.** Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound.
+Theorem 20.4, page 57, TeX lines 4132–4144. **Relative.** Arithmetic.Large.theorem20_4, half_product and fixed_pair use the cubic moment, weight bound and ineffective Siegel lower bound.
+
+**Registered Lean declarations**
+
+[`theorem20_4`](../QuadraticTwists/ResonatorCount.lean#L11) · [`half_product`](../QuadraticTwists/ResonatorCount.lean#L64) · [`fixed_pair`](../QuadraticTwists/ResonatorCount.lean#L82)
 
 ```tex
 \begin{theorem}\label{thm:pairconstant}
@@ -612,9 +761,15 @@ $\gg_{D_1,D_2,u,v,\varepsilon} K^{1-\varepsilon}$.
 \end{theorem}
 ```
 
+<a name="item-20-5"></a>
+
 ## Item 20.5
 
-Theorem 20.5, page 57, TeX lines 4222–4232. **Relative.** Arithmetic.Large.theorem20_5 proves the full open range by geometric subdivision of the agreement primes.
+Theorem 20.5, page 58, TeX lines 4256–4266. **Relative.** Arithmetic.Large.theorem20_5 proves the full open range by geometric subdivision of the agreement primes.
+
+**Registered Lean declarations**
+
+[`theorem20_5`](../QuadraticTwists/ResonatorFinal.lean#L49)
 
 ```tex
 \begin{theorem}\label{thm:pairlarge}
@@ -630,9 +785,15 @@ For each $\varepsilon>0$,
 \end{theorem}
 ```
 
+<a name="item-21-1"></a>
+
 ## Item 21.1
 
-Theorem 21.1, page 60, TeX lines 4443–4462. **Relative.** [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles.
+Theorem 21.1, page 61, TeX lines 4477–4496. **Relative.** [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles.
+
+**Registered Lean declarations**
+
+[`rank_theorem_free`](../QuadraticTwists/RankTheoremFree.lean#L27) · [`derivative_theorem_free`](../QuadraticTwists/RankTheoremFree.lean#L38) · [`rank_from_formulas`](../QuadraticTwists/ZPolynomialMoments.lean#L203) · [`derivative_from_formulas`](../QuadraticTwists/ZPolynomialMoments.lean#L213) · [`simple_from_formulas`](../QuadraticTwists/ZPolynomialMoments.lean#L235) · [`exponential_from_formulas`](../QuadraticTwists/ZPolynomialMoments.lean#L222)
 
 ```tex
 \begin{theorem}\label{thm:ranktails}
@@ -657,9 +818,15 @@ at least $37/64-o(1)$ of the forms have a simple central zero.
 \end{theorem}
 ```
 
+<a name="item-21-2"></a>
+
 ## Item 21.2
 
-Proposition 21.2, page 61, TeX lines 4516–4527. **Relative.** [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`.
+Proposition 21.2, page 62, TeX lines 4550–4561. **Relative.** [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`.
+
+**Registered Lean declarations**
+
+[`moments_free`](../QuadraticTwists/RankTheoremFree.lean#L51) · [`identify`](../QuadraticTwists/DerivativeResidue.lean#L361) · [`polyE_formula`](../QuadraticTwists/ZPolynomialMoments.lean#L60) · [`polynomial_moments`](../QuadraticTwists/ZPolynomialMoments.lean#L170) · [`polyY_formula`](../QuadraticTwists/ZPolynomialMoments.lean#L54) · [`polynomial_moments_continuous`](../QuadraticTwists/ZZPolynomialProfiles.lean#L68) · [`polynomial_moments_smooth`](../QuadraticTwists/ZZPolynomialProfiles.lean#L95)
 
 ```tex
 \begin{proposition}\label{prop:rankmom}
@@ -676,9 +843,11 @@ The errors are uniform in the indicated discriminants.
 \end{proposition}
 ```
 
+<a name="item-22-1"></a>
+
 ## Item 22.1
 
-Theorem 22.1, page 66, TeX lines 4874–4889. **Partial.** Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open.
+Theorem 22.1, page 67, TeX lines 4908–4923. **Partial.** Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open.
 
 ```tex
 \begin{theorem}\label{main}
@@ -699,9 +868,11 @@ for each fixed $\eps>0$, or require simply nonvanishing.
 \end{theorem}
 ```
 
+<a name="item-22-2"></a>
+
 ## Item 22.2
 
-Corollary 22.2, page 67, TeX lines 4907–4915. **Open.** The arithmetic specialization of the Hilbert result is open.
+Corollary 22.2, page 68, TeX lines 4941–4949. **Open.** The arithmetic specialization of the Hilbert result is open.
 
 ```tex
 \begin{corollary}\label{rational}
@@ -715,9 +886,11 @@ Here the argument $K/2$ uses classical Fourier coefficients.
 \end{corollary}
 ```
 
+<a name="item-22-3"></a>
+
 ## Item 22.3
 
-Corollary 22.3, page 67, TeX lines 4930–4939. **Open.** The local limiting law and conditioning on boxes are open.
+Corollary 22.3, page 68, TeX lines 4964–4973. **Open.** The local limiting law and conditioning on boxes are open.
 
 ```tex
 \begin{corollary}\label{hilbertlocal}
@@ -732,9 +905,11 @@ the respective residue cardinalities, as in Section~\ref{intro}.
 \end{corollary}
 ```
 
+<a name="item-23-1"></a>
+
 ## Item 23.1
 
-Lemma 23.1, page 68, TeX lines 5006–5014. **Open.** Local representation theory and construction of test functions remain.
+Lemma 23.1, page 69, TeX lines 5042–5050. **Open.** Local representation theory and construction of test functions remain.
 
 ```tex
 \begin{lemma}\label{localtest}
@@ -748,9 +923,11 @@ For $r\ge2$ the multiplier $\1_{a(\sigma)\le r}$ is available exactly.
 \end{lemma}
 ```
 
+<a name="item-23-2"></a>
+
 ## Item 23.2
 
-Lemma 23.2, page 69, TeX lines 5109–5122. **Open.** The local scalar and its arithmetic realization remain.
+Lemma 23.2, page 71, TeX lines 5175–5188. **Open.** The local scalar and its arithmetic realization remain.
 
 ```tex
 \begin{lemma}\label{localscalar}
@@ -769,9 +946,11 @@ If $db$ gives $\OO_v$ mass one, then
 \end{lemma}
 ```
 
+<a name="item-24-1"></a>
+
 ## Item 24.1
 
-Proposition 24.1, page 71, TeX lines 5219–5236. **Open.** The three Hilbert trace expansions, with the given normalization, are open.
+Proposition 24.1, page 72, TeX lines 5293–5310. **Open.** The three Hilbert trace expansions, with the given normalization, are open.
 
 ```tex
 \begin{proposition}\label{traces}
@@ -794,9 +973,11 @@ can also depend on $F,S$ and the local test functions.
 \end{proposition}
 ```
 
+<a name="item-27-1"></a>
+
 ## Item 27.1
 
-Proposition 27.1, page 77, TeX lines 5688–5695. **Partial.** Hilbert proves shift length selection, bandwidth and final inequalities. Ideal lattice counts and the oscillatory trace argument are open.
+Proposition 27.1, page 79, TeX lines 5849–5856. **Partial.** Hilbert proves shift length selection, bandwidth and final inequalities. Ideal lattice counts and the oscillatory trace argument are open.
 
 ```tex
 \begin{proposition}\label{prop:quarter}
@@ -809,9 +990,11 @@ For $1\le R\le K^{2/3}$ and every $\eps>0$ one has
 \end{proposition}
 ```
 
+<a name="item-29-1"></a>
+
 ## Item 29.1
 
-Lemma 29.1, page 86, TeX lines 6351–6358. **Partial.** Hilbert.norm_cancel and change_places prove cancellations after evaluation of local factors. The norm formula and evaluations are open.
+Lemma 29.1, page 89, TeX lines 6542–6549. **Partial.** Hilbert.norm_cancel and change_places prove cancellations after evaluation of local factors. The norm formula and evaluations are open.
 
 ```tex
 \begin{lemma}\label{normlemma}
@@ -824,9 +1007,11 @@ Here $\pi$ is spherical off $S$ at finite places.
 \end{lemma}
 ```
 
+<a name="item-29-2"></a>
+
 ## Item 29.2
 
-Lemma 29.2, page 86, TeX lines 6403–6411. **Conditional.** Hilbert.Comparison.uniform derives the limit once the analytic approximation and exceptional-set estimates hold.
+Lemma 29.2, page 90, TeX lines 6611–6619. **Conditional.** Hilbert.Comparison.uniform derives the limit once the analytic approximation and exceptional-set estimates hold.
 
 ```tex
 \begin{lemma}\label{locweight}
@@ -840,9 +1025,11 @@ Uniformly over all subsets $\mathcal A_{\bk}$ of the family in
 \end{lemma}
 ```
 
+<a name="item-30-1"></a>
+
 ## Item 30.1
 
-Corollary 30.1, page 89, TeX lines 6613–6618. **Conditional.** Hilbert.sign_split and all_patterns prove the counting deduction. Arithmetic sign realization, measure invariance and the quarter on each positive pattern are open.
+Corollary 30.1, page 93, TeX lines 6854–6859. **Conditional.** Hilbert.sign_split and all_patterns prove the counting deduction. Arithmetic sign realization, measure invariance and the quarter on each positive pattern are open.
 
 ```tex
 \begin{corollary}\label{allpatterns}
