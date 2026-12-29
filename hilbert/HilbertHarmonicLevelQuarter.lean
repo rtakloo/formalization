@@ -1,0 +1,162 @@
+import HilbertHarmonicPrescribedPositive
+import HilbertHarmonicClassLift
+
+/-! §22, lines 5057–5069 and 5090–5097. Restrict lift and paired models to
+a fixed choice of the original level signs, with N dividing D. -/
+noncomputable section
+namespace QuadraticTwists.Hilbert.Hecke
+open NumberField MeasureTheory Filter Topology Finset QuadraticTwists.Moments
+open QuadraticTwists.Hilbert.Density
+open scoped Classical ComplexConjugate nonZeroDivisors InnerProductSpace
+variable {ι : Type}
+
+attribute [local instance] realPGLMeas realPGLBorel realPGLHausdorff realPGLCompact realPGLCountable
+  finiteGroupMeas finiteGroupBorel finiteGroupTop finiteGroupHausdorff finiteGroupCompact
+  finiteGroupCountable finitePGLHaar_isHaar diagonal_discrete diagonal_countable traceQuotientHausdorff
+  traceQuotientOpens traceVolume_finite traceVolume_openPos
+  localMeas localBorel localProper mixedUnitBorel mixedUnitCountable mixedIdeleMeas mixedIdeleBorel
+  mixedTorusAction mixedTorusVAdd ttDomainAction
+set_option maxHeartbeats 15000000
+set_option synthInstance.maxHeartbeats 500000
+
+attribute [local instance] adelicMeas adelicBorel ttAfMeas ttAfBorel
+open Oscillation
+attribute [local instance] trace_product_right mixedPlaneAction fieldMeas addA axisAction axisConst
+  axisMeas axisInv hHaar trace_product_haar projMeas projBorel
+
+local notation "P" => FinitePlace ℚ
+variable (N : ℕ) (D : ℤ) (hN : Squarefree N) (hD : rationalFundamental D)
+local notation "S" => patternPrimes N D
+local notation "E" => harmonicRatSupport N D
+local notation "ι₀" => (fun p : ↥S => harmonicRatPlace (Subtype.val p))
+local notation "l" => (fun v : P => N.factorization (harmonicRatNorm v))
+
+include hN hD in
+theorem harmonic_level_quarter {Λ Χ : Type}
+    (dvd : (N:ℤ) ∣ D) (ε : ↥N.primeFactors → ℤˣ)
+    (M : ∀ v : P, TracePlace v (mixedTraceChar v) (localExponent (differentIdeal ℤ (𝓞 ℚ)) v))
+    (A : ∀ v, MixedFamily v (M v)) (t : ∀ v, (M v).D.Ω → (M v).D.Ω)
+    (r : P → ℕ) (data : ∀ v, harmonicRelativeInput v (M v) (A v) (t v) (r v))
+    (ψ : ∀ v : P, fieldAt v →*₀ ℂ)
+    (sq : ∀ v (x : (fieldAt v)ˣ), ψ v x.val ^ 2 = 1)
+    (V : ∀ v i, (M v).D.X i ≃ₗᵢ[ℂ] (M v).D.X (t v i))
+    (act : ∀ v i g z, (M v).D.ρ (t v i) (originalEquiv v (M v) g) (V v i z) =
+      harmonicLocalDet ((ψ v).toMonoidHom.comp (Units.coeHom _)) (sq v) g •
+        V v i ((M v).D.ρ i (originalEquiv v (M v) g) z))
+    (un : ∀ v (hd : ¬ (harmonicRatNorm v:ℤ) ∣ D),
+      ψ v = harmonicRatUnram v (harmonic_rat_unit D hD v hd).unit)
+    (ram : ∀ p (hp : p ∈ D.natAbs.primeFactors),
+      letI : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
+      ∀ x, ψ (harmonicRatPlace p) x = harmonicPadicChar hD hp ((harmonic_completion (p:=p)).choose x))
+    (H : ℕ → InfinitePlace ℚ → ℕ) (hh₀ : ∀ k j, 2 ≤ H k j)
+    (x : ∀ v, ι → (M v).D.Ω)
+    (adm : ℕ → ι → Prop) (s₀ : ℕ → Finset ι) (tw : ι → ι)
+    (ht : Function.Involutive tw) (hw : ∀ k i, adm k i ↔ adm k (tw i))
+    (hp : ∀ k i, adm k i → ∀ v, (A v).label (x v (tw i)) = (A v).label (t v (x v i)))
+    (hu : ∀ k i, adm k i → ∀ v ∉ E, ((A v).label (x v (tw i))).1 = ((A v).label (x v i)).1)
+    (original : ∀ k i, i ∈ s₀ k ↔ adm k i ∧ ∀ v, ((A v).label (x v i)).1 = l v)
+    (norm : ∀ v ∉ E, (M v).D.μ ((A v).family.levels 0) = 1)
+    (H_eq : ∀ n j, H n j = n+2)
+    (hK : Tendsto (fun (n : ℕ) => ∏ j : InfinitePlace ℚ, 2*(H n j:ℝ)) atTop atTop)
+  (η : InfinitePlace ℚ → Measure RealPGL) [∀ j, (η j).IsHaarMeasure]
+    (ν : ∀ w : FinitePlace ℚ, Measure (fieldAt w)ˣ) (ρ₀ : Measure ℝˣ)
+    [∀ w, (ν w).IsHaarMeasure] [ρ₀.IsHaarMeasure]
+    (μ₀ : Measure (AdeleRing (𝓞 ℚ) ℚ)ˣ) [μ₀.IsHaarMeasure]
+    (mass : ∀ w, ν w (Units.val ⁻¹' unitShell w) = 1)
+    (hm : μ₀ (mixedIdeleStd ℚ) = (∏ _v : InfinitePlace ℚ, ρ₀ (Units.val ⁻¹' Set.Ioo (1:ℝ) 2)))
+    (hρ₀ : ρ₀ (Units.val ⁻¹' Set.Ioo (1:ℝ) 2) = ENNReal.ofReal (Real.log 2))
+    (v : InfinitePlace ℚ)
+    (u : Set (AdeleRing (𝓞 ℚ) ℚ)ˣ) (hu₀ : IsAddFundamentalDomain (Additive ℚˣ) u μ₀)
+
+    (cover : ∀ w : FinitePlace ℚ, w.maximalIdeal.asIdeal ∣ differentIdeal ℤ (𝓞 ℚ) → w ∈ E)
+    (ξ : Measure (AdeleRing (𝓞 ℚ) ℚ)) [ξ.IsAddHaarMeasure] [ξ.Regular]
+    (s : Set (AdeleRing (𝓞 ℚ) ℚ)) (axis : IsAddFundamentalDomain ℚ s ξ)
+    (ha₀ : ξ (stdBox ℚ) = ENNReal.ofReal (Real.sqrt (Ideal.absNorm (differentIdeal ℤ (𝓞 ℚ)):ℝ))⁻¹)
+    (α₀ : ℕ → ι → FinitePlace ℚ → ℂˣ)
+    (W : ℕ → Submodule ℂ (Lp ℂ 2 (traceVolume (finitePGLHaar ℚ) η)))
+    (block : ℕ → ι → Submodule ℂ (Lp ℂ 2 (traceVolume (finitePGLHaar ℚ) η)))
+
+    (η₁ : Measure (TraceGroup ℚ)) [η₁.IsHaarMeasure]
+    (m : InfinitePlace ℚ → Measure ℝˣ) [∀ j, (m j).IsHaarMeasure]
+    (μ : ∀ w : FinitePlace ℚ, Measure (fieldAt w)ˣ) [∀ w, (μ w).IsHaarMeasure]
+    (hm₁ : ∀ j, m j (Units.val ⁻¹' Set.Ioo (1:ℝ) 2) = ENNReal.ofReal (Real.log 2))
+    (hμ : ∀ w, μ w (Units.val ⁻¹' unitShell w) =
+      differentScale (localExponent (differentIdeal ℤ (𝓞 ℚ))) w)
+    (L₀ : ℕ → ι → ℂ → ℂ)
+    (sepBlock : ∀ k i j, j ≠ i → ∀ y ∈ block k i, ∀ z ∈ block k j, ⟪y,z⟫_ℂ = 0)
+    (L₁ : ℝ → ℕ → ι → ℂ → ℂ)
+    (base : ∀ B, ∀ᶠ k in atTop, harmonicBaseRaw E η ξ M x H α₀ W block A hh₀ adm L₀ B k)
+    (large : ∀ᶠ R in atTop, ∀ B, ∀ᶠ k in atTop,
+      harmonicBaseRaw (adjointCutoff E R) η ξ M x H α₀ W block A hh₀ adm (L₁ R) B k)
+    (h : ℕ → ℝ) (hh : Tendsto h atTop atTop)
+    (Z Y : ℕ → ι → ℂ)
+    (estimates :
+      ∃ (C : ℝ) (d : ℕ) (HD HX HU : ℝ) (family : ℝ → Finset Λ)
+        (full : Λ → ℂ → ℂ) (a : ℝ), 0 ≤ C ∧ 0 ≤ a ∧
+      (∀ Q u, u ∈ family Q → Differentiable ℂ (full u) ∧
+        ∃ f : ℕ → ℂ, f 1 = 1 ∧ ∀ s : ℂ, 1 < s.re → LSeriesHasSum f s (full u s)) ∧
+      (∀ Q T σ : ℝ, 1 ≤ Q → 1 ≤ T → 0 ≤ σ → σ ≤ 1 →
+        (∑ u ∈ family Q, ((adjointZeros (full u) σ T).card:ℝ)) ≤
+          a * (Q*T^(Module.finrank ℚ ℚ))^(adjointTZPower * (1-σ))) ∧
+      ∀ᶠ j in atTop, adjointImageLift (Χ:=Χ) E C d HD HX HU family full
+        (∏ u, 2*(H j u:ℝ)) (s₀ j) tw (α₀ j))
+    (central :
+      ∀ n, ∀ i ∈ s₀ n, Z n (tw i) = Y n i)
+    (fullRay :
+      ∀ᶠ k in atTop, ∀ i ∈ (s₀ k).image tw, ∃ (M : ℂ → ℂ) (a d : FinitePlace ℚ → ℂ),
+      Differentiable ℂ M ∧ harmonicFullRay a d M ∧ Z k i = M (1/2) ∧
+      (∀ w ∉ E, a w + d w = (α₀ k i w:ℂ)+(α₀ k i w:ℂ)⁻¹ ∧ a w * d w = 1) ∧
+      (∀ w ∈ E, ‖a w‖ ≤ 1 ∧ ‖d w‖ ≤ 1))
+    (onePair :
+      ∀ᶠ cut in atTop, ∀ᶠ j in atTop, ∀ i ∈ (s₀ j).image tw,
+      ∃ (a : ℕ → ι → Finset (FinitePlace ℚ) → ℂ) (B : ∀ w, SpectralTest (M w).D (M w).h)
+        (φ ψ : TraceQuotient ℚ → ℂ)
+        (Z₁ Z₂ : ∀ w : FinitePlace ℚ, LocalPGL (fieldAt w) → ℂ)
+        (R₁ R₂ : InfinitePlace ℚ → RealPGL → ℂ),
+        harmonicRayPacket η ξ s M H α₀ x W block a B E j (L₀ j) i φ Z₁ R₁ ∧
+        harmonicRayPacket η ξ s M H α₀ x W block a B (adjointCutoff E cut) j (L₁ cut j) i ψ Z₂ R₂ ∧
+        adjointImageModel E ξ s M H α₀ η₁ m μ j i B cut φ ψ Z₁ Z₂ R₁ R₂)
+    :
+    let ρ := fun k => (s₀ k).filter (fun i => ∀ p : ↥N.primeFactors,
+      squarefreeUnit ((A (harmonicRatPlace p.val)).label (x (harmonicRatPlace p.val) i)).2 = ε p)
+    let K := fun n : ℕ => 2*((n:ℝ)+2)
+    ∀ f : ℕ → ℕ, StrictMono f → (∀ j, 0 < (-1:ℤ)^(f j+2)*D) →
+      (∃ lo hi : ℝ, 0 < lo ∧ 0 < hi ∧ ∀ᶠ j in atTop,
+        lo * K (f j) ≤ ((ρ (f j)).card : ℝ) ∧ ((ρ (f j)).card : ℝ) ≤ hi * K (f j)) ∧
+      1/4 ≤ liminf (fun j => ((harmonicFullEvent K h ρ Y (f j)).card : ℝ) /
+        (ρ (f j)).card) atTop := by
+  intro ρ K f hf positive
+  obtain ⟨σ,hb,hs,phase⟩ := harmonic_pattern_phases N D hN hD
+  let e : ↥S → ℤˣ := fun _ => 1
+  obtain ⟨indexing,pos,_⟩ := harmonic_prescribed_positive N D hN hD dvd ε σ hb hs e
+    (phase e).1 M A t r data ψ sq V act un ram x adm s₀ original
+  have sub (k) : ρ k ⊆ s₀ k := filter_subset _ _
+  have sub' (k) : (ρ k).image tw ⊆ (s₀ k).image tw := image_mono tw (sub k)
+  obtain ⟨C,d,HD,HX,HU,family,full,a,hc,ha,analytic,tz,lifts⟩ := estimates
+  have restricted : ∀ᶠ j in atTop, adjointImageLift (Χ:=Χ) E C d HD HX HU family full
+      (∏ u, 2*(H j u:ℝ)) (ρ j) tw (α₀ j) := by
+    filter_upwards [lifts] with j hj
+    exact harmonic_lift_subset N D C d HD HX HU family full _ (s₀ j) tw (α₀ j) hj _ (sub j)
+  have eligible := harmonic_pattern_eligibility N D hN hD σ hb hs s₀ (fun _ _ => e)
+  have ok : ∀ᶠ n in atTop, (∏ j, (-1:ℝ)^(H (f n) j)) *
+      (∏ w ∈ E, labelSign (squarefreeSigns ι₀ σ e w)) = 1 := by
+    filter_upwards with n
+    simp only [H_eq]
+    exact (eligible.2.2.1 (f n+1) e).mpr
+      ((harmonic_divisible_phase N D hD dvd _ eligible.1 e (f n)).mpr (positive n))
+  have result := harmonic_positive_subsequence (Χ:=Χ) H hh₀ M A x E t r l (squarefreeSigns ι₀ σ e)
+    (harmonicLevelSigns N ε) (fun _ => none) adm ρ tw data
+    (harmonic_rat_outside N D hN hD) ht hw hp hu indexing
+    (fun w _ => (pos w).1) norm h hK hh Z Y (fun n i hi => central n i (sub n hi)) η ν ρ₀ μ₀ mass hm hρ₀ v u hu₀
+    cover ξ s axis ha₀ α₀ W block η₁ m μ hm₁ hμ L₀ sepBlock L₁ base large
+    (fullRay.mono fun k hk i hi => hk i (sub' k hi))
+    C d hc HD HX HU family full a ha analytic tz restricted
+    (onePair.mono fun _ hcut => hcut.mono fun k hk i hi => hk i (sub' k hi)) f hf ok
+  have weight : (fun n => ∏ j : InfinitePlace ℚ, 2*(H n j:ℝ)) = K := by
+    letI : Unique (InfinitePlace ℚ) := ⟨⟨Rat.infinitePlace⟩,fun _ => Subsingleton.elim _ _⟩
+    funext n
+    simp only [Fintype.prod_unique,H_eq,Nat.cast_add,Nat.cast_ofNat,K]
+  rw [← weight]
+  exact ⟨⟨_,_,result.2.2.1,result.2.2.2.1,result.2.2.2.2.2.1⟩,result.2.2.2.2.2.2.2.2⟩
+
+end QuadraticTwists.Hilbert.Hecke

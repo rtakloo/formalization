@@ -11,11 +11,10 @@ records source locations, statement hashes and dependencies for 61 Lean
 declarations corresponding to the 28 numbered results through Section 21.
 
 **Relative** means that Lean checks the deduction under the stated hypotheses
-and external inputs. The ten entries for Sections 22–30 describe earlier work
-outside the classical verification. **Partial** indicates a subresult,
-**Conditional** an argument with a remaining manuscript-specific premise,
-and **Open** an assertion for which this project supplies no Lean proof.
-These labels concern formal coverage.
+and external inputs. See the [Hilbert applications](../../hilbert/coord/Applications.md)
+for the ten results in Sections 22–30. All 38 statement blocks below agree with the
+[corresponding v1 blocks](../../Manuscript.tsv). The page numbers and line ranges
+on this page retain their December 22 meaning.
 
 The [full types](../verification/statements.txt) determine the quantifiers.
 See the [premise register](Premises.md) for the 75 predicate names in the
@@ -52,16 +51,16 @@ preserves the December 13 pagination of the same mathematical statements.
 | [Theorem 20.5](#item-20-5) | 57 | Relative | Arithmetic.Large.theorem20_5 constructs the resonator using MertensAP and the inputs of 20.4. |
 | [Theorem 21.1](#item-21-1) | 59 | Relative | [Rank applications](../QuadraticTwists/ZPolynomialMoments.lean) supply Transfer.from_formulas to the arithmetic proof. The declarations rank_from_formulas, derivative_from_formulas, simple_from_formulas and exponential_from_formulas give the optimized result, derivative thresholds, simple zeros at bounded conductor and the exponential estimate. The event uses a maximum over indices of the specified parity. Uniformity is encoded by arbitrary admissible sequences. The Legendre family, Bonnet recurrence for the specializations and analytic input bundles are explicit parameters. The variational proof uses cutoff profiles. |
 | [Proposition 21.2](#item-21-2) | 60 | Relative | [Closed interval moments](../QuadraticTwists/ZZPolynomialProfiles.lean). The declaration `polynomial_moments_smooth` gives both limits for two arbitrary smooth functions on [0,a], arbitrary fixed real coefficient vectors of the specified parity and finite sums of local Hecke modes. It follows from `polynomial_moments_continuous`. Neither profile has an endpoint condition. The intermediate estimates for `Rank.Test` are applied at fixed cutoff, and the mass bound for translated strips allows removal of the cutoff. The identities `polyY_formula` and `polyE_formula` identify the statistic and kernel. See [Status.md](Status.md) for the representation of local tests, order of limits and interpretation of uniformity. Neither result assumes `Residue.CoefficientLimits`. |
-| [Theorem 22.1](#item-22-1) | 65 | Partial | Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open. |
-| [Corollary 22.2](#item-22-2) | 66 | Open | The arithmetic specialization of the Hilbert result is open. |
-| [Corollary 22.3](#item-22-3) | 66 | Open | The local limiting law and conditioning on boxes are open. |
-| [Lemma 23.1](#item-23-1) | 67 | Open | Local representation theory and construction of test functions remain. |
-| [Lemma 23.2](#item-23-2) | 69 | Open | The local scalar and its arithmetic realization remain. |
-| [Proposition 24.1](#item-24-1) | 70 | Open | The three Hilbert trace expansions, with the given normalization, are open. |
-| [Proposition 27.1](#item-27-1) | 78 | Partial | Hilbert proves shift length selection, bandwidth and final inequalities. Ideal lattice counts and the oscillatory trace argument are open. |
-| [Lemma 29.1](#item-29-1) | 87 | Partial | Hilbert.norm_cancel and change_places prove cancellations after evaluation of local factors. The norm formula and evaluations are open. |
-| [Lemma 29.2](#item-29-2) | 88 | Conditional | Hilbert.Comparison.uniform derives the limit once the analytic approximation and exceptional-set estimates hold. |
-| [Corollary 30.1](#item-30-1) | 91 | Conditional | Hilbert.sign_split and all_patterns prove the counting deduction. Arithmetic sign realization, measure invariance and the quarter on each positive pattern are open. |
+| [Theorem 22.1](#item-22-1) | 65 | Relative | [The quarter lower bound along individual eligible weights](../../hilbert/coord/Applications.md#item-22-1). |
+| [Corollary 22.2](#item-22-2) | 66 | Relative | [The quarter bound when N divides D](../../hilbert/coord/Applications.md#item-22-2). |
+| [Corollary 22.3](#item-22-3) | 66 | Relative | [Local Hecke statistics and conditioning on boxes](../../hilbert/coord/Applications.md#item-22-3). |
+| [Lemma 23.1](#item-23-1) | 67 | Relative | [Local tests for conductor and sign conditions](../../hilbert/coord/Applications.md#item-23-1). |
+| [Lemma 23.2](#item-23-2) | 69 | Relative | [Local scalars and transforms](../../hilbert/coord/Applications.md#item-23-2). |
+| [Proposition 24.1](#item-24-1) | 70 | Relative | [Three trace estimates for a common choice of tests](../../hilbert/coord/Applications.md#item-24-1). |
+| [Proposition 27.1](#item-27-1) | 78 | Relative | [Average bound for the regular orbits](../../hilbert/coord/Applications.md#item-27-1). |
+| [Lemma 29.1](#item-29-1) | 87 | Relative | [Normalization of the harmonic weights](../../hilbert/coord/Applications.md#item-29-1). |
+| [Lemma 29.2](#item-29-2) | 88 | Relative | [Uniform removal of harmonic weights](../../hilbert/coord/Applications.md#item-29-2). |
+| [Corollary 30.1](#item-30-1) | 91 | Relative | [Atkin–Lehner patterns at squarefree level](../../hilbert/coord/Applications.md#item-30-1). |
 
 <a name="item-1-1"></a>
 
@@ -847,7 +846,7 @@ The errors are uniform in the indicated discriminants.
 
 ## Item 22.1
 
-Theorem 22.1, page 65, TeX lines 5006–5021. **Partial.** Hilbert.Comparison.quarter is the final ordinary-count deduction from approximation, exceptional costs and weighted density. The automorphic and trace arguments are open.
+Theorem 22.1, page 65, TeX lines 5006–5021. **Relative.** [The quarter lower bound along individual eligible weights](../../hilbert/coord/Applications.md#item-22-1). The family has order K. For each q < 1/4 the proportion eventually exceeds q on the weights with the required sign. This is a lower limit, with no balance condition. The finite-union observation after the theorem is a further mathematical deduction.
 
 ```tex
 \begin{theorem}\label{main}
@@ -872,7 +871,7 @@ for each fixed $\eps>0$, or require simply nonvanishing.
 
 ## Item 22.2
 
-Corollary 22.2, page 66, TeX lines 5039–5047. **Open.** The arithmetic specialization of the Hilbert result is open.
+Corollary 22.2, page 66, TeX lines 5039–5047. **Relative.** [The quarter bound when N divides D](../../hilbert/coord/Applications.md#item-22-2). Use the divisibility branch with (−1)^(K/2) D > 0, both in the whole newspace and for each fixed pattern of Atkin–Lehner signs.
 
 ```tex
 \begin{corollary}\label{rational}
@@ -890,7 +889,7 @@ Here the argument $K/2$ uses classical Fourier coefficients.
 
 ## Item 22.3
 
-Corollary 22.3, page 66, TeX lines 5063–5072. **Open.** The local limiting law and conditioning on boxes are open.
+Corollary 22.3, page 66, TeX lines 5063–5072. **Relative.** [Local Hecke statistics and conditioning on boxes](../../hilbert/coord/Applications.md#item-22-3). Use the original representation for the Hecke coordinates. The means range over all admissible weights. The bounds with the central-value event inserted are restricted to eligible weights.
 
 ```tex
 \begin{corollary}\label{hilbertlocal}
@@ -909,7 +908,7 @@ the respective residue cardinalities, as in Section~\ref{intro}.
 
 ## Item 23.1
 
-Lemma 23.1, page 67, TeX lines 5148–5156. **Open.** Local representation theory and construction of test functions remain.
+Lemma 23.1, page 67, TeX lines 5148–5156. **Relative.** [Local tests for conductor and sign conditions](../../hilbert/coord/Applications.md#item-23-1). The approximation is uniform on the tempered dual with a common conductor bound for the supports. The indicated conductor cutoffs are exact.
 
 ```tex
 \begin{lemma}\label{localtest}
@@ -927,7 +926,7 @@ For $r\ge2$ the multiplier $\1_{a(\sigma)\le r}$ is available exactly.
 
 ## Item 23.2
 
-Lemma 23.2, page 69, TeX lines 5285–5298. **Open.** The local scalar and its arithmetic realization remain.
+Lemma 23.2, page 69, TeX lines 5285–5298. **Relative.** [Local scalars and transforms](../../hilbert/coord/Applications.md#item-23-2). Use the same normalized Kirillov model, shell vector, Haar measures and additive character in both scalar identities.
 
 ```tex
 \begin{lemma}\label{localscalar}
@@ -950,7 +949,7 @@ If $db$ gives $\OO_v$ mass one, then
 
 ## Item 24.1
 
-Proposition 24.1, page 70, TeX lines 5404–5421. **Open.** The three Hilbert trace expansions, with the given normalization, are open.
+Proposition 24.1, page 70, TeX lines 5404–5421. **Relative.** [Three trace estimates for a common choice of tests](../../hilbert/coord/Applications.md#item-24-1). The three estimates use common spectral data. The identification of the real part of the regular remainder with that remainder on these tests uses the inversion argument in the input notes.
 
 ```tex
 \begin{proposition}\label{traces}
@@ -977,7 +976,7 @@ can also depend on $F,S$ and the local test functions.
 
 ## Item 27.1
 
-Proposition 27.1, page 78, TeX lines 5975–5982. **Partial.** Hilbert proves shift length selection, bandwidth and final inequalities. Ideal lattice counts and the oscillatory trace argument are open.
+Proposition 27.1, page 78, TeX lines 5975–5982. **Relative.** [Average bound for the regular orbits](../../hilbert/coord/Applications.md#item-27-1). The geometric estimate applies for 1 ≤ R ≤ K^(2/3). Taking the real part costs at most the complex absolute value and requires no reality assertion for arbitrary tests.
 
 ```tex
 \begin{proposition}\label{prop:quarter}
@@ -994,7 +993,7 @@ For $1\le R\le K^{2/3}$ and every $\eps>0$ one has
 
 ## Item 29.1
 
-Lemma 29.1, page 87, TeX lines 6671–6678. **Partial.** Hilbert.norm_cancel and change_places prove cancellations after evaluation of local factors. The norm formula and evaluations are open.
+Lemma 29.1, page 87, TeX lines 6671–6678. **Relative.** [Normalization of the harmonic weights](../../hilbert/coord/Applications.md#item-29-1). Use the selected vector in each admitted summand for each permitted S. The ordinary smooth Whittaker norm formula and the identification of the tensor on which it is applied are external inputs.
 
 ```tex
 \begin{lemma}\label{normlemma}
@@ -1011,7 +1010,7 @@ Here $\pi$ is spherical off $S$ at finite places.
 
 ## Item 29.2
 
-Lemma 29.2, page 88, TeX lines 6740–6748. **Conditional.** Hilbert.Comparison.uniform derives the limit once the analytic approximation and exceptional-set estimates hold.
+Lemma 29.2, page 88, TeX lines 6740–6748. **Relative.** [Uniform removal of harmonic weights](../../hilbert/coord/Applications.md#item-29-2). The supremum over subsets is inside the weight limsup. Take the product-height limsup before the cutoff tends to infinity. This comparison applies to both signs.
 
 ```tex
 \begin{lemma}\label{locweight}
@@ -1029,7 +1028,7 @@ Uniformly over all subsets $\mathcal A_{\bk}$ of the family in
 
 ## Item 30.1
 
-Corollary 30.1, page 91, TeX lines 6985–6990. **Conditional.** Hilbert.sign_split and all_patterns prove the counting deduction. Arithmetic sign realization, measure invariance and the quarter on each positive pattern are open.
+Corollary 30.1, page 91, TeX lines 6985–6990. **Relative.** [Atkin–Lehner patterns at squarefree level](../../hilbert/coord/Applications.md#item-30-1). The general branch gives a quarter in each positive pattern and pointwise vanishing in every negative pattern. The whole-space eighth through all even weights uses nonempty residual support, equivalently N₀ > 1.
 
 ```tex
 \begin{corollary}\label{allpatterns}

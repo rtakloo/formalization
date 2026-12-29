@@ -1,0 +1,6 @@
+CHECKED 5828 theorems; union of transitive axioms: #[propext, Quot.sound, Classical.choice]
+Lean 4.19.0 · Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+1,541 Hilbert modules imported
+Regression.lean passed
+30,234 outer proposition binder occurrences, counting repetitions
+Combined Lean output SHA-256 b21fd9f46a46aa1ae1390986f60235b88fa4dda736a88fa9f5d7719061b7b2eb

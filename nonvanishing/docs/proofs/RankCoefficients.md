@@ -839,5 +839,5 @@ one-variable nested sums.  Finally the cancellation: the mixed kernel
 (2 - e^{-su} - e^{-tu})/u exponentiates to (1+sJ)(1+tJ) on each index
 separately, so each side carries its own copy of the (21.4)
 cancellation, and the result is identified with `coeffTest`.  Then
-`MixedTrace`.  Sections 22-30 are outside the scope of this
-formalization.
+`MixedTrace`.  For Sections 22–30 see the separate [Hilbert modular
+development](../../../hilbert/README.md).

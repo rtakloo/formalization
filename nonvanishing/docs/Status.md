@@ -163,4 +163,4 @@ assertion must still be checked against the definitions, hypotheses and
 article. The audit computes an axiom set for each of the 9,347 project proofs,
 including private and generated declarations. Their union consists of
 `propext`, `Classical.choice` and `Quot.sound`. Explicit theorem parameters
-remain hypotheses. Sections 22–30 have no coverage claim in this review.
+remain hypotheses. For Sections 22–30 see the separate [Hilbert verification](../../hilbert/coord/Applications.md).

@@ -1,0 +1,50 @@
+# Inputs for the three trace estimates
+
+Proposition 24.1 uses the [three trace estimates](../HilbertHarmonicTraceApplication.lean#L306) with the same choice of Haar measures, local test models and cuspidal decomposition. The representation theory below supplies the hypotheses of this application in §§23–24.
+
+## The space and the local models
+
+Use the trivial central character. Take one Hilbert summand for each cuspidal unitary equivalence class in the projective quotient. Take J to be the cuspidal Hilbert direct sum and each e₀ to be the restriction of J to a single coordinate. The representation is right translation. The [Lean cusp space](../HilbertHarmonicTwistSummands.lean#L132) is the closed span of continuous square-integrable representatives with identically vanishing constant term. Such representatives have zero constant term almost everywhere. Conversely, the smooth cuspidal vectors used in the cuspidal decomposition have continuous representatives with the pointwise identity and span a dense subspace. This identifies the two spaces given the usual smooth cuspidal decomposition. Multiplicity one supplies separation. For bounded intertwiners between irreducible unitary summands, polar decomposition gives the unitary equivalence requested by the Schur hypothesis.
+
+At weight kᵥ = 2Hᵥ ≥ 4 use the weight-kᵥ discrete series, choosing its positive lowest line. The manuscript uses the integral maximal compact of volume one and the real formal degree (kᵥ−1)/(4π). Compare [Knightly and Li, (7)–(8), (16) and Proposition 4.1](https://charlesli.org/math/papers/pethil.pdf). The finite part in the manuscript allows more general exceptional tests than the particular Hecke operators in that reference. The packet argument in Lean supplies their action.
+
+Only for the admitted summands identify x w i with the finite local constituent of that representation. [Blasius, Theorem 1 and §2.2](https://arxiv.org/pdf/math/0511007) applies to the holomorphic cuspidal summands because all weights are even and at least four. This gives temperedness at **all** finite places. No claim of temperedness for every other summand of the cuspidal Hilbert space is needed here. Use the [normalized local model](LocalInputs.md). At nearly every place fix the unit spherical vector. On tuples agreeing with these unit vectors almost everywhere in the sense of all but finitely many places, use the isometric restricted tensor embedding, with the indicated archimedean coordinates. Inputs about standard L-functions concern these same admitted summands. Take G to be the finite standard L-function with the unitary shift. The Euler identity in [harmonicFullRay](../HilbertHarmonicEulerRay.lean) is on a sufficiently far right **real** ray. Entireness is a separate input.
+
+The local uniform dimension bound must be independent of the irreducible representation for each fixed compact open subgroup. Pass to smooth vectors, using the standard equivalence for irreducible unitary representations of the local reductive group. A compact open subgroup contains a congruence subgroup, and its fixed vectors form a subspace of those for that smaller subgroup. Apply [Bernstein, Uniform Admissibility Theorem, p. 43](https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bernst_Lecture_p-adic_repr.pdf#page=43). In the normalized spherical principal series the inducing characters are inverses. The two excluded ratios for reducibility are the absolute value and its inverse. The weak containment input is for normalized induction from unitary characters.
+
+## Real weights
+
+For the [monomial action](../HilbertHarmonicMonomialDisk.lean#L35) set n = k−1 and use the weighted holomorphic disk space with orthonormal monomials √binom(n+j,n) zʲ. On the positive determinant component let A = realDen(g)/(2i√det g) and B = realDen(realFlip·g)/(2i√det g). Then |A|²−|B|² = 1. The fractional transformation sends z to (Az−B)/(conj A−conj B z), with multiplier (conj A−conj B z)^(−k). In the right translation convention the matrix with rows (A,−B) and (−conj B,conj A) reverses multiplication, so substitution gives the representation law. The even exponent makes the formula independent of scalar representative. For a rotation, A = exp(iθ) and B = 0, giving rates k+2j. Use the reflected action on the second copy, interchanging the copies on realFlip. The constant function on the first copy transforms by the multiplier alone. Its binomial expansion gives the conjugated constant and ratio in the expansion field.
+
+Take the smooth globalization for the auxiliary smooth space. Its inclusion in the Hilbert completion is continuous and intertwining, and the lowest vector belongs to it. For the unipotent character with positive real frequency use uniqueness of continuous Whittaker functionals. [Casselman, Hecht and Miličić, Theorem 9.2](https://www.math.utah.edu/~milicic/Eprints/whittaker.pdf#page=35) gives the dimension bound for the nondegenerate character. This is an at-most-one assertion.
+
+## Boundedness
+
+The individual pointwise bound is for all continuous L² representatives with the indicated level, archimedean equations and vanishing constant term. It does not require a bound uniform in the level or the weight. To use [Michel and Venkatesh, S2a and S3b](https://arxiv.org/pdf/0903.3591#page=28), one must first have a smooth cuspidal vector. In the local chart in [harmonicArchPoint](../HilbertHarmonicArchEvaluation.lean#L124), integrate the holomorphic function of s against a smooth radial function of integral one supported in a small disk about zero. The mean value property reproduces its value at zero. Retain the height multiplier in that integral. Average the rotation variable against the inverse weight character. The affine coordinates and rotation give a local real group chart with smooth nonzero Haar density, so dividing by the density produces a smooth compactly supported averaging kernel. Apply this at every real place, and average over the compact open finite level. This realizes the function as a smoothing convolution of itself. For the resulting smooth cuspidal vector the two Sobolev inequalities give essential boundedness. Continuity and full support upgrade the estimate to pointwise boundedness.
+
+## Identifications used in the application
+
+Use [Raghuram and Tanabe, Theorems 4.8 and 4.9](https://arxiv.org/pdf/1102.1864v1#page=30) for the cuspidal multiplicity and factorization statements. In the normalized local principal series [Jacquet and Langlands, Theorem 3.3](https://publications.ias.edu/sites/default/files/Automorphic-forms-on-GL2.pdf#page=54) excludes precisely the two ratios above. For an unramified character with uniformizer value β paired with its inverse, these are β² = q and β² = 1/q. For the standard function use [Jacquet and Langlands, Theorem 11.1](https://publications.ias.edu/sites/default/files/Automorphic-forms-on-GL2.pdf#page=177) on the cuspidal representation. Restrict absolute convergence to a right real ray. Removing the archimedean factors preserves entireness since their reciprocals are entire. Fix the same unitary normalization throughout.
+
+
+### Identifying the real representations
+
+At one real place contract a nonzero admitted vector against a vector of the complementary Hilbert tensor product. Density of elementary tensors gives a nonzero contraction. This bounded map preserves the rotation law and strong holomorphy. Normalize its value to a unit vector v in the local irreducible representation π. For z = x+iy in the upper half-plane, take g_z represented by the matrix with rows (y,x) and (0,1). The resulting holomorphic function F(z) = y^(−k/2) π(g_z)v has squared norm y^(−k). With the first variable of the inner product conjugate-linear,
+
+    ⟨F(z), F(w)⟩ = ((w − conj z)/(2i))^(−k).
+
+Both sides are antiholomorphic in z, holomorphic in w and agree on the diagonal. Mixed derivatives on the diagonal determine all coefficients of the local power series. Analytic continuation gives the identity on the full product.
+
+In the disk model the corresponding normalized orbit of the constant vector, in the variable u, is
+
+    (2/(1−iz))^k (1−((1+iz)/(1−iz))u)^(−k).
+
+Its binomial expansion gives the same kernel. The parameter (1+iz)/(1−iz) runs over the disk, so the orbit spans densely by uniqueness of power series. Equality of kernels identifies this disk isometrically with the closed span of F. For each positive determinant element h, the product h g_z is g_(h·z) times a rotation. Equality of the weight-k rotation characters thus makes the isometry equivariant. Reflection gives a second copy with negative rotation weights, orthogonal to the first. Their sum exhausts the local representation by irreducibility. Conversely take the positive lowest vectors at all real places and a nonzero finite tensor in the same restricted tensor embedding. The orbit formula and the rotation law give admission. This identifies the positive lowest line without counting the reflected copy separately.
+
+### Reality of the regular orbital sum
+
+For the second moment [ttFullRange](../HilbertTTThreeRows.lean#L149) bounds the real part of the regular sum. For the exceptional spectral tests [spectral_inversion](../HilbertSpectralInversion.lean#L19) gives f(g⁻¹) = conj f(g). This equality survives pullback to the original group. The real-place projector has the same symmetry, and the good-place factors are real. In the projective group the inverse of the [regular matrix](../HilbertTTRegularChange.lean#L39) with rows (ab,at) and (b,1) has representative
+
+    ((1/(ab), −t/b), (−1/a, 1)).
+
+Thus inversion fixes t and replaces (a,b) by (−1/b,−1/a). This substitution preserves product multiplicative Haar measure, so each exceptional and real orbital integral equals its conjugate. Products, the absolutely convergent sum and division by the real normalization preserve reality. This identification and the representation-theoretic arguments above are mathematical steps outside Lean. The separate geometric bound in Proposition 27.1 allows arbitrary complex exceptional tests and needs no reality assertion.

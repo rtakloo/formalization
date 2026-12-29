@@ -9,8 +9,8 @@ The classical verification covers Sections 1–21 relative to the [stated
 hypotheses](docs/Premises.pdf). For [Proposition 21.2](docs/Claims.md#item-21-2)
 the two profiles may be chosen independently and need not vanish at the
 right endpoint. [Theorem 21.1](docs/Claims.md#item-21-1) retains the earlier
-optimization with cutoff profiles. Sections 22–30 concern Hilbert modular
-forms and lie outside the formal verification claim.
+optimization with cutoff profiles. The [Hilbert modular development](../hilbert/README.md)
+covers Sections 22–30 and uses this classical library.
 
 ## Reproduce
 
