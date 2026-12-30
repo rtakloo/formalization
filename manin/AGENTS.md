@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §3 | Prove stabilization and expand the geometric products | Finite sublevels, repeated primes and uniformity below each center |
-| Formalizer B, §3 | Prove orthant support and restricted product exhaustion | Measurable subsets, tail masses and untwisted domination |
+| Formalizer A, §3 | Derive the finite cylinder formula | Product marginals, references and the same ambient measure |
+| Formalizer B, §3 | Realize the finite exponent parametrization | Prime multiplicities, log norms and phases |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

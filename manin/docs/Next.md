@@ -20,9 +20,9 @@ The register records uses of earlier implications. When an application supplies 
 
 Continue Steps 2 and 3 of Lemma 3.3, v1 pp. 25–26.
 
-1. Apply [the window lemma](../Manin/WindowStable.lean) and [the exhaustion reduction](../Manin/Exhaustion.lean) to the actual ideal sum. Prove uniform boundedness on translates using the finite product of one-dimensional variation bounds. [Orthant support](../Manin/Orthant.lean) is available for the limiting measure from the finite operators.
-2. Expand finite geometric products using ideal factorization. Prove the restricted product exhaustion with the reference masses, first for untwisted local finiteness and then for general tests by domination. Include bounded Borel windows.
-3. Extend the tensor calculation to arbitrary continuous compact tests, including the empty family. Apply the finite exceptional factors after obtaining the uniform bound. Identify the grouped Euler product in the main term.
+1. Derive the [two cylinder formulas](../Manin/CylinderAction.lean) from the finite-coordinate marginals of the restricted product. Realize the shifts, phases, weights and original operators from the same local data.
+2. Apply [the finite exponent calculation](../Manin/EulerFinsupp.lean) to actual ideals prime to the prescribed places. Verify the multiplicities, the degree estimates and summability, and group the local zeta factors for the main term.
+3. Prove the bounded Borel form of (3.5). [The compact-test argument](../Manin/GoodVolumes.lean) now covers arbitrary continuous compactly supported tests under the tensor and indexing hypotheses. [The exceptional factors](../Manin/TwistedProduct.lean) are combined as one finite measure and an integrable weight.
 4. Check the arithmetic inputs in [IdealSources.md](IdealSources.md). Continue the Tauberian argument of Lemma 8.1 as a separate dependency.
 
 ## Remaining work in §4

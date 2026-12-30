@@ -26,7 +26,19 @@ For an index i, write N(i) for its norm and χ(i) for its weight. [Partial summa
 
 [The exhaustion reduction](../Manin/Exhaustion.lean) uses stabilization of the inverse products below t and a tail factor tending to one. The original finite convolutions with that factor then tend to R D(t), where R is the limiting corrected operator and D is the bounded continuous ideal sum. Given pointwise convergence of the cylinder integrals to J(t), the translated limit of D gives the translated limit of J, multiplied by the grouped product of masses.
 
-The formal result does not yet identify the limiting operator as integration against the limiting measure on every bounded Borel test. The arithmetic application must supply the local error kernel, degree data and summability both for the twists and for the untwisted estimates. For (3.5) the remaining steps include expansion over ideals, the reference mass tail and exhaustion. In the nonvanishing case keep the local integral and its Euler corrections together throughout the infinite product.
+### From geometric products to cylinder limits
+
+[Geometric expansion](../Manin/GeometricExpansion.lean) sums over all tuples of nonnegative exponents at the primes of each finite initial segment of places. Absolute summability justifies multiplication and permits repeated shifts. [Euler indexing](../Manin/EulerWindow.lean) identifies these exponents with an exhausting family of indices and converts the inverse products to a stabilized ideal sum. It suffices to give [one global factorization](../Manin/EulerFinsupp.lean) by finitely supported exponent vectors with the correct additive log norms and multiplicative weights. The arithmetic equivalence is still required.
+
+[Tensor variation](../Manin/TensorBoxes.lean) multiplies the one-dimensional window bounds and gives a bounded continuous function of the center. The [tensor limit](../Manin/TensorLimit.lean) first separates the finite sums and the product volume integral. [One scalar partition](../Manin/AxisPartition.lean) on a compact interval serves all coordinates. Its weights sum to one on the interval and at most one everywhere. This gives a finite sum of separated continuous tests vanishing outside a fixed enlarged box. [Uniform error estimates](../Manin/TensorError.lean) for the series and the integral give [the limit for every compact continuous test](../Manin/TensorTest.lean). All these arguments allow an empty index set. The empty product of coefficients is one.
+
+[The reference tail](../Manin/ReferenceTail.lean) starts at n for the first n places, numbered from zero. Positivity and summability of the deviations from one imply convergence of the tail to one. [The good-place result](../Manin/GoodVolumes.lean) applies the operator limit to the reflected test and the bounded tensor sum. It gives one grouped coefficient b, the limit of the partial products of the local masses times their corrections. The limit on the original tests is b times the product of the one-dimensional coefficients times the integral of the test. A missing or nontrivial coordinate contributes zero once its one-dimensional limit is supplied with coefficient zero.
+
+[The cylinder argument](../Manin/CylinderAction.lean) assumes a measurable increasing exhaustion by sets of finite mass. On each set the integral has to equal the original finite product acting on the test, multiplied by the remaining reference masses. The untwisted positive integral has a finite limit at each center. [Continuity from below](../Manin/Cylinder.lean) proves its full integrability. Uniformity comes from the norm of the bounded output function. [Positive majorants](../Manin/Majorant.lean) give the translated ball bound and integrability of twisted tests. Only then do we exhaust the twisted integral.
+
+[Exceptional shifts](../Manin/ExceptionalProduct.lean) can have either sign. [The combined argument](../Manin/TwistedProduct.lean) gives the volume bound on the product and multiplies the translated limit by the integral of the exceptional weight. It uses the same good-place measure, cylinder sets, height and reference masses in the two calculations. It keeps the two sequences of operators separate.
+
+The application must still verify the two cylinder formulas and the finite Euler data, supply the coordinate limits and the actual local estimates and summability, and identify the exceptional product and grouped zeta factors. The test identities do not yet identify the limiting operator with integration against the limiting measure on every bounded Borel set in (3.5).
 
 ## Corollary 3.4
 
@@ -39,7 +51,7 @@ The [one-place calculation](../Manin/DeletePlace.lean) assumes a product measure
 ## Remaining argument
 
 * Prove the good-place first contact decomposition and verify the cited arithmetic and geometric inputs of Lemma 3.2.
-* For Lemma 3.3, justify the convolution regularization, product exhaustion and all local-to-global constants. Prove convergence for tensor tests and then for arbitrary continuous compact tests, including the empty index set.
+* Realize the hypotheses of the preceding reductions on the restricted product of Lemma 3.3. Check all local-to-global constants, the bounded Borel identity and the cases of vanishing and nonvanishing.
 * Complete the global application, density argument and normalization in Proposition 3.1. Discharge the hypotheses used above and in the [Section 4 proof](SectionFour.md).
 
 ## Verification of the 313-theorem checkpoint
@@ -59,3 +71,9 @@ The intermediate audit rejected `lcProof` in compiler-generated helpers for a lo
 Independent mathematical review checked the translation sign, the location of degree-one terms, the strict contraction needed for inversion, the limit on each measurable set outside the orthant and the quantifiers in the stabilization argument. The pointwise cylinder exhaustion and boundedness of the ideal sum are still inputs to the translated-limit application. To avoid circularity, use the convergence of finite positive tests to establish untwisted local finiteness first.
 
 The independent verifier confirmed the fresh root, all names, all direct references and the full axiom closure. Direct file checks and `python3 check.py` passed.
+
+## Verification of the 467-theorem checkpoint
+
+The independent verifier checked 159 modules, all 467 theorem names and 620 direct references against the acyclic 511-entry plan. The 886 entries comprise 885 distinct declarations. The only transitive axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+Direct checks during development identified a missing countable basis instance for the space of centers. The proof now constructs the basis using diagonal natural thresholds, which also work for an empty coordinate set. Other corrections covered the explicit norm-window endpoints, finite product membership, evaluation of the reflected test, measurability of a fixed translation and simplification of real-valued cylinder integrals. Independent mathematical review covered finite geometric expansion, tensor approximation, cylinder exhaustion and the exceptional factors. The missing application data are listed above.

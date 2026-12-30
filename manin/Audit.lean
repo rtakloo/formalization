@@ -190,3 +190,29 @@ run_cmd do
 #print axioms Manin.tendsto_corrected_action
 #check Manin.translated_limit_of_exhaustion
 #print axioms Manin.translated_limit_of_exhaustion
+#check Manin.exists_tensor_limit
+#print axioms Manin.exists_tensor_limit
+#check Manin.regularProduct_localInverse_expansion
+#print axioms Manin.regularProduct_localInverse_expansion
+#check Manin.eventually_inverse_eq_ideal
+#print axioms Manin.eventually_inverse_eq_ideal
+#check Manin.volumeBoxBound_of_majorants
+#print axioms Manin.volumeBoxBound_of_majorants
+#check Manin.translatedMajorants_of_cylinders
+#print axioms Manin.translatedMajorants_of_cylinders
+#check Manin.translated_twist_of_cylinders
+#print axioms Manin.translated_twist_of_cylinders
+#check Manin.goodFactors_of_contacts
+#print axioms Manin.goodFactors_of_contacts
+#check Manin.finiteVolumeLimit_of_euler
+#print axioms Manin.finiteVolumeLimit_of_euler
+#print Manin.CylinderFormula
+#print Manin.EulerIndexing
+#print Manin.GoodFactors
+#print Manin.FiniteVolumeLimit
+#check Manin.eulerIndexing_of_finsupp
+#print axioms Manin.eulerIndexing_of_finsupp
+#check Manin.volumeBoxBound_of_cylinders
+#print axioms Manin.volumeBoxBound_of_cylinders
+#check Manin.twisted_limit_of_cylinders
+#print axioms Manin.twisted_limit_of_cylinders

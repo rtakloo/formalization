@@ -320,10 +320,10 @@ hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic
 hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
 first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
-prime-data	data	open	Lemma 3.3	-	prime-contacts,corrected-mass	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
-ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel	Identify the geometric expansion with ideals supported over the given places
-ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
+ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable	Identify the geometric expansion with ideals supported over the given places
+ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action	Prove regularization and the restricted product convolution identity
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,finite-volumes,cylinder-volume,cylinder-full,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -459,3 +459,54 @@ kernel-orthant-limit	lemma	checked	Lemma 3.3	Manin.kernelMeasure_orthant_of_unif
 regular-action	lemma	checked	(3.5)	Manin.tendsto_regular_action	-	Use exact stabilization below each center to pass to an operator limit
 corrected-action	reduction	checked	(3.5)	Manin.tendsto_corrected_action	regular-action,lower-product,lower-comp,lower-atoms,finite-cancel	Evaluate finite convolutions in the limit including the reference mass tail
 translated-exhaustion	reduction	checked	Lemma 3.3	Manin.translated_limit_of_exhaustion	corrected-action,corrected-mass	Deduce translated convergence and grouped mass product given stabilization, pointwise exhaustion and ideal limit
+axis-partition	lemma	checked	Lemma 3.3	Manin.exists_axis_partition	-	Interpolate on a compact interval using finitely many small neighborhoods
+tensor-approx	lemma	checked	Lemma 3.3	Manin.exists_tensor_approximation	axis-partition	Approximate compact continuous tests by finite sums of separated tests on a fixed enlarged box
+interval-ideal	lemma	checked	Lemma 3.3	Manin.intervalBound_ideal	ideal-variation,ideal-window	Translated interval bound for a norm series
+interval-missing	lemma	checked	Lemma 3.3	Manin.intervalBound_missing	-	The single index at zero has unit variation
+tensor-sublevels	lemma	checked	Lemma 3.3	Manin.finite_tensor_sublevels	-	Coordinatewise finite sublevels give a finite product window
+tensor-variation	lemma	checked	Lemma 3.3	Manin.tensor_variation	-	Multiply coordinate variation bounds to control rectangular windows
+tensor-uniform	lemma	checked	Lemma 3.3	Manin.tensor_ideal_bound	tensor-variation	Uniform norm bound of the tensor sum over all centers
+tensor-test	lemma	checked	Lemma 3.3	Manin.exists_tensor_ideal_test	tensor-uniform,lower-continuous,tensor-sublevels	The full series defines a bounded continuous function of the center
+tensor-error	lemma	checked	Lemma 3.3	Manin.tensor_error_bound	tensor-variation	Uniform tensor sum error bound at fixed support
+tensor-integral-error	lemma	checked	Lemma 3.3	Manin.tensor_integral_error	-	Limit integral error bound at fixed support
+tensor-hasSum	lemma	checked	Lemma 3.3	Manin.hasSum_tensor_ideal	-	Multiply finitely supported series at each center
+tensor-factor	lemma	checked	Lemma 3.3	Manin.tensor_ideal_sum_eq_prod	tensor-hasSum	Tensor sum of a product test factors
+tensor-product-limit	lemma	checked	Lemma 3.3	Manin.tendsto_tensor_ideal_sum	tensor-factor	Coordinatewise escape gives convergence for separated tests
+tensor-integral	lemma	checked	Lemma 3.3	Manin.integral_tensor_test	-	Product integral with the coordinate volume measures
+tensor-product-test	lemma	checked	Lemma 3.3	Manin.tendsto_tensor_ideal_integral	tensor-product-limit,tensor-integral	Product of the scalar coefficients times the product integral
+tensor-linear	lemma	checked	Lemma 3.3	Manin.tendsto_tensor_linear_combination	tensor-product-test,tensor-hasSum	Extend the tensor limit to finite linear combinations
+tensor-compact	reduction	checked	Lemma 3.3	Manin.tendsto_tensor_test	tensor-error,approx-limit,tensor-approx,tensor-linear,tensor-integral-error	Translate an arbitrary continuous compact test using uniform approximation
+tensor-limit	reduction	checked	Lemma 3.3	Manin.exists_tensor_limit	tensor-compact,tensor-test	Obtain the bounded continuous tensor sum and its limit from coordinate estimates
+reference-log	lemma	checked	Lemma 3.3	Manin.reference_log_summable	-	Summability of the logarithmic error
+reference-positive	lemma	checked	Lemma 3.3	Manin.reference_product_pos	reference-log	Nonvanishing product of the positive reference masses
+reference-exp	lemma	checked	Lemma 3.3	Manin.referenceTail_eq_exp	reference-log	Express each reference tail by logarithms
+reference-tail-pos	lemma	checked	Lemma 3.3	Manin.referenceTail_pos	reference-exp	Positivity of each reference tail
+reference-split	lemma	checked	Lemma 3.3	Manin.reference_product_split	reference-exp,reference-log	Split the first n masses from the remaining references
+reference-tail	lemma	checked	Lemma 3.3	Manin.tendsto_referenceTail	reference-exp	Reference tail tends to one
+reference-complex	lemma	checked	Lemma 3.3	Manin.tendsto_referenceTail_complex	reference-tail	Complex scalar tail tends to one
+cylinder-positive	lemma	checked	(3.5)	Manin.integrable_of_cylinder_limit	-	Local integrability and convergence along increasing cylinders imply full integrability for a nonnegative test
+cylinder-dom	lemma	checked	(3.5)	Manin.tendsto_cylinder_dominated	cylinder-positive	Exhaustion for a dominated complex test
+operator-mul-sum	lemma	checked	(3.5)	Manin.hasSum_mul_operators	-	Multiply summable series of operators under product summability
+atom-mul-sum	lemma	checked	(3.5)	Manin.hasSum_atomShift_mul	operator-mul-sum,atom-mul,atom-norm	Absolutely summable product of two atomic series
+atom-expansion	lemma	checked	(3.5)	Manin.regularProduct_atom_expansion	atom-mul-sum	Expand ordered products of series over dependent families of indices
+inverse-expansion	lemma	checked	(3.5)	Manin.localInverse_expansion	atom-expansion,atom-series	Sum over all exponents in one local geometric product
+multi-expansion	lemma	checked	(3.5)	Manin.regularProduct_localInverse_expansion	atom-expansion,inverse-expansion	Sum over all exponents above finitely many places
+inverse-test	lemma	checked	(3.5)	Manin.hasSum_regularInverse_apply	multi-expansion,atom-action	Evaluate the finite-place expansion on a test at one center
+inverse-stable	reduction	checked	(3.5)	Manin.eventually_inverse_eq_ideal	lower-stable,inverse-test	Uniform stabilization below each fixed center given the exponent indexing
+majorant-box	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_majorants	-	Enclose each translated ball under a compact continuous test
+majorant-twist	lemma	checked	Lemma 3.3	Manin.twisted_test_of_majorants	-	Absolute integrability and uniform bounds by domination
+good-factors	reduction	checked	Lemma 3.3	Manin.goodFactors_of_contacts	prime-contacts	Include nonnegative shifts and deduce strict contraction
+good-operator	reduction	checked	Lemma 3.3	Manin.exists_good_operator	corrected-action,corrected-mass,reference-complex	One operator for all stabilized sums, with the grouped mass and the reference tail
+cylinder-majorants	reduction	checked	Lemma 3.3	Manin.translatedMajorants_of_cylinders	cylinder-positive	Obtain global positive integrability and bounds from limits on finite cylinders
+cylinder-twist	reduction	checked	Lemma 3.3	Manin.translated_twist_of_cylinders	majorant-twist	Identify the integral at every center by exhaustion and give its translated limit
+test-reflect	lemma	checked	Lemma 3.3	Manin.exists_reflected_test	-	Represent a reflected compact test by a bounded continuous function
+finite-volumes	reduction	checked	Lemma 3.3	Manin.finiteVolumeLimit_of_euler	test-reflect,good-operator,tensor-limit,inverse-stable,tensor-sublevels,centers-countable	Convergence for the original finite products with the grouped Euler coefficient
+centers-countable	lemma	checked	Lemma 3.3	Manin.center_countably_generated	-	Diagonal integer thresholds are cofinal for centers in a finite real product
+euler-finsupp	lemma	checked	(3.5)	Manin.eulerIndexing_of_finsupp	-	Restrict a global finite-support factorization to initial sets of places
+exceptional-volume	lemma	checked	Lemma 3.3	Manin.volumeBoxBound_prod_add	-	Independent finite exceptional shifts preserve uniform volume bounds
+exceptional-integrable	lemma	checked	Lemma 3.3	Manin.integrable_exceptional_product	-	Absolute integrability of a translated product test with integrable exceptional weights
+exceptional-action	lemma	checked	Lemma 3.3	Manin.integral_exceptional_product	exceptional-integrable,box-action	Identify the exceptional contribution as convolution at the shifted center
+cylinder-sigma	lemma	checked	Lemma 3.3	Manin.sigmaFinite_of_cylinders	-	Finite mass cylinders covering the good places suffice for sigma finiteness
+cylinder-volume	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_cylinders	cylinder-sigma,exceptional-volume,majorant-box,cylinder-majorants	Bound translated volumes on the full product from the untwisted finite limits
+cylinder-full	reduction	checked	Lemma 3.3	Manin.twisted_limit_of_cylinders	cylinder-sigma,cylinder-majorants,cylinder-twist,preserve-shift,box-operator-mass,exceptional-action	Combine both finite limits and cylinder formulas with the exceptional integral
+restricted-cylinders	data	open	(3.5)	-	reference-split,reference-tail-pos	Realize both cylinder formulas for the same restricted product and the given local measures
