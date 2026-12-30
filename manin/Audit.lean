@@ -53,3 +53,6 @@ run_cmd do
 #print axioms Manin.jointLimit_of_chart
 #check Manin.sectionFour_of_localizedMeasures
 #print axioms Manin.sectionFour_of_localizedMeasures
+#check Manin.count_upper_of_smoothing
+#check Manin.sectionFour_of_vagueProducts
+#print axioms Manin.sectionFour_of_vagueProducts

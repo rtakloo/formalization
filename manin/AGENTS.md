@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §4 | Formalize the product-test version of (4.8) and cutoff independence | Continuous compactly supported tests and the correct powers of log B |
-| Formalizer B, §4 | Construct finite localized measures and their explicit integral formulas | Handle weights zero and complex-valued tests |
+| Formalizer A, §4 | Prove the normalized transverse Haar integral for (4.8) | Include rank one and arbitrary Haar normalization |
+| Formalizer B, §4 | Control the variation and transverse compact support on contributing summands | Fixed compact domain independent of B for B ≥ 2 |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

@@ -2,7 +2,17 @@
 
 The initial checkpoint is [c4f3a1b](https://github.com/rtakloo/formalization/commit/c4f3a1b958c244e707de37992dd0c099f1043fec). This round works on the final argument of [Proposition 4.3, pp. 29–32](https://arxiv.org/pdf/2612.37749v1#page=29). The argument after the translated limit also applies to (S). The proposition as stated concerns (H) and (G).
 
-## Latest conditional result
+## From continuous product tests to sharp intervals
+
+[The latest implication](../Manin/FromProducts.lean) replaces the localized measure assumption by [continuous product-test convergence](../Manin/Products.lean) from (4.8). The finite cutoff sum equals the full sum for B > 1 and is independent of any larger valid support bound.
+
+For a fixed interval [a,c], [choose one compact cutoff](../Manin/Localization.lean) equal to one there. Use an upper displacement bound at least c. If z is a complex weight and m ≥ ‖z‖, the three real weights m, m + Re z and m + Im z are nonnegative. The coefficients −1−i, 1, i reconstruct z. [The limiting densities](../Manin/CutoffDensity.lean) use the norm bound on each of the two integrals and β ≥ 0. [The discrete measures](../Manin/PositiveMeasures.lean) allow zero weights and repeated locations.
+
+Apply the product limit with both the original tests and their norms. This yields [convergence of the three pieces](../Manin/ComplexLocalization.lean) for every bounded continuous displacement test. Their limiting measures are absolutely continuous. The null-endpoint argument recovers the exact sharp sums for every closed subinterval. The construction needs no assumption of interval convergence or of positive total mass for the individual components.
+
+The separate [upper count](../Manin/UpperCount.lean) applies the depth-one tail bound at a larger height L B, with L ≥ exp(2) chosen large enough for all B ≥ 2. Points of height exactly B fall strictly inside the tail. The version for smoothed bounds takes a nonzero anticanonical class directly. It uses neither (4.8) nor the positivity of the leading constant. Proving the smoothed bound for (G) from the group integral remains open.
+
+## Earlier geometric and closure reductions
 
 [The combined implication](../Manin/SectionFourConclusion.lean) now supplies the chart, motion bound, interval passage, slab covering, box mass and closure argument. In the supplied model it proves (5), identifies the two closures and the restriction of the ambient measure, and proves positivity and the counting asymptotic. Its inputs still include the localized weak convergence, the uniform smoothed bound, geometric height and measure data, positive α and β, and the reciprocity inclusions. See the [next assignments](Next.md).
 
@@ -57,3 +67,7 @@ An independent verifier checked all 18 theorems in a separate Lean session. An i
 The individual Lean checks, full library build and `python3 check.py` succeeded after all imports and register entries were assembled. A preliminary plan check caught an unfinished import list while the chart module was being written. An earlier text scan flagged an English word in a comment, which was rephrased. The final 65-entry graph is acyclic. The kernel audit covered 107 project declarations, with only `propext`, `Classical.choice` and `Quot.sound`. The checker now compares imported public theorem names with the register, excluding generated declarations without source ranges, private names and projections. These exclusions do not apply to the axiom audit.
 
 An independent verifier enumerated the environment separately and checked all 45 theorem axiom reports. Reviewers checked modules they did not author against the source, including the rank-one case, the strip endpoints, the fixed bump and the order of the closure argument. This is a count of Lean declarations, not of completed manuscript results.
+
+## Verification of the 72-theorem checkpoint
+
+The full build, direct Lean checks and `python3 check.py` passed. The register has 91 nodes. An initial plan check exposed a missing control entry, now restored. Independent review corrected the dependency of the chart construction on nonvanishing of the class. The upper count uses this hypothesis separately. The independent verifier reproduced the declaration count of 156 and checked each public theorem. All axiom reports were confined to `propext`, `Classical.choice` and `Quot.sound`. The mathematical review covered the cutoff, the three positive measures, the interval endpoints and the final application. Convergence for continuous product tests remains an input.

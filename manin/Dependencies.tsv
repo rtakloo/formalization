@@ -16,11 +16,33 @@ support	reduction	checked	(1.6)	Manin.translatedConeSupport_of_generator_bounds	
 pairing	data	open	Introduction p.3	Manin.LogHeightPairing	geometry	Anticanonical evaluation equals logarithmic height
 slice-mass	data	open	(2)	Manin.SliceSupport	geometry	Slice measure carried on the normalized slice
 dual-norm	lemma	checked	§4 p.31	Manin.norm_le_of_nonneg_on_ball	-	Norm of an arbitrary dual-cone functional via an inner ball
-vague	paper	open	(4.8)	-	support,translated,boxes,slice	Vague convergence including height displacement
 control	reduction	checked	§4 p.31	Manin.compactControl_of_translatedCone	support,slice,pairing,slice-mass,dual-norm	One compact set for heights and slice
-localization	paper	open	(4.8)	Manin.LocalizedMeasures	vague	Construct localized finite positive measures representing all subintervals with weak convergence
+cutoff-exists	lemma	checked	§4 p.31	Manin.exists_displacement_cutoff	-	Compact support has a displacement upper bound
+window-log	lemma	checked	§4 p.31	Manin.mem_exp_window_iff	-	Finite height window is a log displacement cutoff
+window-interval	lemma	checked	§4 p.31	Manin.filter_window_eq_intervalPoints	window-log	Filter a larger common window to a closed subinterval
+product-sum	lemma	checked	(4.8)	Manin.hasSum_productSum	window-log	Cutoff sum gives the complete discrete integral
+cutoff-change	lemma	checked	(4.8)	Manin.productSum_cutoff_independent	product-sum	Changing the support bound preserves the sum
+vague	paper	open	(4.8)	Manin.VagueProducts	support,translated,boxes,slice	Continuous product tests including compactly supported real displacement tests
+atom-int	lemma	checked	§4 p.31	Manin.integral_weightedDiracs_fun	-	Finite atomic integration, including repeated locations
+atom-bc	lemma	checked	§4 p.31	Manin.integral_weightedDiracs	atom-int	Integrate a bounded continuous test
+atom-interval	lemma	checked	§4 p.31	Manin.weightedDiracs_real_Icc	atom-int	Atomic mass of the closed interval
+density-ac	lemma	checked	§4 p.31	Manin.finiteDensity_absolutelyContinuous	-	Finite density gives an absolutely continuous measure
+density-interval	lemma	checked	§4 p.31	Manin.finiteDensity_real_Icc	-	Mass of the closed interval for a density
+density-bc	lemma	checked	§4 p.31	Manin.integral_finiteDensity	-	Integrate a bounded continuous test against a density
+piece-pos	lemma	checked	§4 p.31	Manin.component_nonneg	-	Three positive weights for a dominated complex number
+piece-recover	lemma	checked	§4 p.31	Manin.recover_components	-	Recover a complex number by fixed coefficients
+piece-sum	lemma	checked	§4 p.31	Manin.sum_component	-	Projection commutes with real weighted finite sums
+piece-integral	lemma	checked	§4 p.31	Manin.integral_component	-	Projection commutes with Bochner integration
+reconstruct-atom	lemma	checked	§4 p.31	Manin.recover_atoms	piece-pos,piece-recover,atom-interval	Recover a finite complex sum on any closed interval
+piece-ac	lemma	checked	§4 p.31	Manin.pieceDensity_ac	density-ac	Absolute continuity of each limiting component
+reconstruct-density	lemma	checked	§4 p.31	Manin.recover_density	piece-pos,piece-recover,piece-integral,density-interval	Recover the limiting integral on any closed interval
+piece-limit	reduction	checked	§4 p.31	Manin.tendsto_pieceAtoms	piece-pos,piece-sum,piece-integral,atom-bc,density-bc	Transfer the two bounded continuous test limits to all components
+weight-tests	reduction	checked	(4.8)	Manin.tendsto_cutoff_weights	vague	Cutoff weights and their absolute values tested against bounded continuous functions
+density-bounds	lemma	checked	§4 p.31	Manin.cutoffDensity_bounds	-	Integrable limiting weights and norm domination for nonnegative beta
+localization	reduction	checked	(4.8) to closed intervals	Manin.localizedMeasures_of_vagueProducts	weight-tests,cutoff-exists,window-interval,density-bounds,reconstruct-atom,piece-ac,reconstruct-density,piece-limit	One triple of measures and one cutoff valid on every subinterval
 endpoints	lemma	checked	§4 p.31	Manin.tendsto_real_Icc_of_weak	-	Closed interval masses converge when the limiting endpoints have mass zero
 interval	reduction	checked	§4 p.31	Manin.intervalTests_of_localizedMeasures	localization,endpoints	Recover the closed interval tests by finite linear combinations
+interval-product	reduction	checked	§4 p.31	Manin.intervalTests_of_vagueProducts	localization,interval	Closed-interval convergence from continuous product tests
 slabs	reduction	checked	§4 p.31	Manin.slabLimits_of_intervalTests	interval,control,cutoff	Remove the compact cutoff in ψ and evaluate the exponential integral
 ratios	data	open	Lemma 4.1	Manin.LocalMetricRatios	geometry	Local norm ratios from linearizations and uniform good places on compact sets
 bump	data	open	§4 pp.27–28	-	geometry	Fixed probability bump carried on a compact set and original height at the identity
@@ -34,7 +56,7 @@ box-mass	reduction	checked	(4.6)	Manin.boxMass_of_smoothedBound	smooth,variation
 dimension	data	open	Introduction p.1	-	geometry	Real Picard space dimension equals the rank b
 class-nonzero	reduction	checked	(2)	Manin.class_ne_zero_of_sliceSupport	slice-mass,factors	Positive slice mass forces the anticanonical class to be nonzero
 split	lemma	checked	§4 p.30	Manin.exists_heightChart	-	Choose transverse coordinates for a normalized functional
-chart	reduction	checked	§4 p.30	Manin.exists_dualChart	split,dimension,class-nonzero	Split off evaluation at the anticanonical class
+chart	reduction	checked	§4 p.30	Manin.exists_dualChart	split,dimension	Split off evaluation given a nonzero anticanonical class
 grid	lemma	checked	§4 p.31	Manin.unitGridCover	-	Cover a cube by unit balls including dimension zero
 pullback	lemma	checked	§4 p.31	Manin.mem_chart_closedBall	-	Bound displacement via inverse chart norm
 cover	reduction	checked	§4 p.31	Manin.slabCover_of_chart	chart,grid,pullback,window	Uniform strip cover by fixed-radius balls
@@ -60,7 +82,11 @@ conclusion	reduction	checked	§4 p.32	Manin.count_and_closure_of_formula5	closur
 chart-limit	reduction	checked	§4 pp.30–32	Manin.formula5_of_chart	comparison,cover,chart	Supply the strip cover and its fixed radius
 joint	reduction	checked	§4 p.32	Manin.jointLimit_of_chart	chart-limit,conclusion	Deduce (5), closure, positivity and count in the chart model
 section-four	reduction	checked	§4 pp.27–32	Manin.sectionFour_of_localizedMeasures	joint,chart,class-nonzero,motion	Smoothing route with chart and motion discharged
-theorem1	paper	open	Theorem 1	-	geometry,section-four,conclusion	Realize hypotheses in H and G and supply the separate S argument
+upper-tail	reduction	checked	Lemma 4.2	Manin.count_upper_of_tailBound	tails,scale	Depth-one tail at enlarged height dominates the original window
+upper-box	reduction	checked	Lemma 4.2	Manin.count_upper_of_boxes	upper-tail,tails	Upper count from box masses and covering
+upper-smooth	reduction	checked	Lemma 4.2	Manin.count_upper_of_smoothing	upper-box,chart,cover,control,motion,box-mass,variation	Count for all B at least two given a nonzero class, without a limit or positive mass
+products-conclusion	reduction	checked	§4 pp.30–32	Manin.sectionFour_of_vagueProducts	section-four,localization	Replace the measure representation and convergence by continuous product tests
+theorem1	paper	open	Theorem 1	-	geometry,products-conclusion,conclusion	Realize hypotheses in H and G and supply the separate S argument
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27
