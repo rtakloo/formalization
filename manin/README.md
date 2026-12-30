@@ -6,7 +6,11 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 **Scope.** We prove conditional analytic deductions on abstract data, plus a geometric lemma. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the first literature input.
 
-## What is proved
+## Latest checkpoint
+
+[The assembled §4 implication](Manin/SectionFourConclusion.lean) takes localized weak convergence, smoothed estimates and geometric hypotheses to the joint limit, closure equalities, positivity and asymptotic count. [Open obligations and next proofs](docs/Next.md) include deriving the localized measures from (4.8), proving the translated limit, and realizing the arithmetic assumptions. The full audit compares public theorem names in Lean with the register, in addition to the source checks.
+
+## Earlier reductions
 
 * [The slice](Manin/Slice.lean) is compact if the chosen class lies in the interior of the cone in a finite-dimensional real normed space. A closed ball of radius r inside the cone gives the bound ‖t‖ ≤ 1/r on the slice. Applying this to −K requires Lemma 1.2 and the interpretation of bigness.
 * [The continuous test limit](Manin/Specialization.lean) implies the normalized counting limit by taking both tests to be 1. The sentence following [equation (5)](https://arxiv.org/pdf/2612.37749v1#page=4) matters because the second test may lack compact support. [Positivity of the leading coefficient then gives asymptotic equivalence](Manin/Counting.lean).

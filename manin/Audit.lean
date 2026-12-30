@@ -1,5 +1,7 @@
 import Manin
 import Lean.Util.CollectAxioms
+import Lean.DeclarationRange
+import Lean.ProjFns
 
 /- Enumerate imported project declarations, including generated ones. Use the
 kernel environment for transitive axioms. Public statements are listed below
@@ -9,11 +11,25 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
-  let mut roots := #[]
-  for (n, _) in env.constants do
-    if let some i := env.getModuleIdxFor? n then
-      if (`Manin).isPrefixOf env.header.moduleNames[i]! then
-        roots := roots.push n
+  let mut roots : Array Name := #[]
+  let mut thms : Array String := #[]
+  for m in env.header.moduleNames, md in env.header.moduleData do
+    if (`Manin).isPrefixOf m then
+      roots := roots ++ md.constNames
+      for ci in md.constants do
+        if let .thmInfo info := ci then
+          let n := info.name
+          if !isPrivateName n && !env.isProjectionFn n && (← findDeclarationRangesCore? n).isSome then
+            thms := thms.push n.toString
+  let mut expected : Array String := #[]
+  for line in (← IO.FS.readFile "Dependencies.tsv").splitOn "\n" do
+    let cols := line.splitOn "\t"
+    if cols[2]? == some "checked" then expected := expected.push cols[4]!
+  let extra := thms.filter fun n => !expected.contains n
+  let missing := expected.filter fun n => !thms.contains n
+  unless extra.isEmpty && missing.isEmpty do
+    throwError "Unexpected theorem names {extra}, missing registered proofs {missing}"
+  logInfo m!"Matched {thms.size} public theorem names to the register"
   if roots.isEmpty then throwError "No Manin declarations found"
   let (_, s) := ((roots.forM CollectAxioms.collect).run env).run {}
   for a in s.axioms do
@@ -30,3 +46,10 @@ run_cmd do
 #check Manin.formula5_of_intervalTests_and_boxes
 #check Manin.count_asymptotic_of_intervalTests_and_boxes
 #print axioms Manin.count_asymptotic_of_intervalTests_and_boxes
+#check Manin.formula5_of_comparison
+#check Manin.count_and_closure_of_formula5
+#print axioms Manin.count_and_closure_of_formula5
+#check Manin.jointLimit_of_chart
+#print axioms Manin.jointLimit_of_chart
+#check Manin.sectionFour_of_localizedMeasures
+#print axioms Manin.sectionFour_of_localizedMeasures

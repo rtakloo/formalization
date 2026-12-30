@@ -1,6 +1,6 @@
 # Working protocol for manin/
 
-Read the repository instructions and the current [register](Dependencies.tsv), [inventory](docs/Inventory.md) and [§4 handoff](docs/SectionFour.md). Apply the installed lean4-formalize, lean4-prove and lean4-review skills. Use lean4-doctor for environment problems and lean4-checkpoint at handoff. Work against [v1](https://arxiv.org/pdf/2612.37749v1) until a version comparison is recorded.
+Read the repository instructions and the current [register](Dependencies.tsv), [inventory](docs/Inventory.md) and [current handoff](docs/Next.md). Apply the installed lean4-formalize, lean4-prove and lean4-review skills. Use lean4-doctor for environment problems and lean4-checkpoint at handoff. Work against [v1](https://arxiv.org/pdf/2612.37749v1) until a version comparison is recorded.
 
 ## Parallel work
 
@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §4 | Derive IntervalTests from (4.8) via localization and endpoint nullity | Covers continuous ψ, including noncompact support |
-| Formalizer B, §4 | Derive CompactControl and SlabCover from the cone geometry and (1.6) | Constant independent of n, with b = 1 included |
+| Formalizer A, §4 | Formalize the product-test version of (4.8) and cutoff independence | Continuous compactly supported tests and the correct powers of log B |
+| Formalizer B, §4 | Construct finite localized measures and their explicit integral formulas | Handle weights zero and complex-valued tests |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 
