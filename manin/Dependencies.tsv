@@ -139,7 +139,34 @@ transport-int	lemma	checked	§4 p.28	Manin.integrable_transportedSum	transport-c
 small-average	lemma	checked	§4 p.30	Manin.tendsto_of_small_averages	-	Approximate a limit by averages supported near the identity
 small-difference	lemma	checked	§4 p.30	Manin.tendsto_of_small_averages_sub	small-average	Separate convergence of the mean and vanishing comparison error
 along-comp	lemma	checked	(4.1)	Manin.translatedAlong_comp	-	Pull back along a convergent family of centers
-mean	paper	open	(4.4)–(4.5)	Manin.MeanLimit	geometry	Identify and evaluate the adelic mean with the correct lattice index
+brauer-eval	data	open	Lemma 2.1	Manin.BrauerEvaluations	geometry	Finite unramified Brauer group with continuous character evaluations
+brauer-id	paper	open	Lemma 2.1	-	geometry	Identify the unramified group with H¹ of the Picard module and its order with beta
+brauer-order	lemma	checked	Lemma 2.1	Manin.brauer_card_pos	-	Positive real order of a finite additive group
+brauer-sum	reduction	checked	Lemma 2.1	Manin.sum_brauer_eval	brauer-eval	Character orthogonality and the simultaneous triviality indicator
+brauer-clopen	reduction	checked	§4 p.32	Manin.isClopen_brauerSet	brauer-sum	Clopenness from continuity of the finite sum
+brauer-integral	lemma	checked	(4.5)	Manin.sum_integral_brauer	brauer-sum	Integrated character formula on a measurable preimage
+volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry	Bound masses of all translated boundary windows
+volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry	Trivial character and real compact boundary tests
+volume-ramified	paper	open	Proposition 3.1	-	geometry	Vanishing for classes outside Br_X and full complex statement
+volume-unramified	reduction	checked	Proposition 3.1	Manin.untwisted_iff_unramified	brauer-eval,volume-zero	Absorb unramified evaluations into continuous adelic tests
+volume-majorant	lemma	checked	§4 p.29	Manin.box_test_majorant	volume-bound	An integrable majorant with mass bounded uniformly in the center
+volume-integrable	lemma	checked	§4 p.29	Manin.integrable_box_test	volume-majorant	Continuous tests in the volume limit are integrable
+volume-uniform	lemma	checked	§4 p.29	Manin.norm_integral_box_test_le	volume-majorant,volume-integrable	Uniform bound on all restricted integrals
+brauer-box	reduction	checked	(4.5)	Manin.sum_integral_brauer_box	brauer-integral,brauer-clopen,volume-integrable	Character sum on the translated adelic window
+volume-restrict	lemma	checked	(4.5)	Manin.untwistedLimit_restrict	volume-zero	Clopen restriction of the untwisted volume limit
+lattice	data	open	§1, eqn:lattice	-	geometry	Identify the boundary and lift coordinates and their measure normalization
+boundary-escape	lemma	checked	(4.5)	Manin.tendsto_boundary_atTop	deep,lattice	Deep translates escape in all boundary coordinates
+marginal-cont	lemma	checked	(4.4)	Manin.continuous_heightMarginal	-	Continuity after integration over the lifts
+marginal-compact	lemma	checked	(4.4)	Manin.compact_heightMarginal	-	Projection bounds support of the marginal
+marginal-index	reduction	checked	(4.5)	Manin.integral_heightMarginal	lattice	Marginal integral equals the lattice index times the test integral
+mean-bound	lemma	checked	(4.4)	Manin.adelicMean_bound	volume-uniform,marginal-cont,marginal-compact	Bound the comparison integral for every translate
+mean-integrable	lemma	checked	(4.4)	Manin.integrable_adelic_test	volume-integrable,marginal-cont,marginal-compact	The integrand is integrable on the Brauer restriction
+mean-boundary	reduction	checked	(4.5)	Manin.meanLimit_of_untwisted	volume-restrict,marginal-cont,marginal-compact,marginal-index	Boundary escape suffices for the limit of the comparison mean
+adelic-data	data	open	§§1–3	Manin.AdelicData	brauer-eval,brauer-id,volume-bound,volume-zero,lattice	Realize data for the restricted adelic product in H and G
+adelic-beta	reduction	checked	Lemma 2.1	Manin.beta_pos_of_adelicData	adelic-data,brauer-order	Positive beta using the supplied order identification
+adelic-clopen	reduction	checked	§4 p.32	Manin.clopen_of_adelicData	adelic-data,brauer-clopen	Clopen Brauer set for these data
+adelic-bound	reduction	checked	(4.4)	Manin.comparisonMean_bound	adelic-data,mean-bound	Uniform comparison bound for these data
+mean	reduction	checked	(4.4)–(4.5)	Manin.meanLimit_of_adelicData	mean-boundary,boundary-escape,adelic-clopen,mean-integrable	Real height-test mean limit on the deep filter
 error	paper	open	(4.7)	Manin.BumpError	-	Prove the comparison on compact directions in G and for all deep translates in H
 family	data	open	Proposition 4.3	Manin.SmoothingFamily	ratios,bump,smooth	Construct the family of normalized finite-level bumps in each case
 small-error	lemma	checked	(4.7)	Manin.smallBumpComparison_of_error	error,family	Choose one admissible law in each neighborhood
@@ -199,8 +226,10 @@ metric-moving	reduction	checked	§4 p.30	Manin.movingFormula4_of_metricShift	met
 metric-common	reduction	checked	§4 p.30	Manin.commonLimits_of_metricShift	metric-compact,metric-restrict,metric-open,metric-box,metric-lower,common	Transfer all common conclusions with the target quotient measure
 shifted-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_shiftedComparison	metric-common,family-box,compact-comparison	Use smoothing estimates for the original metric only
 shifted-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_shiftedComparison	metric-moving,family-box,family-limit	Stronger comparison for the original metric gives the moving limit
-theorem2	paper	open	Theorem 2	-	geometry,shifted-comparison,shifted-moving,moving-four,translated	Realize both direction ranges and the second limit in the required cases
-theorem1	paper	open	Theorem 1	-	geometry,common,shifted-comparison	Realize hypotheses in H and G and supply the separate S argument
+adelic-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_adelicComparison	shifted-comparison,mean,adelic-beta,adelic-clopen	Common conclusions from the explicit adelic comparison
+adelic-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_adelicComparison	shifted-moving,mean	Moving directions from the explicit stronger comparison
+theorem2	paper	open	Theorem 2	-	geometry,adelic-comparison,adelic-moving,moving-four,translated	Realize both direction ranges and the second limit in the required cases
+theorem1	paper	open	Theorem 1	-	geometry,common,adelic-comparison	Realize hypotheses in H and G and supply the separate S argument
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27

@@ -8,6 +8,8 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 ## Latest checkpoint
 
+[The adelic comparison application](Manin/FromAdelic.lean) supplies the actual integral in (4.4), β positivity and clopenness from [the explicit inputs](Manin/AdelicData.lean). The deduction of (4.5) uses the trivial-character limit of Proposition 3.1 on the clopen Brauer restriction and the lattice measure identity. [The finite character sum](Manin/Brauer.lean) and its [integrated form](Manin/BrauerVolumes.lean) are also proved. The arithmetic group identification and the proof of Proposition 3.1 remain open.
+
 [The metric transfer](Manin/ShiftedLimits.lean) gives the compact family version of (4), (5), closures, positivity and the count for the new metric using estimates for the old metric. It also transfers the stronger moving-direction statement when available. The [metric identities](Manin/MetricTransfer.lean) and target quotient normalization remain hypotheses.
 
 [The comparison argument](Manin/FromComparison.lean) now gives (4) uniformly on compact interior directions, (5), the closure statements, positivity and the asymptotic count for the given metric. It takes the smoothed bound, the adelic mean limit, the comparison error and the geometric data as inputs. A separate implication gives the moving-direction limit under the stronger comparison. [Remaining work](docs/Next.md) includes the change of metrics, the arithmetic realization of both comparisons and the separate argument for (S).
@@ -42,6 +44,6 @@ lake exe cache get
 python3 check.py
 ```
 
-`python3 check.py --plan` checks the dependency register, source conventions and inventory consistency. The full command also builds the library and runs [Audit.lean](Audit.lean), which enumerates imported project declarations, checks transitive axioms and prints selected theorem types. Ordinary arguments such as `SlabLimits D` remain mathematical assumptions even when the axiom audit is clean. The register gives intended dependencies including future applications. It is a partial work plan, not a proof extracted from Lean. See [the working protocol](AGENTS.md).
+`python3 check.py --plan` checks the dependency register, source conventions and inventory consistency. The full command also builds the library and runs [Audit.lean](Audit.lean), which enumerates imported project declarations, checks transitive axioms, verifies that direct references between registered theorems are represented by dependency paths, and prints selected theorem types. Ordinary arguments such as `SlabLimits D` remain mathematical assumptions even when the axiom audit is clean. The register gives intended dependencies including future applications. It is a partial work plan, not a proof extracted from Lean. See [the working protocol](AGENTS.md).
 
 [Initial verification and open questions](docs/Checkpoint.md)

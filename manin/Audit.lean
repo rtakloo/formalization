@@ -37,6 +37,51 @@ run_cmd do
       throwError "Unexpected axiom {a}"
   logInfo m!"Audited {roots.size} declarations. Axioms {s.axioms}"
 
+/- Check direct references between registered theorem types and proof terms.
+The work plan may record intermediate steps or extra prerequisites.
+This check intentionally follows register paths through open data nodes too.
+The separate name audit and check.py validate coverage and acyclicity. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mut graph : Std.HashMap String (Array String) := {}
+  let mut ids : Std.HashMap String String := {}
+  for line in (← IO.FS.readFile "Dependencies.tsv").splitOn "\n" do
+    let cols := line.splitOn "\t"
+    if cols.length < 7 || cols[0]! == "id" then continue
+    let deps := if cols[5]! == "-" then #[] else (cols[5]!.splitOn ",").toArray
+    graph := graph.insert cols[0]! deps
+    if cols[2]! == "checked" then ids := ids.insert cols[4]! cols[0]!
+  let mut sources := 0
+  let mut links := 0
+  for m in env.header.moduleNames, md in env.header.moduleData do
+    if !(`Manin).isPrefixOf m then continue
+    for ci in md.constants do
+      let .thmInfo info := ci | continue
+      let some src := ids[info.name.toString]? | continue
+      sources := sources + 1
+      let mut seen : Std.HashSet String := {}
+      let mut todo := graph[src]!
+      for _ in [:graph.size] do
+        if todo.isEmpty then break
+        let mut next := #[]
+        for id in todo do
+          if seen.contains id then continue
+          seen := seen.insert id
+          next := next ++ graph[id]!
+        todo := next
+      let mut counted : Std.HashSet String := {}
+      for dep in info.value.getUsedConstants ++ info.type.getUsedConstants do
+        let some dst := ids[dep.toString]? | continue
+        if counted.contains dst then continue
+        counted := counted.insert dst
+        links := links + 1
+        unless seen.contains dst do
+          throwError "Outside dependency plan: {info.name} ({src}) uses {dep} ({dst})"
+  unless sources == ids.size && sources > 0 do
+    throwError "Found {sources} theorem sources for {ids.size} registered proofs"
+  logInfo m!"Checked {links} direct references among {sources} theorems against the dependency plan"
+
 #check Manin.isCompact_dualSlice
 #check Manin.count_asymptotic_of_formula5
 #check Manin.formula5_of_truncation
@@ -77,3 +122,9 @@ run_cmd do
 #print Manin.MetricShift
 #print axioms Manin.commonLimits_of_shiftedComparison
 #print axioms Manin.movingFormula4_of_shiftedComparison
+#check Manin.sum_integral_brauer_box
+#check Manin.meanLimit_of_untwisted
+#check Manin.commonLimits_of_adelicComparison
+#check Manin.movingFormula4_of_adelicComparison
+#print axioms Manin.commonLimits_of_adelicComparison
+#print axioms Manin.movingFormula4_of_adelicComparison

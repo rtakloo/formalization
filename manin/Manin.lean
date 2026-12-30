@@ -1,1 +1,1 @@
-import Manin.ShiftedLimits
+import Manin.FromAdelic

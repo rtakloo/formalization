@@ -4,18 +4,20 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[commonLimits_of_shiftedComparison](../Manin/ShiftedLimits.lean) derives the compact family version of (4), (5), the closure identities, positivity and the count after a change of metric. [MetricShift](../Manin/MetricTransfer.lean) states the continuous displacement, the two log pairings, the common orbit map and β, and the density change. The chart and quotient measure are for the target. The old metric supplies the [smoothing family](../Manin/BumpFamily.lean), mean limit, comparison estimate and lower bounds on the generators. The stronger comparison in (H) gives the moving conclusion. For (S) use the direct translated and box estimates. All three cases remain open.
+[commonLimits_of_adelicComparison](../Manin/FromAdelic.lean) supplies the explicit adelic mean in the transfer to the changed metric. For (H) and (G), [AdelicData](../Manin/AdelicData.lean) includes the uniform bound and untwisted limit of Proposition 3.1, the normalized chart for the boundary and lift coordinates, nonzero effective boundary classes, the continuous unramified evaluations, β equal to their group order and the Brauer restriction of the ambient measure. The compact comparison yields the common conclusions. A separate deep comparison yields the additional moving limit in (H). The solvable case uses its own argument.
+
+The chart for the comparison is distinct from the target anticanonical chart. The old metric supplies the smoothing estimates and height lower bounds. [MetricShift](../Manin/MetricTransfer.lean) records the displacement and measure identities. All arithmetic realizations are open.
 
 The register records uses of earlier implications. When an application supplies a proof of a hypothesis, the old implication still has an edge to that input. For example, `common-comparison` supplies the translated and box estimates that `common` takes as arguments. Inspect the actual application types in [the Lean audit](../Audit.lean) for residual hypotheses.
 
 ## Next parallel assignments
 
-Identify the adelic mean (4.4) and derive (4.5) from the unramified part of Proposition 3.1 for (H) and (G).
+Prove the group-average formula (4.3) and use it for the extra assertion of Lemma 4.2 in (G).
 
-1. Integrate the character coordinates in the height test using the chart for the boundary classes and chosen lifts. The coordinate product measure pushes back to i_U times the lattice measure. Show the marginal is continuous and compactly supported.
-2. Prove finite character orthogonality and that the simultaneous triviality set is open and closed. Keep the cohomological identification and continuity of evaluations as separate inputs.
-3. Apply the trivial-character volume limit to the continuous adelic test multiplied by the clopen Brauer indicator. Verify the integrated character-sum formulation too. Account for the factor β/i_U and the choice of coordinate measures. Check which integrability conditions follow from the bounded box mass.
-4. Supply the resulting mean limit in the comparison applications. Verify signs, index cancellation, direction quantifiers and the residual hypotheses independently.
+1. For a closed discrete subgroup Γ and compactly supported continuous f, prove that the sum of translates is locally finite, continuous and uniformly bounded. Check invariance and right level.
+2. Use the volume bound to establish integrability and uniform bounds for the periodized integrals.
+3. Derive the group-average identity by translating each term using left Haar invariance. Retain the inverse height in the change of density to ν. Justify interchanging sums with integration using a common finite window on the bump support.
+4. Deduce the smoothed bound and supply it to the existing upper count. Verify the precise hypotheses, including how the group height relates to the boundary coordinates and what measure normalization is used.
 
 ## Remaining work in §4
 
@@ -24,6 +26,6 @@ Identify the adelic mean (4.4) and derive (4.5) from the unramified part of Prop
 
 ## Longer sequence
 
-* Construct finite-level normalized bumps and the explicit mean (4.4). Derive (4.5) from Proposition 3.1 with the correct Brauer sum and lattice index. Establish the actual comparison estimates and the case (G) box bound.
+* Construct finite-level normalized bumps and establish the case-specific comparison estimates. Complete Proposition 3.1, including the ramified assertion, and Lemma 2.1 including the cohomological identification.
 * Realize the geometric and adelic data in §§1–3. Check positive rank and the point case. Record each external result with exact normalization and verified source. Follow the independent branches for (S), (H), (G), the fiber results, examples and Appendix A. Compare every result with its v1 statement, including all subsidiary conclusions, before marking it finished.
 * Run the full checks and an independent mathematical review at each checkpoint. Commit only verified project work on the dedicated branch. If the remote advances unexpectedly, preserve both histories and inspect the difference before integrating.

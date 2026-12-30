@@ -2,6 +2,16 @@
 
 The initial checkpoint is [c4f3a1b](https://github.com/rtakloo/formalization/commit/c4f3a1b958c244e707de37992dd0c099f1043fec). This round works on the final argument of [Proposition 4.3, pp. 29–32](https://arxiv.org/pdf/2612.37749v1#page=29). The argument after the translated limit also applies to (S). The proposition as stated concerns (H) and (G).
 
+## The comparison mean
+
+[The comparison mean](../Manin/AdelicMean.lean) uses the measure on the restricted adelic product of the open orbit. Pull back the Brauer set to that product by its map into the ambient adelic space. The factor is β/i, where i is the lattice index in the boundary and lift coordinates. [Integrating out the lifts](../Manin/HeightMarginal.lean) gives a continuous, compactly supported boundary test whose integral is i times the lattice integral. This cancels the denominator. In the arithmetic application the coordinate measure in dimension zero has mass one.
+
+The finite character sum for the unramified group gives β times the simultaneous triviality indicator. This makes the set clopen by continuity. The argument does not require a finite Brauer group of the open orbit. It assumes the evaluation identities and the identification of β with the finite group order.
+
+The paper sums the unramified volume limits in Proposition 3.1. In Lean, [the untwisted limit](../Manin/Untwisted.lean) applies directly to the continuous test φ times the clopen indicator. [The unramified formulation](../Manin/BrauerVolumes.lean) is equivalent, and the finite sum of the integrals equals the integral on the restricted window times the group order. The proof of integrability uses the uniform volume bound in Proposition 3.1, even when the open-orbit measure has infinite total mass. The full ramified assertion remains open.
+
+The mean limit needs escape only in the boundary coordinates. [Each boundary class is assumed nonzero and effective](../Manin/BoundaryEscape.lean) to pass to the stronger filter in the comparison applications. The two charts in [the application](../Manin/FromAdelic.lean) use the same lattice measure. The boundary chart belongs to the adelic comparison, and the anticanonical chart defines the target slice.
+
 ## Change of metric
 
 [The transfer theorem](../Manin/MetricTransfer.lean) uses a continuous displacement m on the compact adelic space. The new multiheight is h(x) + m(x). The weight changes by exp(−κ(m(x))). The common log-height pairing gives the pointwise identity. The corresponding change of density for the adelic measure is a hypothesis of `MetricShift` that still requires arithmetic verification.
@@ -131,3 +141,9 @@ The full build, audit, direct module checks and 205-node plan passed. A first di
 Independent mathematical review checked the signs of the shift and the density, fixed approximation support, integrability, the full-support argument and the two ranges of directions. The verifier extracted 243 direct references among the public theorems from the elaborated statements and proofs. Every reference was present in the transitive closure of the register. This check does not identify hidden assumptions in mathematical definitions.
 
 A separate Lean pass verified all 66 modules and all 181 individual axiom reports. The shifted applications use the original bounds and the target chart and quotient measure.
+
+## Verification of the 204-theorem checkpoint
+
+The full build and audit matched all 204 public theorems and checked 453 declarations. The only transitive axioms were `propext`, `Classical.choice` and `Quot.sound`. The source plan has 234 nodes. The new audit reads direct references from public theorem statements and proof terms. All 274 pairs were connected by paths in the register. A verifier reproduced this result and confirmed that an intentionally removed edge was detected in a separate in-memory test. Definitions, auxiliary declarations and the meaning of premises still need independent review.
+
+Separate verification covered 75 source modules, all 23 new theorem axiom reports and the two resulting application types. Independent review confirmed the continuous indicator argument, the index cancellation and the role of the restricted adelic product. Earlier errors in the finite-index filter rewrite and the indicator integral rewrite were corrected before the direct module checks. The arithmetic realizations in §§1–3 remain inputs to the comparison.
