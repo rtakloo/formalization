@@ -144,3 +144,22 @@ run_cmd do
 #check Manin.vagueSlice_of_translated
 #print Manin.SliceConvergence
 #print axioms Manin.vagueSlice_of_translated
+#check Manin.tendsto_ideal_series
+#check Manin.tendsto_ray_series_of_power_saving
+#check Manin.tendsto_hecke_series
+#check Manin.uniform_place_bound
+#check Manin.exceptional_place_bound
+#print axioms Manin.tendsto_ray_series_of_power_saving
+#print axioms Manin.tendsto_hecke_series
+#print axioms Manin.uniform_place_bound
+#print axioms Manin.exceptional_place_bound
+#check Manin.uniform_place_boxes
+#print axioms Manin.uniform_place_boxes
+#check Manin.tendsto_coprime_series
+#check Manin.tendsto_numberField_series
+#print Manin.RayClassEstimate
+#print axioms Manin.tendsto_coprime_series
+#print axioms Manin.tendsto_numberField_series
+#check Manin.ideal_totient_ratio
+#check Manin.tendsto_deleted_prime_series
+#print axioms Manin.tendsto_deleted_prime_series

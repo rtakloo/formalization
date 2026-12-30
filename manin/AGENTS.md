@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §3 | Delete one local factor for Corollary 3.4 | Uniform estimates and exceptional places |
-| Formalizer B, §3 | Prove partial summation for Lemma 3.3 | Endpoint conventions, uniform interval control and the character cases |
+| Formalizer A, §3 | Bound the first-order local cancellation error | Uniform degree bound and higher residue degrees |
+| Formalizer B, §3 | Prove convergence of regularized products | Uniform norms, mass and limit preservation |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

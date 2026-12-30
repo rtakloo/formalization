@@ -2,11 +2,13 @@
 
 A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXiv:2612.37749v1](https://arxiv.org/abs/2612.37749v1). This independent Lake package shares the quadratic twists project's Lean 4.19.0 and Mathlib revision `c44e0c8`. It imports no quadratic twists results.
 
-[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 4 progress](docs/SectionFour.md)
+[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 3 progress](docs/SectionThree.md) · [Section 4 progress](docs/SectionFour.md)
 
-**Scope.** We prove conditional analytic and geometric deductions on abstract data. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the first literature input.
+**Scope.** We prove conditional analytic and geometric deductions on abstract data. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the height inequality. The [ideal-counting audit](docs/IdealSources.md) covers ray classes and their normalization.
 
 ## Latest checkpoint
+
+[The one-dimensional argument of Lemma 3.3](Manin/IdealLimit.lean) now covers weighted ideal sums against arbitrary compactly supported continuous tests. [The rational calculation](Manin/RationalIdeals.lean) proves the limit for positive integers and characters modulo every positive modulus. [The higher-degree calculation](Manin/DeletedPrimes.lean) uses the specified narrow class estimate and proves the deleted Euler product identity on ideals. [Corollary 3.4](Manin/PlaceBoxes.lean) follows for the specified product decompositions and volume hypotheses. The analytic, geometric and arithmetic inputs to Proposition 3.1 remain open.
 
 [Equation (4.8)](Manin/VagueSlice.lean) now holds for arbitrary compactly supported continuous complex tests, conditionally on the interior ray limits, box estimates and the geometric and measure data. The proof identifies the rescaled measure with the normalized pushforward and uses local mass bounds on a common compact support.
 

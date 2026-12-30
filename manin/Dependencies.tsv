@@ -144,9 +144,9 @@ brauer-order	lemma	checked	Lemma 2.1	Manin.brauer_card_pos	-	Positive real order
 brauer-sum	reduction	checked	Lemma 2.1	Manin.sum_brauer_eval	brauer-eval	Character orthogonality and the simultaneous triviality indicator
 brauer-clopen	reduction	checked	§4 p.32	Manin.isClopen_brauerSet	brauer-sum	Clopenness from continuity of the finite sum
 brauer-integral	lemma	checked	(4.5)	Manin.sum_integral_brauer	brauer-sum	Integrated character formula on a measurable preimage
-volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry	Bound masses of all translated boundary windows
-volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry	Trivial character and real compact boundary tests
-volume-ramified	paper	open	Proposition 3.1	-	geometry	Vanishing for classes outside Br_X and full complex statement
+volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry,first-contacts,twisted-volume	Bound masses of all translated boundary windows
+volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry,first-contacts,twisted-volume	Trivial character and real compact boundary tests
+volume-ramified	paper	open	Proposition 3.1	-	geometry,first-contacts,twisted-volume	Vanishing for classes outside Br_X and full complex statement
 volume-unramified	reduction	checked	Proposition 3.1	Manin.untwisted_iff_unramified	brauer-eval,volume-zero	Absorb unramified evaluations into continuous adelic tests
 volume-majorant	lemma	checked	§4 p.29	Manin.box_test_majorant	volume-bound	An integrable majorant with mass bounded uniformly in the center
 volume-integrable	lemma	checked	§4 p.29	Manin.integrable_box_test	volume-majorant	Continuous tests in the volume limit are integrable
@@ -287,3 +287,69 @@ triple-limit	reduction	checked	(4.8)	Manin.sliceConvergence_of_tripleTests	tripl
 slice-product-limit	reduction	checked	(4.8)	Manin.sliceConvergence_of_vagueProducts	vague,triple-limit,limit-locally-finite,limit-product,slice-locally-finite,slice-discrete-test,cutoff-exists	Use the discrete and limiting measures and product limits
 slice-push-limit	reduction	checked	(4.8)	Manin.vagueSlice_of_products	slice-product-limit,slice-map-mass	Vague convergence for the normalized pushforward
 full-vague	reduction	checked	(4.8)	Manin.vagueSlice_of_translated	slice-push-limit,haar-factor,quotient,vague	All compact tests from translated interior rays, boxes and geometric data
+grs	literature	reference	[37] Theorem 1	-	-	Narrow ray class counts in degree at least two, reviewed in docs/IdealSources.md
+ray-descent	literature	reference	Milne CFT V.4.6	-	-	Ray class interpretation of the finite idèle quotient, reviewed in docs/IdealSources.md
+ray-input	data	open	Lemma 3.3	-	grs,ray-descent	Identify ideals, conductor, finite character quotient and residue normalization. Treat degree one separately
+power-saving	lemma	checked	Lemma 3.3	Manin.tendsto_count_of_power_saving	-	An error of order X raised to one minus a positive exponent gives a normalized limit
+norm-windows	data	open	(3.4)	-	ideal-norm,ideal-membership	Identify coprimality to the chosen modulus with omission of the prescribed finite places
+ideal-count	lemma	checked	Lemma 3.3	Manin.ideal_count_bound	-	Linear bound from the counting limit for all positive real thresholds
+ideal-variation	lemma	checked	Lemma 3.3	Manin.ideal_variation_bound	ideal-count	Uniform variation bound on translated half-open log intervals
+ideal-kernel	lemma	checked	Lemma 3.3	Manin.integral_ideal_kernel	-	Integrate the threshold kernel from its first contributing point
+ideal-partial	lemma	checked	Lemma 3.3	Manin.ideal_partial_summation	ideal-kernel	Exact partial summation on the interval open at the left
+ideal-interval	lemma	checked	Lemma 3.3	Manin.tendsto_ideal_interval	ideal-partial	Obtain the interval limit with the character mean and interval length
+ideal-approx	lemma	checked	Lemma 3.3	Manin.exists_ideal_step	-	Dyadic approximation with support retained in the fixed half-open interval
+ideal-window	lemma	checked	Lemma 3.3	Manin.mem_idealWindow	-	Convert a difference of norm windows to a log interval
+ideal-indicator	lemma	checked	Lemma 3.3	Manin.idealTest_indicator	ideal-window	Compute interval tests inside a larger fixed window
+ideal-step	lemma	checked	Lemma 3.3	Manin.tendsto_ideal_step	ideal-indicator,ideal-interval,ideal-approx	Build approximations whose translated sums have the correct limit
+ideal-test	reduction	checked	Lemma 3.3	Manin.tendsto_idealTest	ideal-step,ideal-variation,approx-limit	Control both errors for a continuous test on the fixed window
+ideal-series	reduction	checked	Lemma 3.3	Manin.tendsto_ideal_series	ideal-test,ideal-window	Convergence and limit for the full ideal series of a compact continuous test
+ray-count-input	reduction	checked	Lemma 3.3	Manin.rayClassCount_of_power_saving	power-saving	Normalize the per-class counts for the given data
+ray-class-sum	lemma	checked	Lemma 3.3	Manin.tendsto_ray_class_sum	-	Sum a function of the ray class using common densities
+ray-trivial	lemma	checked	Lemma 3.3	Manin.tendsto_ray_class_trivial	ray-class-sum	Complex count of all ideals in the given windows
+ray-count	lemma	checked	Lemma 3.3	Manin.tendsto_ray_class_count	ray-trivial	Real counting function has the specified asymptotic
+ray-orthogonal	lemma	checked	Lemma 3.3	Manin.sum_ray_character_eq_zero	-	Vanishing of the sum of a nontrivial multiplicative character
+ray-cancel	reduction	checked	Lemma 8.1	Manin.tendsto_ray_class_nontrivial	ray-class-sum,ray-orthogonal	Finite character cancellation by orthogonality
+ray-unit	lemma	checked	Lemma 3.3	Manin.norm_ray_character	-	The values of a finite group character have unit norm
+ray-character	lemma	checked	Lemma 3.3	Manin.tendsto_ray_character	ray-cancel,ray-trivial	Combine both character cases
+ray-interval	reduction	checked	Lemma 3.3	Manin.tendsto_ray_class_interval	ideal-interval,ray-character	Weighted interval limits from class counts
+ray-series	reduction	checked	Lemma 3.3	Manin.tendsto_ray_class_series	ideal-series,ray-count,ray-unit,ray-character	Compact test limit for any specified finite character
+ray-application	reduction	checked	Lemma 3.3	Manin.tendsto_ray_series_of_power_saving	ray-series,ray-count-input	Direct weighted test limit from per-class power savings
+hecke-positive	lemma	checked	Lemma 8.1	Manin.hecke_twist_nonneg	-	The three real coefficient sequences are nonnegative
+hecke-analytic	paper	open	Lemma 8.1	-	hecke-positive	Prove the three equal-residue limits using the analytic continuations and Wiener–Ikehara
+hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic	Extract counts and complex cancellation from the common main term
+hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
+ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
+first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
+ideal-regular	paper	open	(3.5)	-	norm-windows	Prove regularization and the restricted product convolution identity
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
+place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
+place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
+place-product	reduction	checked	Corollary 3.4	Manin.deletePlace_of_volumeBoxBound	place-delete,place-integrate,volume-bound	A finite constant for every fixed product decomposition
+place-map	lemma	checked	Corollary 3.4	Manin.place_bound_of_map	place-delete,place-integrate,place-split	Transport a bound through the measured splitting
+place-uniform	reduction	checked	Corollary 3.4	Manin.uniform_place_bound	place-map,first-contacts,volume-bound	One constant independent of the local restriction, place and center
+place-positive	lemma	checked	Corollary 3.4	Manin.exists_positive_bounded_set	-	A positive mass set of bounded local height from a nonzero local measure
+place-exceptional	reduction	checked	Corollary 3.4	Manin.exceptional_place_bound	place-map,place-positive,volume-bound	Local restriction estimate for each fixed exceptional place
+reference-mass	lemma	checked	Corollary 3.4	Manin.uniform_reference_mass	first-contacts	Positive reference masses tending to one along the cofinite filter have a common lower bound
+place-boxes	reduction	checked	Corollary 3.4	Manin.uniform_place_boxes	place-uniform,reference-mass	Uniform local restriction estimate for each bounded set over all specified good places
+progression-bounds	lemma	checked	Lemma 3.3	Manin.progression_card_bounds	-	Count the complete periods and the final incomplete period
+progression-error	lemma	checked	Lemma 3.3	Manin.progression_card_error	progression-bounds	Real counts in each progression have error at most one
+coprime-window	lemma	checked	Lemma 3.3	Manin.mem_coprimeWindow	-	The exact cutoff on positive integers prime to the modulus
+coprime-class	lemma	checked	Lemma 3.3	Manin.card_coprimeClass	-	Identify a reduced residue class with the full progression
+coprime-error	lemma	checked	Lemma 3.3	Manin.coprimeClass_card_error	coprime-class,progression-error	Common error for the classes of units
+coprime-count	lemma	checked	Lemma 3.3	Manin.tendsto_coprimeClass_count	coprime-error	Each reduced class has density one over the modulus
+rational-residue	lemma	checked	Lemma 3.3	Manin.rational_residue	-	Match the unit count to the product over omitted rational primes
+rational-density	lemma	checked	Lemma 3.3	Manin.rayClassCount_coprime	coprime-count,rational-residue	Realize all class counts in degree one
+rational-series	reduction	checked	Lemma 3.3	Manin.tendsto_coprime_series	coprime-window,rational-density,ray-series	Compact continuous log tests for all unit-group characters and moduli
+ideal-norm	lemma	checked	(3.4)	Manin.one_le_idealNorm	-	Positive integral absolute norm
+ideal-finite	lemma	checked	(3.4)	Manin.finite_idealNorm_le	-	Finiteness of nonzero integral ideals prime to the modulus below any cutoff
+ideal-membership	lemma	checked	(3.4)	Manin.mem_normWindow	ideal-finite	Exact norm-window membership
+field-estimate	reduction	checked	Lemma 3.3	Manin.rayClassCount_of_estimate	ray-count-input,ray-input	Use the fixed-modulus error bound on concrete ideals in degree at least two
+field-series	reduction	checked	Lemma 3.3	Manin.tendsto_numberField_series	field-estimate,ideal-norm,ideal-membership,ray-series	Series limit on actual ideals from the given class map and estimate
+unit-ratio	lemma	checked	Lemma 3.3	Manin.card_units_ratio_of_kernel	-	Proportion of units in a finite ring when the nonunits form the kernel
+power-unit	lemma	checked	Lemma 3.3	Manin.isUnit_of_prime_power_iff	-	Reduction modulo the maximal ideal detects units modulo any positive power
+power-ratio	lemma	checked	Lemma 3.3	Manin.ideal_totient_ratio_prime_power	unit-ratio,power-unit	The unit proportion modulo a prime power is independent of exponent
+ideal-primes	lemma	checked	Lemma 3.3	Manin.mem_ideal_prime_factors	-	Identify the distinct prime divisors of a nonzero ideal
+ideal-totient	lemma	checked	Lemma 3.3	Manin.ideal_totient_ratio	power-ratio	Combine the unit proportions by the Chinese remainder theorem
+deleted-product	lemma	checked	Lemma 3.3	Manin.rayResidue_eq_product	ideal-primes,ideal-totient	Convert the class residue to the exact deleted Euler product
+deleted-series	reduction	checked	Lemma 3.3	Manin.tendsto_deleted_prime_series	deleted-product,field-series	Obtain the finite character test limit with the deleted Euler product
