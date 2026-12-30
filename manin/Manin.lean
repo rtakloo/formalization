@@ -1,1 +1,2 @@
-import Manin.FromAdelic
+import Manin.ComplexGroup
+import Manin.FromGroup

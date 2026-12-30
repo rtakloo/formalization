@@ -35,7 +35,9 @@ run_cmd do
   for a in s.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "Unexpected axiom {a}"
-  logInfo m!"Audited {roots.size} declarations. Axioms {s.axioms}"
+  -- More than one module can emit the same generated equation.
+  let unique := roots.foldl (fun (ns : NameSet) n => ns.insert n) {}
+  logInfo m!"Audited {unique.toList.length} distinct declarations in {roots.size} module entries. Axioms {s.axioms}"
 
 /- Check direct references between registered theorem types and proof terms.
 The work plan may record intermediate steps or extra prerequisites.
@@ -128,3 +130,11 @@ run_cmd do
 #check Manin.movingFormula4_of_adelicComparison
 #print axioms Manin.commonLimits_of_adelicComparison
 #print axioms Manin.movingFormula4_of_adelicComparison
+#check Manin.integral_groupWeight
+#check Manin.upper_of_groupVolume
+#check Manin.upper_of_groupBoundary
+#check Manin.exists_rightLevel_bump
+#check Manin.commonLimits_of_periodComparison
+#print axioms Manin.integral_groupWeight
+#print axioms Manin.upper_of_groupBoundary
+#print axioms Manin.commonLimits_of_periodComparison

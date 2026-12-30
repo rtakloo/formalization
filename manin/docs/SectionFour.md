@@ -2,6 +2,16 @@
 
 The initial checkpoint is [c4f3a1b](https://github.com/rtakloo/formalization/commit/c4f3a1b958c244e707de37992dd0c099f1043fec). This round works on the final argument of [Proposition 4.3, pp. 29–32](https://arxiv.org/pdf/2612.37749v1#page=29). The argument after the translated limit also applies to (S). The proposition as stated concerns (H) and (G).
 
+## The group argument
+
+[The periodization](../Manin/Period.lean) uses the closed discrete subgroup Γ of K. On a compact set a fixed finite sum suffices. Left Γ-invariance then extends a bound on the compact support of the original test to all of K. Right invariance under the chosen level is preserved.
+
+[The unfolding](../Manin/Unfold.lean) translates each summand by left Haar invariance. On the bump support, [a common finite window](../Manin/GroupHeight.lean) follows from the metric ratios and finiteness of rational height windows. [The change of density](../Manin/UnfoldDensity.lean) puts exp(−κ(u(g))) into ν exactly once. [The complex identity](../Manin/ComplexGroup.lean) gives (4.3) with both integrability statements. The [real identity](../Manin/GroupAverage.lean) with constant adelic test and the uniform volume bound imply the smoothed estimate.
+
+[The upper bound](../Manin/GroupUpper.lean) only needs the uniform volume bound for the group height, together with the group and geometric hypotheses. It uses a single normalized compactly supported test. A separate lemma derives compact window support independently of the slice measure by applying the earlier joint control statement with a zero auxiliary measure. The application yields convergence and uniform bounds for the full inverse-height sums and the upper count for all B ≥ 2. [Boundary projection](../Manin/GroupBoundary.lean) transfers the volume estimate of the same adelic data to the group height via the forward operator norm.
+
+[The family for (4.7)](../Manin/GroupFamily.lean) uses the smaller support of a [right-averaged bump](../Manin/RightLevel.lean) inside each neighborhood intersected with a fixed neighborhood of one. This lets the arithmetic application impose the character kernel condition used later in the manuscript. The group application still needs [PeriodComparison](../Manin/FromGroup.lean), existence of the specified small level subgroups, the geometric inputs and the arithmetic identifications. In particular, the integral of the periodization against the quotient measure requires the corresponding quotient normalization.
+
 ## The comparison mean
 
 [The comparison mean](../Manin/AdelicMean.lean) uses the measure on the restricted adelic product of the open orbit. Pull back the Brauer set to that product by its map into the ambient adelic space. The factor is β/i, where i is the lattice index in the boundary and lift coordinates. [Integrating out the lifts](../Manin/HeightMarginal.lean) gives a continuous, compactly supported boundary test whose integral is i times the lattice integral. This cancels the denominator. In the arithmetic application the coordinate measure in dimension zero has mass one.
@@ -26,7 +36,7 @@ In [the iterated integral](../Manin/MetricIntegral.lean), translation invariance
 
 For a compactly supported height test, fix one enlargement of its support before choosing an error tolerance. [The shift estimate](../Manin/ShiftedTest.lean) controls the product of the adelic test, the shifted height test and exp(−κ(hₖ−h)). Multiplication by 1/H and [the uniform box bound](../Manin/UniformTransport.lean) give an error independent of the center. [The removal argument](../Manin/Removal.lean) chooses the bump after the tolerance and before the limit of centers, with no uniformity assumption over varying bumps.
 
-[A smoothing family](../Manin/BumpFamily.lean) provides arbitrarily small probability laws and a smoothed bound. The argument selects a single compactly supported member to bound box masses. The stronger application assumes (4.7) for every member of that family. The abstract family condition does not characterize the adelic bumps. It permits singular laws. The arithmetic proof still has to construct a family of normalized finite-level bumps, establish their bounds and compare with the explicit mean (4.4).
+[A smoothing family](../Manin/BumpFamily.lean) provides arbitrarily small probability laws and a smoothed bound. The argument selects a single compactly supported member to bound box masses. The stronger application assumes (4.7) for every member of that family. The abstract family condition does not characterize the adelic bumps. It permits singular laws. The group construction above supplies absolutely continuous measures in (G). The comparison with (4.4) and the separate bound in (H) remain open.
 
 [The filter of translates](../Manin/TranslationRanges.lean) for the stronger range expresses divergence on each nonzero effective class. It suffices to check the finite nonzero generators under exact generation. Pairings diverge uniformly over a compact set of interior directions. [The exponential change of test](../Manin/FormulaFour.lean) turns (4.1) into (4) for complex height tests. It combines real and imaginary parts and uses exp(−κ(log B · u)) = 1/B^κ(u).
 
@@ -56,7 +66,7 @@ For a fixed interval [a,c], [choose one compact cutoff](../Manin/Localization.le
 
 Apply the product limit with both the original tests and their norms. This yields [convergence of the three pieces](../Manin/ComplexLocalization.lean) for every bounded continuous displacement test. Their limiting measures are absolutely continuous. The null-endpoint argument recovers the exact sharp sums for every closed subinterval. The construction needs no assumption of interval convergence or of positive total mass for the individual components.
 
-The separate [upper count](../Manin/UpperCount.lean) applies the depth-one tail bound at a larger height L B, with L ≥ exp(2) chosen large enough for all B ≥ 2. Points of height exactly B fall strictly inside the tail. The version for smoothed bounds takes a nonzero anticanonical class directly. It uses neither (4.8) nor the positivity of the leading constant. Proving the smoothed bound for (G) from the group integral remains open.
+The separate [upper count](../Manin/UpperCount.lean) applies the depth-one tail bound at a larger height L B, with L ≥ exp(2) chosen large enough for all B ≥ 2. Points of height exactly B fall strictly inside the tail. The version for smoothed bounds takes a nonzero anticanonical class directly. It uses neither (4.8) nor the positivity of the leading constant. The group application above supplies the smoothed bound in (G).
 
 ## Earlier geometric and closure reductions
 
@@ -66,8 +76,8 @@ The separate [upper count](../Manin/UpperCount.lean) applies the depth-one tail 
 |---|---|---|
 | [Lemma 1.3 and compact control](../Manin/ConeControl.lean) | Generator lower bounds and a strictly positive functional give a translate. Interior membership and the height pairing then bound all scaled heights | Construct generators and prove the lower bounds and the identifications |
 | [Lemma 4.1](../Manin/Motion.lean) | Finite continuous local ratios on each compact set give uniform small motion near the identity and a uniform bound on compact sets | Construct ratios from linearizations and control the good places |
-| [Lemma 4.2](../Manin/Smoothing.lean) | Uniform smoothed estimates and bounded motion give the inverse-height mass bound for finite subsums | Identify these with the full sum, supply the group comparison and prove the supplementary count |
-| [Endpoint approximation](../Manin/Endpoints.lean) | Weak convergence of localized finite positive measures with atom-free limits yields the closed-interval version | Construct the weighted measures and prove convergence from (4.8) |
+| [Lemma 4.2](../Manin/Smoothing.lean) | Uniform smoothed estimates and bounded motion give the inverse-height mass bound for finite subsums | Realize the group data and prove the boundary volume bound and the separate smoothed estimate in (H) |
+| [Endpoint approximation](../Manin/Endpoints.lean) | Weak convergence of localized finite positive measures with atom-free limits yields the closed-interval version | See the product-test proof above for the conditional realization |
 | [Chart](../Manin/Chart.lean) and [grid](../Manin/SlabGrid.lean) | A nonzero evaluating class and the dimension identity give coordinates. Rounding gives a uniform covering constant even in rank one | Measure normalization in these coordinates is separate |
 | [Closure and positivity](../Manin/Closure.lean) | Full support and (5) imply density via separating tests. The Brauer restriction then equals the rational-closure restriction | Verify full support, nonempty orbit, clopenness, both initial inclusions, and positive α and β for the actual data |
 
@@ -147,3 +157,9 @@ A separate Lean pass verified all 66 modules and all 181 individual axiom report
 The full build and audit matched all 204 public theorems and checked 453 declarations. The only transitive axioms were `propext`, `Classical.choice` and `Quot.sound`. The source plan has 234 nodes. The new audit reads direct references from public theorem statements and proof terms. All 274 pairs were connected by paths in the register. A verifier reproduced this result and confirmed that an intentionally removed edge was detected in a separate in-memory test. Definitions, auxiliary declarations and the meaning of premises still need independent review.
 
 Separate verification covered 75 source modules, all 23 new theorem axiom reports and the two resulting application types. Independent review confirmed the continuous indicator argument, the index cancellation and the role of the restricted adelic product. Earlier errors in the finite-index filter rewrite and the indicator integral rewrite were corrected before the direct module checks. The arithmetic realizations in §§1–3 remain inputs to the comparison.
+
+## Verification of the 239-theorem checkpoint
+
+Direct module checks, the full build and the audit passed. The dependency plan has 272 entries and accounts for 329 direct links between public theorems. The axiom audit of 518 distinct declarations found only `propext`, `Classical.choice` and `Quot.sound`. The independent verifier reconciled the 519 module entries with those declarations. Both GroupUpper and SliceMeasure emit the same generated equation for SliceSupport. The audit now records both counts.
+
+Independent source review covered the direction of Haar translation, the single inverse-height density, compact support, level restrictions, boundary projection and the compact direction range in (G). The verifier separately checked the new application signatures and all 35 new public axiom reports. During development, the Urysohn support inclusions, the finite sum rewrites and the explicit choice of the auxiliary data in the window projection needed corrections. The resulting Lean checks passed. The group comparison and arithmetic hypotheses remain open.

@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §4 | Deduce the smoothed bound from the periodized integral | Uniform bound for each test and all centers |
-| Formalizer B, §4 | Prove continuity and boundedness of the periodization | Check discrete subgroup and local finiteness |
+| Formalizer A, §4 | Construct the normalized discrete measure of (4.8) | Local finiteness and the exact log power |
+| Formalizer B, §4 | Compute integrals of the target and approximate triple tests | Place β once and use fixed support bounds |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

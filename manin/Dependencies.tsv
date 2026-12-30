@@ -228,8 +228,46 @@ shifted-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_shift
 shifted-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_shiftedComparison	metric-moving,family-box,family-limit	Stronger comparison for the original metric gives the moving limit
 adelic-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_adelicComparison	shifted-comparison,mean,adelic-beta,adelic-clopen	Common conclusions from the explicit adelic comparison
 adelic-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_adelicComparison	shifted-moving,mean	Moving directions from the explicit stronger comparison
-theorem2	paper	open	Theorem 2	-	geometry,adelic-comparison,adelic-moving,moving-four,translated	Realize both direction ranges and the second limit in the required cases
-theorem1	paper	open	Theorem 1	-	geometry,common,adelic-comparison	Realize hypotheses in H and G and supply the separate S argument
+theorem2	paper	open	Theorem 2	-	geometry,period-common,adelic-comparison,adelic-moving,moving-four,translated	Realize both direction ranges and the second limit in the required cases
+theorem1	paper	open	Theorem 1	-	geometry,common,adelic-comparison,period-common	Realize hypotheses in H and G and supply the separate S argument
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27
+group-height	data	open	§§2–4	Manin.GroupHeight	ratios,pairing,geometry	Realize the group height and orbit with the same Haar density as the volume problem
+levels	data	open	Proposition 4.3	-	geometry	Realize the small compact subgroups at finite places and the common support neighborhood
+period-left	lemma	checked	(4.3)	Manin.periodize_mul_left	-	Invariance under the rational subgroup
+period-inv	lemma	checked	(4.3)	Manin.periodize_inv_tsum	-	Inversion reindexes the sum
+period-positive	lemma	checked	(4.3)	Manin.periodize_nonneg	-	Nonnegative test gives a nonnegative periodization
+period-right	lemma	checked	(4.3)	Manin.periodize_mul_right	-	Preserve right level
+period-window	lemma	checked	(4.3)	Manin.periodize_eq_sum_on	-	A common finite set on each compact domain
+period-finite	lemma	checked	(4.3)	Manin.finite_periodize_support	period-window	Only finitely many subgroup elements contribute at each point
+period-bound	lemma	checked	(4.3)	Manin.periodize_bounded	period-window,period-left	Uniform bound for closed discrete subgroups
+period-cont	lemma	checked	(4.3)	Manin.continuous_periodize	period-window	Continuity from the local finite sums
+bump-prob	lemma	checked	§4 p.28	Manin.isProbabilityMeasure_bumpMeasure	-	Normalize the density to a probability measure
+bump-ae	lemma	checked	§4 p.28	Manin.ae_mem_tsupport_bumpMeasure	-	The density is supported on the closed support
+bump-density	lemma	checked	§4 p.28	Manin.integral_bumpMeasure	-	Integrate a nonnegative density by scalar multiplication
+bump-exists	lemma	checked	§4 p.28	Manin.exists_normalized_bump	-	Continuous probability density inside any given neighborhood
+bump-group	lemma	checked	§4 p.28	Manin.exists_group_bump	bump-exists,bump-prob,bump-ae	Probability supported near the identity
+right-average	lemma	checked	§4 p.28	Manin.rightAverage_properties	-	Compact subgroup Haar average is continuous, positive at one and right invariant
+level-bump	lemma	checked	§4 p.28	Manin.exists_rightLevel_bump	right-average,levels	Construct a normalized test with prescribed support and right level
+unfold-window	lemma	checked	(4.3)	Manin.integral_period_window	-	Left Haar translation with a common finite window
+bump-iff	lemma	checked	(4.3)	Manin.integrable_bumpMeasure_iff	-	Move the density in integrability statements
+unfold-density	lemma	checked	(4.3)	Manin.integral_period_density	unfold-window,bump-iff,bump-density,period-inv	Incorporate the two densities and prove integrability
+group-one	lemma	checked	(4.3)	Manin.groupHeight_one	group-height	At one the height equals the rational height
+group-cont	lemma	checked	(4.3)	Manin.continuous_groupHeight	group-height,transport-cont	Continuity of the full height
+group-window	lemma	checked	(4.3)	Manin.groupHeight_window	group-one,transport-window	Finite truncation on the whole bump support
+period-integral	lemma	checked	Lemma 4.2	Manin.period_test_bound	volume-majorant	Bound the integrals with a bounded factor
+smooth-period	reduction	checked	Lemma 4.2	Manin.smoothedBound_of_groupAverage	period-integral	Deduce the smoothed bound from the real average identity
+group-test	reduction	checked	(4.3)	Manin.integral_transportedSum_group	group-window,group-cont,unfold-density	Complex adelic test and real height test for the comparison
+group-real	reduction	checked	(4.3)	Manin.groupAverageIdentity_of_height	group-window,group-cont,unfold-density,bump-ae	Real identity and integrability for the upper bound
+group-smooth	reduction	checked	Lemma 4.2	Manin.smoothedBound_of_groupHeight	period-cont,period-bound,smooth-period,group-real	Supply all smoothed bounds from volume control
+group-series	lemma	checked	(4.3)	Manin.summable_groupWeight	group-window	Convergence for complex height tests at every group element
+group-complex	reduction	checked	(4.3)	Manin.integral_groupWeight	group-window,group-cont,unfold-density	Both integrals exist and are equal for complex product tests
+window-only	lemma	checked	Lemma 4.2	Manin.windowSupport_of_translatedCone	control,window	Obtain the window bound without a support hypothesis on the slice measure
+group-box	reduction	checked	Lemma 4.2	Manin.boxMass_of_groupVolume	bump-exists,bump-prob,bump-ae,group-smooth,motion,variation,box-mass	Inverse height estimate in the group case
+group-upper	reduction	checked	Lemma 4.2	Manin.upper_of_groupVolume	group-box,window-only,ball-series,chart,cover,upper-box	Uniform mass bounds and count for every B at least two
+boundary-box	lemma	checked	Lemma 4.2	Manin.volumeBoxBound_of_boundary	adelic-data	Project balls to the boundary coordinates
+boundary-upper	reduction	checked	Lemma 4.2	Manin.upper_of_groupBoundary	boundary-box,group-upper	Apply the bound from the boundary part of the same adelic data
+period-comparison	paper	open	Proposition 4.3	Manin.PeriodComparison	levels,group-height,adelic-data	Prove the periodized group comparison uniformly on compact interior families
+period-error	reduction	checked	(4.7)	Manin.bumpError_of_periodComparison	group-test,period-comparison,level-bump,bump-ae,bump-prob,group-smooth	Use the family of normalized bumps in one fixed neighborhood
+period-common	reduction	checked	Proposition 4.3	Manin.commonLimits_of_periodComparison	period-error,boundary-box,adelic-comparison	Common conclusions in G from the periodized estimate

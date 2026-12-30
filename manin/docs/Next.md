@@ -4,6 +4,8 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
+[commonLimits_of_periodComparison](../Manin/FromGroup.lean) supplies the smoothing family and its bounds in (G). Its open comparison is the difference of a periodized integral and the adelic mean on compact interior direction families. Use small compact open subgroups at the finite places and the identity at infinity. Choose the fixed bump neighborhood inside the common kernel of the surviving characters. Identify the group measure with the Tamagawa normalization, prove the density identity and identify the boundary chart, with unit mass on the trivial lift space.
+
 [commonLimits_of_adelicComparison](../Manin/FromAdelic.lean) supplies the explicit adelic mean in the transfer to the changed metric. For (H) and (G), [AdelicData](../Manin/AdelicData.lean) includes the uniform bound and untwisted limit of Proposition 3.1, the normalized chart for the boundary and lift coordinates, nonzero effective boundary classes, the continuous unramified evaluations, β equal to their group order and the Brauer restriction of the ambient measure. The compact comparison yields the common conclusions. A separate deep comparison yields the additional moving limit in (H). The solvable case uses its own argument.
 
 The chart for the comparison is distinct from the target anticanonical chart. The old metric supplies the smoothing estimates and height lower bounds. [MetricShift](../Manin/MetricTransfer.lean) records the displacement and measure identities. All arithmetic realizations are open.
@@ -12,12 +14,12 @@ The register records uses of earlier implications. When an application supplies 
 
 ## Next parallel assignments
 
-Prove the group-average formula (4.3) and use it for the extra assertion of Lemma 4.2 in (G).
+Prove (4.8) for arbitrary continuous compactly supported tests.
 
-1. For a closed discrete subgroup Γ and compactly supported continuous f, prove that the sum of translates is locally finite, continuous and uniformly bounded. Check invariance and right level.
-2. Use the volume bound to establish integrability and uniform bounds for the periodized integrals.
-3. Derive the group-average identity by translating each term using left Haar invariance. Retain the inverse height in the change of density to ν. Justify interchanging sums with integration using a common finite window on the bump support.
-4. Deduce the smoothed bound and supply it to the existing upper count. Verify the precise hypotheses, including how the group height relates to the boundary coordinates and what measure normalization is used.
+1. Construct the normalized sum of Dirac masses, prove local finiteness and compute the product integrals.
+2. Construct the target product measure and check the coefficient and integrals.
+3. Approximate a test on the three factors with common compact support and control the two errors by a positive product cutoff.
+4. Verify the result independently against the exact statement and check the register, theorem types and axioms.
 
 ## Remaining work in §4
 
@@ -26,6 +28,6 @@ Prove the group-average formula (4.3) and use it for the extra assertion of Lemm
 
 ## Longer sequence
 
-* Construct finite-level normalized bumps and establish the case-specific comparison estimates. Complete Proposition 3.1, including the ramified assertion, and Lemma 2.1 including the cohomological identification.
+* Realize finite-level subgroups and establish the case-specific comparison estimates. Complete Proposition 3.1, including the ramified assertion, and Lemma 2.1 including the cohomological identification.
 * Realize the geometric and adelic data in §§1–3. Check positive rank and the point case. Record each external result with exact normalization and verified source. Follow the independent branches for (S), (H), (G), the fiber results, examples and Appendix A. Compare every result with its v1 statement, including all subsidiary conclusions, before marking it finished.
 * Run the full checks and an independent mathematical review at each checkpoint. Commit only verified project work on the dedicated branch. If the remote advances unexpectedly, preserve both histories and inspect the difference before integrating.
