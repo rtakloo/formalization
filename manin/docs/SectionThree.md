@@ -13,7 +13,19 @@ This section follows [v1, pp. 21–26](https://arxiv.org/pdf/2612.37749v1#page=2
 
 [Density](../Manin/VolumeDensity.lean) extends the limit from coordinate products to all continuous complex tests. The projections must separate points. Their products span a conjugation-stable algebra containing one. For each fixed compactly supported height test the translated box bound gives [a uniform bound on the functionals](../Manin/VolumeFunctional.lean). The boundary phase zero gives the vanishing case. The constant phase one on both spaces gives the real untwisted assertion needed in §4.
 
-[Transport](../Manin/VolumeTransport.lean) accounts for a nonnegative scalar in the measure pushforward. [The factor calculation](../Manin/ArtinFactors.lean) inserts the global scalar once and reindexes the local Artin product without dividing by a test integral. The unordered product convergence is a separate conclusion from the algebraic formula. We still need the adelic measure identification for every enlargement of the exceptional set, the arithmetic factor identities, purity and the applications to the product tests.
+[Transport](../Manin/VolumeTransport.lean) accounts for a nonnegative scalar in the measure pushforward. [The factor calculation](../Manin/ArtinFactors.lean) inserts the global scalar once and reindexes the local Artin product without dividing by a test integral. The unordered product convergence is a separate conclusion from the algebraic formula. The arithmetic applications still need the adelic measure identification for every enlargement of the exceptional set, the Artin identities and the purity comparison.
+
+### From local data to the full conditional limit
+
+The [product model](../Manin/ProductModel.lean) specifies one presentation of a single test. It includes local data for the chosen component fields, an injective list of good places, the actual restricted measure, an exceptional finite product, the scalar and the pushforward and pullback identities. It uses the LocalEstimate conclusions of [PlaceData](../Manin/PlaceData.lean) internally. Each coordinate is tagged trivial precisely at a zero residue. For a class in the residue kernel, the [main term](../Manin/FieldTransport.lean) uses trivial tags everywhere. Outside this kernel, [vanishing](../Manin/FieldZeroTransport.lean) uses at least one omitted or twisted coordinate. This application still invokes the simple-pole Tauberian statement for every class outside the kernel.
+
+[The full limit](../Manin/AdelicVolume.lean) fixes the measure, heights, evaluation and projection before quantifying over all product tests. Only their local presentations vary. The test one supplies the uniform box bound. [The zero class](../Manin/VolumeInputs.lean) gives both inputs required for the comparison in §4. The argument works with the zero residue map, so no Tauberian hypothesis occurs in this specialization. The remaining higher-degree count still needs the ray-class input.
+
+### Peyre normalization
+
+[The construction](../Manin/PeyreTests.lean) normalizes nonzero finite local measures to probabilities, takes their infinite product and pushes it forward by the assembly map. The scalar is the product of their total masses times the global residue. Each local measure already includes the inverse Artin factor for X. Use the constant field test and [the real mass result](../Manin/PeyreMass.lean) to establish convergence before invoking the adelic limit. Positivity additionally follows from positive local masses and summability of their deviations from one.
+
+[The finite-coordinate calculation](../Manin/CoordinateWeights.lean) combines the test with the unramified phase. [Projection](../Manin/ProbabilityTests.lean) gives finite Fubini, and [scaling](../Manin/PeyreScale.lean) puts back the local masses. [The resulting limit](../Manin/PeyreVolume.lean) uses a product model whose scalar is expressed by the local integrals. This discharges the comparison with the integral on the constructed boundary measure. The hypotheses still require consistent realizations of the local factors for every test, the global measure equality on the open orbit, and identification with the measures in the paper. For the unramified evaluation take the exceptional set large enough for triviality on the entire remaining local spaces.
 
 ## Lemma 3.3, Step 1
 
@@ -97,13 +109,13 @@ The [one-place calculation](../Manin/DeletePlace.lean) assumes a product measure
 
 [PlaceFamily](../Manin/PlaceFamily.lean) transports the estimate through a measurable equivalence for each place. In the application the local factor must be νᵥ. Keep the global coefficient ρ of the adelic measure on the omitted-place factor. The measure identity, σ-finiteness or the weaker SFinite property there, measurability and additive splitting still need to be proved.
 
-[PlaceBoxes](../Manin/PlaceBoxes.lean) extracts a common positive lower bound from positive reference masses tending to one along the cofinite filter. On good reference sets R = 0. A single ball containing the given bounded set supplies a uniform constant over all such places, all translations and all measurable local events. At a fixed exceptional place a nonzero measure gives positive mass to some local norm sublevel. The resulting ball estimate allows a place-dependent constant. The local estimates following Corollary 3.4 still need Lemma 3.2.
+[PlaceBoxes](../Manin/PlaceBoxes.lean) extracts a common positive lower bound from positive reference masses tending to one along the cofinite filter. On good reference sets R = 0. A single ball containing the given bounded set supplies a uniform constant over all such places, all translations and all measurable local events. At a fixed exceptional place a nonzero measure gives positive mass to some local norm sublevel. The resulting ball estimate allows a place-dependent constant. [The total mass calculation](../Manin/NonIntegral.lean) evaluates the ordinary contact expansion on the whole space, then subtracts the mass of the reference set. [The resulting bound](../Manin/PlaceErrors.lean) is O(q⁻¹) for nonintegral points, uniformly over translations of the fixed bounded set. [The deletion tail](../Manin/DeletionTail.lean) uses summable event masses and gives a bound on the union over all indices from N onwards. This bound tends to zero uniformly over translations. An inverse-square estimate suffices, while the inverse-norm bound alone does not. The actual measurable splitting at each place and the additive height formula must still be supplied. A general pushforward in a product model does not imply a splitting.
 
 ## Remaining argument
 
 * Realize the reduction cells, the order formulas, the exceptional cover and the residue counts for Lemma 3.2.
 * Verify the arithmetic hypotheses of the restricted product theorems in Lemma 3.3 and identify the chosen adelic measures in each application.
-* Complete the global product-test application and normalization in Proposition 3.1. Discharge the hypotheses used above and in the [Section 4 proof](SectionFour.md).
+* Construct the arithmetic product models and verify all local and global normalizations in Proposition 3.1. Discharge the hypotheses used above and in the [Section 4 proof](SectionFour.md).
 
 ## Verification of the 313-theorem checkpoint
 
@@ -156,3 +168,9 @@ During development, Lean rejected rewrites inside unreduced functions, a missing
 The independent verifier checked 774 public theorem names, 1,165 direct references and the imports of all 247 modules. The 831-entry plan is acyclic. The 1,415 distinct declarations in 1,418 module entries depend only on `propext`, `Classical.choice` and `Quot.sound`. An early audit detected an unrecorded reference from the branch phase bound to the prime modulus criterion. The register now records that dependency. No acceptance criteria changed.
 
 The independent mathematical reviewer checked the signs of the determinant terms, the multiplicities and dimensions, both residue cases, the transfer of normalized products and the continuous-test approximation. Review of the single-phase application led to the paired proof using the same fibers and the same geometric hypotheses. These checks do not establish the external inputs or their applicability to the arithmetic varieties.
+
+## Verification of the 811-theorem checkpoint
+
+The independent audit checked all 262 modules, the 870-entry plan, 811 public theorem names and 1,238 direct references. The 1,467 distinct declarations in 1,470 module entries depend only on `propext`, `Classical.choice` and `Quot.sound`. It inspected all 37 new signatures. The earlier register script encountered an existing identifier for the sum at a place. The new summability result for reference masses has its own identifier.
+
+Mathematical review checked the order of quantifiers, the global scalar, the distinction between convergence of the mass product and its positivity, and the restrictions on the tail estimate. Lean required a Borel space on each coordinate to deduce measurability of the projections in the finite-coordinate integral lemma. The application with specified measurable factors does not require this additional condition. No global adelic identification follows from these checks.

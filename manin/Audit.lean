@@ -329,3 +329,31 @@ run_cmd do
 #print axioms Manin.normalizedFactor_eq_artin
 #check Manin.artin_main_term
 #print axioms Manin.artin_main_term
+
+#print Manin.PlaceData
+#print Manin.ProductFactors
+#print Manin.ProductModel
+#check Manin.unramified_volume_of_fields
+#print axioms Manin.unramified_volume_of_fields
+#check Manin.tendsto_field_zero_of_purity
+#print axioms Manin.tendsto_field_zero_of_purity
+#check Manin.localInputs_of_placeData
+#print axioms Manin.localInputs_of_placeData
+#check Manin.volume_of_productModel
+#print axioms Manin.volume_of_productModel
+#check Manin.adelicVolume_of_productModels
+#print axioms Manin.adelicVolume_of_productModels
+#check Manin.volumeInputs_of_productModels
+#print axioms Manin.volumeInputs_of_productModels
+#check Manin.uniform_deletion_tail_of_inv_sq
+#print axioms Manin.uniform_deletion_tail_of_inv_sq
+#check Manin.uniform_nonintegral_mass
+#print axioms Manin.uniform_nonintegral_mass
+#check Manin.peyre_test_integral
+#print axioms Manin.peyre_test_integral
+#check Manin.exists_peyre_mass_of_artin
+#print axioms Manin.exists_peyre_mass_of_artin
+#check Manin.productFactors_of_peyre
+#print axioms Manin.productFactors_of_peyre
+#check Manin.volume_of_peyre_models
+#print axioms Manin.volume_of_peyre_models

@@ -42,3 +42,7 @@ import Manin.VolumeTransport
 import Manin.OpenCounts
 import Manin.ArtinFactors
 import Manin.PairedReduction
+import Manin.VolumeInputs
+import Manin.PlaceErrors
+import Manin.PeyreVolume
+import Manin.PeyreMass

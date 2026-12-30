@@ -144,9 +144,9 @@ brauer-order	lemma	checked	Lemma 2.1	Manin.brauer_card_pos	-	Positive real order
 brauer-sum	reduction	checked	Lemma 2.1	Manin.sum_brauer_eval	brauer-eval	Character orthogonality and the simultaneous triviality indicator
 brauer-clopen	reduction	checked	§4 p.32	Manin.isClopen_brauerSet	brauer-sum	Clopenness from continuity of the finite sum
 brauer-integral	lemma	checked	(4.5)	Manin.sum_integral_brauer	brauer-sum	Integrated character formula on a measurable preimage
-volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry,first-contacts,twisted-volume,fields-bound,volume-push	Bound masses of all translated boundary windows
-volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry,first-contacts,twisted-volume,volume-real,volume-density,volume-push-limit,fields-limit,peyre-factors	Trivial character and real compact boundary tests
-volume-ramified	paper	open	Proposition 3.1	-	geometry,first-contacts,twisted-volume,volume-density,volume-push-limit,fields-zero,fields-limit,peyre-factors,purity-criterion	Vanishing for classes outside Br_X and full complex statement
+volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry,first-contacts,twisted-volume,fields-bound,volume-push,volume-model,global-product	Bound masses of all translated boundary windows
+volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry,first-contacts,twisted-volume,volume-real,volume-density,volume-push-limit,fields-limit,peyre-factors,volume-inputs,global-product	Trivial character and real compact boundary tests
+volume-ramified	paper	open	Proposition 3.1	-	geometry,first-contacts,twisted-volume,volume-density,volume-push-limit,fields-zero,fields-limit,peyre-factors,purity-criterion,volume-models,peyre-volume,global-product	Vanishing for classes outside Br_X and full complex statement
 volume-unramified	reduction	checked	Proposition 3.1	Manin.untwisted_iff_unramified	brauer-eval,volume-zero	Absorb unramified evaluations into continuous adelic tests
 volume-majorant	lemma	checked	§4 p.29	Manin.box_test_majorant	volume-bound	An integrable majorant with mass bounded uniformly in the center
 volume-integrable	lemma	checked	§4 p.29	Manin.integrable_box_test	volume-majorant	Continuous tests in the volume limit are integrable
@@ -829,4 +829,43 @@ local-orders	data	open	Lemma 3.2	Manin.OrderFormulas	geometry	Identify the group
 local-cover	data	open	Lemma 3.2	Manin.ExceptionalCover	geometry,gl-deleted	Construct and bound the exceptional residue and higher order fibers
 local-fibers	data	open	Lemma 3.2	Manin.ReductionFibers	geometry,cts-pullback,cts-local,gl-projective,gl-deleted,open-complex,branch-norm	Identify point counts, reduction, local reciprocity and the geometry of twists
 purity-criterion	data	open	Proposition 3.1	-	geometry,cts-kernel	Identify the kernel of all residues and the corresponding trivial twist tags
-peyre-factors	data	open	Proposition 3.1	-	geometry,artin-local,artin-index,artin-global,boundary-arch	Establish the input Artin equalities and adelic measure product
+peyre-factors	data	open	Proposition 3.1	-	geometry,artin-local,artin-index,artin-global,boundary-arch,peyre-artin,peyre-coordinate,peyre-compare	Establish the input Artin equalities and adelic measure product
+fields-main-push	reduction	checked	Proposition 3.1	Manin.unramified_volume_of_fields	norm-reference,fields-bound,fields-limit,artin-local,volume-push,artin-index,volume-push-limit,artin-global	Transport the box bound and unramified limit to a fixed global measure
+residue-detect	lemma	checked	Proposition 3.1	Manin.exists_nontrivial_tag_of_purity	-	Detect a nontrivial label outside the kernel
+fields-zero-push	reduction	checked	Proposition 3.1	Manin.tendsto_field_zero_transport	fields-zero,volume-push-limit,norm-reference	Push vanishing to the global measure
+fields-purity	reduction	checked	Proposition 3.1	Manin.tendsto_field_zero_of_purity	residue-detect,fields-zero-push	Apply the purity criterion to the ramified limit
+place-inputs	lemma	checked	Proposition 3.1	Manin.localInputs_of_placeData	paired-local,unit-integrable,place-remainder	Deduce both local estimates and the phase and shift on the reference sets
+place-data-sum	reduction	checked	Proposition 3.1	Manin.summable_of_placeData	order-estimate,place-small,norm-reference,place-remainder	Derive the summability needed to define the restricted measure
+volume-model	reduction	checked	Proposition 3.1	Manin.volume_of_productModel	place-inputs,twist-unitary,fields-main-push,fields-bound,volume-push,fields-purity,place-data-sum	Deduce both alternatives and the uniform bound on a fixed product test
+volume-models	reduction	checked	Proposition 3.1	Manin.adelicVolume_of_productModels	volume-model,products-one,volume-density	Apply the field models with variable exceptional set and fixed global data
+volume-inputs	reduction	checked	Proposition 3.1	Manin.volumeInputs_of_productModels	volume-models,volume-real	Specialize to the zero class without any analytic vanishing premise
+nonintegral-contact	reduction	checked	Corollary 3.4	Manin.norm_firstContact_univ_sub_one_le	place-norm,cell-count,cell-contact,cell-evaluate,atom-value	Bound the mass error of the first contacts by the sum of component degrees over q
+nonintegral-total	lemma	checked	Corollary 3.4	Manin.total_mass_of_localEstimate	measure-action,place-norm,nonintegral-contact	Evaluate the untwisted local expansion on the whole space
+nonintegral-local	lemma	checked	Corollary 3.4	Manin.nonintegral_mass_of_localEstimate	place-remainder,nonintegral-total	Subtract the reference mass to bound the nonintegral points
+reference-limit	lemma	checked	Corollary 3.4	Manin.tendsto_reference_mass_of_summable	-	Reference masses tend to one along the cofinite filter
+deletion-tail	lemma	checked	Corollary 3.4	Manin.uniform_deletion_tail	place-boxes,reference-limit	Uniformly discard a tail of local events with summable masses
+deletion-square	reduction	checked	Corollary 3.4	Manin.uniform_deletion_tail_of_inv_sq	place-square,deletion-tail	Apply the uniform tail bound to inverse-square errors
+place-error	lemma	checked	Corollary 3.4	Manin.uniform_place_error	place-boxes,reference-limit	Transfer an arbitrary local rate uniformly over translations
+nonintegral-global	reduction	checked	Corollary 3.4	Manin.uniform_nonintegral_mass	place-square,place-error,place-norm,nonintegral-local	Uniform inverse-norm bound for nonintegral points
+probability-test	lemma	checked	Proposition 3.1	Manin.integral_probability_tests	-	Evaluate a cylinder test by finite projection and Fubini
+probability-product	lemma	checked	Proposition 3.1	Manin.hasProd_probability_tests	-	Unordered product of the local probability integrals
+probability-tprod	lemma	checked	Proposition 3.1	Manin.tprod_probability_tests	probability-product	Identify the total product with its finite part
+probability-limit	lemma	checked	Proposition 3.1	Manin.hasProd_probability_test_integral	probability-test,probability-product	Global probability integral is the value of the unordered product
+peyre-scale	lemma	checked	Proposition 3.1	Manin.peyreScale_real	-	Identify the nonnegative local mass factor
+peyre-probability	lemma	checked	Proposition 3.1	Manin.peyreProbability_isProbabilityMeasure	-	Normalize a finite nonzero local measure to a probability
+peyre-rescale	lemma	checked	Proposition 3.1	Manin.peyreScale_smul_probability	-	Recover the original local measure by scalar multiplication
+peyre-multiply	lemma	checked	Proposition 3.1	Manin.hasProd_scaled_integrals	-	Scale convergent products of integrals by local masses
+peyre-local	lemma	checked	Proposition 3.1	Manin.hasProd_peyre_integrals	peyre-multiply,peyre-rescale,peyre-scale	Pass from probability integrals to finite local integrals
+peyre-finite	lemma	checked	Proposition 3.1	Manin.finite_peyreMeasure	peyre-probability	Finiteness of the constructed boundary measure
+peyre-test	lemma	checked	Proposition 3.1	Manin.peyre_test_integral	peyre-probability,peyre-local,probability-limit	Compute a product test integral against the scaled global probability measure
+peyre-compare	reduction	checked	Proposition 3.1	Manin.productFactors_of_peyre	peyre-test	Supply the numerical factor comparison from the local formulas and product measure
+peyre-pad	lemma	checked	Proposition 3.1	Manin.exists_product_weights_on	-	Extend the coordinate weights by one on a common finite set
+peyre-weights	lemma	checked	Proposition 3.1	Manin.exists_coordinate_weights	peyre-pad	Combine the local test and phase coordinates
+peyre-real	lemma	checked	Proposition 3.1	Manin.hasProd_peyre_mass_real	-	Recover a real product from the corresponding complex product
+peyre-mass	lemma	checked	Proposition 3.1	Manin.exists_peyre_mass	peyre-real	Obtain a nonnegative mass scalar
+peyre-positive	lemma	checked	Proposition 3.1	Manin.peyre_mass_positive	-	Positivity under absolute summability of deviations and local positivity
+peyre-artin	reduction	checked	Proposition 3.1	Manin.exists_peyre_mass_of_artin	artin-local,peyre-mass,artin-index	Deduce the mass product from normalized factors for the constant test
+peyre-coordinate	lemma	checked	Proposition 3.1	Manin.peyre_coordinate_integral	peyre-weights,peyre-test	Evaluate the boundary test with a finite coordinate phase
+peyre-volume	reduction	checked	Proposition 3.1	Manin.volume_of_peyre_models	peyre-finite,volume-models,peyre-test	Unramified continuous-test limit for the constructed Peyre measure
+global-product	data	open	Proposition 3.1	Manin.ProductModel	first-contacts,local-orders,local-cover,local-fibers,prime-data,peyre-factors,purity-criterion	Construct the restricted-product presentation for every character and finite product test
+place-errors	paper	open	Corollary 3.4	-	place-split,place-exceptional,place-boxes,place-error,nonintegral-global,deletion-square	Realize the product splittings and verify both uniform local rates on adelic sets
