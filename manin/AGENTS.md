@@ -9,7 +9,7 @@ One coordinator owns the imports, shared definitions, dependency register and in
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
 | Formalizer A, §6 | Construct PhaseSlices on local models | Weighted charts, admissibility and continuous pullbacks |
-| Formalizer B, §§5–6 | Supply the closed-span approximation | Central Fourier projections and finite-level invariance |
+| Formalizer B, §6 | Prove the uniform limit in Corollary 6.4 | Scalar limit, unfolding, box bounds and equicontinuity |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

@@ -1,0 +1,19 @@
+# Central approximation in Proposition 6.1
+
+[The action version](../Manin/StageActions.lean) deduces the two-test conclusion from scalar convergence, the group actions, the character separation condition and PhaseSlices for the finite-level generators. In particular it discharges the earlier closed-span premise. It remains conditional on realization of these data.
+
+## Which groups act
+
+At stage n the paper's subgroup is Z = Nₙ₊₁(𝔸). It acts on the entire left quotient X by right translations. W = Nₙ₊₂(𝔸) is the next subgroup. On continuous functions invariant by W, the orbit of Z factors through the compact group H = [Cₙ₊₁]. Use a quotient homomorphism q from Z to H. The full Z action is measure preserving. At stage zero it is transitive, and when the lower central series terminates the corresponding action is trivial. The finite adelic group G acts through the natural inclusion in the full adelic group.
+
+[CosetActions](../Manin/CosetActions.lean) constructs the compatibility data from a surjective chart p and the rule T(b)(p(a)) = p(ab). [CentralCosets](../Manin/CentralCosets.lean) uses normality of W and commutation modulo W. For q(z) = q(t), write z = rtw with r a lift of the rational difference in the central layer and w in W. Moving r past a creates another element of W. Move that element past t by normality and cancel r on the left. Thus p(az) and p(at) are in the same W-orbit. Prove the rational lift and the quotient map using exponential coordinates and the additive lattice. The [§5 source comparisons](SectionFive.md) apply here.
+
+## Why the generators suffice
+
+1. [FiniteLevel](../Manin/FiniteLevel.lean) constructs normalized Haar measure on a compact subgroup inside a prescribed identity neighborhood. Continuity of the orbit into C(X,ℂ) provides uniform control. Its average remains W-invariant by normality and is fixed by the subgroup. Choose the level predicate to ensure invariance under N(𝒪ᵥ) at almost all finite places. Compact open subgroups in G suffice. Compactness alone does not guarantee this.
+2. [CentralOrbit](../Manin/CentralOrbit.lean) descends the continuous orbit to H using the quotient topology. The descended family retains W-invariance and invariance at the selected finite level. No global H action on X is assumed.
+3. [FourierKernel](../Manin/FourierKernel.lean) approximates the value at the identity by integration against nonnegative continuous kernels of mass one and arbitrarily small support. [FourierDensity](../Manin/FourierDensity.lean) proves that the span of continuous unitary characters is a star algebra. Complex Stone–Weierstrass applies when they separate points. [FourierSpan](../Manin/FourierSpan.lean) bounds the kernel integral as a continuous linear map, so approximation of the kernel in the sup norm suffices for approximation of the average in the same norm on X.
+4. For right translation on X the orbit identity is Φ(h)(R(z)x) = Φ(q(z)h)(x). [FourierProject](../Manin/FourierProject.lean) changes variables by left translation in H. A weight χ on H gives the phase conjugate to χ(q(z)). For χ given by a rational linear form ℓ, use **−ℓ** for this projected vector in Lemma 5.1. Identifying all characters still needs the full duality comparison, even though only point separation is used for density.
+5. [CentralSpan](../Manin/CentralSpan.lean) handles the zero projection and trivial phase separately. Every remaining projection is a finite-level nonzero generator. [LayerSpan](../Manin/LayerSpan.lean) proves the closed-span assertion for one stage. The stage application uses a second countable compact Hausdorff group H and constructs its normalized Haar measure.
+
+The remaining local work includes the actual PhaseSlices data for every generator, with one finite exceptional set independent of the auxiliary test. [Section 6](SectionSix.md) records the measure splittings and local analytic assumptions.

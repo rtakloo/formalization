@@ -27,9 +27,13 @@ The [phase calculation](../Manin/CentralMean.lean) gives zero mean and invarianc
 
 [StageBase](../Manin/StageBase.lean) derives the first stage from transitivity and the scalar test hypothesis. The masses converge and give an eventual uniform bound on the testing functionals. This suffices for uniform approximation, including on an arbitrary filter. [StageInduction](../Manin/StageInduction.lean) passes from each stage to the next by taking the closed linear span and removes the finite support restriction in the product variable at the end.
 
+## Further deductions
+
+[Central approximation](CentralActions.md) proves the closed-span condition from group actions, small compact subgroups and separation by characters on the compact central quotients. [StageActions](../Manin/StageActions.lean) applies this result directly to the two-test limit. [First-contact tubes](ContactTubes.md) gives the separate deductions for Lemmas 6.2 and 6.3, including the local bounds needed for the unipotent application.
+
 ## Remaining proof obligations
 
-1. Use the action of the full subgroup Nₙ₊₁ on X at stage n. On functions invariant under Nₙ₊₂ this action descends to the compact central quotient. Prove the closed-span condition by finite-level smoothing and Fourier approximation. Include the trivial phase in the preceding invariant subspace.
+1. Use the action of the full subgroup Nₙ₊₁ on X at stage n. On functions invariant under Nₙ₊₂ this action descends to the compact central quotient. Realize the quotient homomorphisms, rational lifts, compact open levels and additive duality identifications for these actions.
 2. Construct PhaseSlices for each finite-level nontrivial eigenfunction before choosing the product test. Use its fixed rational map from Lemma 5.1, prime-norm places with divergent event masses and one finite exceptional set. Admissible vectors after S should include zero and retain invariance at all remaining active places.
 3. Identify the quotient action, full-support measure and the local weighted charts, including sampling and constancy of the weights. The two chart spaces in SliceSplit use Lean's Type 0. Use small models of the spaces in the application. The product chart equality is for all integrable functions. This does not require any convergence.
 4. For later applications prove the clopen events, divergence, compact open slices, translated partitions, uniform local estimates and scalar limit. Lemmas 6.2 and 6.3 are separate results.

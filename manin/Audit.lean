@@ -430,3 +430,38 @@ run_cmd do
 
 #check Manin.slice_density_integral
 #print axioms Manin.slice_density_integral
+
+#print Manin.LevelAction
+#print Manin.CentralAction
+#print Manin.centralGenerators
+#check Manin.exists_finite_level_of_action
+#print axioms Manin.exists_finite_level_of_action
+#check Manin.orbit_mem_fourier_closure
+#print axioms Manin.orbit_mem_fourier_closure
+#check Manin.central_stage_span
+#print axioms Manin.central_stage_span
+#check Manin.centralAction_of_chart
+#print axioms Manin.centralAction_of_chart
+#check Manin.averaging_of_centralActions
+#print axioms Manin.averaging_of_centralActions
+#check Manin.contactTube_stable
+#print axioms Manin.contactTube_stable
+#check Manin.contactTube_height
+#print axioms Manin.contactTube_height
+#check Manin.measureReal_contactTube_of_equal_parts
+#print axioms Manin.measureReal_contactTube_of_equal_parts
+#check Manin.relative_mass_contactTube
+#print axioms Manin.relative_mass_contactTube
+#check Manin.split_contact_rate
+#print axioms Manin.split_contact_rate
+#check Manin.cond_real_tube_point_lift
+#print axioms Manin.cond_real_tube_point_lift
+#check Manin.shell_phase_shifts
+#print axioms Manin.shell_phase_shifts
+#check Manin.shell_coset_estimate
+#print axioms Manin.shell_coset_estimate
+#print Manin.ShellPoint
+#check Manin.shell_two_estimates
+#print axioms Manin.shell_two_estimates
+#check Manin.shell_tube_bounds
+#print axioms Manin.shell_tube_bounds

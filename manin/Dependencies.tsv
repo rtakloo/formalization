@@ -974,7 +974,7 @@ unipotent-contraction	paper	open	Lemma 5.1	-	unipotent-places,unipotent-action,f
 avg-operators	data	open	Proposition 6.1	-	unipotent-contraction,avg-first,avg-higher,avg-rate,layer-central,layer-invariant,avg-operator-exists,avg-step-squared,avg-compact-prob	Apply the operator construction to paper slices and verify preservation of continuous phase vectors and all remaining level conditions
 avg-integral	paper	open	Proposition 6.1	-	avg-operators,avg-evaluate,avg-density,avg-iterate	Identify the weighted product charts and pointwise action at sampled points for SliceSplit
 avg-induction	paper	open	Proposition 6.1	Manin.LowerStageTests	avg-span,avg-slices,avg-phase-data,avg-induct	Identify the central series and phase vectors on the compact unipotent quotient
-avg-all	paper	open	Proposition 6.1	-	avg-induction,avg-unipotent	Apply the conditional two-test limit to the specified adelic quotient and measures
+avg-all	paper	open	Proposition 6.1	-	avg-induction,fourier-average	Apply the conditional two-test limit to the specified adelic quotient and measures
 avg-conditional	lemma	checked	Proposition 6.1	Manin.integral_cond_slice	-	Normalize the restricted measure in the Bochner integral
 avg-open-prob	lemma	checked	Proposition 6.1	Manin.slice_probability_of_open	-	A nonempty finite open slice gives a probability measure
 avg-compact-prob	lemma	checked	Proposition 6.1	Manin.slice_probability_of_compact_open	avg-open-prob	Apply Haar finiteness and positivity to a compact open slice
@@ -1010,6 +1010,93 @@ avg-pullback	lemma	checked	Proposition 6.1	Manin.integrable_slice_pullback	-	Int
 avg-evaluate	lemma	checked	Proposition 6.1	Manin.slice_eval_of_action	avg-realize,avg-pullback,avg-cont-rep	Pointwise evaluation of the translated average from the local action
 avg-phase-data	lemma	checked	Proposition 6.1	Manin.phase_limit_of_slices	avg-cont-rep,avg-cont-norm,avg-phase	Deduce the induction step on a generator from its phase and slice data
 avg-unipotent	lemma	checked	Proposition 6.1	Manin.averaging_of_phase_slices	avg-end,avg-phase-data	Deduce the two-test conclusion from scalar convergence and phase data at each stage
-avg-span	paper	open	Proposition 6.1	-	unipotent-action	Approximate invariant tests by finite-level phase vectors on each central quotient
+avg-span	paper	open	Proposition 6.1	-	unipotent-action,coset-level,coset-action,fourier-stage	Identify compact central layers, level subgroups, quotient maps and rational lifts
 avg-slices	data	open	Proposition 6.1	Manin.PhaseSlices	avg-integral,avg-operators	Construct uniform data from the fixed rational map, divergence and local hypotheses before choosing the auxiliary test
 avg-density	lemma	checked	Proposition 6.1	Manin.slice_density_integral	-	Split an integrable test by pushing forward the weighted product measure
+fourier-one	lemma	checked	Proposition 6.1	Manin.phaseCharacters_one	-	The constant function one is a unitary character
+fourier-mul	lemma	checked	Proposition 6.1	Manin.phaseCharacters_mul	-	Characters are closed under pointwise products
+fourier-star	lemma	checked	Proposition 6.1	Manin.phaseCharacters_star	-	Conjugation preserves continuous unitary characters
+fourier-algebra	lemma	checked	Proposition 6.1	Manin.trigAlgebra_span	fourier-one,fourier-mul,fourier-star	The generated star algebra is already the linear span
+fourier-dense	lemma	checked	Proposition 6.1	Manin.dense_trig	fourier-algebra	Stone–Weierstrass gives density from point separation
+fourier-integrable	lemma	checked	Proposition 6.1	Manin.integrable_fourier_integrand	-	Integrability of the continuously weighted orbit
+fourier-norm	lemma	checked	Proposition 6.1	Manin.norm_fourier_integral_le	fourier-integrable	Bound the integral operator by the integral of the orbit norm
+fourier-eval	lemma	checked	Proposition 6.1	Manin.fourierIntegral_apply	fourier-integrable,fourier-norm	Evaluate the bounded kernel functional
+fourier-closure	lemma	checked	Proposition 6.1	Manin.fourierIntegral_mem_closure	fourier-eval	Transport the closed span condition through the kernel functional
+fourier-weights	lemma	checked	Proposition 6.1	Manin.fourierIntegral_of_dense_span	fourier-closure	Extend from a dense set of generators to continuous weights
+fourier-kernel	lemma	checked	Proposition 6.1	Manin.exists_fourier_kernel	bump-group,bump-density	Approximate a continuous orbit at one by a nonnegative normalized kernel
+fourier-kernel-action	lemma	checked	Proposition 6.1	Manin.exists_action_fourier_kernel	fourier-kernel	Evaluate the approximation on a compact space
+fourier-orbit	lemma	checked	Proposition 6.1	Manin.orbit_mem_fourier_closure	fourier-kernel,fourier-weights,fourier-dense	The orbit at one belongs to the closed span of character projections
+fourier-weight	lemma	checked	Proposition 6.1	Manin.integrable_fourier_weight	-	Integrability of a character-weighted continuous orbit
+fourier-apply	lemma	checked	Proposition 6.1	Manin.fourierProject_apply	fourier-weight	Evaluate a character projection pointwise
+fourier-shift	lemma	checked	Proposition 6.1	Manin.fourierProject_translate	fourier-apply	Translation through the quotient gives the conjugate phase
+fourier-phase	lemma	checked	Proposition 6.1	Manin.fourierProject_phase	fourier-shift	Specialize to the action of the quotient itself
+fourier-invariant	lemma	checked	Proposition 6.1	Manin.fourierProject_invariant	fourier-apply	Preserve additional invariance under projection
+fourier-project-span	lemma	checked	Proposition 6.1	Manin.central_projection_mem_span	fourier-shift,fourier-invariant	Classify a projection as invariant, zero or a nontrivial finite-level generator
+fourier-central-span	lemma	checked	Proposition 6.1	Manin.central_orbit_mem_span_closure	fourier-orbit,fourier-project-span	A finite-level continuous orbit lies in the required closed span
+fourier-descent	lemma	checked	Proposition 6.1	Manin.exists_central_orbit	-	Descend the orbit to the central quotient retaining its invariances
+level-average	lemma	checked	Proposition 6.1	Manin.finite_level_average	-	Average over the compact group with its probability measure
+level-small	lemma	checked	Proposition 6.1	Manin.eventually_small_orbit	-	Choose a neighborhood controlling the sup norm of the orbit
+level-approximate	lemma	checked	Proposition 6.1	Manin.exists_finite_level_approximation	level-small,level-average	Approximate by a vector fixed under a level subgroup
+level-action	lemma	checked	Proposition 6.1	Manin.exists_finite_level_of_action	level-approximate	Apply the approximation to a right action normalizing the preceding invariance
+fourier-stage	lemma	checked	Proposition 6.1	Manin.central_stage_span	level-action,fourier-descent,fourier-central-span	Obtain the closed span by finite-level approximation and projection
+fourier-generators	lemma	checked	Proposition 6.1	Manin.span_of_centralAction	fourier-stage	Construct the compact probability and apply the closed-span calculation
+fourier-average	lemma	checked	Proposition 6.1	Manin.averaging_of_centralActions	avg-unipotent,fourier-generators	Continuous two-test limit from actions and the local data on phase vectors
+coset-normal	lemma	checked	Proposition 6.1	Manin.right_normalizes	-	Move a transformation through an element of the normal subgroup
+coset-central	lemma	checked	Proposition 6.1	Manin.central_action_commutes	-	Commute a central-layer element with an ambient element modulo the next level
+central-fiber	lemma	checked	Proposition 6.1	Manin.central_coset_fiber	-	Move a rational element to the left in the homogeneous space
+coset-right	lemma	checked	Proposition 6.1	Manin.right_action_on_chart	-	Recover the order of composition from the quotient chart
+coset-level	lemma	checked	Proposition 6.1	Manin.levelAction_of_chart	coset-right	Realize the finite adelic action on the homogeneous space
+coset-action	reduction	checked	Proposition 6.1	Manin.centralAction_of_chart	coset-right,coset-normal,central-fiber,coset-central	Derive central action compatibility from subgroup and rational fiber identities
+tube-clopen	lemma	checked	Lemma 6.2	Manin.isClopen_contactTube	-	A reduction condition modulo the square of a prime defines a clopen set
+tube-stable	lemma	checked	Lemma 6.2	Manin.contactTube_stable	-	Integral stability given preservation of the smooth locus and normal residue test
+tube-height	lemma	checked	Lemma 6.2	Manin.contactTube_height	-	Compute the logarithmic coordinate and local height on the tube
+tube-mass	lemma	checked	Lemma 6.2	Manin.measureReal_contactTube	-	Sum the contributions over the smooth residue points
+tube-lifts	lemma	checked	Lemma 6.2	Manin.measureReal_contactTube_of_equal_parts	tube-mass,lift-normal	Compute the tube mass from the equal normal lifts
+tube-proportion	lemma	checked	Lemma 6.2	Manin.relative_mass_contactTube	-	Normalize the tube mass by the total local measure
+tube-reciprocal	lemma	checked	Lemma 6.2	Manin.contact_inverse_mass_bound	-	Bound the reciprocal of the total mass at large primes
+tube-rate	lemma	checked	Lemma 6.2	Manin.split_contact_error	tube-reciprocal,branch-raw	Apply the split branch estimate with inverse mass normalization
+tube-lower	lemma	checked	Lemma 6.2	Manin.split_contact_lower	branch-root	Obtain a positive lower bound from the error term
+tube-split	lemma	checked	Lemma 6.2	Manin.split_contact_rate	tube-rate,tube-lower	Relative mass asymptotic and eventual lower bound under uniform input estimates
+shell-affine	lemma	checked	Lemma 6.3	Manin.sum_shell_affine	-	A complete sum of a nontrivial affine phase is zero
+shell-inverse	lemma	checked	Lemma 6.3	Manin.sum_shell_inverse	-	Sum an inverse phase over the nonzero residues
+shell-mean	lemma	checked	Lemma 6.3	Manin.mean_shell_inverse	shell-inverse	Exact normalized average at a simple pole
+shell-mean-norm	lemma	checked	Lemma 6.3	Manin.norm_mean_shell_inverse	shell-inverse	Norm of the residue character average
+shell-preimages	lemma	checked	Lemma 6.3	Manin.card_inverse_power_fiber	-	The inverse-power map on units has at most m preimages
+shell-cosets	lemma	checked	Lemma 6.3	Manin.measure_inverse_power_fiber	shell-preimages	Bound one coset contribution using uniform normal residues
+shell-square	lemma	checked	Lemma 6.3	Manin.shellDigit_square_zero	-	The final digit increment has square zero
+shell-unit-inverse	lemma	checked	Lemma 6.3	Manin.shellDigit_inverse	-	Invert the shifted unit
+shell-unit-value	lemma	checked	Lemma 6.3	Manin.shellDigitUnit_val	shell-unit-inverse	Value of the shifted unit
+shell-binomial	lemma	checked	Lemma 6.3	Manin.shellDigit_pow_one_sub	-	Truncate the binomial expansion at a square-zero increment
+shell-power	lemma	checked	Lemma 6.3	Manin.shellDigit_inverse_pow	shell-binomial	Compute the variation of an inverse power
+shell-weighted	lemma	checked	Lemma 6.3	Manin.shellDigit_weighted_inverse_pow	shell-power	Compute the variation after multiplication by a fixed numerator
+shell-linear	lemma	checked	Lemma 6.3	Manin.shellDigit_affine	shell-weighted	Affine expression in the last free digit
+shell-slope	lemma	checked	Lemma 6.3	Manin.shellDigit_slope_ne_zero	-	Nonzero derivative coefficient modulo the residue prime
+tube-condition	lemma	checked	Lemma 6.3	Manin.cond_tube_eq_of_restrict_smul	-	Scaling a restricted measure by a positive constant leaves its conditioning unchanged
+tube-subset	lemma	checked	Lemma 6.3	Manin.cond_real_tube_subset	-	Compute the conditional mass on a subset
+tube-partition	lemma	checked	Lemma 6.3	Manin.measureReal_tube_partition	-	Sum equal masses of point fibers
+tube-probability	lemma	checked	Lemma 6.3	Manin.isProbabilityMeasure_cond_tube	tube-partition	Obtain the conditional probability on a nonempty tube partition
+tube-bad	lemma	checked	Lemma 6.3	Manin.cond_real_tube_points	tube-subset,tube-partition	Conditional mass of a set of reduction points
+tube-point	lemma	checked	Lemma 6.3	Manin.cond_real_tube_point	tube-bad	Each point has the reciprocal probability
+tube-lift	lemma	checked	Lemma 6.3	Manin.cond_real_tube_lift	tube-subset,lift-normal	Conditional probability of a normal residue within its point
+tube-point-lift	lemma	checked	Lemma 6.3	Manin.cond_real_tube_point_lift	tube-lift,tube-point	Probability of each unit lift of a reduction point
+shell-digit-phase	lemma	checked	Lemma 6.3	Manin.shell_digit_phase	shell-weighted	Compute the phase ratio under the last digit shift
+shell-cell-phase	lemma	checked	Lemma 6.3	Manin.shell_phase_on_cell	shell-digit-phase	Obtain a common nontrivial multiplier on each good cell
+shell-shifts	lemma	checked	Lemma 6.3	Manin.shell_phase_shifts	shell-square,shell-cell-phase	A shift preserves the residue and yields the phase relation
+shell-total	lemma	checked	Lemma 6.3	Manin.shell_integral_bound	-	Sum phase bounds over the good fibers and bound the exceptional contribution
+shell-events	lemma	checked	Lemma 6.3	Manin.shell_prob_bound	-	Aggregate the coset estimates with outer masses
+shell-rate	lemma	checked	Lemma 6.3	Manin.shell_common_rate	-	Uniform reciprocal bound and threshold for contraction by one half
+shell-cells	lemma	checked	Lemma 6.3	Manin.integral_shell_cells	-	Split the integral into normal residue cells
+shell-simple	lemma	checked	Lemma 6.3	Manin.norm_integral_shell_simple	shell-cells,shell-inverse	Integral norm over a good reduction point for a simple pole
+shell-higher	lemma	checked	Lemma 6.3	Manin.integral_shell_higher	shell-cells	Exact cancellation from the measure-preserving phase shifts
+shell-coset-estimate	lemma	checked	Lemma 6.3	Manin.shell_coset_estimate	shell-rate,shell-events,shell-cosets	Combine the inverse-power bound and exceptional probability
+shell-phase-estimate	lemma	checked	Lemma 6.3	Manin.shell_phase_estimate	shell-rate,shell-total	Obtain a uniform contraction from pointwise phase estimates
+shell-point-bound	lemma	checked	Lemma 6.3	Manin.shell_point_bound	shell-simple,shell-shifts,shell-higher	Uniform local bound from residue data at one good point
+shell-both	lemma	checked	Lemma 6.3	Manin.shell_two_estimates	shell-coset-estimate,shell-phase-estimate,shell-point-bound	Both estimates from a common finite partition with an exceptional probability
+shell-fraction	lemma	checked	Lemma 6.3	Manin.shell_exceptional_fraction	-	Bound the proportion of omitted points using a lower bound on the whole count
+shell-count	lemma	checked	Lemma 6.3	Manin.shell_point_lower	-	A square root error gives the required lower bound at large primes
+shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,tube-bad,shell-fraction	Normalized probability of the complement of the good fibers
+shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
+tube-model	data	open	Lemma 6.2	Manin.contactTube	local-fibers,local-orders	Realize integral translation, second reduction and the metric on smooth boundary charts
+tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
+shell-model	data	open	Lemma 6.3	Manin.ShellPoint	tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Realize the normal residues, numerator and last digit translations and count the exceptional points
+shell-application	paper	open	Lemma 6.3	-	shell-model,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
