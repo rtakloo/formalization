@@ -27,3 +27,6 @@ run_cmd do
 #check Manin.count_asymptotic_of_truncation
 #print axioms Manin.count_asymptotic_of_truncation
 #print axioms Manin.isCompact_dualSlice
+#check Manin.formula5_of_intervalTests_and_boxes
+#check Manin.count_asymptotic_of_intervalTests_and_boxes
+#print axioms Manin.count_asymptotic_of_intervalTests_and_boxes

@@ -1,2 +1,2 @@
+import Manin.SectionFour
 import Manin.Slice
-import Manin.Truncation

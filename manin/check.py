@@ -6,6 +6,8 @@ import subprocess
 import sys
 from graphlib import TopologicalSorter
 
+import inventory
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -65,6 +67,7 @@ def validate():
 
 if __name__ == "__main__":
     validate()
+    inventory.validate()
     if sys.argv[1:] != ["--plan"]:
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
         subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=ROOT, check=True)

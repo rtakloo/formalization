@@ -12,15 +12,24 @@ translated	paper	open	(4.1)	-	-	Translated limit in the appropriate case
 boxes	paper	open	(4.6)	-	-	Uniform mass bound on unit boxes
 support	paper	open	(1.6)	-	-	Support in a translated cone
 vague	paper	open	(4.8)	-	support,translated,boxes,slice	Vague convergence including height displacement
-slabs	paper	open	§4 p.31	Manin.SlabLimits	vague,support,cutoff	Bounded interval test limits for each positive integer
-tails	paper	open	§4 pp.31–32	Manin.TailBound	support,boxes,cutoff	Exponential tail with constant uniform in cutoff
+control	paper	open	(1.6), §4 p.31	Manin.CompactControl	support,slice	One compact set controls the scaled windows and almost all slice mass
+interval	paper	open	(4.8) to closed intervals	Manin.IntervalTests	vague	Pass from continuous tests to bounded intervals with null endpoints
+slabs	reduction	checked	§4 p.31	Manin.slabLimits_of_intervalTests	interval,control,cutoff	Remove the compact cutoff in ψ and evaluate the exponential integral
+box-mass	paper	open	(4.6)	Manin.BoxMass	boxes	Finite subsums in a fixed shape of translated boxes
+cover	paper	open	§4 p.31	Manin.SlabCover	support,slice	Uniform covering by O((log B)^(b−1)) boxes per unit strip
+window	reduction	checked	§4 p.31	Manin.windowSupport_of_compactControl	control	Extract compact support for the window terms
+mass-sum	lemma	checked	§4 p.31	Manin.mass_le_of_box_cover	-	Sum inverse heights over a finite overlapping cover
+telescoping	lemma	checked	§4 pp.31–32	Manin.norm_sub_le_of_exp_steps	-	Geometric bound for successive complex increments
+tails	reduction	checked	§4 pp.31–32	Manin.tailBound_of_boxes	box-mass,cover,window,mass-sum,telescoping,scale	Exponential tail with constant independent of cutoff
 limit	reduction	checked	(5)	Manin.formula5_of_truncation	slabs,tails,tail-limit	Test limit for the specified measure
 closure	paper	open	§4 p.32	-	limit,geometry	Apply the Brauer-set limit and full support to identify the closure
 positive	paper	open	§4 p.32	-	geometry	Positivity of alpha times beta times tau
 constant-tests	reduction	checked	(5) to (3)	Manin.normalizedCount_of_formula5	limit	Evaluate continuous tests at one
 asymptotic	reduction	checked	(3)	Manin.count_asymptotic_of_formula5	constant-tests,positive,equivalent	Abstract count assuming Formula5 and positivity
 combined	reduction	checked	§4 to (3)	Manin.count_asymptotic_of_truncation	asymptotic,limit	Explicitly supply Formula5 for the same data
-theorem1	paper	open	Theorem 1	-	geometry,closure,combined	Identify the arithmetic constant in all three cases
+box-limit	reduction	checked	(5)	Manin.formula5_of_intervalTests_and_boxes	limit,slabs,tails	Supply both estimates using common data
+box-count	reduction	checked	(3)	Manin.count_asymptotic_of_intervalTests_and_boxes	box-limit,asymptotic	Conditional analytic count after substituting both estimates
+theorem1	paper	open	Theorem 1	-	geometry,closure,box-count	Identify the arithmetic constant in all three cases
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27

@@ -1,0 +1,104 @@
+number	kind	part	section	page	tex_first	tex_last	label	sha256	topic
+1	Theorem	Intro	Intro	2	324	331	thm:main	13c0832efd4bb373b72a4b1f1e4f0df8ced42f6ae86b898f7b46ae455e5fcce7	Anticanonical point count with Peyre’s constant in (S), (H) and (G)
+2	Theorem	Intro	Intro	4	405	445	thm:equi	4062091cf9df72d1573b9a1bc0067e451d63571513dd49881a35c4c8b90060c2	Translated height boxes and joint distribution on the normalized slice
+1.1	Proposition	I	1	13	787	817	prop:pic	dbd9e4c8cb4d070f604081d69a6bd6525b8c7189247fb42ed8a25778cc04502c	Picard exact sequence, Galois invariants and linearizations
+1.2	Lemma	I	1	16	979	987	lemm:big	6753c859c9bb4834aa58a9f56c617a38cb111409a1f5bfcaeb6cac8454455e59	Bigness of −K and lower bounds on boundary coefficients
+1.3	Lemma	I	1	18	1071	1081	lemm:support	bedf21cfed7fe91a6773c9a58d52b344d94e195be9f20a5bbd98485751f87531	Lower bounds for effective heights and support in a translated dual cone
+1.4	Remark	I	1	19	1141	1148	rem:characters	903419a2705f0768ed01415405bf2d95a8640c2f63310829ec44efec0964233b	Why the boundary coordinates can miss height directions
+2.1	Lemma	I	2	21	1256	1268	lemm:brauersum	7aa3aa495e34ae1d11f2e62c93ef83690d317641fe15f8c8f2f7a235673e6121	Brauer character sum and the cohomological factor β
+3.1	Proposition	I	3	21	1286	1305	prop:volume	90d10d5a2903b5a2d5d922d2fdffe99fa2f3220435c06b8ff21343e05140774d	Uniform box masses and translated adelic volume limits
+3.2	Lemma	I	3	22	1345	1360	lemm:local	9d71d3427751af7cad644e25b55b7ad4baf832d63ba387a5c0cccf38246cfc91	Good-place integral mass, first contacts and local errors
+3.3	Lemma	I	3	24	1470	1497	lemm:ideals	83848a9830b2cb6fa15d24c80ae9df982b6b3da2dc92a990ad5b350477f01a66	Twisted box volumes via ideal sums and regularization
+3.4	Corollary	I	3	26	1591	1601	coro:delete	116762dea467d53118db3e35e340ae39b30a07a60db62141a8b2d304b5d28886	Uniform box estimate with one local restriction
+4.1	Lemma	I	4	27	1661	1669	lemm:variation	994da1e01fc49161651697151ac5f62a90a2e78b88b29a14462c64a3bd03092f	Uniform variation of transported heights under small translations
+4.2	Lemma	I	4	29	1747	1763	lemm:boxupper	e7d3286d493316c2c18b6cec9188dde4074a4dc3201e8716eed17153b0b80893	From smoothed bounds to unit box bounds and an upper count in (G)
+4.3	Proposition	I	4	29	1778	1799	prop:criterion	067b0b26db32a5294ed6aa1e44f920cfc2a875192e3538b13c19d0c1aab852ea	Smoothing criterion for both main theorems in (H) and (G)
+5.1	Lemma	II	5	33	2011	2028	lemm:contraction	9496c434d5029191bcab8c9876e266a6e9858180efd0a9f69caf86bbfa59d273	Contraction estimates from central characters and additive homomorphisms
+6.1	Proposition	II	6	35	2093	2132	prop:average	3db6c22d3dd2d79d815f06f12e904d00325cff3828cc20ad2a173f87d8a35c53	Averaging criterion on a compact unipotent quotient
+6.2	Lemma	II	6	37	2263	2274	lemm:tube	8a4a9ef079c0e0c5de9ccc29f935dbe168cd2bdee266eb27f2a47c495908a328	Local contact tubes, invariance, height and mass
+6.3	Lemma	II	6	38	2285	2292	lemm:shell	27a5c5c4492b4d5c844e9e42096dab71a81d2b8c2dcbebae5d20b6d4bec4ab6f	Distribution on contact tubes for a function with a boundary pole
+6.4	Corollary	II	6	38	2315	2329	coro:nilmean	d49bbb652cbb2ae2df1099a29739f3c3b1c4ce99f1fbd17dedbfca24e58afaa5	Unipotent mean and uniform translated counting limit
+7.1	Lemma	II	7	41	2478	2486	lemm:normmass	5e75bbc472dcf6e5e13115bcee05c815c90e9502308a4277e118eef6406bc1f2	Compactness and measure of the norm-one torus quotient
+8.1	Lemma	II	8	41	2517	2525	lemm:unitary	f159907fc965ca353a8b0f8282b21eb8b246f9fe3a4b745f880affae4ac367cf	Cancellation of nontrivial Hecke characters in ideal sums
+8.2	Lemma	II	8	42	2545	2561	lemm:detect	621f3c07bb24dc1f10caddf3972cb8f6e739ecfdd9e2b5cbab16faf89e9fc13a	Detection of the Brauer set by torus characters
+8.3	Lemma	II	8	43	2611	2626	lemm:torusbox	1fc869c4d97ba73e9714c64fa7de3b75f33c08258dc2870fb7bc71d48eb72802	Torus character integrals on translated boxes
+8.4	Proposition	II	8	44	2666	2681	prop:torus	d222c2a2d0c739de29974501efa2b750170cf1e655f91994f2ba50ffacea5d9f	Partial rational sum over the torus with adelic unipotent integration
+8.5	Corollary	II	8	45	2731	2736	coro:toric	5ecb992a73b310187e3f7fa723512659435df8d47db1ec27e32b72b848c08298	Both main theorems for toric compactifications
+9.1	Lemma	II	9	45	2785	2793	lemm:relativepole	bc452c57bd988f2f775bb567d11d952db77a0803df8bc2fd7e43ffa796c3cd2b	Boundary poles and leading forms for additive homomorphisms
+9.2	Proposition	II	9	47	2877	2887	prop:soltube	94aa0e9ed6408802342df4a02dc360336e2ea2b447385e86a0edc3739ca83f3e	Contact conditions for averaging at fixed torus coordinate
+9.3	Example	II	9	50	3071	3132	exam:bit	dde02521a88c82367813d11dd13eb76f28dbf1099d1d92dd30e5cc21e705654a	Biquadratic norm torus and its Brauer condition
+9.4	Example	II	9	51	3134	3207	exam:unitary	47e0ccf9e86eb32cf4c4855f440f564e09f828a52a8f73ed190a33146a04fad4	Quasi-split unitary Borel subgroup and its constants
+10.1	Theorem	III	10	53	3241	3258	thm:big	8c0c50fbff1c574fd2ca9e3cb4ef2a74c9c2466a61bbe09cc6fdc610a983a326	Counting on open subsets of a unipotent group for big line bundles
+11.1	Proposition	III	11	56	3408	3422	prop:fibervolume	38b2f0c5062982c9cff8713272eedd65e0fd11d763f1c1a609814133c4043eea	Fiber volume asymptotic and normalized local measures
+11.2	Proposition	III	11	57	3475	3480	prop:fiberrational	8aef7954105a36107e2d7d7a5d0a008f5d0f3c3c1fe8d7e8522db792abc2a9a4	Rational fiber count and removal of proper closed subsets
+12.1	Corollary	III	12	60	3628	3648	coro:schubert	baa693522b80687049ef70c2b1dc7c1d06219ddc669eaea19d330f1a622430ee	Schubert cell counts and boundary coefficients on a Bott–Samelson resolution
+12.2	Corollary	III	12	61	3721	3731	coro:relative	d13e309ad17eb3ec2c281930df546b5e33ad9128e582d5976f4065c89250fd32	Counting on relative cells for big line bundles
+13.1	Proposition	IV	13	66	3980	3992	prop:unfold	e1ce779ed243fe7fc7055375f96105ff28201e81fbf331999d0ab4e8614408e5	Unfolding rational orbits into adelic periods
+13.2	Remark	IV	13	67	4066	4076	rem:cover	4223d93da838be0a10d1fe230bba00dab522d39b5ba96265af8f1b324a29c8de	Homogeneous spaces and equivariant étale covers in the measure calculation
+13.3	Lemma	IV	13	67	4081	4089	lemm:orbits	4d1f65b9e0a637801b49d98fc0d70601066aefaaab8109e2518bca4dbfa1c0e1	Brauer sum for rational orbits with connected stabilizer
+14.1	Lemma	IV	14	69	4184	4198	lemm:lines	b51c108235b244f916cd0a4c0805d94ba2d3f8299d79d87908bcc61afba41536	Invariant lines and associated nonzero effective classes
+14.2	Lemma	IV	14	70	4242	4254	lemm:comparison	474d8fd5ddaa082c6e559abcce5a56d7e6a7c9ed2fa8c1f2749e84a61b93ebeb	Comparison of period heights with linear coordinates and uniform error control
+14.3	Lemma	IV	14	70	4276	4306	lemm:GOlevel	866242783b8374e087d8561b1a05b53597008740bb6026eb20376e295cc75c12	Quantitative alternatives for translates at fixed level
+14.4	Theorem	IV	14	72	4357	4373	thm:period	d537c48e9ee3de3d023a2b199bc7ebb4803240fae5b54dcc1989efcaf7a5bdec	Equidistribution of translated measures and stabilizer periods
+14.5	Remark	IV	14	75	4543	4549	-	ab10b54647092d4833c2ff33bbf59e0cbe943b31065dd788aee164fb8c233e65	Why sphericity of the stabilizer alone does not suffice
+14.6	Corollary	IV	14	75	4553	4569	coro:mean	c4786e99541aeb0f8d212ca53dd13665a09e70d794f13d20508867d0a43bb0c3	Mean convergence of periods in translated boxes
+15.1	Proposition	IV	15	76	4600	4605	prop:openperiod	40837111f90fd2706ec2f5d6a6e02507d7557e5977bb32327fe6b209bc8fdbbc	Uniform smoothed bounds and comparison in (H)
+16.1	Theorem	IV	16	77	4677	4686	thm:upper	74010ab58d6e5e3577da6181a77bb960f3f31769d37a31523addf5bfb5f4c786	Height upper bounds on spherical orbits
+17.1	Proposition	IV	17	83	5023	5036	prop:exceptional	83c79b81d3e48a2eeb7483e2675304831606a33dd8e368c44bc30fafe394cd70	Exceptional set and contributions of boundary orbits
+17.2	Corollary	IV	17	84	5072	5078	coro:saturated	7398596054d605b6f81beb3b3541a78100d7adc49b74b325c33b155e7bb84826	Saturation criterion for the exceptional-set estimate on weak Fano varieties
+V0	Theorem	V	18	85	5123	5134	nt:heightineq	6ba443e80f2465d7dcec1a2eab2d9f39bdee4f5a104ff625284743c44db9ae34	Relative canonical height inequality outside a proper closed set
+18.1	Theorem	V	18	87	5217	5232	thm:cone	1cb54394d007dbfb5afb3c324a75627e2e934a20d96df61cf4df4d9d025fdad4	Description and rational polyhedrality of the effective cone in (G)
+18.2	Corollary	V	18	89	5363	5367	coro:two-sided	e78acb91758dfe80623c3ee919432d003a36b2379188a5b2f6789a2771922c95	Boundary generation for two-sided compactifications
+18.3	Remark	V	18	89	5376	5387	rem:conecompute	a4199e72b05246ed3d46266a050d5e0585e1c92e957e6505f9382321dd54cd91	Computing the cone from Plücker orbits and Galois descent
+18.4	Corollary	V	18	89	5389	5408	coro:standard	8b92a466a6c62e50cd32723540bdea5a5bb78056814ea23317e2dce32f0f3220	Effective cone criterion using standard matrices in the projective linear case
+19.1	Lemma	V	19	91	5477	5497	lemm:scalar	8d5a67ca5e5df375f42181b08f4cb73b11b871624fad8fc744831a0b3a70050c	Squarefree products of ideal norms in ray classes and intervals
+19.2	Lemma	V	19	92	5563	5616	lemm:marks	7d38427b422737c05257e478a30318bf295699f4d62eb05897d4130410dfe216	Marked prime windows and insertion measures
+20.1	Lemma	V	20	96	5777	5786	lemm:reschar	945b18b80a567ad83d0df6aa60757c355b4f2b1de878029a559431a486a68637	Local character values at retained contacts and detection of principal characters
+21.1	Definition	V	21	96	5802	5826	defn:box	5dd70bcb2eda5a849a602823797b26d1834c9dd7bd5cc97b30ea5c9ef1fbf5ff	Admissible box data and squarefree norm condition
+21.2	Definition	V	21	97	5854	5862	defn:depth	beaad669d5629883ef9391b0f5289034502775467b8123fe0e6a4358f558a995	Depth of a frame in the cusp
+21.3	Theorem	V	21	97	5875	5889	thm:framecriterion	8897845ae0e54cad1f3887a5b8b58f2c1d966e173913c4865b1bd7aecc3e08fa	Counting in (G) conditional on sublinear cusp depth
+21.4	Corollary	V	21	97	5899	5907	coro:compact	16154c4a5df6023fe9e118851e79e66f75170e9ee7de53fcfe75d48883700dc9	Anisotropic case without V₀ and the simplex formula for α
+22.1	Lemma	V	22	98	5956	5964	lemm:liecompare	6413b43f7c368545c724d82fdf5769ae6bcd7c138043e937101e66d2760a198d	Frame minima versus successive minima of the boundary lattice
+23.1	Theorem	V	23	100	6027	6044	thm:avg	bf21b8aa66bc3621dc3a57222994767ab696ea57f242e9371400c3cc5c32464c	Averaged large-gap estimate over one prime
+23.2	Lemma	V	23	100	6050	6061	lemm:atom	6193d56da41285bd3f1d321c99f63dd6bb883ba2e75b796a47e599c3adf09265	Plane height bounds and the contribution of fixed planes
+24.1	Lemma	V	24	101	6129	6137	lemm:two	5ccf05c13f7f95571b85568794e6899f388aefd50ca7d26dafd80611bd466502	One-position and two-position measure comparisons
+24.2	Lemma	V	24	102	6149	6160	lemm:progression	e104ca9aed85f79d6e71cf223495d56d54cb969dc09f1be2c2565463754078b6	Product measure bounds on low-dimensional subvarieties
+25.1	Lemma	V	25	102	6206	6210	lemm:tangap	754c929872da8c1e5d8f2738406ed20907c3f498f3a2b50886eddf6f50d0e373	Lower norm bound on tangent vectors across a large gap
+25.2	Proposition	V	25	103	6232	6254	prop:tangent	160000ddeaf6cd807222a2984fc0146f5a87bb57c22ec2e5485f1952c2dc4e40	Comparison of tangent lattice data and heights on a resolution
+26.1	Lemma	V	26	104	6305	6312	lemm:resolution	af9d82d594403632c923e07c49851b3e23be419412f1422f2fdd0dce4a00dfc8	Simultaneous resolution for the tangent comparison
+26.2	Lemma	V	26	105	6337	6347	lemm:finite-data	fff39372d0590ae840bca5646f7dd1da727ccc0c394345330bec40afef74346a	Dimension bound under the height inequality
+26.3	Proposition	V	26	105	6370	6375	prop:lowdim	33246320478f3c26ec1329ce098b0053a15365b02e5b7533349bc73482ff6571	Common low-dimensional support for product measures
+27.1	Proposition	V	27	106	6404	6415	prop:initialdepth	2407c72dc59683f1755a59b267cc351fc2fe92a3c1cb065df4ea8d3d0f37b765	Power saving for large cusp depth on admissible boxes
+28.1	Definition	V	28	108	6565	6569	defn:regular	0826b51389c37e02b7882bb392a482e6674eb4da605c667b22df3122eeaa93b0	Regular blocks of primes and bounded frames
+28.2	Theorem	V	28	109	6571	6588	thm:whole	a0d7ef1698d4412d8c09c5052a20f36d37b31482546ab6a2b2c45a5541ee9f39	Escape of full frames from families of proper subvarieties
+28.3	Corollary	V	28	111	6706	6716	coro:blockescape	4d6a6e6e861984ad9e41e68922658511000c578deb8d66355c686fd02385c612	Averaged block escape estimate
+29.1	Proposition	V	29	112	6773	6790	prop:genflat	950ce13b2af71fb17a40ad39b5cc865d877c061b179a9a37a3971221dabf94c9	Convolution at fixed prime power from bounds on reductions
+30.1	Lemma	V	30	116	7026	7035	lemm:refine	ce556f5bb3178e4d04dabfc238a7d5a50b1920a896a79bd0ca6805241ff92830	Weight growth under partition refinement
+30.2	Proposition	V	30	117	7061	7068	prop:refinement	067214434a8943d4bd4cd9d7e9a2086fb485b785797320ab3900a5d73f121845	Probability bound for changes of residue weights
+30.3	Corollary	V	30	118	7121	7132	prop:censordom	f19aa418b9d46cb9ddb884379ef686ac61c2e8775115c5397bd26e4c8d1f3aaa	Domination after restricting to controlled residue weights
+31.1	Lemma	V	31	118	7155	7169	lemm:reduction	e391a7dc86bd9bdfb72818af936312004458469ba5debcdbccd01d283fc7f4a3	Representatives and factorwise minima on the adelic quotient
+31.2	Lemma	V	31	120	7245	7270	lemm:genhecke	8fc66efd98efaf4f29b8811f1bfc909a11c7bf294943be4778e3e6fe154ea46d	Transitivity and the Hecke estimate at a split prime
+32.1	Proposition	V	32	122	7412	7430	prop:last	1dfbe0018450a122e59977678fc51bfb7467c44e0c43bc7c194d9afec8dd9bdf	Hecke comparison under the last-coset and cost hypotheses
+32.2	Corollary	V	32	124	7548	7563	coro:cutoff	f02a65e65e7e973546ea0d569b18d82df072461318eb47343b4e0d1124375769	Cutoff estimate for cusp indicators and smooth tests
+32.3	Remark	V	32	125	7569	7629	rem:lastweights	ab8e62a7264a7bb6c6109f7f698a73f6abe19b2da2a7f3e0145a6bd5637f0d04	Why uniform marginal weights on the last cosets are insufficient
+33.1	Theorem	V	33	126	7673	7684	thm:subboost	5e6b8937f11021726a03e81073bfbddb01479a42c64bbd021120d3e214c05bd4	Improving sublinear cusp control to a power of log B
+33.2	Lemma	V	33	127	7724	7733	lemm:joint	9e1589c0d00215bad5af1cb1acbae9a9fa20d3adc863775a1441e63331a3a13d	Joint depth bound in the successive improvement argument
+34.1	Proposition	V	34	129	7825	7833	prop:frames	8b80df2aa427e2b4e0fb4ca4b3cd875fd70f752a4f1312128e2eb6a1afb6c625	Equidistribution of frames from improved cusp estimates
+35.1	Proposition	V	35	130	7898	7908	prop:mix	cc0af8bddf623b1c553a801a0aaf1b2ea00dd4e53801d94513e46601ba0f657d	Decay of the mean-zero test contribution in the semisimple count
+35.2	Remark	V	35	132	8002	8023	rem:adelic	3ef4bb65b8de240cf96cdc7d590b3ca1bc0280c7686e9d14b2d4d02e7cf9208c	Adelic volume calculation independent of the cusp estimate
+36.1	Example	VI	36	135	8163	8264	exam:pgl2	62423907847a866dc4d52052d5627d7974bffaab14dcf26d8592140f490b4a40	Blowup of the standard PGL₂ compactification and contributing simplex
+36.2	Proposition	VI	36	136	8270	8276	prop:rankone	a063d50ff2f7c8b6204908fd187437b8c861fb9e0290ed274a56385ba2dcc5e3	Direct cusp bound and counting for the PGL₂ blowup
+37.1	Corollary	VI	37	139	8449	8478	coro:block	7b6e2e705cbf63eb96dd5a0c8fc35d70f3ca5372c019711fb191b7af51f89798	Boundary and counting formulas for the block embedding
+37.2	Example	VI	37	141	8586	8597	exam:quadric	0ea870f76d4eb237c3740ae6f48ee6fa14e3574cfd96e25cb5c37498aa718a7d	Smooth quadric and its leading coefficient
+37.3	Example	VI	37	142	8599	8662	exam:incidence	c230d3f703ea79730092a58b93259e8f2842c255785f924594f7b69332ccdc15	Incidence variety and a uniform height coordinate
+37.4	Example	VI	37	143	8664	8735	exam:blowup	505508df603ffd619a5fb10a26ba83f00555504af9afafa599eddc5fb8f42585	Two blowups of the quadric and the wall cut out by a color
+38.1	Lemma	VI	38	144	8747	8760	lemm:moving	8d1134cab30c626eb63933a50f36b97459633d9ecd4e765359cd218e5d2b1956	Boundary orbit criterion for membership in the exceptional set
+38.2	Corollary	VI	38	145	8795	8804	coro:ternary	7cef8b9aeb61ed4c421e39d92ba234257adac2609402fe3bdb05ede48a54908b	Fano fivefold of symmetric ternary forms and its asymptotic
+39.1	Corollary	VI	39	147	8959	8970	coro:planes	0ac4fe90c17eff1805c6efc0b8f978dfca79df72eafc1f8c246549e9e1ffab12	Counts and exceptional sets for two compactifications of complementary planes
+39.2	Remark	VI	39	149	9098	9111	-	a073012f7739cafd00486c77ee23235864ee99aef4eeb2a36b8e7d2a0a42965a	Sign lattice and ramification for unordered planes
+40.1	Corollary	VI	40	151	9171	9175	coro:affineplane	8916e6ef35a750c1f33dccb1176f6592282bf0d473a3da3a6369424cae3bbaa6	Upper triangular action and the maximum-norm height count
+41.1	Corollary	VI	41	154	9385	9398	coro:cells	bfe502359396051fd0d776424d3546fa259608bed98bb862c5e478706a6fe388	Summing the maximizing Schubert cells
+42.1	Theorem	VI	42	156	9542	9551	thm:toricbundle	4eeeadbfdee12ea4e4f67e28265e71ef55b88f94b5ef2d61f88d5867c1ab783c	Strauch–Tschinkel asymptotic for a suitable metrization on a toric bundle
+42.2	Proposition	VI	42	160	9742	9753	prop:bundles	f4dfc35ad79723900e14f2f2f256c3bf4b09b2ef224948ca65c48a738b575239	Two Grassmannian bundles with an extra logarithm in the lower bound
+42.3	Proposition	VI	42	163	9981	9991	prop:ordered	6a3e4511a3b51566dd1ccbf4aafe0817b3b38207a3e89b83d131b0dea3e25802	Ordered covers, their invariants and the exceptional set
+A.1	Lemma	Appendix	A	166	10171	10176	lemm:heightcomparison	f81039ef95a529e0ceb470ca3911b908d026cb9fcb7217c0a58aaeb5463ace12	From the bounded-degree inequality to relative heights over the ground field

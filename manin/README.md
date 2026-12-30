@@ -2,13 +2,16 @@
 
 A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXiv:2612.37749v1](https://arxiv.org/abs/2612.37749v1). This independent Lake package shares the quadratic twists project's Lean 4.19.0 and Mathlib revision `c44e0c8`. It imports no quadratic twists results.
 
-**Initial scope.** We prove conditional analytic deductions on abstract data, plus a geometric lemma. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the first literature input.
+[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 4 progress](docs/SectionFour.md)
+
+**Scope.** We prove conditional analytic deductions on abstract data, plus a geometric lemma. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the first literature input.
 
 ## What is proved
 
 * [The slice](Manin/Slice.lean) is compact if the chosen class lies in the interior of the cone in a finite-dimensional real normed space. A closed ball of radius r inside the cone gives the bound ‖t‖ ≤ 1/r on the slice. Applying this to −K requires Lemma 1.2 and the interpretation of bigness.
 * [The continuous test limit](Manin/Specialization.lean) implies the normalized counting limit by taking both tests to be 1. The sentence following [equation (5)](https://arxiv.org/pdf/2612.37749v1#page=4) matters because the second test may lack compact support. [Positivity of the leading coefficient then gives asymptotic equivalence](Manin/Counting.lean).
 * [The cutoff argument](Manin/Tail.lean) takes a limit for each fixed positive integer n and controls the remainder by C exp(−n). The [application](Manin/Truncation.lean) uses the actual points with −n ≤ log H(x) − log B ≤ 0. The theorem `count_asymptotic_of_truncation` supplies the earlier hypothesis `Formula5 D` with a proof for the same D. Its remaining proof arguments are `SlabLimits D`, `TailBound D` and positivity of αβτ.
+* [The two §4 estimates](Manin/SectionFour.lean) now follow from interval convergence, compact control, a uniform box mass bound and a strip covering estimate. These four inputs remain open. The combined count also needs positivity. See the [proof obligations](docs/SectionFour.md).
 
 The result about the slice is separate. Its compactness has yet to be used to construct the measure in the counting theorem.
 
@@ -29,6 +32,6 @@ lake exe cache get
 python3 check.py
 ```
 
-`python3 check.py --plan` only checks the register and source conventions. The full command also builds the library and runs [Audit.lean](Audit.lean), which enumerates imported project declarations, checks transitive axioms and prints selected theorem types. Ordinary arguments such as `SlabLimits D` remain mathematical assumptions even when the axiom audit is clean. The register gives intended dependencies including future applications. It is a partial work plan, not a proof extracted from Lean. See [the working protocol](AGENTS.md).
+`python3 check.py --plan` checks the dependency register, source conventions and inventory consistency. The full command also builds the library and runs [Audit.lean](Audit.lean), which enumerates imported project declarations, checks transitive axioms and prints selected theorem types. Ordinary arguments such as `SlabLimits D` remain mathematical assumptions even when the axiom audit is clean. The register gives intended dependencies including future applications. It is a partial work plan, not a proof extracted from Lean. See [the working protocol](AGENTS.md).
 
 [Initial verification and open questions](docs/Checkpoint.md)

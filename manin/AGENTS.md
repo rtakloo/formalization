@@ -1,6 +1,6 @@
 # Working protocol for manin/
 
-Read the repository instructions and the current [register](Dependencies.tsv). Apply the installed lean4-formalize, lean4-prove and lean4-review skills. Use lean4-doctor for environment problems and lean4-checkpoint at handoff. Work against [v1](https://arxiv.org/pdf/2612.37749v1) until a version comparison is recorded.
+Read the repository instructions and the current [register](Dependencies.tsv), [inventory](docs/Inventory.md) and [§4 handoff](docs/SectionFour.md). Apply the installed lean4-formalize, lean4-prove and lean4-review skills. Use lean4-doctor for environment problems and lean4-checkpoint at handoff. Work against [v1](https://arxiv.org/pdf/2612.37749v1) until a version comparison is recorded.
 
 ## Parallel work
 
@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §4 | Derive SlabLimits from (4.8) with endpoint nullity, compact control and the integral of exp on [−n,0] | Covers continuous ψ, including noncompact support |
-| Formalizer B, §4 | Derive TailBound from (1.6), (4.6) and a slab covering estimate | Constant independent of n, with b = 1 included |
+| Formalizer A, §4 | Derive IntervalTests from (4.8) via localization and endpoint nullity | Covers continuous ψ, including noncompact support |
+| Formalizer B, §4 | Derive CompactControl and SlabCover from the cone geometry and (1.6) | Constant independent of n, with b = 1 included |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 
