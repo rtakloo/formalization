@@ -169,9 +169,38 @@ common	reduction	checked	Theorems 1 and 2	Manin.commonLimits_of_compact	uniform-
 compact-comparison	reduction	checked	Proposition 4.3	Manin.compactTranslated_of_comparison	family-limit,deep-compact	Apply (4.5) and (4.7) uniformly on compact families
 moving-comparison	reduction	checked	Proposition 4.3	Manin.moving_and_compact_of_comparison	family-limit,moving-four,deep-uniform	Stronger comparison also gives the moving limit
 common-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_comparison	compact-comparison,common,family-box	Supply translated convergence and boxes for this metric, discharging both corresponding inputs of common
-metric-transfer	paper	open	§4 p.30	-	-	Change from smooth metrics to arbitrary continuous metrics
-theorem2	paper	open	Theorem 2	-	geometry,common-comparison,moving-comparison,moving-four,metric-transfer,translated	Realize both direction ranges and the second limit in the required cases
-theorem1	paper	open	Theorem 1	-	geometry,common,common-comparison,metric-transfer	Realize hypotheses in H and G and supply the separate S argument
+metric-data	data	open	§4 p.30	Manin.MetricShift	geometry,pairing	Continuous change of height, common orbit and beta, and change of adelic measure
+approx-limit	lemma	checked	§4 p.30	Manin.tendsto_of_uniform_approximation	-	Pass convergence through uniform approximations with two error bounds
+approx-test	lemma	checked	§4 p.30	Manin.exists_product_approximation	-	Partition of unity on the adelic space retains the height support
+joint-error	lemma	checked	§4 p.30	Manin.jointSum_error	ball-error	One discrete error bound uniform in the center
+joint-products	lemma	checked	§4 p.30	Manin.jointSum_products	ball-points	Exchange the finite approximation with the point sum
+height-int-bound	lemma	checked	§4 p.30	Manin.norm_height_integral_le	-	Height integral bound on fixed compact support
+height-int-cont	lemma	checked	§4 p.30	Manin.continuous_height_integral	height-int-bound	Continuity of the parameter integral
+height-int-finite	lemma	checked	§4 p.30	Manin.integrable_height_integral	height-int-cont	Integrability of the height integral for finite adelic measure
+iterated-bound	lemma	checked	§4 p.30	Manin.norm_iterated_integral_le	height-int-bound	Iterated norm bound using the two measure masses
+joint-mean-products	lemma	checked	§4 p.30	Manin.jointMean_products	-	Integrate a finite sum of product tests with beta once
+joint-mean-error	lemma	checked	§4 p.30	Manin.jointMean_error	iterated-bound,height-int-finite	Bound the difference of means for continuous joint tests
+finite-product-limit	reduction	checked	§4 p.30	Manin.tendsto_jointSum_products	complex-translate,joint-products,joint-mean-products	Translated limit for sums of products
+joint-test-limit	reduction	checked	§4 p.30	Manin.tendsto_jointSum	approx-test,approx-limit,finite-product-limit,joint-error,joint-mean-error	Joint translated tests with a common compact height support
+metric-inverse	lemma	checked	§4 p.30	Manin.inv_height_of_metricChange	metric-data	Shift the inverse height by the negative exponential
+metric-summand	lemma	checked	§4 p.30	Manin.complexWeight_of_metricChange	metric-inverse	Shifted discrete summand is the original weight with a joint test
+metric-box	reduction	checked	(4.6)	Manin.boxMass_of_metricChange	metric-inverse,boxes	Enlarge the radius to transfer estimates
+metric-lower	lemma	checked	Lemma 1.3	Manin.generator_bounds_of_metricChange	height-lower,metric-data	Lower bounds persist on the chosen finite generating family
+metric-cont	lemma	checked	§4 p.30	Manin.continuous_metricTest	metric-data	Continuity of the shifted joint test
+metric-support	lemma	checked	§4 p.30	Manin.metricTest_support	metric-data	Common compact support of the shifted tests
+metric-mean	lemma	checked	§4 p.30	Manin.integral_metricTest	metric-data	Translate the inner integral and apply the density to the outer measure
+metric-complex	reduction	checked	§4 p.30	Manin.tendsto_complexWeight_of_metricShift	joint-test-limit,metric-summand,metric-cont,metric-support,metric-mean	Transfer convergence for complex tests
+metric-transfer	reduction	checked	(4.1)	Manin.translatedAlong_of_metricShift	metric-complex	The translated limit transfers on the original filter
+metric-restrict	lemma	checked	§4 p.30	Manin.restrict_metricDensity	-	Changing density commutes with measurable restriction
+metric-open	lemma	checked	§4 p.30	Manin.openPos_of_metricDensity	-	Positive density preserves positive mass on nonempty open sets
+metric-finite	lemma	checked	§4 p.30	Manin.finite_metricDensity	-	Continuous density on a compact space preserves finiteness
+metric-compact	reduction	checked	§4 p.30	Manin.compactTranslated_of_metricShift	metric-transfer	Transfer uniform convergence on compact direction families
+metric-moving	reduction	checked	§4 p.30	Manin.movingFormula4_of_metricShift	metric-transfer,moving-four	Transfer the moving direction limit
+metric-common	reduction	checked	§4 p.30	Manin.commonLimits_of_metricShift	metric-compact,metric-restrict,metric-open,metric-box,metric-lower,common	Transfer all common conclusions with the target quotient measure
+shifted-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_shiftedComparison	metric-common,family-box,compact-comparison	Use smoothing estimates for the original metric only
+shifted-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_shiftedComparison	metric-moving,family-box,family-limit	Stronger comparison for the original metric gives the moving limit
+theorem2	paper	open	Theorem 2	-	geometry,shifted-comparison,shifted-moving,moving-four,translated	Realize both direction ranges and the second limit in the required cases
+theorem1	paper	open	Theorem 1	-	geometry,common,shifted-comparison	Realize hypotheses in H and G and supply the separate S argument
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27

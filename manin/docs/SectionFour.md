@@ -2,6 +2,14 @@
 
 The initial checkpoint is [c4f3a1b](https://github.com/rtakloo/formalization/commit/c4f3a1b958c244e707de37992dd0c099f1043fec). This round works on the final argument of [Proposition 4.3, pp. 29–32](https://arxiv.org/pdf/2612.37749v1#page=29). The argument after the translated limit also applies to (S). The proposition as stated concerns (H) and (G).
 
+## Change of metric
+
+[The transfer theorem](../Manin/MetricTransfer.lean) uses a continuous displacement m on the compact adelic space. The new multiheight is h(x) + m(x). The weight changes by exp(−κ(m(x))). The common log-height pairing gives the pointwise identity. The corresponding change of density for the adelic measure is a hypothesis of `MetricShift` that still requires arithmetic verification.
+
+The shifted joint test is φ(x) exp(−κ(m(x))) ψ(w + m(x)). Its height support lies in the compact image of the original support times the adelic space under subtraction of the displacement. [A partition of unity](../Manin/ProductApprox.lean) approximates this test by finite sums of products supported in that same compact window. The approximation error is controlled on both sides of the limit by constants independent of the tolerance and center. The discrete bound comes from the [box estimate](../Manin/JointSum.lean). The limiting bound uses [the two measure masses](../Manin/JointMean.lean) and the absolute value of β. These prove [convergence for joint tests](../Manin/JointTests.lean) on the original filter.
+
+In [the iterated integral](../Manin/MetricIntegral.lean), translation invariance in the height coordinate leaves only the density factor in the adelic coordinate. The density is positive and [commutes with restriction](../Manin/MetricSupport.lean) to the Brauer set. [The final applications](../Manin/ShiftedLimits.lean) retain the target chart and quotient measure as hypotheses. The smoothed estimates, the mean and its comparison refer only to the original metric. Common conclusions use compact direction families. The additional moving-direction result uses the stronger error estimate.
+
 ## From smoothing to (4) and (5) for a given metric
 
 [Finite windows](../Manin/BallPoints.lean) identify the sums for bounded translates with finite subsums. [Transported heights](../Manin/Transport.lean) vary continuously from the local ratio data, and the same finite set works on a compact set of group elements. This gives integrability of the transported sum for each compactly supported probability law.
@@ -18,7 +26,7 @@ For a compactly supported height test, fix one enlargement of its support before
 | (H) | All escaping translates | Also (4) for moving directions |
 | (S) | Direct box estimate and the stronger translated estimate proved separately | [Common conclusions and moving (4)](../Manin/UniformLimits.lean) without smoothing |
 
-These are implications for the given metrics. The actual adelic mean, the case-specific estimates, the change of metric and the arithmetic data remain open.
+These are implications for the given metrics. The actual adelic mean, the case-specific estimates and the arithmetic data remain open.
 
 ## From translated sums to product tests
 
@@ -115,3 +123,11 @@ The changed modules passed their direct Lean checks. The full library build and 
 Independent mathematical review checked the exponential sign and normalization, finite windows, the quantifiers in the removal argument and the distinction between the two direction ranges. It confirmed that the comparison application discharges both direct estimates for the supplied metric. The edges to those earlier inputs through the generic results in the register describe how those results are used.
 
 An independent Lean run loaded all 55 modules, checked the axiom reports of all 152 public theorems individually, and confirmed the precise hypotheses of the six applications in UniformLimits and FromComparison.
+
+## Verification of the 181-theorem checkpoint
+
+The full build, audit, direct module checks and 205-node plan passed. A first direct check of the joint mean ran before the imported support bounds were built. The check passed after the dependency build. The final audit matched 181 public theorem names and inspected 374 declarations. The only transitive axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+Independent mathematical review checked the signs of the shift and the density, fixed approximation support, integrability, the full-support argument and the two ranges of directions. The verifier extracted 243 direct references among the public theorems from the elaborated statements and proofs. Every reference was present in the transitive closure of the register. This check does not identify hidden assumptions in mathematical definitions.
+
+A separate Lean pass verified all 66 modules and all 181 individual axiom reports. The shifted applications use the original bounds and the target chart and quotient measure.

@@ -1,1 +1,1 @@
-import Manin.FromComparison
+import Manin.ShiftedLimits

@@ -4,18 +4,18 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[commonLimits_of_comparison](../Manin/FromComparison.lean) derives the compact family version of (4), (5), the closure identities, positivity and the count for the given metric. It uses a [smoothing family](../Manin/BumpFamily.lean), the limit of an abstract mean on translates escaping on all nonzero classes, and the vanishing comparison error on compact interior families. The stronger error estimate in (H) supplies the moving-direction result through `moving_and_compact_of_comparison`. For (S) use the direct deep translated limit and box bound. The case-specific inputs remain open.
+[commonLimits_of_shiftedComparison](../Manin/ShiftedLimits.lean) derives the compact family version of (4), (5), the closure identities, positivity and the count after a change of metric. [MetricShift](../Manin/MetricTransfer.lean) states the continuous displacement, the two log pairings, the common orbit map and β, and the density change. The chart and quotient measure are for the target. The old metric supplies the [smoothing family](../Manin/BumpFamily.lean), mean limit, comparison estimate and lower bounds on the generators. The stronger comparison in (H) gives the moving conclusion. For (S) use the direct translated and box estimates. All three cases remain open.
 
 The register records uses of earlier implications. When an application supplies a proof of a hypothesis, the old implication still has an edge to that input. For example, `common-comparison` supplies the translated and box estimates that `common` takes as arguments. Inspect the actual application types in [the Lean audit](../Audit.lean) for residual hypotheses.
 
 ## Next parallel assignments
 
-Transfer the translated estimates and box bounds to continuous metrics as on p. 30, keeping the filter of centers unchanged.
+Identify the adelic mean (4.4) and derive (4.5) from the unramified part of Proposition 3.1 for (H) and (G).
 
-1. For a continuous displacement m on the compact adelic space, factor out exp(−κ(m)) and enlarge each box by a fixed radius. Use the same log pairing for the old and new heights.
-2. Approximate a continuous joint test supported in A × K by sums of products with a uniform compact support bound. Use partitions of unity on A. Control both approximation errors using the uniform box estimate and the limiting measure on a compact set.
-3. Apply this to φ(x) exp(−κ(m(x))) ψ(w + m(x)). Use Haar translation invariance and the change of the adelic measure. Check the exact density and β, then supply the transferred estimates in the common conclusions.
-4. Verify independently that bounds and (4.1) are required for the old metric only. Record the remaining arithmetic hypotheses for both metrics.
+1. Integrate the character coordinates in the height test using the chart for the boundary classes and chosen lifts. The coordinate product measure pushes back to i_U times the lattice measure. Show the marginal is continuous and compactly supported.
+2. Prove finite character orthogonality and that the simultaneous triviality set is open and closed. Keep the cohomological identification and continuity of evaluations as separate inputs.
+3. Apply the trivial-character volume limit to the continuous adelic test multiplied by the clopen Brauer indicator. Verify the integrated character-sum formulation too. Account for the factor β/i_U and the choice of coordinate measures. Check which integrability conditions follow from the bounded box mass.
+4. Supply the resulting mean limit in the comparison applications. Verify signs, index cancellation, direction quantifiers and the residual hypotheses independently.
 
 ## Remaining work in §4
 

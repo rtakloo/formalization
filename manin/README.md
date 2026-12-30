@@ -8,6 +8,8 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 ## Latest checkpoint
 
+[The metric transfer](Manin/ShiftedLimits.lean) gives the compact family version of (4), (5), closures, positivity and the count for the new metric using estimates for the old metric. It also transfers the stronger moving-direction statement when available. The [metric identities](Manin/MetricTransfer.lean) and target quotient normalization remain hypotheses.
+
 [The comparison argument](Manin/FromComparison.lean) now gives (4) uniformly on compact interior directions, (5), the closure statements, positivity and the asymptotic count for the given metric. It takes the smoothed bound, the adelic mean limit, the comparison error and the geometric data as inputs. A separate implication gives the moving-direction limit under the stronger comparison. [Remaining work](docs/Next.md) includes the change of metrics, the arithmetic realization of both comparisons and the separate argument for (S).
 
 [The common §4 argument](Manin/FromTranslated.lean) derives (5), the rational closure equalities, positivity and the asymptotic count from fixed interior rays of (4.1), uniform box estimates and geometric and measure data. [The generator version](Manin/FromGenerators.lean) supplies positivity of α and the translate in (1.6) using the same finite family. It constructs the transverse Haar factor. The identification with the paper’s lattice and adelic measures remains open.

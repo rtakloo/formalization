@@ -70,3 +70,10 @@ run_cmd do
 #print Manin.CommonLimits
 #print axioms Manin.moving_and_compact_of_comparison
 #print axioms Manin.commonLimits_of_comparison
+#check Manin.tendsto_jointSum
+#check Manin.translatedAlong_of_metricShift
+#check Manin.commonLimits_of_shiftedComparison
+#check Manin.movingFormula4_of_shiftedComparison
+#print Manin.MetricShift
+#print axioms Manin.commonLimits_of_shiftedComparison
+#print axioms Manin.movingFormula4_of_shiftedComparison
