@@ -4,7 +4,7 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[Section 3](SectionThree.md) now includes Step 1 of Lemma 3.3 from the counting inputs, the reduced progressions over ℚ, an application to actual number field ideals with the per-class error estimate, and the conditional deletion bound. [The source notes](IdealSources.md) specify the remaining class, prime and character identifications. [Step 2](../Manin/PrimeContacts.lean) now proves convergence in variation from the prescribed local estimates. [The cancellation identities](../Manin/FiniteCancel.lean) cover finitely many places. The [combined deductions](../Manin/ContactVolumes.lean) now use [the constructed restricted measure](../Manin/RestrictedMeasure.lean). They derive both cylinder formulas, uniform volumes and translated limits under the remaining contact and series hypotheses. The arithmetic identifications and the bounded Borel form of (3.5) remain open.
+[Section 3](SectionThree.md) includes [the uniform bound and twisted limit](../Manin/RowVolumes.lean) from the stated first-contact estimates and a valid prime row for each coordinate. It constructs the restricted measure, the kernel representation, the simultaneous exponent indexing, the exceptional weight product and the summability estimates. [Arithmetic rows](../Manin/ArithmeticRows.lean) use an arbitrary modulus with the specified prime support. [The exceptional zeta factors](../Manin/ExceptionalPrimes.lean) recover the deleted residue for the modulus obtained by extending the exceptional ideals. [Source notes](IdealSources.md) specify the remaining class and character identifications.
 
 [vagueSlice_of_translated](../Manin/VagueSlice.lean) proves (4.8) for all compactly supported continuous complex tests, using the actual normalized pushforward. It takes the fixed interior ray limit, uniform boxes, pairing, cone support, nonnegative β and chart normalization as inputs. In this application the measure D.omega must be the restriction to the Brauer set. The argument for (5) uses the product-test consequence directly.
 
@@ -20,10 +20,10 @@ The register records uses of earlier implications. When an application supplies 
 
 Continue Steps 2 and 3 of Lemma 3.3, v1 pp. 25–26.
 
-1. Supply [ContactSeries](../Manin/ContactSeries.lean) using the error of the local pushforward relative to the weighted point masses. Check the local hypotheses for both twists, and identify the given adelic measure with the construction.
-2. Reindex the [ideal exponent calculation](../Manin/IdealEuler.lean) simultaneously in all coordinates by the primes above each good place. Verify the multiplicities, the degree estimates and summability, and group the local zeta factors for the main term.
-3. Prove the bounded Borel form of (3.5). [The compact-test argument](../Manin/GoodVolumes.lean) now covers arbitrary continuous compactly supported tests under the tensor and indexing hypotheses. [The exceptional factors](../Manin/TwistedProduct.lean) are combined as one finite measure and an integrable weight.
-4. Check the arithmetic inputs in [IdealSources.md](IdealSources.md). Continue the Tauberian argument of Lemma 8.1 as a separate dependency.
+1. Apply [the arithmetic coordinates](../Manin/IdealCoordinates.lean) to both row families and specialize the two outcomes of Lemma 3.3. Include degree-one fields and omitted coordinates. Use moduli divisible by the conductor for finite character descent. Do not infer descent from prime support.
+2. Match the correction at each good place to the local zeta factors and show convergence as an unordered product, allowing zero masses. Insert the [exceptional integrals](../Manin/ExceptionalWeights.lean) and [residue factors](../Manin/ResidueFactors.lean) in the main term.
+3. Prove the bounded Borel form of (3.5). Localize both sides before applying [compact test uniqueness](../Manin/BorelUniqueness.lean). It requires integrable weights. Identify the limiting operator with integration against the limiting complex measure on the localized test.
+4. Check the arithmetic inputs in [IdealSources.md](IdealSources.md). Continue the Tauberian argument of Lemma 8.1 as a separate dependency. Compare the constructed restricted measure to each application in the manuscript.
 
 ## Remaining work in §4
 

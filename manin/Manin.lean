@@ -16,3 +16,12 @@ import Manin.EulerFinsupp
 import Manin.TwistedProduct
 import Manin.ContactVolumes
 import Manin.IdealEuler
+import Manin.IdealCoordinates
+import Manin.ExceptionalWeights
+import Manin.ResidueFactors
+import Manin.PrimeListing
+import Manin.RowContacts
+import Manin.ArithmeticRows
+import Manin.RowVolumes
+import Manin.BorelUniqueness
+import Manin.ExceptionalPrimes

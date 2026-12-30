@@ -320,10 +320,10 @@ hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic
 hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
 first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
-prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
-ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod	Identify the geometric expansion with ideals supported over the given places
-ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,bound-contacts,twisted-contacts,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
+ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row	Identify the geometric expansion with ideals supported over the given places
+ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique	Prove regularization and the restricted product convolution identity
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,row-bound,row-limit,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -568,3 +568,85 @@ norm-log-sum	lemma	checked	(3.4)	Manin.log_idealNorm_eq_sum	ideal-mult-prod,norm
 weight-prod	lemma	checked	(3.4)	Manin.idealWeight_eq_prod	ideal-mult-prod,norm-mult	Prime expansion of the normalized character weight
 bound-contacts	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_contacts	reference-errors,mass-real,series-volume,restricted-volume	Uniform translated bound from untwisted contacts and coordinate series
 twisted-contacts	reduction	checked	Lemma 3.3	Manin.twisted_volume_of_contacts	centers-countable,reference-errors,mass-real,series-volume,unit-integrable,restricted-limit	Translated limits for all compact tests on the constructed measure with the same grouped coefficient
+linear-add	lemma	checked	Lemma 3.3	Manin.kernelMeasure_add	shifted-kernel-int,measure-action	Combine representing measures by a disjoint union
+linear-neg	lemma	checked	Lemma 3.3	Manin.kernelMeasure_neg	measure-action	Negate an operator and its representing measure
+linear-sub	lemma	checked	Lemma 3.3	Manin.kernelMeasure_sub	linear-add,linear-neg	Subtract two represented kernels
+linear-sum	lemma	checked	Lemma 3.3	Manin.kernelMeasure_finset_sum	linear-add,kernel-zero	Represent a finite sum of kernels
+atom-value	lemma	checked	Lemma 3.3	Manin.atomMeasure_apply	measure-action	Evaluate a complex point mass on a measurable set
+linear-box	lemma	checked	Lemma 3.3	Manin.kernelMeasure_boxOperator	box-action	Represent the shift operator by its weighted pushforward
+linear-atom	lemma	checked	Lemma 3.3	Manin.kernelMeasure_atomShift	linear-box	Represent the atomic shift
+linear-error	lemma	checked	Lemma 3.3	Manin.kernelMeasure_contactError	linear-sub,linear-sum,linear-atom,atom-action	Represent the error after subtracting the identity and first contacts
+exceptional-shift	lemma	checked	Lemma 3.3	Manin.measurable_exceptional_shift	-	Measurability of the finite sum of shifts
+exceptional-weight	lemma	checked	Lemma 3.3	Manin.measurable_exceptional_weight	-	Measurability of the product of weights
+exceptional-bound	lemma	checked	Lemma 3.3	Manin.norm_exceptional_weight_le	-	Finite product bound with unit phases
+exceptional-product-int	lemma	checked	Lemma 3.3	Manin.integrable_exceptional_weight	exceptional-bound,exceptional-weight	Integrability on the exceptional factors
+exceptional-integral	lemma	checked	Lemma 3.3	Manin.integral_exceptional_weight	-	Integral over the finite product including an empty family
+place-card	lemma	checked	Lemma 3.3	Manin.placeCount_le	-	Bound the slot count by the sum of coordinate bounds
+place-eval	lemma	checked	Lemma 3.3	Manin.atPlace_apply	-	Read a coordinate after finite enumeration
+place-index	lemma	checked	Lemma 3.3	Manin.atPlace_index	place-eval	Read the coordinate after swapping the nested indices
+place-all	lemma	checked	Lemma 3.3	Manin.atPlace_forall	-	Check every valid slot by checking the coordinate primes
+place-prod	lemma	checked	Lemma 3.3	Manin.prod_atPlace	-	Regroup a finite product of slots by coordinate
+place-sum	lemma	checked	Lemma 3.3	Manin.sum_atPlace	-	Regroup a finite sum of slots by coordinate
+absolute-fibers	lemma	checked	Lemma 3.3	Manin.primesOver_encard_le_finrank	-	Bound primes above a rational prime by absolute field degree
+prime-span	lemma	checked	Lemma 3.3	Manin.span_rationalPrimeBelow	-	Recover the contracted ideal from its positive generator
+prime-divides	lemma	checked	Lemma 3.3	Manin.rationalPrimeBelow_dvd_absNorm	prime-span	The rational prime divides the absolute norm
+prime-below	lemma	checked	Lemma 3.3	Manin.rationalPrimeBelow_prime	prime-divides	Primality of the positive generator
+prime-lower	lemma	checked	Lemma 3.3	Manin.rationalPrimeBelow_le_absNorm	prime-divides	Rational prime bound for residue cardinality
+prime-fiber	lemma	checked	Lemma 3.3	Manin.primeFiber_encard_le_finrank	absolute-fibers,prime-below	Uniform multiplicity bound for an injective listing
+norm-powers	lemma	checked	Lemma 3.3	Manin.summable_prime_absNorm_rpow	prime-fiber,prime-lower,residue-powers	Summable inverse norm powers on finite places
+norm-errors	lemma	checked	Lemma 3.3	Manin.summable_prime_local_errors	prime-fiber,prime-lower,contact-errors	Sum local errors and inverse norm squares on finite places
+norm-reference	lemma	checked	Lemma 3.3	Manin.summable_prime_reference_errors	prime-fiber,prime-lower,reference-errors	Sum reference mass errors on finite places
+relative-card	lemma	checked	Lemma 3.3	Manin.relativePrimes_encard_le_finrank	-	Bound each relative fiber by the extension degree
+relative-nonzero	lemma	checked	Lemma 3.3	Manin.relativePrime_ne_bot	-	Primes above nonzero primes are nonzero
+relative-degree	lemma	checked	Lemma 3.3	Manin.relativePrime_inertiaDeg_pos	-	Positivity of the residue degree
+relative-norm	lemma	checked	Lemma 3.3	Manin.relativePrime_absNorm	-	Absolute norm as a power of the base residue cardinality
+prime-index	lemma	checked	Lemma 3.3	Manin.bijective_primeAwayOfOver	relative-nonzero	Unique base place for every allowed prime
+prime-symm	lemma	checked	Lemma 3.3	Manin.primeIndexEquiv_symm_val	prime-index	The inverse indexing preserves the underlying prime
+prime-val	lemma	checked	Lemma 3.3	Manin.primeIndexEquiv_val	prime-index	The forward indexing preserves the underlying prime
+prime-under	lemma	checked	Lemma 3.3	Manin.primeIndexEquiv_under	prime-val	Identify the contraction to the listed base place
+prime-member	lemma	checked	Lemma 3.3	Manin.primeIndexEquiv_mem	prime-under	Membership in the corresponding set of primes above a place
+prime-norm	lemma	checked	Lemma 3.3	Manin.primeIndexEquiv_absNorm	prime-member,relative-norm	Indexed norm formula
+prime-degree	lemma	checked	Lemma 3.3	Manin.primeIndexEquiv_inertiaDeg_pos	prime-member,relative-degree	Positive degree of the indexed prime
+modulus-nonzero	lemma	checked	Lemma 3.3	Manin.primeModulus_ne_bot	-	The product of extended exceptional ideals is nonzero
+modulus-support	lemma	checked	Lemma 3.3	Manin.dvd_primeModulus_iff	-	A prime divides the modulus precisely over an exceptional place
+modulus-away	lemma	checked	Lemma 3.3	Manin.not_dvd_primeModulus_iff	modulus-support	Use the complement enumeration for the remaining primes
+exponent-support	lemma	checked	Lemma 3.3	Manin.sigma_exponent_support	-	Support of the combined prime exponent vector
+exponent-rename	lemma	checked	Lemma 3.3	Manin.exponent_relabel	-	Transport exponent vectors by an equivalence
+tensor-index	reduction	checked	Lemma 3.3	Manin.eulerIndexing_of_coordinates	exponent-support,exponent-rename,euler-finsupp	Tensor the coordinate exponents and regroup by place
+missing-coordinate	lemma	checked	Lemma 3.3	Manin.eulerCoordinate_missing	interval-missing,ideal-missing	The empty prime list gives a point mass and zero mean
+ideal-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_ideal	norm-log-sum,weight-prod,ideal-finite,ideal-membership,interval-ideal,ideal-series	Prime coordinate from the two count limits
+trivial-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_ray_trivial	ideal-coordinate,field-estimate,ray-count,ray-trivial	Untwisted coordinate from a per-class estimate
+ray-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_of_rayClassCount	ideal-coordinate,ideal-mult-comp,ray-unit,ray-count,ray-character	Finite character coordinate from per-class limits
+estimated-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_of_rayClassEstimate	ray-coordinate,field-estimate	Finite character coordinate from a per-class estimate
+nontrivial-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_ray_nontrivial	estimated-coordinate	Nontrivial finite character has zero mean
+deleted-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_deletedPrimes	estimated-coordinate,deleted-product	Deleted prime factors in the coordinate mean
+hecke-coordinate	reduction	checked	Lemma 3.3	Manin.eulerCoordinate_hecke	ideal-coordinate,hecke-split	Unitary character coordinate from the three real means
+relabel-coordinate	lemma	checked	Lemma 3.3	Manin.eulerCoordinate_reindex	exponent-rename	Transport a coordinate along a bijection of primes
+missing-row	lemma	checked	Lemma 3.3	Manin.validRow_missing	missing-coordinate	Omitted coordinate with zero prime slots
+row-norm	lemma	checked	Lemma 3.3	Manin.norm_rowWeight_le	-	Bound a normalized weight by the inverse residue power
+place-norm	lemma	checked	Lemma 3.3	Manin.one_lt_placeNorm	prime-below,prime-lower	Strict lower bound for the residue cardinality
+arithmetic-row	reduction	checked	Lemma 3.3	Manin.validRow_arithmetic	prime-support-row,modulus-away	Group one field coordinate by the good places
+row-error	lemma	checked	Lemma 3.3	Manin.contactError_rows	place-sum,place-eval	Degree-one terms are exactly the logarithmic first contacts
+row-correction	lemma	checked	Lemma 3.3	Manin.prod_rowCorrection	place-prod,place-eval	Group all factors including higher degrees
+row-series	reduction	checked	Lemma 3.3	Manin.contactSeries_of_localEstimate	place-card,place-all,place-index,row-error,row-correction,row-norm,linear-error,tensor-index	Construct the full contact series from the stated variation estimate and valid coordinates
+prime-range	lemma	checked	Lemma 3.3	Manin.range_rationalPrimeBelow	prime-below	Every rational prime occurs below a finite place
+places-countable	lemma	checked	Lemma 3.3	Manin.countable_heightOneSpectrum	prime-fiber	Countability from the finite fibers
+places-infinite	lemma	checked	Lemma 3.3	Manin.infinite_heightOneSpectrum	prime-range	Infinitely many finite places by lying over
+places-list	lemma	checked	Lemma 3.3	Manin.exists_primeListing	places-countable,places-infinite	List the complement of any finite exceptional set without repetitions
+residue-regroup	lemma	checked	Lemma 3.3	Manin.combine_residue_factors	-	Group the omitted local factors by exceptional place
+residue-zero	lemma	checked	Lemma 3.3	Manin.zero_residue_factors	-	A vanishing coordinate mean gives zero
+zeta-empty	lemma	checked	Lemma 3.3	Manin.localZetaFactor_empty	-	Empty local zeta product at infinity
+zeta-pos	lemma	checked	Lemma 3.3	Manin.localZetaFactor_pos	-	Positive local zeta factor
+zeta-inverse	lemma	checked	Lemma 3.3	Manin.correction_eq_inv_localZetaFactor	-	Scalar correction as inverse zeta factor
+zeta-combined	lemma	checked	Lemma 3.3	Manin.prod_corrections_eq_inv_prod	zeta-inverse	Group correction factors by coordinate
+row-bound	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_rows	norm-reference,place-norm,exceptional-shift,row-series,bound-contacts	Uniform volumes from a local estimate and valid coordinate means
+row-limit	reduction	checked	Lemma 3.3	Manin.twisted_volume_of_rows	norm-reference,place-norm,exceptional-shift,exceptional-product-int,exceptional-integral,row-series,unit-integrable,twisted-contacts	Limit from two local estimates with the finite product of exceptional integrals
+prime-support-row	reduction	checked	Lemma 3.3	Manin.validRow_of_primeSupport	relative-card,relative-degree,prime-val,relative-norm,relabel-coordinate	Group the prime weights for any modulus with the prescribed prime support
+compact-pair	lemma	checked	Lemma 3.3	Manin.exists_compact_indicator_approx_pair	-	Approximate an indicator simultaneously for two finite measures
+compact-unique	lemma	checked	Lemma 3.3	Manin.boxMeasure_eq_of_compact_tests	compact-pair,measure-dom,measure-test-error	Compact continuous tests determine weighted pushforwards on all Borel sets
+extension-zeta	lemma	checked	Lemma 3.3	Manin.extensionZeta_eq_localZetaFactor	-	Any finite enumeration computes the same local factor
+extension-zeta-pos	lemma	checked	Lemma 3.3	Manin.extensionZeta_pos	extension-zeta,zeta-pos,relative-nonzero	Local extension zeta factors are strictly positive
+extension-inverse	lemma	checked	Lemma 3.3	Manin.extensionZeta_inv	extension-zeta	Product of corrections over primes above one place
+residue-modulus	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus	extension-inverse,relative-nonzero,modulus-support,deleted-product	Group deleted primes by exceptional base place
+residue-modulus-pos	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus_pos	residue-modulus,extension-zeta-pos	Positive residue after deletion for positive initial residue
+residue-modulus-complex	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus_complex	residue-modulus	Deleted factors in the complex product normalization

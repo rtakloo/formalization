@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §3 | Realize the first-order error kernel | Exact difference of pushforward and weighted point masses |
-| Formalizer B, §3 | Group ideal exponents by good place | Prime multiplicities, relative norms and missing coordinates |
+| Formalizer A, §3 | Identify the mass as an unordered product | Include zero factors and arbitrary finite subsets |
+| Formalizer B, §3 | Normalize residue and zeta factors for the actual moduli | Keep conductor powers and prime support distinct |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

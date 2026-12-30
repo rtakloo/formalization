@@ -240,3 +240,30 @@ run_cmd do
 #print axioms Manin.volumeBoxBound_of_contacts
 #check Manin.twisted_volume_of_contacts
 #print axioms Manin.twisted_volume_of_contacts
+#print Manin.ValidRow
+#print Manin.LocalEstimate
+#print Manin.firstContact
+#check Manin.exists_primeListing
+#print axioms Manin.exists_primeListing
+#check Manin.dvd_primeModulus_iff
+#print axioms Manin.dvd_primeModulus_iff
+#check Manin.primeIndexEquiv_absNorm
+#print axioms Manin.primeIndexEquiv_absNorm
+#check Manin.eulerCoordinate_of_rayClassEstimate
+#print axioms Manin.eulerCoordinate_of_rayClassEstimate
+#check Manin.eulerCoordinate_hecke
+#print axioms Manin.eulerCoordinate_hecke
+#check Manin.validRow_arithmetic
+#print axioms Manin.validRow_arithmetic
+#check Manin.contactSeries_of_localEstimate
+#print axioms Manin.contactSeries_of_localEstimate
+#check Manin.volumeBoxBound_of_rows
+#print axioms Manin.volumeBoxBound_of_rows
+#check Manin.twisted_volume_of_rows
+#print axioms Manin.twisted_volume_of_rows
+#check Manin.validRow_of_primeSupport
+#print axioms Manin.validRow_of_primeSupport
+#check Manin.rayResidue_primeModulus_complex
+#print axioms Manin.rayResidue_primeModulus_complex
+#check Manin.boxMeasure_eq_of_compact_tests
+#print axioms Manin.boxMeasure_eq_of_compact_tests
