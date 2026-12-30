@@ -23,6 +23,8 @@ For the finite character interpretation, [Milne, *Class Field Theory*, v4.03, Ch
 
 ## Degree one and general characters
 
-Over ℚ the [progression count](../Manin/Progression.lean) proves an error of at most one for every positive modulus. [The series limit](../Manin/RationalIdeals.lean) then holds for every character of the unit group modulo q on positive integers prime to q. It includes q = 1 and proves the deleted Euler product by the totient identity. Identifying this integer model with the manuscript's idèle character is a separate step.
+Over ℚ the [progression count](../Manin/Progression.lean) proves an error of at most one for every positive modulus. [The series limit](../Manin/RationalIdeals.lean) then holds for every character of the unit group modulo q on positive integers prime to q. It includes q = 1 and proves the deleted Euler product by the totient identity. [Degree-one fields](../Manin/DegreeOneIdeals.lean) now use the norm-preserving bijection with those positive integers. The quotient ring equivalence identifies the unit proportion, giving the ordinary count with residue parameter one. Identifying the character with the manuscript's idèle character is a separate step.
 
-The finite-order argument does not cover every unitary character in Lemma 3.3. [Lemma 8.1](https://arxiv.org/pdf/2612.37749v1#page=41) uses three Tauberian asymptotics. [HeckeSplit](../Manin/HeckeSplit.lean) checks nonnegative coefficients and recovers complex cancellation given the three equal main terms. The analytic continuation, pole, normalization, and application of Wiener–Ikehara all remain open.
+[Larger moduli](../Manin/LargerModulus.lean) allow arbitrary conductor powers over the omitted places while preserving both the indexing condition and the deleted residue. The application must still identify that conductor.
+
+For general unitary characters [the analytic source notes](HeckeSources.md) give the precise simple-pole Tauberian input and the global zeta integral comparison used in Lemma 8.1. The Lean deduction now obtains the three real means from these data.

@@ -62,7 +62,21 @@ The good places are indexed by ℕ. [The restricted space](../Manin/RestrictedSp
 
 [Exceptional primes](../Manin/ExceptionalPrimes.lean) identifies the product of the local corrections with the deleted part of the residue for the product of the extended exceptional ideals. Each prime occurs once, independently of its ramification index.
 
-Still required are the arithmetic mean inputs, their application to both families and the resulting full normalization. Convergence along the chosen enumeration needs to be related to an unordered Euler product. The Borel-set identity (3.5) remains separate from the compact-test proof.
+### Conditional forms of the two limits
+
+[Field counts](../Manin/FieldCounts.lean) split according to the absolute degree. In degree one the ordinary count is proved directly with residue parameter one. In higher degree the input is a finite nonempty labeling with a uniform per-class estimate at the chosen modulus. The intended application still needs the narrow class labeling and the identification of the Dedekind zeta residue. [Conductor powers](../Manin/LargerModulus.lean) can be increased without changing the set of excluded primes.
+
+The [grouped mass errors](../Manin/UnorderedMass.lean) have summable absolute values. This proves convergence of the **scalar** product over arbitrary finite subsets and identifies it with the limit over initial segments. Zero local integrals are allowed. [The normalized coefficient](../Manin/NormalizedCoefficients.lean) includes the archimedean factors of value one in the denominators. The full place index consists of the finite exceptional places, a finite type for the infinite places, and the enumeration of the good places.
+
+[The bound and main term](../Manin/FieldLimit.lean) use the trivial ideal character in all coordinates. The second estimate allows nonconstant phases on the local spaces. The coefficient is the product of the ordinary residues times the product of the local integrals divided by the local zeta factors. The product converges before choosing the compact test. [Vanishing](../Manin/FieldVanishing.lean) follows when at least one coordinate is omitted or carries a twisted character with the analytic hypotheses. [IdealTwist](../Manin/IdealTwist.lean) records these alternatives. The nontrivial label requires a multiplicative unitary weight and analytic continuations with the prescribed pole. [The analytic argument](HeckeSources.md) explains the remaining hypotheses of Lemma 8.1.
+
+### The bounded Borel identity
+
+[Kernel recovery](../Manin/KernelRecovery.lean) uses the four positive Jordan parts of a complex measure to construct a convolution operator. The variation estimate on differences identifies the operator for the limiting measure with the operator limit. [The compact expansion](../Manin/CompactExpansion.lean) identifies its values on the ideal sums through the cylinder exhaustion.
+
+[Localization](../Manin/LocalizedTests.lean) inserts a continuous compactly supported cutoff equal to one on the given bounded Borel set. The nonnegative orthant and the finite sublevel sets of log norms leave only finitely many possible shifts for that cutoff. [Finite kernel translations](../Manin/KernelTranslations.lean) and [compact-test uniqueness](../Manin/BorelUniqueness.lean) give the value on the Borel set. [The assembled argument](../Manin/BorelRegularization.lean) gives integrability on the preimage, the equality of the integral with the sum of translated measure values, and support and variation convergence for the same regularized measure.
+
+[The field application](../Manin/BorelFields.lean) uses the actual ideals coprime to the exceptional modulus and a singleton in every omitted coordinate. It assumes `TwistBounds`, which requires only multiplicativity and an absolute bound of one on the twisted ideal weights. It uses the untwisted count for local finiteness. No Tauberian hypothesis or twisted mean appears in this application. The variation limit is taken along the specified enumeration. To apply this to the paper, identify the chosen local data, counting inputs, character convention and restricted product measure.
 
 ## Corollary 3.4
 
@@ -75,7 +89,7 @@ The [one-place calculation](../Manin/DeletePlace.lean) assumes a product measure
 ## Remaining argument
 
 * Prove the good-place first contact decomposition and verify the cited arithmetic and geometric inputs of Lemma 3.2.
-* Realize the hypotheses of the preceding reductions on the restricted product of Lemma 3.3. Check all local-to-global constants, the bounded Borel identity and the cases of vanishing and nonvanishing.
+* Verify the arithmetic hypotheses of the restricted product theorems in Lemma 3.3 and identify the chosen adelic measures in each application.
 * Complete the global application, density argument and normalization in Proposition 3.1. Discharge the hypotheses used above and in the [Section 4 proof](SectionFour.md).
 
 ## Verification of the 313-theorem checkpoint
@@ -115,3 +129,11 @@ The 651-entry register covers 607 public theorems and 853 direct references. The
 The first audit rejected a generated helper of `missingRow`. Independent inspection found three generated axiom names and an unreachable-code dependency in executable helpers. Marking the empty prime row noncomputable removed the affected helpers. The verifier compared five compiled application types before and after the change and found them identical. The full audit ran without any change to its acceptance criteria. The initial box bound application hit a heartbeat timeout. Giving the exceptional product measure and the residue norm explicitly resolved it at the default limit.
 
 Mathematical review covered the simultaneous indexing, higher-degree and ramified factors, the grouped product and the exceptional integrals. It identified the need for flexible conductor exponents, now supported in the prime indexing. Compact test uniqueness requires integrable weights, so the bounded Borel argument must localize the two measures.
+
+## Verification of the 690-theorem checkpoint
+
+The independent verifier matched 690 public theorems and 1,070 direct references against 737 entries in the acyclic plan. The 220 modules contain 1,275 distinct declarations in 1,278 entries. The repeated generated names are `SliceSupport.eq_1` and `idealNorm.eq_1`. Only `propext`, `Classical.choice` and `Quot.sound` occur in the transitive axiom closure.
+
+Independent mathematical review checked the four Jordan parts, the common limit measure, finite windows on lower sets, the prime-to-modulus indices, degree-one counts, the conjugate character at the same complex argument, and the sign of the imaginary-part calculation. Review also confirmed the ordered measure limit and unordered scalar product are separate assertions. The vanishing application takes the simple-pole Tauberian statement even when the only reason for vanishing is a missing coordinate. The Borel application is independent of that analytic premise.
+
+During development, Lean rejected rewrites inside unreduced functions, a missing finite-measure instance and the implicit constant in the holomorphy argument. The source scanner initially read a comment starting with the word “theorem” as a declaration. Direct checks and the register now use the corrected sources. No audit check or proof limit was relaxed.

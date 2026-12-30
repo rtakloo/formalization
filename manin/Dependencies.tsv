@@ -315,15 +315,15 @@ ray-interval	reduction	checked	Lemma 3.3	Manin.tendsto_ray_class_interval	ideal-
 ray-series	reduction	checked	Lemma 3.3	Manin.tendsto_ray_class_series	ideal-series,ray-count,ray-unit,ray-character	Compact test limit for any specified finite character
 ray-application	reduction	checked	Lemma 3.3	Manin.tendsto_ray_series_of_power_saving	ray-series,ray-count-input	Direct weighted test limit from per-class power savings
 hecke-positive	lemma	checked	Lemma 8.1	Manin.hecke_twist_nonneg	-	The three real coefficient sequences are nonnegative
-hecke-analytic	paper	open	Lemma 8.1	-	hecke-positive	Prove the three equal-residue limits using the analytic continuations and Wiener–Ikehara
+hecke-analytic	paper	open	Lemma 8.1	-	hecke-means	Prove the three equal-residue limits using the analytic continuations and Wiener–Ikehara
 hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic	Extract counts and complex cancellation from the common main term
 hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
 first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
-prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
-ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row	Identify the geometric expansion with ideals supported over the given places
-ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,row-bound,row-limit,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers,larger-away,good-row-factors	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
+ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row,expand-tensor,expand-ideal,expand-missing	Identify the geometric expansion with ideals supported over the given places
+ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique,borel-fields	Prove regularization and the restricted product convolution identity
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -650,3 +650,89 @@ extension-inverse	lemma	checked	Lemma 3.3	Manin.extensionZeta_inv	extension-zeta
 residue-modulus	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus	extension-inverse,relative-nonzero,modulus-support,deleted-product	Group deleted primes by exceptional base place
 residue-modulus-pos	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus_pos	residue-modulus,extension-zeta-pos	Positive residue after deletion for positive initial residue
 residue-modulus-complex	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus_complex	residue-modulus	Deleted factors in the complex product normalization
+kato-simple	literature	reference	Kato (2015) Thm 3.1	Manin.SimplePoleTauberian	-	Simple pole case with d, m and pole order one and positive residue
+tate-zeta	literature	reference	Tate (1950) Thm 4.4.1 and §4.5	-	-	Continuation of global zeta integrals and comparison with the Hecke series
+ideal-analytic-input	data	open	Lemma 8.1	Manin.IdealContinuations	tate-common,tate-zeta	Apply continuation to both characters and the untwisted series and identify the ordinary deleted residue
+one-span-norm	lemma	checked	Lemma 3.3	Manin.degreeOne_absNorm_span	-	Absolute norm of the ideal generated by a natural number
+one-generator	lemma	checked	Lemma 3.3	Manin.degreeOne_span_absNorm	one-span-norm	Every ideal generated by its absolute norm in degree one
+one-membership	lemma	checked	Lemma 3.3	Manin.degreeOne_natCast_mem_iff	one-span-norm,one-generator	Integral membership detected by divisibility
+one-coprime	lemma	checked	Lemma 3.3	Manin.degreeOne_isCoprime_iff	one-generator,one-span-norm	Coprimality detected by absolute norms
+one-bijection	lemma	checked	Lemma 3.3	Manin.degreeOneIdealEquiv_val	one-coprime,one-generator,one-span-norm	Absolute norm gives the forward ideal bijection
+one-window	reduction	checked	Lemma 3.3	Manin.degreeOne_mem_window_iff	ideal-membership,coprime-window,one-bijection,one-membership	Norm window transported to the integer window
+one-residue	lemma	checked	Lemma 3.3	Manin.degreeOne_rayResidue	rational-residue	Quotient ring equivalence identifies the unit proportion
+one-classes	lemma	checked	Lemma 3.3	Manin.degreeOne_rayClassCount	one-residue,rational-density,one-window	Counts in every reduced residue class on actual ideals
+one-count	lemma	checked	Lemma 3.3	Manin.tendsto_degreeOne_count	ray-count,one-classes	Count of ideals prime to an arbitrary degree-one modulus
+field-correction	lemma	checked	Lemma 3.3	Manin.fieldRow_correction	extension-zeta,zeta-inverse,relative-norm	Good-place mass correction is the inverse local zeta value
+field-count-row	lemma	checked	Lemma 3.3	Manin.validRow_field_of_count	residue-modulus-complex,arithmetic-row,ideal-coordinate	Trivial prime row from the ordinary ideal count
+field-estimate-row	reduction	checked	Lemma 3.3	Manin.validRow_field_of_estimate	field-count-row,ray-count,field-estimate,ray-input	Trivial prime row from the higher-degree estimate
+field-corrections	lemma	checked	Lemma 3.3	Manin.rowCorrection_field	field-correction	Product of the corrections across all extension fields
+field-count-all	reduction	checked	Lemma 3.3	Manin.tendsto_field_count	one-count,ray-count,field-estimate,ray-input	Ordinary ideal count by absolute degree
+field-valid	reduction	checked	Lemma 3.3	Manin.validRow_field	field-count-row,field-count-all	Validity of the trivial row in both degree ranges
+field-valid-one	reduction	checked	Lemma 3.3	Manin.validRow_field_degreeOne	field-valid	Degree-one row with no character estimate
+infinite-ones	lemma	checked	Lemma 3.3	Manin.prod_exceptionalZeta_inv	-	The archimedean local factors contribute one
+complete-product	lemma	checked	Lemma 3.3	Manin.hasProd_normalizedFactor	field-corrections	Unordered product including the exceptional factors
+complete-coefficient	lemma	checked	Lemma 3.3	Manin.normalized_main_term	complete-product,residue-regroup,infinite-ones	Reassemble the ordinary residues and all local integrals
+residue-support	lemma	checked	Lemma 3.3	Manin.rayResidue_eq_of_same_prime_divisors	ideal-primes,deleted-product	Same deleted residue for equal prime supports
+larger-support	lemma	checked	Lemma 3.3	Manin.dvd_largerModulus_iff	modulus-support	Prime support after adjoining a conductor ideal
+larger-away	lemma	checked	Lemma 3.3	Manin.not_dvd_largerModulus_iff	larger-support,modulus-away	Complement enumeration for the larger modulus
+larger-residue	lemma	checked	Lemma 3.3	Manin.rayResidue_largerModulus_eq	residue-support,larger-support	No change in the deleted residue
+larger-factors	lemma	checked	Lemma 3.3	Manin.rayResidue_largerModulus	larger-residue,residue-modulus	Euler product for the larger modulus
+larger-positive	lemma	checked	Lemma 3.3	Manin.rayResidue_largerModulus_pos	larger-residue,residue-modulus-pos	Positive deleted residue for the larger modulus
+larger-complex	lemma	checked	Lemma 3.3	Manin.rayResidue_largerModulus_complex	larger-residue,residue-modulus-complex	Complex residue normalization with conductor powers
+mass-deviations	reduction	checked	Lemma 3.3	Manin.summable_mass_errors_of_contacts	centers-countable,degree-shift,regular-summable,partition-operator,contact-errors,corrected-mass	Absolute summability of deviations of corrected masses
+mass-product	lemma	checked	Lemma 3.3	Manin.multipliable_mass_of_contacts	mass-deviations	Multipliability including zero local masses
+mass-unordered	lemma	checked	Lemma 3.3	Manin.hasProd_mass_of_contacts	mass-product	Identify the ordered limit with the unordered product
+const-kernel	lemma	checked	(3.5)	Manin.boxMeasure_const_apply	-	Evaluate a constant-density complex measure
+signed-parts	lemma	checked	(3.5)	Manin.signedMeasure_real_parts	-	Recover signed values by the two Jordan parts
+operator-exists	reduction	checked	(3.5)	Manin.exists_operator_of_complexMeasure	linear-box,linear-sub,linear-add,const-kernel,signed-parts	Represent a complex measure using four positive parts
+operator-recover	reduction	checked	(3.5)	Manin.kernelMeasure_of_limit	operator-exists,partition-operator,linear-sub,kernel-error	The limit operator represents the limit measure
+translated-kernel	lemma	checked	(3.5)	Manin.kernelMeasure_translate	atom-action,measure-action	Right composition by one atom translates the measure
+translated-kernels	lemma	checked	(3.5)	Manin.kernelMeasure_finite_translates	linear-sum,translated-kernel	Kernel formula for a finite sum of translations
+translated-values	lemma	checked	(3.5)	Manin.finite_translates_apply	-	Setwise evaluation of the finite weighted sum
+compact-cutoff	lemma	checked	(3.5)	Manin.exists_compact_cutoff_of_bounded	-	Continuous compact cutoff equal to one on a bounded set
+indicator-preimage	lemma	checked	(3.5)	Manin.indicator_integral_eq_setIntegral_preimage	-	Indicator integral equals a preimage integral
+indicator-local	lemma	checked	(3.5)	Manin.indicator_integral_eq_of_localized_tests	compact-unique,measure-action	Equality on localized tests gives equality on indicators
+integral-local	lemma	checked	(3.5)	Manin.setIntegral_eq_of_localized_tests	indicator-preimage,indicator-local	Equality on localized tests gives equality of set integrals
+compact-integrable	lemma	checked	(3.5)	Manin.integrable_compact_of_majorants	majorant-twist	Integrability of compact continuous tests from majorants
+compact-expansion	reduction	checked	(3.5)	Manin.compact_expansion_of_cylinders	test-reflect,compact-integrable,corrected-action,reference-complex,inverse-stable	The cylinder and regularized expressions agree on continuous tests
+borel-tests	reduction	checked	(3.5)	Manin.borel_expansion_of_compact_tests	compact-cutoff,lower-window,kernel-orthant,translated-kernels,measure-test-int,test-reflect,atom-action,indicator-preimage,indicator-local,measure-action,translated-values	Equality on bounded Borel sets from the compact expansion
+borel-cylinders	reduction	checked	(3.5)	Manin.borelExpansion_of_cylinders	operator-recover,lower-limit,lower-product,lower-comp,lower-atoms,kernel-orthant,compact-cutoff,compact-integrable,borel-tests,compact-expansion	Local integrability and Borel convolution with the variation limit
+expand-missing	lemma	checked	(3.5)	Manin.rowExpansion_missing	interval-missing	Explicit one-element index for a missing coordinate
+expand-ideal	reduction	checked	(3.5)	Manin.rowExpansion_ideal	relative-norm,prime-val,interval-ideal,ideal-norm,ideal-membership,ideal-finite,exponent-rename,norm-log-sum,weight-prod,prime-index	Explicit ideal indices and exponents with the actual prime weights
+expand-tensor	lemma	checked	(3.5)	Manin.eulerIndexing_of_rows	tensor-index,place-index	Simultaneous ideal indexing for an explicit coordinate family
+good-row-factors	reduction	checked	(3.5)	Manin.goodFactors_of_localEstimate	centers-countable,good-factors,kernel-shift,lower-shift,place-card,place-all,place-eval,row-error,linear-error	Construct the regularized local operators with the specified prime slots
+borel-rows	reduction	checked	(3.5)	Manin.borelExpansion_of_rows	norm-reference,unit-integrable,row-series,place-norm,series-volume,prime-below,prime-lower,prime-fiber,mass-real,cylinder-majorants,height-measurable,untwisted-formula,good-row-factors,norm-errors,borel-cylinders,phase-measurable,unit-product,restricted-formula,expand-tensor,tensor-sublevels,tensor-test	Borel identity for the constructed restricted product on explicit indices
+norm-fiber	lemma	checked	Lemma 8.1	Manin.mem_normFiber	ideal-membership	Membership in the exact norm fiber
+norm-empty	lemma	checked	Lemma 8.1	Manin.normFiber_zero	norm-fiber	There are no nonzero ideals of norm zero
+norm-disjoint	lemma	checked	Lemma 8.1	Manin.pairwiseDisjoint_normFiber	norm-fiber	Distinct norm fibers are disjoint
+norm-regroup	lemma	checked	Lemma 8.1	Manin.sum_normWindow_eq_sum_normFiber	ideal-membership,norm-fiber,norm-disjoint	Group a real cutoff sum by positive integer norm
+norm-hasSum	lemma	checked	Lemma 8.1	Manin.hasSum_normFiber	norm-fiber,norm-disjoint	Group a convergent ideal sum by norm
+coefficient-zero	lemma	checked	Lemma 8.1	Manin.heckeCoeff_zero	norm-empty	Zero padding at the initial index
+coefficient-positive	lemma	checked	Lemma 8.1	Manin.heckeCoeff_nonneg	hecke-positive	Nonnegativity for the three twists
+coefficient-window	lemma	checked	Lemma 8.1	Manin.sum_heckeTerm_normWindow	norm-regroup	Group the three partial sums by norm
+coefficient-series	lemma	checked	Lemma 8.1	Manin.hasSum_heckeCoeff	norm-hasSum,norm-fiber	Identify each Dirichlet series using the conjugate character
+coefficient-absolute	lemma	checked	Lemma 8.1	Manin.summable_norm_heckeCoeff	coefficient-series	Absolute convergence from the untwisted series
+hecke-means	reduction	checked	Lemma 8.1	Manin.hecke_means_of_continuations	coefficient-zero,coefficient-positive,coefficient-absolute,coefficient-series,coefficient-window,kato-simple,ideal-analytic-input	Apply the simple-pole Tauberian input to the three nonnegative series
+hecke-cancellation	reduction	checked	Lemma 8.1	Manin.hecke_cancellation_of_continuations	hecke-split,hecke-means	Conditional cancellation for the complex weighted norm sum
+hecke-analytic-row	reduction	checked	Lemma 8.1	Manin.hecke_coordinate_of_continuations	hecke-coordinate,hecke-means	One prime coordinate from the analytic continuation inputs
+bounds-missing	lemma	checked	(3.5)	Manin.rowBounds_missing	missing-row	Empty local prime list
+bounds-arithmetic	lemma	checked	(3.5)	Manin.rowBounds_arithmetic	relative-degree,relative-card	Uniform bound for the number and weights of primes above a place
+arch-line	lemma	checked	Lemma 8.1	Manin.eq_of_arch_norm_cpow_eq	-	Recover the complex exponent by differentiation on the positive diagonal
+line-one	lemma	checked	Lemma 8.1	Manin.tateLine_ne_one	arch-line	Exclusion of the trivial quasi-character
+line-norm	lemma	checked	Lemma 8.1	Manin.tateLine_ne_norm	arch-line	Exclusion of the norm quasi-character
+line-both	lemma	checked	Lemma 8.1	Manin.tateLine_avoids_poles	line-one,line-norm	The whole character line avoids both poles
+line-conjugate	lemma	checked	Lemma 8.1	Manin.tateLine_star_avoids_poles	line-both	Exclusion for the conjugate character line
+fields-bound	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_fields	norm-reference,row-bound,field-valid	Volume bound for the actual field rows
+fields-limit	reduction	checked	Lemma 3.3	Manin.twisted_volume_of_fields	norm-reference,field-valid,row-limit,row-series,place-norm,unit-integrable,mass-unordered,prime-below,prime-lower,prime-fiber,box-operator-mass,complete-product,complete-coefficient	Normalized main term with the full unordered scalar product
+twist-unitary	lemma	checked	Lemma 3.3	Manin.twistBounds_of_input	-	Extract the multiplicative bound without any analytic conclusion
+twist-zero	lemma	checked	Lemma 3.3	Manin.twistMean_zero	-	The assigned mean for an omitted or nontrivial coordinate is zero
+twist-bounds	lemma	checked	Lemma 3.3	Manin.rowBounds_twist	bounds-missing,bounds-arithmetic,modulus-away	Degree and norm bounds for each type of prime row
+twist-valid	reduction	checked	Lemma 3.3	Manin.validRow_twist	missing-row,residue-modulus-complex,field-valid,arithmetic-row,hecke-analytic-row	Apply the three coordinate cases for the translated limit
+twist-expansion	reduction	checked	Lemma 3.3	Manin.rowExpansion_twist	expand-missing,expand-ideal,modulus-away,field-count-all	Instantiate omitted and actual ideal indices without the Tauberian input
+borel-fields	reduction	checked	(3.5)	Manin.borelExpansion_of_fields	norm-reference,unit-integrable,borel-rows,field-valid,twist-bounds,twist-expansion	Bounded Borel convolution with explicit prime-to-modulus ideals
+fields-zero	reduction	checked	Lemma 3.3	Manin.twisted_volume_of_fields_zero	norm-reference,field-valid,twist-valid,row-limit,twist-zero,residue-zero	Vanishing for a missing coordinate or a twisted character satisfying the comparison inputs
+tate-quotient	lemma	checked	Lemma 8.1	Manin.idealSeries_of_tateComparison	-	Divide the global integral by nonvanishing local factors on a pole-free line
+tate-common	lemma	checked	Lemma 8.1	Manin.idealContinuations_of_tate_on	tate-quotient,line-both,line-conjugate	Intersect the continuation domains of both character lines with the regular zeta domain
+tate-halfplane	lemma	checked	Lemma 8.1	Manin.idealContinuations_of_tate	tate-common	Apply the common-domain argument with a zeta half-plane
+tate-cancellation	lemma	checked	Lemma 8.1	Manin.hecke_cancellation_of_tate	hecke-cancellation,tate-common	Conditional cancellation from the global integral comparisons and Tauberian input
+tate-twist	lemma	checked	Lemma 8.1	Manin.twistInput_of_tate	tate-common	Verify the twisted-coordinate analytic hypothesis from the two comparison functions

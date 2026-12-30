@@ -267,3 +267,33 @@ run_cmd do
 #print axioms Manin.rayResidue_primeModulus_complex
 #check Manin.boxMeasure_eq_of_compact_tests
 #print axioms Manin.boxMeasure_eq_of_compact_tests
+#print Manin.RowExpansion
+#print Manin.BorelExpansion
+#print Manin.FieldCountInput
+#print Manin.SimplePoleTauberian
+#print Manin.IdealContinuations
+#print Manin.TateComparison
+#print Manin.TwistInput
+#print Manin.TwistBounds
+#check Manin.tendsto_degreeOne_count
+#print axioms Manin.tendsto_degreeOne_count
+#check Manin.rayResidue_largerModulus_complex
+#print axioms Manin.rayResidue_largerModulus_complex
+#check Manin.hasProd_mass_of_contacts
+#print axioms Manin.hasProd_mass_of_contacts
+#check Manin.kernelMeasure_of_limit
+#print axioms Manin.kernelMeasure_of_limit
+#check Manin.borelExpansion_of_fields
+#print axioms Manin.borelExpansion_of_fields
+#check Manin.volumeBoxBound_of_fields
+#print axioms Manin.volumeBoxBound_of_fields
+#check Manin.twisted_volume_of_fields
+#print axioms Manin.twisted_volume_of_fields
+#check Manin.twisted_volume_of_fields_zero
+#print axioms Manin.twisted_volume_of_fields_zero
+#check Manin.hasSum_heckeCoeff
+#print axioms Manin.hasSum_heckeCoeff
+#check Manin.hecke_cancellation_of_tate
+#print axioms Manin.hecke_cancellation_of_tate
+#check Manin.twistInput_of_tate
+#print axioms Manin.twistInput_of_tate

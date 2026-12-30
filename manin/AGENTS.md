@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §3 | Identify the mass as an unordered product | Include zero factors and arbitrary finite subsets |
-| Formalizer B, §3 | Normalize residue and zeta factors for the actual moduli | Keep conductor powers and prime support distinct |
+| Formalizer A, §3 | Prove density of finite product tests | Separation, closure and complex conjugation |
+| Formalizer B, §3 | Bound the translated integral functionals | One bound for all centers and arbitrary continuous tests |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

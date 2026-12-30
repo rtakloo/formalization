@@ -4,7 +4,9 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[Section 3](SectionThree.md) includes [the uniform bound and twisted limit](../Manin/RowVolumes.lean) from the stated first-contact estimates and a valid prime row for each coordinate. It constructs the restricted measure, the kernel representation, the simultaneous exponent indexing, the exceptional weight product and the summability estimates. [Arithmetic rows](../Manin/ArithmeticRows.lean) use an arbitrary modulus with the specified prime support. [The exceptional zeta factors](../Manin/ExceptionalPrimes.lean) recover the deleted residue for the modulus obtained by extending the exceptional ideals. [Source notes](IdealSources.md) specify the remaining class and character identifications.
+[Section 3](SectionThree.md) now includes the [field-level main term](../Manin/FieldLimit.lean), [vanishing](../Manin/FieldVanishing.lean) and [bounded Borel identity](../Manin/BorelFields.lean). These apply to the constructed restricted product. The Borel identity uses only bounds on the twisted ideal weights. The degree-one count is direct. The higher-degree branch needs the narrow ray class estimate and identification of its coefficients. [The conditional cancellation theorem](../Manin/HeckeApplication.lean) uses the regular part of the deleted zeta series, the comparison with two global zeta integrals and an external Tauberian theorem.
+
+Read [the arithmetic source notes](IdealSources.md) and [the analytic source notes](HeckeSources.md) before marking any arithmetic application complete. A name such as `TateComparison` does not assert that the function has been realized as an idèle integral. For a finite conductor the allowed exponents can be increased without changing prime support.
 
 [vagueSlice_of_translated](../Manin/VagueSlice.lean) proves (4.8) for all compactly supported continuous complex tests, using the actual normalized pushforward. It takes the fixed interior ray limit, uniform boxes, pairing, cone support, nonnegative β and chart normalization as inputs. In this application the measure D.omega must be the restriction to the Brauer set. The argument for (5) uses the product-test consequence directly.
 
@@ -18,12 +20,12 @@ The register records uses of earlier implications. When an application supplies 
 
 ## Next parallel assignments
 
-Continue Steps 2 and 3 of Lemma 3.3, v1 pp. 25–26.
+Continue Proposition 3.1 and Lemma 3.2, [v1 pp. 21–26](https://arxiv.org/pdf/2612.37749v1#page=21).
 
-1. Apply [the arithmetic coordinates](../Manin/IdealCoordinates.lean) to both row families and specialize the two outcomes of Lemma 3.3. Include degree-one fields and omitted coordinates. Use moduli divisible by the conductor for finite character descent. Do not infer descent from prime support.
-2. Match the correction at each good place to the local zeta factors and show convergence as an unordered product, allowing zero masses. Insert the [exceptional integrals](../Manin/ExceptionalWeights.lean) and [residue factors](../Manin/ResidueFactors.lean) in the main term.
-3. Prove the bounded Borel form of (3.5). Localize both sides before applying [compact test uniqueness](../Manin/BorelUniqueness.lean). It requires integrable weights. Identify the limiting operator with integration against the limiting complex measure on the localized test.
-4. Check the arithmetic inputs in [IdealSources.md](IdealSources.md). Continue the Tauberian argument of Lemma 8.1 as a separate dependency. Compare the constructed restricted measure to each application in the manuscript.
+1. Extend both limits of Proposition 3.1 from products of local continuous tests to all continuous adelic tests. Use separation by the coordinate maps and the uniform translated bound to pass to the closure. Obtain the real untwisted input of §4.
+2. Prove the local estimates from the integral mass, first-contact terms and exceptional events of Lemma 3.2. Keep the geometric, reduction and residue inputs explicit. Account for higher intersection multiplicities and all codimension-two exclusions.
+3. Compare the adelic measure on the open orbit with the constructed restricted products as S grows. Include the global factor and the Artin and Peyre measure normalizations. Verify the Brauer purity criterion and identify the twists on the field coordinates.
+4. Continue the source applications for Lemmas 3.3 and 8.1. Supply the concrete narrow classes and residues, the unitary idèle class character and the local analytic comparison factors. Discharge the internal premises in the field applications, including the identification of the degree-one contact terms with the equal-norm condition.
 
 ## Remaining work in §4
 
