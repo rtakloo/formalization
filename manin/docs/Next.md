@@ -4,7 +4,9 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[The conditional Proposition 3.1 application](../Manin/AdelicVolume.lean) derives the translated box bound and full continuous-test conclusion from [product models](../Manin/ProductModel.lean) with varying exceptional set, purity, and the Tauberian input for the ramified case. [The zero class](../Manin/VolumeInputs.lean) gives the §4 volume inputs without any Tauberian statement. See [Section 3](SectionThree.md) for the separate application to [the constructed Peyre measure](../Manin/PeyreVolume.lean) and the deletion bounds. The next independent proof track starts at Lemma 5.1.
+[Section 5](SectionFive.md) gives separate conditional [first-layer](../Manin/FirstContraction.lean) and [higher-layer](../Manin/CofiniteContraction.lean) estimates. The [number field argument](../Manin/LayerPlaces.lean) constructs the good-place predicate from the line coordinates, logarithm identities and two distinct local different hypotheses. [Section 6](SectionSix.md) derives the fixed-partition limits from the preceding stage and proves decay using product independence. The v1 statements of Lemma 5.1 and Proposition 6.1 still require the comparisons listed there.
+
+[The conditional Proposition 3.1 application](../Manin/AdelicVolume.lean) derives the translated box bound and full continuous-test conclusion from [product models](../Manin/ProductModel.lean) with varying exceptional set, purity, and the Tauberian input for the ramified case. [The zero class](../Manin/VolumeInputs.lean) gives the §4 volume inputs without any Tauberian statement. See [Section 3](SectionThree.md) for the separate application to [the constructed Peyre measure](../Manin/PeyreVolume.lean) and the deletion bounds.
 
 [The paired estimate](../Manin/PairedReduction.lean) supplies both local hypotheses of Lemma 3.3 with ε = 1/2. It assumes good reduction data for one phase. The ordinary point estimate follows by summing the counts across each Frobenius coset. See [the local source audit](LocalSources.md). The [density argument](../Manin/VolumeDensity.lean) handles all continuous tests once the product-test limits and translated bound hold for one fixed adelic measure.
 
@@ -26,8 +28,8 @@ The register records uses of earlier implications. When an application supplies 
 
 Work on [v1 §§5–6](https://arxiv.org/pdf/2612.37749v1#page=33) in parallel with the arithmetic realizations.
 
-1. For Lemma 5.1 use the Lie lower central series, indexed from zero in Mathlib. Produce a single nonzero rational additive homomorphism before specializing to places. Use central phases, the conductor and unitarity to obtain orthogonality and the norm contraction.
-2. For Proposition 6.1 isolate the uniform contraction factor, the probability product over finite sets and its decay. Keep the finite set fixed while taking the scalar limit. Verify Fubini on the slices, the finite clopen partition and the Fourier approximation on the quotient.
+1. For Proposition 6.1 iterate the one-place Fubini replacement, using independence of the complex test and all tail operators from the coordinate being changed. Supply a pointwise continuous realization of the translated averages compatible with L² and the quotient action.
+2. For the same proposition prove the constant base stage, the finite-level and character approximations, induction and extension to continuous tests. For Lemma 5.1 realize the exp/log formulas, the arithmetic model, different and duality comparisons, Haar normalization and rational morphisms. Continue Lemmas 6.2 and 6.3 in parallel.
 3. For §§2–3 realize the geometric, arithmetic and analytic hypotheses of the product models. Supply the measure splitting for Corollary 3.4 and check the compact and open orbit measures with their respective normalizations. The local calculation uses connected stabilizers in (H) and (G). Character relations in (S) are treated separately.
 4. For Lemmas 3.3 and 8.1 supply concrete narrow classes and residues, the unitary idèle class character and the local analytic comparison factors. Continue the remaining proof tracks after the corresponding applications are checked.
 

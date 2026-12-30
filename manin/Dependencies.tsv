@@ -869,3 +869,109 @@ peyre-coordinate	lemma	checked	Proposition 3.1	Manin.peyre_coordinate_integral	p
 peyre-volume	reduction	checked	Proposition 3.1	Manin.volume_of_peyre_models	peyre-finite,volume-models,peyre-test	Unramified continuous-test limit for the constructed Peyre measure
 global-product	data	open	Proposition 3.1	Manin.ProductModel	first-contacts,local-orders,local-cover,local-fibers,prime-data,peyre-factors,purity-criterion	Construct the restricted-product presentation for every character and finite product test
 place-errors	paper	open	Corollary 3.4	-	place-split,place-exceptional,place-boxes,place-error,nonintegral-global,deletion-square	Realize the product splittings and verify both uniform local rates on adelic sets
+layer-next	lemma	checked	Lemma 5.1	Manin.bracket_mem_next	-	A single bracket raises the lower central level by one
+layer-derived	lemma	checked	Lemma 5.1	Manin.derived_bracket_deeper	layer-next	Jacobi raises the level by two for a bracket with the derived ideal
+layer-detect	lemma	checked	Lemma 5.1	Manin.exists_bracket_detected	-	Detect a nonzero functional with a single rational bracket
+layer-log	lemma	checked	Lemma 5.1	Manin.log_functional_additive	-	Additivity of the logarithm after applying an abelian functional
+layer-additive	lemma	checked	Lemma 5.1	Manin.exists_additive_bracket	layer-detect,layer-derived	Rational additive bracket nonzero on a group element
+layer-extend	lemma	checked	Lemma 5.1	Manin.extend_layer_functional	-	Extend a nonzero layer form preserving annihilation of the next level
+layer-map	lemma	checked	Lemma 5.1	Manin.additive_map_of_layer	layer-next,layer-extend,layer-additive	Apply the rational construction on the original ideal
+layer-first	lemma	checked	Lemma 5.1	Manin.additive_map_of_first_layer	layer-log	Apply the first-layer functional to the logarithm
+layer-tensor	lemma	checked	Lemma 5.1	Manin.layerBaseChange_tmul	-	Evaluation on a simple tensor
+layer-mem	lemma	checked	Lemma 5.1	Manin.lowerCentralSeries_tmul	-	Tensor a member of a lower central ideal
+layer-zero	lemma	checked	Lemma 5.1	Manin.layerBaseChange_zero	layer-tensor	Extend annihilation of the lower central ideal
+layer-nonzero	lemma	checked	Lemma 5.1	Manin.layerBaseChange_detects	layer-tensor	Preserve a nonzero value over an extension
+layer-nonzero-level	lemma	checked	Lemma 5.1	Manin.layerBaseChange_detects_level	layer-mem,layer-nonzero	Detect the extended level
+layer-bracket	lemma	checked	Lemma 5.1	Manin.layerBaseChange_bracket	layer-tensor	Compare rational and extended bracket evaluations
+layer-pair	lemma	checked	Lemma 5.1	Manin.layerBaseChange_detected_pair	layer-mem,layer-bracket	Preserve one detecting pair and its level
+layer-local-map	lemma	checked	Lemma 5.1	Manin.layerBaseChange_additive_bracket	layer-pair,layer-zero,layer-derived	Obtain a nonzero additive map with the original direction
+phase-norm	lemma	checked	Lemma 5.1	Manin.norm_integral_sq_of_scalar_phase	-	Exact squared norm for a scalar phase
+coset-bound	lemma	checked	Lemma 5.1	Manin.norm_integral_sq_le_of_coset_orthogonal	-	Bound a squared norm using orthogonality between distinct cosets
+coset-sup	lemma	checked	Lemma 5.1	Manin.norm_integral_sq_le_coset_sup	coset-bound	Take the supremum of coset masses
+central-zero	lemma	checked	Lemma 5.1	Manin.central_coefficient_zero	-	Separate a nonintegral value by the conductor and use a fixed vector
+central-orthogonal	lemma	checked	Lemma 5.1	Manin.central_orthogonal	central-zero	Reduce two translates to one matrix coefficient
+central-commute	lemma	checked	Lemma 5.1	Manin.central_orthogonal_of_commutation	central-orthogonal	Alternative under commutation on the given vector
+central-translate	lemma	checked	Lemma 5.1	Manin.phase_on_translate	-	Preserve the phase of a vector under translation
+central-commutator	lemma	checked	Lemma 5.1	Manin.phase_on_commutator	central-translate	Evaluate the commutator on the translated vector
+central-first	lemma	checked	Lemma 5.1	Manin.norm_sq_of_first_character	phase-norm	Compute the first-layer squared norm
+central-higher	lemma	checked	Lemma 5.1	Manin.norm_sq_of_higher_character	coset-sup,central-orthogonal,central-commutator	Bound the higher-layer squared norm via conductor cosets
+first-contraction	reduction	checked	Lemma 5.1	Manin.first_layer_contraction	layer-first,layer-nonzero,layer-zero,central-first	One rational functional and exact average at every place
+layer-local-bound	lemma	checked	Lemma 5.1	Manin.higher_local_contraction	central-higher	Deduce the local estimate from two logarithm congruences
+higher-contraction	reduction	checked	Lemma 5.1	Manin.cofinite_higher_contraction	layer-additive,layer-local-map,layer-local-bound,layer-zero	Choose the rational direction before passing to almost every place
+layer-swap	lemma	checked	Lemma 5.1	Manin.layer_swap	layer-next	Compare the two orders in the truncated BCH formula
+layer-difference	lemma	checked	Lemma 5.1	Manin.layer_difference	layer-next	Subtract logarithms when their difference is central modulo the next ideal
+layer-commutator	lemma	checked	Lemma 5.1	Manin.layer_commutator	layer-swap,layer-next,layer-difference	Derive the commutator congruence with the positive bracket sign
+layer-conjugate	lemma	checked	Lemma 5.1	Manin.layer_conjugate	layer-commutator,layer-next	Centrality of the relevant layer modulo the next ideal
+layer-good	reduction	checked	Lemma 5.1	Manin.localLayer_of_bch	layer-conjugate,layer-mem,layer-commutator,layer-next	Assemble local hypotheses from BCH and an integral line
+layer-coefficient	lemma	checked	Lemma 5.1	Manin.cofinite_coefficient_integral	-	Clear denominators of one coefficient at almost all places
+layer-polynomial	lemma	checked	Lemma 5.1	Manin.cofinite_polynomial_integral	layer-coefficient	A polynomial takes integral arguments to integral values at good places
+layer-family	lemma	checked	Lemma 5.1	Manin.cofinite_polynomial_family_integral	layer-polynomial	Control a finite family at the same places
+layer-line	lemma	checked	Lemma 5.1	Manin.cofinite_exp_line_mem	layer-family	Obtain integral group elements using affine coordinates on the line
+avg-squared	lemma	checked	Proposition 6.1	Manin.slice_norm_of_square	-	Take square roots and translate by an isometry
+avg-first	lemma	checked	Proposition 6.1	Manin.first_slice_contraction	avg-squared,central-first	Apply a character bound to the translated average
+avg-higher	lemma	checked	Proposition 6.1	Manin.higher_slice_contraction	avg-squared,central-higher	Apply a coset bound to the translated average
+avg-rate	lemma	checked	Proposition 6.1	Manin.common_slice_rate	-	One rate below one works outside small residue fields
+avg-product	lemma	checked	Proposition 6.1	Manin.sliceProduct_le_prod	-	Control an ordered product and propagate admissibility
+avg-power	lemma	checked	Proposition 6.1	Manin.sliceProduct_bounds	avg-product	Express the norm and square bounds by successful slices
+avg-diverge	lemma	checked	Proposition 6.1	Manin.tendsto_sum_sdiff_of_not_summable	-	Removing finitely many coordinates preserves divergence
+avg-decay	lemma	checked	Proposition 6.1	Manin.tendsto_slice_product_sdiff	avg-diverge	Decay of the product after deleting finitely many places
+avg-full	lemma	checked	Proposition 6.1	Manin.tendsto_slice_product	avg-decay	Decay over all finite subsets
+avg-small	lemma	checked	Proposition 6.1	Manin.exists_slice_product_lt	avg-decay	Choose a finite set outside any forbidden set
+avg-independence	lemma	checked	Proposition 6.1	Manin.independent_probability_coordinates	-	Joint independence of the coordinates of the product measure
+avg-disjoint	lemma	checked	Proposition 6.1	Manin.integral_disjoint_probability_tests	avg-independence	Integrate tests on disjoint sets of coordinates
+avg-factor	lemma	checked	Proposition 6.1	Manin.integral_slice_factor	-	Integrate the squared contraction factor at one place
+avg-independent	lemma	checked	Proposition 6.1	Manin.integral_slice_independent	avg-disjoint,avg-factor	Separate a finite-coordinate test from the contraction product
+avg-moment	lemma	checked	Proposition 6.1	Manin.slice_moment_bound	avg-independent	Bound the integrated second moment by the product of local expectations
+avg-cauchy	lemma	checked	Proposition 6.1	Manin.norm_integral_sq_le_mass	-	Cauchy–Schwarz with the total mass of a finite measure
+avg-squeeze	lemma	checked	Proposition 6.1	Manin.slice_squeeze	avg-cauchy	Take the limit at fixed places before making the product small
+avg-vanish	reduction	checked	Proposition 6.1	Manin.slice_vanishing	avg-squeeze,avg-small,avg-power,avg-moment	Combine the operator bounds and second moment limits
+avg-partition	lemma	checked	Proposition 6.1	Manin.cylinder_indicator_sum	-	Sum indicators over a finite partition
+avg-weight	lemma	checked	Proposition 6.1	Manin.integral_cylinder_weight	avg-partition	Evaluate the moment under a partition into fixed representatives
+avg-limit	lemma	checked	Proposition 6.1	Manin.tendsto_cylinder_moment	avg-partition,avg-weight	Pass from single-cylinder limits to the full second moment
+avg-cylinders	lemma	checked	Proposition 6.1	Manin.slice_vanishing_of_cylinders	avg-vanish,avg-limit	Reduce vanishing to replacements and limits on finite partitions
+avg-replace	lemma	checked	Proposition 6.1	Manin.integral_slice_replace	-	Preserve the integral by averaging on a measurable slice
+avg-prod-replace	lemma	checked	Proposition 6.1	Manin.integral_prod_slice_replace	avg-replace	Integrate the slice replacement over the remaining parameters
+avg-weight-replace	lemma	checked	Proposition 6.1	Manin.integral_prod_weighted_slice_replace	avg-prod-replace	Absorb a weight constant on the slice
+avg-mean	lemma	checked	Proposition 6.1	Manin.integral_eq_zero_of_central_phase	-	A nontrivial eigenphase forces zero mean
+avg-invariant	lemma	checked	Proposition 6.1	Manin.norm_sq_invariant_of_central_phase	-	The squared absolute value is invariant
+avg-mean-square	lemma	checked	Proposition 6.1	Manin.central_mean_and_square	avg-mean,avg-invariant	Apply translation invariance and a unit phase
+avg-continuous	lemma	checked	Proposition 6.1	Manin.continuous_central_square	avg-invariant	Continuity and invariance of the square
+avg-indicator	lemma	checked	Proposition 6.1	Manin.continuous_cylinder_square	-	Continuity of the square on a clopen cylinder extended by zero
+avg-depends	lemma	checked	Proposition 6.1	Manin.dependsOn_cylinder_square	-	Dependence on the union of the finite coordinate sets
+avg-real	lemma	checked	Proposition 6.1	Manin.lower_stage_real	-	Recover the real form of the preceding stage
+avg-lower	reduction	checked	Proposition 6.1	Manin.lower_stage_cylinder_square	avg-continuous,avg-real,avg-indicator,avg-depends	Apply the preceding stage to an individual cylinder square
+avg-integrable	lemma	checked	Proposition 6.1	Manin.integrable_cylinder_product	-	Integrability of a sampled compact product test
+avg-measurable	reduction	checked	Proposition 6.1	Manin.cylinderInduction_of_measurable_lower_stage	avg-integrable,avg-indicator,avg-lower,avg-partition	Obtain the cylinder limits and integrability with explicit measurability
+avg-tests	lemma	checked	Proposition 6.1	Manin.cylinderInduction_of_lower_stage	avg-measurable	Apply lower-stage induction to clopen cylinders on compact spaces
+layer-different	lemma	checked	Lemma 5.1	Manin.numberField_different_ne_bot	-	Nonvanishing of the absolute different from the trace dual
+layer-ideal	lemma	checked	Lemma 5.1	Manin.cofinite_integral_of_ideal_mul	layer-coefficient	Integrality after testing products by a nonzero ideal away from finitely many primes
+layer-conductor	lemma	checked	Lemma 5.1	Manin.cofinite_layer_conductor	layer-ideal,layer-different	Deduce separation from the annihilator inclusion and compatibility of differents
+layer-places	lemma	checked	Lemma 5.1	Manin.cofinite_localLayer	layer-line,layer-conductor,layer-good	Establish LocalLayer outside finitely many number field places
+avg-labels	lemma	checked	Proposition 6.1	Manin.sliceProduct_eq_of_local	-	Compare ordered products whose local labels agree
+avg-fibres	lemma	checked	Proposition 6.1	Manin.exists_clopen_coordinate_partition	-	A clopen cylinder partition with representatives from the realized label tuples
+avg-partition-exists	lemma	checked	Proposition 6.1	Manin.exists_slice_cylinder_partition	avg-fibres,avg-labels	Construct common clopen cylinders for all input vectors
+layer-phase-integral	lemma	checked	Lemma 5.1	Manin.integrable_continuous_phase	-	Integrability of a continuous phase of unit norm
+layer-orbit-integral	lemma	checked	Lemma 5.1	Manin.integrable_unitary_orbit	-	Integrability of a continuous unitary orbit over a second countable group
+layer-translate	lemma	checked	Lemma 5.1	Manin.translated_orbit_average	-	Move a translation into the orbit integral
+layer-average	lemma	checked	Lemma 5.1	Manin.phase_on_translated_average	layer-translate	Preserve a common phase under a translated average
+layer-invariant	lemma	checked	Lemma 5.1	Manin.invariant_on_translated_average	layer-average	Preserve fixed vectors when every translate is fixed
+layer-central	lemma	checked	Lemma 5.1	Manin.central_phase_on_translated_average	layer-average,central-translate	Preserve the central character in the slice operator
+bch-branch	lemma	checked	Lemma 5.1	Manin.bchWord_leaf_or_mem	-	A Lie word is a leaf or belongs to the ideal containing the basic bracket
+bch-deeper	lemma	checked	Lemma 5.1	Manin.bchWord_mem_deeper	bch-branch,layer-next	Any word of degree at least three gains one more central level
+bch-layer	lemma	checked	Lemma 5.1	Manin.layerBCH_of_expansion	bch-deeper	Truncate the BCH expansion modulo the next ideal
+bch-linear	lemma	checked	Lemma 5.1	Manin.log_additive_mod_derived_of_expansion	layer-next,bch-layer	Logarithms add modulo the derived ideal
+avg-mass	lemma	checked	Proposition 6.1	Manin.tendsto_mass_of_lower_stage	avg-real	Recover the mass limit using constant functions
+avg-extension	lemma	checked	Proposition 6.1	Manin.exists_measurable_square_factor	-	Factor the squared test through a finite measurable projection
+avg-application	reduction	checked	Proposition 6.1	Manin.slice_vanishing_of_lower_stage	avg-extension,avg-cylinders,avg-partition-exists,avg-product,avg-tests	Vanishing for an admissible phase given the lower stage and integral replacement
+milne-unipotent	literature	reference	Milne AG 14.32, 14.36–37	-	-	Exponential correspondence and BCH in characteristic zero, reviewed in docs/SectionFive.md
+tate-annihilator	literature	reference	Tate 1950 Lemma 2.2.3	-	-	Local trace character and inverse different, reviewed in docs/SectionFive.md
+different-completion	literature	reference	Sutherland 2019 Proposition 12.4	-	-	Completion of the absolute different, reviewed in docs/SectionFive.md
+tate-additive	literature	reference	Tate 1950 §4.1	-	-	Additive quotient, self-duality and diagonal annihilator, reviewed in docs/SectionFive.md
+unipotent-layer	data	open	§5	Manin.BCHExpansion	milne-unipotent,bch-layer,bch-linear,layer-map	Realize logarithms, scalar extensions, group morphisms and integral coordinates
+unipotent-action	data	open	§5	-	tate-additive,unipotent-layer	Identify quotient Haar probability, unitary action and central characters
+unipotent-places	data	open	Lemma 5.1	Manin.LocalLayer	unipotent-layer,tate-annihilator,different-completion,layer-places	Match local trace character, completed different and polynomial model
+unipotent-contraction	paper	open	Lemma 5.1	-	unipotent-places,unipotent-action,first-contraction,higher-contraction,layer-orbit-integral,layer-phase-integral	Apply both estimates to actual quotient vectors and normalized local measures
+avg-operators	data	open	Proposition 6.1	-	unipotent-contraction,avg-first,avg-higher,avg-rate,layer-central,layer-invariant	Construct the operators and verify admissibility, local constancy and contraction
+avg-integral	paper	open	Proposition 6.1	-	avg-operators,avg-weight-replace	Iterate replacements using local splittings and evaluation of translated averages
+avg-induction	paper	open	Proposition 6.1	Manin.LowerStageTests	avg-application,avg-integral,avg-mean-square,avg-mass	Induct through the central series with finite-level and character approximations
+avg-all	paper	open	Proposition 6.1	-	avg-induction	Remove finite test support using the scalar limit and uniform density

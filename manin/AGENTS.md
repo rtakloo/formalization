@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §5 | Establish the central character contraction | Conductor, commutators and unitary action |
-| Formalizer B, §6 | Bound successive slice averages | Admissibility, independence and order of limits |
+| Formalizer A, §6 | Establish the iterated whole-slice replacement | Tail independence, Haar splittings and pointwise representatives |
+| Formalizer B, §§5–6 | Prove the central-series induction | Scalar limit, Fourier approximation and level invariance |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

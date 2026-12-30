@@ -2,11 +2,13 @@
 
 A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXiv:2612.37749v1](https://arxiv.org/abs/2612.37749v1). This independent Lake package shares the quadratic twists project's Lean 4.19.0 and Mathlib revision `c44e0c8`. It imports no quadratic twists results.
 
-[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 3 progress](docs/SectionThree.md) · [Section 4 progress](docs/SectionFour.md)
+[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 3 progress](docs/SectionThree.md) · [Section 4 progress](docs/SectionFour.md) · [Section 5 progress](docs/SectionFive.md) · [Section 6 progress](docs/SectionSix.md)
 
 **Scope.** We prove conditional analytic and geometric deductions on abstract data. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the height inequality. The [ideal-counting audit](docs/IdealSources.md) covers ray classes and their normalization.
 
 ## Latest checkpoint
+
+[The central character estimates](docs/SectionFive.md) use one rational direction at almost every finite place. Lean checks the bracket, integral polynomial and conductor calculations with explicit BCH, model and character hypotheses. [The averaging argument](docs/SectionSix.md) gives vanishing for a nontrivial phase from the preceding induction stage, ordered slice bounds and the integral replacement identity. Identifying the adelic actions, proving the full replacement identity and closing the induction remain open.
 
 [Proposition 3.1 on product models](Manin/AdelicVolume.lean) derives the box bound and both continuous-test limits. Each product test may use a different exceptional set. [The zero class](Manin/VolumeInputs.lean) supplies the two volume inputs of §4. [The Peyre measure](Manin/PeyreVolume.lean) is constructed from normalized local probabilities and a mass product. [The deletion tail](Manin/DeletionTail.lean) handles summable families of exceptional events. Realizing the models, splittings and arithmetic measures of the paper remains open.
 

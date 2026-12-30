@@ -357,3 +357,47 @@ run_cmd do
 #print axioms Manin.productFactors_of_peyre
 #check Manin.volume_of_peyre_models
 #print axioms Manin.volume_of_peyre_models
+
+#print Manin.LayerBCH
+#print Manin.LocalLayer
+#check Manin.additive_map_of_layer
+#print axioms Manin.additive_map_of_layer
+#check Manin.first_layer_contraction
+#print axioms Manin.first_layer_contraction
+#check Manin.layer_commutator
+#print axioms Manin.layer_commutator
+#check Manin.cofinite_localLayer
+#print axioms Manin.cofinite_localLayer
+#check Manin.cofinite_higher_contraction
+#print axioms Manin.cofinite_higher_contraction
+#check Manin.integrable_unitary_orbit
+#print axioms Manin.integrable_unitary_orbit
+#check Manin.central_phase_on_translated_average
+#print axioms Manin.central_phase_on_translated_average
+#check Manin.higher_slice_contraction
+#print axioms Manin.higher_slice_contraction
+#check Manin.integral_prod_weighted_slice_replace
+#print axioms Manin.integral_prod_weighted_slice_replace
+#check Manin.sliceProduct_bounds
+#print axioms Manin.sliceProduct_bounds
+#check Manin.integral_slice_independent
+#print axioms Manin.integral_slice_independent
+#check Manin.exists_slice_product_lt
+#print axioms Manin.exists_slice_product_lt
+#check Manin.slice_vanishing
+#print axioms Manin.slice_vanishing
+#print Manin.CylinderInduction
+#print Manin.LowerStageTests
+#check Manin.exists_slice_cylinder_partition
+#print axioms Manin.exists_slice_cylinder_partition
+#check Manin.cylinderInduction_of_lower_stage
+#print axioms Manin.cylinderInduction_of_lower_stage
+#print Manin.BCHExpansion
+#check Manin.layerBCH_of_expansion
+#print axioms Manin.layerBCH_of_expansion
+#check Manin.log_additive_mod_derived_of_expansion
+#print axioms Manin.log_additive_mod_derived_of_expansion
+#check Manin.tendsto_mass_of_lower_stage
+#print axioms Manin.tendsto_mass_of_lower_stage
+#check Manin.slice_vanishing_of_lower_stage
+#print axioms Manin.slice_vanishing_of_lower_stage
