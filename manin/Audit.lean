@@ -401,3 +401,32 @@ run_cmd do
 #print axioms Manin.tendsto_mass_of_lower_stage
 #check Manin.slice_vanishing_of_lower_stage
 #print axioms Manin.slice_vanishing_of_lower_stage
+
+#print Manin.ScalarStageTests
+#print Manin.SliceSplit
+#print Manin.PhaseSlices
+#check Manin.slice_orbit_independent
+#print axioms Manin.slice_orbit_independent
+#check Manin.exists_slice_operators
+#print axioms Manin.exists_slice_operators
+#check Manin.slice_action_step
+#print axioms Manin.slice_action_step
+#check Manin.slice_eval_of_action
+#print axioms Manin.slice_eval_of_action
+#check Manin.integral_sliceProduct
+#print axioms Manin.integral_sliceProduct
+#check Manin.slice_phase_limit
+#print axioms Manin.slice_phase_limit
+#check Manin.lower_stage_of_scalar
+#print axioms Manin.lower_stage_of_scalar
+#check Manin.lower_stage_all_continuous
+#print axioms Manin.lower_stage_all_continuous
+#check Manin.averaging_of_stage_induction
+#print axioms Manin.averaging_of_stage_induction
+#check Manin.phase_limit_of_slices
+#print axioms Manin.phase_limit_of_slices
+#check Manin.averaging_of_phase_slices
+#print axioms Manin.averaging_of_phase_slices
+
+#check Manin.slice_density_integral
+#print axioms Manin.slice_density_integral

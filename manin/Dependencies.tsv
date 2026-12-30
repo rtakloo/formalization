@@ -971,7 +971,45 @@ unipotent-layer	data	open	§5	Manin.BCHExpansion	milne-unipotent,bch-layer,bch-l
 unipotent-action	data	open	§5	-	tate-additive,unipotent-layer	Identify quotient Haar probability, unitary action and central characters
 unipotent-places	data	open	Lemma 5.1	Manin.LocalLayer	unipotent-layer,tate-annihilator,different-completion,layer-places	Match local trace character, completed different and polynomial model
 unipotent-contraction	paper	open	Lemma 5.1	-	unipotent-places,unipotent-action,first-contraction,higher-contraction,layer-orbit-integral,layer-phase-integral	Apply both estimates to actual quotient vectors and normalized local measures
-avg-operators	data	open	Proposition 6.1	-	unipotent-contraction,avg-first,avg-higher,avg-rate,layer-central,layer-invariant	Construct the operators and verify admissibility, local constancy and contraction
-avg-integral	paper	open	Proposition 6.1	-	avg-operators,avg-weight-replace	Iterate replacements using local splittings and evaluation of translated averages
-avg-induction	paper	open	Proposition 6.1	Manin.LowerStageTests	avg-application,avg-integral,avg-mean-square,avg-mass	Induct through the central series with finite-level and character approximations
-avg-all	paper	open	Proposition 6.1	-	avg-induction	Remove finite test support using the scalar limit and uniform density
+avg-operators	data	open	Proposition 6.1	-	unipotent-contraction,avg-first,avg-higher,avg-rate,layer-central,layer-invariant,avg-operator-exists,avg-step-squared,avg-compact-prob	Apply the operator construction to paper slices and verify preservation of continuous phase vectors and all remaining level conditions
+avg-integral	paper	open	Proposition 6.1	-	avg-operators,avg-evaluate,avg-density,avg-iterate	Identify the weighted product charts and pointwise action at sampled points for SliceSplit
+avg-induction	paper	open	Proposition 6.1	Manin.LowerStageTests	avg-span,avg-slices,avg-phase-data,avg-induct	Identify the central series and phase vectors on the compact unipotent quotient
+avg-all	paper	open	Proposition 6.1	-	avg-induction,avg-unipotent	Apply the conditional two-test limit to the specified adelic quotient and measures
+avg-conditional	lemma	checked	Proposition 6.1	Manin.integral_cond_slice	-	Normalize the restricted measure in the Bochner integral
+avg-open-prob	lemma	checked	Proposition 6.1	Manin.slice_probability_of_open	-	A nonempty finite open slice gives a probability measure
+avg-compact-prob	lemma	checked	Proposition 6.1	Manin.slice_probability_of_compact_open	avg-open-prob	Apply Haar finiteness and positivity to a compact open slice
+avg-translate-mass	lemma	checked	Proposition 6.1	Manin.slice_translate_mass	-	Preserve slice mass by left translation
+avg-translate	lemma	checked	Proposition 6.1	Manin.normalized_slice_translate	avg-translate-mass	Change variables in the normalized slice integral
+avg-translate-cond	lemma	checked	Proposition 6.1	Manin.integral_cond_slice_translate	avg-conditional,avg-translate	Transport the average under the conditional probability
+avg-independent-pair	lemma	checked	Proposition 6.1	Manin.slice_average_independent	avg-translate-cond	Equality of averages for identical translated sets
+avg-orbit-pair	lemma	checked	Proposition 6.1	Manin.slice_orbit_independent	layer-translate,avg-independent-pair	Independence of the operator on a realized part
+avg-operator-exists	lemma	checked	Proposition 6.1	Manin.exists_slice_operators	avg-orbit-pair	Construct a locally constant family on all parts including the complement and unrealized labels
+avg-cont-rep	lemma	checked	Proposition 6.1	Manin.sliceRep_toLp	-	Recover the original continuous function from its L² class
+avg-cont-norm	lemma	checked	Proposition 6.1	Manin.norm_sq_toLp_two	-	Calculate the L² norm on the image of the continuous inclusion
+avg-rep-norm	lemma	checked	Proposition 6.1	Manin.sliceRep_norm_sq	avg-cont-rep,avg-cont-norm	Calculate the moment for any continuously represented class
+avg-rep-mean	lemma	checked	Proposition 6.1	Manin.toLp_average	-	Map a continuous-function integral into L²
+avg-rep-eval	lemma	checked	Proposition 6.1	Manin.sliceRep_integral	avg-rep-mean,avg-cont-rep	Evaluate the continuous representative of a vector integral
+avg-realize	reduction	checked	Proposition 6.1	Manin.translated_slice_eval	layer-translate,avg-rep-mean,avg-rep-eval,avg-conditional	Evaluate the translated average at a sample using a continuous orbit lift
+avg-cons	lemma	checked	Proposition 6.1	Manin.slice_integral_cons	avg-labels,avg-weight-replace	Replace the head coordinate with the tail and test fixed
+avg-list-integral	lemma	checked	Proposition 6.1	Manin.integrable_sliceProduct	avg-partition-exists,avg-integrable	Integrability of the sampled list product by the finite clopen partition
+avg-iterate	lemma	checked	Proposition 6.1	Manin.integral_sliceProduct	avg-list-integral,avg-cons	Iterate weighted averaging on the selected list
+avg-phase	reduction	checked	Proposition 6.1	Manin.slice_phase_limit	avg-mean-square,avg-application,avg-mass,avg-iterate	Limit for one nontrivial phase from local splittings and the previous induction stage
+avg-base	lemma	checked	Proposition 6.1	Manin.lower_stage_of_scalar	-	Deduce the base case from the scalar limit and transitivity
+avg-scalar-mass	lemma	checked	Proposition 6.1	Manin.tendsto_mass_of_scalar_stage	avg-mass,avg-base	Recover the mass limit from scalar tests
+avg-closure	lemma	checked	Proposition 6.1	Manin.tendsto_of_eventually_bounded_test_closure	approx-limit,density-span	Extend functional limits under an eventual norm bound
+avg-functionals	lemma	checked	Proposition 6.1	Manin.exists_stage_functionals	avg-integrable	Supply continuous functionals controlled by the individual masses
+avg-test-span	lemma	checked	Proposition 6.1	Manin.stage_limit_of_mem_closure_span	avg-functionals,boundary-one,avg-closure	Extend convergence from a generating family to its closed span
+avg-quotient	lemma	checked	Proposition 6.1	Manin.stage_quotient_closure	avg-test-span	Extend convergence in the compact quotient variable
+avg-continuous-all	lemma	checked	Proposition 6.1	Manin.lower_stage_all_continuous	avg-test-span,avg-mass,products-dense	Pass to all continuous auxiliary tests on the compact product
+avg-successor	lemma	checked	Proposition 6.1	Manin.lower_stage_succ	avg-quotient,avg-mass	Extend a single stage by testing its additional generators
+avg-induct	lemma	checked	Proposition 6.1	Manin.lower_stage_induction	avg-base,avg-successor	Induct through the transitive and successive stages
+avg-end	lemma	checked	Proposition 6.1	Manin.averaging_of_stage_induction	avg-induct,avg-continuous-all	Recover the full two-test limit when the last action is trivial
+avg-local-step	lemma	checked	Proposition 6.1	Manin.slice_action_of_contraction	-	Handle realized labels, zero operators and inactive coordinates
+avg-step-squared	lemma	checked	Proposition 6.1	Manin.slice_action_step	avg-local-step,avg-squared	Obtain the local step from a bound on the unshifted squared norm
+avg-pullback	lemma	checked	Proposition 6.1	Manin.integrable_slice_pullback	-	Integrate the orbit in the sup norm using joint continuity of the action
+avg-evaluate	lemma	checked	Proposition 6.1	Manin.slice_eval_of_action	avg-realize,avg-pullback,avg-cont-rep	Pointwise evaluation of the translated average from the local action
+avg-phase-data	lemma	checked	Proposition 6.1	Manin.phase_limit_of_slices	avg-cont-rep,avg-cont-norm,avg-phase	Deduce the induction step on a generator from its phase and slice data
+avg-unipotent	lemma	checked	Proposition 6.1	Manin.averaging_of_phase_slices	avg-end,avg-phase-data	Deduce the two-test conclusion from scalar convergence and phase data at each stage
+avg-span	paper	open	Proposition 6.1	-	unipotent-action	Approximate invariant tests by finite-level phase vectors on each central quotient
+avg-slices	data	open	Proposition 6.1	Manin.PhaseSlices	avg-integral,avg-operators	Construct uniform data from the fixed rational map, divergence and local hypotheses before choosing the auxiliary test
+avg-density	lemma	checked	Proposition 6.1	Manin.slice_density_integral	-	Split an integrable test by pushing forward the weighted product measure

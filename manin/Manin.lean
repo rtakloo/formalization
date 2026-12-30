@@ -76,3 +76,16 @@ import Manin.SliceVanishing
 import Manin.LayerOrbit
 import Manin.BCHTerms
 import Manin.CylinderApplication
+import Manin.SliceAction
+import Manin.SliceContinuous
+import Manin.SliceIterate
+import Manin.SliceLabels
+import Manin.SlicePhase
+import Manin.SliceRealize
+import Manin.SliceRepresentative
+import Manin.SliceSplit
+import Manin.SliceTranslate
+import Manin.StageBase
+import Manin.StageInduction
+import Manin.UnipotentAverage
+import Manin.SliceDensity

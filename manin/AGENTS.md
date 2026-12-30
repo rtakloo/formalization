@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §6 | Establish the iterated whole-slice replacement | Tail independence, Haar splittings and pointwise representatives |
-| Formalizer B, §§5–6 | Prove the central-series induction | Scalar limit, Fourier approximation and level invariance |
+| Formalizer A, §6 | Construct PhaseSlices on local models | Weighted charts, admissibility and continuous pullbacks |
+| Formalizer B, §§5–6 | Supply the closed-span approximation | Central Fourier projections and finite-level invariance |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 
