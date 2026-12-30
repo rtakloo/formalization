@@ -1,1 +1,1 @@
-import Manin.FromProducts
+import Manin.FromGenerators

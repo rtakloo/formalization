@@ -4,11 +4,13 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 [Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 4 progress](docs/SectionFour.md)
 
-**Scope.** We prove conditional analytic deductions on abstract data, plus a geometric lemma. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the first literature input.
+**Scope.** We prove conditional analytic and geometric deductions on abstract data. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the first literature input.
 
 ## Latest checkpoint
 
-[The assembled §4 implication](Manin/FromProducts.lean) takes the continuous product tests of (4.8), smoothed estimates and geometric hypotheses to the joint limit, closure equalities, positivity and asymptotic count. [Open obligations and next proofs](docs/Next.md) include deriving product-test convergence from the translated limit, proving that limit, and realizing the arithmetic assumptions. The full audit compares public theorem names in Lean with the register, in addition to the source checks.
+[The common §4 argument](Manin/FromTranslated.lean) derives (5), the rational closure equalities, positivity and the asymptotic count from fixed interior rays of (4.1), uniform box estimates and geometric and measure data. [The generator version](Manin/FromGenerators.lean) supplies positivity of α and the translate in (1.6) using the same finite family. It constructs the transverse Haar factor. The identification with the paper’s lattice and adelic measures remains open.
+
+The [proof of product-test convergence](Manin/ProductLimit.lean) handles the boundary, compact domination and log normalization, including rank one. Full vague convergence and the stronger direction ranges of (4) remain [separate obligations](docs/Next.md). A count of Lean theorems does not indicate how many numbered results are complete.
 
 ## Earlier reductions
 
@@ -23,7 +25,7 @@ Compactness of the slice now contributes to the support bound. The construction 
 
 `CountingData` includes positive heights, finite windows with membership exactly H(x) ≤ B, and positive rank b. The open orbit's rational points, adelic space and real dual Picard space are parameters. β is a real coefficient. α and τ are the total masses of finite measures supplied with the data. The arithmetic construction must identify β with the cohomological order, the slice measure with normalized quotient measure, and the adelic measure with the appropriate restriction of Tamagawa measure. It must verify the height coordinate identity, count finiteness and integrability of continuous tests. Finite mass alone does not imply integrability of unbounded tests.
 
-In [§4, pp. 31–32](https://arxiv.org/pdf/2612.37749v1#page=31), use the Brauer set first. Apply the limit to supported tests to identify the closure of rational points. Only then transfer to the closure measure in (5). The abstract deductions apply to either specified measure. They do not identify the two.
+In [§4, pp. 31–32](https://arxiv.org/pdf/2612.37749v1#page=31), use the Brauer set first. Apply the limit to supported tests to identify the closure of rational points. Only then transfer to the closure measure in (5). The abstract deductions apply to either specified measure. The combined theorems identify the two under the stated geometric and support hypotheses.
 
 **Scope question for the authors.** The basis and normalization on pp. 2–3 presuppose positive Picard rank. For instance, taking H = G in case (H) appears to allow a point, where κ = 0 and the slice at 1 is empty. We require b ≥ 1 explicitly. No rank-zero result is claimed.
 

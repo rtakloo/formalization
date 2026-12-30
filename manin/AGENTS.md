@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §4 | Prove the normalized transverse Haar integral for (4.8) | Include rank one and arbitrary Haar normalization |
-| Formalizer B, §4 | Control the variation and transverse compact support on contributing summands | Fixed compact domain independent of B for B ≥ 2 |
+| Formalizer A, §4 | Remove smoothing from the limit of averages | Quantify over arbitrarily small probability bumps |
+| Formalizer B, §4 | Bound the translated test error under continuous displacement | Work on an enlarged support independent of the center |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

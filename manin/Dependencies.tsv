@@ -9,12 +9,12 @@ equivalent	lemma	checked	(3)	Manin.asymptotic_of_normalized	scale	Normalized lim
 cutoff	lemma	checked	§4 p.31	Manin.mem_slab	-	Log height cutoff for positive B
 tail-limit	lemma	checked	§4 pp.31–32	Manin.tendsto_of_exp_tail	-	Remove integer cutoffs given convergence and exponential errors
 translated	paper	open	(4.1)	-	-	Translated limit in the appropriate case
-boxes	paper	open	(4.6)	-	box-mass	Identify the paper’s full box sum with the bound for finite subsums in the intended setting
-generators	paper	open	§1, Thm 18.1	-	-	Finite effective generators and a functional strictly positive on them
+boxes	paper	open	(4.6)	-	-	Direct uniform finite-subsum box estimate in S, supplied instead by box-mass in H and G
+generators	paper	open	§1, Thm 18.1	-	-	Finite effective generators and a nonzero functional strictly positive on them
 height-lower	paper	open	Lemma 1.3	-	-	Separate lower bounds for the effective generators
 support	reduction	checked	(1.6)	Manin.translatedConeSupport_of_generator_bounds	generators,height-lower	Single translate for all heights from finitely many lower bounds
 pairing	data	open	Introduction p.3	Manin.LogHeightPairing	geometry	Anticanonical evaluation equals logarithmic height
-slice-mass	data	open	(2)	Manin.SliceSupport	geometry	Slice measure carried on the normalized slice
+slice-mass	reduction	checked	(2)	Manin.sliceSupport_of_map	closed,directions-closed,transverse-measures	Pushforward is carried on the normalized slice
 dual-norm	lemma	checked	§4 p.31	Manin.norm_le_of_nonneg_on_ball	-	Norm of an arbitrary dual-cone functional via an inner ball
 control	reduction	checked	§4 p.31	Manin.compactControl_of_translatedCone	support,slice,pairing,slice-mass,dual-norm	One compact set for heights and slice
 cutoff-exists	lemma	checked	§4 p.31	Manin.exists_displacement_cutoff	-	Compact support has a displacement upper bound
@@ -22,7 +22,35 @@ window-log	lemma	checked	§4 p.31	Manin.mem_exp_window_iff	-	Finite height windo
 window-interval	lemma	checked	§4 p.31	Manin.filter_window_eq_intervalPoints	window-log	Filter a larger common window to a closed subinterval
 product-sum	lemma	checked	(4.8)	Manin.hasSum_productSum	window-log	Cutoff sum gives the complete discrete integral
 cutoff-change	lemma	checked	(4.8)	Manin.productSum_cutoff_independent	product-sum	Changing the support bound preserves the sum
-vague	paper	open	(4.8)	Manin.VagueProducts	support,translated,boxes,slice	Continuous product tests including compactly supported real displacement tests
+transverse-measures	data	open	(2), §4 p.30	-	geometry,chart,quotient	Identify dt as lattice Haar and sigma as the quotient measure in the supplied chart
+fixed-ray	paper	open	(4.1)	Manin.TranslatedAt	translated	Interior fixed directions and real height tests
+ray-mass	lemma	checked	(4.6)	Manin.translatedWeight_bound	boxes	Uniform absolute weight bound over all finite sets
+exterior	lemma	checked	§4 p.31	Manin.eventually_zero_translatedWeight	support	Eventual vanishing in any exterior direction
+normalize-bump	lemma	checked	§4 p.31	Manin.exists_transverse_bump	-	Normalize a compact continuous nonnegative test for arbitrary Haar measure
+bump-integrable	lemma	checked	§4 p.31	Manin.integrable_shifted_bump	-	Integrability after shifting and dilating
+bump-integral	lemma	checked	§4 p.31	Manin.integral_shifted_bump	-	Inverse power of the dilation including dimension zero
+transverse-integrable	lemma	checked	§4 p.31	Manin.integrable_transverseSum	bump-integrable	Integrability of the finite transverse sum
+transverse-integral	lemma	checked	§4 p.31	Manin.integral_transverseSum	bump-integrable,bump-integral	Recover productSum by transverse averaging
+bump-close	lemma	checked	§4 p.31	Manin.eventually_close_on_bump	-	Uniform approximation on the two bump supports for fixed direction
+bump-compact	lemma	checked	§4 p.31	Manin.exists_bump_compact	-	A common compact transverse domain for B at least two
+directions-closed	lemma	checked	§4 p.31	Manin.isClosed_sliceDirections	-	Closedness in transverse coordinates
+directions-convex	lemma	checked	§4 p.31	Manin.convex_sliceDirections	-	Convexity of the transverse domain
+directions-null	lemma	checked	§4 p.31	Manin.frontier_sliceDirections_null	directions-convex	The boundary in transverse coordinates is Haar null
+directions-interior	lemma	checked	§4 p.31	Manin.interior_dualRegion_of_slice	-	Relative interior directions give ambient interior rays
+ray-cont	lemma	checked	§4 p.31	Manin.continuous_rayTest	-	Continuous translated test
+ray-compact	lemma	checked	§4 p.31	Manin.compact_rayTest	-	Compactness via the product of two supports
+ray-integral	lemma	checked	§4 p.31	Manin.integral_rayTest	transverse-measures	Compute the integral with a normalized transverse test
+ray-weight	lemma	checked	§4 p.31	Manin.translatedWeight_rayTest	pairing	Displacement in the last coordinate
+ray-sum	lemma	checked	§4 p.31	Manin.transverseSum_eq_sum	ray-weight	Rewrite the integral summands as weighted translates
+ray-cutoff	lemma	checked	§4 p.31	Manin.tsum_rayTest_eq_sum	ray-weight,window-log	Translated test sum has finite support within the chosen window
+ray-replace	lemma	checked	§4 p.31	Manin.tendsto_weighted_sum	-	Uniformly small replacement error under a bound on absolute mass
+ray-support	lemma	checked	§4 p.31	Manin.transverseSum_compact	bump-compact	Compact support uniform for B at least two
+ray-domination	lemma	checked	§4 p.31	Manin.transverseSum_bound	ray-sum,ray-mass	Bound transverse sums by a constant
+ray-limit	reduction	checked	§4 p.31	Manin.tendsto_transverseSum	ray-cont,ray-compact,ray-integral,ray-cutoff,ray-sum,ray-replace,bump-close,ray-mass,fixed-ray	Interior limit after replacing the rescaled height test
+ray-ae	reduction	checked	§4 p.31	Manin.ae_tendsto_transverseSum	ray-limit,directions-null,directions-interior,exterior,ray-sum	Interior and exterior cover almost all rays
+transverse-limit	lemma	checked	§4 p.31	Manin.tendsto_transverse_integral	transverse-measures	Dominated convergence and pushforward to the normalized slice
+vague	reduction	checked	(4.8)	Manin.vagueProducts_of_translated	normalize-bump,transverse-integrable,transverse-integral,ray-ae,ray-support,ray-domination,transverse-limit,directions-closed	Continuous product tests including compactly supported real displacement tests
+full-vague	paper	open	(4.8)	-	vague	Extend to arbitrary continuous compactly supported tests by approximation
 atom-int	lemma	checked	§4 p.31	Manin.integral_weightedDiracs_fun	-	Finite atomic integration, including repeated locations
 atom-bc	lemma	checked	§4 p.31	Manin.integral_weightedDiracs	atom-int	Integrate a bounded continuous test
 atom-interval	lemma	checked	§4 p.31	Manin.weightedDiracs_real_Icc	atom-int	Atomic mass of the closed interval
@@ -54,7 +82,7 @@ smooth	paper	open	Lemma 4.2	Manin.SmoothedBound	-	Convergent integrable smoothed
 variation	reduction	checked	§4 p.29	Manin.variation_of_logHeightPairing	pairing,motion	Control scalar variation from vector variation
 box-mass	reduction	checked	(4.6)	Manin.boxMass_of_smoothedBound	smooth,variation	Bound finite inverse-height sums in any uniformly bounded shape
 dimension	data	open	Introduction p.1	-	geometry	Real Picard space dimension equals the rank b
-class-nonzero	reduction	checked	(2)	Manin.class_ne_zero_of_sliceSupport	slice-mass,factors	Positive slice mass forces the anticanonical class to be nonzero
+class-nonzero	reduction	checked	(2)	Manin.class_ne_zero_of_sliceSupport	slice-mass,alpha-positive	Positive slice mass forces the anticanonical class to be nonzero
 split	lemma	checked	§4 p.30	Manin.exists_heightChart	-	Choose transverse coordinates for a normalized functional
 chart	reduction	checked	§4 p.30	Manin.exists_dualChart	split,dimension	Split off evaluation given a nonzero anticanonical class
 grid	lemma	checked	§4 p.31	Manin.unitGridCover	-	Cover a cube by unit balls including dimension zero
@@ -63,15 +91,15 @@ cover	reduction	checked	§4 p.31	Manin.slabCover_of_chart	chart,grid,pullback,wi
 window	reduction	checked	§4 p.31	Manin.windowSupport_of_compactControl	control	Extract compact support for the window terms
 mass-sum	lemma	checked	§4 p.31	Manin.mass_le_of_box_cover	-	Sum inverse heights over a finite overlapping cover
 telescoping	lemma	checked	§4 pp.31–32	Manin.norm_sub_le_of_exp_steps	-	Geometric bound for successive complex increments
-tails	reduction	checked	§4 pp.31–32	Manin.tailBound_of_boxes	box-mass,cover,window,mass-sum,telescoping,scale	Exponential tail with constant independent of cutoff
+tails	reduction	checked	§4 pp.31–32	Manin.tailBound_of_boxes	boxes,cover,window,mass-sum,telescoping,scale	Exponential tail with constant independent of cutoff
 limit	reduction	checked	(5)	Manin.formula5_of_truncation	slabs,tails,tail-limit	Test limit for the specified measure
 brauer	data	open	§4 p.32	-	geometry	Reciprocity inclusions, clopen Brauer set, nonempty orbit and full support
-factors	data	open	§4 p.32	-	geometry	Positive alpha and beta
+beta-positive	data	open	§4 p.32	-	geometry	Positive cohomological factor beta
 restricted	lemma	checked	§4 p.32	Manin.positiveOn_restrict	-	Ambient full support yields local positive mass on an open restriction
-vanish	reduction	checked	§4 p.32	Manin.integral_zero_of_formula5	limit,factors	A test vanishing on every orbit point has zero integral
+vanish	reduction	checked	§4 p.32	Manin.integral_zero_of_formula5	limit,alpha-positive,beta-positive	A test vanishing on every orbit point has zero integral
 density	reduction	checked	§4 p.32	Manin.subset_closure_of_formula5	vanish,restricted	Separate a missing closure point by a continuous test
 closure	reduction	checked	§4 p.32	Manin.closures_of_formula5	density,brauer	Identify both rational closures with the Brauer set
-positive	reduction	checked	§4 p.32	Manin.theta_pos_of_positiveOn	brauer,restricted,factors	Derive positivity of the leading product
+positive	reduction	checked	§4 p.32	Manin.theta_pos_of_positiveOn	brauer,restricted,alpha-positive,beta-positive	Derive positivity of the leading product
 constant-tests	reduction	checked	(5) to (3)	Manin.normalizedCount_of_formula5	limit	Evaluate continuous tests at one
 asymptotic	reduction	checked	(3)	Manin.count_asymptotic_of_formula5	constant-tests,positive,equivalent	Abstract count assuming Formula5 and positivity
 combined	reduction	checked	§4 to (3)	Manin.count_asymptotic_of_truncation	asymptotic,limit	Explicitly supply Formula5 for the same data
@@ -86,7 +114,16 @@ upper-tail	reduction	checked	Lemma 4.2	Manin.count_upper_of_tailBound	tails,scal
 upper-box	reduction	checked	Lemma 4.2	Manin.count_upper_of_boxes	upper-tail,tails	Upper count from box masses and covering
 upper-smooth	reduction	checked	Lemma 4.2	Manin.count_upper_of_smoothing	upper-box,chart,cover,control,motion,box-mass,variation	Count for all B at least two given a nonzero class, without a limit or positive mass
 products-conclusion	reduction	checked	§4 pp.30–32	Manin.sectionFour_of_vagueProducts	section-four,localization	Replace the measure representation and convergence by continuous product tests
-theorem1	paper	open	Theorem 1	-	geometry,products-conclusion,conclusion	Realize hypotheses in H and G and supply the separate S argument
+direct-conclusion	reduction	checked	§4 pp.27–32	Manin.sectionFour_of_translated	vague,slice-mass,interval-product,control,cover,box-limit,conclusion,boxes	Deduce (5), both closures, positivity and the count using direct box estimates
+smooth-conclusion	reduction	checked	§4 pp.27–32	Manin.sectionFour_of_translated_and_smoothing	direct-conclusion,motion,variation,box-mass	Supply direct box estimates from smoothing
+haar-factor	lemma	checked	§4 p.30	Manin.exists_transverse_haar	-	Disintegrate a Haar measure using a linear chart and ordinary Lebesgue measure
+haar-unique	lemma	checked	§4 p.30	Manin.transverse_haar_unique	-	Determine transverse factor from cylinders of length one
+quotient	lemma	checked	(2)	Manin.quotientSlice_eq	haar-factor,haar-unique	Express the slice in the chosen chart for any compatible transverse measure
+dual-generators	lemma	checked	§1	Manin.mem_dualRegion_of_generators	generators	Extend generator inequalities by closure
+directions-nonempty	lemma	checked	(2)	Manin.sliceDirections_interior_nonempty	dual-generators,big,dual-norm,chart	Normalize a strict separator and retain strict positivity in a neighborhood
+alpha-positive	reduction	checked	(2)	Manin.alpha_pos_of_generators	directions-nonempty,transverse-measures	Positive slice mass from finite generation and separation
+generator-conclusion	reduction	checked	§4 pp.27–32	Manin.sectionFour_of_generators	direct-conclusion,alpha-positive,support,quotient	Use the same generators for positivity and cone support
+theorem1	paper	open	Theorem 1	-	geometry,generator-conclusion,smooth-conclusion	Realize hypotheses in H and G and supply the separate S argument
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27

@@ -2,9 +2,19 @@
 
 The initial checkpoint is [c4f3a1b](https://github.com/rtakloo/formalization/commit/c4f3a1b958c244e707de37992dd0c099f1043fec). This round works on the final argument of [Proposition 4.3, pp. 29–32](https://arxiv.org/pdf/2612.37749v1#page=29). The argument after the translated limit also applies to (S). The proposition as stated concerns (H) and (G).
 
+## From translated sums to product tests
+
+[The fixed-ray input](../Manin/Translated.lean) uses a complex adelic test and a real compactly supported height test in (4.1). In a chart e with last coordinate κ, write j(v) = e⁻¹(v,1). The [transverse direction set](../Manin/SliceDirections.lean) consists of those v for which j(v) is nonnegative on the effective cone. Its interior maps to the ambient dual cone interior by division by the positive last coordinate near j(v). Convexity makes the relative boundary Haar-null. Outside the slice, one negative pairing contradicts translated cone support for large B.
+
+[The Haar factor](../Manin/TransverseHaar.lean) is uniquely specified by e₍∗₎dt = ν ⊗ dz. [The normalized bump](../Manin/Transverse.lean) contributes (log B)⁻⁽ᵇ⁻¹⁾ upon integration, even for a one-point transverse space of arbitrary Haar mass. The [translated test](../Manin/RayTest.lean) uses the product of this bump and the displacement test q. Its full sum has the stated finite window for every B > 1. Integration leaves just the integral of q.
+
+Keep ψ(h/log B) inside the finite sum. [The replacement by ψ(j(v))](../Manin/RayLimit.lean) uses a uniform error over every term where the translated weight is nonzero. This includes terms where the original ψ vanishes. [Dominated convergence](../Manin/TransverseLimit.lean) uses the bound on all finite sums of absolute weights and a single compact transverse domain for B ≥ 2. [The combined proof](../Manin/ProductLimit.lean) gives the product tests of (4.8). It uses β exactly once and takes the adelic measure already restricted to the Brauer set.
+
+[The direct and smoothing applications](../Manin/FromTranslated.lean) use the global coordinate identity to identify the height-one slice. [The generator application](../Manin/FromGenerators.lean) uses the specified quotient measure, a strict separator and lower height bounds. The normalized separator lies in a relatively open subset of the slice, giving [positive α](../Manin/SlicePositive.lean). Neither the arithmetic lattice normalization nor the existence of the required generators for each case follows from these analytic implications.
+
 ## From continuous product tests to sharp intervals
 
-[The latest implication](../Manin/FromProducts.lean) replaces the localized measure assumption by [continuous product-test convergence](../Manin/Products.lean) from (4.8). The finite cutoff sum equals the full sum for B > 1 and is independent of any larger valid support bound.
+[The product-test implication](../Manin/FromProducts.lean) replaces the localized measure assumption by [continuous product-test convergence](../Manin/Products.lean) from (4.8). The finite cutoff sum equals the full sum for B > 1 and is independent of any larger valid support bound.
 
 For a fixed interval [a,c], [choose one compact cutoff](../Manin/Localization.lean) equal to one there. Use an upper displacement bound at least c. If z is a complex weight and m ≥ ‖z‖, the three real weights m, m + Re z and m + Im z are nonnegative. The coefficients −1−i, 1, i reconstruct z. [The limiting densities](../Manin/CutoffDensity.lean) use the norm bound on each of the two integrals and β ≥ 0. [The discrete measures](../Manin/PositiveMeasures.lean) allow zero weights and repeated locations.
 
@@ -71,3 +81,11 @@ An independent verifier enumerated the environment separately and checked all 45
 ## Verification of the 72-theorem checkpoint
 
 The full build, direct Lean checks and `python3 check.py` passed. The register has 91 nodes. An initial plan check exposed a missing control entry, now restored. Independent review corrected the dependency of the chart construction on nonvanishing of the class. The upper count uses this hypothesis separately. The independent verifier reproduced the declaration count of 156 and checked each public theorem. All axiom reports were confined to `propext`, `Classical.choice` and `Quot.sound`. The mathematical review covered the cutoff, the three positive measures, the interval endpoints and the final application. Convergence for continuous product tests remains an input.
+
+## Verification of the 108-theorem checkpoint
+
+All changed Lean modules passed direct checks and the full library build succeeded. A first check of the generator application was started before its imported positivity module was built. The check passed once the dependency was available. Earlier elaboration errors in the interior and integral arguments were corrected. The 128-node register is acyclic. The full audit matched all 108 registered public theorems and checked 214 project declarations for transitive axioms. Only `propext`, `Classical.choice` and `Quot.sound` occurred.
+
+Independent mathematical review covered the summation window, approximation on the full weight support, rank one, the Haar factor and the noncircular generator argument. The review identified two misleading register dependencies. The direct box route now stands separately from the smoothed implementation, and the geometric deduction of α positivity is separate from the open β input. The measured scope is the conditional Lean argument. The uniformity and moving directions in (4), full vague convergence, the proof of (4.1) and the arithmetic realizations remain open.
+
+A separate Lean verification loaded all 41 source modules, checked all 108 theorem axiom reports individually and confirmed the residual premises of the three applications.

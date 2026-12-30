@@ -56,3 +56,10 @@ run_cmd do
 #check Manin.count_upper_of_smoothing
 #check Manin.sectionFour_of_vagueProducts
 #print axioms Manin.sectionFour_of_vagueProducts
+#check Manin.vagueProducts_of_translated
+#print axioms Manin.vagueProducts_of_translated
+#check Manin.sectionFour_of_translated
+#check Manin.sectionFour_of_translated_and_smoothing
+#print axioms Manin.sectionFour_of_translated_and_smoothing
+#check Manin.sectionFour_of_generators
+#print axioms Manin.sectionFour_of_generators

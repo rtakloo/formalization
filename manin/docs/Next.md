@@ -4,16 +4,21 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[sectionFour_of_vagueProducts](../Manin/FromProducts.lean) derives the continuous-test limit (5), the two rational closure equalities, the identification of the restricted measure, positivity and the count from continuous product tests in (4.8) and the recorded geometric and smoothing inputs. The proof constructs the localized measures and handles closed intervals. The separate upper count for all B ≥ 2 uses no convergence premise. None of the three arithmetic cases is complete. In (S) use the box bound from the solvable argument directly.
+[sectionFour_of_generators](../Manin/FromGenerators.lean) derives (5), the closure equalities, the identification of the restricted measure, positivity and the count from interior fixed rays of (4.1), box estimates for every radius, geometric and measure inputs and lower bounds for a finite family of generators. A nonzero strict separator and bigness give positivity of α without assuming α to construct a chart. A chart is supplied in this theorem. [sectionFour_of_translated_and_smoothing](../Manin/FromTranslated.lean) provides the box estimates from a single smoothed estimate and displacement data. None of the three arithmetic cases is complete.
 
 ## Next parallel assignments
 
-Prove [VagueProducts](../Manin/Products.lean) from (4.1), the box bound, translated cone and normalized measure data. Work with a chart e from the dual height space V to W × ℝ with last coordinate κ, where W has dimension b−1. For a displacement test q supported below R and L = log B, take the finite sum over the window at B exp R. At each transverse coordinate v weight the summand by ρ((e h(x)).1 − L v) and omit the outer power of L. This is the smoothing integral on p. 31 with ψ(h(x)/L) kept inside the finite sum.
+Work on removal of the smoothing measure in Proposition 4.3, pp. 29–30. Treat directions through a general filter of centers t. Use the actual sum with exponential weight exp(−κ(h_k(x))) and tests φ(x⋅k) and g(h_k(x)−t). At k = 1 recover the translated sum using the log-height identity.
 
-1. Normalize a compactly supported nonnegative continuous bump ρ for Haar measure ν on W. Its shifted dilate integrates to 1/L^(b−1) for L > 0. Prove the exact integral identity for the finite sum, also when W has dimension zero.
-2. On nonzero terms show that h(x)/L approaches e⁻¹(v,1) uniformly for fixed v. Use the compact supports of q and ρ. Bound the set of contributing v by a fixed compact set using the support of ψ.
-3. Bound the sum of absolute weights by applying the uniform box estimate to a ball containing the inverse image of the product of the two test supports. Use (4.1) on the relative interior and prove eventual vanishing outside the slice. Prove that the relative boundary is null for ν.
-4. Apply dominated convergence and identify the limiting integral with the quotient measure. Track the normalization of ν and σ separately from the chart construction. Conclude VagueProducts, then apply the existing wrapper. Record whether full vague convergence beyond product tests has been proved.
+1. On a compact neighborhood of the identity use the continuous displacement F(k,y) from [the ratio data](../Manin/Motion.lean). Use compactness of A and a fixed enlarged support of g for uniform test variation and control outside.
+2. Control the difference by the sum of inverse heights on the enlarged ball. Give a finite window for the contributing points so that the infinite sums are justified.
+3. Pass from average limits for arbitrarily small probability bumps to the unsmoothed limit. Keep the comparison with the adelic mean and the mean limit separate. Specialize to fixed rays for the count, and handle the stronger ranges of (4) separately.
+4. Independently audit the uniform quantifiers and integration assumptions. Verify the applied types remove the fixed-ray hypothesis where the comparison has been supplied.
+
+## Remaining work in §4
+
+* Prove full (4.8) beyond products. Supply compact mass bounds, approximation by product tests and the realization of measures.
+* Identify the quotient measure of (2) with the chart pushforward in the arithmetic setting. Verify the lattice measure, the adelic measure, the data defining β and positivity of β.
 
 ## Longer sequence
 
