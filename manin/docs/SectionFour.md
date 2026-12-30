@@ -58,6 +58,14 @@ Keep ψ(h/log B) inside the finite sum. [The replacement by ψ(j(v))](../Manin/R
 
 [The direct and smoothing applications](../Manin/FromTranslated.lean) use the global coordinate identity to identify the height-one slice. [The generator application](../Manin/FromGenerators.lean) uses the specified quotient measure, a strict separator and lower height bounds. The normalized separator lies in a relatively open subset of the slice, giving [positive α](../Manin/SlicePositive.lean). Neither the arithmetic lattice normalization nor the existence of the required generators for each case follows from these analytic implications.
 
+## Vague convergence for arbitrary compactly supported tests
+
+[The point measure](../Manin/PushSlice.lean) assigns each rational point mass 1/H(x) at its adelic point and height vector. Its normalized pushforward is [a sum of Dirac measures](../Manin/DiscreteSlice.lean) at the triples of adelic point, scaled height and displacement. For every B > 1 the restriction to z ≤ R is exactly the sum over the height window B exp(R). This handles repeated atoms and gives finite mass on compacts. [The limiting product](../Manin/LimitSlice.lean) contains β once and uses Lebesgue measure on the displacement line.
+
+[Product approximation](../Manin/TripleApprox.lean) uses a real partition of unity in the last coordinate and the earlier complex approximation for the first two. All supports stay in a single compact rectangle independent of the required precision. A [nonnegative product cutoff](../Manin/TripleTests.lean) equal to one there has convergent integrals, which [bound the two approximation errors](../Manin/VagueCutoff.lean).
+
+[The resulting convergence](../Manin/FullSlice.lean) covers every compactly supported continuous complex test. [The application](../Manin/VagueSlice.lean) needs the interior ray limits, box bounds, cone support, height pairing, nonnegative β and the specified quotient measure. The identification of the abstract adelic measure with the Brauer restriction is an arithmetic input. No finiteness of total mass on the displacement line is used.
+
 ## From continuous product tests to sharp intervals
 
 [The product-test implication](../Manin/FromProducts.lean) replaces the localized measure assumption by [continuous product-test convergence](../Manin/Products.lean) from (4.8). The finite cutoff sum equals the full sum for B > 1 and is independent of any larger valid support bound.
@@ -105,7 +113,7 @@ The [tail proof](../Manin/BoxTail.lean) allows overlapping boxes. Nonnegative in
 | Lemma 4.1, p. 27 | Control the variation of transported heights globally using local continuity and good places |
 | Lemma 4.2, p. 29 | Deduce (4.6) from smoothed bounds and establish the supplementary upper count in (G) |
 | Proposition 4.3, pp. 29–30 | Implement the smoothed comparison, range of translates in each case, shrinking supports and metric change |
-| (4.8), pp. 30–31 | Prove vague convergence with the correctly normalized slice and displacement measures |
+| (4.8), pp. 30–31 | Prove vague convergence with the normalized measures. See the conditional proof above |
 | Closed interval tests, p. 31 | Pass from compact continuous tests to characteristic functions of closed intervals, proving endpoint nullity and handling complex weights |
 | Geometric estimates, pp. 31–32 | Construct compact control, the fixed box shape and its uniform strip covering in the actual dual Picard space |
 | Closure and positivity, p. 32 | First use the measure restricted to the Brauer set. Deduce density by supported tests and full support, then transfer to the rational closure and identify the constant |
@@ -163,3 +171,9 @@ Separate verification covered 75 source modules, all 23 new theorem axiom report
 Direct module checks, the full build and the audit passed. The dependency plan has 272 entries and accounts for 329 direct links between public theorems. The axiom audit of 518 distinct declarations found only `propext`, `Classical.choice` and `Quot.sound`. The independent verifier reconciled the 519 module entries with those declarations. Both GroupUpper and SliceMeasure emit the same generated equation for SliceSupport. The audit now records both counts.
 
 Independent source review covered the direction of Haar translation, the single inverse-height density, compact support, level restrictions, boundary projection and the compact direction range in (G). The verifier separately checked the new application signatures and all 35 new public axiom reports. During development, the Urysohn support inclusions, the finite sum rewrites and the explicit choice of the auxiliary data in the window projection needed corrections. The resulting Lean checks passed. The group comparison and arithmetic hypotheses remain open.
+
+## Verification of the 256-theorem checkpoint
+
+All eight new modules and the library root passed direct Lean checks. The full build and audit covered 553 distinct declarations from 554 module entries. The register matched all 256 public theorems and contained paths for all 352 direct links. Only `propext`, `Classical.choice` and `Quot.sound` appeared. An independent verifier reproduced the counts across 98 modules and checked all 17 new public axiom reports.
+
+The initial three-factor approximation timed out until the tube membership was given an explicit type. The final application required naming the height data and the evaluation functional. Both corrections passed the final checks. Independent source review confirmed the normalized pushforward, closed upper endpoint, multiplicities, common support bounds and the rank-one case. The compiled application takes no product-test convergence hypothesis.

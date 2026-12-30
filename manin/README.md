@@ -8,6 +8,8 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 ## Latest checkpoint
 
+[Equation (4.8)](Manin/VagueSlice.lean) now holds for arbitrary compactly supported continuous complex tests, conditionally on the interior ray limits, box estimates and the geometric and measure data. The proof identifies the rescaled measure with the normalized pushforward and uses local mass bounds on a common compact support.
+
 [Case (G) of the comparison](Manin/FromGroup.lean) reduces the common conclusions to the uniform periodized estimate, the boundary volume results and the arithmetic data. Lean proves [the complex group identity (4.3)](Manin/ComplexGroup.lean), constructs [normalized finite-level tests](Manin/RightLevel.lean) given arbitrarily small level subgroups, and derives [the inverse-height and counting bounds](Manin/GroupUpper.lean) independently of the translated limit.
 
 [The adelic comparison application](Manin/FromAdelic.lean) supplies the actual integral in (4.4), β positivity and clopenness from [the explicit inputs](Manin/AdelicData.lean). The deduction of (4.5) uses the trivial-character limit of Proposition 3.1 on the clopen Brauer restriction and the lattice measure identity. [The finite character sum](Manin/Brauer.lean) and its [integrated form](Manin/BrauerVolumes.lean) are also proved. The arithmetic group identification and the proof of Proposition 3.1 remain open.
@@ -18,7 +20,7 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 [The common §4 argument](Manin/FromTranslated.lean) derives (5), the rational closure equalities, positivity and the asymptotic count from fixed interior rays of (4.1), uniform box estimates and geometric and measure data. [The generator version](Manin/FromGenerators.lean) supplies positivity of α and the translate in (1.6) using the same finite family. It constructs the transverse Haar factor. The identification with the paper’s lattice and adelic measures remains open.
 
-The [proof of product-test convergence](Manin/ProductLimit.lean) handles the boundary, compact domination and log normalization, including rank one. Full vague convergence remains a separate obligation. A count of Lean theorems does not indicate how many numbered results are complete.
+The [proof of product-test convergence](Manin/ProductLimit.lean) handles the boundary, compact domination and log normalization, including rank one. A count of Lean theorems does not indicate how many numbered results are complete.
 
 ## Earlier reductions
 

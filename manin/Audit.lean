@@ -138,3 +138,9 @@ run_cmd do
 #print axioms Manin.integral_groupWeight
 #print axioms Manin.upper_of_groupBoundary
 #print axioms Manin.commonLimits_of_periodComparison
+#check Manin.map_inverseHeightMeasure
+#check Manin.integral_limitSlice
+#check Manin.sliceConvergence_of_tripleTests
+#check Manin.vagueSlice_of_translated
+#print Manin.SliceConvergence
+#print axioms Manin.vagueSlice_of_translated

@@ -50,7 +50,6 @@ ray-limit	reduction	checked	§4 p.31	Manin.tendsto_transverseSum	ray-cont,ray-co
 ray-ae	reduction	checked	§4 p.31	Manin.ae_tendsto_transverseSum	ray-limit,directions-null,directions-interior,exterior,ray-sum	Interior and exterior cover almost all rays
 transverse-limit	lemma	checked	§4 p.31	Manin.tendsto_transverse_integral	transverse-measures	Dominated convergence and pushforward to the normalized slice
 vague	reduction	checked	(4.8)	Manin.vagueProducts_of_translated	normalize-bump,transverse-integrable,transverse-integral,ray-ae,ray-support,ray-domination,transverse-limit,directions-closed	Continuous product tests including compactly supported real displacement tests
-full-vague	paper	open	(4.8)	-	vague	Extend to arbitrary continuous compactly supported tests by approximation
 atom-int	lemma	checked	§4 p.31	Manin.integral_weightedDiracs_fun	-	Finite atomic integration, including repeated locations
 atom-bc	lemma	checked	§4 p.31	Manin.integral_weightedDiracs	atom-int	Integrate a bounded continuous test
 atom-interval	lemma	checked	§4 p.31	Manin.weightedDiracs_real_Icc	atom-int	Atomic mass of the closed interval
@@ -271,3 +270,20 @@ boundary-upper	reduction	checked	Lemma 4.2	Manin.upper_of_groupBoundary	boundary
 period-comparison	paper	open	Proposition 4.3	Manin.PeriodComparison	levels,group-height,adelic-data	Prove the periodized group comparison uniformly on compact interior families
 period-error	reduction	checked	(4.7)	Manin.bumpError_of_periodComparison	group-test,period-comparison,level-bump,bump-ae,bump-prob,group-smooth	Use the family of normalized bumps in one fixed neighborhood
 period-common	reduction	checked	Proposition 4.3	Manin.commonLimits_of_periodComparison	period-error,boundary-box,adelic-comparison	Common conclusions in G from the periodized estimate
+slice-restrict	lemma	checked	(4.8)	Manin.restrict_discreteSlice	window-log	The displacement cutoff yields the finite sum of all atoms in the height window
+slice-finite	lemma	checked	(4.8)	Manin.isFiniteMeasure_restrict_discreteSlice	slice-restrict	Finite measure on each upper displacement cutoff
+slice-locally-finite	lemma	checked	(4.8)	Manin.isFiniteMeasureOnCompacts_discreteSlice	slice-finite	Finite rescaled mass on compact subsets of the triple space
+slice-discrete-test	lemma	checked	(4.8)	Manin.integral_discreteSlice	slice-restrict	Exact product integral on the rescaled measure
+slice-map	lemma	checked	(4.8)	Manin.measurable_sliceMap	-	Measurability of the rescaling and displacement map
+slice-map-mass	lemma	checked	(4.8)	Manin.map_inverseHeightMeasure	slice-map,pairing	Identify the normalized pushforward for every B greater than one
+limit-locally-finite	lemma	checked	(4.8)	Manin.isFiniteMeasureOnCompacts_limitSlice	-	Finite mass on compact subsets for the limiting product
+limit-product	lemma	checked	(4.8)	Manin.integral_limitSlice	-	Compute the product integral with one factor of beta
+triple-approx	lemma	checked	(4.8)	Manin.exists_triple_approximation	approx-test	Complex product approximation with real displacement factor and fixed support
+triple-sum	lemma	checked	(4.8)	Manin.triple_sum_properties	-	Pass product convergence to finite sums
+triple-cutoff	lemma	checked	(4.8)	Manin.triple_cutoff_properties	-	A positive majorant for the common support with convergence of its integral
+cutoff-error	lemma	checked	(4.8)	Manin.norm_integral_sub_cutoff	-	Control error in terms of a cutoff integral
+cutoff-limit	lemma	checked	(4.8)	Manin.tendsto_integral_of_cutoff	cutoff-error	Convergent cutoff integrals control both approximation errors
+triple-limit	reduction	checked	(4.8)	Manin.sliceConvergence_of_tripleTests	triple-approx,triple-sum,triple-cutoff,cutoff-limit	Pass from separated tests to all compactly supported continuous tests
+slice-product-limit	reduction	checked	(4.8)	Manin.sliceConvergence_of_vagueProducts	vague,triple-limit,limit-locally-finite,limit-product,slice-locally-finite,slice-discrete-test,cutoff-exists	Use the discrete and limiting measures and product limits
+slice-push-limit	reduction	checked	(4.8)	Manin.vagueSlice_of_products	slice-product-limit,slice-map-mass	Vague convergence for the normalized pushforward
+full-vague	reduction	checked	(4.8)	Manin.vagueSlice_of_translated	slice-push-limit,haar-factor,quotient,vague	All compact tests from translated interior rays, boxes and geometric data
