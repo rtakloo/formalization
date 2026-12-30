@@ -63,3 +63,10 @@ run_cmd do
 #print axioms Manin.sectionFour_of_translated_and_smoothing
 #check Manin.sectionFour_of_generators
 #print axioms Manin.sectionFour_of_generators
+#check Manin.translatedAlong_of_family
+#check Manin.formula4Along_of_translated
+#check Manin.moving_and_compact_of_comparison
+#check Manin.commonLimits_of_comparison
+#print Manin.CommonLimits
+#print axioms Manin.moving_and_compact_of_comparison
+#print axioms Manin.commonLimits_of_comparison

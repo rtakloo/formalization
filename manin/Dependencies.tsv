@@ -8,7 +8,7 @@ scale	lemma	checked	(5)	Manin.scale_pos	-	Positive normalization for B greater t
 equivalent	lemma	checked	(3)	Manin.asymptotic_of_normalized	scale	Normalized limit plus positive coefficient implies equivalence
 cutoff	lemma	checked	§4 p.31	Manin.mem_slab	-	Log height cutoff for positive B
 tail-limit	lemma	checked	§4 pp.31–32	Manin.tendsto_of_exp_tail	-	Remove integer cutoffs given convergence and exponential errors
-translated	paper	open	(4.1)	-	-	Translated limit in the appropriate case
+translated	paper	open	(4.1)	-	-	Supply (4.1) in S directly or use comparison for H and G with metric transfer
 boxes	paper	open	(4.6)	-	-	Direct uniform finite-subsum box estimate in S, supplied instead by box-mass in H and G
 generators	paper	open	§1, Thm 18.1	-	-	Finite effective generators and a nonzero functional strictly positive on them
 height-lower	paper	open	Lemma 1.3	-	-	Separate lower bounds for the effective generators
@@ -23,7 +23,7 @@ window-interval	lemma	checked	§4 p.31	Manin.filter_window_eq_intervalPoints	win
 product-sum	lemma	checked	(4.8)	Manin.hasSum_productSum	window-log	Cutoff sum gives the complete discrete integral
 cutoff-change	lemma	checked	(4.8)	Manin.productSum_cutoff_independent	product-sum	Changing the support bound preserves the sum
 transverse-measures	data	open	(2), §4 p.30	-	geometry,chart,quotient	Identify dt as lattice Haar and sigma as the quotient measure in the supplied chart
-fixed-ray	paper	open	(4.1)	Manin.TranslatedAt	translated	Interior fixed directions and real height tests
+fixed-ray	reduction	checked	(4.1)	Manin.translatedAt_of_compact	translated,along-comp	Interior fixed directions and real height tests
 ray-mass	lemma	checked	(4.6)	Manin.translatedWeight_bound	boxes	Uniform absolute weight bound over all finite sets
 exterior	lemma	checked	§4 p.31	Manin.eventually_zero_translatedWeight	support	Eventual vanishing in any exterior direction
 normalize-bump	lemma	checked	§4 p.31	Manin.exists_transverse_bump	-	Normalize a compact continuous nonnegative test for arbitrary Haar measure
@@ -123,7 +123,55 @@ dual-generators	lemma	checked	§1	Manin.mem_dualRegion_of_generators	generators	
 directions-nonempty	lemma	checked	(2)	Manin.sliceDirections_interior_nonempty	dual-generators,big,dual-norm,chart	Normalize a strict separator and retain strict positivity in a neighborhood
 alpha-positive	reduction	checked	(2)	Manin.alpha_pos_of_generators	directions-nonempty,transverse-measures	Positive slice mass from finite generation and separation
 generator-conclusion	reduction	checked	§4 pp.27–32	Manin.sectionFour_of_generators	direct-conclusion,alpha-positive,support,quotient	Use the same generators for positivity and cone support
-theorem1	paper	open	Theorem 1	-	geometry,generator-conclusion,smooth-conclusion	Realize hypotheses in H and G and supply the separate S argument
+ball-points	lemma	checked	§4 p.28	Manin.exists_ball_points	pairing	Bounded translates have finite preimages by the height window
+ball-series	reduction	checked	(4.6)	Manin.hasSum_ball_mass	ball-points,boxes	Full ball mass from finite subsums
+ball-error	lemma	checked	§4 p.30	Manin.norm_tsum_sub_le_of_ball	ball-points,boxes	Bound the difference of two sums on one finite set
+transport-factor	lemma	checked	§4 p.28	Manin.transportedWeight_factor	pairing	Factor out the untransported inverse height
+transport-one	lemma	checked	§4 p.28	Manin.transportedWeight_one	transport-factor	Recover the translated summand at one
+transport-cont	lemma	checked	§4 p.28	Manin.continuous_transport_of_ratios	displacement	Continuity of transported heights
+transport-window	lemma	checked	§4 p.28	Manin.exists_transport_window	ball-points,bounded	Finite set on each compact range of group elements
+transport-sum	lemma	checked	§4 p.28	Manin.hasSum_transportedWeight	transport-window	Transported series is a finite sum
+shift-test	lemma	checked	§4 p.30	Manin.uniform_shifted_test	-	Uniform variation on a fixed enlarged support
+shift-orbit	lemma	checked	§4 p.30	Manin.eventually_shifted_test	shift-test,displacement	Uniform shifted test for the given action and ratios
+transport-error	reduction	checked	§4 p.30	Manin.uniform_transport	shift-orbit,ball-error,transport-factor,transport-one	Uniform error in all centers near the identity
+compact-sums	lemma	checked	§4 p.28	Manin.integrable_tsum_of_compact_window	-	Integrability under a finite measure concentrated on a compact window
+transport-int	lemma	checked	§4 p.28	Manin.integrable_transportedSum	transport-cont,transport-window,compact-sums	Integrability for compactly supported probability measures
+small-average	lemma	checked	§4 p.30	Manin.tendsto_of_small_averages	-	Approximate a limit by averages supported near the identity
+small-difference	lemma	checked	§4 p.30	Manin.tendsto_of_small_averages_sub	small-average	Separate convergence of the mean and vanishing comparison error
+along-comp	lemma	checked	(4.1)	Manin.translatedAlong_comp	-	Pull back along a convergent family of centers
+mean	paper	open	(4.4)–(4.5)	Manin.MeanLimit	geometry	Identify and evaluate the adelic mean with the correct lattice index
+error	paper	open	(4.7)	Manin.BumpError	-	Prove the comparison on compact directions in G and for all deep translates in H
+family	data	open	Proposition 4.3	Manin.SmoothingFamily	ratios,bump,smooth	Construct the family of normalized finite-level bumps in each case
+small-error	lemma	checked	(4.7)	Manin.smallBumpComparison_of_error	error,family	Choose one admissible law in each neighborhood
+family-box	reduction	checked	(4.6)	Manin.boxMass_of_family	family,motion,box-mass	Select a fixed law and prove all ball bounds
+removal	reduction	checked	(4.1)	Manin.translatedAlong_of_comparison	transport-error,transport-int,transport-one,small-difference,mean,small-error	Translated convergence from a comparison for arbitrarily small bumps
+family-limit	reduction	checked	(4.1)	Manin.translatedAlong_of_family	removal,family-box,small-error	Supply the bounds and compare for all members of one family
+direction-pos	lemma	checked	Proposition 4.3	Manin.pairing_pos_of_interior_dualRegion	-	Interior functionals are positive on nonzero effective classes
+direction-uniform	lemma	checked	Proposition 4.3	Manin.tendsto_pairing_uniform	direction-pos	Uniform divergence of pairings on compact interior families
+direction-generators	lemma	checked	Proposition 4.3	Manin.tendsto_pairing_iff_generators	-	Test divergence on nonzero generators of the exact cone
+deep	lemma	checked	(4)	Manin.tendsto_deepFilter_iff	-	Filter for escape on every nonzero effective class
+deep-compact	lemma	checked	(4)	Manin.tendsto_deepFilter_of_compact	deep,direction-uniform	Compact direction families escape uniformly
+deep-generators	lemma	checked	Proposition 4.3	Manin.tendsto_deepFilter_iff_generators	deep,direction-generators	Finite generator criterion for escape
+deep-uniform	reduction	checked	(4.1)	Manin.compactTranslated_of_deep	deep-compact,along-comp	Deduce the compact range from the stronger estimate
+exp-cont	lemma	checked	§4 p.27	Manin.continuous_exp_test	-	Continuity after exponential weighting
+exp-support	lemma	checked	§4 p.27	Manin.compact_exp_test	-	Exponential weighting retains compact support
+exp-factor	lemma	checked	§4 p.27	Manin.complexWeight_exp	pairing	Cancel the height with the exponential shift
+exp-sum	lemma	checked	§4 p.27	Manin.tsum_complexWeight_exp	exp-factor	Cancel inverse height in the translated series
+translate-window	lemma	checked	(4)	Manin.exists_translate_window	ball-points	Compact support cuts out a finite window
+translate-finite	lemma	checked	(4)	Manin.summable_formula4	translate-window	Summability of the numerator
+translate-parts	lemma	checked	(4.1)	Manin.tsum_complexWeight_parts	translate-window	Complex series from real and imaginary test parts
+integral-parts	lemma	checked	(4.1)	Manin.integral_parts	-	Recombine the real and imaginary integrals
+complex-translate	reduction	checked	(4.1)	Manin.tendsto_complexWeight	translate-parts,integral-parts,translated	Extend translated convergence to complex tests
+formula-four	reduction	checked	(4)	Manin.formula4Along_of_translated	complex-translate,exp-cont,exp-support,exp-sum,translate-finite	Weighted translated limit for the same family
+uniform-four	reduction	checked	(4)	Manin.uniformFormula4_of_compact	formula-four	Apply the limit on compact interior families
+moving-four	reduction	checked	(4)	Manin.movingFormula4_of_deep	formula-four,deep,along-comp	Apply the stronger range for moving directions
+common	reduction	checked	Theorems 1 and 2	Manin.commonLimits_of_compact	uniform-four,generator-conclusion,fixed-ray	Combine (4) on compact directions with (5), closures and count
+compact-comparison	reduction	checked	Proposition 4.3	Manin.compactTranslated_of_comparison	family-limit,deep-compact	Apply (4.5) and (4.7) uniformly on compact families
+moving-comparison	reduction	checked	Proposition 4.3	Manin.moving_and_compact_of_comparison	family-limit,moving-four,deep-uniform	Stronger comparison also gives the moving limit
+common-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_comparison	compact-comparison,common,family-box	Supply translated convergence and boxes for this metric, discharging both corresponding inputs of common
+metric-transfer	paper	open	§4 p.30	-	-	Change from smooth metrics to arbitrary continuous metrics
+theorem2	paper	open	Theorem 2	-	geometry,common-comparison,moving-comparison,moving-four,metric-transfer,translated	Realize both direction ranges and the second limit in the required cases
+theorem1	paper	open	Theorem 1	-	geometry,common,common-comparison,metric-transfer	Realize hypotheses in H and G and supply the separate S argument
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
 cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27

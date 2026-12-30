@@ -1,1 +1,1 @@
-import Manin.FromGenerators
+import Manin.FromComparison

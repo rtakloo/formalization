@@ -4,16 +4,18 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[sectionFour_of_generators](../Manin/FromGenerators.lean) derives (5), the closure equalities, the identification of the restricted measure, positivity and the count from interior fixed rays of (4.1), box estimates for every radius, geometric and measure inputs and lower bounds for a finite family of generators. A nonzero strict separator and bigness give positivity of α without assuming α to construct a chart. A chart is supplied in this theorem. [sectionFour_of_translated_and_smoothing](../Manin/FromTranslated.lean) provides the box estimates from a single smoothed estimate and displacement data. None of the three arithmetic cases is complete.
+[commonLimits_of_comparison](../Manin/FromComparison.lean) derives the compact family version of (4), (5), the closure identities, positivity and the count for the given metric. It uses a [smoothing family](../Manin/BumpFamily.lean), the limit of an abstract mean on translates escaping on all nonzero classes, and the vanishing comparison error on compact interior families. The stronger error estimate in (H) supplies the moving-direction result through `moving_and_compact_of_comparison`. For (S) use the direct deep translated limit and box bound. The case-specific inputs remain open.
+
+The register records uses of earlier implications. When an application supplies a proof of a hypothesis, the old implication still has an edge to that input. For example, `common-comparison` supplies the translated and box estimates that `common` takes as arguments. Inspect the actual application types in [the Lean audit](../Audit.lean) for residual hypotheses.
 
 ## Next parallel assignments
 
-Work on removal of the smoothing measure in Proposition 4.3, pp. 29–30. Treat directions through a general filter of centers t. Use the actual sum with exponential weight exp(−κ(h_k(x))) and tests φ(x⋅k) and g(h_k(x)−t). At k = 1 recover the translated sum using the log-height identity.
+Transfer the translated estimates and box bounds to continuous metrics as on p. 30, keeping the filter of centers unchanged.
 
-1. On a compact neighborhood of the identity use the continuous displacement F(k,y) from [the ratio data](../Manin/Motion.lean). Use compactness of A and a fixed enlarged support of g for uniform test variation and control outside.
-2. Control the difference by the sum of inverse heights on the enlarged ball. Give a finite window for the contributing points so that the infinite sums are justified.
-3. Pass from average limits for arbitrarily small probability bumps to the unsmoothed limit. Keep the comparison with the adelic mean and the mean limit separate. Specialize to fixed rays for the count, and handle the stronger ranges of (4) separately.
-4. Independently audit the uniform quantifiers and integration assumptions. Verify the applied types remove the fixed-ray hypothesis where the comparison has been supplied.
+1. For a continuous displacement m on the compact adelic space, factor out exp(−κ(m)) and enlarge each box by a fixed radius. Use the same log pairing for the old and new heights.
+2. Approximate a continuous joint test supported in A × K by sums of products with a uniform compact support bound. Use partitions of unity on A. Control both approximation errors using the uniform box estimate and the limiting measure on a compact set.
+3. Apply this to φ(x) exp(−κ(m(x))) ψ(w + m(x)). Use Haar translation invariance and the change of the adelic measure. Check the exact density and β, then supply the transferred estimates in the common conclusions.
+4. Verify independently that bounds and (4.1) are required for the old metric only. Record the remaining arithmetic hypotheses for both metrics.
 
 ## Remaining work in §4
 
@@ -22,6 +24,6 @@ Work on removal of the smoothing measure in Proposition 4.3, pp. 29–30. Treat 
 
 ## Longer sequence
 
-* Derive the translated limit from the smoothed comparison and removal of the bump. Treat metric changes, lattice index, measure change and uniformity explicitly. Track (4) separately from (5).
+* Construct finite-level normalized bumps and the explicit mean (4.4). Derive (4.5) from Proposition 3.1 with the correct Brauer sum and lattice index. Establish the actual comparison estimates and the case (G) box bound.
 * Realize the geometric and adelic data in §§1–3. Check positive rank and the point case. Record each external result with exact normalization and verified source. Follow the independent branches for (S), (H), (G), the fiber results, examples and Appendix A. Compare every result with its v1 statement, including all subsidiary conclusions, before marking it finished.
 * Run the full checks and an independent mathematical review at each checkpoint. Commit only verified project work on the dedicated branch. If the remote advances unexpectedly, preserve both histories and inspect the difference before integrating.

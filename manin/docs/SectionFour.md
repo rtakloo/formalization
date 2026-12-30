@@ -2,6 +2,24 @@
 
 The initial checkpoint is [c4f3a1b](https://github.com/rtakloo/formalization/commit/c4f3a1b958c244e707de37992dd0c099f1043fec). This round works on the final argument of [Proposition 4.3, pp. 29–32](https://arxiv.org/pdf/2612.37749v1#page=29). The argument after the translated limit also applies to (S). The proposition as stated concerns (H) and (G).
 
+## From smoothing to (4) and (5) for a given metric
+
+[Finite windows](../Manin/BallPoints.lean) identify the sums for bounded translates with finite subsums. [Transported heights](../Manin/Transport.lean) vary continuously from the local ratio data, and the same finite set works on a compact set of group elements. This gives integrability of the transported sum for each compactly supported probability law.
+
+For a compactly supported height test, fix one enlargement of its support before choosing an error tolerance. [The shift estimate](../Manin/ShiftedTest.lean) controls the product of the adelic test, the shifted height test and exp(−κ(hₖ−h)). Multiplication by 1/H and [the uniform box bound](../Manin/UniformTransport.lean) give an error independent of the center. [The removal argument](../Manin/Removal.lean) chooses the bump after the tolerance and before the limit of centers, with no uniformity assumption over varying bumps.
+
+[A smoothing family](../Manin/BumpFamily.lean) provides arbitrarily small probability laws and a smoothed bound. The argument selects a single compactly supported member to bound box masses. The stronger application assumes (4.7) for every member of that family. The abstract family condition does not characterize the adelic bumps. It permits singular laws. The arithmetic proof still has to construct a family of normalized finite-level bumps, establish their bounds and compare with the explicit mean (4.4).
+
+[The filter of translates](../Manin/TranslationRanges.lean) for the stronger range expresses divergence on each nonzero effective class. It suffices to check the finite nonzero generators under exact generation. Pairings diverge uniformly over a compact set of interior directions. [The exponential change of test](../Manin/FormulaFour.lean) turns (4.1) into (4) for complex height tests. It combines real and imaginary parts and uses exp(−κ(log B · u)) = 1/B^κ(u).
+
+| Application | Required comparison | Consequence |
+|---|---|---|
+| (G) | Compact families only | [Common conclusions](../Manin/FromComparison.lean) with uniform (4) |
+| (H) | All escaping translates | Also (4) for moving directions |
+| (S) | Direct box estimate and the stronger translated estimate proved separately | [Common conclusions and moving (4)](../Manin/UniformLimits.lean) without smoothing |
+
+These are implications for the given metrics. The actual adelic mean, the case-specific estimates, the change of metric and the arithmetic data remain open.
+
 ## From translated sums to product tests
 
 [The fixed-ray input](../Manin/Translated.lean) uses a complex adelic test and a real compactly supported height test in (4.1). In a chart e with last coordinate κ, write j(v) = e⁻¹(v,1). The [transverse direction set](../Manin/SliceDirections.lean) consists of those v for which j(v) is nonnegative on the effective cone. Its interior maps to the ambient dual cone interior by division by the positive last coordinate near j(v). Convexity makes the relative boundary Haar-null. Outside the slice, one negative pairing contradicts translated cone support for large B.
@@ -89,3 +107,11 @@ All changed Lean modules passed direct checks and the full library build succeed
 Independent mathematical review covered the summation window, approximation on the full weight support, rank one, the Haar factor and the noncircular generator argument. The review identified two misleading register dependencies. The direct box route now stands separately from the smoothed implementation, and the geometric deduction of α positivity is separate from the open β input. The measured scope is the conditional Lean argument. The uniformity and moving directions in (4), full vague convergence, the proof of (4.1) and the arithmetic realizations remain open.
 
 A separate Lean verification loaded all 41 source modules, checked all 108 theorem axiom reports individually and confirmed the residual premises of the three applications.
+
+## Verification of the 152-theorem checkpoint
+
+The changed modules passed their direct Lean checks. The full library build and audit passed with a 176-node acyclic register and 322 declarations. All 152 registered public theorems matched the imported library. The audit found only `propext`, `Classical.choice` and `Quot.sound`. During development, the transport factorization needed a final ring identity, the shift proof required rewriting before simplification, and the range conversion reached the elaborator heartbeat limit. Naming the intermediate convergence statements resolved the timeouts with the default limit.
+
+Independent mathematical review checked the exponential sign and normalization, finite windows, the quantifiers in the removal argument and the distinction between the two direction ranges. It confirmed that the comparison application discharges both direct estimates for the supplied metric. The edges to those earlier inputs through the generic results in the register describe how those results are used.
+
+An independent Lean run loaded all 55 modules, checked the axiom reports of all 152 public theorems individually, and confirmed the precise hypotheses of the six applications in UniformLimits and FromComparison.

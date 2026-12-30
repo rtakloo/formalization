@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §4 | Remove smoothing from the limit of averages | Quantify over arbitrarily small probability bumps |
-| Formalizer B, §4 | Bound the translated test error under continuous displacement | Work on an enlarged support independent of the center |
+| Formalizer A, §4 | Approximate joint tests by product sums | Keep a common compact support for all tolerances |
+| Formalizer B, §4 | Change the metric by a compactly bounded displacement | Check inverse-height factor and enlargement of boxes |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 
