@@ -1,0 +1,70 @@
+"""Validate the handwritten work plan, then build and audit the Lean library."""
+import csv
+from pathlib import Path
+import re
+import subprocess
+import sys
+from graphlib import TopologicalSorter
+
+ROOT = Path(__file__).resolve().parent
+
+
+def validate():
+    rows = {}
+    graph = {}
+    checked = set()
+    with (ROOT / "Dependencies.tsv").open(encoding="utf-8") as table:
+        for row in csv.DictReader(table, delimiter="\t"):
+            key = row["id"]
+            if not all(row.values()) or None in row or key in rows:
+                raise ValueError(f"malformed or duplicate entry {key}")
+            rows[key] = row
+            graph[key] = [] if row["requires"] == "-" else row["requires"].split(",")
+            kind = row["kind"]
+            states = {"data": {"open", "checked"}, "paper": {"open", "checked"},
+                      "literature": {"reference"}, "lemma": {"checked"},
+                      "reduction": {"checked"}}
+            if row["status"] not in states[kind]:
+                raise ValueError(f"invalid status for {key}")
+            name = row["lean"]
+            if name != "-" and not re.fullmatch(r"Manin\.[A-Za-z0-9_'.]+", name):
+                raise ValueError(f"invalid Lean name for {key}")
+            if row["status"] == "checked":
+                if name == "-" or name in checked:
+                    raise ValueError(f"missing or duplicate proof for {key}")
+                checked.add(name)
+            if kind == "literature" and graph[key]:
+                raise ValueError("literature inputs must be external leaves")
+    for key, deps in graph.items():
+        for dep in deps:
+            if dep not in rows:
+                raise ValueError(f"{key} depends on unknown entry {dep}")
+    list(TopologicalSorter(graph).static_order())
+    sources = {p: p.read_text() for p in (ROOT / "Manin").rglob("*.lean")}
+    sources[ROOT / "Manin.lean"] = (ROOT / "Manin.lean").read_text()
+    names = set()
+    modules = {str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources}
+    reachable = {"Manin"}
+    for path, code in sources.items():
+        if re.search(r"\b(sorry|admit|axiom|native_decide)\b", code):
+            raise ValueError(f"review forbidden proof token in {path}")
+        names.update("Manin." + n for n in re.findall(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", code, re.M))
+    todo = ["Manin"]
+    while todo:
+        code = sources[ROOT / (todo.pop().replace(".", "/") + ".lean")]
+        for mod in re.findall(r"^import\s+(Manin\.[\w.]+)", code, re.M):
+            if mod not in reachable:
+                reachable.add(mod)
+                todo.append(mod)
+    if modules != reachable:
+        raise ValueError(f"check library imports {modules ^ reachable}")
+    if checked != names or not checked:
+        raise ValueError(f"check theorem register {names ^ checked}")
+    print(f"{len(rows)} entries, {len(names)} theorem names, acyclic plan", flush=True)
+
+
+if __name__ == "__main__":
+    validate()
+    if sys.argv[1:] != ["--plan"]:
+        subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+        subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=ROOT, check=True)

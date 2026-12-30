@@ -1,0 +1,26 @@
+id	kind	status	source	lean	requires	description
+geometry	data	open	§1–2	-	-	Realize CountingData on U(F), with rank at least one and the correct measures
+big	paper	open	Lemma 1.2	-	-	Identify bigness with interior membership for the anticanonical class
+closed	lemma	checked	(2)	Manin.isClosed_dualSlice	-	Closedness of the dual slice
+norm	lemma	checked	(2)	Manin.norm_le_of_mem_dualSlice	-	Bound the dual norm using an inner ball
+slice	reduction	checked	(2)	Manin.isCompact_dualSlice	closed,norm,big	Compactness given interior membership
+scale	lemma	checked	(5)	Manin.scale_pos	-	Positive normalization for B greater than one
+equivalent	lemma	checked	(3)	Manin.asymptotic_of_normalized	scale	Normalized limit plus positive coefficient implies equivalence
+cutoff	lemma	checked	§4 p.31	Manin.mem_slab	-	Log height cutoff for positive B
+tail-limit	lemma	checked	§4 pp.31–32	Manin.tendsto_of_exp_tail	-	Remove integer cutoffs given convergence and exponential errors
+translated	paper	open	(4.1)	-	-	Translated limit in the appropriate case
+boxes	paper	open	(4.6)	-	-	Uniform mass bound on unit boxes
+support	paper	open	(1.6)	-	-	Support in a translated cone
+vague	paper	open	(4.8)	-	support,translated,boxes,slice	Vague convergence including height displacement
+slabs	paper	open	§4 p.31	Manin.SlabLimits	vague,support,cutoff	Bounded interval test limits for each positive integer
+tails	paper	open	§4 pp.31–32	Manin.TailBound	support,boxes,cutoff	Exponential tail with constant uniform in cutoff
+limit	reduction	checked	(5)	Manin.formula5_of_truncation	slabs,tails,tail-limit	Test limit for the specified measure
+closure	paper	open	§4 p.32	-	limit,geometry	Apply the Brauer-set limit and full support to identify the closure
+positive	paper	open	§4 p.32	-	geometry	Positivity of alpha times beta times tau
+constant-tests	reduction	checked	(5) to (3)	Manin.normalizedCount_of_formula5	limit	Evaluate continuous tests at one
+asymptotic	reduction	checked	(3)	Manin.count_asymptotic_of_formula5	constant-tests,positive,equivalent	Abstract count assuming Formula5 and positivity
+combined	reduction	checked	§4 to (3)	Manin.count_asymptotic_of_truncation	asymptotic,limit	Explicitly supply Formula5 for the same data
+theorem1	paper	open	Theorem 1	-	geometry,closure,combined	Identify the arithmetic constant in all three cases
+vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
+v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
+cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27
