@@ -4,7 +4,7 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[Section 3](SectionThree.md) now includes Step 1 of Lemma 3.3 from the counting inputs, the reduced progressions over ℚ, an application to actual number field ideals with the per-class error estimate, and the conditional deletion bound. [The source notes](IdealSources.md) specify the remaining class, prime and character identifications. [Step 2](../Manin/PrimeContacts.lean) now proves convergence in variation from the prescribed local estimates. [The cancellation identities](../Manin/FiniteCancel.lean) cover finitely many places. The arithmetic identifications and (3.5) remain open.
+[Section 3](SectionThree.md) now includes Step 1 of Lemma 3.3 from the counting inputs, the reduced progressions over ℚ, an application to actual number field ideals with the per-class error estimate, and the conditional deletion bound. [The source notes](IdealSources.md) specify the remaining class, prime and character identifications. [Step 2](../Manin/PrimeContacts.lean) now proves convergence in variation from the prescribed local estimates. [The cancellation identities](../Manin/FiniteCancel.lean) cover finitely many places. The [combined deductions](../Manin/ContactVolumes.lean) now use [the constructed restricted measure](../Manin/RestrictedMeasure.lean). They derive both cylinder formulas, uniform volumes and translated limits under the remaining contact and series hypotheses. The arithmetic identifications and the bounded Borel form of (3.5) remain open.
 
 [vagueSlice_of_translated](../Manin/VagueSlice.lean) proves (4.8) for all compactly supported continuous complex tests, using the actual normalized pushforward. It takes the fixed interior ray limit, uniform boxes, pairing, cone support, nonnegative β and chart normalization as inputs. In this application the measure D.omega must be the restriction to the Brauer set. The argument for (5) uses the product-test consequence directly.
 
@@ -20,8 +20,8 @@ The register records uses of earlier implications. When an application supplies 
 
 Continue Steps 2 and 3 of Lemma 3.3, v1 pp. 25–26.
 
-1. Derive the [two cylinder formulas](../Manin/CylinderAction.lean) from the finite-coordinate marginals of the restricted product. Realize the shifts, phases, weights and original operators from the same local data.
-2. Apply [the finite exponent calculation](../Manin/EulerFinsupp.lean) to actual ideals prime to the prescribed places. Verify the multiplicities, the degree estimates and summability, and group the local zeta factors for the main term.
+1. Supply [ContactSeries](../Manin/ContactSeries.lean) using the error of the local pushforward relative to the weighted point masses. Check the local hypotheses for both twists, and identify the given adelic measure with the construction.
+2. Reindex the [ideal exponent calculation](../Manin/IdealEuler.lean) simultaneously in all coordinates by the primes above each good place. Verify the multiplicities, the degree estimates and summability, and group the local zeta factors for the main term.
 3. Prove the bounded Borel form of (3.5). [The compact-test argument](../Manin/GoodVolumes.lean) now covers arbitrary continuous compactly supported tests under the tensor and indexing hypotheses. [The exceptional factors](../Manin/TwistedProduct.lean) are combined as one finite measure and an integrable weight.
 4. Check the arithmetic inputs in [IdealSources.md](IdealSources.md). Continue the Tauberian argument of Lemma 8.1 as a separate dependency.
 

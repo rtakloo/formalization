@@ -14,3 +14,5 @@ import Manin.Exhaustion
 import Manin.GoodVolumes
 import Manin.EulerFinsupp
 import Manin.TwistedProduct
+import Manin.ContactVolumes
+import Manin.IdealEuler

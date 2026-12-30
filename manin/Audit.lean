@@ -216,3 +216,27 @@ run_cmd do
 #print axioms Manin.volumeBoxBound_of_cylinders
 #check Manin.twisted_limit_of_cylinders
 #print axioms Manin.twisted_limit_of_cylinders
+#check Manin.existsUnique_restricted_ambient
+#print axioms Manin.existsUnique_restricted_ambient
+#check Manin.restrictedMeasure_marginal
+#print axioms Manin.restrictedMeasure_marginal
+#check Manin.restrictedMeasure_cylinderFormula
+#print axioms Manin.restrictedMeasure_cylinderFormula
+#check Manin.volumeBoxBound_restricted
+#print axioms Manin.volumeBoxBound_restricted
+#check Manin.twisted_limit_restricted
+#print axioms Manin.twisted_limit_restricted
+#check Manin.prod_idealExponentEquiv
+#print axioms Manin.prod_idealExponentEquiv
+#check Manin.finiteVolumeLimit_of_contacts
+#print axioms Manin.finiteVolumeLimit_of_contacts
+#print Manin.ContactSeries
+#print Manin.restrictedMeasure
+#check Manin.log_idealNorm_eq_sum
+#print axioms Manin.log_idealNorm_eq_sum
+#check Manin.idealWeight_eq_prod
+#print axioms Manin.idealWeight_eq_prod
+#check Manin.volumeBoxBound_of_contacts
+#print axioms Manin.volumeBoxBound_of_contacts
+#check Manin.twisted_volume_of_contacts
+#print axioms Manin.twisted_volume_of_contacts

@@ -321,9 +321,9 @@ hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
 first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
 prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
-ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable	Identify the geometric expansion with ideals supported over the given places
+ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod	Identify the geometric expansion with ideals supported over the given places
 ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,finite-volumes,cylinder-volume,cylinder-full,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,bound-contacts,twisted-contacts,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -509,4 +509,62 @@ exceptional-action	lemma	checked	Lemma 3.3	Manin.integral_exceptional_product	ex
 cylinder-sigma	lemma	checked	Lemma 3.3	Manin.sigmaFinite_of_cylinders	-	Finite mass cylinders covering the good places suffice for sigma finiteness
 cylinder-volume	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_cylinders	cylinder-sigma,exceptional-volume,majorant-box,cylinder-majorants	Bound translated volumes on the full product from the untwisted finite limits
 cylinder-full	reduction	checked	Lemma 3.3	Manin.twisted_limit_of_cylinders	cylinder-sigma,cylinder-majorants,cylinder-twist,preserve-shift,box-operator-mass,exceptional-action	Combine both finite limits and cylinder formulas with the exceptional integral
-restricted-cylinders	data	open	(3.5)	-	reference-split,reference-tail-pos	Realize both cylinder formulas for the same restricted product and the given local measures
+restricted-cylinders	data	open	(3.5)	-	restricted-formula,untwisted-formula,reference-errors	Identify the enumeration, reference sets and local measures with the given adelic data
+ref-cylinder	lemma	checked	(3.5)	Manin.measurableSet_referenceCylinder	-	Reference conditions beyond the cutoff form a measurable set
+ref-monotone	lemma	checked	(3.5)	Manin.monotone_referenceCylinder	-	The cylinders increase with the cutoff
+ref-eventual	lemma	checked	(3.5)	Manin.eventually_mem_referenceCylinder	ref-monotone	Each restricted point belongs to all sufficiently large cylinders
+ref-union	lemma	checked	(3.5)	Manin.iUnion_referenceCylinder	ref-eventual	Cylinders cover the restricted product
+ref-sum	lemma	checked	(3.5)	Manin.tsum_eq_sum_of_mem_referenceCylinder	-	The global shift on a cylinder is a finite sum
+ref-product	lemma	checked	(3.5)	Manin.tprod_eq_prod_of_mem_referenceCylinder	-	The global phase on a cylinder is a finite product
+ref-shift	lemma	checked	(3.5)	Manin.measurable_reference_shift	ref-sum,ref-eventual	Measurable shift by eventual stabilization
+ref-phase	lemma	checked	(3.5)	Manin.measurable_reference_phase	ref-product,ref-eventual	Measurable phase by eventual stabilization
+space-union	lemma	checked	(3.5)	Manin.restrictedSpace_eq_iUnion	-	Restricted space is the union of ambient cylinders
+space-measurable	lemma	checked	(3.5)	Manin.measurableSet_restrictedSpace	space-union,ref-cylinder	Restricted space is a measurable subtype
+space-marginal	lemma	checked	(3.5)	Manin.restricted_marginal	space-measurable,ref-cylinder	Pullback preserves the projection of each restricted cylinder
+glue-measure	lemma	checked	(3.5)	Manin.exists_measure_of_exhaustion	-	Glue compatible stages by their disjoint increments
+glue-unique	lemma	checked	(3.5)	Manin.existsUnique_measure_of_exhaustion	glue-measure	Uniqueness when carried by the union
+product-condition	lemma	checked	(3.5)	Manin.infinitePi_restrict_coordinate	-	Restricting a single coordinate of a probability product
+stage-projection	lemma	checked	(3.5)	Manin.map_scaled_infinitePi_fin	-	Scaling recovers the first n original measures in the finite marginal
+mass-univ	lemma	checked	(3.5)	Manin.univ_mass_ne_zero	-	Positive reference mass implies positive full mass
+stage-probability	lemma	checked	(3.5)	Manin.stageLocal_probability	mass-univ	Each normalized local factor is a probability law
+stage-initial	lemma	checked	(3.5)	Manin.stageLocal_initial	mass-univ	Recover the full factor below the cutoff
+stage-restrict	lemma	checked	(3.5)	Manin.stageLocal_restrict	-	Recover the reference factor by conditioning the newly added coordinate
+stage-stable	lemma	checked	(3.5)	Manin.stageLocal_stable	-	All other coordinates stay unchanged
+stage-reference	lemma	checked	(3.5)	Manin.stageLocal_reference	-	The normalized reference factor assigns its set full probability
+tail-recurrence	lemma	checked	(3.5)	Manin.referenceTail_succ	reference-split	Separate the next reference mass
+ref-ae	lemma	checked	(3.5)	Manin.ae_reference_product	-	Countably many reference constraints hold almost everywhere
+stage-support	lemma	checked	(3.5)	Manin.restrictedStage_support	stage-probability,ref-ae,stage-reference	The stage law is carried by the corresponding cylinder
+mass-real	lemma	checked	(3.5)	Manin.reference_mass_pos	-	Strict positivity of the real reference masses
+stage-coherence	lemma	checked	(3.5)	Manin.restrictedStage_compat	stage-support,stage-stable,stage-restrict,product-condition,mass-univ,tail-recurrence,mass-real	Compatibility of consecutive unnormalized stages
+stage-marginal	lemma	checked	(3.5)	Manin.restrictedStage_projection	stage-probability,stage-initial,stage-projection	The initial marginal retains exactly the reference tail
+ambient-unique	reduction	checked	(3.5)	Manin.existsUnique_restricted_ambient	glue-unique,ref-cylinder,ref-monotone,stage-coherence	Construct the unique ambient measure carried by the union with the given stages
+finite-int	lemma	checked	(3.5)	Manin.integrable_finite_box_product	-	Integrability of the finite product against the translated test
+finite-action	lemma	checked	(3.5)	Manin.regularProduct_boxOperator_eq_integral	finite-int,box-action	Finite product of local operators is the finite product integral
+marginal-mass	lemma	checked	(3.5)	Manin.referenceCylinder_mass	-	The finite marginal determines the mass of the cylinder
+marginal-formula	reduction	checked	(3.5)	Manin.cylinderFormula_of_marginals	marginal-mass,finite-action,ref-cylinder,ref-monotone,ref-union,ref-sum,ref-product,reference-tail-pos	Transfer the finite action and its tail to the original cylinder
+restricted-marginal	lemma	checked	(3.5)	Manin.restrictedMeasure_marginal	space-marginal,ambient-unique,stage-marginal	Finite marginals of the constructed restricted measure
+restricted-formula	reduction	checked	(3.5)	Manin.restrictedMeasure_cylinderFormula	restricted-marginal,marginal-formula,mass-real	Realize the cylinder formula on the restricted product
+unit-integrable	lemma	checked	Lemma 3.3	Manin.integrable_unit_phase	-	Integrability of each unit phase for a finite measure
+unit-product	lemma	checked	Lemma 3.3	Manin.norm_restricted_phase	ref-product	Norm one for the global phase
+height-measurable	lemma	checked	Lemma 3.3	Manin.measurable_restricted_height	ref-shift	Measurability of the sum on the subtype
+phase-measurable	lemma	checked	Lemma 3.3	Manin.measurable_restricted_phase	ref-phase	Measurability of the product on the subtype
+untwisted-formula	reduction	checked	Lemma 3.3	Manin.untwisted_cylinderFormula	restricted-formula	Use phase one in the same cylinder identity
+restricted-volume	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_restricted	height-measurable,untwisted-formula,cylinder-volume	Bound translated boxes with explicit restricted product inputs
+restricted-limit	reduction	checked	Lemma 3.3	Manin.twisted_limit_restricted	height-measurable,phase-measurable,unit-product,unit-integrable,untwisted-formula,cylinder-full	Twisted limit for original local operators without a cylinder hypothesis
+away-coprime	lemma	checked	(3.4)	Manin.primeAway_coprime	-	An ideal prime away from the modulus is coprime to it
+away-factors	lemma	checked	(3.4)	Manin.normalizedFactors_idealOfExponents	away-coprime	Recover the prime multiset from an exponent vector
+away-bijective	lemma	checked	(3.4)	Manin.bijective_idealOfExponents	away-factors	Unique exponent vectors of all nonzero integral ideals coprime to the modulus
+away-recover	lemma	checked	(3.4)	Manin.prod_idealExponentEquiv	away-bijective	The prime power product equals the original ideal
+bounded-fibers	lemma	checked	Lemma 3.3	Manin.summable_comp_bounded_fibers	-	Summability under uniformly bounded multiplicities
+residue-powers	lemma	checked	Lemma 3.3	Manin.summable_residue_rpow	bounded-fibers	Compare inverse residue powers with a convergent p-series
+residue-squares	lemma	checked	Lemma 3.3	Manin.summable_residue_inv_sq	residue-powers	Sum inverse squares of the residue cardinalities
+contact-errors	lemma	checked	Lemma 3.3	Manin.summable_local_errors	residue-powers,residue-squares	Both the variation error and quadratic remainder are summable
+reference-errors	lemma	checked	Lemma 3.3	Manin.summable_reference_errors	residue-powers	Absolute summability of deviations in the reference masses
+series-volume	reduction	checked	Lemma 3.3	Manin.finiteVolumeLimit_of_contacts	centers-countable,good-factors,kernel-shift,lower-shift,contact-errors,finite-volumes,box-operator-mass	Obtain the finite limits from local variation asymptotics, Euler data and one-dimensional series
+ideal-mult-comp	lemma	checked	(3.4)	Manin.idealMultiplicative_comp	-	Pull a multiplicative law on the allowed ideals through a character
+ideal-mult-prod	lemma	checked	(3.4)	Manin.idealMultiplicative_eq_prod	away-bijective	Evaluate a multiplicative weight as a product over ideal exponents
+norm-mult	lemma	checked	(3.4)	Manin.idealNorm_multiplicative	-	Multiplicativity of absolute norm on the permitted ideals
+norm-log-sum	lemma	checked	(3.4)	Manin.log_idealNorm_eq_sum	ideal-mult-prod,norm-mult,ideal-norm	Prime expansion of log norm
+weight-prod	lemma	checked	(3.4)	Manin.idealWeight_eq_prod	ideal-mult-prod,norm-mult	Prime expansion of the normalized character weight
+bound-contacts	reduction	checked	Lemma 3.3	Manin.volumeBoxBound_of_contacts	reference-errors,mass-real,series-volume,restricted-volume	Uniform translated bound from untwisted contacts and coordinate series
+twisted-contacts	reduction	checked	Lemma 3.3	Manin.twisted_volume_of_contacts	centers-countable,reference-errors,mass-real,series-volume,unit-integrable,restricted-limit	Translated limits for all compact tests on the constructed measure with the same grouped coefficient

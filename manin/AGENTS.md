@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §3 | Derive the finite cylinder formula | Product marginals, references and the same ambient measure |
-| Formalizer B, §3 | Realize the finite exponent parametrization | Prime multiplicities, log norms and phases |
+| Formalizer A, §3 | Realize the first-order error kernel | Exact difference of pushforward and weighted point masses |
+| Formalizer B, §3 | Group ideal exponents by good place | Prime multiplicities, relative norms and missing coordinates |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 
