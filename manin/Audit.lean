@@ -163,3 +163,30 @@ run_cmd do
 #check Manin.ideal_totient_ratio
 #check Manin.tendsto_deleted_prime_series
 #print axioms Manin.tendsto_deleted_prime_series
+#check Manin.regularizedLimit_of_prime_contacts
+#print axioms Manin.regularizedLimit_of_prime_contacts
+#check Manin.corrected_mass
+#print axioms Manin.corrected_mass
+#check Manin.partitionVariationLE_limit
+#print axioms Manin.partitionVariationLE_limit
+#check Manin.partitionVariationLE_error
+#print axioms Manin.partitionVariationLE_error
+#check Manin.regularProduct_perm
+#print axioms Manin.regularProduct_perm
+#check Manin.regularProduct_cancel_localInverse
+#print axioms Manin.regularProduct_cancel_localInverse
+#check Manin.atomicInverse_apply
+#print axioms Manin.atomicInverse_apply
+#check Manin.respectsLowerSets_of_tendsto
+#print axioms Manin.respectsLowerSets_of_tendsto
+#print Manin.RegularizedLimit
+#print Manin.PartitionVariationLE
+#print Manin.KernelMeasure
+#check Manin.kernelMeasure_orthant_of_uniformSetLimit
+#print axioms Manin.kernelMeasure_orthant_of_uniformSetLimit
+#check Manin.eventually_ideal_sum_stable
+#print axioms Manin.eventually_ideal_sum_stable
+#check Manin.tendsto_corrected_action
+#print axioms Manin.tendsto_corrected_action
+#check Manin.translated_limit_of_exhaustion
+#print axioms Manin.translated_limit_of_exhaustion

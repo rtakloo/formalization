@@ -12,6 +12,22 @@ For an index i, write N(i) for its norm and χ(i) for its weight. [Partial summa
 
 [The arithmetic applications](IdealSources.md) separate the positive-integer calculation, the higher-degree number field estimate, and general unitary characters. For missing indices the fixed point mass at zero eventually gives zero against each translated compact test.
 
+## Lemma 3.3, Steps 2 and 3
+
+[The convolution operator](../Manin/Convolution.lean) sends a bounded continuous function F of the center t to the integral of χ(y)F(t − u(y)). Start with F(t) = ψ(−t). This convention gives the paper's ψ(u − t). [Dominated convergence](../Manin/ConvolutionLimit.lean) proves that convolution multiplies a translated limit by its mass. The [closedness argument](../Manin/RegularLimits.lean) extends the assertion to operator norm limits. No positivity of the shifts is needed here.
+
+[First-order cancellation](../Manin/LocalCancel.lean) applies to m ≤ N correcting factors of norm at most r ≤ 1, with first-order approximations differing from the individual shifts by at most r². For error δ in the first-order expansion of the local kernel, the corrected operator differs from the identity by at most 2ᴺ(N+1)(δ + r²). [The prime application](../Manin/PrimeContacts.lean) uses the degree-one terms in that expansion, retaining every prime in the correction. The indexed pairs (j, 𝔮) must retain multiplicities even when the translations coincide. For r = 1/q and residue degree d ≥ 1, coefficients bounded by rᵈ suffice. Geometric inversion also needs the strict norm bound below one.
+
+[The partition bound](../Manin/PartitionVariation.lean) tests all finite disjoint measurable families. The sum of the norms of the complex values is bounded by four times a uniform set bound. In the [other direction](../Manin/PartitionOperator.lean), a variation estimate on the representing measure bounds the operator norm with no loss. For the [passage to the limit](../Manin/OperatorVariation.lean), approximate indicators simultaneously against the two finite dominating measures. Operator distance then bounds the difference on each measurable set. The [uniform set limit](../Manin/UniformMeasure.lean) is countably additive. [Quantitative bounds](../Manin/KernelBounds.lean) control its variation and the error at each truncation.
+
+[The combined result](../Manin/Regularization.lean) uses one enumeration of good places for the measure limit, operator limit and product of corrected masses. It proves equality of the limiting mass with the value of the limiting operator on one. [Finite permutations](../Manin/KernelCommute.lean) are justified by Fubini. [The inverse proof](../Manin/FiniteCancel.lean) establishes cancellation over finite lists of places. With nonnegative shifts [the operator at t](../Manin/LowerSets.lean) only uses values at centers s ≤ t. This property is closed under operator norm limits.
+
+[Orthant support](../Manin/Orthant.lean) holds on every measurable set disjoint from the closed nonnegative orthant. The proof uses continuous approximations vanishing on the orthant. [Stabilization](../Manin/WindowStable.lean) follows from finite coordinatewise sublevels of the log norms and eventual inclusion of each index. The cutoff depends on t and works simultaneously at all s ≤ t. Continuity of the full ideal sum holds even for an empty finite coordinate set.
+
+[The exhaustion reduction](../Manin/Exhaustion.lean) uses stabilization of the inverse products below t and a tail factor tending to one. The original finite convolutions with that factor then tend to R D(t), where R is the limiting corrected operator and D is the bounded continuous ideal sum. Given pointwise convergence of the cylinder integrals to J(t), the translated limit of D gives the translated limit of J, multiplied by the grouped product of masses.
+
+The formal result does not yet identify the limiting operator as integration against the limiting measure on every bounded Borel test. The arithmetic application must supply the local error kernel, degree data and summability both for the twists and for the untwisted estimates. For (3.5) the remaining steps include expansion over ideals, the reference mass tail and exhaustion. In the nonvanishing case keep the local integral and its Euler corrections together throughout the infinite product.
+
 ## Corollary 3.4
 
 The [one-place calculation](../Manin/DeletePlace.lean) assumes a product measure and an additive splitting of the height. Insert a set of local mass at least c > 0 on which the local height has norm at most R. The omitted product satisfies the ball bound M(r+R)/c. Integrating at centers shifted by the local height yields a bound equal to this constant times the mass of the local event.
@@ -33,3 +49,13 @@ The full build, direct Lean checks and audit cover 116 modules including the lib
 The initial full audit detected `lcProof` in the compiler-generated unsafe helper `coprimeClass._cstage1`. The mathematical definition and every public theorem passed their individual axiom checks. Making this mathematical map noncomputable removed that executable helper. The unmodified axiom check then passed on all declarations. Earlier development corrections covered the indicator lemmas, inequality directions, the constant interval integral and a duplicate ledger key.
 
 Independent source review covered the exact endpoints and normalization, character signs, good-place uniformity, prime-power quotients and the distinct-prime product. It also identified an unnecessary path from the integer result to the higher-degree ray class source. The updated plan removes it. Both arithmetic cases still require the identifications in the [source notes](IdealSources.md) for the manuscript's application.
+
+## Verification of the 417-theorem checkpoint
+
+The 460-entry plan is acyclic. The Lean audit matched 417 public theorems and 554 direct references, and checked 819 distinct declarations in 820 entries across 143 library modules including the root. The only axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+The intermediate audit rejected `lcProof` in compiler-generated helpers for a local notation. The coordinator identified a macro helper in KernelCommute and the independent verifier isolated the notation-generated entries. Explicit operator types removed these helpers. The audit was unchanged. Earlier edits fixed an omitted unfolding in indicator approximation, inference of operator types, the subtraction argument and a missing dependency of countable additivity on setwise convergence.
+
+Independent mathematical review checked the translation sign, the location of degree-one terms, the strict contraction needed for inversion, the limit on each measurable set outside the orthant and the quantifiers in the stabilization argument. The pointwise cylinder exhaustion and boundedness of the ideal sum are still inputs to the translated-limit application. To avoid circularity, use the convergence of finite positive tests to establish untwisted local finiteness first.
+
+The independent verifier confirmed the fresh root, all names, all direct references and the full axiom closure. Direct file checks and `python3 check.py` passed.

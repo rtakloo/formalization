@@ -4,7 +4,7 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
-[Section 3](SectionThree.md) now includes Step 1 of Lemma 3.3 from the counting inputs, the reduced progressions over ℚ, an application to actual number field ideals with the per-class error estimate, and the conditional deletion bound. [The source notes](IdealSources.md) specify the remaining class, prime and character identifications. See also the [full dependency plan](../Dependencies.tsv).
+[Section 3](SectionThree.md) now includes Step 1 of Lemma 3.3 from the counting inputs, the reduced progressions over ℚ, an application to actual number field ideals with the per-class error estimate, and the conditional deletion bound. [The source notes](IdealSources.md) specify the remaining class, prime and character identifications. [Step 2](../Manin/PrimeContacts.lean) now proves convergence in variation from the prescribed local estimates. [The cancellation identities](../Manin/FiniteCancel.lean) cover finitely many places. The arithmetic identifications and (3.5) remain open.
 
 [vagueSlice_of_translated](../Manin/VagueSlice.lean) proves (4.8) for all compactly supported continuous complex tests, using the actual normalized pushforward. It takes the fixed interior ray limit, uniform boxes, pairing, cone support, nonnegative β and chart normalization as inputs. In this application the measure D.omega must be the restriction to the Brauer set. The argument for (5) uses the product-test consequence directly.
 
@@ -20,9 +20,9 @@ The register records uses of earlier implications. When an application supplies 
 
 Continue Steps 2 and 3 of Lemma 3.3, v1 pp. 25–26.
 
-1. Bound the local regularization error by cancellation of the first contacts and a uniform bound on the number of prime factors. Prove convergence of the ordered products for summable errors.
-2. On bounded continuous functions of the center, prove stability of the translated limit under convolution by finite weighted measures and under operator norm limits. Check the sign of each shift.
-3. Establish total variation convergence on bounded measurable tests, not only convergence against continuous functions. Retain the tail product of reference masses in the restricted product exhaustion. Stabilization at a fixed translated box is uniform over nonnegative additional shifts. Treat bad places after this step.
+1. Apply [the window lemma](../Manin/WindowStable.lean) and [the exhaustion reduction](../Manin/Exhaustion.lean) to the actual ideal sum. Prove uniform boundedness on translates using the finite product of one-dimensional variation bounds. [Orthant support](../Manin/Orthant.lean) is available for the limiting measure from the finite operators.
+2. Expand finite geometric products using ideal factorization. Prove the restricted product exhaustion with the reference masses, first for untwisted local finiteness and then for general tests by domination. Include bounded Borel windows.
+3. Extend the tensor calculation to arbitrary continuous compact tests, including the empty family. Apply the finite exceptional factors after obtaining the uniform bound. Identify the grouped Euler product in the main term.
 4. Check the arithmetic inputs in [IdealSources.md](IdealSources.md). Continue the Tauberian argument of Lemma 8.1 as a separate dependency.
 
 ## Remaining work in §4

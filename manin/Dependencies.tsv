@@ -320,8 +320,10 @@ hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic
 hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
 first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
-ideal-regular	paper	open	(3.5)	-	norm-windows	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+prime-data	data	open	Lemma 3.3	-	prime-contacts,corrected-mass	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
+ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel	Identify the geometric expansion with ideals supported over the given places
+ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action	Prove regularization and the restricted product convolution identity
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,translated-exhaustion,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -353,3 +355,107 @@ ideal-primes	lemma	checked	Lemma 3.3	Manin.mem_ideal_prime_factors	-	Identify th
 ideal-totient	lemma	checked	Lemma 3.3	Manin.ideal_totient_ratio	power-ratio	Combine the unit proportions by the Chinese remainder theorem
 deleted-product	lemma	checked	Lemma 3.3	Manin.rayResidue_eq_product	ideal-primes,ideal-totient	Convert the class residue to the exact deleted Euler product
 deleted-series	reduction	checked	Lemma 3.3	Manin.tendsto_deleted_prime_series	deleted-product,field-series	Obtain the finite character test limit with the deleted Euler product
+shifted-kernel-norm	lemma	checked	Lemma 3.3	Manin.norm_shifted_box	-	Pointwise domination on the space of bounded continuous center tests
+shifted-kernel-int	lemma	checked	Lemma 3.3	Manin.integrable_shifted_box	shifted-kernel-norm	Integrability for measurable shifts and integrable densities
+shifted-kernel-cont	lemma	checked	Lemma 3.3	Manin.continuous_shifted_box	shifted-kernel-int	Continuity by domination
+shifted-kernel-bound	lemma	checked	Lemma 3.3	Manin.norm_integral_shifted_box	shifted-kernel-norm	Bound each convolution integral by the density norm times the test norm
+box-action	lemma	checked	Lemma 3.3	Manin.boxOperator_apply	shifted-kernel-int,shifted-kernel-cont,shifted-kernel-bound	The weighted shift acts by subtracting the local coordinate from the center
+box-operator-norm	lemma	checked	Lemma 3.3	Manin.norm_boxOperator_le	shifted-kernel-bound	Operator norm at most the integral of the absolute weight
+box-operator-mass	lemma	checked	Lemma 3.3	Manin.boxOperator_mass	box-action	Compute the action on the constant one
+preserve-closed	lemma	checked	Lemma 3.3	Manin.isClosed_preservesBoxLimit	-	Closedness of the property of preserving limits with the mass multiplier
+preserve-id	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_id	-	Identity preserves translated limits
+preserve-add	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_add	-	Add operators preserving translated limits
+preserve-scalar	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_smul	-	Multiply a preserving operator by a scalar
+mass-composite-at	lemma	checked	Lemma 3.3	Manin.boxMass_comp_apply	-	Action of a composition on the constant one at any center
+mass-composite	lemma	checked	Lemma 3.3	Manin.boxMass_comp	mass-composite-at	Mass is multiplicative under composition
+preserve-comp	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_comp	mass-composite,mass-composite-at	Composition preserves translated limits
+preserve-shift	reduction	checked	Lemma 3.3	Manin.preservesBoxLimit_boxOperator	box-operator-mass,shifted-kernel-int	Finite weighted convolution preserves a translated limit with its mass multiplier
+local-cancel	lemma	checked	Lemma 3.3	Manin.norm_local_cancel	-	First-order cancellation by induction on the ordered correcting factors
+local-uniform	lemma	checked	Lemma 3.3	Manin.norm_local_cancel_uniform	local-cancel	Uniform constant from a bound on the number of factors
+regular-norm	lemma	checked	Lemma 3.3	Manin.norm_regularProduct_le	-	Exponential norm bound on partial products
+regular-converge	lemma	checked	Lemma 3.3	Manin.tendsto_regularProduct	regular-norm	Operator norm convergence of ordered products from summable errors
+preserve-sub	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_sub	-	Subtract preserving operators
+preserve-theta	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_theta	preserve-id,preserve-comp,preserve-sub,mass-composite	The correction preserves limits and has product mass
+preserve-product	lemma	checked	Lemma 3.3	Manin.regularProduct_properties	preserve-id,preserve-comp,mass-composite	Track the mass and the preservation property along the partial products
+regular-preserve	reduction	checked	Lemma 3.3	Manin.exists_regular_limit	regular-converge,preserve-product,preserve-closed	The limiting operator preserves translated limits with the limiting product mass
+regular-summable	lemma	checked	Lemma 3.3	Manin.summable_regular_errors	local-uniform	Sum corrected factor errors using first contacts and summable remainders
+kernel-shift	lemma	checked	Lemma 3.3	Manin.hasKernel_boxOperator	box-action	A weighted pushforward realizes the convolution operator
+kernel-id	lemma	checked	Lemma 3.3	Manin.hasKernel_id	-	Unit mass realizes the identity
+kernel-scale	lemma	checked	Lemma 3.3	Manin.hasKernel_smul	-	Scale the weight in a kernel representation
+kernel-preserve	lemma	checked	Lemma 3.3	Manin.preservesBoxLimit_of_kernel	preserve-shift	All operators represented by weighted translations preserve the limit
+kernel-add	lemma	checked	Lemma 3.3	Manin.hasKernel_add	shifted-kernel-int	Disjoint union represents operator addition
+kernel-comp	lemma	checked	Lemma 3.3	Manin.hasKernel_comp	shifted-kernel-int	Product measure represents operator composition
+kernel-sub	lemma	checked	Lemma 3.3	Manin.hasKernel_sub	kernel-add,kernel-scale	Weighted representation for differences
+kernel-theta	lemma	checked	Lemma 3.3	Manin.hasKernel_theta	kernel-id,kernel-comp,kernel-sub	Weighted representation for each finite correcting product
+kernel-product	lemma	checked	Lemma 3.3	Manin.hasKernel_regularProduct	kernel-id,kernel-comp	Weighted representation for each ordered partial product
+measure-action	lemma	checked	Lemma 3.3	Manin.boxMeasure_apply	-	Evaluate the weighted pushforward as a complex measure on a measurable set
+measure-dom	lemma	checked	Lemma 3.3	Manin.isFiniteMeasure_boxDom	-	Finite positive dominator of the weighted pushforward
+measure-dom-int	lemma	checked	Lemma 3.3	Manin.integral_boxDom	-	Real integrals against the positive dominator
+measure-test-int	lemma	checked	Lemma 3.3	Manin.integrable_box_test_mul	-	Integrability of the weighted continuous test
+measure-test-error	lemma	checked	Lemma 3.3	Manin.norm_boxMeasure_sub_le	measure-test-int,measure-dom-int,measure-action	Bound error of indicator approximation using the positive dominator
+indicator-approx	lemma	checked	Lemma 3.3	Manin.exists_indicator_approx	-	Approximate an indicator in the integral norm by a bounded continuous contraction
+indicator-pair	lemma	checked	Lemma 3.3	Manin.exists_indicator_approx_pair	indicator-approx	Use one approximant for both dominating measures
+set-limit	lemma	checked	Lemma 3.3	Manin.tendsto_of_uniformSetLimit	-	Setwise convergence from uniform approximation
+set-additive	lemma	checked	Lemma 3.3	Manin.hasSum_of_uniformSetLimit	set-limit	Countable additivity by controlling partial sums with one set
+set-measure	lemma	checked	Lemma 3.3	Manin.exists_complexMeasure_of_uniformSetLimit	set-additive,set-limit	A complex measure realizing the uniform limit
+set-cauchy	lemma	checked	Lemma 3.3	Manin.exists_complexMeasure_of_uniformSetCauchy	set-measure	Existence of a limit measure from a uniform Cauchy bound
+real-variation	lemma	checked	Lemma 3.3	Manin.sum_abs_le_two_mul_of_subsum	-	Bound signed sums by grouping positive and negative terms
+complex-variation	lemma	checked	Lemma 3.3	Manin.sum_norm_measure_le_four_mul	real-variation	Apply the grouping estimate to real and imaginary parts
+partition-bound	lemma	checked	Lemma 3.3	Manin.partitionVariationLE_of_bound	complex-variation	Total variation bound on arbitrary finite disjoint families
+variation-uniform	lemma	checked	Lemma 3.3	Manin.variationLimit_of_uniform	partition-bound	Convergence in variation from uniform convergence on measurable sets
+variation-cauchy	lemma	checked	Lemma 3.3	Manin.exists_variationLimit	set-cauchy,variation-uniform	Existence and convergence in variation from a uniform Cauchy estimate
+kernel-measure	lemma	checked	Lemma 3.3	Manin.exists_kernelMeasure	-	Choose the complex measure attached to a weighted representation
+kernel-mass	lemma	checked	Lemma 3.3	Manin.kernelMeasure_mass	measure-action	Total mass equals the operator applied to one at the origin
+kernel-distance	lemma	checked	Lemma 3.3	Manin.norm_kernelMeasure_sub_le	measure-dom,indicator-pair,measure-test-error	Operator norm distance controls the difference on each measurable set
+kernel-limit	reduction	checked	Lemma 3.3	Manin.variationLimit_of_kernelMeasure	kernel-distance,variation-cauchy,kernel-mass,set-limit	Variation convergence and mass of the limit measure
+kernel-unique	lemma	checked	Lemma 3.3	Manin.kernelMeasure_unique	kernel-distance	Independence from the choice of weighted representation
+kernel-zero	lemma	checked	Lemma 3.3	Manin.kernelMeasure_zero	measure-action	Zero operator represented by the zero measure
+kernel-value	lemma	checked	Lemma 3.3	Manin.norm_kernelMeasure_le	kernel-distance,kernel-zero	Bound a measurable set value by the operator norm
+kernel-bound	lemma	checked	Lemma 3.3	Manin.partitionVariationLE_limit	partition-bound,set-limit,kernel-value	Finite total variation estimate for the limiting measure
+kernel-error	lemma	checked	Lemma 3.3	Manin.partitionVariationLE_error	partition-bound,set-limit,kernel-distance	Quantitative total variation bound on the error of a truncation
+regular-tv	reduction	checked	Lemma 3.3	Manin.regularizedLimit_of_summable	regular-preserve,kernel-preserve,kernel-measure,kernel-product,kernel-limit	Convergence of operators, masses and complex measures with a common enumeration
+regular-contacts	reduction	checked	Lemma 3.3	Manin.regularizedLimit_of_first_contacts	regular-tv,kernel-comp,kernel-theta,regular-summable	Apply the product limit to regularized first contact operators
+atom-action	lemma	checked	Lemma 3.3	Manin.atomShift_apply	-	Evaluate a single weighted translation
+atom-kernel	lemma	checked	Lemma 3.3	Manin.hasKernel_atomShift	kernel-shift	Realize the translation by a weighted Dirac mass
+atom-norm	lemma	checked	Lemma 3.3	Manin.norm_atomShift_le	box-operator-norm	Norm bound for a single weighted translation
+atom-mass	lemma	checked	Lemma 3.3	Manin.atomShift_mass	atom-action	Mass of a weighted translation
+atom-mul	lemma	checked	Lemma 3.3	Manin.atomShift_mul	atom-action	Composition adds shifts and multiplies weights
+atom-pow	lemma	checked	Lemma 3.3	Manin.atomShift_pow	atom-action,atom-mul	Powers of a weighted translation
+atom-series	lemma	checked	Lemma 3.3	Manin.summable_atomShift	atom-pow,atom-norm	Operator norm summability of geometric translations
+atom-right	lemma	checked	Lemma 3.3	Manin.one_sub_atomShift_mul_atomicInverse	atom-pow,atom-norm	The geometric series gives a right inverse
+atom-left	lemma	checked	Lemma 3.3	Manin.atomicInverse_mul_one_sub_atomShift	atom-pow,atom-norm	The geometric series gives a left inverse
+atom-series-test	lemma	checked	Lemma 3.3	Manin.hasSum_atomicInverse_apply	atom-series,atom-action	Evaluate the geometric series on a translated test
+atom-inverse	lemma	checked	Lemma 3.3	Manin.atomicInverse_apply	atom-series-test	Explicit sum formula at any center
+kernel-commute	lemma	checked	Lemma 3.3	Manin.commute_of_hasKernel	shifted-kernel-int	Weighted translation operators commute by Fubini
+regular-list	lemma	checked	Lemma 3.3	Manin.regularProduct_eq_list_prod	-	Write the ordered product as a list product
+regular-perm	lemma	checked	Lemma 3.3	Manin.regularProduct_perm	regular-list,kernel-commute	Invariance under finite permutations
+simple-bound	lemma	checked	Lemma 3.3	Manin.simple_box_bound	-	Estimate a simple test using the variation over its measurable fibers
+partition-operator	lemma	checked	Lemma 3.3	Manin.op_norm_of_partition	simple-bound	Local variation controls the operator norm
+degree-shift	lemma	checked	Lemma 3.3	Manin.degreeOneShift_bounds	atom-norm	All higher residue degrees give quadratic errors
+corrected-mass	lemma	checked	Lemma 3.3	Manin.corrected_mass	preserve-theta,kernel-preserve,atom-kernel,mass-composite,atom-mass	Group the mass of each original factor with all its correcting terms
+prime-contacts	reduction	checked	Lemma 3.3	Manin.regularizedLimit_of_prime_contacts	regular-contacts,degree-shift,atom-kernel,partition-operator	Convergence from degree-one variation estimates and summable errors
+local-right	lemma	checked	Lemma 3.3	Manin.localTheta_mul_localInverse	atom-right	Cancel the local geometric series on the right
+local-left	lemma	checked	Lemma 3.3	Manin.localInverse_mul_localTheta	atom-left	Cancel the local geometric series on the left
+inverse-commute	lemma	checked	Lemma 3.3	Manin.commute_localInverse_of_hasKernel	kernel-commute,kernel-theta,atom-kernel,local-right,local-left	Move an inverse past a weighted kernel
+finite-cancel	reduction	checked	(3.5)	Manin.regularProduct_cancel_localInverse	kernel-comp,inverse-commute,local-right	Cancel all the corrections at finitely many places
+lower-id	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_id	-	The identity uses only tests below the center
+lower-sub	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_sub	-	Differences preserve dependence on the lower set
+lower-comp	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_comp	-	Compositions preserve dependence on the lower set
+lower-theta	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_theta	lower-comp,lower-id,lower-sub	Corrections preserve dependence on the lower set
+lower-product	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_regularProduct	lower-comp,lower-id	Ordered products preserve dependence on the lower set
+lower-closed	lemma	checked	Lemma 3.3	Manin.isClosed_respectsLowerSets	-	Closedness of dependence on the lower set
+lower-limit	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_of_tendsto	lower-closed	Pass lower set dependence through operator limits
+lower-shift	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_boxOperator	box-action	Nonnegative shifts evaluate tests below the center
+lower-atom	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_atomShift	atom-action	Single nonnegative translation evaluates tests below the center
+lower-atoms	lemma	checked	Lemma 3.3	Manin.respectsLowerSets_theta_atoms	lower-atom,lower-theta	Atomic corrections depend only on tests below the center
+lower-window	lemma	checked	(3.5)	Manin.exists_lower_ideal_window	-	A common finite window for all centers below t from finite sublevel sets
+lower-sum	lemma	checked	(3.5)	Manin.summable_ideal_sum	lower-window	A compact test at any center gives a summable series
+lower-stable	lemma	checked	(3.5)	Manin.eventually_ideal_sum_stable	lower-window	Eventual inclusion of every ideal gives simultaneous stabilization below a fixed center
+lower-continuous	lemma	checked	(3.5)	Manin.continuous_ideal_sum	lower-window	Continuity in the center by local finiteness
+indicator-off	lemma	checked	Lemma 3.3	Manin.exists_indicator_approx_off_closed	-	Approximate an indicator while vanishing on a disjoint closed set
+kernel-orthant	lemma	checked	Lemma 3.3	Manin.kernelMeasure_orthant	measure-dom,indicator-off,measure-test-error	A kernel respecting lower sets vanishes off the closed orthant
+orthant-limit	lemma	checked	Lemma 3.3	Manin.orthant_of_uniformSetLimit	set-limit	The uniform limit retains vanishing off the orthant
+kernel-orthant-limit	lemma	checked	Lemma 3.3	Manin.kernelMeasure_orthant_of_uniformSetLimit	kernel-orthant,orthant-limit	Support of the limit from lower set dependence of the finite operators
+regular-action	lemma	checked	(3.5)	Manin.tendsto_regular_action	-	Use exact stabilization below each center to pass to an operator limit
+corrected-action	reduction	checked	(3.5)	Manin.tendsto_corrected_action	regular-action,lower-product,lower-comp,lower-atoms,finite-cancel	Evaluate finite convolutions in the limit including the reference mass tail
+translated-exhaustion	reduction	checked	Lemma 3.3	Manin.translated_limit_of_exhaustion	corrected-action,corrected-mass	Deduce translated convergence and grouped mass product given stabilization, pointwise exhaustion and ideal limit

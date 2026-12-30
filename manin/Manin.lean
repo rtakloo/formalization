@@ -4,3 +4,10 @@ import Manin.VagueSlice
 import Manin.PlaceBoxes
 import Manin.RationalIdeals
 import Manin.DeletedPrimes
+import Manin.FiniteCancel
+import Manin.LowerSets
+import Manin.KernelBounds
+import Manin.PrimeContacts
+import Manin.WindowStable
+import Manin.Orthant
+import Manin.Exhaustion
