@@ -144,9 +144,9 @@ brauer-order	lemma	checked	Lemma 2.1	Manin.brauer_card_pos	-	Positive real order
 brauer-sum	reduction	checked	Lemma 2.1	Manin.sum_brauer_eval	brauer-eval	Character orthogonality and the simultaneous triviality indicator
 brauer-clopen	reduction	checked	§4 p.32	Manin.isClopen_brauerSet	brauer-sum	Clopenness from continuity of the finite sum
 brauer-integral	lemma	checked	(4.5)	Manin.sum_integral_brauer	brauer-sum	Integrated character formula on a measurable preimage
-volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry,first-contacts,twisted-volume	Bound masses of all translated boundary windows
-volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry,first-contacts,twisted-volume	Trivial character and real compact boundary tests
-volume-ramified	paper	open	Proposition 3.1	-	geometry,first-contacts,twisted-volume	Vanishing for classes outside Br_X and full complex statement
+volume-bound	paper	open	Proposition 3.1	Manin.VolumeBoxBound	geometry,first-contacts,twisted-volume,fields-bound,volume-push	Bound masses of all translated boundary windows
+volume-zero	paper	open	Proposition 3.1	Manin.UntwistedLimit	geometry,first-contacts,twisted-volume,volume-real,volume-density,volume-push-limit,fields-limit,peyre-factors	Trivial character and real compact boundary tests
+volume-ramified	paper	open	Proposition 3.1	-	geometry,first-contacts,twisted-volume,volume-density,volume-push-limit,fields-zero,fields-limit,peyre-factors,purity-criterion	Vanishing for classes outside Br_X and full complex statement
 volume-unramified	reduction	checked	Proposition 3.1	Manin.untwisted_iff_unramified	brauer-eval,volume-zero	Absorb unramified evaluations into continuous adelic tests
 volume-majorant	lemma	checked	§4 p.29	Manin.box_test_majorant	volume-bound	An integrable majorant with mass bounded uniformly in the center
 volume-integrable	lemma	checked	§4 p.29	Manin.integrable_box_test	volume-majorant	Continuous tests in the volume limit are integrable
@@ -319,7 +319,7 @@ hecke-analytic	paper	open	Lemma 8.1	-	hecke-means	Prove the three equal-residue 
 hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic	Extract counts and complex cancellation from the common main term
 hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
-first-contacts	paper	open	Lemma 3.2	-	geometry	Integral reference mass, degrees, phases and total variation errors
+first-contacts	paper	open	Lemma 3.2	-	geometry,contact-reduction,branch-norm,paired-local,local-orders,local-cover,local-fibers	Integral reference mass, degrees, phases and total variation errors
 prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers,larger-away,good-row-factors	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
 ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row,expand-tensor,expand-ideal,expand-missing	Identify the geometric expansion with ideals supported over the given places
 ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique,borel-fields	Prove regularization and the restricted product convolution identity
@@ -736,3 +736,97 @@ tate-common	lemma	checked	Lemma 8.1	Manin.idealContinuations_of_tate_on	tate-quo
 tate-halfplane	lemma	checked	Lemma 8.1	Manin.idealContinuations_of_tate	tate-common	Apply the common-domain argument with a zeta half-plane
 tate-cancellation	lemma	checked	Lemma 8.1	Manin.hecke_cancellation_of_tate	hecke-cancellation,tate-common	Conditional cancellation from the global integral comparisons and Tauberian input
 tate-twist	lemma	checked	Lemma 8.1	Manin.twistInput_of_tate	tate-common	Verify the twisted-coordinate analytic hypothesis from the two comparison functions
+branch-square	lemma	checked	Lemma 3.2	Manin.sq_le_mul_sqrt	-	Bound the quadratic correction by the three-halves power
+branch-root	lemma	checked	Lemma 3.2	Manin.inv_mul_sqrt_inv_eq_rpow	-	Identify the inverse times square root with a real power
+branch-coeff	lemma	checked	Lemma 3.2	Manin.norm_branch_coefficient	branch-square	Bound a normalized first-order coefficient uniformly in the phase
+branch-normalize	lemma	checked	Lemma 3.2	Manin.normalize_branch_sum	-	Divide the branch phase sum by the expected size
+branch-rearrange	lemma	checked	Lemma 3.2	Manin.branch_coefficient_eq	-	Rewrite the lift coefficient in normalized form
+branch-raw	reduction	checked	Lemma 3.2	Manin.norm_raw_branch_coefficient	branch-rearrange,branch-root,branch-coeff,branch-normalize	Estimate the unnormalized phase coefficient at a single branch
+branch-norm	lemma	checked	Lemma 3.2	Manin.relativePrime_equal_norm_iff	place-norm,relative-norm	Equal absolute norms are equivalent to relative degree one
+branch-phase	lemma	checked	Lemma 3.2	Manin.norm_branchPhase_le	modulus-away	Bound the predicted phase including omitted coordinates
+branch-omit	lemma	checked	Lemma 3.2	Manin.branch_sum_eq	atom-value	Retain all geometric branches with zero weights in omitted coordinates
+branch-contact	lemma	checked	Lemma 3.2	Manin.firstContact_branches	branch-omit	Expand the contact measure over primes of all component fields
+coset-cancel	lemma	checked	Lemma 3.2	Manin.norm_frobenius_sum_le	ray-orthogonal,ray-unit	Cancel a constant term over a nontrivial character coset
+coset-divide	lemma	checked	Lemma 3.2	Manin.frobenius_fiber_bound_of_lifts	-	Divide the twist count by the size of the lift fiber
+coset-average	lemma	checked	Lemma 3.2	Manin.norm_frobenius_sum_of_lifts	coset-cancel,coset-divide	Account for the number of geometric components in the error
+coset-fiber	lemma	checked	Lemma 3.2	Manin.sum_frobenius_eq_fibers	-	Partition a finite phase sum by Frobenius value
+coset-count	lemma	checked	Lemma 3.2	Manin.norm_frobenius_points_of_lifts	coset-fiber,coset-average	Estimate the phase sum from uniform counts on the twists
+cell-atom	lemma	checked	Lemma 3.2	Manin.cell_integral_atom	atom-value	Integrate on a cell with a fixed height displacement
+cell-rest	lemma	checked	Lemma 3.2	Manin.norm_cell_remainder	cell-atom,measure-action	Bound the remainder on any measurable set by the uncovered mass
+cell-evaluate	lemma	checked	Lemma 3.2	Manin.complexMeasure_sum_apply	-	Evaluation commutes with finite sums of complex measures
+cell-difference	lemma	checked	Lemma 3.2	Manin.norm_atomMeasure_sub_le	atom-value	Bound a difference of weights at a common atom
+cell-variation	reduction	checked	Lemma 3.2	Manin.variation_of_cell_integrals	partition-bound,cell-rest,cell-evaluate,cell-difference	Control partitions using integrated cell phases and complement mass
+cell-errors	lemma	checked	Lemma 3.2	Manin.isBigO_cell_errors	-	Sum uniform errors over a family with bounded cardinality
+cell-count	lemma	checked	Lemma 3.2	Manin.contactCell_card_le	relative-card	Bound the number of candidate cells by the component field degrees plus one
+cell-contact	lemma	checked	Lemma 3.2	Manin.firstContact_cells	branch-contact,atom-value	Rewrite first contacts in terms of candidate cells including empty ones
+cell-estimate	reduction	checked	Lemma 3.2	Manin.localEstimate_of_cells	cell-contact,cell-variation,cell-errors,cell-count,place-norm	Obtain the local estimate from individual cell estimates
+place-finite	lemma	checked	Lemma 3.2	Manin.finite_placeNorm_le	-	Finitely many indices in a bounded norm window
+place-escape	lemma	checked	Lemma 3.2	Manin.tendsto_placeNorm	place-finite	Norms along an injective enumeration tend to infinity
+place-small	lemma	checked	Lemma 3.2	Manin.tendsto_inv_placeNorm	place-escape	Inverse norms tend to zero
+place-square	reduction	checked	Lemma 3.2	Manin.summable_inv_placeNorm_sq	residue-squares,prime-below,prime-lower,prime-fiber	Summability of inverse squared norms
+place-weaken	lemma	checked	Lemma 3.2	Manin.inv_placeNorm_sq_le_rpow	place-norm	Compare the inverse square with the inverse three-halves power
+place-remainder	lemma	checked	Lemma 3.2	Manin.isBigO_placeNorm_of_inv_sq	place-norm,place-weaken	Weaken the order of the reference or complement error
+place-two	lemma	checked	Lemma 3.2	Manin.two_le_placeNorm	prime-below,prime-lower	Lower bound for the finite place norm
+local-branches	reduction	checked	Lemma 3.2	Manin.localEstimate_of_branchSums	place-remainder,cell-estimate,place-norm,branch-raw,place-two,branch-phase	Derive the contact estimate from lift coefficients and phase-sum bounds
+lift-integral	lemma	checked	Lemma 3.2	Manin.integral_lift_cell	-	Integrate a phase constant on each reduction fiber
+lift-normal	lemma	checked	Lemma 3.2	Manin.measureReal_lift_parts	-	A single distinguished normal part has fraction one over q
+lift-order	lemma	checked	Lemma 3.2	Manin.integral_lift_cell_of_equal_parts	lift-integral,lift-normal	Integrate on the remaining first-order parts
+residue-sum	lemma	checked	Lemma 3.2	Manin.norm_phase_of_residueCount	coset-count	Bound the branch sum in the constant and geometric cases
+residue-integral	lemma	checked	Lemma 3.2	Manin.phase_integral_of_branchLifts	lift-order,residue-sum	Obtain a phase integral and error from normal parts and residue counts
+det-exact	lemma	checked	Lemma 3.2	Manin.det_sub_trace_remainder	-	Compute the exact quadratic remainder in a determinant
+det-estimate	lemma	checked	Lemma 3.2	Manin.determinant_estimate	det-exact	Uniform determinant expansion and trace bound for finite matrix range
+order-cancel	lemma	checked	Lemma 3.2	Manin.reference_cancellation	-	Cancel the trace contribution in the normalized quotient
+order-approx	lemma	checked	Lemma 3.2	Manin.order_ratio_of_determinant_errors	det-estimate,order-cancel	Allow quadratic corrections to both determinant order formulas
+order-exact	lemma	checked	Lemma 3.2	Manin.determinant_order_ratio	order-approx	Apply the quotient estimate to exact determinants
+order-cast	lemma	checked	Lemma 3.2	Manin.complex_order_factor	-	Transfer the factor estimate to complex scalars
+density-span	lemma	checked	Proposition 3.1	Manin.tendsto_on_test_span	-	Extend convergence to the linear span of a test set
+density-limit	lemma	checked	Proposition 3.1	Manin.tendsto_of_dense_test_span	approx-limit,density-span	Pass from dense tests to the full space with a uniform operator bound
+products-one	lemma	checked	Proposition 3.1	Manin.coordinateProducts_one	-	The empty coordinate product gives the unit
+products-mul	lemma	checked	Proposition 3.1	Manin.coordinateProducts_mul	-	Multiply coordinate products with possibly overlapping supports
+products-star	lemma	checked	Proposition 3.1	Manin.coordinateProducts_star	-	Coordinate products are closed under conjugation
+products-algebra	lemma	checked	Proposition 3.1	Manin.coordinateProductAlgebra_span	products-one,products-mul,products-star	Identify the conjugation-stable algebra with the linear span
+products-separate	lemma	checked	Proposition 3.1	Manin.coordinateProductAlgebra_separatesPoints	-	Separate points by a single coordinate test
+products-dense	lemma	checked	Proposition 3.1	Manin.dense_span_coordinateProducts	products-algebra,products-separate	Density by complex Stone-Weierstrass
+products-approx	lemma	checked	Proposition 3.1	Manin.exists_coordinateProduct_approximation	products-dense	Approximate uniformly by the span of finite products
+functional-test	lemma	checked	Proposition 3.1	Manin.volume_test_bound	volume-majorant	Uniform integral bound from translated boxes
+functional-integrable	lemma	checked	Proposition 3.1	Manin.integrable_volume_test	functional-test	Integrability of translated weighted tests
+functional-uniform	lemma	checked	Proposition 3.1	Manin.exists_volume_functional	functional-test	Realize the translations as a uniformly bounded family of linear functionals
+boundary-integrable	lemma	checked	Proposition 3.1	Manin.integrable_boundary_test	-	Integrability on the compact boundary test space
+boundary-bound	lemma	checked	Proposition 3.1	Manin.norm_boundary_integral_le	boundary-integrable	Estimate the weighted boundary integral
+boundary-apply	lemma	checked	Proposition 3.1	Manin.boundaryFunctional_apply	-	Evaluate the limit functional
+boundary-norm	lemma	checked	Proposition 3.1	Manin.norm_boundaryFunctional_le	boundary-bound	Bound its operator norm by total mass and scalar
+boundary-one	lemma	checked	Proposition 3.1	Manin.untwistedBoundaryFunctional_apply	boundary-apply	Evaluate the untwisted functional
+boundary-zero	lemma	checked	Proposition 3.1	Manin.boundaryFunctional_zero	boundary-apply	Vanishing in the zero phase case
+boundary-scalar	lemma	checked	Proposition 3.1	Manin.boundaryFunctional_zero_scalar	boundary-apply	Vanishing when the scalar is zero
+volume-density	reduction	checked	Proposition 3.1	Manin.boundaryVolumeLimit_of_products	functional-uniform,boundary-apply,density-limit,products-dense	Extend both limits from finite products to arbitrary continuous tests
+volume-real	lemma	checked	Proposition 3.1	Manin.untwistedLimit_of_boundary	-	Specialize to the real untwisted limit used in Section 4
+lifts-bad	lemma	checked	Lemma 3.2	Manin.measureReal_badLifts_le	-	Bound the mass over bad reductions and higher normal order
+lifts-cover	lemma	checked	Lemma 3.2	Manin.isBigO_badLifts	lifts-bad	Uniform inverse-square bound with varying sets at each place
+order-estimate	lemma	checked	Lemma 3.2	Manin.estimate_of_orderFormulas	order-approx,order-cast	Deduce the two estimates from order formulas and a trace identity
+cover-estimate	lemma	checked	Lemma 3.2	Manin.estimate_of_exceptionalCover	lifts-cover	Apply the cover estimate to a finite family of measures at each place
+phase-fibers	lemma	checked	Lemma 3.2	Manin.branchSums_of_reductionFibers	place-norm,residue-integral,branch-phase	Recover the branch estimate from the two types of count
+contact-reduction	reduction	checked	Lemma 3.2	Manin.localEstimates_of_goodReduction	order-estimate,place-small,cover-estimate,place-norm,local-branches,phase-fibers	Derive the reference and contact bounds from explicit good reduction hypotheses
+volume-push	lemma	checked	Proposition 3.1	Manin.volumeBoxBound_transport	-	Transfer translated bounds along the scaled measure pushforward
+volume-push-limit	lemma	checked	Proposition 3.1	Manin.tendsto_volume_transport	-	Transport tests and their limits with the same scalar
+open-tail	lemma	checked	Lemma 3.2	Manin.projectivePoints_tail	-	Bound the lower powers in the projective count
+open-real	lemma	checked	Lemma 3.2	Manin.abs_open_count_error	open-tail	Preserve square-root precision on a dense open
+open-complex	lemma	checked	Lemma 3.2	Manin.norm_open_count_error	open-real	Pass the open count to complex coefficients
+boundary-arch	lemma	checked	Proposition 3.1	Manin.boundaryZeta_arch	-	The boundary zeta contribution is one at infinity
+artin-local	lemma	checked	Proposition 3.1	Manin.normalizedFactor_eq_artin	-	Compare the two local normalizations even for zero integrals
+artin-index	lemma	checked	Proposition 3.1	Manin.hasProd_artin_factors	-	Transport the unordered product to the global place indexing
+artin-global	lemma	checked	Proposition 3.1	Manin.artin_main_term	-	Insert the global scalar and apply the residue factorization
+residue-total	lemma	checked	Lemma 3.2	Manin.norm_frobenius_total_of_lifts	coset-fiber,coset-divide	Sum the Frobenius fiber bounds to recover the ordinary count
+residue-trivial	lemma	checked	Lemma 3.2	Manin.residueCount_one	residue-total	Replace the residue phase by the constant phase
+lift-trivial	lemma	checked	Lemma 3.2	Manin.branchLifts_one	residue-trivial	Preserve all lift data under the trivial phase
+fibers-trivial	lemma	checked	Lemma 3.2	Manin.reductionFibers_one	place-norm,lift-trivial	Use the given reduction fibers in every untwisted coordinate
+paired-local	lemma	checked	Lemma 3.2	Manin.pairedEstimates_of_goodReduction	contact-reduction,fibers-trivial	Deduce the reference mass and both local estimates from one system of fibers
+cts-kernel	literature	reference	Proposition 3.1	-	-	Colliot-Thélène and Skorobogatov 2019 draft Theorem 3.7.2 on primary residues
+cts-pullback	literature	reference	Lemma 3.2	-	-	Colliot-Thélène and Skorobogatov 2019 draft Theorem 3.7.4 on multiplicities
+cts-local	literature	reference	Lemma 3.2	-	-	Colliot-Thélène and Skorobogatov 2019 draft Corollary 3.6.3 on the invariant
+gl-projective	literature	reference	Lemma 3.2	-	-	Ghorpade and Lachaud 0808.2169v1 Theorem 11.1 with explicit uniformity
+gl-deleted	literature	reference	Lemma 3.2	-	-	Ghorpade and Lachaud 0808.2169v1 Proposition 12.1 on projective algebraic sets
+local-orders	data	open	Lemma 3.2	Manin.OrderFormulas	geometry	Identify the group orders, trace relation, convergence factor and reference mass
+local-cover	data	open	Lemma 3.2	Manin.ExceptionalCover	geometry,gl-deleted	Construct and bound the exceptional residue and higher order fibers
+local-fibers	data	open	Lemma 3.2	Manin.ReductionFibers	geometry,cts-pullback,cts-local,gl-projective,gl-deleted,open-complex,branch-norm	Identify point counts, reduction, local reciprocity and the geometry of twists
+purity-criterion	data	open	Proposition 3.1	-	geometry,cts-kernel	Identify the kernel of all residues and the corresponding trivial twist tags
+peyre-factors	data	open	Proposition 3.1	-	geometry,artin-local,artin-index,artin-global,boundary-arch	Establish the input Artin equalities and adelic measure product

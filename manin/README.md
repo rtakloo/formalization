@@ -8,6 +8,8 @@ A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXi
 
 ## Latest checkpoint
 
+[The local calculation](Manin/PairedReduction.lean) gives the integral mass and both first-contact bounds of §3 from a single system of reduction fibers, a numerical order formula and a cover of the exceptional set. The [local sources](docs/LocalSources.md) explain which geometric and arithmetic identifications are outstanding. [The density argument](Manin/VolumeDensity.lean) gives the full continuous-test limit from product-test limits and the uniform translated bound. [The Artin calculation](Manin/ArtinFactors.lean) compares the two normalizations given the local and global factor identities.
+
 [The field application](Manin/FieldLimit.lean) proves the translated box bound and the full normalized main term of Lemma 3.3 from the local estimates and ideal counts. [Vanishing](Manin/FieldVanishing.lean) treats a missing coordinate and nontrivial ideal twists with explicit analytic hypotheses. [The bounded Borel identity (3.5)](Manin/BorelFields.lean) uses the constructed restricted measure and the actual ideal indices. It needs no twisted mean. The scalar product is unordered, and the regularized measures converge in variation along the chosen listing.
 
 [The ordinary count](Manin/FieldCounts.lean) uses a direct proof for absolute degree one and the indicated ray class estimate in higher degrees. [The conditional proof for Hecke characters](Manin/HeckeApplication.lean) groups the series by norm and applies the simple-pole Tauberian statement. The [analytic source notes](docs/HeckeSources.md) distinguish the external results from the remaining character, comparison and residue identifications. Lemmas 3.3 and 8.1 remain open at the arithmetic level.

@@ -2,6 +2,19 @@
 
 This section follows [v1, pp. 21–26](https://arxiv.org/pdf/2612.37749v1#page=21). The uniform bound and the character limits of Proposition 3.1 remain open. The common argument in §4 uses the bound and the trivial-character limit. The full proposition also needs the ramified case.
 
+## Proposition 3.1 and Lemma 3.2
+
+[The paired local result](../Manin/PairedReduction.lean) takes a single family of reduction fibers and produces the reference mass estimate of order q⁻² and both contact estimates of order q⁻³ᐟ². [The source notes](LocalSources.md) specify the geometric inputs still to be realized. The assumption of positive dimension is indexed by boundary coordinates. With no coordinates it is vacuous.
+
+* [The order calculation](../Manin/OrderRatio.lean) uses matrices A, B and C with trace C = trace B − trace A. The coefficient of q⁻¹ in the normalized group quotient cancels the coefficient of the inverse convergence factor. The determinant remainder is quadratic, uniformly over the finite matrix ranges.
+* [The exceptional cover](../Manin/BadLifts.lean) uses full fibers over the bad locus and one exceptional normal residue over each smooth boundary point. Neither disjointness of the two covers nor a negative natural exponent is needed.
+* [The branch indexing](../Manin/LocalBranches.lean) identifies degree one with equality of norms. The geometric cells include every coordinate. For nonconstant geometric residue the predicted phase is zero. [The lift integral](../Manin/LiftIntegral.lean) factors off the first-order proportion. The [two point-count cases](../Manin/ResidueCounts.lean) then bound the phase sum. [Summing over the Frobenius fibers](../Manin/ResidueTotal.lean) recovers the untwisted estimate on exactly the same cells.
+* [The variation bound](../Manin/CellVariation.lean) takes norms after integrating the phase on each cell. [The number of candidate cells](../Manin/ContactCells.lean) is bounded by one plus the sum of the field degrees. Empty cells for higher relative degrees contribute zero. [The local reduction](../Manin/LocalReduction.lean) combines these estimates.
+
+[Density](../Manin/VolumeDensity.lean) extends the limit from coordinate products to all continuous complex tests. The projections must separate points. Their products span a conjugation-stable algebra containing one. For each fixed compactly supported height test the translated box bound gives [a uniform bound on the functionals](../Manin/VolumeFunctional.lean). The boundary phase zero gives the vanishing case. The constant phase one on both spaces gives the real untwisted assertion needed in §4.
+
+[Transport](../Manin/VolumeTransport.lean) accounts for a nonnegative scalar in the measure pushforward. [The factor calculation](../Manin/ArtinFactors.lean) inserts the global scalar once and reindexes the local Artin product without dividing by a test integral. The unordered product convergence is a separate conclusion from the algebraic formula. We still need the adelic measure identification for every enlargement of the exceptional set, the arithmetic factor identities, purity and the applications to the product tests.
+
 ## Lemma 3.3, Step 1
 
 For an index i, write N(i) for its norm and χ(i) for its weight. [Partial summation](../Manin/IdealInterval.lean) starts with the limit of the character sum up to X divided by X. If the limit is ρ, the sum of χ(i)/N(i) over exp(t+a) < N(i) ≤ exp(t+b) tends to ρ(b−a). The lower endpoint is excluded. The proof integrates the normalized counting function over [a,b] after the logarithmic change of variable, then cancels the two limiting endpoint terms. It permits a = b.
@@ -88,9 +101,9 @@ The [one-place calculation](../Manin/DeletePlace.lean) assumes a product measure
 
 ## Remaining argument
 
-* Prove the good-place first contact decomposition and verify the cited arithmetic and geometric inputs of Lemma 3.2.
+* Realize the reduction cells, the order formulas, the exceptional cover and the residue counts for Lemma 3.2.
 * Verify the arithmetic hypotheses of the restricted product theorems in Lemma 3.3 and identify the chosen adelic measures in each application.
-* Complete the global application, density argument and normalization in Proposition 3.1. Discharge the hypotheses used above and in the [Section 4 proof](SectionFour.md).
+* Complete the global product-test application and normalization in Proposition 3.1. Discharge the hypotheses used above and in the [Section 4 proof](SectionFour.md).
 
 ## Verification of the 313-theorem checkpoint
 
@@ -137,3 +150,9 @@ The independent verifier matched 690 public theorems and 1,070 direct references
 Independent mathematical review checked the four Jordan parts, the common limit measure, finite windows on lower sets, the prime-to-modulus indices, degree-one counts, the conjugate character at the same complex argument, and the sign of the imaginary-part calculation. Review also confirmed the ordered measure limit and unordered scalar product are separate assertions. The vanishing application takes the simple-pole Tauberian statement even when the only reason for vanishing is a missing coordinate. The Borel application is independent of that analytic premise.
 
 During development, Lean rejected rewrites inside unreduced functions, a missing finite-measure instance and the implicit constant in the holomorphy argument. The source scanner initially read a comment starting with the word “theorem” as a declaration. Direct checks and the register now use the corrected sources. No audit check or proof limit was relaxed.
+
+## Verification of the 774-theorem checkpoint
+
+The independent verifier checked 774 public theorem names, 1,165 direct references and the imports of all 247 modules. The 831-entry plan is acyclic. The 1,415 distinct declarations in 1,418 module entries depend only on `propext`, `Classical.choice` and `Quot.sound`. An early audit detected an unrecorded reference from the branch phase bound to the prime modulus criterion. The register now records that dependency. No acceptance criteria changed.
+
+The independent mathematical reviewer checked the signs of the determinant terms, the multiplicities and dimensions, both residue cases, the transfer of normalized products and the continuous-test approximation. Review of the single-phase application led to the paired proof using the same fibers and the same geometric hypotheses. These checks do not establish the external inputs or their applicability to the arithmetic varieties.

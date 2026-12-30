@@ -4,6 +4,8 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 ## Current theorem
 
+[The paired estimate](../Manin/PairedReduction.lean) supplies both local hypotheses of Lemma 3.3 with ε = 1/2. It assumes good reduction data for one phase. The ordinary point estimate follows by summing the counts across each Frobenius coset. See [the local source audit](LocalSources.md). The [density argument](../Manin/VolumeDensity.lean) handles all continuous tests once the product-test limits and translated bound hold for one fixed adelic measure.
+
 [Section 3](SectionThree.md) now includes the [field-level main term](../Manin/FieldLimit.lean), [vanishing](../Manin/FieldVanishing.lean) and [bounded Borel identity](../Manin/BorelFields.lean). These apply to the constructed restricted product. The Borel identity uses only bounds on the twisted ideal weights. The degree-one count is direct. The higher-degree branch needs the narrow ray class estimate and identification of its coefficients. [The conditional cancellation theorem](../Manin/HeckeApplication.lean) uses the regular part of the deleted zeta series, the comparison with two global zeta integrals and an external Tauberian theorem.
 
 Read [the arithmetic source notes](IdealSources.md) and [the analytic source notes](HeckeSources.md) before marking any arithmetic application complete. A name such as `TateComparison` does not assert that the function has been realized as an idèle integral. For a finite conductor the allowed exponents can be increased without changing prime support.
@@ -22,10 +24,10 @@ The register records uses of earlier implications. When an application supplies 
 
 Continue Proposition 3.1 and Lemma 3.2, [v1 pp. 21–26](https://arxiv.org/pdf/2612.37749v1#page=21).
 
-1. Extend both limits of Proposition 3.1 from products of local continuous tests to all continuous adelic tests. Use separation by the coordinate maps and the uniform translated bound to pass to the closure. Obtain the real untwisted input of §4.
-2. Prove the local estimates from the integral mass, first-contact terms and exceptional events of Lemma 3.2. Keep the geometric, reduction and residue inputs explicit. Account for higher intersection multiplicities and all codimension-two exclusions.
-3. Compare the adelic measure on the open orbit with the constructed restricted products as S grows. Include the global factor and the Artin and Peyre measure normalizations. Verify the Brauer purity criterion and identify the twists on the field coordinates.
-4. Continue the source applications for Lemmas 3.3 and 8.1. Supply the concrete narrow classes and residues, the unitary idèle class character and the local analytic comparison factors. Discharge the internal premises in the field applications, including the identification of the degree-one contact terms with the equal-norm condition.
+1. Apply the field limits to product tests via [scaled pushforward](../Manin/VolumeTransport.lean) and [Artin factors](../Manin/ArtinFactors.lean). Allow the exceptional set to vary with the test. Use the same fixed global measure and height for all tests.
+2. Feed the paired local result to the field applications. Supply positive reference mass at each index and nonnegativity of the good heights. Verify the actual group orders, smooth reduction fibers, Lang–Weil hypotheses, reciprocity sign and exceptional covers.
+3. Identify the actual adelic product, Peyre normalization and class characters for each enlarged exceptional set. Compare the purity kernel with the triviality of all coordinate tags. Complete the deletion estimates after Corollary 3.4.
+4. Continue the source applications for Lemmas 3.3 and 8.1. Supply concrete narrow classes and residues, the unitary idèle class character and the local analytic comparison factors.
 
 ## Remaining work in §4
 

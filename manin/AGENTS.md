@@ -8,8 +8,8 @@ One coordinator owns the imports, shared definitions, dependency register and in
 
 | Next assignment | Deliverable | Check before integration |
 |---|---|---|
-| Formalizer A, §3 | Prove density of finite product tests | Separation, closure and complex conjugation |
-| Formalizer B, §3 | Bound the translated integral functionals | One bound for all centers and arbitrary continuous tests |
+| Formalizer A, §3 | Transport the unramified field limit | Single global factor and unordered product |
+| Formalizer B, §3 | Transport the ramified field limit | Purity, omitted coordinates and nontrivial tags |
 | Source auditor | Compare the hypotheses to the paper and trace citations to primary statements | Check measures, field degrees, quantifiers and uniformity |
 | Independent verifier | Rebuild, inspect actual application types and run the audit | Record commands, failures and remaining premises |
 

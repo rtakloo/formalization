@@ -297,3 +297,35 @@ run_cmd do
 #print axioms Manin.hecke_cancellation_of_tate
 #check Manin.twistInput_of_tate
 #print axioms Manin.twistInput_of_tate
+
+#print Manin.OrderFormulas
+#print Manin.ExceptionalCover
+#print Manin.ResidueCount
+#print Manin.BranchLifts
+#print Manin.ReductionFibers
+#print Manin.BranchSums
+#print Manin.BoundaryVolumeLimit
+#check Manin.relativePrime_equal_norm_iff
+#print axioms Manin.relativePrime_equal_norm_iff
+#check Manin.order_ratio_of_determinant_errors
+#print axioms Manin.order_ratio_of_determinant_errors
+#check Manin.phase_integral_of_branchLifts
+#print axioms Manin.phase_integral_of_branchLifts
+#check Manin.localEstimates_of_goodReduction
+#print axioms Manin.localEstimates_of_goodReduction
+#check Manin.boundaryVolumeLimit_of_products
+#print axioms Manin.boundaryVolumeLimit_of_products
+#check Manin.untwistedLimit_of_boundary
+#print axioms Manin.untwistedLimit_of_boundary
+#check Manin.volumeBoxBound_transport
+#print axioms Manin.volumeBoxBound_transport
+#check Manin.tendsto_volume_transport
+#print axioms Manin.tendsto_volume_transport
+#check Manin.norm_open_count_error
+#print axioms Manin.norm_open_count_error
+#check Manin.pairedEstimates_of_goodReduction
+#print axioms Manin.pairedEstimates_of_goodReduction
+#check Manin.normalizedFactor_eq_artin
+#print axioms Manin.normalizedFactor_eq_artin
+#check Manin.artin_main_term
+#print axioms Manin.artin_main_term
