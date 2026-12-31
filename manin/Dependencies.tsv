@@ -1162,3 +1162,5 @@ unitary-ready	lemma	checked	Lemma 8.1	Manin.unitary_ready	unitary-class-cont,uni
 unitary-global-apply	reduction	checked	Lemma 8.1	Manin.unitary_global_tate	unitary-ready,unitary-continuation,unitary-tensor,unitary-gamma-diff,unitary-gamma-ne,unitary-shell-prod,unitary-mellin,unitary-tate-on	Supply the comparison from normalized global and local inputs
 unitary-aux-apply	reduction	checked	Lemma 8.1	Manin.unitary_lemma_8_1_aux	unitary-nested-unramified,unitary-restore-apply,unitary-global-apply	Restore auxiliary deletions after the normalized comparison
 unitary-lemma-apply	reduction	checked	Lemma 8.1	Manin.unitary_lemma_8_1	unitary-aux-apply	Apply the normalized comparison without enlarging the omitted set
+unitary-tail	lemma	checked	Lemma 8.1	Manin.unitary_tail_units	narrow-convergence,unitary-small	Continuity kills the entire product of local units outside a finite set by the small arc criterion
+unitary-ramification	lemma	checked	Lemma 8.1	Manin.unitary_finite_ramification	unitary-tail	Every modulus covering that set is unramified away from its support

@@ -138,3 +138,13 @@ Queue read at bootstrap `658a2c30119daab8dca179b1f0f2d8314dc9dd3e`, after the se
 * `UnitaryFactorization` specializes [Tate, Theorem 3.3.1 and §§2.5, 4.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=57) to this same integral. It includes restricted-product factorization and the local decomposition into unit-volume shells. The omitted integrals equal one. The input ends with a product of shell sums and archimedean integrals. Constructing the Haar measure, proving the general global integral theorem, and deriving those local integration formulas from measure theory remain external. Lean supplies the ordinary ideal-series identity, the comparison factor, both character comparisons and both limits.
 
 A09 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1080 public theorems and checked 1629 references across 2060 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A10 · done · finite ramification
+
+Read bootstrap `658a2c30119daab8dca179b1f0f2d8314dc9dd3e` under RUN with arithmetic parent `17e614f5b240113b66f055882f2d919333ad9e7b`.
+
+In `UnitaryRamification.lean`, `unitary_tail_units` bounds the image of the whole product of local unit groups outside a finite set by the open unit ball around one. Otherwise the counterexamples indexed by finite sets converge to one by `narrow_idele_tendsto`, which checks the idèle and its inverse in the restricted product. Every natural power stays in the subgroup, so `unitary_small_powers` forces the image to equal one.
+
+`unitary_finite_ramification` gives `NarrowUnramified` for every modulus whose support covers the same exceptional set. Only continuity and unit norm are needed for the multiplicative character. There is no finite order restriction or new literature input.
+
+A10 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1082 public theorems and checked 1632 references across 2062 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

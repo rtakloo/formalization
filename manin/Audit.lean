@@ -709,3 +709,7 @@ run_cmd do
 #print axioms Manin.unitary_lemma_8_1_aux
 #check Manin.unitary_lemma_8_1
 #print axioms Manin.unitary_lemma_8_1
+#check Manin.unitary_tail_units
+#print axioms Manin.unitary_tail_units
+#check Manin.unitary_finite_ramification
+#print axioms Manin.unitary_finite_ramification
