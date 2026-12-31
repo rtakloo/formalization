@@ -585,3 +585,29 @@ Read bootstrap `6425e787d84ce7b09b725c225caa5ea74d101a6d` under RUN with arithme
 Apply `unitary_split_contact` in §§32 and 34 to the fixed finite family of relative shapes for a fixed mesh and `unitary_full_contact` for [Q,2Q). With the explicit UnitaryChebotarev input and finite exclusions, one positive constant gives both the Q/log Q count and its L^(−1/4) weakening for L = log B ≥ 1. Before restriction, `unitary_contact_weights` normalizes reciprocals to mass one with pointwise bound 2/card. Theorem `unitary_contact_restrict` keeps the original denominator and proves domination for nonnegative tests. An arbitrary restriction need not preserve the count or mass one. The local contact laws and factorization in (LC) remain separate.
 
 A44, A45, A46 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1420 public theorems and checked 2231 references across 2919 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A47 · done · Fixed labeled slots on the exact grid
+
+Read bootstrap `ffbd9f93321939f5d51aea07f3ec8ec95ef083bc` under RUN with arithmetic parent `330944d0fb733ee745d9c675924678633f894a8a`.
+
+Theorem `unitary_marked_rounds` selects one family before the preliminary scale and deletion offset are chosen. Use the finite disjoint union over factors of one last contact and the positions of each ordinary block. Assign block 0 to the last contact and N+1−b to block b. Use the position in its block, padded into a common fixed finite range. Equal positions across factors remain distinct labels. Reversing u to a = 1−u preserves the prescribed increasing prime order. The initial position intervals are shrunk once by `unitary_disjoint_control`.
+
+The record `UnitaryFixed` stores disjointness separately from `UnitarySlotControl`. Theorem `unitary_fixed_grid` applies `unitary_grid_slots` to those very endpoints and the same finite exclusion set. With r = 1+β/2 the grid hits (1−β) log L exactly at m. For k < m the least prime belongs to its slot and has log at least L^β. The reciprocal sums and deletion bound hold simultaneously, with disjointness for distinct label and round pairs. Inputs are A39's UnitaryChebotarev, a diverging preliminary scale o(log L), and 0.9 r^h > r for the deletion estimate.
+
+A47 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1424 public theorems and checked 2244 references across 2946 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A48 · done · Selected endpoints and the costs of later lists
+
+Read bootstrap `c8bc94b4365aba11217b9bb23e0edf05777ec524` under RUN with arithmetic parent `2e9b7b0f434e9e17313bd121f361b7be72af0a83`.
+
+For any marks in the A47 slots, `unitary_list_scales` extracts all dyadic endpoints simultaneously. Theorem `unitary_list_full` supplies the full scale witnesses, including every auxiliary list in those dyadic ranges. The two gap estimates retain the endpoints of the shrunken positions and the prescribed block spacing. For the fixed modulus exponent m, `unitaryListU` sums m log(2R) over the positions in the block. This bounds the actual log modulus of every copy by `unitary_list_modulus` and is at most (1 + m times the number of labels) times the largest log upper endpoint by `unitary_list_upper`.
+
+Assuming each ordinary block has a position, `unitary_list_cost` applies the rounded T estimate uniformly over every round and each position, in particular the first. The auxiliary frame scale exp(C d_max) for fixed C ≥ 1 lies below every positive power of each selected endpoint by `unitary_frame_scale`. It is a frame bound, distinct from the dyadic prime intervals. Theorem `unitary_list_discard` covers both the last prime power and the inverse square root at each stage, uniformly through the final round. No new literature input.
+
+## A49 · done · Fixed mesh on the selected slots
+
+Read bootstrap `c8bc94b4365aba11217b9bb23e0edf05777ec524` under RUN with arithmetic parent `2e9b7b0f434e9e17313bd121f361b7be72af0a83`.
+
+Theorem `unitary_mesh_contact` uses the same A47 endpoints and excluded set. For the finite positive-length cells [aⱼ,bⱼ) of the fixed partition of [1,2], take the eligible split primes in [aⱼQ,bⱼQ) before restricting. Theorem `unitary_final_mesh` applies this directly at s_f to the scales extracted in A48. One constant and one threshold work for every cell of the fixed mesh and every slot. The weight cap is (2/c) log Q/Q. Arbitrary restrictions retain the full cell normalization and the bound for nonnegative tests. The constant may depend on the fixed mesh. Uses UnitaryChebotarev. Bootstrap still supplies the local coset law, its factorization with the prime weights before restriction, and the test-average comparison.
+
+A48 and A49 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1441 public theorems and checked 2272 references across 2973 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

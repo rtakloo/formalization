@@ -2103,7 +2103,28 @@ run_cmd do
     `Manin.big_ball_phases_of_split,
     `Manin.big_ball_phase_of_tubes,
     `Manin.big_ball_mean,
-    `Manin.big_rational_of_blocks]
+    `Manin.big_rational_of_blocks,
+    `Manin.unitary_beta_range,
+    `Manin.unitary_fixed_choice,
+    `Manin.unitary_fixed_grid,
+    `Manin.unitary_marked_rounds,
+    `Manin.unitary_list_scales,
+    `Manin.unitary_list_full,
+    `Manin.unitary_list_gap,
+    `Manin.unitary_list_modulus,
+    `Manin.unitary_list_upper,
+    `Manin.unitary_list_cost,
+    `Manin.unitary_list_position_gap,
+    `Manin.unitary_list_discard,
+    `Manin.UnitaryMeshBlock.fullScale,
+    `Manin.unitary_mesh_block,
+    `Manin.unitary_mesh_subset,
+    `Manin.unitary_mesh_lower,
+    `Manin.unitary_mesh_cap,
+    `Manin.unitary_mesh_contact,
+    `Manin.unitary_frame_scale,
+    `Manin.unitary_list_mesh,
+    `Manin.unitary_final_mesh]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4329,3 +4350,45 @@ run_cmd do
 #check Manin.big_ball_phase_of_tubes
 #check Manin.big_ball_mean
 #check Manin.big_rational_of_blocks
+#check Manin.unitary_beta_range
+#print axioms Manin.unitary_beta_range
+#check Manin.unitary_fixed_choice
+#print axioms Manin.unitary_fixed_choice
+#check Manin.unitary_fixed_grid
+#print axioms Manin.unitary_fixed_grid
+#check Manin.unitary_marked_rounds
+#print axioms Manin.unitary_marked_rounds
+#check Manin.unitary_list_scales
+#print axioms Manin.unitary_list_scales
+#check Manin.unitary_list_full
+#print axioms Manin.unitary_list_full
+#check Manin.unitary_list_gap
+#print axioms Manin.unitary_list_gap
+#check Manin.unitary_list_modulus
+#print axioms Manin.unitary_list_modulus
+#check Manin.unitary_list_upper
+#print axioms Manin.unitary_list_upper
+#check Manin.unitary_list_cost
+#print axioms Manin.unitary_list_cost
+#check Manin.unitary_list_position_gap
+#print axioms Manin.unitary_list_position_gap
+#check Manin.unitary_list_discard
+#print axioms Manin.unitary_list_discard
+#check Manin.UnitaryMeshBlock.fullScale
+#print axioms Manin.UnitaryMeshBlock.fullScale
+#check Manin.unitary_mesh_block
+#print axioms Manin.unitary_mesh_block
+#check Manin.unitary_mesh_subset
+#print axioms Manin.unitary_mesh_subset
+#check Manin.unitary_mesh_lower
+#print axioms Manin.unitary_mesh_lower
+#check Manin.unitary_mesh_cap
+#print axioms Manin.unitary_mesh_cap
+#check Manin.unitary_mesh_contact
+#print axioms Manin.unitary_mesh_contact
+#check Manin.unitary_frame_scale
+#print axioms Manin.unitary_frame_scale
+#check Manin.unitary_list_mesh
+#print axioms Manin.unitary_list_mesh
+#check Manin.unitary_final_mesh
+#print axioms Manin.unitary_final_mesh
