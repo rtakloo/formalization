@@ -2194,7 +2194,17 @@ run_cmd do
     `Manin.big_delete_coordinate,
     `Manin.big_delete_at,
     `Manin.big_deleted_height,
-    `Manin.big_deleted_place]
+    `Manin.big_deleted_place,
+    `Manin.big_arithmetic_rational,
+    `Manin.big_arithmetic_mass,
+    `Manin.big_split_of_sharp_charts,
+    `Manin.big_split_of_sharp_places,
+    `Manin.big_delete_apply,
+    `Manin.big_pack_coset_finite,
+    `Manin.big_pack_open_windows,
+    `Manin.big_pack_apply,
+    `Manin.big_section_finite,
+    `Manin.big_counting]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4527,3 +4537,13 @@ run_cmd do
 #check Manin.big_deleted_height
 #check Manin.big_deleted_place
 #print axioms Manin.big_deleted_place
+#check Manin.big_arithmetic_rational
+#check Manin.big_arithmetic_mass
+#check Manin.big_split_of_sharp_charts
+#check Manin.big_split_of_sharp_places
+#check Manin.big_delete_apply
+#check Manin.big_pack_coset_finite
+#check Manin.big_pack_open_windows
+#check Manin.big_pack_apply
+#check Manin.big_section_finite
+#check Manin.big_counting
