@@ -1130,3 +1130,21 @@ unitary-comparison-delete	lemma	checked	Lemma 8.1	Manin.unitary_comparison_delet
 unitary-comparison-restore	lemma	checked	Lemma 8.1	Manin.unitary_comparison_restore	unitary-euler-ne,unitary-euler-diff,unitary-series-delete	Multiply the local comparison factor by D at fixed integral
 unitary-nested-tate	lemma	checked	Lemma 8.1	Manin.unitary_nested_tate_iff	unitary-tate-on,unitary-comparison-delete,unitary-comparison-restore	Transfer the comparison in both directions
 unitary-restore-apply	reduction	checked	Lemma 8.1	Manin.unitary_restored_cancellation	unitary-nested-tate,unitary-single-apply	Recover the original two window limits after auxiliary omissions
+unitary-small	lemma	checked	Lemma 8.1	Manin.unitary_small_powers	-	A small arc contains no nontrivial subgroup of the unit circle
+unitary-local-same	lemma	checked	Lemma 8.1	Manin.unitaryLocal_same	narrow-single	Read the inserted finite component
+unitary-local-other	lemma	checked	Lemma 8.1	Manin.unitaryLocal_ne	narrow-single	All other finite components are trivial
+unitary-local-cont	lemma	checked	Lemma 8.1	Manin.unitaryLocal_continuous	unitary-local-same,unitary-local-other,narrow-convergence	Continuous inclusion of one local multiplicative group
+unitary-local-depth	lemma	checked	Lemma 8.1	Manin.unitaryLocal_conductor	unitary-local-cont,unitary-small,narrow-adic,narrow-convergence,unitary-local-same,unitary-local-other	A principal unit subgroup lies in the local kernel
+unitary-real-phase	lemma	checked	Lemma 8.1	Manin.unitary_real_phase	-	Cancel the real sign against the Gaussian polynomial
+unitary-complex-phase	lemma	checked	Lemma 8.1	Manin.unitary_complex_phase	-	Cancel complex angular character against the Gaussian polynomial
+unitary-gaussian-cont	lemma	checked	Lemma 8.1	Manin.unitaryGaussian_continuous	-	The archimedean tensor test is continuous
+unitary-gaussian-one	lemma	checked	Lemma 8.1	Manin.unitaryGaussian_one_ne	-	Nonvanishing at the identity
+unitary-test-unit	lemma	checked	Lemma 8.1	Manin.unitary_test_unit	-	The omitted local test cancels the character on units
+unitary-test-away	lemma	checked	Lemma 8.1	Manin.unitary_test_away	-	Use the standard integral test at every other prime
+unitary-test-depth	lemma	checked	Lemma 8.1	Manin.unitary_test_conductor	unitary-local-depth,unitary-test-unit,unitary-test-away	Local test invariant by sufficiently deep principal units
+unitary-test-support	lemma	checked	Lemma 8.1	Manin.unitary_test_support	unitary-test-away,ideal-primes	Finite support for the local product on every finite adele
+unitary-test-out	lemma	checked	Lemma 8.1	Manin.unitary_test_outside	-	All finite local tests vanish outside the integers
+unitary-test-one	lemma	checked	Lemma 8.1	Manin.unitary_test_one	unitary-gaussian-one,unitary-test-unit,unitary-test-away	The global test is nonzero at the identity
+unitary-local-prime	lemma	checked	Lemma 8.1	Manin.unitary_local_prime	unitary-weight-prime,unitary-local-same,unitary-local-other	Match the local uniformizer value with the ideal coefficient
+unitary-test-constant	lemma	checked	Lemma 8.1	Manin.unitary_test_locally_constant	unitary-test-depth,unitary-test-out	Finite local tests are locally constant on the entire completion
+unitary-test-compact	reduction	checked	Lemma 8.1	Manin.unitary_test_compact	unitary-test-out	Compact support from compactness of the local integer ring

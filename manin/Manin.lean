@@ -98,3 +98,4 @@ import Manin.UnitaryZeta
 import Manin.UnitaryTopology
 import Manin.UnitaryConjugate
 import Manin.UnitaryRestore
+import Manin.UnitaryTest

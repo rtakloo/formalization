@@ -653,3 +653,39 @@ run_cmd do
 #print axioms Manin.unitary_nested_tate_iff
 #check Manin.unitary_restored_cancellation
 #print axioms Manin.unitary_restored_cancellation
+#check Manin.unitary_small_powers
+#print axioms Manin.unitary_small_powers
+#check Manin.unitaryLocal_same
+#print axioms Manin.unitaryLocal_same
+#check Manin.unitaryLocal_ne
+#print axioms Manin.unitaryLocal_ne
+#check Manin.unitaryLocal_continuous
+#print axioms Manin.unitaryLocal_continuous
+#check Manin.unitaryLocal_conductor
+#print axioms Manin.unitaryLocal_conductor
+#check Manin.unitary_real_phase
+#print axioms Manin.unitary_real_phase
+#check Manin.unitary_complex_phase
+#print axioms Manin.unitary_complex_phase
+#check Manin.unitaryGaussian_continuous
+#print axioms Manin.unitaryGaussian_continuous
+#check Manin.unitaryGaussian_one_ne
+#print axioms Manin.unitaryGaussian_one_ne
+#check Manin.unitary_test_unit
+#print axioms Manin.unitary_test_unit
+#check Manin.unitary_test_away
+#print axioms Manin.unitary_test_away
+#check Manin.unitary_test_conductor
+#print axioms Manin.unitary_test_conductor
+#check Manin.unitary_test_support
+#print axioms Manin.unitary_test_support
+#check Manin.unitary_test_outside
+#print axioms Manin.unitary_test_outside
+#check Manin.unitary_test_one
+#print axioms Manin.unitary_test_one
+#check Manin.unitary_local_prime
+#print axioms Manin.unitary_local_prime
+#check Manin.unitary_test_locally_constant
+#print axioms Manin.unitary_test_locally_constant
+#check Manin.unitary_test_compact
+#print axioms Manin.unitary_test_compact
