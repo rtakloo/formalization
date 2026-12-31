@@ -45,12 +45,15 @@ def validate():
     sources = {p: p.read_text() for p in (ROOT / "Manin").rglob("*.lean")}
     sources[ROOT / "Manin.lean"] = (ROOT / "Manin.lean").read_text()
     names = set()
+    definitions = set()
     modules = {str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources}
     reachable = {"Manin"}
     for path, code in sources.items():
         if re.search(r"\b(sorry|admit|axiom|native_decide)\b", code):
             raise ValueError(f"review forbidden proof token in {path}")
         names.update("Manin." + n for n in re.findall(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", code, re.M))
+        definitions.update("Manin." + n for n in re.findall(
+            r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", code, re.M))
     todo = ["Manin"]
     while todo:
         code = sources[ROOT / (todo.pop().replace(".", "/") + ".lean")]
@@ -60,9 +63,12 @@ def validate():
                 todo.append(mod)
     if modules != reachable:
         raise ValueError(f"check library imports {modules ^ reachable}")
-    if checked != names or not checked:
-        raise ValueError(f"check theorem register {names ^ checked}")
-    print(f"{len(rows)} entries, {len(names)} theorem names, acyclic plan", flush=True)
+    if not names or not names <= checked or not checked <= names | definitions:
+        raise ValueError(f"check theorem/data register missing={names - checked}, unknown={checked - names - definitions}")
+    for row in rows.values():
+        if row["status"] == "checked" and row["lean"] in definitions - names and row["kind"] != "data":
+            raise ValueError(f"checked definition must be data: {row['id']}")
+    print(f"{len(rows)} entries, {len(names)} theorem names, {len(checked - names)} checked data definitions, acyclic plan", flush=True)
 
 
 if __name__ == "__main__":

@@ -13,23 +13,34 @@ run_cmd do
   let env ← getEnv
   let mut roots : Array Name := #[]
   let mut thms : Array String := #[]
+  let mut defs : Array String := #[]
   for m in env.header.moduleNames, md in env.header.moduleData do
     if (`Manin).isPrefixOf m then
       roots := roots ++ md.constNames
       for ci in md.constants do
+        if let .defnInfo info := ci then
+          defs := defs.push info.name.toString
         if let .thmInfo info := ci then
           let n := info.name
           if !isPrivateName n && !env.isProjectionFn n && (← findDeclarationRangesCore? n).isSome then
             thms := thms.push n.toString
   let mut expected : Array String := #[]
+  let mut expectedData : Array String := #[]
   for line in (← IO.FS.readFile "Dependencies.tsv").splitOn "\n" do
     let cols := line.splitOn "\t"
-    if cols[2]? == some "checked" then expected := expected.push cols[4]!
+    if cols[2]? == some "checked" then
+      if cols[1]? == some "data" then
+        expectedData := expectedData.push cols[4]!
+      else
+        expected := expected.push cols[4]!
   let extra := thms.filter fun n => !expected.contains n
   let missing := expected.filter fun n => !thms.contains n
   unless extra.isEmpty && missing.isEmpty do
     throwError "Unexpected theorem names {extra}, missing registered proofs {missing}"
-  logInfo m!"Matched {thms.size} public theorem names to the register"
+  let missingData := expectedData.filter fun n => !defs.contains n
+  unless missingData.isEmpty do
+    throwError "Missing registered data definitions {missingData}"
+  logInfo m!"Matched {thms.size} public theorem names and {expectedData.size} checked data definitions to the register"
   if roots.isEmpty then throwError "No Manin declarations found"
   let (_, s) := ((roots.forM CollectAxioms.collect).run env).run {}
   for a in s.axioms do
@@ -2173,7 +2184,17 @@ run_cmd do
     `Manin.big_closure_action,
     `Manin.big_conjugate_action,
     `Manin.big_closure_delete,
-    `Manin.big_closure_delete_weighted]
+    `Manin.big_closure_delete_weighted,
+    `Manin.big_single_factor,
+    `Manin.big_delete_product,
+    `Manin.big_sigmaFinite_of_prefix,
+    `Manin.big_prefix_height,
+    `Manin.big_prefix_sigmaFinite,
+    `Manin.big_prefix_sFinite,
+    `Manin.big_delete_coordinate,
+    `Manin.big_delete_at,
+    `Manin.big_deleted_height,
+    `Manin.big_deleted_place]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2216,7 +2237,7 @@ run_cmd do
     else
       logInfo m!"'{n}' depends on axioms: {axs.qsort Name.lt |>.toList}"
 
-/- Check direct references between registered theorem types and proof terms.
+/- Check direct references between registered theorem and data types and values.
 The work plan may record intermediate steps or extra prerequisites.
 This check intentionally follows register paths through open data nodes too.
 The separate name audit and check.py validate coverage and acyclicity. -/
@@ -2236,8 +2257,13 @@ run_cmd do
   for m in env.header.moduleNames, md in env.header.moduleData do
     if !(`Manin).isPrefixOf m then continue
     for ci in md.constants do
-      let .thmInfo info := ci | continue
-      let some src := ids[info.name.toString]? | continue
+      let source? : Option (Name × Expr × Expr) :=
+        match ci with
+        | .thmInfo info => some (info.name, info.value, info.type)
+        | .defnInfo info => some (info.name, info.value, info.type)
+        | _ => none
+      let some (name, value, type) := source? | continue
+      let some src := ids[name.toString]? | continue
       sources := sources + 1
       let mut seen : Std.HashSet String := {}
       let mut todo := graph[src]!
@@ -2250,16 +2276,16 @@ run_cmd do
           next := next ++ graph[id]!
         todo := next
       let mut counted : Std.HashSet String := {}
-      for dep in info.value.getUsedConstants ++ info.type.getUsedConstants do
+      for dep in value.getUsedConstants ++ type.getUsedConstants do
         let some dst := ids[dep.toString]? | continue
         if counted.contains dst then continue
         counted := counted.insert dst
         links := links + 1
         unless seen.contains dst do
-          throwError "Outside dependency plan: {info.name} ({src}) uses {dep} ({dst})"
+          throwError "Outside dependency plan: {name} ({src}) uses {dep} ({dst})"
   unless sources == ids.size && sources > 0 do
-    throwError "Found {sources} theorem sources for {ids.size} registered proofs"
-  logInfo m!"Checked {links} direct references among {sources} theorems against the dependency plan"
+    throwError "Found {sources} declaration sources for {ids.size} registered proofs and data"
+  logInfo m!"Checked {links} direct references among {sources} registered declarations against the dependency plan"
 
 #check Manin.isCompact_dualSlice
 #check Manin.count_asymptotic_of_formula5
@@ -4490,3 +4516,14 @@ run_cmd do
 #check Manin.big_conjugate_action
 #check Manin.big_closure_delete
 #check Manin.big_closure_delete_weighted
+#check Manin.big_single_factor
+#check Manin.big_delete_product
+#check Manin.big_sigmaFinite_of_prefix
+#check Manin.big_prefix_height
+#check Manin.big_prefix_sigmaFinite
+#check Manin.big_prefix_sFinite
+#check Manin.big_delete_coordinate
+#check Manin.big_delete_at
+#check Manin.big_deleted_height
+#check Manin.big_deleted_place
+#print axioms Manin.big_deleted_place

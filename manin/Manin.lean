@@ -875,3 +875,7 @@ import Manin.BigArithmeticCount
 import Manin.BigPackOpen
 import Manin.BigFiniteBalls
 import Manin.BigConjugate
+import Manin.BigDeleteProduct
+import Manin.BigPrefixFinite
+import Manin.BigDeleteCoordinate
+import Manin.BigDeletePlace

@@ -3456,7 +3456,7 @@ big-projected-marginal	lemma	checked	Theorem 10.1	Manin.big_projected_marginal	b
 big-tail-integral	lemma	checked	Theorem 10.1	Manin.big_tail_integral	big-weighted-finite,big-weighted-height	Identify the bad-base tail integral with the weighted local mass
 big-tail-weights	lemma	checked	Theorem 10.1	Manin.big_tail_weights	norm-powers	Put the summable tail bounds back on the original set of places
 big-projected-count	reduction	checked	Theorem 10.1	Manin.big_projected_count	big-coefficient-volume,big-coefficient-ratio,big-application,big-projected-marginal	Apply tightness and truncation using the projected local limits and the fixed-fiber counts
-big-tail-model	data	open	Theorem 10.1	-	big-tail-integral,big-tail-weights,norm-powers,big-local-comparison	Instantiate the big_tail_place construction from a raw one-place law, matching height product and the base integrality condition
+big-tail-model	data	open	Theorem 10.1	-	big-tail-integral,big-tail-weights,big-delete-at,big-deleted-height,big-deleted-place,big-raw-presentation,norm-powers,big-local-comparison	Instantiate big_deleted_place and big_tail_place from the actual raw Haar presentation, matching local height, integral-base condition and summable bad-base mass
 big-projection-model	data	open	Theorem 10.1	-	big-fiber-density,big-fiber-continuous,big-projection-law,big-projected-marginal,big-coefficient-ratio,big-tail-model,big-fixed-application,big-projected-count,big-packing-model	Identify the rational fibers and arithmetic coefficients, the local density product and packing neighborhood
 big-window-count	lemma	checked	Theorem 10.1	Manin.big_window_count	-	Transport the lattice count through a height-compatible parametrization of the rational fibers
 big-window-point-injective	lemma	checked	Theorem 10.1	Manin.big_window_point_injective	-	Right translation preserves distinct subgroup points
@@ -3489,3 +3489,13 @@ big-conjugate-action	lemma	checked	Theorem 10.1	Manin.big_conjugate_action	big-c
 big-closure-delete	lemma	checked	Theorem 10.1	Manin.big_closure_delete	-	Transfer the closed deletion into the local fiber closure
 big-closure-delete-weighted	lemma	checked	Theorem 10.1	Manin.big_closure_delete_weighted	big-closure-delete	An orbit-null deletion is still null for the tilted measure
 big-packing-model	data	open	Theorem 10.1	-	big-pack-open,big-finite-balls,big-conjugate-metric,big-conjugate-open,big-conjugate-action,big-closure-delete-weighted	Prove diagonal adelic discreteness, finite Haar volume of height balls, metric ratios, subgroup orbit embeddings and null deletion; separately prove that compact adelic base sets contain finitely many rational base points
+big-single-factor	lemma	checked	Theorem 10.1	Manin.big_single_factor	-	Extract one coordinate from a finite product of sigma finite measures
+big-delete-product	lemma	checked	Theorem 10.1	Manin.big_delete_product	big-single-factor	Compute the joint law of a selected coordinate and the image of the remaining factors
+big-sigma-finite-of-prefix	lemma	checked	Theorem 10.1	Manin.big_sigmaFinite_of_prefix	big-prefix-meas	Pull a countable exhaustion back along each prefix map
+big-prefix-height	lemma	checked	Theorem 10.1	Manin.big_prefix_height	height-measurable	Prove measurability of the restricted and finite coordinate sum
+big-prefix-sigma-finite	lemma	checked	Theorem 10.1	Manin.big_prefix_sigmaFinite	big-sigma-finite-of-prefix,big-haar-prefix	Deduce sigma finiteness from the Haar prefix laws
+big-prefix-s-finite	lemma	checked	Theorem 10.1	Manin.big_prefix_sFinite	big-prefix-sigma-finite	Supply the product measure instance for the raw restricted product
+big-delete-coordinate	lemma	checked	Theorem 10.1	Manin.big_delete_coordinate	big-delete-product	Separate the law of one coordinate from the remaining height vector
+big-delete-at	lemma	checked	Theorem 10.1	Manin.big_delete_at	big-prefix-s-finite,height-measurable,big-delete-coordinate	Enlarge the exceptional set to extract any fixed place from the raw presentation
+big-deleted-height	lemma	checked	Theorem 10.1	Manin.big_deleted_height	-	Recover the full height by multiplying the extracted height and the remaining factor
+big-deleted-place	data	checked	Theorem 10.1	Manin.big_deleted_place	big-delete-at,big-deleted-height,big-tail-integral	Construct a one-place deletion law from a raw Haar product presentation and explicit integral-base tail comparison
