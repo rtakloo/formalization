@@ -3353,9 +3353,53 @@ big-exceptional-fiber	reduction	checked	§10	Manin.big_exceptional_fiber	big-fib
 big-exceptional-of-ratios	reduction	checked	§10	Manin.big_exceptional_of_ratios	big-exceptional-group,big-exceptional-fiber,bounded,big-projection-eq,big-projection-mul,big-factor-mul	Derive the required translation estimate from local metric ratios on a compact model
 big-exceptional-coordinates	lemma	checked	§10	Manin.big_exceptional_coordinates	-	Obtain measurable log coordinates and lower bounds from continuous section norms
 big-exceptional-projection	lemma	checked	§10	Manin.big_exceptional_projection	big-projection-lower	Transfer lower bounds and finite positive mass to the projected law
-big-adelic-model	data	open	Proposition 11.1	-	big-adelic-input,big-adelic-test,big-box-volume,big-box-test,big-local-comparison	Realize the measured restricted product, critical field counts, tilted pushforward, projected height identity and local zeta normalizations for each actual adelic fiber
 big-local-model	data	open	Theorem 10.1	-	big-geometric-model,big-gain-uniform,first-contacts,big-critical-mass,big-local-comparison	Construct the critical contact cells and integral base and prove first-contact counts, higher-contact errors and summable bad-base bounds for the actual heights
-big-fibervolume-application	paper	open	Proposition 11.1	-	big-volume-simplex,big-test-height-limit,big-stage-of-angular,big-adelic-model,big-local-model	Instantiate the adelic heights and measures and prove angular, slab and local product limits with actual Euler factors
+big-prefix-meas	lemma	checked	Proposition 11.1	Manin.big_prefix_meas	-	Projection to an initial block of the restricted product is measurable
+big-stage-meas	lemma	checked	Proposition 11.1	Manin.big_stage_meas	ref-cylinder	Each tail reference condition defines a measurable cylinder
+big-prefix-restrict	lemma	checked	Proposition 11.1	Manin.big_prefix_restrict	big-prefix-meas	Recover longer initial marginals on each fixed stage by restriction
+big-prefix-unique	reduction	checked	Proposition 11.1	Manin.big_prefix_unique	ref-union,space-measurable,big-prefix-meas,big-prefix-restrict	Prove uniqueness of the global measure from its finite stage marginals
+big-map-density	lemma	checked	Proposition 11.1	Manin.big_map_density	-	Pull a density back through a measurable pushforward
+big-pi-integral	lemma	checked	Proposition 11.1	Manin.big_pi_integral	-	Integrate products of integrable real weights under specified sigma finite measures
+big-pi-density	lemma	checked	Proposition 11.1	Manin.big_pi_density	big-pi-integral	Identify the product of tilted measures on a finite block by its rectangles
+big-stage-product	lemma	checked	Proposition 11.1	Manin.big_stage_product	-	Reduce the real weight product to the unrestricted initial factors
+big-stage-measurable	lemma	checked	Proposition 11.1	Manin.big_stage_measurable	ref-eventual,big-stage-product	Deduce measurability of the product by eventual finite stabilization
+big-tilted-prefix	reduction	checked	Proposition 11.1	Manin.big_tilted_prefix	big-pi-density,big-map-density,big-prefix-meas,big-stage-meas,big-stage-product	Compute the initial marginals of the tilted measure from raw Haar marginals
+big-restricted-density	lemma	checked	Proposition 11.1	Manin.big_restricted_density	restricted-marginal,big-prefix-unique,big-tilted-prefix	Identify the global tilted measure by its finite reference cylinders
+big-density-map	reduction	checked	Proposition 11.1	Manin.big_density_map	big-pi-density,big-map-density,big-restricted-density,big-stage-measurable,big-stage-product	Tilt the raw presentation including the exceptional block and push to the group
+big-haar-box-sigma-finite	lemma	checked	Proposition 11.1	Manin.big_haar_box_sigmaFinite	-	Translate one open box of finite positive mass to obtain sigma finiteness
+big-haar-box	lemma	checked	Proposition 11.1	Manin.big_haar_box	big-haar-box-sigma-finite	Normalize two invariant measures using their common open box
+big-haar-box-pi	lemma	checked	Proposition 11.1	Manin.big_haar_box_pi	big-haar-box-sigma-finite,big-haar-box	Recover a finite product Haar measure by invariance and integral box mass one
+big-initial-meas	lemma	checked	Proposition 11.1	Manin.big_initial_meas	-	Lifting left translation on an initial block is measurable
+big-initial-invariant	lemma	checked	Proposition 11.1	Manin.big_initial_invariant	big-initial-meas,big-stage-meas,big-prefix-meas	Initial marginal on a reference stage is left invariant
+big-haar-prefix	lemma	checked	Proposition 11.1	Manin.big_haar_prefix	big-initial-invariant,big-haar-box-pi,big-prefix-meas	Recover all raw Haar marginals by translation invariance and a single normalization
+big-local-power-exp	lemma	checked	Proposition 11.1	Manin.big_local_power_exp	-	Express the local inverse height power as an exponential
+big-local-power-sum	lemma	checked	Proposition 11.1	Manin.big_local_power_sum	big-local-power-exp	A finite sum in the boundary coordinates gives a product of local weights
+big-local-power-add	lemma	checked	Proposition 11.1	Manin.big_local_power_add	big-local-power-exp	The local inverse power turns addition of coordinates into multiplication
+big-power-product	reduction	checked	Proposition 11.1	Manin.big_power_product	big-local-power-exp,big-local-power-add,big-local-power-sum,ref-sum,big-stage-product	Derive factorization of the actual height weight from addition of the original coordinates
+big-projected-sum	lemma	checked	Proposition 11.1	Manin.big_projected_sum	ref-sum	Recover the sum identity for the projected critical coordinates
+big-local-power-meas	lemma	checked	Proposition 11.1	Manin.big_local_power_meas	big-local-power-exp	The local inverse height weight is measurable in log coordinates
+big-raw-tilt	reduction	checked	Proposition 11.1	Manin.big_raw_tilt	big-haar-box-sigma-finite,big-local-power-exp,big-density-map,big-local-power-meas,big-haar-prefix,big-power-product	Derive the tilted pushforward from the unweighted adelic decomposition and integral box normalization
+big-one-point-embedding	lemma	checked	Proposition 11.1	Manin.big_one_point_embedding	-	Embed the product into the product of its one point compactifications
+big-extend-zero	lemma	checked	Proposition 11.1	Manin.big_extend_zero	-	Extend compactly supported continuous functions by zero on the ambient space
+big-compact-of-products	reduction	checked	Proposition 11.1	Manin.big_compact_of_products	big-one-point-embedding,probability-test,big-extend-zero,avg-test-span,big-dense-nonneg-products	Obtain convergence of compact tests from products of nonnegative coordinate functions
+big-weak-cutoff	lemma	checked	Proposition 11.1	Manin.big_weak_cutoff	-	Bound the loss in a bounded continuous test by the missing mass of a compact cutoff
+big-weak-of-compact	lemma	checked	Proposition 11.1	Manin.big_weak_of_compact	big-local-bump,big-weak-cutoff	Combine convergence of mass and of compact tests at a Radon probability
+big-weak-product	lemma	checked	Proposition 11.1	Manin.big_weak_product	big-weak-of-compact,big-compact-of-products	Pass from nonnegative products to weak convergence of finite measures
+big-weak-balls	lemma	checked	Proposition 11.1	Manin.big_weak_balls	big-weak-product	Prove eventual probability and weak convergence of the normalized height ball projections
+big-weak-places	lemma	checked	Proposition 11.1	Manin.big_weak_places	big-weak-balls	Apply the weak convergence result on any finite set of places
+big-weak-volume	reduction	checked	Proposition 11.1	Manin.big_weak_volume	big-weak-places,big-critical-card,big-product-test-limit,big-a-pos	Derive weak convergence to the product of the tilted local measures divided by their masses
+big-support	lemma	checked	Proposition 11.1	Manin.big_support	-	Place each fixed test in the exceptional block and insert one at the unused coordinates
+big-raw-block	reduction	checked	Proposition 11.1	Manin.big_raw_block	big-projection-nonneg,big-integral-hp,big-integral-ha,big-raw-tilt,norm-reference,big-projected-sum,big-adelic-input,big-support,big-adelic-test	Deduce the angular inputs for a prescribed finite product test from a raw presentation and local estimates
+big-volume-law	reduction	checked	Proposition 11.1	Manin.big_volume_law	big-base-weight-mass,big-raw-block,big-weak-volume,big-critical-card,big-volume-asymptotic,big-a-pos	Derive ball finiteness and asymptotics and weak convergence of all fixed finite marginals
+big-place-zeta-pos	lemma	checked	Proposition 11.1	Manin.big_place_zeta_pos	extension-zeta-pos	All local zeta factors are positive with archimedean factor one
+big-place-zeta	lemma	checked	Proposition 11.1	Manin.big_place_zeta	-	Match the local factors with the listed field factors on both blocks
+big-places-support	lemma	checked	Proposition 11.1	Manin.big_places_support	-	The infinite block avoids the finite test support
+big-places-block	lemma	checked	Proposition 11.1	Manin.big_places_block	big-places-support,fchar-count,big-place-zeta	Form a raw block from a listing, an ordinary ideal estimate and a local presentation
+big-places-of-cofinal	lemma	checked	Proposition 11.1	Manin.big_places_of_cofinal	big-places-block	Choose any cofinal family of presentations to cover every finite set of test places
+big-places	lemma	checked	Proposition 11.1	Manin.big_places	big-places-of-cofinal,places-list	Enlarge the exceptional set for the tests and enumerate its complement
+big-raw-presentation	data	open	Proposition 11.1	-	big-density-map,big-raw-tilt,big-places,big-local-model,big-geometric-model	Construct the unweighted Haar product, boundary height sum, integral normalizations and compatible finite test presentations on the group and each fiber
+big-adelic-model	data	open	Proposition 11.1	-	big-adelic-input,big-adelic-test,big-box-volume,big-box-test,big-local-comparison,big-raw-presentation,big-raw-block,big-places	Realize critical field counts, tilted pushforward, projected height and local zeta factors for each actual adelic fiber
+big-fibervolume-application	paper	open	Proposition 11.1	-	big-volume-simplex,big-test-height-limit,big-stage-of-angular,big-volume-law,big-weak-volume,big-adelic-model,big-local-model	Instantiate adelic heights and measures and prove volume, weak test and local product limits with actual Euler factors
 big-fiberrational-application	paper	open	Proposition 11.2	-	big-rational-of-mean,big-fixed-remove,big-fibervolume-application,big-geometric-model,big-local-model	Realize the rational fiber lattice, phase slices, tube laws, periodization, metric comparison and null closed complement for every fiber
 big-coefficient-identification	data	open	Theorem 10.1	-	big-explicit,big-fibervolume-application,big-fiberrational-application	Identify supplied local integrals, residues and zeta factors with the manuscript Euler-product coefficient on every rational fiber
 big-fiber-inputs	data	open	Theorem 10.1	-	big-fibervolume-application,big-fiberrational-application,big-coefficient-identification	Apply the two fixed-fiber results with their actual positive coefficients to every rational fiber meeting the open set
