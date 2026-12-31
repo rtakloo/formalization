@@ -161,3 +161,7 @@ import Manin.UnitaryLogBound
 import Manin.UnitaryPrescription
 import Manin.UnitaryResidual
 import Manin.UnitaryDivWeights
+import Manin.UnitaryLeast
+import Manin.UnitaryMargins
+import Manin.UnitaryEndpoint
+import Manin.UnitaryDeletion

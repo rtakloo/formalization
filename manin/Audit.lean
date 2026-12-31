@@ -1311,3 +1311,27 @@ run_cmd do
 #print axioms Manin.unitary_original_top
 #check Manin.unitary_div_weights
 #print axioms Manin.unitary_div_weights
+#check Manin.unitary_least_slot
+#print axioms Manin.unitary_least_slot
+#check Manin.unitary_slot_reciprocals
+#print axioms Manin.unitary_slot_reciprocals
+#check Manin.unitary_disjoint_control
+#print axioms Manin.unitary_disjoint_control
+#check Manin.unitary_margin_loss
+#print axioms Manin.unitary_margin_loss
+#check Manin.unitary_slot_margins
+#print axioms Manin.unitary_slot_margins
+#check Manin.unitary_endpoint
+#print axioms Manin.unitary_endpoint
+#check Manin.unitary_endpoint_slot
+#print axioms Manin.unitary_endpoint_slot
+#check Manin.unitary_endpoint_round
+#print axioms Manin.unitary_endpoint_round
+#check Manin.unitary_endpoint_final
+#print axioms Manin.unitary_endpoint_final
+#check Manin.unitary_endpoint_vanish
+#print axioms Manin.unitary_endpoint_vanish
+#check Manin.unitary_deletion_bound
+#print axioms Manin.unitary_deletion_bound
+#check Manin.unitary_deletion_small
+#print axioms Manin.unitary_deletion_small

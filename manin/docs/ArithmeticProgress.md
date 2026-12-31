@@ -414,3 +414,17 @@ Theorem `unitary_div_weights` proves convergence of the weight divided by the pr
 Independently of the division hypotheses, `unitary_prime_weight` is uniform over all primes and classes for sufficiently large original scales. Theorem `unitary_log_weight` gives the bound by a constant times 1 + ν log B from the rational Chebyshev estimate proved via the primorial. Inputs remain those of A37. Artin reciprocity is only needed when obtaining the distinguished choices with trivial class from A33.
 
 A38 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1379 public theorems and checked 2157 references across 2831 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A39 · done · Reciprocal sums and stability of margins
+
+Read bootstrap `0528a1dfd72319bf53635e49169ce0bd08245a86` under RUN with arithmetic parent `1c5d2891bb498aded2c0bed4b156b45da814ea89`.
+
+Theorem `unitary_disjoint_control` chooses fixed disjoint labeled slots for the completely split primes minus the finite exclusion set, using the explicit UnitaryChebotarev input. Take L = log B and r = 1 + γ. The bounds in `UnitarySlotControl` are simultaneous for every number of admissible rounds with sₖ ≤ (1−β) log L and exp sₖ ≤ L. The latter follows for L ≥ 1 and β ≥ 0. Theorem `unitary_least_slot` gives nonemptiness and log p ≥ L^β at the minimum. Both sums are bounded by C/s₀ with one constant for the fixed label family. Theorem `unitary_slot_margins` treats every coordinate and any fixed finite family of slope forms on log scales after up to two divisions per slot. Missing divisions use 1. Several labels may affect one coordinate.
+
+## A40 · done · Deletion tail and dyadic endpoints
+
+Read bootstrap `0528a1dfd72319bf53635e49169ce0bd08245a86` under RUN with arithmetic parent `1c5d2891bb498aded2c0bed4b156b45da814ea89`.
+
+For actual marked primes `unitary_deletion_bound` gives the tail from k+h with constant twice the number of labels, including the empty range. Theorem `unitary_deletion_small` gives a uniform little-o estimate relative to dₖ₊₁ for 0.9 r^h > r. Theorem `unitary_endpoint_slot` extracts the upper endpoint 2Q of a complete dyadic block. With the actual ceiling T, `unitary_endpoint_round` bounds (1 + log(2Q)/T)/(d′/2) by 2(L^(−β) + exp(−3γs)). At the final endpoint β = 2γ, `unitary_endpoint_final` and `unitary_endpoint_vanish` bound log(2Q)/T by L^(−2γ+8γ²) and prove decay for 0 < γ < 1/4. No literature input or prime power or contact estimates enter these bounds.
+
+A39 and A40 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1391 public theorems and checked 2174 references across 2853 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

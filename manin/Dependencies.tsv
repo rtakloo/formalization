@@ -1468,3 +1468,15 @@ unitary-log-weight	lemma	checked	§19	Manin.unitary_log_weight	unitary-prime-wei
 unitary-marking-linear	lemma	checked	§19	Manin.unitary_marking_linear	unitary-mem-places,prime-below,prime-divides	Distinguished primes give admissible labeled places
 unitary-original-top	lemma	checked	§19	Manin.unitary_original_top	ideal-norm	Recover divergence of original scales
 unitary-div-weights	lemma	checked	§19	Manin.unitary_div_weights	unitary-original-top,unitary-vary-classes,unitary-scalar,unitary-residual-limit,unitary-scalar-pos,unitary-volume-pos,unitary-prescription-population,unitary-div-volume,unitary-prescription-norm	Uniform prescribed divisibility weights
+unitary-least-slot	lemma	checked	§33	Manin.unitary_least_slot	unitary-slot-scale,unitary-slot-bounds	Nonempty slot and lower bounds for its least prime
+unitary-slot-reciprocals	lemma	checked	§33	Manin.unitary_slot_reciprocals	unitary-split-slot-size,unitary-round-bound,unitary-least-slot	Uniform reciprocal sums with finite exclusions
+unitary-disjoint-control	lemma	checked	§33	Manin.unitary_disjoint_control	unitary-labeled-slots,unitary-slot-reciprocals	Choose fixed disjoint labels with both bounds
+unitary-margin-loss	lemma	checked	§33	Manin.unitary_margin_loss	-	Half margin for simultaneous coordinate and slope conditions
+unitary-slot-margins	lemma	checked	§33	Manin.unitary_slot_margins	unitary-margin-loss,unitary-round-small,unitary-slot-bounds	Stability under two divisions per slot
+unitary-endpoint	lemma	checked	§33	Manin.unitary_endpoint	-	Dyadic upper endpoint divided by the ceiling parameter
+unitary-endpoint-slot	lemma	checked	§33	Manin.unitary_endpoint_slot	unitary-endpoint,unitary-mem-dyadic	Actual slot prime determines a full block
+unitary-endpoint-round	lemma	checked	§33	Manin.unitary_endpoint_round	unitary-endpoint	Endpoint contribution at half next depth
+unitary-endpoint-final	lemma	checked	§33	Manin.unitary_endpoint_final	unitary-endpoint	Final round power bound
+unitary-endpoint-vanish	lemma	checked	§33	Manin.unitary_endpoint_vanish	unitary-endpoint-final	Final endpoint contribution vanishes
+unitary-deletion-bound	lemma	checked	§33	Manin.unitary_deletion_bound	unitary-slot-bounds	Geometric tail including empty ranges
+unitary-deletion-small	lemma	checked	§33	Manin.unitary_deletion_small	unitary-deletion-bound	Uniform comparison with next depth
