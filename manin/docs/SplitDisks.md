@@ -1,0 +1,15 @@
+# Split disks in Lemma 6.3
+
+At a split prime the local calculation takes place over the p-adic integers. The normal parameter z lies in the maximal ideal, and the remaining d − 1 coordinates vary over their zero residue fibers. The [chart construction](../Manin/PadicModelFiber.lean) gives matching integral and generic lifts. It requires a proper model and an open affine chart with the given formally étale coordinates, normal zero at the chosen special point and an open embedding on generic points.
+
+## From the model to the orbit
+
+Over the specified stratum all other boundary components are excluded by properness. The [puncture test](../Manin/OrbitPuncture.lean) assumes the stated cover and disjointness and a pullback square for the chosen divisor. [The two tests](../Manin/PadicModelTest.lean) distinguish the nonzero normal, which detects the orbit, from the normal of valuation one, which detects first contact through reduction modulo the square of the maximal ideal.
+
+[The group disk](../Manin/PadicSchemeDisk.lean) requires the open embedding of the group with the prescribed image, the identification of the raw group measure with the restricted ambient measure, and the full fiber law. Use the raw measure given by inverse local height times Haar measure. [The tangential inclusion](../Manin/PadicTangentMap.lean) and [the full disk comparison](../Manin/PadicFullLaw.lean) transfer the ambient product law with unit density to these coordinates. Restricting to the orbit requires no prior boundary-nullity theorem. The normal factor 1/p enters only when rescaling z = pw on the contact set.
+
+## The phase and estimates
+
+[The section calculation](../Manin/PadicWitness.lean) uses the same lift to evaluate the numerator and normal. At a good residue point one needs the regular numerator nonzero modulo p and the principal expression on the chart. [The stratum estimate](../Manin/PadicStratumEstimate.lean) applies to the preimage of the scheme contact locus given these disk, continuity, order and numerator conclusions on the fibers. It proves that the tube is compact and open, computes its raw mass and gives the two bounds for normalized Haar measure when the logarithmic height is constant on the tube. It derives positive finite raw mass from the point lower bound, then applies [cancellation of the constant density](../Manin/TubeDensity.lean) to identify the conditional laws. It uses full support, a finite stratum with monic inclusion, the stated point estimates, the additive character kernel and continuity of the phase function, and the displayed lower bounds on p including p greater than the positive pole order.
+
+Use the open stratum of one selected geometric component, with the pole order m and point-count constants A and C independent of p. The chart comparison requires agreement of the two parametrizations after forgetting the tangential subtype tags. The global application still requires the field identification at each sufficiently large split place, actual compatible integral charts, metric and Haar normalizations, and a family of principal expressions with the uniform exceptional-point estimate.

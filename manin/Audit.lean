@@ -735,7 +735,33 @@ run_cmd do
     `Manin.unitary_complex_parameter,
     `Manin.unitary_matches_exists,
     `Manin.unitary_simultaneous,
-    `Manin.mellin_volume_zero]
+    `Manin.mellin_volume_zero,
+    `Manin.homeo_of_same_image,
+    `Manin.puncture_homeo,
+    `Manin.restrict_disk_comap,
+    `Manin.puncture_measure,
+    `Manin.padic_disk_of_intrinsic,
+    `Manin.padic_disk_on_orbit,
+    `Manin.padic_etale_fiber,
+    `Manin.padic_open_integer,
+    `Manin.padic_model_residue,
+    `Manin.padic_model_fiber,
+    `Manin.orbit_iff_not_model_factors,
+    `Manin.orbit_puncture,
+    `Manin.orbit_puncture_in_chart,
+    `Manin.padic_model_normal,
+    `Manin.padic_model_order,
+    `Manin.padic_scheme_order,
+    `Manin.padic_scheme_orbit,
+    `Manin.padic_orbit_witness,
+    `Manin.padic_orbit_principal_part,
+    `Manin.padic_stratum_disjoint,
+    `Manin.padic_stratum_contacts,
+    `Manin.padic_scheme_disk,
+    `Manin.padic_stratum_estimates,
+    `Manin.padic_tangent_measure_map,
+    `Manin.padic_tangent_map,
+    `Manin.padic_full_disk_law]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -1593,3 +1619,29 @@ run_cmd do
 #check Manin.unitary_matches_exists
 #check Manin.unitary_simultaneous
 #check Manin.mellin_volume_zero
+#check Manin.homeo_of_same_image
+#check Manin.puncture_homeo
+#check Manin.restrict_disk_comap
+#check Manin.puncture_measure
+#check Manin.padic_disk_of_intrinsic
+#check Manin.padic_disk_on_orbit
+#check Manin.padic_etale_fiber
+#check Manin.padic_open_integer
+#check Manin.padic_model_residue
+#check Manin.padic_model_fiber
+#check Manin.orbit_iff_not_model_factors
+#check Manin.orbit_puncture
+#check Manin.orbit_puncture_in_chart
+#check Manin.padic_model_normal
+#check Manin.padic_model_order
+#check Manin.padic_scheme_order
+#check Manin.padic_scheme_orbit
+#check Manin.padic_orbit_witness
+#check Manin.padic_orbit_principal_part
+#check Manin.padic_stratum_disjoint
+#check Manin.padic_stratum_contacts
+#check Manin.padic_scheme_disk
+#check Manin.padic_stratum_estimates
+#check Manin.padic_tangent_measure_map
+#check Manin.padic_tangent_map
+#check Manin.padic_full_disk_law
