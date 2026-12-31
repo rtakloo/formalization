@@ -1191,7 +1191,43 @@ run_cmd do
     `Manin.biquad_detection,
     `Manin.biquad_table,
     `Manin.biquad_brauer_all,
-    `Manin.biquad_brauer_proper]
+    `Manin.biquad_brauer_proper,
+    `Manin.biquad_on_orbit_fixed,
+    `Manin.biquad_orbit_map_zero,
+    `Manin.biquad_orbit_map_injective,
+    `Manin.biquad_orbit_map_range,
+    `Manin.biquad_orbit_map_index,
+    `Manin.biquad_orbit_map_basis,
+    `Manin.biquad_orbit_volume,
+    `Manin.biquad_split_preserving,
+    `Manin.biquad_boundary_volume,
+    `Manin.biquad_simplex_slice,
+    `Manin.biquad_simplex_integral,
+    `Manin.biquad_simplex_volume,
+    `Manin.biquad_simplex,
+    `Manin.biquad_slice_chart_map,
+    `Manin.biquad_slice_anticanonical,
+    `Manin.biquad_slice_dual,
+    `Manin.biquad_slice_directions,
+    `Manin.biquad_alpha_index,
+    `Manin.biquad_alpha,
+    `Manin.biquad_alpha_of_sequence,
+    `Manin.biquad_infinity_differential,
+    `Manin.biquad_infinity_kaehler,
+    `Manin.biquad_infinity_det,
+    `Manin.biquad_infinity_jacobian,
+    `Manin.biquad_infinity_pole,
+    `Manin.biquad_infinity_valuation,
+    `Manin.biquad_toric_log_product,
+    `Manin.biquad_toric_log_power,
+    `Manin.biquad_toric_change,
+    `Manin.biquad_toric_chart,
+    `Manin.biquad_toric_pole,
+    `Manin.biquad_toric_parameter,
+    `Manin.biquad_pairing_order,
+    `Manin.biquad_group_two,
+    `Manin.biquad_not_dense,
+    `Manin.biquad_conclusion]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2505,3 +2541,39 @@ run_cmd do
 #check Manin.biquad_table
 #check Manin.biquad_brauer_all
 #check Manin.biquad_brauer_proper
+#check Manin.biquad_on_orbit_fixed
+#check Manin.biquad_orbit_map_zero
+#check Manin.biquad_orbit_map_injective
+#check Manin.biquad_orbit_map_range
+#check Manin.biquad_orbit_map_index
+#check Manin.biquad_orbit_map_basis
+#check Manin.biquad_orbit_volume
+#check Manin.biquad_split_preserving
+#check Manin.biquad_boundary_volume
+#check Manin.biquad_simplex_slice
+#check Manin.biquad_simplex_integral
+#check Manin.biquad_simplex_volume
+#check Manin.biquad_simplex
+#check Manin.biquad_slice_chart_map
+#check Manin.biquad_slice_anticanonical
+#check Manin.biquad_slice_dual
+#check Manin.biquad_slice_directions
+#check Manin.biquad_alpha_index
+#check Manin.biquad_alpha
+#check Manin.biquad_alpha_of_sequence
+#check Manin.biquad_infinity_differential
+#check Manin.biquad_infinity_kaehler
+#check Manin.biquad_infinity_det
+#check Manin.biquad_infinity_jacobian
+#check Manin.biquad_infinity_pole
+#check Manin.biquad_infinity_valuation
+#check Manin.biquad_toric_log_product
+#check Manin.biquad_toric_log_power
+#check Manin.biquad_toric_change
+#check Manin.biquad_toric_chart
+#check Manin.biquad_toric_pole
+#check Manin.biquad_toric_parameter
+#check Manin.biquad_pairing_order
+#check Manin.biquad_group_two
+#check Manin.biquad_not_dense
+#check Manin.biquad_conclusion

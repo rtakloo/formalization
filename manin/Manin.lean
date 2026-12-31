@@ -569,3 +569,13 @@ import Manin.BiquadRational
 import Manin.BiquadRows
 import Manin.BiquadDetection
 import Manin.BiquadTable
+import Manin.BiquadOrbitMap
+import Manin.BiquadCovolume
+import Manin.BiquadSimplex
+import Manin.BiquadSliceChart
+import Manin.BiquadSlice
+import Manin.BiquadAlpha
+import Manin.BiquadInfinity
+import Manin.BiquadToric
+import Manin.BiquadDuality
+import Manin.BiquadConclusion

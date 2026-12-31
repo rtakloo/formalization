@@ -2467,3 +2467,39 @@ biquad-detection	reduction	checked	Example 9.3	Manin.biquad_detection	biquad-rat
 biquad-table	lemma	checked	Example 9.3	Manin.biquad_table	biquad-classes-two,biquad-kernel-of-full,biquad-kernel-of-proper	Derive the numerical table from the shifted kernel comparisons
 biquad-brauer-all	lemma	checked	Example 9.3	Manin.biquad_brauer_all	tor-dense	Trivial detected character group gives the whole Brauer set
 biquad-brauer-proper	lemma	checked	Example 9.3	Manin.biquad_brauer_proper	tor-dense	Two detected characters give a single nontrivial equation and a proper Brauer set
+biquad-on-orbit-fixed	lemma	checked	Example 9.3	Manin.biquad_on_orbit_fixed	-	The function induced by an orbit function is invariant
+biquad-orbit-map-zero	lemma	checked	Example 9.3	Manin.biquad_orbit_map_zero	biquad-on-orbit-fixed,biquad-invariant-zero	Only the zero orbit function has trivial class in the Picard lattice
+biquad-orbit-map-injective	lemma	checked	Example 9.3	Manin.biquad_orbit_map_injective	biquad-orbit-map-zero	Boundary orbit sums are independent over the integers
+biquad-orbit-map-range	lemma	checked	Example 9.3	Manin.biquad_orbit_map_range	biquad-on-orbit-fixed	The orbit map has image equal to the invariant boundary image
+biquad-orbit-map-index	lemma	checked	Example 9.3	Manin.biquad_orbit_map_index	biquad-index,biquad-orbit-map-range	The image of the free orbit lattice has index four
+biquad-orbit-map-basis	lemma	checked	Example 9.3	Manin.biquad_orbit_map_basis	biquad-orbit-fixed,biquad-on-orbit-fixed	Send a coordinate basis vector to its orbit class
+biquad-orbit-volume	reduction	checked	Example 9.3	Manin.biquad_orbit_volume	tor-dual-matrix,biquad-orbit-map-basis,tor-index-trans,biquad-orbit-map-injective,biquad-orbit-map-index,tor-index-measure	The dual map in orbit coordinates scales normalized volume by one fourth
+biquad-split-preserving	lemma	checked	Example 9.3	Manin.biquad_split_preserving	-	Separate the distinguished coordinate and preserve the product volume
+biquad-boundary-volume	reduction	checked	Example 9.3	Manin.biquad_boundary_volume	biquad-orbit-map-basis,tor-dual-matrix,biquad-split-preserving,biquad-orbit-volume	Evaluate on the toric orbit classes and the distinguished hyperplane
+biquad-simplex-slice	lemma	checked	Example 9.3	Manin.biquad_simplex_slice	-	Slice the simplex at the first coordinate
+biquad-simplex-integral	lemma	checked	Example 9.3	Manin.biquad_simplex_integral	-	Integrate the resulting power with the factorial denominator
+biquad-simplex-volume	lemma	checked	Example 9.3	Manin.biquad_simplex_volume	biquad-simplex-slice,biquad-simplex-integral	Compute the volume of the nonnegative simplex with arbitrary nonnegative bound
+biquad-simplex	lemma	checked	Example 9.3	Manin.biquad_simplex	biquad-simplex-volume	Compute the volume of the unit simplex including dimension zero
+biquad-slice-chart-map	lemma	checked	Example 9.3	Manin.biquad_slice_chart_map	-	Compute the pushforward under the anticanonical coordinate change
+biquad-slice-anticanonical	lemma	checked	Example 9.3	Manin.biquad_slice_anticanonical	-	Identify the height with evaluation on the weighted boundary sum
+biquad-slice-dual	lemma	checked	Example 9.3	Manin.biquad_slice_dual	-	Describe the dual region by nonnegative boundary evaluations
+biquad-slice-directions	lemma	checked	Example 9.3	Manin.biquad_slice_directions	-	Identify the transverse directions at height one with the unit simplex
+biquad-alpha-index	reduction	checked	Example 9.3	Manin.biquad_alpha_index	biquad-slice-chart-map,quotient,biquad-slice-directions,biquad-simplex	Compute the quotient slice volume at any positive lattice index
+biquad-alpha	lemma	checked	Example 9.3	Manin.biquad_alpha	biquad-alpha-index	Specialize the quotient volume to index four
+biquad-alpha-of-sequence	lemma	checked	Example 9.3	Manin.biquad_alpha_of_sequence	biquad-boundary-volume,biquad-alpha,biquad-slice-dual	Derive the slice volume from the geometric exact sequence and normalized Picard coordinates
+biquad-infinity-differential	lemma	checked	Example 9.3	Manin.biquad_infinity_differential	-	Compute all derivatives of the projective transition functions
+biquad-infinity-kaehler	lemma	checked	Example 9.3	Manin.biquad_infinity_kaehler	biquad-infinity-differential	Express the projective transition in universal differentials
+biquad-infinity-det	lemma	checked	Example 9.3	Manin.biquad_infinity_det	-	The projective transition determinant is minus the fifth inverse power
+biquad-infinity-jacobian	lemma	checked	Example 9.3	Manin.biquad_infinity_jacobian	biquad-infinity-differential,biquad-infinity-det	Compute the projective Jacobian in chart partials
+biquad-infinity-pole	lemma	checked	Example 9.3	Manin.biquad_infinity_pole	biquad-infinity-det	Clearing five powers gives a unit and fewer cannot suffice
+biquad-infinity-valuation	lemma	checked	Example 9.3	Manin.biquad_infinity_valuation	biquad-infinity-det	Compute the order-five pole when the coordinate is a normalized uniformizer
+biquad-toric-log-product	lemma	checked	Example 9.3	Manin.biquad_toric_log_product	-	The logarithmic derivative turns finite products into sums
+biquad-toric-log-power	lemma	checked	Example 9.3	Manin.biquad_toric_log_power	-	The logarithmic derivative transforms integer powers into multiples
+biquad-toric-change	lemma	checked	Example 9.3	Manin.biquad_toric_change	biquad-toric-log-product,biquad-toric-log-power	Compute the logarithmic Jacobian after a monomial change of variables
+biquad-toric-chart	lemma	checked	Example 9.3	Manin.biquad_toric_chart	biquad-toric-change	Evaluate the logarithmic Jacobian in chart partials
+biquad-toric-pole	lemma	checked	Example 9.3	Manin.biquad_toric_pole	biquad-toric-chart	Deduce the simple pole in a unimodular chart from the coordinate valuations
+biquad-toric-parameter	lemma	checked	Example 9.3	Manin.biquad_toric_parameter	biquad-toric-pole	Compute the valuations at a principal height-one prime
+biquad-pairing-order	lemma	checked	Example 9.3	Manin.biquad_pairing_order	-	A finite group has the same order as a group identified with its character dual
+biquad-group-two	lemma	checked	Example 9.3	Manin.biquad_group_two	-	Identify any abelian group of order two with the integers modulo two
+biquad-not-dense	lemma	checked	Example 9.3	Manin.biquad_not_dense	-	Reciprocity and properness of the Brauer set obstruct density of rational points
+biquad-conclusion	reduction	checked	Example 9.3	Manin.biquad_conclusion	biquad-detection,biquad-pairing-order,biquad-evaluation-order,biquad-rational-rows,biquad-brauer-proper,biquad-not-dense,biquad-group-two,biquad-brauer-all	Use the continuous localization calculation to derive both rows and the conclusions on adelic points under the stated comparisons
