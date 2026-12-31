@@ -684,3 +684,7 @@ import Manin.UnitaryDivRatio
 import Manin.UnitaryEnlarged
 import Manin.UnitaryStrip
 import Manin.UnitaryStrips
+import Manin.UnitaryContactWeight
+import Manin.UnitaryGrid
+import Manin.UnitaryScaleCost
+import Manin.UnitaryScalePower

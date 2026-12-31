@@ -1564,7 +1564,23 @@ run_cmd do
     `Manin.unitary_enlarged_prescription,
     `Manin.unitary_enlarged_bound,
     `Manin.unitary_enlarged_card,
-    `Manin.unitary_enlarged_unused]
+    `Manin.unitary_enlarged_unused,
+    `Manin.unitary_grid,
+    `Manin.unitary_round_error,
+    `Manin.unitary_grid_admissible,
+    `Manin.unitary_grid_slots,
+    `Manin.unitary_scale_of_slot,
+    `Manin.unitary_scale_bounds,
+    `Manin.unitary_scale_gap,
+    `Manin.unitary_scale_cost,
+    `Manin.unitary_scale_beta,
+    `Manin.unitary_scale_power,
+    `Manin.unitary_scale_depth,
+    `Manin.unitary_scale_decay,
+    `Manin.unitary_contact_weights,
+    `Manin.unitary_contact_restrict,
+    `Manin.unitary_split_contact,
+    `Manin.unitary_full_contact]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -3251,3 +3267,19 @@ run_cmd do
 #check Manin.unitary_enlarged_bound
 #check Manin.unitary_enlarged_card
 #check Manin.unitary_enlarged_unused
+#check Manin.unitary_grid
+#check Manin.unitary_round_error
+#check Manin.unitary_grid_admissible
+#check Manin.unitary_grid_slots
+#check Manin.unitary_scale_of_slot
+#check Manin.unitary_scale_bounds
+#check Manin.unitary_scale_gap
+#check Manin.unitary_scale_cost
+#check Manin.unitary_scale_beta
+#check Manin.unitary_scale_power
+#check Manin.unitary_scale_depth
+#check Manin.unitary_scale_decay
+#check Manin.unitary_contact_weights
+#check Manin.unitary_contact_restrict
+#check Manin.unitary_split_contact
+#check Manin.unitary_full_contact
