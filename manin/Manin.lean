@@ -287,3 +287,17 @@ import Manin.PadicDiskMass
 import Manin.PadicCompact
 import Manin.PadicCompactTube
 import Manin.PadicJoint
+import Manin.LocalFiber
+import Manin.LocalMass
+import Manin.LocalSquare
+import Manin.LocalTopology
+import Manin.LocalHaar
+import Manin.LocalDigits
+import Manin.PlaceCompact
+import Manin.PlaceNorm
+import Manin.PlaceReduction
+import Manin.PlaceHaar
+import Manin.LocalChart
+import Manin.PadicLocal
+import Manin.LocalModelMass
+import Manin.PlaceTube

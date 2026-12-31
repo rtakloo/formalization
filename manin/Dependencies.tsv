@@ -1096,7 +1096,7 @@ shell-fraction	lemma	checked	Lemma 6.3	Manin.shell_exceptional_fraction	-	Bound 
 shell-count	lemma	checked	Lemma 6.3	Manin.shell_point_lower	-	A square root error gives the required lower bound at large primes
 shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,tube-bad,shell-fraction	Normalized probability of the complement of the good fibers
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
-tube-model	data	open	Lemma 6.2	Manin.contactTube	local-fibers,local-orders	Realize integral translation, second reduction and the metric on smooth boundary charts
+tube-model	data	open	Lemma 6.2	Manin.LocalModelDisk	local-fibers,local-orders,vchart-place-tube,vchart-place-measure	Construct smooth integral charts with the uncorrected local measure, second reduction and integral translation law
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
 shell-model	data	open	Lemma 6.3	Manin.PadicDisk	nil-completion,pdisk-frame,pdisk-raw,pdisk-compact-tube,pdisk-relative,pdisk-height,pdisk-stable,pchart-tube,pdisk-joint-limit,pdisk-joint-quotient,pchart-series,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Match the raw measure to the integral metric charts and identify the character, regular numerators and uniform point counts on the selected component
 shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
@@ -1171,7 +1171,7 @@ nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
 nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-completion,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and transport the character, Haar measure and component data through the completion isometries
-nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,pdisk-nil,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
+nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,nil-chart-disks,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
 nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
@@ -1577,3 +1577,39 @@ pdisk-joint-normal	lemma	checked	Lemma 6.3	Manin.padic_joint_normal	-	Specialize
 pdisk-joint-polynomial	lemma	checked	Lemma 6.3	Manin.padic_joint_polynomial	pdisk-joint-normal,pchart-polynomial	An integral polynomial has constant residue and preserves normal congruences
 pdisk-joint-limit	reduction	checked	Lemma 6.3	Manin.padic_joint_limit	pdisk-joint-normal,pchart-limit,pchart-open,pdisk-joint-polynomial	Pointwise polynomial limits preserve normal congruences and have the residue at the chart center
 pdisk-joint-quotient	lemma	checked	Lemma 6.3	Manin.padic_joint_quotient	pdisk-joint-normal,pchart-rational,pdisk-joint-polynomial	Regular quotients with denominator a unit at the center have common residue and preserve normal congruences
+vchart-fiber	lemma	checked	Lemma 6.2	Manin.local_fiber_measureReal	-	Reduction modulo a principal prime gives equal probability to each residue
+vchart-nonzero	lemma	checked	Lemma 6.2	Manin.local_nonzero_measureReal	vchart-fiber	Compute the mass of the nonzero residue locus
+vchart-step	lemma	checked	Lemma 6.2	Manin.local_step_measureReal	-	Passing from a principal ideal to its product with the uniformizer divides the mass by the residue cardinality
+vchart-shell	lemma	checked	Lemma 6.2	Manin.local_shell_measureReal	vchart-step,vchart-fiber	Subtract second order from positive order to compute the mass of exact order one
+vchart-cell	lemma	checked	Lemma 6.2	Manin.local_contact_measureReal	vchart-fiber,vchart-shell	Compute the mass in dimension d by multiplying the normal mass by the centered transverse factors
+vchart-contact	lemma	checked	Lemma 6.2	Manin.local_contact_relative	tube-proportion,tube-mass,vchart-cell	Combine the uncorrected measures of disjoint cells and divide by total mass
+vchart-bijection	lemma	checked	Lemma 6.2	Manin.local_square_bijective	-	Two residue digits parametrize the quotient by the square as a set
+vchart-finite	lemma	checked	Lemma 6.2	Manin.local_square_finite	vchart-bijection	The second quotient is finite for a finite residue ring
+vchart-square	lemma	checked	Lemma 6.2	Manin.local_square_card	vchart-bijection	The second quotient has cardinality the square of the first
+vchart-locally-constant	lemma	checked	Lemma 6.2	Manin.local_reduction_locallyConstant	-	Reduction on a compact topological ring with principal reduction ideal and finite residue ring is locally constant
+vchart-clopen	lemma	checked	Lemma 6.2	Manin.local_fiber_isClopen	vchart-locally-constant	The residue fibers are clopen
+vchart-second	lemma	checked	Lemma 6.2	Manin.local_square_locallyConstant	vchart-finite,vchart-locally-constant	Reduction modulo the square is locally constant
+vchart-second-clopen	lemma	checked	Lemma 6.2	Manin.local_square_isClopen	vchart-second	The elements divisible by the square form a clopen set
+vchart-probability	lemma	checked	Lemma 6.2	Manin.local_integer_probability	-	Normalize additive measure on the whole compact ring
+vchart-haar	lemma	checked	Lemma 6.2	Manin.local_integer_haar	-	Identify the normalized measure as additive Haar measure
+vchart-haar-shell	reduction	checked	Lemma 6.2	Manin.local_haar_shell	vchart-haar,vchart-probability,vchart-shell,vchart-clopen,vchart-second-clopen	Compute the Haar mass of the order one shell using clopen fibers
+vchart-haar-cell	reduction	checked	Lemma 6.2	Manin.local_haar_contact	vchart-haar,vchart-probability,vchart-cell,vchart-clopen,vchart-second-clopen	Compute the product mass for the chart at one reduction point
+vchart-digits	lemma	checked	Lemma 6.2	Manin.local_digit_cover	-	Produce finite representatives modulo every power using a section of the residue map
+vchart-compact	lemma	checked	Lemma 6.2	Manin.local_integer_compact	vchart-digits	Prove compactness of the integer ball from finite approximations and completeness
+vchart-ball	lemma	checked	Lemma 6.2	Manin.place_integer_ball	-	Identify the local integers with the closed unit ball in the completion
+vchart-compact-ring	lemma	checked	Lemma 6.2	Manin.place_compact_of_residue	vchart-compact,vchart-ball	Compactness of the completed integer ring from a principal maximal ideal and finite residue field
+vchart-norm	lemma	checked	Lemma 6.2	Manin.place_uniformizer_norm	-	Convert the multiplicative valuation of the uniformizer to the normalized absolute value
+vchart-first	lemma	checked	Lemma 6.2	Manin.place_order_one_norm	vchart-norm	The absolute value at order one is the reciprocal of the ideal norm
+vchart-generator	lemma	checked	Lemma 6.2	Manin.place_uniformizer_valuation	-	Construct a local uniformizer with the required valuation and residue kernel
+vchart-kernel	lemma	checked	Lemma 6.2	Manin.place_uniformizer	vchart-generator	The maximal ideal of the completed integer ring is generated by a nonzero element
+vchart-denominator	lemma	checked	Lemma 6.2	Manin.place_clear_denominator	-	Clear the denominator of a locally integral global element with a multiplier congruent to one
+vchart-global-kernel	lemma	checked	Lemma 6.2	Manin.place_global_kernel	-	The global reduction into the completed residue field has the specified prime as kernel
+vchart-surjective	lemma	checked	Lemma 6.2	Manin.place_global_surjective	vchart-denominator,vchart-global-kernel	Density and denominator clearing lift every completed residue to a global integer
+vchart-residue	lemma	checked	Lemma 6.2	Manin.place_residue_card	vchart-surjective,vchart-global-kernel	The cardinality of the completed residue field equals the ideal norm
+vchart-place-compact	lemma	checked	Lemma 6.2	Manin.place_integer_compact	vchart-kernel,vchart-compact-ring,vchart-residue	The completed integer ring at any finite place is compact
+vchart-place-measure	reduction	checked	Lemma 6.2	Manin.place_haar_contact	vchart-place-compact,vchart-kernel,vchart-residue,vchart-haar,vchart-probability,vchart-second,vchart-square,vchart-haar-shell,vchart-haar-cell	Choose Haar probability and a uniformizer with both reduction and measure formulas at every dimension
+vchart-restrict	lemma	checked	Lemma 6.2	Manin.local_contact_restrict	-	Restrict the whole centered product to the order one shell
+vchart-map	lemma	checked	Lemma 6.2	Manin.local_contact_map	vchart-restrict,pchart-transport-subset	Use the unit metric density and second reduction to obtain the first contact measure law
+nil-chart-disks	reduction	checked	Corollary 6.4	Manin.nil_local_chart_of_disks	metric-open,pdisk-compact-tube,pdisk-norm,pdisk-nil	Assemble the actual one-place operator input from the disk charts and the disintegration and action identities
+vchart-model	reduction	checked	Lemma 6.2	Manin.local_model_mass	vchart-haar,vchart-probability,vchart-clopen,vchart-second-clopen,vchart-contact,vchart-map	Derive the relative tube formula from full local model disks and the second reduction
+vchart-place-tube	reduction	checked	Lemma 6.2	Manin.place_tube_measure	vchart-place-compact,vchart-generator,vchart-haar,vchart-probability,vchart-first,tube-clopen,vchart-model,vchart-residue	Choose the finite-place normal scale and Haar probability before applying the relative tube formula

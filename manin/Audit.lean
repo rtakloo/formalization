@@ -370,7 +370,30 @@ run_cmd do
     `Manin.padic_contact_compact,
     `Manin.padic_compact_open_tube,
     `Manin.padic_joint_limit,
-    `Manin.padic_joint_quotient]
+    `Manin.padic_joint_quotient,
+    `Manin.local_fiber_measureReal,
+    `Manin.local_step_measureReal,
+    `Manin.local_shell_measureReal,
+    `Manin.local_contact_measureReal,
+    `Manin.local_square_bijective,
+    `Manin.local_square_card,
+    `Manin.local_square_locallyConstant,
+    `Manin.local_haar_contact,
+    `Manin.local_digit_cover,
+    `Manin.local_integer_compact,
+    `Manin.place_compact_of_residue,
+    `Manin.place_uniformizer_norm,
+    `Manin.place_order_one_norm,
+    `Manin.place_uniformizer_valuation,
+    `Manin.place_clear_denominator,
+    `Manin.place_global_surjective,
+    `Manin.place_residue_card,
+    `Manin.place_integer_compact,
+    `Manin.place_haar_contact,
+    `Manin.local_contact_map,
+    `Manin.nil_local_chart_of_disks,
+    `Manin.local_model_mass,
+    `Manin.place_tube_measure]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -863,3 +886,26 @@ run_cmd do
 #check Manin.padic_compact_open_tube
 #check Manin.padic_joint_limit
 #check Manin.padic_joint_quotient
+#check Manin.local_fiber_measureReal
+#check Manin.local_step_measureReal
+#check Manin.local_shell_measureReal
+#check Manin.local_contact_measureReal
+#check Manin.local_square_bijective
+#check Manin.local_square_card
+#check Manin.local_square_locallyConstant
+#check Manin.local_haar_contact
+#check Manin.local_digit_cover
+#check Manin.local_integer_compact
+#check Manin.place_compact_of_residue
+#check Manin.place_uniformizer_norm
+#check Manin.place_order_one_norm
+#check Manin.place_uniformizer_valuation
+#check Manin.place_clear_denominator
+#check Manin.place_global_surjective
+#check Manin.place_residue_card
+#check Manin.place_integer_compact
+#check Manin.place_haar_contact
+#check Manin.local_contact_map
+#check Manin.nil_local_chart_of_disks
+#check Manin.local_model_mass
+#check Manin.place_tube_measure

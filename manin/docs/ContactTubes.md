@@ -2,6 +2,8 @@
 
 These are conditional results for [Lemmas 6.2 and 6.3](https://arxiv.org/pdf/2612.37749v1). The remaining geometric inputs include the integral charts, the character comparison and uniform bounds across split places. None of these inputs is a Lean axiom.
 
+The [finite-place calculation](PlaceTubes.md) supplies the arithmetic of the first and second reductions and derives the mass from the local coordinate law.
+
 ## Mass and height
 
 [ContactTube](../Manin/ContactTube.lean) models reduction modulo the square of a good prime. The projection to the first residue point must lie in the smooth open away from other branches. Of the q normal residues, one gives contact of order at least two and is excluded. Local constancy gives clopenness. Stability follows when integral right translation acts on the second reduction, preserves the chosen open, and preserves the excluded residue condition. The metric identities with a parameter of absolute value 1/q give the logarithmic coordinate and local height.
