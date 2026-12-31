@@ -214,3 +214,12 @@ import Manin.SplitNorm
 import Manin.DegreeOneSplit
 import Manin.NilSplitting
 import Manin.NilFromPrimes
+import Manin.EulerReciprocals
+import Manin.IdealDivergence
+import Manin.PrimeIdealSum
+import Manin.PrimeLower
+import Manin.GaloisSplit
+import Manin.LatticeBox
+import Manin.LatticeDensity
+import Manin.GaloisReciprocals
+import Manin.NilFromGalois

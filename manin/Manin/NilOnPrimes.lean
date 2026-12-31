@@ -48,7 +48,7 @@ def NilAtPrimes (dg : Measure D) (π : Measure X)
 
 theorem nil_family_of_primes {Q : Set ℕ}
     (hw : ∀ v, Measurable (w v)) (hpres : NilPresentation F ρ μ η w ν u' y ∅)
-    (hQ : NilPrimeSet Q)
+    (hQ : (¬ Summable (fun p : Q => (p.val : ℝ)⁻¹)))
     (hp : ∀ᶠ p : Q in cofinite, ∃ a : HeightOneSpectrum (𝓞 K), Ideal.absNorm a.asIdeal = p.val)
     (h : NilAtPrimes dg π x y u κ R χ L μ η (fun v g => e (w v g)) Q) :
     NilResidueFamily dg π x y u κ R χ L μ η (fun v g => e (w v g)) := by

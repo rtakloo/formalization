@@ -1170,7 +1170,7 @@ nil-chebotarev	literature	reference	Corollary 6.4	-	-	Thorner and Zaman 2019 Sec
 nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 on height-one localizations of a Noetherian normal domain
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-normal,nil-proper,geometry	Locate a pole of each nonzero additive homomorphism on a geometric boundary divisor
-nil-split-family	data	open	Corollary 6.4	-	nil-chebotarev,nil-split-set,nil-split-actual,nil-family-primes,nil-density-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and verify the fixed-field count, local completion identifications and component data
+nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and verify the local completion identifications and component data
 nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
@@ -1254,7 +1254,7 @@ nil-smooth-error	reduction	checked	§6	Manin.nil_smooth_error	nil-rescaled-count
 nil-smooth-one	lemma	checked	§6	Manin.nil_smooth_joint_one	nil-smooth-fixed,window,nil-smooth-error	Joint convergence for the smoothed sum at the identity
 nil-smooth-all	reduction	checked	§6	Manin.nil_smooth_uniform	nil-joint-uniform,nil-smooth-invariant,nil-joint-transport,nil-smooth-one,nil-shift-data,nil-smooth-mul	Deduce the smoothed distribution uniformly on all translates
 nil-uniform-distribution	reduction	checked	§6	Manin.nil_translates_of_actions	nil-box-coordinates,nil-volume-order,nil-both,nil-scaled-support,nil-fixed,nil-volume-box,nil-angle-all,window,nil-exp-cutoff,nil-smooth-all	Obtain sharp and smoothed angular limits on all translates from the same hypotheses as the counting application at the identity
-nil-local-tests	paper	open	§6	-	nil-translates,nil-end-primes	Identify the pointwise orbit maps, local tests and Borel product topology for the arithmetic data
+nil-local-tests	paper	open	§6	-	nil-translates,nil-end-galois	Identify the pointwise orbit maps, local tests and Borel product topology for the arithmetic data
 nil-boundary-integrable	lemma	checked	§6	Manin.integrable_nil_boundary	-	Integrability of bounded functions continuous off the closed null set
 nil-boundary-approx	lemma	checked	§6	Manin.nil_boundary_approx	-	Continuous approximation with a continuous pointwise majorant whose integral is small
 nil-majorants	lemma	checked	§6	Manin.nil_uniform_of_majorants	nil-boundary-approx,nil-boundary-integrable	Pass uniform convergence to the limiting test through continuous majorants
@@ -1331,7 +1331,7 @@ nil-orbit-raw	lemma	checked	Corollary 6.4	Manin.orbit_mass_of_raw	nil-orbit-rati
 nil-orbit-contact	lemma	checked	Corollary 6.4	Manin.orbit_mass_contactTube	nil-orbit-raw,tube-clopen,tube-mass	Compute the probability of an embedded contact tube by summing fiber masses
 nil-orbit-parts	lemma	checked	Corollary 6.4	Manin.orbit_mass_contactTube_of_equal_parts	nil-orbit-raw,tube-clopen,tube-lifts	Use equal residue parts to compute the embedded contact probability
 nil-tube-active	lemma	checked	Corollary 6.4	Manin.sliceAt_of_nilTubeAt	nil-chart-action	Use a single unweighted tube model for all nonnegative displacement tests
-nil-phase-tubes	reduction	checked	Corollary 6.4	Manin.nil_phase_of_tubes	nil-generator-level,nil-orbit-raw,nil-phases,nil-prime-set,nil-tube-active	Build the phase data for each generator using the character, split primes and local tube estimates
+nil-phase-tubes	reduction	checked	Corollary 6.4	Manin.nil_phase_of_tubes	nil-generator-level,nil-orbit-raw,nil-phases,nil-tube-active	Build the phase data for each generator using the character, split primes and local tube estimates
 nil-end-tubes	reduction	checked	§6	Manin.nil_distribution_of_split_tubes	peyre-probability,nil-corrected-finite,nil-corrected-positive,group-cont,nil-volume-present,nil-distribution-present,nil-phase-tubes,nil-artin-positive,nil-box-coordinates	Obtain uniform counting from the presentations and character-specific estimates without separate phase or scalar limit hypotheses
 nil-prime-set	lemma	checked	Corollary 6.4	Manin.nil_reciprocals_of_prime_set	nil-density-primes	Use the Mathlib prime reciprocal theorem in the trivial case or the counting density for a fixed splitting field
 nil-raw-restrict	lemma	checked	Corollary 6.4	Manin.restrict_tube_inverse_height	-	A constant inverse-height density on the tube factors out after restriction
@@ -1365,6 +1365,33 @@ nil-witness-inertia	lemma	checked	Corollary 6.4	Manin.exists_place_absNorm_of_in
 nil-witness-split	lemma	checked	Corollary 6.4	Manin.exists_place_absNorm_of_split	nil-witness-inertia,nil-inertia-split	Obtain a norm-p place in the field in which p splits completely
 nil-witness-intermediate	lemma	checked	Corollary 6.4	Manin.exists_place_absNorm_of_split_extension	nil-witness-split,relative-norm,relative-degree	Obtain a norm-p place of an intermediate field by contraction
 nil-degree-one-split	lemma	checked	Corollary 6.4	Manin.degree_one_split	nil-rational-maximal,absolute-fibers	Every rational prime splits completely in absolute degree one
-nil-split-set	lemma	checked	Corollary 6.4	Manin.nil_prime_set_of_split_count	nil-degree-one-split	Use the fixed-field counting hypothesis in higher degree and all primes in degree one
+nil-split-set	lemma	checked	Corollary 6.4	Manin.nil_prime_set_of_split_count	nil-degree-one-split,nil-chebotarev	Use the fixed-field counting hypothesis in higher degree and all primes in degree one
 nil-split-actual	lemma	checked	Corollary 6.4	Manin.nil_norm_place_split	nil-witness-intermediate	Select a place in the base field above every prime in the split set
-nil-end-primes	reduction	checked	§6	Manin.nil_distribution_of_split_primes	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-end-residues,nil-family-primes,nil-split-set,nil-split-actual	Derive counting and local tests for the actual split set using restricted products and local charts
+nil-end-primes	reduction	checked	§6	Manin.nil_distribution_of_split_primes	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-end-residues,nil-family-primes,nil-prime-set,nil-split-set,nil-split-actual	Derive counting and local tests for the actual split set using restricted products and local charts
+gal-geometric	lemma	checked	Corollary 6.4	Manin.geometric_subset_le_exp	-	Bound a finite geometric subsum by the exponential of twice the ratio
+gal-expansion	lemma	checked	Corollary 6.4	Manin.summable_exponent_products	gal-geometric	Sum all finite exponent vectors using uniform bounds for finite products
+gal-density-zero	lemma	checked	Corollary 6.4	Manin.ideal_density_zero_of_summable	ideal-membership,ideal-norm	Summable reciprocals of ideal norms imply zero density by dominated convergence
+gal-count-diverge	lemma	checked	Corollary 6.4	Manin.ideal_reciprocals_diverge	field-count-all,gal-density-zero	Positive normalized ideal counts imply divergence of the reciprocal series
+gal-inv-product	lemma	checked	Corollary 6.4	Manin.inv_idealNorm_eq_prod	ideal-mult-prod,norm-mult	Write the reciprocal norm of an ideal as a finite product of local powers
+gal-away	lemma	checked	Corollary 6.4	Manin.summable_away_primes	-	Restrict a summable series of prime ideal reciprocals to primes away from the modulus
+gal-away-half	lemma	checked	Corollary 6.4	Manin.away_reciprocal_half	-	Each allowed prime contributes at most one half
+gal-reindex	lemma	checked	Corollary 6.4	Manin.summable_reindexed_products	gal-expansion	Transfer summability from exponent vectors through a factorization equivalence
+gal-summable-ideals	reduction	checked	Corollary 6.4	Manin.summable_ideals_of_primes	gal-reindex,ideal-norm,gal-away-half,gal-away,gal-inv-product	Summable prime reciprocals imply summability of the ideal reciprocals
+gal-diverge-prime	lemma	checked	Corollary 6.4	Manin.prime_reciprocals_of_ideal_divergence	gal-summable-ideals	Divergence of ideal reciprocals forces divergence of prime ideal reciprocals
+gal-diverge-count	lemma	checked	Corollary 6.4	Manin.prime_reciprocals_of_field_count	gal-diverge-prime,gal-count-diverge	A positive field count suffices for prime ideal reciprocal divergence
+gal-norm-lower	lemma	checked	Corollary 6.4	Manin.norm_eq_or_sq_le	prime-below,nil-rational-maximal,prime-span	A residue norm larger than the rational prime is at least its square
+gal-selected-sum	reduction	checked	Corollary 6.4	Manin.summable_primes_of_selection	prime-fiber,bounded-fibers,gal-norm-lower,prime-below	Bound the prime ideal series by rational primes of residue degree one and the square series
+gal-lift-int	lemma	checked	Corollary 6.4	Manin.exists_int_sub_mem_of_prime_absNorm	-	Lift every residue to a rational integer at a prime of prime norm
+gal-separate	lemma	checked	Corollary 6.4	Manin.eventually_separate_integral_aut	-	Choose a common threshold for separating every pair of integral automorphisms
+gal-injective	lemma	checked	Corollary 6.4	Manin.injective_comap_of_prime_absNorm	gal-lift-int	Distinct automorphisms have distinct inverse images of a prime of sufficiently large prime norm
+gal-criterion	reduction	checked	Corollary 6.4	Manin.eventually_split_of_place_absNorm	gal-separate,prime-divides,prime-below,prime-span,gal-injective,absolute-fibers	In a Galois field a sufficiently large prime admitting a degree-one place splits completely
+gal-span-norm	lemma	checked	Corollary 6.4	Manin.lattice_span_norm	-	Express the norm of a principal ideal by all the complex embeddings
+gal-span-box	lemma	checked	Corollary 6.4	Manin.lattice_span_bounds	gal-span-norm	Transfer uniform embedding bounds to ideal norm bounds
+gal-vector	lemma	checked	Corollary 6.4	Manin.lattice_vector_bound	-	Bound a linear combination in an integral basis inside each embedding
+gal-same-span	lemma	checked	Corollary 6.4	Manin.lattice_same_span	-	Exclude equal ideals from distinct elements whose difference has too small norm
+gal-inject-box	lemma	checked	Corollary 6.4	Manin.lattice_count_in_ball	gal-span-box,ideal-membership,gal-same-span	Count distinct principal ideals from a translated integral box
+gal-box-count	lemma	checked	Corollary 6.4	Manin.lattice_box_count	gal-vector,gal-inject-box	Obtain positive lower linear growth of ideal counts along a sequence without an analytic estimate
+gal-box-diverge	lemma	checked	Corollary 6.4	Manin.ideal_reciprocals_of_box	gal-density-zero	The lattice box counts imply divergence of reciprocal integral ideal norms
+gal-primes-diverge	lemma	checked	Corollary 6.4	Manin.numberField_prime_divergence	gal-diverge-prime,gal-box-diverge,gal-box-count	The sum of inverse prime ideal norms in every number field diverges
+gal-split-diverge	lemma	checked	Corollary 6.4	Manin.galois_split_reciprocals	gal-primes-diverge,gal-selected-sum,gal-criterion	Divergence of reciprocal completely split rational primes for a finite absolute Galois extension
+nil-end-galois	reduction	checked	§6	Manin.nil_distribution_of_galois_primes	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-end-residues,nil-family-primes,gal-split-diverge,nil-split-actual	Obtain the arithmetic split-prime application without any hypothesis on the number or density of split primes

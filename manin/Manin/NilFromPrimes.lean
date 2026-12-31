@@ -99,7 +99,8 @@ theorem nil_distribution_of_split_primes {Z H : ℕ → Type*}
     L hL ?_ hω hβ j hj hσ hint hgen hpos hlow hf hbound hφ hψ
   intro n hn χ hχ hne
   obtain ⟨M,_,_,_,hc,hM⟩ := ht n hn χ hχ hne
-  exact nil_family_of_primes F (e := e.symm) hw (hpres ∅) (nil_prime_set_of_split_count hc)
+  exact nil_family_of_primes F (e := e.symm) hw (hpres ∅)
+    (nil_reciprocals_of_prime_set (nil_prime_set_of_split_count hc))
     (Eventually.of_forall (nil_norm_place_split K M)) hM
 
 end Manin

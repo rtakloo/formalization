@@ -32,7 +32,7 @@ def NilSplitTubes (dg : Measure D) (π : Measure X) [IsProbabilityMeasure π]
     (χ : Z → ℂ) (L : ι → Set (X → X)) (μ : ∀ v, Measure (O v)) (η : ∀ v, O v → Y v) : Prop :=
   ∃ (P : Set ι) (Q : Set ℕ) (d : ℕ) (q N : ι → ℝ) (U : ∀ v, Set (O v))
     (ρ : ℝ) (bad : Finset ι),
-    NilPrimeSet Q ∧ 1 ≤ d ∧ (∀ᶠ r : Q in cofinite, ∃ v : P, q v = (r.val : ℝ)) ∧
+    (¬ Summable (fun p : Q => (p.val : ℝ)⁻¹)) ∧ 1 ≤ d ∧ (∀ᶠ r : Q in cofinite, ∃ v : P, q v = (r.val : ℝ)) ∧
     Tendsto (fun v : P => q v) cofinite atTop ∧
     (fun v : P => (μ v).real univ - 1) =O[cofinite] (fun v : P => (q v)⁻¹) ∧
     (fun v : P => N v - q v ^ (d - 1)) =O[cofinite]
@@ -66,7 +66,7 @@ theorem nil_phase_of_tubes
     exact orbit_mass_of_raw (μ v) (hη v) (ha v) hS he
   refine nil_phases_of_split (bad := b ∪ c) (ω := fun v => (μ v).real univ) (Ω := Ω)
     m hb hu hc hk (fun v => (hη v).measurableEmbedding.measurableSet_image' (hU v))
-    (fun v hv => by simp [Ω,hoff v hv]) hd (nil_reciprocals_of_prime_set hden)
+    (fun v hv => by simp [Ω,hoff v hv]) hd hden
     hp hq hω hN hmass hρ hρ' hχ hne hk'
     (fun i hi => hl i (fun h => hi (Finset.mem_union_left _ h))) ?_
   intro v hv hv'

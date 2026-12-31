@@ -25,7 +25,7 @@ def NilResidueFamily (dg : Measure D) (π : Measure X)
     (χ : Z → ℂ) (L : ι → Set (X → X)) (μ : ∀ v, Measure (O v)) (η : ∀ v, O v → Y v)
     (w : ∀ v, O v → W) : Prop :=
   ∃ (P : Set ι) (Q : Set ℕ) (d m : ℕ) (q N J : ι → ℝ) (U : ∀ v, Set (O v)),
-    NilPrimeSet Q ∧ 1 ≤ d ∧ 0 < m ∧
+    (¬ Summable (fun p : Q => (p.val : ℝ)⁻¹)) ∧ 1 ≤ d ∧ 0 < m ∧
     (∀ᶠ r : Q in cofinite, ∃ v : P, q v = (r.val : ℝ)) ∧
     Tendsto (fun v : P => q v) cofinite atTop ∧
     (fun v : P => (μ v).real univ - 1) =O[cofinite] (fun v : P => (q v)⁻¹) ∧

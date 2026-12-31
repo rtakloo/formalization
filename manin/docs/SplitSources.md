@@ -1,8 +1,8 @@
 # Split places and poles for Corollary 6.4
 
-The [unipotent argument](https://arxiv.org/pdf/2612.37749v1#page=39) needs just a divergent sum of reciprocals of completely split primes. The [later argument in §19](https://arxiv.org/pdf/2612.37749v1#page=92) recalls a bound of Murty via [80, (1.2)]. The fixed-field statement below suffices for §6.
+The [unipotent argument](https://arxiv.org/pdf/2612.37749v1#page=39) needs just a divergent sum of reciprocals of completely split primes. The [later argument in §19](https://arxiv.org/pdf/2612.37749v1#page=92) recalls a bound of Murty via [80, (1.2)]. The [elementary Lean proof](SplitDivergence.md) supplies the divergence for §6 directly. The following quantitative route is an alternative.
 
-## Split primes for one fixed field
+## Alternative count for one fixed field
 
 For a fixed Galois extension L/K, count the unramified prime ideals of K of absolute norm at most x whose Frobenius belongs to a specified conjugacy class C of the Galois group G. The count is asymptotic to (|C|/|G|) Li(x). See [Thorner and Zaman, Algebra & Number Theory 13 (2019), §1A, p. 1039](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf#page=2). The [effective version, Theorem 1.1, p. 1040](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf#page=3) assumes L ≠ ℚ and x ≥ (D_L · n_L^(n_L)) raised to an absolute effective power, with absolute discriminant D_L and degree n_L over ℚ. The exceptional zero term, when present, is lower order for a fixed L.
 

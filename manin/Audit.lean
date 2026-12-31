@@ -281,7 +281,17 @@ run_cmd do
     `Manin.exists_place_absNorm_of_split_extension,
     `Manin.degree_one_split,
     `Manin.nil_prime_set_of_split_count,
-    `Manin.nil_distribution_of_split_primes]
+    `Manin.nil_distribution_of_split_primes,
+    `Manin.summable_exponent_products,
+    `Manin.ideal_density_zero_of_summable,
+    `Manin.summable_ideals_of_primes,
+    `Manin.summable_primes_of_selection,
+    `Manin.eventually_split_of_place_absNorm,
+    `Manin.lattice_box_count,
+    `Manin.ideal_reciprocals_of_box,
+    `Manin.numberField_prime_divergence,
+    `Manin.galois_split_reciprocals,
+    `Manin.nil_distribution_of_galois_primes]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -685,3 +695,13 @@ run_cmd do
 #check Manin.degree_one_split
 #check Manin.nil_prime_set_of_split_count
 #check Manin.nil_distribution_of_split_primes
+#check Manin.summable_exponent_products
+#check Manin.ideal_density_zero_of_summable
+#check Manin.summable_ideals_of_primes
+#check Manin.summable_primes_of_selection
+#check Manin.eventually_split_of_place_absNorm
+#check Manin.lattice_box_count
+#check Manin.ideal_reciprocals_of_box
+#check Manin.numberField_prime_divergence
+#check Manin.galois_split_reciprocals
+#check Manin.nil_distribution_of_galois_primes
