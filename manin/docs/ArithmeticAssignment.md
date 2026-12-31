@@ -1,6 +1,6 @@
 # Parallel assignment for the arithmetic branch
 
-The [arithmetic branch](https://github.com/rtakloo/formalization/tree/manin/2612-37749-arithmetic) began at [ab268d2](https://github.com/rtakloo/formalization/commit/ab268d2b657cfff152b40cd2a4caef6307267986). The arithmetic team has published [seven modules](https://github.com/rtakloo/formalization/commit/ee998bf6d08e98d8170913c85b5e96e8e97e2d02) followed by [three further modules](https://github.com/rtakloo/formalization/commit/97fc6a022f0fa3764614ab4e5b5b255582674370). The second checkpoint supplies the finite conductor proof. The ten files and 36 public theorem names await the combined bootstrap build and audit. The GRS specialization, full zeta residue limit and idèle quotient comparison remain explicit inputs.
+The [arithmetic branch](https://github.com/rtakloo/formalization/tree/manin/2612-37749-arithmetic) starts at [ab268d2](https://github.com/rtakloo/formalization/commit/ab268d2b657cfff152b40cd2a4caef6307267986). Its [first two checkpoints](ArithmeticProgress.md) supply ten modules on narrow classes, counts, finite conductors and character descent. The bootstrap branch copies the Lean sources at `97fc6a0` and uses its own batch audit. The finite conductor proof replaces the original open conductor entry. Verify newer work against that revision before bringing it into this branch.
 
 ## Scope
 

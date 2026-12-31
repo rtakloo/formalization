@@ -467,7 +467,43 @@ run_cmd do
     `Manin.divisor_ideal_transition,
     `Manin.divisor_action_ideal,
     `Manin.model_chart_density,
-    `Manin.proper_atlas_mass]
+    `Manin.proper_atlas_mass,
+    `Manin.narrowRel_refl,
+    `Manin.narrowRel_symm,
+    `Manin.narrowRel_iff_normalized,
+    `Manin.narrowRel_trans,
+    `Manin.narrowRel_mul,
+    `Manin.narrowClass_eq_iff,
+    `Manin.narrowClass_surjective,
+    `Manin.narrowClass_multiplicative,
+    `Manin.narrowClass_finite,
+    `Manin.narrow_residue_limit,
+    `Manin.narrow_estimate,
+    `Manin.narrow_field_input,
+    `Manin.narrow_field_count,
+    `Manin.narrow_character_mean,
+    `Manin.narrow_deleted_series,
+    `Manin.narrowClass_eq_iff_fraction,
+    `Manin.narrowPrincipal_local,
+    `Manin.narrowLocal_principal,
+    `Manin.narrowClass_eq_iff_local,
+    `Manin.narrowFraction_eq_iff,
+    `Manin.narrowFraction_representative,
+    `Manin.narrow_window,
+    `Manin.narrowFraction_denominator,
+    `Manin.narrowFraction_integral,
+    `Manin.narrow_uniformizer_exists,
+    `Manin.narrow_descent,
+    `Manin.narrow_idele_mean,
+    `Manin.narrowLocalUnits_of_dvd,
+    `Manin.narrow_conductor_limits,
+    `Manin.narrowSingleAdele_mul,
+    `Manin.narrow_infinite_trivial,
+    `Manin.narrow_adic_tendsto,
+    `Manin.narrow_idele_tendsto,
+    `Manin.narrow_conductor_exists,
+    `Manin.narrow_finite_descent,
+    `Manin.narrow_finite_limits]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -1057,3 +1093,39 @@ run_cmd do
 #check Manin.divisor_action_ideal
 #check Manin.model_chart_density
 #check Manin.proper_atlas_mass
+#check Manin.narrowRel_refl
+#check Manin.narrowRel_symm
+#check Manin.narrowRel_iff_normalized
+#check Manin.narrowRel_trans
+#check Manin.narrowRel_mul
+#check Manin.narrowClass_eq_iff
+#check Manin.narrowClass_surjective
+#check Manin.narrowClass_multiplicative
+#check Manin.narrowClass_finite
+#check Manin.narrow_residue_limit
+#check Manin.narrow_estimate
+#check Manin.narrow_field_input
+#check Manin.narrow_field_count
+#check Manin.narrow_character_mean
+#check Manin.narrow_deleted_series
+#check Manin.narrowClass_eq_iff_fraction
+#check Manin.narrowPrincipal_local
+#check Manin.narrowLocal_principal
+#check Manin.narrowClass_eq_iff_local
+#check Manin.narrowFraction_eq_iff
+#check Manin.narrowFraction_representative
+#check Manin.narrow_window
+#check Manin.narrowFraction_denominator
+#check Manin.narrowFraction_integral
+#check Manin.narrow_uniformizer_exists
+#check Manin.narrow_descent
+#check Manin.narrow_idele_mean
+#check Manin.narrowLocalUnits_of_dvd
+#check Manin.narrow_conductor_limits
+#check Manin.narrowSingleAdele_mul
+#check Manin.narrow_infinite_trivial
+#check Manin.narrow_adic_tendsto
+#check Manin.narrow_idele_tendsto
+#check Manin.narrow_conductor_exists
+#check Manin.narrow_finite_descent
+#check Manin.narrow_finite_limits

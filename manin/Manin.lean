@@ -357,3 +357,6 @@ import Manin.SchemeHeight
 import Manin.DivisorIdeal
 import Manin.DivisorAction
 import Manin.ProperAtlas
+import Manin.NarrowCounts
+import Manin.NarrowIdele
+import Manin.NarrowConductor

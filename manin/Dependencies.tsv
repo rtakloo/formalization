@@ -1719,3 +1719,41 @@ model-divisor-ideal	lemma	checked	Lemma 6.2	Manin.divisor_ideal_transition	model
 model-action-ideal	lemma	checked	Lemma 6.2	Manin.divisor_action_ideal	model-contact-ideal,model-divisor-ideal	A model action preserving a divisor gives equal equation ideals on the two integral lifts
 model-atlas-density	lemma	checked	Lemma 6.2	Manin.model_chart_density	model-cell,vchart-place-compact	Derive the full geometric fiber comparison from an adapted chart and metric formula
 model-atlas-mass	lemma	checked	Lemma 6.2	Manin.proper_atlas_mass	model-volume,model-atlas-density	Apply the normalized first-contact formula on the proper model from compatible adapted charts
+narrow-refl	lemma	checked	Lemma 3.3	Manin.narrowRel_refl	-	Reflexivity with unit witnesses
+narrow-symm	lemma	checked	Lemma 3.3	Manin.narrowRel_symm	-	Reverse the principal ratio
+narrow-normalized	lemma	checked	Lemma 3.3	Manin.narrowRel_iff_normalized	-	Normalize both witnesses to totally positive generators congruent to one
+narrow-trans	lemma	checked	Lemma 3.3	Manin.narrowRel_trans	-	Compose principal ratios and cancel the intermediate ideal
+narrow-product	lemma	checked	Lemma 3.3	Manin.narrowRel_mul	narrow-trans	Compatibility with ideal multiplication
+narrow-eq	lemma	checked	Lemma 3.3	Manin.narrowClass_eq_iff	narrow-refl,narrow-symm,narrow-trans	Equality in the integral narrow quotient
+narrow-onto	lemma	checked	Lemma 3.3	Manin.narrowClass_surjective	narrow-eq	Every quotient class has an integral representative
+narrow-mult	lemma	checked	Lemma 3.3	Manin.narrowClass_multiplicative	narrow-product,narrow-onto	Unit and product laws on allowed ideals
+narrow-finite	lemma	checked	Lemma 3.3	Manin.narrowClass_finite	narrow-onto	Use ordinary ideal classes, residues and signs
+narrow-grs	data	open	[37] Theorem 1	-	grs,narrow-integral	Specialize the literature statement as NarrowGRS with full zeta normalization
+narrow-residue	reduction	checked	Lemma 3.3	Manin.narrow_residue_limit	narrow-grs	Full Dedekind zeta residue as a right limit
+narrow-estimate	reduction	checked	Lemma 3.3	Manin.narrow_estimate	narrow-grs,narrow-window,narrow-onto	Count the actual narrow classes with nonnegative error constants
+narrow-input	reduction	checked	Lemma 3.3	Manin.narrow_field_input	narrow-estimate	Supply the higher degree branch of FieldCountInput
+narrow-count	reduction	checked	Lemma 3.3	Manin.narrow_field_count	narrow-input,field-count-all	Ordinary count with omitted Euler factors
+narrow-mean	reduction	checked	Lemma 8.1	Manin.narrow_character_mean	narrow-estimate,field-estimate,ray-cancel	Mean zero for nontrivial narrow class characters
+narrow-series	reduction	checked	Lemma 3.3	Manin.narrow_deleted_series	narrow-estimate,deleted-series	Translated series with the full residue and deleted product
+narrow-fraction	lemma	checked	Lemma 3.3	Manin.narrowClass_eq_iff_fraction	narrow-eq,narrow-normalized	Compare via the principal fractional ideal and a denominator prime to q
+narrow-to-local	lemma	checked	Lemma 3.3	Manin.narrowPrincipal_local	-	Every prime power dividing q imposes the corresponding local inequality
+narrow-from-local	lemma	checked	Lemma 3.3	Manin.narrowLocal_principal	-	Use an integral denominator in the second ideal to recover the congruence
+narrow-local	lemma	checked	Lemma 3.3	Manin.narrowClass_eq_iff_local	narrow-fraction,narrow-to-local,narrow-from-local	Test a principal ratio at all real embeddings and primes dividing q
+narrow-ratios	lemma	checked	Lemma 3.3	Manin.narrowFraction_eq_iff	narrow-local,narrow-mult,narrow-finite	Compare two ratios of ideals prime to q
+narrow-representative	lemma	checked	Lemma 3.3	Manin.narrowFraction_representative	narrow-ratios,narrow-onto,narrow-mult	Represent each fractional class by an allowed integral ideal
+narrow-window	lemma	checked	Lemma 3.3	Manin.narrow_window	narrow-local	Identify the source count for an integral representative with the quotient fiber
+narrow-denominator	lemma	checked	Lemma 3.3	Manin.narrowFraction_denominator	away-coprime	Separate positive and negative exponents of every fractional ideal coprime to the modulus
+narrow-integral	lemma	checked	Lemma 3.3	Manin.narrowFraction_integral	narrow-denominator,narrow-representative	Integral representatives for all source classes
+narrow-uniformizer	lemma	checked	Lemma 8.1	Manin.narrow_uniformizer_exists	narrow-single	Construct an idele with additive valuation one at the chosen prime and ones elsewhere
+narrow-milne	data	open	Milne CFT V.4.6	-	ray-descent,narrow-integral,narrow-ratios	Valuation isomorphism on the full idele quotient with the specified orientation
+narrow-descent	reduction	checked	Lemma 8.1	Manin.narrow_descent	narrow-milne	Descend a character killing the diagonal and modulus subgroup and preserve nontriviality
+narrow-idele-mean	reduction	checked	Lemma 8.1	Manin.narrow_idele_mean	narrow-descent,narrow-uniformizer,narrow-mean,narrow-mult,ideal-mult-comp,ideal-mult-prod	Mean zero for the multiplicative extension of the uniformizer values
+narrow-depth	lemma	checked	Lemma 8.1	Manin.narrowLocalUnits_of_dvd	-	Compare the local conditions under enlargement of a conductor
+narrow-conductor	reduction	checked	Lemma 8.1	Manin.narrow_conductor_limits	narrow-depth,narrow-count,narrow-idele-mean,larger-factors	Enlarge a conductor bound over the omitted places and recover both means
+narrow-single	lemma	checked	Lemma 8.1	Manin.narrowSingleAdele_mul	-	Build inverses one place at a time
+narrow-infinity	lemma	checked	Lemma 8.1	Manin.narrow_infinite_trivial	-	Finite order kills the positive archimedean subgroup
+narrow-adic	lemma	checked	Lemma 8.1	Manin.narrow_adic_tendsto	-	Increasing local congruence depths give convergence to one
+narrow-convergence	lemma	checked	Lemma 8.1	Manin.narrow_idele_tendsto	-	Convergence of unit coordinates and their inverses in the idele topology
+narrow-exists	lemma	checked	Lemma 8.1	Manin.narrow_conductor_exists	narrow-infinity,narrow-adic,narrow-convergence,narrow-single	Discharge narrow-conductor-choice by continuity and finite order
+narrow-finite-descent	reduction	checked	Lemma 8.1	Manin.narrow_finite_descent	narrow-exists,narrow-descent,narrow-depth,narrow-uniformizer,narrow-mult,ideal-mult-comp,ideal-mult-prod	Compare every allowed uniformizer and ideal weight in any degree
+narrow-finite-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits	narrow-exists,narrow-conductor,larger-support,modulus-support	Recover both limits for a continuous finite order character with the prescribed omissions
