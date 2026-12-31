@@ -638,3 +638,16 @@ import Manin.TorusTransport
 import Manin.TorusConjugate
 import Manin.TorusPush
 import Manin.TorusTransfer
+import Manin.UnitaryTuple
+import Manin.UnitaryAtom
+import Manin.UnitaryPlace
+import Manin.UnitaryTupleDivision
+import Manin.UnitaryTupleBound
+import Manin.UnitaryAvoid
+import Manin.UnitaryCollision
+import Manin.UnitaryEulerDensity
+import Manin.UnitarySieveLimit
+import Manin.UnitarySieveStep
+import Manin.UnitaryTailBound
+import Manin.UnitarySquareTail
+import Manin.UnitaryScalar

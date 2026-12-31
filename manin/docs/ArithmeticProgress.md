@@ -487,3 +487,29 @@ For §19 (normclass), unitary_ray_estimate supplies a single constant over every
 UnitaryInterval allows any set between the open and closed intervals with endpoints 1 ≤ a < b ≤ 2. unitary_ray_interval squeezes the box count between prefix differences using bX−1 and aX−1 to cover either endpoint convention, giving density times (b−a) after division by X. unitary_interval_uniform makes this simultaneous over classes. unitary_ray_division and unitary_ray_division_card give an exact bijection for a prescribed ideal D prime to the modulus, with scale X/N(D) and target class [D]⁻¹ c, even when the residual ideal is again divisible by D.
 
 A33 and A34 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1313 public theorems and checked 2007 references across 2682 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## Arithmetic branch [85eb1c2](https://github.com/rtakloo/formalization/commit/85eb1c20c6bf71a12c89d4947217bd7fc9db4282)
+
+### A35 · done · Finite squarefree sieve
+
+Read bootstrap `9e85735f4b301028890153556df5cc93783b974f` under RUN with arithmetic parent `609bf69aa9e0c5729420d4542e2df65a7eb707cd`.
+
+Theorem `unitary_finite_sieve` works on actual tuples of integral ideals with separate labels even for repeated fields. Exact division changes the ray classes and scales. Successive removal gives the product of inverse local zeta factors. The disjoint alternatives of zero or one labeled degree-one divisor give the multiplier 1 + nₚ/p. Each prime ideal occurs once regardless of ramification. Omitted primes cannot divide the product. Inputs are the stated interval and support conditions and NarrowGRS only in degree at least two.
+
+### A36 · done · Uniform tail and Euler density
+
+Read bootstrap `9e85735f4b301028890153556df5cc93783b974f` under RUN with arithmetic parent `609bf69aa9e0c5729420d4542e2df65a7eb707cd`.
+
+The classification `unitary_collision_iff` includes higher residue degree, repeated prime ideals and distinct divisors across labels. With D the sum of field degrees and C the box bound, `unitary_square_tail` bounds the normalized error by a finite subsum of D(D+1)C/p² uniformly in positive scales and classes. This uses the linear box bound available from the same higher-degree input. Independently `unitary_sieve_product` proves positive convergence from the actual local factors with discrepancy at most (D+D²)/p². No new literature input.
+
+A35 and A36 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1359 public theorems and checked 2095 references across 2802 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## Arithmetic branch [931f1c9](https://github.com/rtakloo/formalization/commit/931f1c92d8ceccb36c034a62bc7c9db8d17811b6)
+
+### A37 · done · Lemma 19.1 on actual ideal tuples
+
+Read bootstrap `9e48d2aea80260515c3950e46e3bf656edee8d24` under RUN with arithmetic parent `85eb1c20c6bf71a12c89d4947217bd7fc9db4282`.
+
+Theorem `unitary_scalar` divides the squarefree count by the product of scales. The limit `unitaryScalar` multiplies the product of interval lengths and ray densities by the Euler product over primes outside S. The omitted factors in each ray residue are given by `unitary_ray_residue`. Product order on the finite family of scales requires only that the minimum grows. The finite class argument `unitary_vary_classes` allows changing classes on any filter. Theorems `unitary_scalar_pos`, `unitary_scalar_lower` and `unitary_weight_one` give positivity, a uniform eventual lower bound and mass one for the ratio of counts. No further specialization to ideal tuples is needed. Inputs are fixed nondegenerate intervals, support, NarrowGRS for degrees at least two, and positive full residue in those degrees for positivity and normalization.
+
+A37 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1364 public theorems and checked 2110 references across 2810 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

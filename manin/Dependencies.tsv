@@ -2731,3 +2731,54 @@ tex-row	data	open	Lemma 8.3	-	tor-application,tor-norm,tor-boundary-pos,common-c
 tex-box	paper	open	Lemma 8.3	-	tex-local,tex-row,tex-ordinary,tex-zero,tex-limit,tex-bounds,kato-simple	Apply the product models to the actual adelic tests and measures
 tex-quotient	data	open	Proposition 8.4	-	tex-duality,tex-box,tex-deep,tex-expansion,tex-smoothed,tor-measures,tor-application,tor-mass,tor-picard-index	Identify the real quotient and measures and apply the smoothed limit
 tex-partial	paper	open	Proposition 8.4	-	tex-quotient,tex-unfold,tex-absolute-bound,tex-count,tex-shrink,tex-transfer	Control the adjoint change of variables, enlarged boxes and removal of smoothing
+unitary-tuple-norm-pos	lemma	checked	§19	Manin.unitary_tuple_norm_pos	-	Positivity of tuple norm
+unitary-times-norm	lemma	checked	§19	Manin.unitary_times_norm	-	Tuple norm of a product
+unitary-times-inj	lemma	checked	§19	Manin.unitary_times_inj	-	Multiplication by a prescribed tuple is injective
+unitary-times-exists	lemma	checked	§19	Manin.unitary_times_exists	-	Coordinatewise divisibility is equivalent to tuple multiplication
+unitary-div-volume	lemma	checked	§19	Manin.unitary_div_volume	-	Rescale volume by the product norm
+unitary-div-top	lemma	checked	§19	Manin.unitary_div_top	ideal-norm	Fixed division preserves independent scale growth
+unitary-population-div	lemma	checked	§19	Manin.unitary_population_division	unitary-ray-multiply,unitary-times-inj,unitary-times-exists	Exact divided count with arbitrary residual tests
+unitary-limit-div	lemma	checked	§19	Manin.unitary_limit_division	unitary-div-top,unitary-population-div,unitary-div-volume,unitary-tuple-norm-pos	Transfer a density by tuple division
+unitary-boxes-card	lemma	checked	§19	Manin.unitary_boxes_card	ideal-finite,narrow-refl,narrow-symm,narrow-trans	Cardinality of the labeled product
+unitary-boxes-limit	lemma	checked	§19	Manin.unitary_boxes_limit	unitary-boxes-card,unitary-ray-interval	Independent scale limit on the full product
+unitary-box-main-pos	lemma	checked	§19	Manin.unitary_box_main_pos	unitary-ray-density	Positive main term of the full box
+unitary-boxes-bound	lemma	checked	§19	Manin.unitary_boxes_bound	unitary-boxes-card,unitary-ray-linear	Bound by volume for all positive scales
+unitary-volume-pos	lemma	checked	§19	Manin.unitary_volume_pos	-	Positivity of the product of scales
+unitary-div-bound	lemma	checked	§19	Manin.unitary_div_bound	unitary-population-div,unitary-div-volume,ideal-norm	Uniform bound after any prescribed division
+unitary-mem-places	lemma	checked	§19	Manin.unitary_mem_places	unitary-mem-above	Labeled primes over a rational prime
+unitary-places-card	lemma	checked	§19	Manin.unitary_places_card	unitary-above-card	Bound by the sum of absolute degrees
+unitary-place-dvd	lemma	checked	§19	Manin.unitary_place_dvd	unitary-mem-places,prime-divides	The rational prime divides the place norm
+unitary-place-norm	lemma	checked	§19	Manin.unitary_place_norm	unitary-mem-places,unitary-rational-norm,prime-span	Norm as the rational prime to the residue degree
+unitary-place-dvd-cases	lemma	checked	§19	Manin.unitary_place_norm_dvd_cases	unitary-place-norm,unitary-place-dvd	Linear or divisible by the square
+unitary-place-norm-cases	lemma	checked	§19	Manin.unitary_place_norm_cases	unitary-place-dvd-cases	Linear or at least the square
+unitary-dvd-tuple	lemma	checked	§19	Manin.unitary_dvd_tuple_iff	unitary-place-dvd,unitary-mem-places,unitary-rational-norm,prime-below,prime-span	Rational prime divisibility detected by a labeled prime
+unitary-no-hits	lemma	checked	§19	Manin.unitary_no_hits	unitary-mem-places	No divisors over omitted primes
+unitary-omitted-not-dvd	lemma	checked	§19	Manin.unitary_omitted_not_dvd	unitary-dvd-tuple,unitary-no-hits	Omitted primes do not divide the product of norms
+unitary-atom-ne	lemma	checked	§19	Manin.unitary_atom_ne	away-coprime	A single prime tuple is trivial at other labels
+unitary-atom-same	lemma	checked	§19	Manin.unitary_atom_same	unitary-mem-above,away-coprime	The selected component is the prescribed prime
+unitary-atom-norm	lemma	checked	§19	Manin.unitary_atom_norm	unitary-atom-ne,unitary-atom-same	Product norm of a prime tuple
+unitary-atom-dvd	lemma	checked	§19	Manin.unitary_atom_dvd	unitary-atom-ne,unitary-atom-same	Divisibility by a prime tuple
+unitary-hits-atom-iff	lemma	checked	§19	Manin.unitary_hits_atom_iff	unitary-atom-ne,unitary-atom-same	Unique labeled prime dividing an atom
+unitary-hits-atom	lemma	checked	§19	Manin.unitary_hits_atom	unitary-hits-atom-iff	Prime divisibility after multiplying by an atom
+unitary-collision-iff	lemma	checked	§19	Manin.unitary_collision_iff	unitary-dvd-tuple,unitary-place-norm-cases,unitary-place-dvd-cases,unitary-times-exists,unitary-atom-dvd,unitary-times-norm,unitary-atom-norm,unitary-place-dvd	Classify every square divisor including repeated labels and higher residue degrees
+unitary-unique-hit	lemma	checked	§19	Manin.unitary_unique_hit	unitary-collision-iff,unitary-dvd-tuple,unitary-place-norm-cases,unitary-times-exists,unitary-atom-dvd,unitary-hits-atom	A prime dividing exactly once determines one labeled linear prime
+unitary-places-product	lemma	checked	§19	Manin.unitary_places_product	unitary-local-zeta-inv	Product of inverse local factors over all labels
+unitary-avoid-limit	lemma	checked	§19	Manin.unitary_avoid_limit	unitary-places-product,unitary-limit-div,unitary-hits-atom,unitary-atom-dvd,unitary-atom-norm,unitary-dvd-tuple	Remove a rational prime by successive exact division
+unitary-sieve-step	lemma	checked	§19	Manin.unitary_sieve_step	unitary-avoid-limit,unitary-unique-hit,unitary-times-norm,unitary-atom-norm,unitary-place-norm,unitary-dvd-tuple,unitary-atom-dvd,unitary-limit-div	Allow zero or one degree one prime and recover the exact local factor
+unitary-finite-sieve	lemma	checked	§19	Manin.unitary_finite_sieve	unitary-sieve-step,unitary-boxes-limit	Finite sieve on labeled tuples of arbitrary number fields
+unitary-population-mono	lemma	checked	§19	Manin.unitary_population_mono	ideal-finite,narrow-refl,narrow-symm,narrow-trans	Population is monotone
+unitary-population-cover	lemma	checked	§19	Manin.unitary_population_cover	ideal-finite,narrow-refl,narrow-symm,narrow-trans	Finite union bound
+unitary-population-or	lemma	checked	§19	Manin.unitary_population_or	ideal-finite,narrow-refl,narrow-symm,narrow-trans	Two event bound
+unitary-prime-bound	lemma	checked	§19	Manin.unitary_prime_bound	unitary-population-cover,unitary-div-bound,unitary-atom-dvd,unitary-atom-norm,unitary-dvd-tuple,unitary-omitted-not-dvd,unitary-places-card,unitary-volume-pos,unitary-place-dvd,unitary-tuple-norm-pos	Single prime bound
+unitary-square-bound	lemma	checked	§19	Manin.unitary_square_bound	unitary-prime-bound,unitary-population-cover,unitary-population-mono,unitary-collision-iff,unitary-div-bound,unitary-atom-dvd,unitary-atom-norm,unitary-place-dvd,unitary-place-norm-cases,unitary-places-card,unitary-volume-pos,unitary-population-div,unitary-div-volume,unitary-times-norm,unitary-tuple-norm-pos	Uniform square divisor estimate
+unitary-sieve-factor-pos	lemma	checked	§19	Manin.unitary_sieve_factor_pos	unitary-local-zeta-pos	Positive local factor
+unitary-sieve-factor-bound	lemma	checked	§19	Manin.unitary_sieve_factor_bound	prime-lower,unitary-places-product,unitary-mem-places,unitary-place-norm-cases,unitary-places-card	Summable local error
+unitary-sieve-product	lemma	checked	§19	Manin.unitary_sieve_product	unitary-sieve-factor-pos,unitary-sieve-factor-bound	Positive convergent Euler product
+unitary-sieve-cover	lemma	checked	§19	Manin.unitary_sieve_cover	-	Finite witness cover
+unitary-sieve-limit	lemma	checked	§19	Manin.unitary_sieve_limit	-	Uniform tail passage
+unitary-square-tail	lemma	checked	§19	Manin.unitary_square_tail	unitary-sieve-cover,unitary-square-bound,unitary-omitted-not-dvd,unitary-volume-pos	Squarefree sieve error on actual tuples
+unitary-scalar-pos	lemma	checked	§19	Manin.unitary_scalar_pos	unitary-box-main-pos,unitary-sieve-product	Positivity of the squarefree constant
+unitary-scalar	lemma	checked	§19	Manin.unitary_scalar	unitary-sieve-product,unitary-boxes-bound,unitary-sieve-limit,unitary-finite-sieve,unitary-square-tail	Lemma 19.1 for independently growing scales
+unitary-vary-classes	lemma	checked	§19	Manin.unitary_vary_classes	narrow-finite,ideal-finite	Uniformity for moving ray classes
+unitary-scalar-lower	lemma	checked	§19	Manin.unitary_scalar_lower	unitary-scalar,unitary-scalar-pos,unitary-volume-pos,narrow-finite	Uniform positive lower bound
+unitary-weight-one	lemma	checked	§19	Manin.unitary_weight_one	unitary-scalar-lower,unitary-volume-pos,unitary-scalar-pos	Normalization of uniform weights
