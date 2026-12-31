@@ -148,3 +148,13 @@ In `UnitaryRamification.lean`, `unitary_tail_units` bounds the image of the whol
 `unitary_finite_ramification` gives `NarrowUnramified` for every modulus whose support covers the same exceptional set. Only continuity and unit norm are needed for the multiplicative character. There is no finite order restriction or new literature input.
 
 A10 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1082 public theorems and checked 1632 references across 2062 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A11 · done · common omitted primes
+
+Read bootstrap `658a2c30119daab8dca179b1f0f2d8314dc9dd3e` under RUN with arithmetic parent `bda115425dde2f9246cf2d1c31a06712aaa04fb2`.
+
+In `UnitaryCommon.lean`, `unitaryBelow_dvd` identifies the primes dividing a base-induced modulus by contraction. `unitary_modulus_mono` proves stability of support under enlargement. The finite union of the contractions of the A10 exceptional sets together with the prescribed base set works for all the characters and every further enlargement by `unitary_common_support`. With an empty family `unitary_common_empty` works with the initial set itself.
+
+`unitary_common_cover` also covers the full supports of arbitrary individual moduli, including extra primes used for comparisons. The choices depend on the finite family. No new literature input is required.
+
+A11 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1087 public theorems and checked 1636 references across 2072 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

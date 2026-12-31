@@ -713,3 +713,13 @@ run_cmd do
 #print axioms Manin.unitary_tail_units
 #check Manin.unitary_finite_ramification
 #print axioms Manin.unitary_finite_ramification
+#check Manin.unitaryBelow_dvd
+#print axioms Manin.unitaryBelow_dvd
+#check Manin.unitary_modulus_mono
+#print axioms Manin.unitary_modulus_mono
+#check Manin.unitary_common_empty
+#print axioms Manin.unitary_common_empty
+#check Manin.unitary_common_support
+#print axioms Manin.unitary_common_support
+#check Manin.unitary_common_cover
+#print axioms Manin.unitary_common_cover
