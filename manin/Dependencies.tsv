@@ -3176,7 +3176,6 @@ big-local-tight	lemma	checked	Theorem 10.1	Manin.big_local_tight	big-local-bump,
 big-local-tight-of-integrals	lemma	checked	Theorem 10.1	Manin.big_local_tight_of_integrals	big-local-tight	Convert the normalized ball integrals to the conditional probabilities
 big-application	reduction	checked	Theorem 10.1	Manin.big_application	big-adelic-tight,big-a-pos,big-local-tight-of-integrals,big-count-asymptotic	Count in the open set with summable positive leading coefficients from product data and the fixed fiber limits
 big-geometric-model	data	open	Theorem 10.1	-	geometry,big-face-codimension,big-stabilization,big-quotient-regular,big-projection-height	Identify the boundary cone, connected algebraic stabilizer, quotient, polynomial section, measure identity and actual height on the unipotent compactification
-big-local-model	data	open	Theorem 10.1	-	big-geometric-model,big-gain-uniform,first-contacts	Prove the critical and noncritical contact laws, higher-contact errors, integrality on critical tubes and summable bad-base bound for the actual adelic heights
 big-orthant-base-preserving	lemma	checked	Proposition 11.1	Manin.big_orthant_base_preserving	-	The sum coordinate and the remaining coordinates preserve Lebesgue measure
 big-orthant-height	lemma	checked	Proposition 11.1	Manin.big_orthant_height	-	Compute the weighted height in the orthant chart
 big-orthant-scale-map	lemma	checked	Proposition 11.1	Manin.big_orthant_scale_map	-	The diagonal change of variables contributes the inverse product of weights
@@ -3267,8 +3266,97 @@ big-coefficient-volume	lemma	checked	Theorem 10.1	Manin.big_coefficient_volume	b
 big-coefficient-ratio	lemma	checked	Theorem 10.1	Manin.big_coefficient_ratio	big-constant-comparison,big-a-pos	Compare fiber and full leading coefficients place by place
 big-coefficient-test	lemma	checked	Theorem 10.1	Manin.big_coefficient_test	big-critical-card,big-compact-test-limit,big-a-pos	Deduce the projected compact test limit from the weighted angular coefficient
 big-explicit	reduction	checked	Theorem 10.1	Manin.big_explicit	big-coefficient-volume,big-coefficient-ratio,big-application,big-coefficient-test	Sum the explicit positive fiber constants from angular estimates and fixed fiber counts
-big-fibervolume-application	paper	open	Proposition 11.1	-	big-volume-simplex,big-test-height-limit,big-stage-of-angular,big-local-model,big-geometric-model	Instantiate the adelic heights and measures and prove the angular, slab and local product limits with the actual Euler factors
+big-weighted-le	lemma	checked	Theorem 10.1	Manin.big_weighted_le	big-gain-le-one	Domination by the original anticanonical measure for nonnegative heights
+big-weighted-finite	lemma	checked	Theorem 10.1	Manin.big_weighted_finite	big-weighted-le	Transfer finiteness to the new weighted measure
+big-weighted-cell	lemma	checked	Theorem 10.1	Manin.big_weighted_cell	big-gain-pos	Mass on a cell of constant height vector
+big-weighted-height	lemma	checked	Theorem 10.1	Manin.big_weighted_height	continuous-big-gain,big-gain-height	Multiplication by the gain factor gives the actual inverse height power
+big-retain-injective	lemma	checked	Theorem 10.1	Manin.big_retain_injective	-	Embed critical cells into the original primes and integral cell
+big-retain-contact	lemma	checked	Theorem 10.1	Manin.big_retain_contact	big-gain-zero,big-critical-contact	Critical cells keep their shifts and have factor one
+big-retain-mass	lemma	checked	Theorem 10.1	Manin.big_retain_mass	-	Predicted degree-one coefficients agree on the retained cells
+big-retain-weight	lemma	checked	Theorem 10.1	Manin.big_retain_weight	big-weighted-cell,big-retain-contact	Retained cells keep their measure
+big-retain-cover	lemma	checked	Theorem 10.1	Manin.big_retain_cover	-	Cover the complement by the original remainder and the discarded parts of cells
+local-estimate-of-cells-eps	reduction	checked	Theorem 10.1	Manin.localEstimate_of_cells_eps	cell-contact,cell-variation,cell-errors,cell-count,place-norm	Combine cell errors of exponent three halves with a weaker remainder
+big-cell-errors	lemma	checked	Theorem 10.1	Manin.big_cell_errors	place-norm,branch-raw,place-two	Estimate each untwisted contact integral with unipotent normalization
+big-cell-mass-bound	lemma	checked	Theorem 10.1	Manin.big_cell_mass_bound	place-norm	Uniform inverse norm bound for every non-reference cell
+big-discard-cell	lemma	checked	Theorem 10.1	Manin.big_discard_cell	place-norm,big-weighted-cell,big-gain-pos	Apply the gain to each discarded first contact
+big-discard-bound	reduction	checked	Theorem 10.1	Manin.big_discard_bound	big-gain-uniform,place-remainder,big-weighted-finite,place-norm,big-retain-cover,big-weighted-le,big-discard-cell,cell-count	Sum the discarded masses using bounded prime multiplicity and the higher-contact error
+big-critical-mass	reduction	checked	Theorem 10.1	Manin.big_critical_mass	big-cell-errors,big-cell-mass-bound,big-discard-bound,big-weighted-finite,local-estimate-of-cells-eps,big-retain-injective,big-retain-contact,big-retain-weight,big-retain-mass	Deduce the critical expansion and exceptional base bound from the same full group cells
+big-reweight-map	lemma	checked	Theorem 10.1	Manin.big_reweight_map	-	Push a density through the map on which it depends
+big-vector-disintegrate	lemma	checked	Theorem 10.1	Manin.big_vector_disintegrate	big-tube-rect,big-tube-mass	Equality of height distributions under invariance across an integral base of mass one
+big-weighted-projection	lemma	checked	Theorem 10.1	Manin.big_weighted_projection	big-reweight-map,big-vector-disintegrate	Transport the equality through the change of density and projection
+measurable-big-height-density	lemma	checked	Theorem 10.1	Manin.measurable_bigHeightDensity	-	Measurability of the inverse height power in coordinates
+big-height-disintegrate	reduction	checked	Theorem 10.1	Manin.big_height_disintegrate	big-weighted-projection,measurable-big-height-density,big-projection-mul,big-fiber-translate,big-projection-eq,big-factor-mul	Integral section values and right invariance give the weighted slice formula
+big-compare-finite	lemma	checked	Theorem 10.1	Manin.big_compare_finite	-	Transfer finiteness to a measure with the specified projection
+big-box-one	lemma	checked	Theorem 10.1	Manin.big_box_one	-	Identify the untwisted complex box measure on measurable sets
+big-compare-set	lemma	checked	Theorem 10.1	Manin.big_compare_set	big-compare-finite,big-box-one	Control the difference after restriction by the discarded mass in the test set
+big-partition-compare	lemma	checked	Theorem 10.1	Manin.big_partition_compare	big-compare-set	Sum the comparison on a disjoint measurable partition
+big-local-estimate	lemma	checked	Theorem 10.1	Manin.big_local_estimate	big-partition-compare	Transfer the critical expansion to the fiber with the same exponent
+big-base-density	lemma	checked	Theorem 10.1	Manin.big_base_density	-	Express the fiber density as a measurable exponential
+big-base-weighted	lemma	checked	Theorem 10.1	Manin.big_base_weighted	big-weighted-height,big-base-density	Compare the gain-weighted anticanonical and height-weighted Haar measures
+big-base-rectangle	lemma	checked	Theorem 10.1	Manin.big_base_rectangle	big-projection-mul,big-projection-eq,big-factor-mul	Describe the integral group in the section coordinates
+big-base-reference	reduction	checked	Theorem 10.1	Manin.big_base_reference	big-base-rectangle,big-base-density,big-projection-eq,big-projection-mul,big-factor-mul	Compute the mass of the integral subgroup in a single fiber
+big-base-map	lemma	checked	Theorem 10.1	Manin.big_base_map	big-base-weighted,big-base-density,big-height-disintegrate	Project the weighted measures in a local integral model
+measurable-big-fiber-vector	lemma	checked	Theorem 10.1	Manin.measurable_bigFiberVector	-	The local section induces measurable fiber height coordinates
+big-fiber-reference	lemma	checked	Theorem 10.1	Manin.big_fiber_reference	big-base-reference	The integral subgroup has weighted mass one
+big-base-estimate	reduction	checked	Theorem 10.1	Manin.big_base_estimate	big-weighted-finite,measurable-big-fiber-vector,big-compare-finite,big-base-map,big-fiber-reference,big-local-estimate	Transfer the full expansion to all chosen integral fibers and prove the reference normalization
+big-local-comparison	lemma	checked	Theorem 10.1	Manin.big_local_comparison	big-critical-mass,big-base-estimate	Recover the full and fiber estimates together with the exceptional mass bound and unit normalization
+big-orthant-bound	lemma	checked	Proposition 11.1	Manin.big_orthant_bound	-	Bound the transverse coordinate in terms of the upper height cutoff and the fixed lower corner
+big-grid-weight	lemma	checked	Proposition 11.1	Manin.big_grid_weight	-	Express tilted mass as the finite integral of its density on a measurable slab
+big-slab-of-boxes	reduction	checked	Proposition 11.1	Manin.big_slab_of_boxes	big-orthant-bound,grid,pullback,big-orthant-height,big-grid-weight	Cover every unit log-height slab below the cutoff using the box estimate
+big-ray-closed	lemma	checked	Proposition 11.1	Manin.big_ray_closed	-	The section in transverse coordinates is closed
+big-ray-frontier	lemma	checked	Proposition 11.1	Manin.big_ray_frontier	-	The boundary of the section has transverse Haar measure zero
+big-ray-positive	lemma	checked	Proposition 11.1	Manin.big_ray_positive	-	Every critical coordinate is strictly positive in the interior of the section
+big-ray-tendsto	lemma	checked	Proposition 11.1	Manin.big_ray_tendsto	big-ray-positive	Interior rays diverge in every critical coordinate
+big-ray-outside	lemma	checked	Proposition 11.1	Manin.big_ray_outside	-	Exterior rays eventually miss a fixed compact test above the lower corner
+big-ray-ae	lemma	checked	Proposition 11.1	Manin.big_ray_ae	big-ray-frontier,big-ray-tendsto,big-ray-outside	Deduce the translated limit for almost every transverse ray
+big-ray-norm-integral	lemma	checked	Proposition 11.1	Manin.big_ray_norm_integral	ray-cont,volume-majorant,ray-compact	Bound the integral of the absolute value of each translated product by the box estimate
+big-ray-bound	lemma	checked	Proposition 11.1	Manin.big_ray_bound	big-ray-norm-integral	Obtain a common bound for the averaged translated tests
+big-ray-zero	lemma	checked	Proposition 11.1	Manin.big_ray_zero	big-orthant-bound,ray-compact,big-orthant-height	A compact translated test vanishes beyond a uniform transverse radius
+big-ray-support	lemma	checked	Proposition 11.1	Manin.big_ray_support	big-ray-zero	Localize transverse integrals to a common compact ball
+big-sigma-finite-of-boxes	lemma	checked	Proposition 11.1	Manin.big_sigmaFinite_of_boxes	-	Deduce sigma finiteness of the original measure from the box bound
+big-ray-integrable	reduction	checked	Proposition 11.1	Manin.big_ray_integrable	big-sigma-finite-of-boxes,ray-cont,big-ray-norm-integral,big-ray-zero	Prove absolute integrability on the product before exchanging integrations
+big-ray-fubini	reduction	checked	Proposition 11.1	Manin.big_ray_fubini	big-sigma-finite-of-boxes,big-ray-integrable,big-orthant-height,bump-integral	Remove the normalized transverse bump to recover the power of log-height
+big-transverse	reduction	checked	Proposition 11.1	Manin.big_transverse	normalize-bump,big-simplex-mass,ray-cont,ray-compact,ray-integral,big-orthant-map,big-ray-ae,big-ray-support,big-ray-bound,big-ray-fubini,transverse-limit,big-ray-closed	Integrate the almost everywhere limit and compute its weighted simplex coefficient
+big-log-angular	lemma	checked	Proposition 11.1	Manin.big_log_angular	big-transverse	Convert the translated limit of the tilted measure to weighted angular convergence at log height
+big-log-plain	lemma	checked	Proposition 11.1	Manin.big_log_plain	big-log-angular	Obtain angular convergence for the constant test
+big-box-volume	lemma	checked	Proposition 11.1	Manin.big_box_volume	big-slab-of-boxes,big-log-plain,big-volume-asymptotic	Prove the ball asymptotic and finiteness from translated tests and the box estimate
+big-box-test	reduction	checked	Proposition 11.1	Manin.big_box_test	big-slab-of-boxes,big-log-plain,big-log-angular,big-test-limit	Deduce the finite product of local ratios from translated limits with and without a bounded nonnegative test
+big-index-volume	lemma	checked	Proposition 11.1	Manin.big_index_volume	-	A permutation of continuous critical coordinates preserves product volume
+big-index-integral	lemma	checked	Proposition 11.1	Manin.big_index_integral	-	Preserve the integral of a complex test under a bijection of indices
+big-index-boxes	lemma	checked	Proposition 11.1	Manin.big_index_boxes	-	Reindex the box estimate for the supremum norm
+big-index-translated	lemma	checked	Proposition 11.1	Manin.big_index_translated	big-index-integral	Transport the weighted translated limit with the product order filter
+big-index-contact	lemma	checked	Proposition 11.1	Manin.big_index_contact	big-index-volume,atom-value,cell-evaluate	Pull back each atom in the first contact approximation under reindexing
+big-local-estimate-reindex	lemma	checked	Proposition 11.1	Manin.big_local_estimate_reindex	big-index-volume,big-index-contact,big-b-pos	Reindex local estimates with the original variation error
+big-index-height	lemma	checked	Proposition 11.1	Manin.big_index_height	big-projection-height	Recover the full log-height in numbered critical coordinates
+big-index-product	lemma	checked	Proposition 11.1	Manin.big_index_product	-	Identify the product of numbered critical factors with the product over critical components
+big-projected-test	reduction	checked	Proposition 11.1	Manin.big_projected_test	big-projection-lower,big-index-volume,big-log-angular,big-index-height,big-index-boxes,big-index-translated,big-b-pos	Recover the angular limit for a bounded real test from the translated limit on the critical subtype
+big-projected-input	reduction	checked	Proposition 11.1	Manin.big_projected_input	big-projection-lower,big-index-volume,big-slab-of-boxes,big-index-height,big-index-boxes,big-b-pos,big-projected-test	Construct the angular and slab hypotheses on the original height and critical coefficients
+big-integral-hp	lemma	checked	Proposition 11.1	Manin.big_integral_hp	-	Unit mass supplies nonzero reference mass
+big-integral-ha	lemma	checked	Proposition 11.1	Manin.big_integral_ha	-	Exact reference mass one gives a zero error at every exponent
+big-integral-reindex	lemma	checked	Proposition 11.1	Manin.big_integral_reindex	-	Transfer reference data by precomposing the coordinates with any map
+big-integral-full	lemma	checked	Proposition 11.1	Manin.big_integral_full	big-weighted-finite,big-projection-nonneg,big-base-weighted	Prove the good-place reference properties for the reweighted full law
+big-integral-group	lemma	checked	Proposition 11.1	Manin.big_integral_group	big-base-density,big-base-weighted,big-integral-full	Identify the same properties for the original group measure tilted by the inverse height
+big-integral-fiber	reduction	checked	Proposition 11.1	Manin.big_integral_fiber	big-integral-full,measurable-big-fiber-vector,big-compare-finite,big-base-map,big-fiber-reference	Establish the reference data and finiteness on each integral fiber
+big-euler-summable	reduction	checked	Proposition 11.1	Manin.big_euler_summable	field-valid,row-series,place-norm,mass-deviations,prime-below,prime-lower,prime-fiber,box-operator-mass,field-corrections	Obtain absolute summability of normalized Euler errors from field counts and local estimates
+big-base-weight-mass	lemma	checked	Proposition 11.1	Manin.big_base_weight_mass	big-test-mass	Express the total tilted mass as the local inverse height integral
+big-euler-local	reduction	checked	Proposition 11.1	Manin.big_euler_local	big-local-comparison,big-weighted-finite,big-weighted-height,big-base-weight-mass,measurable-big-fiber-vector,big-euler-summable,big-base-weighted	Deduce summability and good-place lower bounds for both the group and fiber factors
+big-real-product	lemma	checked	Proposition 11.1	Manin.big_real_product	-	Recover the unordered real product from the product of the complex casts
+big-field-zeta-pos	lemma	checked	Proposition 11.1	Manin.big_field_zeta_pos	extension-zeta-pos,norm-reference	Local zeta factors for critical fields are positive at every place
+big-field-tests	lemma	checked	Proposition 11.1	Manin.big_field_tests	fields-main-push,big-real-product	Compute translated limits on a measured restricted product for bounded exceptional tests
+big-field-plain	lemma	checked	Proposition 11.1	Manin.big_field_plain	big-field-tests	Compute the untested translated limit and the uniform box estimate
+big-adelic-input	lemma	checked	Proposition 11.1	Manin.big_adelic_input	big-field-plain,big-euler-summable,big-projected-input	Derive the angular input and absolute Euler summability from the critical field data and the measured restricted product
+big-adelic-test	lemma	checked	Proposition 11.1	Manin.big_adelic_test	big-field-tests,big-projected-test	Supply the tested angular limit with the same original height and tilted measure
+big-integrable-fibers	lemma	checked	§10	Manin.big_integrable_fibers	-	Pass from almost every slice to every slice by pairwise domination and nonzero total measure
+big-exceptional-of-integrable	lemma	checked	§10	Manin.big_exceptional_of_integrable	-	A strictly positive integrable inverse height has finite positive mass
+big-exceptional-group	reduction	checked	§10	Manin.big_exceptional_group	continuous-big-gain,big-gain-pos,big-slack-nonneg,big-exceptional-of-integrable,big-gain-height	Bound the extra density by a constant using lower bounds for the original log coordinates
+big-exceptional-fiber	reduction	checked	§10	Manin.big_exceptional_fiber	big-fiber-translate,big-integrable-fibers,big-exceptional-of-integrable,big-projection-eq,big-projection-mul,big-factor-mul	Compare translates of two sections to deduce integrability and positivity on every fiber
+big-exceptional-of-ratios	reduction	checked	§10	Manin.big_exceptional_of_ratios	big-exceptional-group,big-exceptional-fiber,bounded,big-projection-eq,big-projection-mul,big-factor-mul	Derive the required translation estimate from local metric ratios on a compact model
+big-exceptional-coordinates	lemma	checked	§10	Manin.big_exceptional_coordinates	-	Obtain measurable log coordinates and lower bounds from continuous section norms
+big-exceptional-projection	lemma	checked	§10	Manin.big_exceptional_projection	big-projection-lower	Transfer lower bounds and finite positive mass to the projected law
+big-adelic-model	data	open	Proposition 11.1	-	big-adelic-input,big-adelic-test,big-box-volume,big-box-test,big-local-comparison	Realize the measured restricted product, critical field counts, tilted pushforward, projected height identity and local zeta normalizations for each actual adelic fiber
+big-local-model	data	open	Theorem 10.1	-	big-geometric-model,big-gain-uniform,first-contacts,big-critical-mass,big-local-comparison	Construct the critical contact cells and integral base and prove first-contact counts, higher-contact errors and summable bad-base bounds for the actual heights
+big-fibervolume-application	paper	open	Proposition 11.1	-	big-volume-simplex,big-test-height-limit,big-stage-of-angular,big-adelic-model,big-local-model	Instantiate the adelic heights and measures and prove angular, slab and local product limits with actual Euler factors
 big-fiberrational-application	paper	open	Proposition 11.2	-	big-rational-of-mean,big-fixed-remove,big-fibervolume-application,big-geometric-model,big-local-model	Realize the rational fiber lattice, phase slices, tube laws, periodization, metric comparison and null closed complement for every fiber
-big-coefficient-identification	data	open	Theorem 10.1	-	big-explicit,big-fibervolume-application,big-fiberrational-application	Identify the supplied local integrals, residues and zeta factors with the manuscript Euler-product coefficient on every rational fiber
+big-coefficient-identification	data	open	Theorem 10.1	-	big-explicit,big-fibervolume-application,big-fiberrational-application	Identify supplied local integrals, residues and zeta factors with the manuscript Euler-product coefficient on every rational fiber
 big-fiber-inputs	data	open	Theorem 10.1	-	big-fibervolume-application,big-fiberrational-application,big-coefficient-identification	Apply the two fixed-fiber results with their actual positive coefficients to every rational fiber meeting the open set
 big-theorem	paper	open	Theorem 10.1	-	big-application,big-geometric-model,big-local-model,big-fiber-inputs	Instantiate the asymptotic for every nonempty Zariski open subset and identify a, b, the quotient, the coefficients and the positive total
