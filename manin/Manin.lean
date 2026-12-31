@@ -539,3 +539,7 @@ import Manin.TorusIndex
 import Manin.TorusJacobian
 import Manin.TorusCoordinates
 import Manin.TorusOrthogonal
+import Manin.UnitaryGeneralTate
+import Manin.TateContinuation
+import Manin.TateVolume
+import Manin.TateWindows

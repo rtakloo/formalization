@@ -1119,7 +1119,13 @@ run_cmd do
     `Manin.torus_character_orthogonal,
     `Manin.torus_orthogonal_integrable,
     `Manin.torus_orthogonal_integral,
-    `Manin.torus_orthogonal]
+    `Manin.torus_orthogonal,
+    `Manin.tate_tensor_continuation,
+    `Manin.unitary_class_module,
+    `Manin.unitary_class_line,
+    `Manin.unitary_specialize_tate,
+    `Manin.tate_volume_zero,
+    `Manin.tate_windows]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2361,3 +2367,9 @@ run_cmd do
 #check Manin.torus_orthogonal_integrable
 #check Manin.torus_orthogonal_integral
 #check Manin.torus_orthogonal
+#check Manin.tate_tensor_continuation
+#check Manin.unitary_class_module
+#check Manin.unitary_class_line
+#check Manin.unitary_specialize_tate
+#check Manin.tate_volume_zero
+#check Manin.tate_windows
