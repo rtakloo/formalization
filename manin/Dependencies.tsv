@@ -1448,3 +1448,8 @@ unitary-sieve-product	lemma	checked	§19	Manin.unitary_sieve_product	unitary-sie
 unitary-sieve-cover	lemma	checked	§19	Manin.unitary_sieve_cover	-	Finite witness cover
 unitary-sieve-limit	lemma	checked	§19	Manin.unitary_sieve_limit	-	Uniform tail passage
 unitary-square-tail	lemma	checked	§19	Manin.unitary_square_tail	unitary-sieve-cover,unitary-square-bound,unitary-omitted-not-dvd,unitary-volume-pos	Squarefree sieve error on actual tuples
+unitary-scalar-pos	lemma	checked	§19	Manin.unitary_scalar_pos	unitary-box-main-pos,unitary-sieve-product	Positivity of the squarefree constant
+unitary-scalar	lemma	checked	§19	Manin.unitary_scalar	unitary-sieve-product,unitary-boxes-bound,unitary-sieve-limit,unitary-finite-sieve,unitary-square-tail	Lemma 19.1 for independently growing scales
+unitary-vary-classes	lemma	checked	§19	Manin.unitary_vary_classes	narrow-finite	Uniformity for moving ray classes
+unitary-scalar-lower	lemma	checked	§19	Manin.unitary_scalar_lower	unitary-scalar,unitary-scalar-pos,unitary-volume-pos,narrow-finite	Uniform positive lower bound
+unitary-weight-one	lemma	checked	§19	Manin.unitary_weight_one	unitary-scalar-lower,unitary-volume-pos,unitary-scalar-pos	Normalization of uniform weights

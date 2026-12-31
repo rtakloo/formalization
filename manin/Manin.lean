@@ -156,3 +156,4 @@ import Manin.UnitaryTailBound
 import Manin.UnitaryEulerDensity
 import Manin.UnitarySieveLimit
 import Manin.UnitarySquareTail
+import Manin.UnitaryScalar

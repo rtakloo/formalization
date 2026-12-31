@@ -1271,3 +1271,13 @@ run_cmd do
 #print axioms Manin.unitary_sieve_limit
 #check Manin.unitary_square_tail
 #print axioms Manin.unitary_square_tail
+#check Manin.unitary_scalar_pos
+#print axioms Manin.unitary_scalar_pos
+#check Manin.unitary_scalar
+#print axioms Manin.unitary_scalar
+#check Manin.unitary_vary_classes
+#print axioms Manin.unitary_vary_classes
+#check Manin.unitary_scalar_lower
+#print axioms Manin.unitary_scalar_lower
+#check Manin.unitary_weight_one
+#print axioms Manin.unitary_weight_one
