@@ -2124,7 +2124,16 @@ run_cmd do
     `Manin.unitary_mesh_contact,
     `Manin.unitary_frame_scale,
     `Manin.unitary_list_mesh,
-    `Manin.unitary_final_mesh]
+    `Manin.unitary_final_mesh,
+    `Manin.big_sharp_law,
+    `Manin.big_sharp_critical,
+    `Manin.big_sharp_transfer,
+    `Manin.big_sharp_shell,
+    `Manin.big_tube_of_sharp_chart,
+    `Manin.big_sharp_total_mass,
+    `Manin.big_sharp_mass_of_localEstimate,
+    `Manin.big_split_of_sharp_family,
+    `Manin.big_split_of_sharp_primes]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4392,3 +4401,12 @@ run_cmd do
 #print axioms Manin.unitary_list_mesh
 #check Manin.unitary_final_mesh
 #print axioms Manin.unitary_final_mesh
+#check Manin.big_sharp_law
+#check Manin.big_sharp_critical
+#check Manin.big_sharp_transfer
+#check Manin.big_sharp_shell
+#check Manin.big_tube_of_sharp_chart
+#check Manin.big_sharp_total_mass
+#check Manin.big_sharp_mass_of_localEstimate
+#check Manin.big_split_of_sharp_family
+#check Manin.big_split_of_sharp_primes

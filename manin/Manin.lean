@@ -859,3 +859,7 @@ import Manin.UnitaryFixed
 import Manin.UnitaryLists
 import Manin.UnitaryMesh
 import Manin.UnitaryFrameScale
+import Manin.BigSharpLaw
+import Manin.BigSharpShell
+import Manin.BigSharpChart
+import Manin.BigSharpFamily
