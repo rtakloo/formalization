@@ -761,7 +761,37 @@ run_cmd do
     `Manin.padic_stratum_estimates,
     `Manin.padic_tangent_measure_map,
     `Manin.padic_tangent_map,
-    `Manin.padic_full_disk_law]
+    `Manin.padic_full_disk_law,
+    `Manin.unitaryFiniteBorelSpace,
+    `Manin.unitaryStratum_zero,
+    `Manin.unitaryStratum_disjoint,
+    `Manin.unitaryStratum_union,
+    `Manin.unitaryStratum_measurable,
+    `Manin.unitary_uniformizer_exists,
+    `Manin.unitaryStratum_image,
+    `Manin.unitary_finite_haar,
+    `Manin.unitary_local_norm_one,
+    `Manin.unitary_omitted_integral,
+    `Manin.unitary_local_ratio,
+    `Manin.unitary_away_integral,
+    `Manin.unitary_gaussian_schwartz,
+    `Manin.unitary_schwartz_mul_pow,
+    `Manin.unitary_real_schwartz,
+    `Manin.unitary_complex_schwartz,
+    `Manin.unitary_tensor_schwartz,
+    `Manin.unitary_gaussian_tensor,
+    `Manin.unitary_real_box,
+    `Manin.unitary_complex_box,
+    `Manin.unitaryCylinder_measurable,
+    `Manin.unitaryCylinder_eventually,
+    `Manin.unitary_exhaust,
+    `Manin.unitary_compact_tail,
+    `Manin.unitary_box_mass,
+    `Manin.unitary_local_L1,
+    `Manin.unitary_transport_factorization,
+    `Manin.unitary_schwartz_continuation,
+    `Manin.unitary_simultaneous_of_transport,
+    `Manin.cylinder_volume_zero]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -1645,3 +1675,33 @@ run_cmd do
 #check Manin.padic_tangent_measure_map
 #check Manin.padic_tangent_map
 #check Manin.padic_full_disk_law
+#check Manin.unitaryFiniteBorelSpace
+#check Manin.unitaryStratum_zero
+#check Manin.unitaryStratum_disjoint
+#check Manin.unitaryStratum_union
+#check Manin.unitaryStratum_measurable
+#check Manin.unitary_uniformizer_exists
+#check Manin.unitaryStratum_image
+#check Manin.unitary_finite_haar
+#check Manin.unitary_local_norm_one
+#check Manin.unitary_omitted_integral
+#check Manin.unitary_local_ratio
+#check Manin.unitary_away_integral
+#check Manin.unitary_gaussian_schwartz
+#check Manin.unitary_schwartz_mul_pow
+#check Manin.unitary_real_schwartz
+#check Manin.unitary_complex_schwartz
+#check Manin.unitary_tensor_schwartz
+#check Manin.unitary_gaussian_tensor
+#check Manin.unitary_real_box
+#check Manin.unitary_complex_box
+#check Manin.unitaryCylinder_measurable
+#check Manin.unitaryCylinder_eventually
+#check Manin.unitary_exhaust
+#check Manin.unitary_compact_tail
+#check Manin.unitary_box_mass
+#check Manin.unitary_local_L1
+#check Manin.unitary_transport_factorization
+#check Manin.unitary_schwartz_continuation
+#check Manin.unitary_simultaneous_of_transport
+#check Manin.cylinder_volume_zero

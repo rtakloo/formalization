@@ -261,3 +261,53 @@ A15 and A16 passed independent mathematical review, serial direct Lean checks an
 The bootstrap proof of [the trivial windows](../Manin/UnitaryTrivial.lean) uses the existing deleted pole count with the same statement as on the arithmetic branch. The family result is pointwise for each fixed family and support. The residue must be recomputed when the support changes.
 
 [The Gaussian application](../Manin/MellinVolume.lean) removes the parameter classification and radial integral hypotheses from the product-test zero limit. The remaining global continuation, product factorization, ordinary pole, simple-pole Tauberian theorem and the geometric and local hypotheses are explicit. The formulas in the real and complex tests use the multiplicative measures dx/|x| and 2 dx dy/|z|².
+
+## Arithmetic branch [604eb98](https://github.com/rtakloo/formalization/commit/604eb987d7e77eafd97c430c2ac9721ecc4175fe)
+
+### A17 · done · finite multiplicative integrals
+
+Read bootstrap `3ec2e99956fa19c6d180b45b1222adf1a4457e95` under RUN with arithmetic parent `1e28693704b29e40d24a3fdca21e65a08e1ffbec`.
+
+In `UnitaryStrata.lean`, `unitary_finite_haar` constructs a Haar measure giving the units mass one from compactness of the local integers (the A15 coordinator interface). The measurable strata in `unitaryStratum_union` are disjoint and by `unitaryStratum_image` are translates of that unit group by powers of any uniformizer.
+
+In `UnitaryLayer.lean`, the local twist uses the actual character and norm on the single-place insertion. `unitary_local_norm_one` and `unitary_local_ratio` identify their values independently of uniformizer. At every prime dividing the modulus, regardless of multiplicity, `unitary_omitted_integral` reduces the inverse-character test to the unit indicator, with both integrals one. For Re(s) > 0, unramifiedness and unit modulus suffice for `unitary_away_integral`. It proves integrability by summing the integrals of the norms on the strata, the value `unitaryShell` and the absolute value integral 1/(1 − N(P)^(−Re(s))). There is no additional literature input.
+
+A17 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1117 public theorems and checked 1699 references across 2151 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## Arithmetic branch [04e9da6](https://github.com/rtakloo/formalization/commit/04e9da648941329bc6aa70573f2dbd949702ea40) and [d8e1c24](https://github.com/rtakloo/formalization/commit/d8e1c24b7029cae6d8972854a8ed89390c38e21a)
+
+### A18 · done · additive Schwartz tests
+
+Read bootstrap `199b96538726a59f83f4cac7de3fb2f40e58e9e9` under RUN with arithmetic parent `604eb987d7e77eafd97c430c2ac9721ecc4175fe`.
+
+In `UnitarySchwartz.lean`, `unitary_gaussian_schwartz` bounds every derivative by induction using the linear logarithmic derivative. `unitary_schwartz_mul_pow` permits polynomial factors from real-linear complex forms. `unitary_real_schwartz` and `unitary_complex_schwartz` treat both parities and every integer angular exponent on the underlying real vector spaces, using the original polynomial formulas even at zero.
+
+In `UnitaryTensor.lean`, `unitary_tensor_schwartz` applies a real linear equivalence to the Euclidean product, scaling complex coordinates by √2 to recover the exponent −2π. The proof allows either finite index type to be empty. `unitary_gaussian_tensor` identifies the actual infinite test at every point in mixed coordinates. These additive Schwartz results use no analytic assumptions and are separate from the A13–A14 multiplicative integrals.
+
+### A19 · done · reduction to finite cylinder transport by exhaustion
+
+Read bootstrap `199b96538726a59f83f4cac7de3fb2f40e58e9e9` under RUN with arithmetic parent `604eb987d7e77eafd97c430c2ac9721ecc4175fe`.
+
+In `UnitaryBox.lean` the annuli of radii 1 through exp(1) have mass 2 for dx/|x| and 4π for 2 dx dy/r². `unitary_box_mass` matches their product to the global normalization, with finite unit masses one by A17. In `UnitaryTail.lean`, `unitary_compact_tail` kills the entire subgroup of local units with identity omitted and infinite components. In `UnitaryExhaust.lean`, `unitary_exhaust` proves convergence of integrals over the increasing cylinders for any integrable function on the idèles. Each cylinder leaves the archimedean and omitted components free and requires unit valuation outside the finite set of additional primes.
+
+In `UnitaryTransport.lean`, `unitary_local_L1` proves integrability of the true local factors. The remaining `UnitaryCylinderTransport` is a finite-coordinate change of variables for the global integral restricted to each cylinder. It requires factoring the tensor, character and norm in those coordinates and transporting regular Haar measure to the finite factors and compact unit tail with its probability measure. Its hypotheses include the proven tail identity, the individual integrability statements and the matching box normalization. Its conclusion contains only finite products of actual local integrals. See [Tate §§3.3 and 4.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf) for the restricted product method. The specialized transport statement is an explicit input.
+
+`unitary_transport_factorization` uses A17 on the distinct divisors and the additional finite coordinates, then takes the limit by dominated convergence using the given global integrability. The A09 shell product uses full zeta convergence. The resulting `UnitaryFactorization` retains archimedean integrals for evaluation by A13–A14. No infinite product identity or local integral value is a transport premise.
+
+A18 and A19 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1132 public theorems and checked 1724 references across 2193 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### A20 · done · application to the simultaneous limits
+
+Read bootstrap `f72b996727d2125e1b3c272abaa3f25c8acf1812` under RUN with arithmetic parent `04e9da648941329bc6aa70573f2dbd949702ea40`.
+
+In `UnitaryApplication.lean`, `unitary_schwartz_continuation` supplies the actual additive test data from A18. `unitary_simultaneous_of_transport` combines it with A17–A19 and A16. For each fixed family, all further enlargements preserve the comparison for nontrivial characters, both zero limits, and the two trivial limits with the exact omitted residue. The character and its conjugate avoid the two exceptional quasi-characters 1 and the idèle norm by `tateLine_avoids_poles` and `tateLine_star_avoids_poles`. Restriction to the positive diagonal forces the putative exponent to be 0 or 1 respectively, contradicting nontriviality. The trivial character uses only the ordinary pole and Tauberian argument.
+
+The remaining Tate inputs are precisely `UnitarySchwartzContinuation` and `UnitaryCylinderTransport` per field. The former specializes [Tate 4.4.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50) and [Poonen 5.16](https://math.mit.edu/~poonen/786/notes.pdf#page=34) to the test with compact locally constant finite factors, standard outside the omissions, and the mixed Schwartz tensor. One still needs the global regular Haar measure with box mass 2^r₁ (4π)^r₂, absolute convergence and agreement with the integral for Re(s) > 1, and differentiability away from the two exceptions. The latter is the finite change of variables described at A19. No shell formula, Schwartz membership, infinite product identity or cancellation is assumed. The ordinary inputs remain `UnitaryFullZeta` and `SimplePoleTauberian`. Local compactness is the explicit coordinator interface `valuation_integer_compact` from A15.
+
+A20 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1134 public theorems and checked 1730 references across 2197 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### Bootstrap application to Lemma 8.3
+
+[The vanishing theorem](../Manin/CylinderVolume.lean) works at a fixed exceptional set where unramifiedness is supplied. It proves the zero limit for product tests. At each index with nontrivial character it requires continuation and finite-cylinder transport for all admissible test data on that field. [The separate simultaneous theorem](../Manin/UnitaryApplication.lean) takes these hypotheses at every index and chooses an enlarged exceptional set. The global factorization follows from this identity and exhaustion. The ordinary pole hypothesis supplies the convergence used for the independent product over ideals. Local compactness follows from [the integral model](../Manin/ValuationCompact.lean).
+
+The cylinder identity remains an internal proof obligation for every allowed measure, with the Haar scalar fixed by the normalization box. The archimedean Schwartz calculation supplies part of the admissibility check for Tate continuation. The application of that theorem, the simple-pole Tauberian input, the prime set conditions and the two local estimates remain explicit.
