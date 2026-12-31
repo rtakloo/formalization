@@ -1493,3 +1493,19 @@ unitary-enlarged-prescription	lemma	checked	§19	Manin.unitary_enlarged_prescrip
 unitary-enlarged-bound	lemma	checked	§19	Manin.unitary_enlarged_bound	unitary-ray-linear,unitary-endpoint-volume,unitary-div-volume,unitary-times-inj,unitary-times-exists,ideal-norm,ideal-membership	Linear estimate with arbitrary additional divisors
 unitary-enlarged-card	lemma	checked	§19	Manin.unitary_enlarged_card	unitary-enlarged-bound	Unrestricted enlarged count
 unitary-enlarged-unused	lemma	checked	§19	Manin.unitary_enlarged_unused	unitary-enlarged-bound,unitary-prescription-dvd,unitary-prescription-norm	Cost of unused prescribed marks
+unitary-grid	lemma	checked	§33	Manin.unitary_grid	-	Exact final round with logarithmic bound on the number of rounds
+unitary-round-error	lemma	checked	§33	Manin.unitary_round_error	unitary-round-exp	Sum of numerical errors tends to zero
+unitary-grid-admissible	lemma	checked	§33	Manin.unitary_grid_admissible	-	Every round stays in the admissible scale range
+unitary-grid-slots	lemma	checked	§33	Manin.unitary_grid_slots	unitary-grid-admissible,unitary-deletion-small	Same fixed slots for reciprocal sums and deletion tails
+unitary-scale-of-slot	lemma	checked	§33	Manin.unitary_scale_of_slot	unitary-mem-dyadic	Recover complete dyadic endpoints in a shrunken slot
+unitary-scale-bounds	lemma	checked	§33	Manin.unitary_scale_bounds	-	Bound the lower and upper dyadic endpoint logarithms
+unitary-scale-gap	lemma	checked	§33	Manin.unitary_scale_gap	unitary-scale-bounds,unitary-block-gap	Compare full endpoints across separated blocks
+unitary-scale-cost	lemma	checked	§33	Manin.unitary_scale_cost	unitary-scale-bounds,unitary-scale-gap,unitary-cost	Relative cost for all later blocks with rounded multiplicities
+unitary-scale-beta	lemma	checked	§33	Manin.unitary_scale_beta	-	Relation of beta and gamma
+unitary-scale-power	lemma	checked	§33	Manin.unitary_scale_power	unitary-gamma-pos,unitary-scale-beta,unitary-scale-bounds,unitary-last-block	Lower bounds for the last dyadic scale and depth
+unitary-scale-depth	lemma	checked	§33	Manin.unitary_scale_depth	unitary-gamma-pos,unitary-scale-bounds,unitary-last-block	Maximum depth negligible relative to log Q
+unitary-scale-decay	lemma	checked	§33	Manin.unitary_scale_decay	unitary-scale-power,unitary-gamma-pos	Fixed inverse powers of Q beat the half power of L
+unitary-contact-weights	lemma	checked	§32	Manin.unitary_contact_weights	unitary-twice-uniform	Full eligible set has mass one with weights at most twice uniform
+unitary-contact-restrict	lemma	checked	§32	Manin.unitary_contact_restrict	unitary-contact-weights	Domination after restricting without renormalization
+unitary-split-contact	lemma	checked	§32	Manin.unitary_split_contact	unitary-chebotarev,unitary-exclude-count,unitary-split-count-apply,unitary-interval-lower,unitary-mem-window,unitary-contact-weights	Uniform last contact bounds for a finite mesh
+unitary-full-contact	lemma	checked	§32	Manin.unitary_full_contact	unitary-split-contact	Last contact in a full dyadic interval

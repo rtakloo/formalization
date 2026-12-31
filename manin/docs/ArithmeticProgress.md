@@ -448,3 +448,23 @@ Read bootstrap `ef5e5f7a230787ff1d50e8db75a58e73530021a9` under RUN with arithme
 Theorem `unitary_enlarged_prescription` embeds the exact divided box into unrestricted coordinate windows at twice the scales divided by the used lower endpoints. Labels can repeat. Theorem `unitary_enlarged_bound` divides by any additional tuple and bounds the result by C times the original volume divided by the endpoint product and the additional tuple norm. Theorems `unitary_enlarged_card` and `unitary_enlarged_unused` cover the empty case and unused lists of labeled primes. The constant is the product of twice each unrestricted linear constant, independent even of the number of used slots, classes and interval choices. All positive residual scales are allowed. Uses only higher-degree NarrowGRS for counting and the support and prime conditions for prescribed slots. List sums and local weights remain with the coordinator.
 
 A41, A42, A43 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1404 public theorems and checked 2206 references across 2888 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A44 · done · Exact geometric rounds and vanishing total error
+
+Read bootstrap `6425e787d84ce7b09b725c225caa5ea74d101a6d` under RUN with arithmetic parent `13018710c2a54c80b80f93e349a9ebc275031671`.
+
+Given 0 < β < 1 and a diverging preliminary scale u = o(log L), `unitary_grid` chooses the first m with (1−β)log L ≤ u(L)r^m, r = 1+β/2. The resulting initial scale diverges in (u/r,u], the final scale is exact, and eventually m ≤ log(log L)/log r. Theorem `unitary_round_error` sends the sum of both power errors and the geometric round errors to zero. Theorems `unitary_grid_admissible` and `unitary_grid_slots` apply A39 and A40 on this grid with unchanged slot endpoints, using the fixed slot control provided by A39 under its explicit Chebotarev hypothesis. Selection of u from the preliminary depth estimate is left to bootstrap.
+
+## A45 · done · Full dyadic scales and later block costs
+
+Read bootstrap `6425e787d84ce7b09b725c225caa5ea74d101a6d` under RUN with arithmetic parent `13018710c2a54c80b80f93e349a9ebc275031671`.
+
+Theorems `unitary_scale_of_slot`, `unitary_scale_bounds` and `unitary_scale_gap` retain both dyadic endpoints under shrinking. Index zero denotes the last slot and N+1−b denotes manuscript block b. Theorem `unitary_scale_cost` bounds the absolute ratio (log Q + TΔ_b)/log R by arbitrary ε uniformly for large s, with the ceiling T and nonnegative costs bounded by fixed multiples of the log upper endpoints in later blocks. Theorems `unitary_scale_power`, `unitary_scale_depth` and `unitary_scale_decay` give exp(L^γ) ≤ Q, log L ≤ 2d = o(log Q) and Q^(−δ) = o(L^(−1/2)) for each fixed δ > 0. No additional literature input. The counting, entropy and frame arguments remain separate.
+
+## A46 · done · Prime weights for the last contact
+
+Read bootstrap `6425e787d84ce7b09b725c225caa5ea74d101a6d` under RUN with arithmetic parent `13018710c2a54c80b80f93e349a9ebc275031671`.
+
+Apply `unitary_split_contact` in §§32 and 34 to the fixed finite family of relative shapes for a fixed mesh and `unitary_full_contact` for [Q,2Q). With the explicit UnitaryChebotarev input and finite exclusions, one positive constant gives both the Q/log Q count and its L^(−1/4) weakening for L = log B ≥ 1. Before restriction, `unitary_contact_weights` normalizes reciprocals to mass one with pointwise bound 2/card. Theorem `unitary_contact_restrict` keeps the original denominator and proves domination for nonnegative tests. An arbitrary restriction need not preserve the count or mass one. The local contact laws and factorization in (LC) remain separate.
+
+A44, A45, A46 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1420 public theorems and checked 2231 references across 2919 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

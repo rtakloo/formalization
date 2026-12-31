@@ -1361,3 +1361,35 @@ run_cmd do
 #print axioms Manin.unitary_enlarged_card
 #check Manin.unitary_enlarged_unused
 #print axioms Manin.unitary_enlarged_unused
+#check Manin.unitary_grid
+#print axioms Manin.unitary_grid
+#check Manin.unitary_round_error
+#print axioms Manin.unitary_round_error
+#check Manin.unitary_grid_admissible
+#print axioms Manin.unitary_grid_admissible
+#check Manin.unitary_grid_slots
+#print axioms Manin.unitary_grid_slots
+#check Manin.unitary_scale_of_slot
+#print axioms Manin.unitary_scale_of_slot
+#check Manin.unitary_scale_bounds
+#print axioms Manin.unitary_scale_bounds
+#check Manin.unitary_scale_gap
+#print axioms Manin.unitary_scale_gap
+#check Manin.unitary_scale_cost
+#print axioms Manin.unitary_scale_cost
+#check Manin.unitary_scale_beta
+#print axioms Manin.unitary_scale_beta
+#check Manin.unitary_scale_power
+#print axioms Manin.unitary_scale_power
+#check Manin.unitary_scale_depth
+#print axioms Manin.unitary_scale_depth
+#check Manin.unitary_scale_decay
+#print axioms Manin.unitary_scale_decay
+#check Manin.unitary_contact_weights
+#print axioms Manin.unitary_contact_weights
+#check Manin.unitary_contact_restrict
+#print axioms Manin.unitary_contact_restrict
+#check Manin.unitary_split_contact
+#print axioms Manin.unitary_split_contact
+#check Manin.unitary_full_contact
+#print axioms Manin.unitary_full_contact
