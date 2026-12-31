@@ -1513,7 +1513,33 @@ run_cmd do
     `Manin.unitary_log_weight,
     `Manin.unitary_marking_linear,
     `Manin.unitary_original_top,
-    `Manin.unitary_div_weights]
+    `Manin.unitary_div_weights,
+    `Manin.torus_variation,
+    `Manin.torus_enlarge,
+    `Manin.torusBallWeight_nonneg,
+    `Manin.torus_ball_bound,
+    `Manin.torus_variation_weight,
+    `Manin.torus_original_bound,
+    `Manin.torus_remove,
+    `Manin.torus_partial_sum,
+    `Manin.torus_weighted_transfer,
+    `Manin.torus_average_transport,
+    `Manin.torus_motion,
+    `Manin.torus_pair,
+    `Manin.torus_pair_bound,
+    `Manin.torus_partial,
+    `Manin.torus_adelic,
+    `Manin.translatedAlong_of_toric,
+    `Manin.boxMass_of_toric_upper,
+    `Manin.toric_limits,
+    `Manin.torus_period_bound,
+    `Manin.torus_smooth_bound,
+    `Manin.torus_smooth_limit,
+    `Manin.toric_identity,
+    `Manin.torus_box_expansion,
+    `Manin.torus_smooth_of_boxes,
+    `Manin.torus_partial_of_boxes,
+    `Manin.relative_torus]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -3149,3 +3175,29 @@ run_cmd do
 #check Manin.unitary_marking_linear
 #check Manin.unitary_original_top
 #check Manin.unitary_div_weights
+#check Manin.torus_variation
+#check Manin.torus_enlarge
+#check Manin.torusBallWeight_nonneg
+#check Manin.torus_ball_bound
+#check Manin.torus_variation_weight
+#check Manin.torus_original_bound
+#check Manin.torus_remove
+#check Manin.torus_partial_sum
+#check Manin.torus_weighted_transfer
+#check Manin.torus_average_transport
+#check Manin.torus_motion
+#check Manin.torus_pair
+#check Manin.torus_pair_bound
+#check Manin.torus_partial
+#check Manin.torus_adelic
+#check Manin.translatedAlong_of_toric
+#check Manin.boxMass_of_toric_upper
+#check Manin.toric_limits
+#check Manin.torus_period_bound
+#check Manin.torus_smooth_bound
+#check Manin.torus_smooth_limit
+#check Manin.toric_identity
+#check Manin.torus_box_expansion
+#check Manin.torus_smooth_of_boxes
+#check Manin.torus_partial_of_boxes
+#check Manin.relative_torus

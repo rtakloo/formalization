@@ -2730,7 +2730,7 @@ tex-local	data	open	Lemma 8.3	-	tex-factors,tor-density-input,tor-inverse-estima
 tex-row	data	open	Lemma 8.3	-	tor-application,tor-norm,tor-boundary-pos,common-character-rows	Realize boundary characters and unramified field comparisons for the product model
 tex-box	paper	open	Lemma 8.3	-	tex-local,tex-row,tex-ordinary,tex-zero,tex-limit,tex-bounds,kato-simple	Apply the product models to the actual adelic tests and measures
 tex-quotient	data	open	Proposition 8.4	-	tex-duality,tex-box,tex-deep,tex-expansion,tex-smoothed,tor-measures,tor-application,tor-mass,tor-picard-index	Identify the real quotient and measures and apply the smoothed limit
-tex-partial	paper	open	Proposition 8.4	-	tex-quotient,tex-unfold,tex-absolute-bound,tex-count,tex-shrink,tex-transfer	Control the adjoint change of variables, enlarged boxes and removal of smoothing
+tex-partial	paper	open	Proposition 8.4	-	tex-quotient,tex-box,tps-assemble,tps-metric,tps-haar	Apply the partial sum theorem to the geometric orbit, quotient measures and boundary height data
 unitary-tuple-norm-pos	lemma	checked	§19	Manin.unitary_tuple_norm_pos	-	Positivity of tuple norm
 unitary-times-norm	lemma	checked	§19	Manin.unitary_times_norm	-	Tuple norm of a product
 unitary-times-inj	lemma	checked	§19	Manin.unitary_times_inj	-	Multiplication by a prescribed tuple is injective
@@ -2797,3 +2797,33 @@ unitary-log-weight	lemma	checked	§19	Manin.unitary_log_weight	unitary-prime-wei
 unitary-marking-linear	lemma	checked	§19	Manin.unitary_marking_linear	unitary-mem-places,prime-below,prime-divides	Distinguished primes give admissible labeled places
 unitary-original-top	lemma	checked	§19	Manin.unitary_original_top	ideal-norm	Recover divergence of original scales
 unitary-div-weights	lemma	checked	§19	Manin.unitary_div_weights	unitary-original-top,unitary-vary-classes,unitary-scalar,unitary-residual-limit,unitary-scalar-pos,unitary-volume-pos,unitary-prescription-population,unitary-div-volume,unitary-prescription-norm	Uniform prescribed divisibility weights
+tps-variation	lemma	checked	Proposition 8.4	Manin.torus_variation	-	Compare complex tests on one fixed support ball for all tolerances
+tps-enlarge	lemma	checked	Proposition 8.4	Manin.torus_enlarge	-	Majorize the ball by a smoothed cutoff using the local lower bound on the ratio
+tps-positive	lemma	checked	Proposition 8.4	Manin.torusBallWeight_nonneg	-	Original ball weights are nonnegative
+tps-ball	lemma	checked	Proposition 8.4	Manin.torus_ball_bound	tps-enlarge,tex-dominance,tps-positive	Bound every original translated ball by one fixed smoothed majorant
+tps-error	lemma	checked	Proposition 8.4	Manin.torus_variation_weight	-	Bound the perturbation by the original ball weight times the chosen tolerance
+tps-original	lemma	checked	Proposition 8.4	Manin.torus_original_bound	tps-positive	Uniform absolute integrals of the original tests follow from the ball bounds
+tps-remove	reduction	checked	Proposition 8.4	Manin.torus_remove	tps-ball,tps-original,tps-variation,tex-shrink,tps-error	Remove averaging with a single error majorant and shrinking probability measures
+tps-sum	lemma	checked	Proposition 8.4	Manin.torus_partial_sum	tex-slices	Obtain the convergent sum of integrals on the counting slices with the uniform bound
+tps-weight	lemma	checked	Proposition 8.4	Manin.torus_weighted_transfer	tex-transfer	Transfer the integrable test with the height density and the inverse modulus
+tps-transport	lemma	checked	Proposition 8.4	Manin.torus_average_transport	bump-prob,bump-ae,tps-weight	Transport an integral assertion with one bump inside any prescribed neighborhood
+tps-motion	lemma	checked	Proposition 8.4	Manin.torus_motion	displacement	Use the full boundary displacement for the ratio and its projection for the test
+tps-pair	lemma	checked	Proposition 8.4	Manin.torus_pair	-	Compute the perturbed test after conjugation
+tps-bound-pair	lemma	checked	Proposition 8.4	Manin.torus_pair_bound	-	Compute the perturbed cutoff after conjugation
+tps-partial	reduction	checked	Proposition 8.4	Manin.torus_partial	tps-sum,tps-remove,tps-transport,tps-bound-pair,tps-pair	Deduce the partial sum and absolute estimates from the two smoothed families
+tps-adelic	lemma	checked	Proposition 8.4	Manin.torus_adelic	tps-motion,tps-partial	Obtain the comparison near the identity from local metric ratios in boundary coordinates
+toric-translated	lemma	checked	Corollary 8.5	Manin.translatedAlong_of_toric	-	Specialize the limit for the trivial unipotent group to real height tests
+toric-upper	lemma	checked	Corollary 8.5	Manin.boxMass_of_toric_upper	-	Deduce each translated ball estimate from the bound on the sum of absolute integrals
+toric-limits	reduction	checked	Corollary 8.5	Manin.toric_limits	toric-translated,toric-upper,common,deep-uniform,moving-four	Derive both translated formulas and the common conclusions from the partial sum
+tps-period-bound	lemma	checked	Proposition 8.4	Manin.torus_period_bound	tex-period,tex-absolute-bound	Reconstruct a compact quotient test for any fixed bump and bound all translated absolute integrals
+tps-smooth-bound	lemma	checked	Proposition 8.4	Manin.torus_smooth_bound	bump-exists,tps-period-bound,period-positive	Deduce the family of smoothed cutoff estimates from the box bound
+tps-smooth-limit	lemma	checked	Proposition 8.4	Manin.torus_smooth_limit	tex-smoothed,tps-period-bound	Supply both integrability and the limiting integral for the bump from the character average
+toric-identity	lemma	checked	Corollary 8.5	Manin.toric_identity	-	Convert projected heights and the restricted Brauer measure into the toric counting data
+tps-box-expansion	lemma	checked	Proposition 8.4	Manin.torus_box_expansion	tex-expansion,tex-limit	Combine the ordinary and vanishing limits with character selection and Fourier approximation
+tps-bridge	lemma	checked	Proposition 8.4	Manin.torus_smooth_of_boxes	tps-smooth-bound,tps-smooth-limit,tps-box-expansion	Construct both smoothed families using the quotient formula and box estimates
+tps-assemble	reduction	checked	Proposition 8.4	Manin.torus_partial_of_boxes	brauer-clopen,tor-sum,tps-bridge,tps-adelic	Derive absolute summability, bounds and the partial limit from the box estimates and evaluation diagram
+toric-application-bounds	lemma	checked	Corollary 8.5	Manin.relative_torus	toric-identity,toric-translated,toric-upper	Obtain both counting estimates from the partial sum with a singleton unipotent group
+tps-haar	data	open	Proposition 8.4	-	tor-measures	Realize the Haar scaling law for inverse conjugation and identify the product density
+tps-metric	data	open	Proposition 8.4	-	tex-local,ratios	Construct the local metric ratios on compact sets of translates and prove right equivariance
+toric-data	data	open	Corollary 8.5	-	tex-deep,geometry	Realize positive rank, heights, cone, lattice measure, slice and Brauer data on the toric compactification
+toric-application	paper	open	Corollary 8.5	-	tex-partial,toric-data,toric-identity,toric-application-bounds,toric-limits	Apply the criterion with trivial unipotent group and normalized singleton measure

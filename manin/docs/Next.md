@@ -44,7 +44,7 @@ For [Lemma 7.1](TorusSources.md) the abstract arguments give compactness and pos
 
 ## Translated integrals in §8
 
-The [box and smoothing arguments](ExpansionSources.md) give the character expansion and smoothed limit on specified data. Construct the local product models and quotient identifications. Prove the modulus comparison, uniform bounds and removal of smoothing for the actual partial sum.
+The [box and smoothing arguments](ExpansionSources.md) give the character expansion and smoothed limit on specified data. Construct the local product models and quotient identifications. The [removal of smoothing](PartialSources.md) uses the absolute majorant, Haar scaling and variation of the full metric. Apply it to the actual partial sum and verify the toric data for the counting criterion.
 
 ## Next parallel assignments
 
