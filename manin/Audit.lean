@@ -1179,3 +1179,95 @@ run_cmd do
 #print axioms Manin.unitary_ray_interval
 #check Manin.unitary_interval_uniform
 #print axioms Manin.unitary_interval_uniform
+#check Manin.unitary_tuple_norm_pos
+#print axioms Manin.unitary_tuple_norm_pos
+#check Manin.unitary_times_norm
+#print axioms Manin.unitary_times_norm
+#check Manin.unitary_times_inj
+#print axioms Manin.unitary_times_inj
+#check Manin.unitary_times_exists
+#print axioms Manin.unitary_times_exists
+#check Manin.unitary_div_volume
+#print axioms Manin.unitary_div_volume
+#check Manin.unitary_div_top
+#print axioms Manin.unitary_div_top
+#check Manin.unitary_population_division
+#print axioms Manin.unitary_population_division
+#check Manin.unitary_limit_division
+#print axioms Manin.unitary_limit_division
+#check Manin.unitary_boxes_card
+#print axioms Manin.unitary_boxes_card
+#check Manin.unitary_boxes_limit
+#print axioms Manin.unitary_boxes_limit
+#check Manin.unitary_box_main_pos
+#print axioms Manin.unitary_box_main_pos
+#check Manin.unitary_boxes_bound
+#print axioms Manin.unitary_boxes_bound
+#check Manin.unitary_volume_pos
+#print axioms Manin.unitary_volume_pos
+#check Manin.unitary_div_bound
+#print axioms Manin.unitary_div_bound
+#check Manin.unitary_mem_places
+#print axioms Manin.unitary_mem_places
+#check Manin.unitary_places_card
+#print axioms Manin.unitary_places_card
+#check Manin.unitary_place_dvd
+#print axioms Manin.unitary_place_dvd
+#check Manin.unitary_place_norm
+#print axioms Manin.unitary_place_norm
+#check Manin.unitary_place_norm_dvd_cases
+#print axioms Manin.unitary_place_norm_dvd_cases
+#check Manin.unitary_place_norm_cases
+#print axioms Manin.unitary_place_norm_cases
+#check Manin.unitary_dvd_tuple_iff
+#print axioms Manin.unitary_dvd_tuple_iff
+#check Manin.unitary_no_hits
+#print axioms Manin.unitary_no_hits
+#check Manin.unitary_omitted_not_dvd
+#print axioms Manin.unitary_omitted_not_dvd
+#check Manin.unitary_atom_ne
+#print axioms Manin.unitary_atom_ne
+#check Manin.unitary_atom_same
+#print axioms Manin.unitary_atom_same
+#check Manin.unitary_atom_norm
+#print axioms Manin.unitary_atom_norm
+#check Manin.unitary_atom_dvd
+#print axioms Manin.unitary_atom_dvd
+#check Manin.unitary_hits_atom_iff
+#print axioms Manin.unitary_hits_atom_iff
+#check Manin.unitary_hits_atom
+#print axioms Manin.unitary_hits_atom
+#check Manin.unitary_collision_iff
+#print axioms Manin.unitary_collision_iff
+#check Manin.unitary_unique_hit
+#print axioms Manin.unitary_unique_hit
+#check Manin.unitary_places_product
+#print axioms Manin.unitary_places_product
+#check Manin.unitary_avoid_limit
+#print axioms Manin.unitary_avoid_limit
+#check Manin.unitary_sieve_step
+#print axioms Manin.unitary_sieve_step
+#check Manin.unitary_finite_sieve
+#print axioms Manin.unitary_finite_sieve
+#check Manin.unitary_population_mono
+#print axioms Manin.unitary_population_mono
+#check Manin.unitary_population_cover
+#print axioms Manin.unitary_population_cover
+#check Manin.unitary_population_or
+#print axioms Manin.unitary_population_or
+#check Manin.unitary_prime_bound
+#print axioms Manin.unitary_prime_bound
+#check Manin.unitary_square_bound
+#print axioms Manin.unitary_square_bound
+#check Manin.unitary_sieve_factor_pos
+#print axioms Manin.unitary_sieve_factor_pos
+#check Manin.unitary_sieve_factor_bound
+#print axioms Manin.unitary_sieve_factor_bound
+#check Manin.unitary_sieve_product
+#print axioms Manin.unitary_sieve_product
+#check Manin.unitary_sieve_cover
+#print axioms Manin.unitary_sieve_cover
+#check Manin.unitary_sieve_limit
+#print axioms Manin.unitary_sieve_limit
+#check Manin.unitary_square_tail
+#print axioms Manin.unitary_square_tail
