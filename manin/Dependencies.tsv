@@ -2587,3 +2587,75 @@ unitary-ray-residue	lemma	checked	§19	Manin.unitary_ray_residue	deleted-product
 unitary-interval-subset	lemma	checked	§19	Manin.unitary_interval_subset	-	Intervals lie inside the specified band
 unitary-ray-interval	lemma	checked	§19	Manin.unitary_ray_interval	unitary-ray-prefix,unitary-interval-subset,unitary-mem-ray-box,ideal-membership	Limit in any nondegenerate interval with arbitrary endpoint convention
 unitary-interval-uniform	lemma	checked	§19	Manin.unitary_interval_uniform	unitary-ray-interval	Simultaneous interval limit over narrow classes
+unitary-example-diag	lemma	checked	Example 9.4	Manin.unitary_example_diag	-	The diagonal torus matrices preserve the Hermitian form and have determinant one
+unitary-example-bracket	lemma	checked	Example 9.4	Manin.unitary_example_bracket	-	Compute the matrix bracket in upper triangular coordinates
+unitary-example-bracket-trace	lemma	checked	Example 9.4	Manin.unitary_example_bracket_trace	-	Every central bracket coefficient is skew under the involution
+unitary-example-bracket-range	lemma	checked	Example 9.4	Manin.unitary_example_bracket_range	unitary-example-bracket-trace	Every skew coefficient is attained by a bracket
+unitary-example-exp	lemma	checked	Example 9.4	Manin.unitary_example_exp	-	The polynomial exponential lands in the special unitary group
+unitary-example-bch	lemma	checked	Example 9.4	Manin.unitary_example_bch	-	The central correction in the product is half the bracket
+unitary-example-adjoint	lemma	checked	Example 9.4	Manin.unitary_example_adjoint	-	Compute the two diagonal weights on the Lie algebra
+unitary-example-coordinates	lemma	checked	Example 9.4	Manin.unitary_example_coordinates	unitary-example-exp	Classify the upper unitriangular matrices preserving the form in exponential coordinates
+unitary-example-exp-conjugate	lemma	checked	Example 9.4	Manin.unitary_example_exp_conjugate	-	Compute conjugation by the diagonal torus in exponential coordinates
+unitary-example-exp-inverse	lemma	checked	Example 9.4	Manin.unitary_example_exp_inverse	unitary-example-bch	Negating the coordinates gives the inverse
+unitary-example-exp-commutator	lemma	checked	Example 9.4	Manin.unitary_example_exp_commutator	unitary-example-bch	Compute the matrix group commutator
+unitary-example-exact	lemma	checked	Example 9.4	Manin.unitary_example_exact	-	The kernel of the Picard coordinate map equals the image of the divisor map
+unitary-example-injective	lemma	checked	Example 9.4	Manin.unitary_example_injective	-	The divisor map embeds the character coordinates
+unitary-example-rightInverse	lemma	checked	Example 9.4	Manin.unitary_example_rightInverse	-	The given section is a right inverse to the Picard map
+unitary-example-surjective	lemma	checked	Example 9.4	Manin.unitary_example_surjective	unitary-example-rightInverse	The Picard map is surjective
+unitary-example-conjugate	lemma	checked	Example 9.4	Manin.unitary_example_conjugate	-	The boundary maps respect interchange of the two rulings
+unitary-example-fixed	lemma	checked	Example 9.4	Manin.unitary_example_fixed	-	Describe the fixed pairs under interchange
+unitary-example-invariant-maps	lemma	checked	Example 9.4	Manin.unitary_example_invariant_maps	-	Compute the maps on invariant coordinates
+unitary-example-coboundary	lemma	checked	Example 9.4	Manin.unitary_example_coboundary	-	Every norm-zero Picard vector is a coboundary
+unitary-example-dual-kernel	lemma	checked	Example 9.4	Manin.unitary_example_dual_kernel	-	Characterize the kernel of the dual boundary restriction
+unitary-example-dual-pair	lemma	checked	Example 9.4	Manin.unitary_example_dual_pair	-	Evaluate dual restriction on an invariant character
+unitary-example-weights	lemma	checked	Example 9.4	Manin.unitary_example_weights	-	Verify conjugate distinct weights of determinant three
+unitary-example-class	lemma	checked	Example 9.4	Manin.unitary_example_class	-	Compute the invariant rank and sum the three anticanonical contributions
+unitary-example-cocycle	lemma	checked	Example 9.4	Manin.unitary_example_cocycle	example-cocycle-kernel,unitary-example-coboundary	Continuous crossed homomorphisms for the permutation action on the Picard model are principal
+unitary-example-beta	lemma	checked	Example 9.4	Manin.unitary_example_beta	unitary-example-cocycle	Compute the order of first cohomology for the Picard model
+unitary-example-preserving	lemma	checked	Example 9.4	Manin.unitary_example_preserving	-	The height chart preserves product measure
+unitary-example-anticanonical	lemma	checked	Example 9.4	Manin.unitary_example_anticanonical	-	Height is evaluation on five times the base class plus four times the hyperplane
+unitary-example-dual-cone	lemma	checked	Example 9.4	Manin.unitary_example_dual_cone	-	Characterize the dual region of the generated quadrant
+unitary-example-slice	lemma	checked	Example 9.4	Manin.unitary_example_slice	unitary-example-dual-cone	The transverse slice is the interval from one fifth to one fourth
+unitary-example-alpha	lemma	checked	Example 9.4	Manin.unitary_example_alpha	unitary-example-preserving,quotient,unitary-example-slice	The normalized transverse measure has mass one twentieth
+unitary-example-trace-pairing	lemma	checked	Example 9.4	Manin.unitary_example_trace_pairing	-	Every linear functional on the separable field has a unique trace coefficient
+unitary-example-trace-sum	lemma	checked	Example 9.4	Manin.unitary_example_trace_sum	-	The trace is the sum over both quadratic automorphisms
+unitary-example-involution	lemma	checked	Example 9.4	Manin.unitary_example_involution	unitary-example-trace-sum	The nonidentity quadratic automorphism has square one
+unitary-example-trace-zero	lemma	checked	Example 9.4	Manin.unitary_example_trace_zero	unitary-example-trace-sum	A coefficient has trace zero exactly when it is skew
+unitary-example-trace-chart	lemma	checked	Example 9.4	Manin.unitary_example_trace_chart	unitary-example-trace-zero,unitary-example-coordinates,unitary-example-involution	Describe the unipotent matrix coordinates using the field trace
+unitary-example-trace-classify	reduction	checked	Example 9.4	Manin.unitary_example_trace_classify	unitary-example-bracket-range,unitary-example-involution,unitary-example-trace-zero,unitary-example-trace-pairing	Classify nonzero linear forms annihilating the brackets
+unitary-example-abelian	lemma	checked	Example 9.4	Manin.unitary_example_abelian	unitary-example-bch,unitary-example-bracket-range,unitary-example-bracket-trace	A homomorphism on the exponential matrices factors through the additive first coordinate
+unitary-example-linearity	lemma	checked	Example 9.4	Manin.unitary_example_linearity	-	A polynomial restriction on every line makes the additive form linear
+unitary-example-hom-trace	reduction	checked	Example 9.4	Manin.unitary_example_hom_trace	unitary-example-abelian,unitary-example-involution,unitary-example-linearity,unitary-example-trace-pairing	Recover the unique nonzero trace coefficient from a homomorphism polynomial on the lines
+unitary-example-polynomial-line	lemma	checked	Example 9.4	Manin.unitary_example_polynomial_line	-	Restrict a multivariate polynomial to scalar multiples of one vector
+unitary-example-polynomial-nonzero	lemma	checked	Example 9.4	Manin.unitary_example_polynomial_nonzero	-	Find a nonzero value of a nonzero polynomial over an infinite field
+unitary-example-finrank	lemma	checked	Example 9.4	Manin.unitary_example_finrank	-	The exponential coordinates form a vector space of dimension three
+unitary-example-polynomial-trace	reduction	checked	Example 9.4	Manin.unitary_example_polynomial_trace	unitary-example-hom-trace,unitary-example-polynomial-line,unitary-example-polynomial-nonzero,unitary-example-trace-zero	Classify nontrivial polynomial homomorphisms in a linear coordinate chart
+unitary-example-split-map-tmul	lemma	checked	Example 9.4	Manin.unitary_example_split_map_tmul	-	Compute the pair of conjugate coordinates on pure tensors
+unitary-example-split-surjective	lemma	checked	Example 9.4	Manin.unitary_example_split_surjective	unitary-example-split-map-tmul	Interpolate an arbitrary pair using two pure tensors
+unitary-example-split-tmul	lemma	checked	Example 9.4	Manin.unitary_example_split_tmul	unitary-example-split-surjective	Compute the splitting isomorphism on pure tensors
+unitary-example-split-trace	lemma	checked	Example 9.4	Manin.unitary_example_split_trace	unitary-example-trace-sum	Compute the trace pairing under the chosen embedding
+unitary-example-split-form	lemma	checked	Example 9.4	Manin.unitary_example_split_form	unitary-example-split-tmul,unitary-example-split-trace	Evaluate the scalar extension of the trace functional on all tensors
+unitary-example-split-coefficients	lemma	checked	Example 9.4	Manin.unitary_example_split_coefficients	unitary-example-split-form	A nonzero coefficient yields two nonzero coefficients over the splitting field
+unitary-example-weight-mul	lemma	checked	Example 9.4	Manin.unitary_example_weight_mul	-	The inverse adjoint weight is multiplicative
+unitary-example-weight-inverse	lemma	checked	Example 9.4	Manin.unitary_example_weight_inverse	-	Compute the inverse weights for both coordinates
+unitary-example-diag-mul	lemma	checked	Example 9.4	Manin.unitary_example_diag_mul	-	The diagonal parametrization respects multiplication
+unitary-example-affine-comp	lemma	checked	Example 9.4	Manin.unitary_example_affine_comp	unitary-example-weight-mul	Compose the coordinate changes with a fixed translation scale
+unitary-example-hom-identity	lemma	checked	Example 9.4	Manin.unitary_example_hom_identity	-	The identity multiplier fixes homogeneous coordinates
+unitary-example-hom-comp	lemma	checked	Example 9.4	Manin.unitary_example_hom_comp	unitary-example-affine-comp	Check the right action composition law on homogeneous coordinates
+unitary-example-affine-scale	lemma	checked	Example 9.4	Manin.unitary_example_affine_scale	-	Change affine frame and translation scale simultaneously
+unitary-example-hom-transition	lemma	checked	Example 9.4	Manin.unitary_example_hom_transition	unitary-example-affine-scale	The linearization is compatible with changes of frame
+unitary-example-hom-scale	lemma	checked	Example 9.4	Manin.unitary_example_hom_scale	unitary-example-affine-scale	The homogeneous transformations respect fixed scalar multiples
+unitary-example-hom-add	lemma	checked	Example 9.4	Manin.unitary_example_hom_add	-	The homogeneous transformations are additive
+unitary-example-hom-zero	lemma	checked	Example 9.4	Manin.unitary_example_hom_zero	-	Evaluate the transformation where the translation term vanishes
+unitary-example-hom-infinity	lemma	checked	Example 9.4	Manin.unitary_example_hom_infinity	-	The homogeneous transformation preserves the hyperplane coordinate
+unitary-example-hom-open	lemma	checked	Example 9.4	Manin.unitary_example_hom_open	unitary-example-affine-scale	Identify the action on the standard affine chart
+unitary-example-exp-move	lemma	checked	Example 9.4	Manin.unitary_example_exp_move	unitary-example-weight-inverse,unitary-example-exp-conjugate	Move a diagonal factor through an exponential matrix
+unitary-example-action-matrix	lemma	checked	Example 9.4	Manin.unitary_example_action_matrix	unitary-example-exp-move,unitary-example-bch,unitary-example-diag-mul	Identify the affine coordinate law with matrix multiplication
+unitary-example-affine-trace	lemma	checked	Example 9.4	Manin.unitary_example_affine_trace	unitary-example-bracket-trace	The affine transformation preserves skew central coordinates
+unitary-example-hom-ne-zero	lemma	checked	Example 9.4	Manin.unitary_example_hom_ne_zero	unitary-example-affine-trace,unitary-example-hom-scale	A nonzero homogeneous vector stays nonzero under the action
+unitary-example-projective-identity	reduction	checked	Example 9.4	Manin.unitary_example_projective_identity	unitary-example-hom-identity,unitary-example-hom-scale,unitary-example-affine-trace,unitary-example-hom-ne-zero	The identity acts trivially on lines
+unitary-example-projective-comp	reduction	checked	Example 9.4	Manin.unitary_example_projective_comp	unitary-example-affine-trace,unitary-example-hom-comp,unitary-example-hom-scale,unitary-example-hom-ne-zero	The right action composes on the quotient by fixed scalars
+unitary-example-projective-open	reduction	checked	Example 9.4	Manin.unitary_example_projective_open	unitary-example-affine-trace,unitary-example-hom-open,unitary-example-hom-scale,unitary-example-hom-ne-zero	Equivariance of the affine chart in the line model
+unitary-example-open-injective	lemma	checked	Example 9.4	Manin.unitary_example_open_injective	-	The affine chart is injective where the section does not vanish
+unitary-example-projective-infinity	lemma	checked	Example 9.4	Manin.unitary_example_projective_infinity	unitary-example-hom-scale,unitary-example-affine-trace,unitary-example-hom-ne-zero	The action preserves the hyperplane on projective classes
+unitary-example-open-iff	lemma	checked	Example 9.4	Manin.unitary_example_open_iff	-	The affine chart fills the complement of infinity when the section is nonzero

@@ -603,3 +603,14 @@ import Manin.UnitaryRayLocal
 import Manin.UnitaryRayCount
 import Manin.UnitaryRayDivision
 import Manin.UnitaryRayInterval
+import Manin.UnitaryExampleMatrix
+import Manin.UnitaryExampleChart
+import Manin.UnitaryExampleLattice
+import Manin.UnitaryExampleCocycle
+import Manin.UnitaryExampleSlice
+import Manin.UnitaryExampleTrace
+import Manin.UnitaryExampleAbelian
+import Manin.UnitaryExamplePolynomial
+import Manin.UnitaryExampleSplit
+import Manin.UnitaryExampleAction
+import Manin.UnitaryExampleProjective

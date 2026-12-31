@@ -8,6 +8,8 @@ At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md
 
 ## Examples in Section 9
 
+For Example 9.4, [the unitary Borel calculation](Borel.md) gives the matrix and lattice models, the continuous cocycle calculation and the normalized volume of the slice. The geometric identifications remain open.
+
 For Example 9.3, [the sign coordinates](Biquadratic.md) identify the local Galois images for both pairs of square roots. The localization computation requires the exact sequence of geometric divisors and compatibility of restriction to the completions with the sign coordinates.
 
 The [local order estimates](LocalSources.md) now admit the reciprocal torus factor required in §8. Check the integral subgroup order and disk volumes against the same normalization.
