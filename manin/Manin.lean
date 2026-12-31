@@ -117,3 +117,4 @@ import Manin.UnitaryFubini
 import Manin.UnitaryConclusion
 import Manin.UnitaryNormalization
 import Manin.UnitaryBruhat
+import Manin.UnitaryGeneralTate

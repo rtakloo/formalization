@@ -1003,3 +1003,9 @@ run_cmd do
 #print axioms Manin.unitary_test_at_zero
 #check Manin.unitary_pure_test
 #print axioms Manin.unitary_pure_test
+#check Manin.unitary_class_module
+#print axioms Manin.unitary_class_module
+#check Manin.unitary_class_line
+#print axioms Manin.unitary_class_line
+#check Manin.unitary_specialize_tate
+#print axioms Manin.unitary_specialize_tate

@@ -1309,3 +1309,7 @@ unitary-haar-unique	lemma	checked	Lemma 8.1	Manin.unitaryHaar_exists_unique	unit
 unitary-haar-cylinders	lemma	checked	Lemma 8.1	Manin.unitaryHaar_cylinders	unitary-haar-unique,unitary-cylinder-measure	Identify all cylinder restrictions for the normalized measure
 unitary-test-zero	lemma	checked	Lemma 8.1	Manin.unitary_test_at_zero	-	Evaluate omitted and standard finite tests at zero
 unitary-pure-test	lemma	checked	Lemma 8.1	Manin.unitary_pure_test	unitary-test-support,ideal-primes	Verify every factor of a pure additive Schwartz–Bruhat tensor including zero
+unitary-general-tate	literature	reference	Poonen §5.4 Thm 5.16(a,b), Tate 4.4.1	Manin.UnitaryGeneralTate	-	Global zeta integral on an arbitrary elementary Schwartz–Bruhat test and unitary class line for a fixed Haar measure
+unitary-class-module	lemma	checked	Lemma 8.1	Manin.unitary_class_module	-	Product of place modules on the class quotient
+unitary-class-line	lemma	checked	Lemma 8.1	Manin.unitary_class_line	unitary-class-cont,unitary-class-pos	Continuous quotient twists have the predicted exponent
+unitary-specialize-tate-apply	reduction	checked	Lemma 8.1	Manin.unitary_specialize_tate	unitary-general-tate,unitary-haar-unique,unitary-idele-compact,unitary-idele-countable,unitary-idele-borel,unitary-pure-test,unitary-class-line,unitary-class-mk	Transport global zeta integrals to the normalized test and both exceptional characters
