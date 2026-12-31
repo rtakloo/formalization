@@ -1252,7 +1252,40 @@ run_cmd do
     `Manin.unitary_error_limit,
     `Manin.unitary_reciprocal_limit,
     `Manin.unitary_window_mass,
-    `Manin.unitary_split_window_mass]
+    `Manin.unitary_split_window_mass,
+    `Manin.unitary_mem_dyadic,
+    `Manin.unitary_dyadic_subset,
+    `Manin.unitary_dyadic_inner,
+    `Manin.unitary_dyadic_mass,
+    `Manin.unitary_centers,
+    `Manin.unitary_gamma_pos,
+    `Manin.unitary_last_block,
+    `Manin.unitary_block_bounds,
+    `Manin.unitary_block_gap,
+    `Manin.unitary_block_slots,
+    `Manin.unitary_block_decay,
+    `Manin.unitary_round_reciprocal_bound,
+    `Manin.unitary_round_reciprocal,
+    `Manin.unitary_round_exp,
+    `Manin.unitary_round_log_loss,
+    `Manin.unitary_round_log_loss_small,
+    `Manin.unitary_slot_bounds,
+    `Manin.unitary_slot_scale,
+    `Manin.unitary_slot_gap,
+    `Manin.unitary_slot_disjoint,
+    `Manin.unitary_labeled_slots,
+    `Manin.unitary_slot_power,
+    `Manin.unitary_last_scale,
+    `Manin.unitary_slot_mass,
+    `Manin.unitary_slot_uniform,
+    `Manin.unitary_split_slot_size,
+    `Manin.unitary_interval_lower,
+    `Manin.unitary_twice_uniform,
+    `Manin.unitary_marked_windows,
+    `Manin.unitary_cost,
+    `Manin.unitary_depth_floor,
+    `Manin.unitary_slot_loss,
+    `Manin.unitary_slot_base]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2627,3 +2660,36 @@ run_cmd do
 #check Manin.unitary_reciprocal_limit
 #check Manin.unitary_window_mass
 #check Manin.unitary_split_window_mass
+#check Manin.unitary_mem_dyadic
+#check Manin.unitary_dyadic_subset
+#check Manin.unitary_dyadic_inner
+#check Manin.unitary_dyadic_mass
+#check Manin.unitary_centers
+#check Manin.unitary_gamma_pos
+#check Manin.unitary_last_block
+#check Manin.unitary_block_bounds
+#check Manin.unitary_block_gap
+#check Manin.unitary_block_slots
+#check Manin.unitary_block_decay
+#check Manin.unitary_round_reciprocal_bound
+#check Manin.unitary_round_reciprocal
+#check Manin.unitary_round_exp
+#check Manin.unitary_round_log_loss
+#check Manin.unitary_round_log_loss_small
+#check Manin.unitary_slot_bounds
+#check Manin.unitary_slot_scale
+#check Manin.unitary_slot_gap
+#check Manin.unitary_slot_disjoint
+#check Manin.unitary_labeled_slots
+#check Manin.unitary_slot_power
+#check Manin.unitary_last_scale
+#check Manin.unitary_slot_mass
+#check Manin.unitary_slot_uniform
+#check Manin.unitary_split_slot_size
+#check Manin.unitary_interval_lower
+#check Manin.unitary_twice_uniform
+#check Manin.unitary_marked_windows
+#check Manin.unitary_cost
+#check Manin.unitary_depth_floor
+#check Manin.unitary_slot_loss
+#check Manin.unitary_slot_base

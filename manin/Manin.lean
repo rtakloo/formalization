@@ -589,3 +589,11 @@ import Manin.UnitaryRatio
 import Manin.UnitaryError
 import Manin.UnitaryAbel
 import Manin.UnitaryReciprocal
+import Manin.UnitaryBlocks
+import Manin.UnitaryCenters
+import Manin.UnitaryRounds
+import Manin.UnitaryDyadic
+import Manin.UnitaryCost
+import Manin.UnitarySlots
+import Manin.UnitarySlotMass
+import Manin.UnitaryMarked
