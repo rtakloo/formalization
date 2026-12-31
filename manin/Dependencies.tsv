@@ -1513,3 +1513,20 @@ unitary-beta-range	lemma	checked	§33	Manin.unitary_beta_range	unitary-scale-bet
 unitary-fixed-choice	lemma	checked	§33	Manin.unitary_fixed_choice	unitary-chebotarev,unitary-beta-range,unitary-block-slots,unitary-block-bounds,unitary-disjoint-control	Simultaneous ordered fixed windows across factors and rounds
 unitary-fixed-grid	lemma	checked	§33	Manin.unitary_fixed_grid	unitary-beta-range,unitary-grid,unitary-grid-slots	Joint endpoint and summation estimates on the fixed family
 unitary-marked-rounds	lemma	checked	§33	Manin.unitary_marked_rounds	unitary-chebotarev,unitary-fixed-choice,unitary-fixed-grid	Use one fixed ordered family for every preliminary scale and deletion offset
+unitary-list-scales	lemma	checked	§33	Manin.unitary_list_scales	unitary-mem-dyadic	Simultaneous dyadic scales of the chosen marks
+unitary-list-full	lemma	checked	§33	Manin.unitary_list_full	-	Full endpoint witness at each selected scale
+unitary-list-gap	lemma	checked	§33	Manin.unitary_list_gap	unitary-scale-gap,unitary-list-full	Block separation for actual lists
+unitary-list-modulus	lemma	checked	§33	Manin.unitary_list_modulus	unitary-mem-window	Log modulus for every auxiliary copy
+unitary-list-upper	lemma	checked	§33	Manin.unitary_list_upper	-	Common bound by the largest full log scale
+unitary-list-cost	lemma	checked	§33	Manin.unitary_list_cost	unitary-scale-cost,unitary-list-full,unitary-list-upper	Uniform later block cost with rounded multiplicities
+unitary-list-position-gap	lemma	checked	§33	Manin.unitary_list_position_gap	-	Preserve the gap between actual shrunken positions
+unitary-list-discard	lemma	checked	§33	Manin.unitary_list_discard	unitary-gamma-pos,unitary-scale-beta,unitary-scale-bounds,unitary-list-full	Uniform discarded prime powers on actual lists
+unitary-mesh-full	lemma	checked	§34	Manin.UnitaryMeshBlock.fullScale	-	Retained mesh block satisfies the full scale bounds
+unitary-mesh-block	lemma	checked	§34	Manin.unitary_mesh_block	unitary-mem-dyadic	Extract the exact dyadic interval containing a mark
+unitary-mesh-subset	lemma	checked	§34	Manin.unitary_mesh_subset	unitary-mem-window,unitary-mem-dyadic	Every eligible cell lies in its chosen slot
+unitary-mesh-lower	lemma	checked	§34	Manin.unitary_mesh_lower	unitary-gamma-pos	Lower bound for all dyadic endpoints through the final round
+unitary-mesh-cap	lemma	checked	§34	Manin.unitary_mesh_cap	-	Individual mass at most a constant times log Q over Q
+unitary-mesh-contact	lemma	checked	§34	Manin.unitary_mesh_contact	unitary-chebotarev,unitary-split-contact,unitary-beta-range,unitary-mesh-lower,unitary-mesh-subset,unitary-mesh-cap,unitary-contact-restrict	Simultaneous mesh bounds before and after restriction
+unitary-frame-scale	lemma	checked	§32	Manin.unitary_frame_scale	unitary-gamma-pos,unitary-beta-range,unitary-scale-bounds,unitary-list-full	Auxiliary frame bound below every positive power of every selected scale
+unitary-list-mesh	lemma	checked	§34	Manin.unitary_list_mesh	-	Mesh block from the very same list endpoint
+unitary-final-mesh	lemma	checked	§34	Manin.unitary_final_mesh	unitary-chebotarev,unitary-mesh-contact,unitary-beta-range,unitary-list-mesh	Mesh prime weights at the exact final round

@@ -1401,3 +1401,37 @@ run_cmd do
 #print axioms Manin.unitary_fixed_grid
 #check Manin.unitary_marked_rounds
 #print axioms Manin.unitary_marked_rounds
+#check Manin.unitary_list_scales
+#print axioms Manin.unitary_list_scales
+#check Manin.unitary_list_full
+#print axioms Manin.unitary_list_full
+#check Manin.unitary_list_gap
+#print axioms Manin.unitary_list_gap
+#check Manin.unitary_list_modulus
+#print axioms Manin.unitary_list_modulus
+#check Manin.unitary_list_upper
+#print axioms Manin.unitary_list_upper
+#check Manin.unitary_list_cost
+#print axioms Manin.unitary_list_cost
+#check Manin.unitary_list_position_gap
+#print axioms Manin.unitary_list_position_gap
+#check Manin.unitary_list_discard
+#print axioms Manin.unitary_list_discard
+#check Manin.UnitaryMeshBlock.fullScale
+#print axioms Manin.UnitaryMeshBlock.fullScale
+#check Manin.unitary_mesh_block
+#print axioms Manin.unitary_mesh_block
+#check Manin.unitary_mesh_subset
+#print axioms Manin.unitary_mesh_subset
+#check Manin.unitary_mesh_lower
+#print axioms Manin.unitary_mesh_lower
+#check Manin.unitary_mesh_cap
+#print axioms Manin.unitary_mesh_cap
+#check Manin.unitary_mesh_contact
+#print axioms Manin.unitary_mesh_contact
+#check Manin.unitary_frame_scale
+#print axioms Manin.unitary_frame_scale
+#check Manin.unitary_list_mesh
+#print axioms Manin.unitary_list_mesh
+#check Manin.unitary_final_mesh
+#print axioms Manin.unitary_final_mesh
