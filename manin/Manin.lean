@@ -869,3 +869,6 @@ import Manin.BigProjectionLaw
 import Manin.BigProjectedTests
 import Manin.BigTailPlace
 import Manin.BigProjectedCount
+import Manin.BigWindowCount
+import Manin.BigArithmeticLaw
+import Manin.BigArithmeticCount

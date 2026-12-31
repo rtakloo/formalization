@@ -2144,7 +2144,20 @@ run_cmd do
     `Manin.big_projected_marginal,
     `Manin.big_tail_integral,
     `Manin.big_tail_weights,
-    `Manin.big_projected_count]
+    `Manin.big_projected_count,
+    `Manin.big_window_count,
+    `Manin.big_window_point_injective,
+    `Manin.big_window_projection_point,
+    `Manin.big_window_cover,
+    `Manin.big_window_keep_nonempty,
+    `Manin.big_window_count_of_cosets,
+    `Manin.big_window_limit_of_cosets,
+    `Manin.big_ordinary_class,
+    `Manin.big_residue_pos,
+    `Manin.big_arithmetic_lower,
+    `Manin.big_arithmetic_blocks,
+    `Manin.big_arithmetic_volume,
+    `Manin.big_arithmetic_count]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4432,3 +4445,16 @@ run_cmd do
 #check Manin.big_tail_integral
 #check Manin.big_tail_weights
 #check Manin.big_projected_count
+#check Manin.big_window_count
+#check Manin.big_window_point_injective
+#check Manin.big_window_projection_point
+#check Manin.big_window_cover
+#check Manin.big_window_keep_nonempty
+#check Manin.big_window_count_of_cosets
+#check Manin.big_window_limit_of_cosets
+#check Manin.big_ordinary_class
+#check Manin.big_residue_pos
+#check Manin.big_arithmetic_lower
+#check Manin.big_arithmetic_blocks
+#check Manin.big_arithmetic_volume
+#check Manin.big_arithmetic_count
