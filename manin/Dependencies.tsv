@@ -1052,3 +1052,11 @@ narrow-convergence	lemma	checked	Lemma 8.1	Manin.narrow_idele_tendsto	-	Converge
 narrow-exists	lemma	checked	Lemma 8.1	Manin.narrow_conductor_exists	narrow-infinity,narrow-adic,narrow-convergence,narrow-single	Discharge narrow-conductor-choice by continuity and finite order
 narrow-finite-descent	reduction	checked	Lemma 8.1	Manin.narrow_finite_descent	narrow-exists,narrow-descent,narrow-depth,narrow-uniformizer,narrow-mult,ideal-mult-comp,ideal-mult-prod	Compare every allowed uniformizer and ideal weight in any degree
 narrow-finite-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits	narrow-exists,narrow-conductor,larger-support,modulus-support	Recover both limits for a continuous finite order character with the prescribed omissions
+narrow-one-split	lemma	checked	Lemma 8.1	Manin.narrowOne_split	absolute-fibers	A unique prime over each rational prime in absolute degree one
+narrow-one-class	lemma	checked	Lemma 8.1	Manin.narrowOne_class_eq	one-bijection,narrow-eq,one-generator	Positive norm generators with equal residues represent the same narrow class
+narrow-one-zeta	lemma	checked	Lemma 3.3	Manin.narrowOne_residue_limit	one-generator,one-span-norm	Reindex the full ideal series and use the real Riemann zeta limit
+narrow-one-residue	lemma	checked	Lemma 3.3	Manin.narrowOne_residue	narrow-one-zeta	Identify the full degree-one residue with one
+narrow-one-pullback	lemma	checked	Lemma 8.1	Manin.narrowOne_pullback	narrow-one-class,narrow-onto,one-bijection	Pull a nontrivial narrow character back to residue units using positive lifts
+narrow-one-mean	lemma	checked	Lemma 8.1	Manin.narrowOne_character_mean	narrow-one-pullback,one-classes,ray-cancel	Cancel nontrivial narrow characters on the actual ideal norm windows
+narrow-one-limits	reduction	checked	Lemma 8.1	Manin.narrowOne_finite_limits	narrow-one-split,narrow-one-residue,narrow-one-mean,narrow-finite-descent,larger-support,modulus-support,larger-factors,one-count	Obtain degree-one counts and finite-order cancellation with exactly the omitted primes
+narrow-all-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits_all	narrow-one-limits,narrow-finite-limits	Unify degrees with GRS guarded by absolute degree at least two

@@ -503,3 +503,19 @@ run_cmd do
 #print axioms Manin.narrow_finite_descent
 #check Manin.narrow_finite_limits
 #print axioms Manin.narrow_finite_limits
+#check Manin.narrowOne_split
+#print axioms Manin.narrowOne_split
+#check Manin.narrowOne_class_eq
+#print axioms Manin.narrowOne_class_eq
+#check Manin.narrowOne_residue_limit
+#print axioms Manin.narrowOne_residue_limit
+#check Manin.narrowOne_residue
+#print axioms Manin.narrowOne_residue
+#check Manin.narrowOne_pullback
+#print axioms Manin.narrowOne_pullback
+#check Manin.narrowOne_character_mean
+#print axioms Manin.narrowOne_character_mean
+#check Manin.narrowOne_finite_limits
+#print axioms Manin.narrowOne_finite_limits
+#check Manin.narrow_finite_limits_all
+#print axioms Manin.narrow_finite_limits_all
