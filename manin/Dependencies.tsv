@@ -1046,3 +1046,9 @@ narrow-depth	lemma	checked	Lemma 8.1	Manin.narrowLocalUnits_of_dvd	-	Compare the
 narrow-conductor	reduction	checked	Lemma 8.1	Manin.narrow_conductor_limits	narrow-conductor-choice,narrow-depth,narrow-count,narrow-idele-mean,larger-factors	Enlarge a conductor bound over the omitted places and recover both means
 narrow-single	lemma	checked	Lemma 8.1	Manin.narrowSingleAdele_mul	-	Build inverses one place at a time
 narrow-conductor-choice	data	open	Lemma 8.1	-	-	Arithmetic team to find a modulus power killing the full product neighborhood from continuity, finite order and unramifiedness away from S
+narrow-infinity	lemma	checked	Lemma 8.1	Manin.narrow_infinite_trivial	-	Finite order kills the positive archimedean subgroup
+narrow-adic	lemma	checked	Lemma 8.1	Manin.narrow_adic_tendsto	-	Increasing local congruence depths give convergence to one
+narrow-convergence	lemma	checked	Lemma 8.1	Manin.narrow_idele_tendsto	-	Convergence of unit coordinates and their inverses in the idele topology
+narrow-exists	lemma	checked	Lemma 8.1	Manin.narrow_conductor_exists	narrow-infinity,narrow-adic,narrow-convergence,narrow-single	Discharge narrow-conductor-choice by continuity and finite order
+narrow-finite-descent	reduction	checked	Lemma 8.1	Manin.narrow_finite_descent	narrow-exists,narrow-descent,narrow-depth,narrow-uniformizer,narrow-mult,ideal-mult-comp,ideal-mult-prod	Compare every allowed uniformizer and ideal weight in any degree
+narrow-finite-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits	narrow-exists,narrow-conductor,larger-support,modulus-support	Recover both limits for a continuous finite order character with the prescribed omissions

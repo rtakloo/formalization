@@ -23,9 +23,17 @@ The source uses fractional ideals prime to q. [NarrowFraction](../Manin/NarrowFr
 
 Descent works in every degree. The count and character mean here require absolute degree at least two. The degree-one untwisted count follows a separate elementary argument.
 
-At application the character must be nontrivial, trivial on the principal idèles, and trivial on the **whole** specified product subgroup for a conductor bound C supported over the omitted places. The arithmetic team owns supplying these facts for any concrete character. The enlarged modulus C times the product of the extended exceptional ideals preserves the residue and suffices for the kernel condition. The positive diagonal alone does not imply the full local condition. General unitary characters remain on the analytic route in [HeckeSources](HeckeSources.md).
+The first checkpoint used a conductor bound C supported over the omitted places. The second proves that a suitable power exists. The original register entry `narrow-conductor-choice` records the first checkpoint's open input. It is discharged by `narrow-exists` in the finite-order case.
 
-## Verification
+* [NarrowInfinity](../Manin/NarrowInfinity.lean) takes roots at all archimedean places to show that a finite-order character kills the positive archimedean subgroup.
+* [NarrowConvergence](../Manin/NarrowConvergence.lean) passes from increasing congruence depths to local convergence, and from coordinate convergence of units to convergence of idèles, including the inverse coordinates.
+* [NarrowConductor](../Manin/NarrowConductor.lean) uses continuity and finite exponent to find an open neighborhood of one in the kernel. If no power works, choose a counterexample at every depth. Remove the archimedean part and successively remove any finite set of unramified unit coordinates without changing the character. Ordered by depth and finite-set inclusion, these idèles tend to one, contradicting the open kernel.
+
+For `narrow_finite_descent`, take a continuous nontrivial character of finite exponent, trivial on principal idèles and on single-place units outside q. Assume Milne for the moduli qⁿq. In every degree, for some n the descended nontrivial character agrees on every allowed uniformizer and every prime-to-modulus ideal weight. The extra factor q retains the prescribed support even for n = 0.
+
+For `narrow_finite_limits`, take q to be the product of the extended exceptional ideals. Assume absolute degree at least two and the GRS and Milne premises above for qⁿq at each n. The result identifies the omitted primes exactly and gives both the count with deleted factors and the zero character mean. Each application must supply the character hypotheses above. General unitary characters remain on the analytic route in [HeckeSources](HeckeSources.md).
+
+## Verification at `ee998bf`
 
 The v1 inventory check against the bundled TeX and pages matched 103 entries. The seven modules are NarrowRelation, NarrowFinite, NarrowFraction, NarrowRepresentatives, NarrowDenominator, NarrowCounts and NarrowIdele. The import list in Manin.lean, the audit and Dependencies.tsv have only additive changes. The register covers 971 public theorems, including 30 new results in 1,047 total entries.
 
@@ -34,3 +42,9 @@ The initial audit found a duplicate finiteness declaration. Registering the exis
 The independent source review covered the GRS specialization and the finite quotient comparison. The conductor-choice proof is still outstanding in this checkpoint.
 
 The checkpoint passed direct `lake env lean` checks of all seven modules, Manin.lean and Audit.lean (the latter via the project script), `python3 check.py --plan`, full `python3 check.py` including `lake build`, and `git diff --check`. The corrected source was also reviewed independently.
+
+## Finite conductor verification
+
+This checkpoint adds NarrowInfinity, NarrowConvergence and NarrowConductor, with six public theorems. The plan covers 1,053 entries and 977 public theorem names. The audit matched every name and checked 1,451 direct references. It scanned 1,783 distinct declarations and found only Quot.sound, propext and Classical.choice.
+
+All three modules passed direct `lake env lean` checks and independent reruns without diagnostics. Manin.lean passed directly and Audit.lean passed via the full project script. Both `python3 check.py --plan` and `python3 check.py` passed, including the Lake build. Independent mathematical review approved the finite conductor argument and comparison. Both `git diff --check` and `git diff --cached --check` passed.

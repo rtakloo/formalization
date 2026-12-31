@@ -491,3 +491,15 @@ run_cmd do
 #print axioms Manin.narrow_conductor_limits
 #check Manin.narrowSingleAdele_mul
 #print axioms Manin.narrowSingleAdele_mul
+#check Manin.narrow_infinite_trivial
+#print axioms Manin.narrow_infinite_trivial
+#check Manin.narrow_adic_tendsto
+#print axioms Manin.narrow_adic_tendsto
+#check Manin.narrow_idele_tendsto
+#print axioms Manin.narrow_idele_tendsto
+#check Manin.narrow_conductor_exists
+#print axioms Manin.narrow_conductor_exists
+#check Manin.narrow_finite_descent
+#print axioms Manin.narrow_finite_descent
+#check Manin.narrow_finite_limits
+#print axioms Manin.narrow_finite_limits

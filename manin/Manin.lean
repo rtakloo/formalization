@@ -91,3 +91,4 @@ import Manin.UnipotentAverage
 import Manin.SliceDensity
 import Manin.NarrowCounts
 import Manin.NarrowIdele
+import Manin.NarrowConductor
