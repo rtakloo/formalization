@@ -814,3 +814,8 @@ run_cmd do
 #print axioms Manin.unitary_local_L1
 #check Manin.unitary_transport_factorization
 #print axioms Manin.unitary_transport_factorization
+#check Manin.UnitarySchwartzContinuation
+#check Manin.unitary_schwartz_continuation
+#print axioms Manin.unitary_schwartz_continuation
+#check Manin.unitary_simultaneous_of_transport
+#print axioms Manin.unitary_simultaneous_of_transport
