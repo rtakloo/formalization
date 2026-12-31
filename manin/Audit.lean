@@ -731,3 +731,21 @@ run_cmd do
 #print axioms Manin.unitary_family_windows
 #check Manin.unitary_family_global
 #print axioms Manin.unitary_family_global
+#check Manin.unitary_half_gaussian
+#print axioms Manin.unitary_half_gaussian
+#check Manin.unitary_real_mellin
+#print axioms Manin.unitary_real_mellin
+#check Manin.unitary_real_integral
+#print axioms Manin.unitary_real_integral
+#check Manin.unitary_real_integrable
+#print axioms Manin.unitary_real_integrable
+#check Manin.unitary_complex_mellin
+#print axioms Manin.unitary_complex_mellin
+#check Manin.unitary_complex_integral
+#print axioms Manin.unitary_complex_integral
+#check Manin.unitary_complex_integrable
+#print axioms Manin.unitary_complex_integrable
+#check Manin.unitary_mellin_all
+#print axioms Manin.unitary_mellin_all
+#check Manin.unitary_arch_integral
+#print axioms Manin.unitary_arch_integral

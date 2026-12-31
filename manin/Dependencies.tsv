@@ -1173,3 +1173,12 @@ unitary-trivial	lemma	checked	Lemma 8.3	Manin.unitary_trivial_windows	unitary-de
 unitary-enlarged-apply	reduction	checked	Lemma 8.3	Manin.unitary_enlarged_windows	unitary-nested-tate,unitary-trivial,unitary-single-apply,unitary-nested-unramified	Transfer a nontrivial comparison and obtain both window limits at an enlarged support
 unitary-family-apply	reduction	checked	Lemma 8.3	Manin.unitary_family_windows	unitary-common-cover,unitary-nested-unramified,residue-modulus,unitary-enlarged-apply	Individual admissible comparisons give both limits and the exact residue at every further common enlargement
 unitary-family-global-apply	reduction	checked	Lemma 8.3	Manin.unitary_family_global	unitary-common-support,unitary-global-apply,unitary-family-apply	Choose initial moduli from continuity and use explicit global analytic inputs for pointwise limits
+unitary-half-gaussian	lemma	checked	Lemma 8.1	Manin.unitary_half_gaussian	-	The scaled half-line Gaussian Mellin integral equals the shifted Gamma integral
+unitary-real-mellin	lemma	checked	Lemma 8.1	Manin.unitary_real_mellin	unitary-half-gaussian	The radial Gaussian gives the real Gamma factor for both parities
+unitary-real-integral	lemma	checked	Lemma 8.1	Manin.unitary_real_integral	unitary-real-phase,unitary-real-mellin	Evaluate the signed real Gaussian with multiplicative measure
+unitary-real-integrable	lemma	checked	Lemma 8.1	Manin.unitary_real_integrable	unitary-real-integral	The signed real Gaussian is integrable in the comparison half-plane
+unitary-complex-mellin	lemma	checked	Lemma 8.1	Manin.unitary_complex_mellin	unitary-half-gaussian	Polar integration with doubled area gives pi times the complex Gamma factor
+unitary-complex-integral	lemma	checked	Lemma 8.1	Manin.unitary_complex_integral	unitary-complex-phase,unitary-complex-mellin	Evaluate the complex Gaussian for every integer angular frequency
+unitary-complex-integrable	lemma	checked	Lemma 8.1	Manin.unitary_complex_integrable	unitary-complex-integral	The complex Gaussian integrand is integrable in the comparison half-plane
+unitary-mellin-all	lemma	checked	Lemma 8.1	Manin.unitary_mellin_all	unitary-real-mellin,unitary-complex-mellin	Both Gaussian Mellin evaluations in the specified normalization
+unitary-arch-integral	lemma	checked	Lemma 8.1	Manin.unitary_arch_integral	unitary-mellin,unitary-mellin-all	The product of archimedean integrals equals the normalized Gamma product

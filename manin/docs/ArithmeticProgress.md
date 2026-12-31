@@ -170,3 +170,21 @@ In `UnitaryFamily.lean`, `unitary_enlarged_windows` transports the comparison fo
 `unitary_family_global` chooses admissible moduli by continuity and applies A09 to continuous unitary characters trivial on principal idèles and the positive diagonal. Its explicit inputs are `UnitaryFullZeta`, `UnitaryLocalData`, `UnitaryMellin`, `UnitaryContinuation`, `UnitaryFactorization` and `SimplePoleTauberian` as documented at A09. The set depends on the family and the limits are pointwise.
 
 A12 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1091 public theorems and checked 1653 references across 2078 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A13 · done · real Gaussian Mellin integral
+
+Read bootstrap `5384e8626a20ea475e8bde92be4b1233b291f083` under RUN with arithmetic parent `fef6de2b8f267e2b06b60a402ded0caf9ae2fdd1`.
+
+In `UnitaryReal.lean`, `unitary_half_gaussian` substitutes the square and scales the Gamma integral on the positive half-line. `unitary_real_mellin` uses reflection and evenness to recover the integral on the line. The half-lines are disjoint, with zero included on the nonpositive side. The integrand there has value zero at zero by division by zero in Lean, and the singleton is null. Combining powers only requires strictly positive arguments.
+
+`unitary_real_integral` evaluates the actual signed test for both parities and all real shifts with dx/|x| when Re(s) > 1. `unitary_real_integrable` proves integrability from the nonzero value of the Bochner integral, since Mathlib assigns zero to a nonintegrable function. No literature hypothesis is required.
+
+## A14 · done · complex Gaussian and joint evaluation
+
+Read bootstrap `5384e8626a20ea475e8bde92be4b1233b291f083` under RUN with arithmetic parent `fef6de2b8f267e2b06b60a402ded0caf9ae2fdd1`.
+
+In `UnitaryComplex.lean`, `unitary_complex_mellin` uses polar coordinates with angular length 2π, the Jacobian r and density 2/r². The radial substitution from A13 gives π times Deligne’s Γℂ at s + |m|/2 + it. `unitary_complex_integral` checks the angular factor for every integer m and handles zero separately. `unitary_complex_integrable` obtains integrability from nonvanishing as in A13.
+
+`unitary_mellin_all` proves `UnitaryMellin` without hypotheses. `unitary_arch_integral` now identifies the full Gaussian product with `unitaryGamma` in Re(s) > 1. This removes the A09 and A12 Mellin premise without changing their interfaces.
+
+A13 and A14 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1100 public theorems and checked 1665 references across 2094 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
