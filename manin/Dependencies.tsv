@@ -802,7 +802,7 @@ volume-density	reduction	checked	Proposition 3.1	Manin.boundaryVolumeLimit_of_pr
 volume-real	lemma	checked	Proposition 3.1	Manin.untwistedLimit_of_boundary	-	Specialize to the real untwisted limit used in Section 4
 lifts-bad	lemma	checked	Lemma 3.2	Manin.measureReal_badLifts_le	-	Bound the mass over bad reductions and higher normal order
 lifts-cover	lemma	checked	Lemma 3.2	Manin.isBigO_badLifts	lifts-bad	Uniform inverse-square bound with varying sets at each place
-order-estimate	lemma	checked	Lemma 3.2	Manin.estimate_of_orderFormulas	order-approx,order-cast	Deduce the two estimates from order formulas and a trace identity
+order-estimate	lemma	checked	Lemma 3.2	Manin.estimate_of_orderFormulas	order-approx,order-cast,tor-inverse-estimate	Deduce the two estimates from the determinant ratio or the reciprocal torus factor
 cover-estimate	lemma	checked	Lemma 3.2	Manin.estimate_of_exceptionalCover	lifts-cover	Apply the cover estimate to a finite family of measures at each place
 phase-fibers	lemma	checked	Lemma 3.2	Manin.branchSums_of_reductionFibers	place-norm,residue-integral,branch-phase	Recover the branch estimate from the two types of count
 contact-reduction	reduction	checked	Lemma 3.2	Manin.localEstimates_of_goodReduction	order-estimate,place-small,cover-estimate,place-norm,local-branches,phase-fibers	Derive the reference and contact bounds from explicit good reduction hypotheses
@@ -825,7 +825,7 @@ cts-pullback	literature	reference	Lemma 3.2	-	-	Colliot-Thélène and Skorobogat
 cts-local	literature	reference	Lemma 3.2	-	-	Colliot-Thélène and Skorobogatov 2019 draft Corollary 3.6.3 on the invariant
 gl-projective	literature	reference	Lemma 3.2	-	-	Ghorpade and Lachaud 0808.2169v1 Theorem 11.1 with explicit uniformity
 gl-deleted	literature	reference	Lemma 3.2	-	-	Ghorpade and Lachaud 0808.2169v1 Proposition 12.1 on projective algebraic sets
-local-orders	data	open	Lemma 3.2	Manin.OrderFormulas	geometry	Identify the group orders, trace relation, convergence factor and reference mass
+local-orders	data	open	Lemma 3.2	Manin.OrderFormulas	geometry	Realize the homogeneous determinant ratio with trace cancellation or the reciprocal torus factor with unit reference mass
 local-cover	data	open	Lemma 3.2	Manin.ExceptionalCover	geometry,gl-deleted	Construct and bound the exceptional residue and higher order fibers
 local-fibers	data	open	Lemma 3.2	Manin.ReductionFibers	geometry,cts-pullback,cts-local,gl-projective,gl-deleted,open-complex,branch-norm	Identify point counts, reduction, local reciprocity and the geometry of twists
 purity-criterion	data	open	Proposition 3.1	-	geometry,cts-kernel	Identify the kernel of all residues and the corresponding trivial twist tags
@@ -2251,3 +2251,6 @@ unitary-tail-borel	lemma	checked	Lemma 8.1	Manin.unitaryTailBorel	unitary-idele-
 unitary-real-countable	lemma	checked	Lemma 8.1	Manin.unitary_real_countable	-	Second countability for real units
 unitary-complex-countable	lemma	checked	Lemma 8.1	Manin.unitary_complex_countable	-	Second countability for complex units
 unitary-tail-countable	lemma	checked	Lemma 8.1	Manin.unitary_tail_countable	unitary-idele-countable	Second countability for tail subgroups
+tor-inverse-estimate	lemma	checked	Lemma 8.3	Manin.torus_inverse_factor	det-estimate	Control the reciprocal determinant to first order for a finite set of matrices
+tor-order-formula	lemma	checked	Lemma 8.3	Manin.torus_order_formulas	-	Identify unit reference mass from normalized torus order and reciprocal local density
+tor-density-input	data	open	Lemma 8.3	-	tor-order-formula	Realize the torus order, splitting Frobenius and metric normalization on integral points

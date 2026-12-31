@@ -990,7 +990,9 @@ run_cmd do
     `Manin.unitaryTailBorel,
     `Manin.unitary_real_countable,
     `Manin.unitary_complex_countable,
-    `Manin.unitary_tail_countable]
+    `Manin.unitary_tail_countable,
+    `Manin.torus_inverse_factor,
+    `Manin.torus_order_formulas]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2103,3 +2105,5 @@ run_cmd do
 #check Manin.unitary_real_countable
 #check Manin.unitary_complex_countable
 #check Manin.unitary_tail_countable
+#check Manin.torus_inverse_factor
+#check Manin.torus_order_formulas

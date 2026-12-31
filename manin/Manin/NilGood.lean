@@ -7,6 +7,7 @@ open MeasureTheory Set IsDedekindDomain
 open scoped NumberField
 
 theorem nil_order_formulas (q : ℕ → ℝ) : OrderFormulas q (fun _ => 1) (fun _ => 1) := by
+  left
   let A : ℕ → Matrix (Fin 0) (Fin 0) ℝ := fun _ => 0
   have hA : (Set.range A).Finite := by simp [A]
   refine ⟨0,0,0,A,A,A,fun _ => 1,fun _ => 1,hA,hA,hA, ?_, ?_, ?_, ?_, ?_⟩

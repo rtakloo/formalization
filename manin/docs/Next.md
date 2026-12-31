@@ -10,6 +10,8 @@ At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md
 
 For Example 9.3, [the sign coordinates](Biquadratic.md) identify the local Galois images for both pairs of square roots. The localization computation requires the exact sequence of geometric divisors and compatibility of restriction to the completions with the sign coordinates.
 
+The [local order estimates](LocalSources.md) now admit the reciprocal torus factor required in §8. Check the integral subgroup order and disk volumes against the same normalization.
+
 ## Current theorem
 
 [The unipotent application](../Manin/NilEnd.lean) proves the conditional counting and distribution results at the identity in positive rank. See [the argument for Corollary 6.4](NilMean.md) and [the split-prime inputs](SplitSources.md). The uniform lattice sum uses inverse-height weights and compactly supported displacement tests. [Uniform counting for translates](NilTranslates.md) includes both sharp and smoothed height weights. [The application from local measures](NilMeasures.md) derives both volume inputs, full support and local boundary nullity for the corrected pushforwards. Realize the restricted product presentations for each finite test support. Compare the geometric measures using the full charts and pullbacks, and verify the sampled coordinates pointwise.
