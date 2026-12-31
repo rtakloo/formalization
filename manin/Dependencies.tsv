@@ -1096,9 +1096,9 @@ shell-fraction	lemma	checked	Lemma 6.3	Manin.shell_exceptional_fraction	-	Bound 
 shell-count	lemma	checked	Lemma 6.3	Manin.shell_point_lower	-	A square root error gives the required lower bound at large primes
 shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,tube-bad,shell-fraction	Normalized probability of the complement of the good fibers
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
-tube-model	data	open	Lemma 6.2	Manin.LocalModelDisk	local-fibers,local-orders,vchart-place-tube,vchart-place-measure	Construct smooth integral charts with the uncorrected local measure, second reduction and integral translation law
+tube-model	data	open	Lemma 6.2	Manin.LocalModelDisk	local-fibers,local-orders,vchart-place-tube,vchart-place-measure,etale-place,etale-frame,etale-order,etale-overlap,edisk-metric,edisk-atlas	Construct smooth integral charts with the uncorrected local measure, second reduction and integral translation law
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
-shell-model	data	open	Lemma 6.3	Manin.PadicDisk	nil-completion,pdisk-frame,pdisk-raw,pdisk-compact-tube,pdisk-relative,pdisk-height,pdisk-stable,pchart-tube,pdisk-joint-limit,pdisk-joint-quotient,pchart-series,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Match the raw measure to the integral metric charts and identify the character, regular numerators and uniform point counts on the selected component
+shell-model	data	open	Lemma 6.3	Manin.PadicDisk	nil-completion,pdisk-frame,pdisk-raw,pdisk-compact-tube,pdisk-relative,pdisk-height,pdisk-stable,pchart-tube,pdisk-joint-limit,pdisk-joint-quotient,pchart-series,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted,etale-padic-principal,etale-padic-unramified,etale-padic-continuity	Match the raw measure to the integral metric charts and identify the character, regular numerators and uniform point counts on the selected component
 shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
 nil-integrable	lemma	checked	Corollary 6.4	Manin.nil_window_integrable	volume-integrable	Integrability of every translated real window from the group volume bound
 nil-finite	lemma	checked	Corollary 6.4	Manin.nil_window_finite	nil-integrable	Finiteness of the weighted sampling measures
@@ -1613,3 +1613,47 @@ vchart-map	lemma	checked	Lemma 6.2	Manin.local_contact_map	vchart-restrict,pchar
 nil-chart-disks	reduction	checked	Corollary 6.4	Manin.nil_local_chart_of_disks	metric-open,pdisk-compact-tube,pdisk-norm,pdisk-nil	Assemble the actual one-place operator input from the disk charts and the disintegration and action identities
 vchart-model	reduction	checked	Lemma 6.2	Manin.local_model_mass	vchart-haar,vchart-probability,vchart-clopen,vchart-second-clopen,vchart-contact,vchart-map	Derive the relative tube formula from full local model disks and the second reduction
 vchart-place-tube	reduction	checked	Lemma 6.2	Manin.place_tube_measure	vchart-place-compact,vchart-generator,vchart-haar,vchart-probability,vchart-first,tube-clopen,vchart-model,vchart-residue	Choose the finite-place normal scale and Haar probability before applying the relative tube formula
+etale-congr	lemma	checked	Lemma 6.2	Manin.formally_unramified_congr	-	In one residue fiber formal unramifiedness lifts base congruences at any precision
+etale-injective	lemma	checked	Lemma 6.2	Manin.unramified_fiber_injective	etale-congr	Adic separation and formal unramifiedness give uniqueness at fixed coordinates
+etale-step	lemma	checked	Lemma 6.2	Manin.formally_smooth_step	-	Lift across one square-zero transition by formal smoothness
+etale-limit	lemma	checked	Lemma 6.2	Manin.adic_successive_limit	-	A compatible sequence modulo positive powers has a lift in the complete ring
+etale-ext	lemma	checked	Lemma 6.2	Manin.adic_successive_ext	-	All positive reductions together determine an element
+etale-algebra	lemma	checked	Lemma 6.2	Manin.adic_compatible_algebra_lift	etale-limit,etale-ext	Lift a compatible family of algebra homomorphisms to a single algebra homomorphism
+etale-smooth	lemma	checked	Lemma 6.2	Manin.formally_smooth_adic_lift	etale-step,etale-algebra	Formal smoothness lifts a residue point to an adically complete algebra
+etale-lift	lemma	checked	Lemma 6.2	Manin.formally_etale_residue_lift	etale-smooth,etale-injective	Prove unique lifting from any compatible map on the base using formal étaleness
+etale-padic-congr	lemma	checked	Lemma 6.3	Manin.padic_unramified_eval	etale-injective,etale-congr	The kernel of a homomorphism out of the p-adic integers is zero or a power of the maximal ideal
+etale-coordinates	lemma	checked	Lemma 6.2	Manin.etale_coordinates	etale-lift	Lift a tuple reducing to the prescribed coordinates with an explicit residue identification
+etale-padic-polynomial	lemma	checked	Lemma 6.3	Manin.padic_translated_numerator	pchart-polynomial	Specializing translated transverse coordinates gives a normal polynomial preserving all congruences
+etale-padic-lift	lemma	checked	Lemma 6.3	Manin.padic_etale_lifts	etale-coordinates,pdisk-right	Lift the full centered disk including the boundary at zero
+etale-padic-numerator	lemma	checked	Lemma 6.3	Manin.padic_etale_numerator	etale-padic-congr,etale-padic-polynomial	Every integral regular function preserves congruences along the translated normal disk
+etale-continuity	lemma	checked	Lemma 6.2	Manin.continuous_of_formally_unramified	etale-injective	Use compactness and uniqueness to obtain pointwise continuity of the lifts
+etale-point-ext	lemma	checked	Lemma 6.2	Manin.etale_point_ext	-	The underlying ring homomorphism determines a point of the fiber
+etale-point-eval	lemma	checked	Lemma 6.2	Manin.etale_point_eval	-	An integral point evaluates every base polynomial at its coordinates
+etale-point-continuity	lemma	checked	Lemma 6.2	Manin.etale_point_continuous	-	Evaluation is continuous in the pointwise topology
+etale-homeo	reduction	checked	Lemma 6.2	Manin.etale_homeomorph	etale-coordinates,etale-point-ext,etale-injective,etale-point-eval,etale-continuity,etale-point-continuity	Identify the entire affine residue fiber with the product of the coordinate ideals by a homeomorphism
+etale-padic-continuity	lemma	checked	Lemma 6.3	Manin.padic_continuous_iff_locallyConstant	-	Continuity of a p-adic function is equivalent to local constancy at every positive precision
+etale-padic-unramified	lemma	checked	Lemma 6.3	Manin.padic_continuous_of_unramified	etale-padic-continuity,etale-continuity	Pointwise continuity on the base gives continuity for each function in the unramified algebra
+etale-padic-principal	lemma	checked	Lemma 6.3	Manin.padic_etale_principal_part	etale-padic-lift,etale-padic-numerator,etale-injective	A local pole expression with a regular numerator nonzero at the residue point supplies the good-cell hypothesis
+etale-center	lemma	checked	Lemma 6.2	Manin.etale_center_exists	-	Choose lifts of residue coordinates preserving every vanishing coordinate
+etale-precision	lemma	checked	Lemma 6.2	Manin.etale_point_reduction_eq_iff	etale-point-eval,etale-congr	The coordinates at fixed precision determine the whole reduced point
+etale-second	lemma	checked	Lemma 6.2	Manin.etale_point_reduction_locallyConstant	etale-precision,etale-point-continuity	For finitely many coordinates the full reduced point varies locally constantly
+etale-precomplete	lemma	checked	Lemma 6.2	Manin.compact_principal_precomplete	-	Compactness gives adic precompleteness at any principal ideal
+etale-complete	lemma	checked	Lemma 6.2	Manin.place_adic_complete	vchart-place-compact,vchart-kernel,etale-precomplete	The local integers at a finite place are complete for the powers of the maximal ideal
+etale-place	reduction	checked	Lemma 6.2	Manin.place_etale_coordinates	vchart-place-compact,etale-complete,vchart-kernel,etale-second,vchart-second,vchart-clopen,etale-center,etale-homeo,vchart-residue	At every finite place construct full affine fiber coordinates and prove local constancy of second reduction
+etale-frame	lemma	checked	Lemma 6.2	Manin.place_etale_frame	-	A nonvanishing residue gives absolute value one everywhere on the affine fiber
+etale-order	lemma	checked	Lemma 6.2	Manin.place_etale_contact_norm	vchart-generator,vchart-first	A local equation vanishing at the residue point and nonzero at second reduction has absolute value one over the ideal norm
+etale-overlap	lemma	checked	Lemma 6.2	Manin.etale_equation_unit_change	-	Multiplication by an integral unit preserves the second order vanishing test
+edisk-extension	lemma	checked	Lemma 6.2	Manin.exists_local_extension	-	A homeomorphism of nonempty measurable subsets extends to ambient measurable maps in both directions
+edisk-normal	lemma	checked	Lemma 6.2	Manin.local_disk_equiv_none	-	The first component of the kernel tuple is the unscaled normal coordinate
+edisk-transverse	lemma	checked	Lemma 6.2	Manin.local_disk_equiv_some	-	Recover the remaining centered coordinates of the residue disk
+edisk-residue-normal	lemma	checked	Lemma 6.2	Manin.local_residue_disk_equiv_none	-	Identify the unscaled normal coordinate in the maximal ideal
+edisk-residue-transverse	lemma	checked	Lemma 6.2	Manin.local_residue_disk_equiv_some	-	Identify the centered transverse coordinates in the maximal ideal
+edisk-transport	lemma	checked	Lemma 6.2	Manin.local_disk_transport	-	Transfer the unit-density law on the subtype to the ambient restriction
+edisk-model	lemma	checked	Lemma 6.2	Manin.local_model_disk_of_equiv	edisk-extension,edisk-transport	A full disk homeomorphism with its intrinsic measure identity and normal test gives the raw coordinate law
+edisk-place	lemma	checked	Lemma 6.2	Manin.place_disk_equiv	etale-place,edisk-residue-normal,edisk-residue-transverse	Identify the full affine fiber with the actual product disk preserving its normal coordinate
+edisk-metric	reduction	checked	Lemma 6.2	Manin.place_metric_disk	edisk-place,vchart-place-compact,edisk-model,vchart-clopen,etale-frame,vchart-residue	Use a residue chart with nonvanishing frame and metric comparison to build the coordinate input
+edisk-glue	lemma	checked	Lemma 6.2	Manin.exists_local_gluing	-	Combine reductions on disjoint clopen sets into one locally constant map retaining the residue point
+edisk-tag	lemma	checked	Lemma 6.2	Manin.local_gluing_tag	-	The tag of the glued reduction determines the whole first reduction fiber
+edisk-union	lemma	checked	Lemma 6.2	Manin.local_contacts_eq	edisk-tag	Identify the union of local first-contact sets with the tube of the tagged reduction
+edisk-tagged	lemma	checked	Lemma 6.2	Manin.local_disk_of_tag	edisk-tag,edisk-model	Obtain the coordinate law above a tag from its individual geometric fiber comparison
+edisk-atlas	reduction	checked	Lemma 6.2	Manin.local_atlas_mass	edisk-glue,edisk-union,tube-clopen,vchart-model,edisk-tagged,vchart-clopen	Derive clopenness and normalized tube mass from the separate disjoint full-fiber comparisons

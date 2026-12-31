@@ -393,7 +393,44 @@ run_cmd do
     `Manin.local_contact_map,
     `Manin.nil_local_chart_of_disks,
     `Manin.local_model_mass,
-    `Manin.place_tube_measure]
+    `Manin.place_tube_measure,
+    `Manin.formally_unramified_congr,
+    `Manin.unramified_fiber_injective,
+    `Manin.formally_smooth_step,
+    `Manin.adic_successive_limit,
+    `Manin.adic_compatible_algebra_lift,
+    `Manin.formally_smooth_adic_lift,
+    `Manin.formally_etale_residue_lift,
+    `Manin.padic_unramified_eval,
+    `Manin.etale_coordinates,
+    `Manin.padic_translated_numerator,
+    `Manin.padic_etale_lifts,
+    `Manin.padic_etale_numerator,
+    `Manin.continuous_of_formally_unramified,
+    `Manin.etale_point_eval,
+    `Manin.etale_homeomorph,
+    `Manin.padic_continuous_of_unramified,
+    `Manin.padic_etale_principal_part,
+    `Manin.etale_center_exists,
+    `Manin.etale_point_reduction_eq_iff,
+    `Manin.etale_point_reduction_locallyConstant,
+    `Manin.compact_principal_precomplete,
+    `Manin.place_adic_complete,
+    `Manin.place_etale_coordinates,
+    `Manin.place_etale_frame,
+    `Manin.place_etale_contact_norm,
+    `Manin.etale_equation_unit_change,
+    `Manin.exists_local_extension,
+    `Manin.local_residue_disk_equiv_none,
+    `Manin.local_disk_transport,
+    `Manin.local_model_disk_of_equiv,
+    `Manin.place_disk_equiv,
+    `Manin.place_metric_disk,
+    `Manin.exists_local_gluing,
+    `Manin.local_gluing_tag,
+    `Manin.local_contacts_eq,
+    `Manin.local_disk_of_tag,
+    `Manin.local_atlas_mass]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -909,3 +946,40 @@ run_cmd do
 #check Manin.nil_local_chart_of_disks
 #check Manin.local_model_mass
 #check Manin.place_tube_measure
+#check Manin.formally_unramified_congr
+#check Manin.unramified_fiber_injective
+#check Manin.formally_smooth_step
+#check Manin.adic_successive_limit
+#check Manin.adic_compatible_algebra_lift
+#check Manin.formally_smooth_adic_lift
+#check Manin.formally_etale_residue_lift
+#check Manin.padic_unramified_eval
+#check Manin.etale_coordinates
+#check Manin.padic_translated_numerator
+#check Manin.padic_etale_lifts
+#check Manin.padic_etale_numerator
+#check Manin.continuous_of_formally_unramified
+#check Manin.etale_point_eval
+#check Manin.etale_homeomorph
+#check Manin.padic_continuous_of_unramified
+#check Manin.padic_etale_principal_part
+#check Manin.etale_center_exists
+#check Manin.etale_point_reduction_eq_iff
+#check Manin.etale_point_reduction_locallyConstant
+#check Manin.compact_principal_precomplete
+#check Manin.place_adic_complete
+#check Manin.place_etale_coordinates
+#check Manin.place_etale_frame
+#check Manin.place_etale_contact_norm
+#check Manin.etale_equation_unit_change
+#check Manin.exists_local_extension
+#check Manin.local_residue_disk_equiv_none
+#check Manin.local_disk_transport
+#check Manin.local_model_disk_of_equiv
+#check Manin.place_disk_equiv
+#check Manin.place_metric_disk
+#check Manin.exists_local_gluing
+#check Manin.local_gluing_tag
+#check Manin.local_contacts_eq
+#check Manin.local_disk_of_tag
+#check Manin.local_atlas_mass
