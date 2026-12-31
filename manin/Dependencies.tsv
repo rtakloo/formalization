@@ -1187,3 +1187,15 @@ unitary-real-parameter	lemma	checked	Lemma 8.1	Manin.unitary_real_parameter	unit
 unitary-complex-parameter	lemma	checked	Lemma 8.1	Manin.unitary_complex_parameter	unitary-frequency	Complex multiplicative characters have integral angular frequency and a shift on squared radius
 unitary-matches	lemma	checked	Lemma 8.1	Manin.unitary_matches_exists	unitary-real-parameter,unitary-complex-parameter	The separate infinite components give matching archimedean parameters for every continuous unitary character
 unitary-simultaneous-apply	reduction	checked	Lemma 8.3	Manin.unitary_simultaneous	unitary-common-support,unitary-global-apply,unitary-matches,unitary-mellin-all,unitary-family-apply	Simultaneous normalized comparisons with both nontrivial cancellations and exact trivial residues at all further enlargements
+unitary-finite-borel	lemma	checked	Lemma 8.1	Manin.unitaryFiniteBorelSpace	-	Borel structure on the multiplicative group of a finite completion
+unitary-stratum-zero	lemma	checked	Lemma 8.1	Manin.unitaryStratum_zero	-	Order zero is the local unit group
+unitary-stratum-disjoint	lemma	checked	Lemma 8.1	Manin.unitaryStratum_disjoint	-	Distinct orders give disjoint shells
+unitary-stratum-union	lemma	checked	Lemma 8.1	Manin.unitaryStratum_union	-	Nonnegative orders partition the nonzero integers
+unitary-stratum-measurable	lemma	checked	Lemma 8.1	Manin.unitaryStratum_measurable	unitary-finite-borel	Each shell is measurable
+unitary-uniformizer-exists	lemma	checked	Lemma 8.1	Manin.unitary_uniformizer_exists	-	Existence of a uniformizer in the multiplicative group
+unitary-stratum-image	lemma	checked	Lemma 8.1	Manin.unitaryStratum_image	-	Each shell is a power of any uniformizer times the units
+unitary-finite-haar	lemma	checked	Lemma 8.1	Manin.unitary_finite_haar	unitary-finite-borel	Compactness of the local integer ring yields multiplicative Haar measure normalized on the unit group
+unitary-local-norm-one	lemma	checked	Lemma 8.1	Manin.unitary_local_norm_one	unitary-uniformizer-exists,unitary-prime,unitary-local-same,unitary-local-other,unitary-mul,unitary-pos	The inserted idèle of any local unit has norm one
+unitary-omitted-integral	lemma	checked	Lemma 8.1	Manin.unitary_omitted_integral	unitary-stratum-zero,unitary-stratum-measurable,unitary-test-unit,unitary-local-norm-one	The omitted test integrates absolutely to one for every positive exponent in the modulus
+unitary-local-ratio	lemma	checked	Lemma 8.1	Manin.unitary_local_ratio	unitary-local-same,unitary-local-other,place-norm,unitary-weight-prime,unitary-prime	The twisted uniformizer value equals the intrinsic ideal ratio
+unitary-away-integral	lemma	checked	Lemma 8.1	Manin.unitary_away_integral	unitary-weight-norm,place-norm,unitary-uniformizer-exists,unitary-shell-sum,unitary-stratum-measurable,unitary-stratum-disjoint,unitary-stratum-image,unitary-stratum-union,unitary-test-away,unitary-local-same,unitary-local-other,unitary-local-norm-one,unitary-local-ratio,unitary-principal,unitary-mul,unitary-pos,unitary-finite-borel	Integration on the actual local multiplicative group gives the shell sum and the absolute local factor

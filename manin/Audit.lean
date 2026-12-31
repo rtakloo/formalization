@@ -759,3 +759,27 @@ run_cmd do
 #print axioms Manin.unitary_matches_exists
 #check Manin.unitary_simultaneous
 #print axioms Manin.unitary_simultaneous
+#check Manin.unitaryFiniteBorelSpace
+#print axioms Manin.unitaryFiniteBorelSpace
+#check Manin.unitaryStratum_zero
+#print axioms Manin.unitaryStratum_zero
+#check Manin.unitaryStratum_disjoint
+#print axioms Manin.unitaryStratum_disjoint
+#check Manin.unitaryStratum_union
+#print axioms Manin.unitaryStratum_union
+#check Manin.unitaryStratum_measurable
+#print axioms Manin.unitaryStratum_measurable
+#check Manin.unitary_uniformizer_exists
+#print axioms Manin.unitary_uniformizer_exists
+#check Manin.unitaryStratum_image
+#print axioms Manin.unitaryStratum_image
+#check Manin.unitary_finite_haar
+#print axioms Manin.unitary_finite_haar
+#check Manin.unitary_local_norm_one
+#print axioms Manin.unitary_local_norm_one
+#check Manin.unitary_omitted_integral
+#print axioms Manin.unitary_omitted_integral
+#check Manin.unitary_local_ratio
+#print axioms Manin.unitary_local_ratio
+#check Manin.unitary_away_integral
+#print axioms Manin.unitary_away_integral

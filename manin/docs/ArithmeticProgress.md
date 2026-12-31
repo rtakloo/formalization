@@ -206,3 +206,13 @@ In `UnitarySimultaneous.lean`, `unitary_simultaneous` chooses a common set after
 The character hypotheses are continuity, unit modulus, and triviality on principal idèles and the positive archimedean diagonal. A13–A15 supply both Mellin evaluations and all archimedean parameters. The remaining analytic inputs are `UnitaryFullZeta`, `UnitaryContinuation` and `UnitaryFactorization` per field and `SimplePoleTauberian`, in the precise A09 normalizations. The explicit local compactness argument is the A15 coordinator interface. Neither `UnitaryTate` nor any cancellation limit is a premise.
 
 A15 and A16 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1105 public theorems and checked 1672 references across 2118 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A17 · done · finite multiplicative integrals
+
+Read bootstrap `3ec2e99956fa19c6d180b45b1222adf1a4457e95` under RUN with arithmetic parent `1e28693704b29e40d24a3fdca21e65a08e1ffbec`.
+
+In `UnitaryStrata.lean`, `unitary_finite_haar` constructs a Haar measure giving the units mass one from compactness of the local integers (the A15 coordinator interface). The measurable strata in `unitaryStratum_union` are disjoint and by `unitaryStratum_image` are translates of that unit group by powers of any uniformizer.
+
+In `UnitaryLayer.lean`, the local twist uses the actual character and norm on the single-place insertion. `unitary_local_norm_one` and `unitary_local_ratio` identify their values independently of uniformizer. At every prime dividing the modulus, regardless of multiplicity, `unitary_omitted_integral` reduces the inverse-character test to the unit indicator, with both integrals one. For Re(s) > 0, unramifiedness and unit modulus suffice for `unitary_away_integral`. It proves integrability by summing the integrals of the norms on the strata, the value `unitaryShell` and the absolute value integral 1/(1 − N(P)^(−Re(s))). There is no additional literature input.
+
+A17 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1117 public theorems and checked 1699 references across 2151 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
