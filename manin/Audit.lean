@@ -723,3 +723,11 @@ run_cmd do
 #print axioms Manin.unitary_common_support
 #check Manin.unitary_common_cover
 #print axioms Manin.unitary_common_cover
+#check Manin.unitary_trivial_windows
+#print axioms Manin.unitary_trivial_windows
+#check Manin.unitary_enlarged_windows
+#print axioms Manin.unitary_enlarged_windows
+#check Manin.unitary_family_windows
+#print axioms Manin.unitary_family_windows
+#check Manin.unitary_family_global
+#print axioms Manin.unitary_family_global

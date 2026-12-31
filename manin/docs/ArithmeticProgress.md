@@ -158,3 +158,15 @@ In `UnitaryCommon.lean`, `unitaryBelow_dvd` identifies the primes dividing a bas
 `unitary_common_cover` also covers the full supports of arbitrary individual moduli, including extra primes used for comparisons. The choices depend on the finite family. No new literature input is required.
 
 A11 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1087 public theorems and checked 1636 references across 2072 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A12 · done · simultaneous norm windows
+
+Read bootstrap `5384e8626a20ea475e8bde92be4b1233b291f083` under RUN with arithmetic parent `12dfd72b0e57a1706b2b0d58983b1054b599d2bd`.
+
+In `UnitaryTrivial.lean`, `unitary_trivial_windows` uses `UnitaryFullZeta` and `SimplePoleTauberian` with the zero perturbation to count the actual norm windows. Both means equal the deleted residue in the limit. This needs neither a character comparison nor GRS.
+
+In `UnitaryFamily.lean`, `unitary_enlarged_windows` transports the comparison for a nontrivial character and proves both limits. `unitary_family_windows` starts from individual admissible moduli, requiring `UnitaryTate` only for nontrivial characters. After a common enlargement every larger base set works, with the exact product of inverse extension factors in the ordinary residue. `UnitaryWindowResult` gives zero for both nontrivial means and the enlarged residue for the trivial character.
+
+`unitary_family_global` chooses admissible moduli by continuity and applies A09 to continuous unitary characters trivial on principal idèles and the positive diagonal. Its explicit inputs are `UnitaryFullZeta`, `UnitaryLocalData`, `UnitaryMellin`, `UnitaryContinuation`, `UnitaryFactorization` and `SimplePoleTauberian` as documented at A09. The set depends on the family and the limits are pointwise.
+
+A12 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1091 public theorems and checked 1653 references across 2078 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
