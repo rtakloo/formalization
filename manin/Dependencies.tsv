@@ -1060,3 +1060,33 @@ narrow-one-pullback	lemma	checked	Lemma 8.1	Manin.narrowOne_pullback	narrow-one-
 narrow-one-mean	lemma	checked	Lemma 8.1	Manin.narrowOne_character_mean	narrow-one-pullback,one-classes,ray-cancel	Cancel nontrivial narrow characters on the actual ideal norm windows
 narrow-one-limits	reduction	checked	Lemma 8.1	Manin.narrowOne_finite_limits	narrow-one-split,narrow-one-residue,narrow-one-mean,narrow-finite-descent,larger-support,modulus-support,larger-factors,one-count	Obtain degree-one counts and finite-order cancellation with exactly the omitted primes
 narrow-all-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits_all	narrow-one-limits,narrow-finite-limits	Unify degrees with GRS guarded by absolute degree at least two
+unitary-zeta-input	data	open	Lemma 8.1	Manin.UnitaryDeletedZeta	tate-zeta	Ordinary deleted zeta regular part and positive residue
+unitary-tate-input	data	open	Lemma 8.1	Manin.UnitaryTate	tate-zeta,unitary-principal,unitary-weight-prime	Global continuation and nonvanishing local comparison for this character
+unitary-arch-finite	lemma	checked	Lemma 8.1	Manin.unitaryArch_finite	-	The archimedean diagonal has trivial finite components
+unitary-arch-mul	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_mul	-	Multiplication of normalized archimedean factors
+unitary-arch-pos	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_pos	unitary-arch-mul	Strict positivity of the infinite factor
+unitary-arch-degree	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_arch	-	Real and complex multiplicities give the absolute degree
+unitary-finite-pos	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_pos	-	Positive finite product supported at finitely many places
+unitary-finite-mul	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_mul	-	Multiply local factors with finite support
+unitary-finite-one	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_one	-	Trivial finite components give finite factor one
+unitary-finite-prime	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_uniformizer	-	A finite uniformizer contributes inverse absolute ideal norm
+unitary-finite-field	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_principal	-	Identify the finite product on principal ideles
+unitary-ideal-mul	lemma	checked	Lemma 8.1	Manin.unitaryIdealIdele_multiplicative	away-recover,narrow-uniformizer	Multiply ideles representing ideals by addition of exponents
+unitary-ideal-prime	lemma	checked	Lemma 8.1	Manin.unitaryIdealIdele_prime	narrow-uniformizer,away-bijective	Recover the chosen single-place uniformizer
+unitary-weight	lemma	checked	Lemma 8.1	Manin.unitary_weight	narrow-uniformizer	Identify the weight as character evaluation on an actual idele
+unitary-weight-mul	lemma	checked	Lemma 8.1	Manin.unitary_weight_multiplicative	unitary-weight,unitary-ideal-mul,ideal-mult-comp	Multiplicativity on all allowed ideals
+unitary-weight-norm	lemma	checked	Lemma 8.1	Manin.unitary_weight_norm	unitary-weight	Ideal weights have modulus one
+unitary-weight-prime	lemma	checked	Lemma 8.1	Manin.unitary_weight_prime	unitary-weight,unitary-ideal-prime,narrow-uniformizer	Unramifiedness gives independence of uniformizer
+unitary-weight-conj	lemma	checked	Lemma 8.1	Manin.unitary_weight_conj	unitary-weight	Conjugation commutes with ideal evaluation
+unitary-pos	lemma	checked	Lemma 8.1	Manin.unitaryNorm_pos	unitary-arch-pos,unitary-finite-pos	Strict positivity of the idele norm
+unitary-mul	lemma	checked	Lemma 8.1	Manin.unitaryNorm_mul	unitary-arch-mul,unitary-finite-mul	Multiplicativity of the idele norm
+unitary-degree	lemma	checked	Lemma 8.1	Manin.unitaryNorm_arch	unitary-arch-degree,unitary-arch-finite,unitary-finite-one	Compute the norm on the positive diagonal
+unitary-principal	lemma	checked	Lemma 8.1	Manin.unitaryNorm_principal	unitary-finite-field	Product formula on principal ideles
+unitary-prime	lemma	checked	Lemma 8.1	Manin.unitaryNorm_uniformizer	unitary-finite-prime	Exact local normalization at every allowed prime
+unitary-ideal	lemma	checked	Lemma 8.1	Manin.unitaryNorm_ideal	unitary-principal,unitary-mul,unitary-ideal-mul,unitary-ideal-prime,unitary-prime,ideal-mult-prod,norm-mult,narrow-uniformizer	The representative of an integral ideal has inverse ideal norm
+unitary-conj	lemma	checked	Lemma 8.1	Manin.unitary_conj_character	-	Conjugation preserves all character hypotheses
+unitary-term	lemma	checked	Lemma 8.1	Manin.unitary_tate_term	unitary-weight,unitary-ideal,ideal-norm	Compare the idelic power with the ordinary ideal term at the same s
+unitary-comparison	reduction	checked	Lemma 8.1	Manin.unitary_tate_comparison	unitary-term,unitary-weight-norm,unitary-zeta-input,unitary-tate-input	Recover summability and the ordinary comparison for one character
+unitary-cancel	reduction	checked	Lemma 8.1	Manin.unitary_cancellation_of_tate	unitary-comparison,unitary-weight-conj,unitary-conj,unitary-degree,unitary-pos,unitary-weight-norm,tate-cancellation,kato-simple	Apply the Tate and Tauberian deduction on actual norm windows
+unitary-both	reduction	checked	Lemma 8.1	Manin.unitary_cancellation	unitary-cancel,unitary-conj,unitary-weight-conj	Obtain cancellation for both characters with the same deletions
+unitary-omitted	reduction	checked	Lemma 8.1	Manin.unitary_omitted_limits	unitary-both,unitary-conj,modulus-support,residue-modulus	Preserve precisely the base omissions and the deleted residue

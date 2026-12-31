@@ -63,3 +63,25 @@ The character hypotheses remain continuity, finite exponent, triviality on princ
 ### Verification of the degree-one extension
 
 The five new modules passed direct `lake env lean` checks, individual builds, and independent serial direct checks without diagnostics. Independent mathematical review also checked the elaborated hypotheses and the exact norm windows. The direct Manin.lean check, `python3 check.py --plan`, full `python3 check.py` including the Lake build and direct Audit.lean check, and both unstaged and staged Git whitespace checks passed. The plan has 1,061 entries. The audit matched 985 public theorems, checked 1,473 direct references, and found only Quot.sound, propext and Classical.choice in 1,795 distinct declarations.
+
+## General unitary characters after `8a5f967`
+
+[UnitaryLimits](../Manin/UnitaryLimits.lean) proves the literature-relative Lemma 8.1 for a nontrivial continuous homomorphism χ from the actual idèles to ℂ. Require modulus one everywhere, triviality on principal idèles and the positive diagonal, and triviality on single-place units away from the omitted primes. There is no finite exponent or degree restriction. The hypotheses of `unitary_cancellation` work for any nonzero integral modulus q. For a finite set S in the base field, `unitary_omitted_limits` uses q = primeModulus K S, proves the exact prime support and identifies the deleted residue with the full residue times the inverse extension factors. Both normalized sums over `normWindow q X` tend to zero. The second uses the conjugate ideal weights.
+
+* [UnitaryArch](../Manin/UnitaryArch.lean) inserts exp(t) at all infinite places and one elsewhere. The mixed-space norm counts each complex place twice.
+* [UnitaryFinite](../Manin/UnitaryFinite.lean) uses the residue cardinality raised to minus the additive order. Integrality of the idèle and its inverse gives finite support. On a principal idèle the product agrees with Mathlib’s normalized finite absolute values.
+* [UnitaryWeights](../Manin/UnitaryWeights.lean) represents an allowed ideal by the product of its single-place uniformizers raised to its prime exponents. This map is multiplicative. Evaluating χ gives the existing `narrowIdealWeight`. The quotient of two choices at one prime is a local unit, so unramifiedness gives the same value for every choice. Unit modulus and conjugation pass to all ideal weights.
+* [UnitaryNorm](../Manin/UnitaryNorm.lean) combines the two products and proves strict positivity, multiplicativity and the product formula. The norm on the diagonal is exp([K : ℚ] t). It sends each uniformizer of additive order +1 to 1/N𝔭 and each ideal representative to 1/NI.
+* [UnitaryTate](../Manin/UnitaryTate.lean) identifies the idèle term at s with χ(I) (NI)⁻ˢ. The positive norm fixes the complex power convention. Absolute convergence comes from the ordinary untwisted series by the modulus-one bound. Conjugation preserves all the character hypotheses. Both comparisons evaluate at s. The proof applies `hecke_cancellation_of_tate` with the proved norm and diagonal facts, then reverses the two comparisons to give the conjugate limit.
+
+### Remaining analytic inputs
+
+See [HeckeSources](HeckeSources.md) for the source statements and measure conventions. These three inputs remain explicit.
+
+1. `UnitaryDeletedZeta q` supplies a positive ordinary residue A = rayResidue q (fullZetaResidue K) and a holomorphic regular part Z on an open neighborhood of Re s ≥ 1. For Re s > 1 the untwisted ideal series with exactly these omissions sums to Z(s) + A/(s−1).
+2. `UnitaryTate q η` is required for η = χ and its conjugate. It asks for J and F on an open neighborhood of Re s ≥ 1. J is differentiable away from the trivial and norm quasi-characters of the family η |·|ˢ. F is holomorphic and nowhere zero there. On Re s > 1, J equals F times the sum of η(x_I) |x_I|ˢ over the actual ideal representatives. The premise packages the specialization of [Tate, Main Theorem 4.4.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50) and the local and global comparisons in §§2.5 and 4.5. Lean quantifies these functions by their properties. Constructing the integral, test functions and factors, including all local volumes and restoring any extra deletions, remains external.
+3. `SimplePoleTauberian` is the nonnegative-coefficient simple-pole form of [Kato, Theorem 3.1](https://arxiv.org/pdf/1406.0427#page=5) with d = m = ℓ = 1. The existing Hecke deduction applies it to the three nonnegative series. Neither twisted cancellation nor either twisted mean is a premise.
+
+### Verification of the unitary extension
+
+All six modules passed individual builds, direct `lake env lean` checks, independent serial reruns and mathematical review. The direct Manin.lean check and both `python3 check.py --plan` and `python3 check.py` passed, including the full build and direct Audit.lean run. The register now has 1,091 entries including 28 new theorems. All 1,013 public theorem names matched. The audit checked 1,522 direct references and 1,861 distinct declarations, with only Quot.sound, propext and Classical.choice. Both Git whitespace checks passed.

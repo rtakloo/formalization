@@ -519,3 +519,59 @@ run_cmd do
 #print axioms Manin.narrowOne_finite_limits
 #check Manin.narrow_finite_limits_all
 #print axioms Manin.narrow_finite_limits_all
+#check Manin.unitaryArch_finite
+#print axioms Manin.unitaryArch_finite
+#check Manin.unitaryArchNorm_mul
+#print axioms Manin.unitaryArchNorm_mul
+#check Manin.unitaryArchNorm_pos
+#print axioms Manin.unitaryArchNorm_pos
+#check Manin.unitaryArchNorm_arch
+#print axioms Manin.unitaryArchNorm_arch
+#check Manin.unitaryFiniteNorm_pos
+#print axioms Manin.unitaryFiniteNorm_pos
+#check Manin.unitaryFiniteNorm_mul
+#print axioms Manin.unitaryFiniteNorm_mul
+#check Manin.unitaryFiniteNorm_one
+#print axioms Manin.unitaryFiniteNorm_one
+#check Manin.unitaryFiniteNorm_uniformizer
+#print axioms Manin.unitaryFiniteNorm_uniformizer
+#check Manin.unitaryFiniteNorm_principal
+#print axioms Manin.unitaryFiniteNorm_principal
+#check Manin.unitaryIdealIdele_multiplicative
+#print axioms Manin.unitaryIdealIdele_multiplicative
+#check Manin.unitaryIdealIdele_prime
+#print axioms Manin.unitaryIdealIdele_prime
+#check Manin.unitary_weight
+#print axioms Manin.unitary_weight
+#check Manin.unitary_weight_multiplicative
+#print axioms Manin.unitary_weight_multiplicative
+#check Manin.unitary_weight_norm
+#print axioms Manin.unitary_weight_norm
+#check Manin.unitary_weight_prime
+#print axioms Manin.unitary_weight_prime
+#check Manin.unitary_weight_conj
+#print axioms Manin.unitary_weight_conj
+#check Manin.unitaryNorm_pos
+#print axioms Manin.unitaryNorm_pos
+#check Manin.unitaryNorm_mul
+#print axioms Manin.unitaryNorm_mul
+#check Manin.unitaryNorm_arch
+#print axioms Manin.unitaryNorm_arch
+#check Manin.unitaryNorm_principal
+#print axioms Manin.unitaryNorm_principal
+#check Manin.unitaryNorm_uniformizer
+#print axioms Manin.unitaryNorm_uniformizer
+#check Manin.unitaryNorm_ideal
+#print axioms Manin.unitaryNorm_ideal
+#check Manin.unitary_conj_character
+#print axioms Manin.unitary_conj_character
+#check Manin.unitary_tate_term
+#print axioms Manin.unitary_tate_term
+#check Manin.unitary_tate_comparison
+#print axioms Manin.unitary_tate_comparison
+#check Manin.unitary_cancellation_of_tate
+#print axioms Manin.unitary_cancellation_of_tate
+#check Manin.unitary_cancellation
+#print axioms Manin.unitary_cancellation
+#check Manin.unitary_omitted_limits
+#print axioms Manin.unitary_omitted_limits
