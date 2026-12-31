@@ -2,7 +2,7 @@
 
 A relative Lean 4 formalization of [Takloo-Bighash, Tanimoto and Tschinkel, arXiv:2612.37749v1](https://arxiv.org/abs/2612.37749v1). This independent Lake package shares the quadratic twists project's Lean 4.19.0 and Mathlib revision `c44e0c8`. It imports no quadratic twists results.
 
-[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Section 3 progress](docs/SectionThree.md) · [Section 4 progress](docs/SectionFour.md) · [Section 5 progress](docs/SectionFive.md) · [Section 6 progress](docs/SectionSix.md)
+[Numbered results](docs/Inventory.md) · [Machine-readable inventory](Inventory.tsv) · [Coverage against the register](docs/InventoryCoverage.md) · [Section 3 progress](docs/SectionThree.md) · [Section 4 progress](docs/SectionFour.md) · [Section 5 progress](docs/SectionFive.md) · [Section 6 progress](docs/SectionSix.md)
 
 **Scope.** We prove conditional analytic and geometric deductions on abstract data. The arithmetic realizations of Theorems 1 and 2 remain open in all three cases. See the [dependency register](Dependencies.tsv) for the present subset of the paper and the [source audit](docs/Sources.md) for the height inequality. The [ideal-counting audit](docs/IdealSources.md) covers ray classes and their normalization.
 
