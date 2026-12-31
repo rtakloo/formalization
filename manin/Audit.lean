@@ -967,3 +967,23 @@ run_cmd do
 #print axioms Manin.unitary_complex_countable
 #check Manin.unitary_tail_countable
 #print axioms Manin.unitary_tail_countable
+#check Manin.unitaryJoin_factors
+#print axioms Manin.unitaryJoin_factors
+#check Manin.unitaryInfinity_factors
+#print axioms Manin.unitaryInfinity_factors
+#check Manin.unitary_real_fubini
+#print axioms Manin.unitary_real_fubini
+#check Manin.unitary_complex_fubini
+#print axioms Manin.unitary_complex_fubini
+#check Manin.unitary_infinite_fubini
+#print axioms Manin.unitary_infinite_fubini
+#check Manin.unitary_block_fubini
+#print axioms Manin.unitary_block_fubini
+#check Manin.unitary_cylinder_transport
+#print axioms Manin.unitary_cylinder_transport
+#check Manin.unitary_factorization_of_full_zeta
+#print axioms Manin.unitary_factorization_of_full_zeta
+#check Manin.unitary_infinite_L1
+#print axioms Manin.unitary_infinite_L1
+#check Manin.unitary_block_L1
+#print axioms Manin.unitary_block_L1

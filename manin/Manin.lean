@@ -113,3 +113,4 @@ import Manin.UnitaryTransport
 import Manin.UnitaryApplication
 import Manin.UnitaryRect
 import Manin.UnitaryProductMeasure
+import Manin.UnitaryFubini
