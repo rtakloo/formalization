@@ -863,3 +863,9 @@ import Manin.BigSharpLaw
 import Manin.BigSharpShell
 import Manin.BigSharpChart
 import Manin.BigSharpFamily
+import Manin.BigFiberDensity
+import Manin.BigFiberContinuous
+import Manin.BigProjectionLaw
+import Manin.BigProjectedTests
+import Manin.BigTailPlace
+import Manin.BigProjectedCount

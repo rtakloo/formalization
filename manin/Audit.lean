@@ -2133,7 +2133,18 @@ run_cmd do
     `Manin.big_sharp_total_mass,
     `Manin.big_sharp_mass_of_localEstimate,
     `Manin.big_split_of_sharp_family,
-    `Manin.big_split_of_sharp_primes]
+    `Manin.big_split_of_sharp_primes,
+    `Manin.big_weighted_base,
+    `Manin.big_normalized_base,
+    `Manin.big_fiber_density,
+    `Manin.big_integral_continuous_of_relative,
+    `Manin.big_fiber_continuous_of_law,
+    `Manin.big_fiber_continuous,
+    `Manin.big_projection_law,
+    `Manin.big_projected_marginal,
+    `Manin.big_tail_integral,
+    `Manin.big_tail_weights,
+    `Manin.big_projected_count]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4410,3 +4421,14 @@ run_cmd do
 #check Manin.big_sharp_mass_of_localEstimate
 #check Manin.big_split_of_sharp_family
 #check Manin.big_split_of_sharp_primes
+#check Manin.big_weighted_base
+#check Manin.big_normalized_base
+#check Manin.big_fiber_density
+#check Manin.big_integral_continuous_of_relative
+#check Manin.big_fiber_continuous_of_law
+#check Manin.big_fiber_continuous
+#check Manin.big_projection_law
+#check Manin.big_projected_marginal
+#check Manin.big_tail_integral
+#check Manin.big_tail_weights
+#check Manin.big_projected_count
