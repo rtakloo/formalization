@@ -2868,3 +2868,84 @@ unitary-contact-weights	lemma	checked	§32	Manin.unitary_contact_weights	unitary
 unitary-contact-restrict	lemma	checked	§32	Manin.unitary_contact_restrict	unitary-contact-weights	Domination after restricting without renormalization
 unitary-split-contact	lemma	checked	§32	Manin.unitary_split_contact	unitary-chebotarev,unitary-exclude-count,unitary-split-count-apply,unitary-interval-lower,unitary-mem-window,unitary-contact-weights	Uniform last contact bounds for a finite mesh
 unitary-full-contact	lemma	checked	§32	Manin.unitary_full_contact	unitary-split-contact	Last contact in a full dyadic interval
+rel-degree	lemma	checked	Lemma 9.1	Manin.relative_degree_unique	-	Uniqueness of the homogeneity degree from scaling by one half
+rel-fiber-fst	lemma	checked	Lemma 9.1	Manin.relativeFiberEquiv_fst	-	Identify the first coordinate in the product presentation
+rel-fiber-snd	lemma	checked	Lemma 9.1	Manin.relativeFiberEquiv_snd	-	Identify the second coordinate in the product presentation
+rel-fiber-symm	lemma	checked	Lemma 9.1	Manin.relativeFiberEquiv_symm	-	Recover the total point using translation
+rel-fiber-at	lemma	checked	Lemma 9.1	Manin.relativeFiberAt_apply	-	Evaluate the map to a fixed fiber
+rel-fiber-back	lemma	checked	Lemma 9.1	Manin.relativeFiberAt_symm	-	Invert translation from the identity fiber
+rel-weight-pair	lemma	checked	Lemma 9.1	Manin.relative_weight_on_pair	-	Express an equivariant function on a translated point
+rel-weight-factor	lemma	checked	Lemma 9.1	Manin.relative_weight_factor	rel-fiber-fst	Factor the weight through its restriction to the identity fiber
+rel-weight-constant	lemma	checked	Lemma 9.1	Manin.relative_weight_constant_iff	rel-weight-factor	Test proportionality to the character on the identity fiber
+rel-weight-nonzero	lemma	checked	Lemma 9.1	Manin.relative_weight_constant_ne_zero	rel-weight-constant	A nonzero constant leading form has nonzero coefficient
+rel-weight-subtract	lemma	checked	Lemma 9.1	Manin.relative_weight_subtract	-	Preserve the weight after subtracting a character multiple
+rel-correction	lemma	checked	Lemma 9.1	Manin.relative_correction	rel-weight-factor,rel-degree	Select a correction with nonconstant leading coefficient at positive order
+rel-coeff	lemma	checked	Lemma 9.1	Manin.relative_center_coeff	-	Force two local corrections to agree at a crossing
+rel-common	lemma	checked	Lemma 9.1	Manin.relative_center_common	rel-coeff	Combine all congruences on denominator components
+rel-center	lemma	checked	Lemma 9.1	Manin.relative_center_pole	rel-common	Rule out a common regular correction by restriction to the curve
+rel-q-nonzero	lemma	checked	Lemma 9.1	Manin.relativeQ_ne_zero	-	Detect a nonzero sum using distinct torus characters
+rel-diff	lemma	checked	Lemma 9.1	Manin.relative_differential	-	Evaluate the leading differential after translation
+rel-variation	lemma	checked	Lemma 9.1	Manin.relative_variation	rel-q-nonzero,rel-diff	Detect variation wherever the differential coefficient survives
+rel-fiber-variation	lemma	checked	Lemma 9.1	Manin.relative_fiber_variation	rel-diff	Transfer variation to the translated fiber
+rel-maximum	lemma	checked	Lemma 9.1	Manin.relative_maximum	rel-variation	Choose the maximal corrected pole order
+rel-clear	lemma	checked	Lemma 9.1	Manin.relative_clear_extra	-	Cancel extra denominator powers before comparing corrections
+rel-survive	lemma	checked	Lemma 9.1	Manin.relative_survive	rel-center,rel-clear	Choose one component retaining a pole after every scalar correction
+rel-lower	lemma	checked	Lemma 9.1	Manin.relative_order_lower	-	Below the maximal pole order the scaled residue vanishes
+rel-obstruction	lemma	checked	Lemma 9.1	Manin.relative_order_obstruction	-	Nonzero residue prevents a reduction in pole order
+rel-sum	lemma	checked	Lemma 9.1	Manin.relative_order_sum	rel-obstruction	Detect the order of a sum from the surviving maximal terms
+rel-sum-unit	lemma	checked	Lemma 9.1	Manin.relative_order_sum_unit	rel-sum	Compare leading residues after a common unit change
+rel-subring	lemma	checked	Lemma 9.1	Manin.relative_order_subring	rel-sum	Apply the residue test to a subring of a field
+rel-extend	lemma	checked	Lemma 9.1	Manin.relative_extend	-	Extend the differential test linearly
+rel-restrict-q	lemma	checked	Lemma 9.1	Manin.relativeQ_restrict	-	Restrict the differential character sum
+rel-detect	reduction	checked	Lemma 9.1	Manin.relative_detect	rel-maximum,rel-extend,rel-restrict-q,rel-fiber-variation	Detect one maximal coefficient by a linear test
+rel-select	lemma	checked	Lemma 9.1	Manin.relative_select	rel-correction,rel-detect	Select corrections and one differential test with a nonzero character sum
+rel-exact	lemma	checked	Lemma 9.1	Manin.relative_exact_order	rel-lower,rel-sum-unit	Combine the residue criterion and variation at the maximal order
+rel-pole	lemma	checked	Lemma 9.1	Manin.relative_pole	rel-select,rel-exact,rel-diff	Realize a pole and leading variation from the weight and residue comparisons
+rel-kernel	lemma	checked	Lemma 9.1	Manin.relative_differential_kernel	-	Descend the differential kernel criterion to the coordinate domain
+rel-derivation	lemma	checked	Lemma 9.1	Manin.relative_derivation_of_differential	-	Detect a nonzero differential by a derivation
+rel-leibniz	lemma	checked	Lemma 9.1	Manin.relative_tangent_leibniz	-	Verify the product rule at the selected point
+rel-tangent-one	lemma	checked	Lemma 9.1	Manin.relative_tangent_one	-	The pointwise derivative annihilates constants
+rel-tangent-detect	lemma	checked	Lemma 9.1	Manin.relative_tangent_detect	rel-derivation,rel-select	Detect variation by evaluation of a derivation
+rel-tangent-separate	lemma	checked	Lemma 9.1	Manin.relative_tangent_separation	rel-tangent-detect	Separate nonconstant functions by tangent evaluations
+rel-etale	lemma	checked	Lemma 9.1	Manin.relative_etale_derivation	-	Extend a derivation through an étale algebra
+rel-transport	lemma	checked	Lemma 9.1	Manin.relative_derivation_transport	-	Transport a derivation across an algebra equivalence
+rel-partial	lemma	checked	Lemma 9.1	Manin.relative_partial	rel-etale,rel-transport	Construct partial derivatives on an algebraically independent family
+rel-partial-top	lemma	checked	Lemma 9.1	Manin.relative_partial_of_top	rel-partial,rel-transport	Apply partial derivatives when the family generates
+rel-finite	lemma	checked	Lemma 9.1	Manin.relative_finite_derivation	-	Extend the derivation across the finite field extension
+rel-finite-diff	lemma	checked	Lemma 9.1	Manin.relative_finite_differential	rel-finite	Preserve detection after extending the field
+rel-basis	lemma	checked	Lemma 9.1	Manin.relative_finite_over_basis	-	Prove finiteness over a transcendence basis
+rel-field-kernel	lemma	checked	Lemma 9.1	Manin.relative_field_kernel	rel-basis,rel-partial,rel-finite-diff	A zero differential in characteristic zero implies algebraicity
+rel-open-one	lemma	checked	Lemma 9.1	Manin.relative_open_one	rel-tangent-one	Restriction to the open subset preserves the unit
+rel-open-detect	lemma	checked	Lemma 9.1	Manin.relative_open_detect	rel-tangent-separate,rel-kernel,rel-field-kernel	Detect a nonconstant regular function on the open set
+rel-smooth	lemma	checked	Lemma 9.1	Manin.relative_smooth_pole	rel-pole,rel-open-one,rel-open-detect	Use a tangent on a smooth affine open to detect a maximal coefficient
+rel-signed	lemma	checked	Lemma 9.1	Manin.relative_signed_degree	-	Determine the signed degree by comparison with a nonzero homogeneous form
+rel-drop	lemma	checked	Lemma 9.1	Manin.relative_order_drop	-	Cancellation of the residue lowers the truncated order
+rel-leading	lemma	checked	Lemma 9.1	Manin.relative_leading_residue	-	Compare residues when the leading forms agree
+rel-cancel	lemma	checked	Lemma 9.1	Manin.relative_drop_from_forms	rel-signed,rel-drop,rel-leading	Deduce the order drop from homogeneity and leading comparisons
+rel-character	lemma	checked	Lemma 9.1	Manin.relative_character_pole	rel-cancel,rel-smooth	Obtain the corrected pole and differential from individual character comparisons
+rel-local-range	lemma	checked	Lemma 9.1	Manin.relative_regular_iff_range	-	Relate regularity to membership in the localization image
+rel-local-pow	lemma	checked	Lemma 9.1	Manin.relative_regular_pow	-	Recover divisibility by a prime power from regularity
+rel-local-correction	lemma	checked	Lemma 9.1	Manin.relative_regular_correction	rel-local-pow	Clear an individual corrected numerator at a branch
+rel-local-survive	lemma	checked	Lemma 9.1	Manin.relative_survive_local	rel-survive,rel-local-correction	Obtain the common branch from regularity in each localization
+rel-geometry	data	open	Lemma 9.1	-	geometry	Identify the punctured normal bundle, Laurent weights, translated fibers and residue maps on the smooth model
+rel-descent	data	open	Lemma 9.1	-	rel-geometry,rel-character,rel-local-survive	Descend the nonconstant differential and coefficients to one finite field extension with compatible reductions
+rel-leading-form	paper	open	Lemma 9.1	-	rel-descent,rel-character	Apply correction and selection to the rational character decomposition and the chosen boundary component
+unitary-example-trace-weights	lemma	checked	Example 9.4	Manin.unitary_example_trace_weights	-	Show the two adjoint weights in the trace
+unitary-example-leading-nonzero	lemma	checked	Example 9.4	Manin.unitary_example_leading_nonzero	-	A nonzero first coefficient gives a nonzero split form
+unitary-example-rescale	lemma	checked	Example 9.4	Manin.unitary_example_rescale	-	The split form on normal vectors is the numerator divided by the normal coordinate
+unitary-example-pole	lemma	checked	Example 9.4	Manin.unitary_example_pole	rel-obstruction	A nonzero specialization of the numerator obstructs regularity after a regular correction
+unitary-example-punctured-card	lemma	checked	Example 9.4	Manin.unitary_example_punctured_card	-	Count nonzero vectors in dimension three
+unitary-example-level	lemma	checked	Example 9.4	Manin.unitary_example_level	-	Bound each level of the split linear form by the square of the field size
+unitary-example-fraction	lemma	checked	Example 9.4	Manin.unitary_example_fraction	unitary-example-punctured-card,shell-fraction,unitary-example-level	Bound the relative size of every exceptional level by two over the field size
+unitary-example-order-parameter	lemma	checked	Example 9.4	Manin.unitary_example_order_parameter	-	A nonzero specialized numerator over a parameter gives a simple pole
+unitary-example-order-trace	lemma	checked	Example 9.4	Manin.unitary_example_order_trace	unitary-example-pole,unitary-example-order-parameter	Subtracting a regular value preserves the pole of the split trace
+unitary-example-order-dvr	lemma	checked	Example 9.4	Manin.unitary_example_order_dvr	unitary-example-order-trace	Compute the trace pole in a discrete valuation ring
+unitary-example-tangent-nonzero	lemma	checked	Example 9.4	Manin.unitary_example_tangent_nonzero	-	The generic tangential numerator survives at the prime of the normal coordinate
+unitary-example-chart-order	lemma	checked	Example 9.4	Manin.unitary_example_chart_order	unitary-example-tangent-nonzero,unitary-example-order-trace	Compute the order of the split trace in the two-variable rational function chart
+unitary-example-normal-scale	lemma	checked	Example 9.4	Manin.unitary_example_normal_scale	-	The punctured normal coordinate is invariant under simultaneous rescaling
+unitary-example-normal-leading	lemma	checked	Example 9.4	Manin.unitary_example_normal_leading	-	Evaluate the initial form on representatives of a normal class
+unitary-example-fiber-polynomial	lemma	checked	Example 9.4	Manin.unitary_example_fiber_polynomial	-	Realize the trace form by a polynomial on split coordinates
+unitary-example-fiber-partial	lemma	checked	Example 9.4	Manin.unitary_example_fiber_partial	-	Its first partial derivative is the first coefficient
+unitary-example-fiber-regular	lemma	checked	Example 9.4	Manin.unitary_example_fiber_regular	unitary-example-fiber-polynomial,unitary-example-fiber-partial	The differential detects the trace at every point of the punctured model
+unitary-example-initial	reduction	checked	Example 9.4	Manin.unitary_example_initial	unitary-example-polynomial-trace,unitary-example-split-coefficients,unitary-example-fiber-regular,unitary-example-chart-order	Apply trace classification and scalar extension to the chart valuation and the fiber derivative
+unitary-example-application	paper	open	Example 9.4	-	unitary-example-initial,unitary-example-fraction	Realize the projective bundle, boundary, Picard descent, actual character chart, punctured normal fiber and reduction measures for the paper example

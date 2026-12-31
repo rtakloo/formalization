@@ -29,3 +29,11 @@ For a quadratic field K over F of characteristic zero with nonidentity automorph
 [The homogeneous right multiplication](../Manin/UnitaryExampleAction.lean) uses a frame transported by the linearization. If the section has coordinate s and the first homogeneous coordinate is r, the translation has scale rs. The bracket with the translating element still enters the linear part when rs is zero. Changes of frame scale the section and the vector part together.
 
 [The quotient by fixed scalars](../Manin/UnitaryExampleProjective.lean) gives the action on lines. At a nonzero value of the section, the image of the affine chart is exactly the complement of the invariant hyperplane. These assertions concern points in a frame. Identifying the bundle, its linearization and the action as morphisms is a separate step.
+
+## The relative hyperplane
+
+In the split chart with first vector coordinate one, the trace has numerator c₁ + c₂Y. Its constant term is nonzero. [The order argument](../Manin/UnitaryExampleOrder.lean) evaluates the valuation along W = 0 of this numerator divided by W. It has pole order one even after subtracting a polynomial in W, so the zero correction suffices.
+
+[The punctured normal model](../Manin/UnitaryExampleFiber.lean) takes pairs of a nonzero vector ξ and nonzero normal coordinate w up to simultaneous scaling. The quotient is in bijection with nonzero vectors via ξ/w. [The initial form](../Manin/UnitaryExampleInitial.lean) uses the same c as the polynomial trace theorem. Its first partial derivative is the nonzero coefficient e(c) at every point. Over a finite residue field of size q, when the reduced first coefficient is nonzero and the split coordinates are available, [each level](../Manin/UnitaryExamplePole.lean) occupies at most 2/q of the punctured fiber.
+
+For the geometric application one must realize the stated normal bundle and projection, verify that the rational function is the actual pullback of the character on this chart and that the quotient gives the geometric fiber, and identify the differential and reduction data used for the local estimates.
