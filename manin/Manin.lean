@@ -165,3 +165,7 @@ import Manin.UnitaryLeast
 import Manin.UnitaryMargins
 import Manin.UnitaryEndpoint
 import Manin.UnitaryDeletion
+import Manin.UnitaryStrip
+import Manin.UnitaryStrips
+import Manin.UnitaryDivRatio
+import Manin.UnitaryEnlarged

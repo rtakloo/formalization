@@ -1335,3 +1335,29 @@ run_cmd do
 #print axioms Manin.unitary_deletion_bound
 #check Manin.unitary_deletion_small
 #print axioms Manin.unitary_deletion_small
+#check Manin.unitary_strip
+#print axioms Manin.unitary_strip
+#check Manin.unitary_strip_product
+#print axioms Manin.unitary_strip_product
+#check Manin.unitary_strip_relative
+#print axioms Manin.unitary_strip_relative
+#check Manin.unitary_ratio
+#print axioms Manin.unitary_ratio
+#check Manin.unitary_ratio_prior
+#print axioms Manin.unitary_ratio_prior
+#check Manin.unitary_ratio_bound
+#print axioms Manin.unitary_ratio_bound
+#check Manin.unitary_endpoint_volume
+#print axioms Manin.unitary_endpoint_volume
+#check Manin.unitary_enlarged_subset
+#print axioms Manin.unitary_enlarged_subset
+#check Manin.unitary_prescription_scale
+#print axioms Manin.unitary_prescription_scale
+#check Manin.unitary_enlarged_prescription
+#print axioms Manin.unitary_enlarged_prescription
+#check Manin.unitary_enlarged_bound
+#print axioms Manin.unitary_enlarged_bound
+#check Manin.unitary_enlarged_card
+#print axioms Manin.unitary_enlarged_card
+#check Manin.unitary_enlarged_unused
+#print axioms Manin.unitary_enlarged_unused
