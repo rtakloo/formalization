@@ -1063,3 +1063,69 @@ run_cmd do
 #print axioms Manin.unitary_window_mass
 #check Manin.unitary_split_window_mass
 #print axioms Manin.unitary_split_window_mass
+#check Manin.unitary_mem_dyadic
+#print axioms Manin.unitary_mem_dyadic
+#check Manin.unitary_dyadic_subset
+#print axioms Manin.unitary_dyadic_subset
+#check Manin.unitary_dyadic_inner
+#print axioms Manin.unitary_dyadic_inner
+#check Manin.unitary_dyadic_mass
+#print axioms Manin.unitary_dyadic_mass
+#check Manin.unitary_centers
+#print axioms Manin.unitary_centers
+#check Manin.unitary_gamma_pos
+#print axioms Manin.unitary_gamma_pos
+#check Manin.unitary_last_block
+#print axioms Manin.unitary_last_block
+#check Manin.unitary_block_bounds
+#print axioms Manin.unitary_block_bounds
+#check Manin.unitary_block_gap
+#print axioms Manin.unitary_block_gap
+#check Manin.unitary_block_slots
+#print axioms Manin.unitary_block_slots
+#check Manin.unitary_block_decay
+#print axioms Manin.unitary_block_decay
+#check Manin.unitary_round_reciprocal_bound
+#print axioms Manin.unitary_round_reciprocal_bound
+#check Manin.unitary_round_reciprocal
+#print axioms Manin.unitary_round_reciprocal
+#check Manin.unitary_round_exp
+#print axioms Manin.unitary_round_exp
+#check Manin.unitary_round_log_loss
+#print axioms Manin.unitary_round_log_loss
+#check Manin.unitary_round_log_loss_small
+#print axioms Manin.unitary_round_log_loss_small
+#check Manin.unitary_slot_bounds
+#print axioms Manin.unitary_slot_bounds
+#check Manin.unitary_slot_scale
+#print axioms Manin.unitary_slot_scale
+#check Manin.unitary_slot_gap
+#print axioms Manin.unitary_slot_gap
+#check Manin.unitary_slot_disjoint
+#print axioms Manin.unitary_slot_disjoint
+#check Manin.unitary_labeled_slots
+#print axioms Manin.unitary_labeled_slots
+#check Manin.unitary_slot_power
+#print axioms Manin.unitary_slot_power
+#check Manin.unitary_last_scale
+#print axioms Manin.unitary_last_scale
+#check Manin.unitary_slot_mass
+#print axioms Manin.unitary_slot_mass
+#check Manin.unitary_slot_uniform
+#print axioms Manin.unitary_slot_uniform
+#check Manin.unitary_split_slot_size
+#print axioms Manin.unitary_split_slot_size
+#check Manin.unitary_interval_lower
+#print axioms Manin.unitary_interval_lower
+#check Manin.unitary_twice_uniform
+#print axioms Manin.unitary_twice_uniform
+#check Manin.unitary_marked_windows
+#print axioms Manin.unitary_marked_windows
+#check Manin.unitary_cost
+#print axioms Manin.unitary_cost
+#check Manin.unitary_depth_floor
+#print axioms Manin.unitary_depth_floor
+#check Manin.unitary_slot_loss
+#print axioms Manin.unitary_slot_loss
+#check Manin.unitary_slot_base
+#print axioms Manin.unitary_slot_base

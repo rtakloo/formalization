@@ -1343,3 +1343,36 @@ unitary-error-limit	lemma	checked	§19	Manin.unitary_error_limit	-	Integrable co
 unitary-reciprocal-limit	lemma	checked	§19	Manin.unitary_reciprocal_limit	unitary-error-limit,unitary-count-div,unitary-boundary	Partial summation with a constant and a vanishing remainder at a strict endpoint
 unitary-window-mass	lemma	checked	§19	Manin.unitary_window_mass	unitary-reciprocal-limit,unitary-below-mono	Uniform reciprocal sum for every larger upper endpoint
 unitary-split-mass-apply	reduction	checked	§19	Manin.unitary_split_window_mass	unitary-window-mass,unitary-exclude-count,unitary-split-count-apply,unitary-chebotarev	Uniform reciprocal sum for split primes with exclusions
+unitary-mem-dyadic	lemma	checked	§33	Manin.unitary_mem_dyadic	-	Characterize the union of all complete dyadic blocks
+unitary-dyadic-subset	lemma	checked	§33	Manin.unitary_dyadic_subset	unitary-mem-dyadic,unitary-mem-window	Outer window inclusion
+unitary-dyadic-inner	lemma	checked	§33	Manin.unitary_dyadic_inner	unitary-mem-dyadic,unitary-mem-window	Inner window inclusion
+unitary-dyadic-mass	lemma	checked	§33	Manin.unitary_dyadic_mass	unitary-dyadic-subset,unitary-dyadic-inner,unitary-window-mass,unitary-mem-window	Uniform asymptotic after trimming partial blocks
+unitary-centers	lemma	checked	§33	Manin.unitary_centers	-	Shrink all label intervals simultaneously to avoid geometric translates in every round
+unitary-gamma-pos	lemma	checked	§33	Manin.unitary_gamma_pos	-	Positivity of the manuscript block width
+unitary-last-block	lemma	checked	§33	Manin.unitary_last_block	-	Endpoints of the last slot
+unitary-block-bounds	lemma	checked	§33	Manin.unitary_block_bounds	unitary-gamma-pos	All block endpoints lie strictly between zero and one tenth
+unitary-block-gap	lemma	checked	§33	Manin.unitary_block_gap	unitary-gamma-pos	Explicit gaps including the last slot
+unitary-block-slots	lemma	checked	§33	Manin.unitary_block_slots	unitary-gamma-pos	Ordered disjoint closed subintervals with positive gaps
+unitary-block-decay	lemma	checked	§33	Manin.unitary_block_decay	unitary-gamma-pos	Exponential separation dominates the rounded number of repetitions
+unitary-round-bound	lemma	checked	§33	Manin.unitary_round_reciprocal_bound	-	Finite sum of reciprocal round parameters
+unitary-round-reciprocal	lemma	checked	§33	Manin.unitary_round_reciprocal	unitary-round-bound	Vanishing reciprocal sum uniformly in the number of rounds
+unitary-round-exp	lemma	checked	§33	Manin.unitary_round_exp	unitary-round-reciprocal,unitary-round-bound	Vanishing exponential sum over rounds
+unitary-round-loss	lemma	checked	§33	Manin.unitary_round_log_loss	-	Logarithmic loss for two divisions per label
+unitary-round-small	lemma	checked	§33	Manin.unitary_round_log_loss_small	unitary-round-exp,unitary-round-loss	Uniformly negligible loss over all rounds
+unitary-slot-bounds	lemma	checked	§33	Manin.unitary_slot_bounds	unitary-mem-dyadic,unitary-mem-window	Logarithmic endpoints for every selected prime
+unitary-slot-scale	lemma	checked	§33	Manin.unitary_slot_scale	unitary-slot-bounds	Uniform lower and upper log scales through the final round
+unitary-slot-gap	lemma	checked	§33	Manin.unitary_slot_gap	unitary-slot-bounds	Exponential comparison of log scales across a gap
+unitary-slot-disjoint	lemma	checked	§33	Manin.unitary_slot_disjoint	unitary-slot-bounds	Transfer separation of parameter intervals to prime sets
+unitary-labeled-slots	lemma	checked	§33	Manin.unitary_labeled_slots	unitary-centers,unitary-slot-disjoint	Simultaneous disjointness for all labels and rounds
+unitary-slot-power	lemma	checked	§33	Manin.unitary_slot_power	unitary-slot-gap,unitary-slot-bounds	Separation by every fixed power
+unitary-last-scale	lemma	checked	§33	Manin.unitary_last_scale	unitary-slot-bounds	Last scale bounds and negligible depth relative to its logarithm
+unitary-slot-mass	lemma	checked	§33	Manin.unitary_slot_mass	unitary-dyadic-mass	Absolute error bound for the reciprocal mass of a slot
+unitary-slot-uniform	lemma	checked	§33	Manin.unitary_slot_uniform	unitary-slot-mass	Uniform mass over finitely many labels and all later scales
+unitary-split-slot-size	lemma	checked	§33	Manin.unitary_split_slot_size	unitary-slot-mass,unitary-chebotarev,unitary-split-count-apply,unitary-exclude-count	Two-sided linear growth of each split window mass
+unitary-interval-lower	lemma	checked	§33	Manin.unitary_interval_lower	unitary-window-ratio	Lower bound on choices in a fixed relative interval
+unitary-twice-uniform	lemma	checked	§33	Manin.unitary_twice_uniform	-	Normalized reciprocal weights bounded by twice uniform
+unitary-marked-apply	reduction	checked	§33	Manin.unitary_marked_windows	unitary-labeled-slots,unitary-slot-uniform,unitary-slot-bounds,unitary-slot-scale,unitary-split-slot-size,unitary-exclude-count,unitary-split-count-apply,unitary-chebotarev	All-round disjoint nonempty split windows with uniform mass and size bounds
+unitary-cost	lemma	checked	§33	Manin.unitary_cost	unitary-block-decay	Uniform logarithmic cost using every lower block multiplicity
+unitary-depth-floor	lemma	checked	§33	Manin.unitary_depth_floor	-	The logarithmic depth fits every round up to the final parameter
+unitary-slot-loss	lemma	checked	§33	Manin.unitary_slot_loss	unitary-round-small,unitary-slot-bounds	Negligible total loss for actual marked choices
+unitary-slot-base	lemma	checked	§33	Manin.unitary_slot_base	unitary-mem-dyadic,unitary-mem-window	Transfer slot estimates to dyadic scales
