@@ -1435,3 +1435,69 @@ run_cmd do
 #print axioms Manin.unitary_list_mesh
 #check Manin.unitary_final_mesh
 #print axioms Manin.unitary_final_mesh
+#check Manin.unitary_mark_place_choice
+#print axioms Manin.unitary_mark_place_choice
+#check Manin.unitary_mark_fixed
+#print axioms Manin.unitary_mark_fixed
+#check Manin.unitary_mark_injective
+#print axioms Manin.unitary_mark_injective
+#check Manin.unitary_mem_mark_primes
+#print axioms Manin.unitary_mem_mark_primes
+#check Manin.unitary_mark_primes_card
+#print axioms Manin.unitary_mark_primes_card
+#check Manin.unitary_mark_mass
+#print axioms Manin.unitary_mark_mass
+#check Manin.unitary_mark_eligible
+#print axioms Manin.unitary_mark_eligible
+#check Manin.unitary_mark_linear
+#print axioms Manin.unitary_mark_linear
+#check Manin.unitary_mark_place_at
+#print axioms Manin.unitary_mark_place_at
+#check Manin.unitary_mark_scale
+#print axioms Manin.unitary_mark_scale
+#check Manin.unitary_mark_hits
+#print axioms Manin.unitary_mark_hits
+#check Manin.unitary_mark_m_pos
+#print axioms Manin.unitary_mark_m_pos
+#check Manin.unitary_mem_mark_choices
+#print axioms Manin.unitary_mem_mark_choices
+#check Manin.unitary_mark_choices_card
+#print axioms Manin.unitary_mark_choices_card
+#check Manin.unitary_marked_nonneg
+#print axioms Manin.unitary_marked_nonneg
+#check Manin.unitary_marked_forget
+#print axioms Manin.unitary_marked_forget
+#check Manin.unitary_marked_empty
+#print axioms Manin.unitary_marked_empty
+#check Manin.unitary_mark_test_collision
+#print axioms Manin.unitary_mark_test_collision
+#check Manin.unitary_mark_divisor_norm
+#print axioms Manin.unitary_mark_divisor_norm
+#check Manin.unitary_mark_reinsert
+#print axioms Manin.unitary_mark_reinsert
+#check Manin.unitary_marked_reinsert
+#print axioms Manin.unitary_marked_reinsert
+#check Manin.unitary_mem_mark_pair_primes
+#print axioms Manin.unitary_mem_mark_pair_primes
+#check Manin.unitary_mark_pair_eligible
+#print axioms Manin.unitary_mark_pair_eligible
+#check Manin.unitary_mark_pair_linear
+#print axioms Manin.unitary_mark_pair_linear
+#check Manin.unitary_mark_pair_place_at
+#print axioms Manin.unitary_mark_pair_place_at
+#check Manin.unitary_mark_pair_hits
+#print axioms Manin.unitary_mark_pair_hits
+#check Manin.unitary_mark_first_moment
+#print axioms Manin.unitary_mark_first_moment
+#check Manin.unitary_mark_second_moment
+#print axioms Manin.unitary_mark_second_moment
+#check Manin.unitary_mark_first_reciprocal
+#print axioms Manin.unitary_mark_first_reciprocal
+#check Manin.unitary_mark_pair_reciprocal
+#print axioms Manin.unitary_mark_pair_reciprocal
+#check Manin.unitary_mark_pair_inner
+#print axioms Manin.unitary_mark_pair_inner
+#check Manin.unitary_mark_second_reciprocal
+#print axioms Manin.unitary_mark_second_reciprocal
+#check Manin.unitary_mark_pair_weights
+#print axioms Manin.unitary_mark_pair_weights

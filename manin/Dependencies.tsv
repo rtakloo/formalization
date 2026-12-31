@@ -1530,3 +1530,36 @@ unitary-mesh-contact	lemma	checked	§34	Manin.unitary_mesh_contact	unitary-chebo
 unitary-frame-scale	lemma	checked	§32	Manin.unitary_frame_scale	unitary-gamma-pos,unitary-beta-range,unitary-scale-bounds,unitary-list-full	Auxiliary frame bound below every positive power of every selected scale
 unitary-list-mesh	lemma	checked	§34	Manin.unitary_list_mesh	-	Mesh block from the very same list endpoint
 unitary-final-mesh	lemma	checked	§34	Manin.unitary_final_mesh	unitary-chebotarev,unitary-mesh-contact,unitary-beta-range,unitary-list-mesh	Mesh prime weights at the exact final round
+unitary-mark-place-choice	lemma	checked	§19	Manin.unitary_mark_place_choice	unitary-base-choice,unitary-fiber-below,unitary-split-fiber,unitary-mem-places,prime-below	Choose an explicit labeled degree-one place above a split rational prime
+unitary-mark-fixed	lemma	checked	§19	Manin.unitary_mark_fixed	unitary-mark-place-choice,unitary-marked-rounds	Use fixed disjoint A47 slots with a place for every label and prime
+unitary-mark-injective	lemma	checked	§19	Manin.unitary_mark_injective	-	Distinct marked windows select distinct rational primes
+unitary-mem-mark-primes	lemma	checked	§19	Manin.unitary_mem_mark_primes	-	Membership in the selected rational prime set
+unitary-mark-primes-card	lemma	checked	§19	Manin.unitary_mark_primes_card	unitary-mark-injective	Cardinality of the selected prime set
+unitary-mark-mass	lemma	checked	§19	Manin.unitary_mark_mass	unitary-mark-injective	Reciprocal mass of selected primes
+unitary-mark-eligible	lemma	checked	§19	Manin.unitary_mark_eligible	unitary-mem-mark-primes	All selected primes are outside support
+unitary-mark-linear	lemma	checked	§19	Manin.unitary_mark_linear	unitary-mem-mark-primes	Selected places have norm equal to the selected prime
+unitary-mark-place-at	lemma	checked	§19	Manin.unitary_mark_place_at	unitary-mark-injective,unitary-mem-mark-primes	Prime-indexed place agrees with the window-indexed place
+unitary-mark-scale	lemma	checked	§19	Manin.unitary_mark_scale	unitary-prescription-scale,unitary-mark-place-at,unitary-mark-eligible,unitary-mark-linear	Exact divided endpoint scale, including repeated field labels
+unitary-mark-hits	lemma	checked	§19	Manin.unitary_mark_hits	unitary-mark-place-at	Equivalent hit tests under prime and window indexing
+unitary-mark-m-pos	lemma	checked	§19	Manin.unitary_mark_m_pos	-	Positive reciprocal mass for a nonempty window
+unitary-mem-mark-choices	lemma	checked	§19	Manin.unitary_mem_mark_choices	-	Selections hit every corresponding labeled place
+unitary-mark-choices-card	lemma	checked	§19	Manin.unitary_mark_choices_card	-	Number of mark selections is the product of window hit counts
+unitary-marked-nonneg	lemma	checked	§19	Manin.unitary_marked_nonneg	unitary-mark-m-pos	Marked measure is nonnegative on nonnegative tests
+unitary-marked-forget	lemma	checked	§19	Manin.unitary_marked_forget	unitary-mark-choices-card	Forgetting marks gives the product of hit ratios exactly
+unitary-marked-empty	lemma	checked	§19	Manin.unitary_marked_empty	unitary-marked-forget	Empty-window family specializes to the original finite average
+unitary-mark-test-collision	lemma	checked	§19	Manin.unitary_mark_test_collision	-	Residual collisions have zero test value
+unitary-mark-divisor-norm	lemma	checked	§19	Manin.unitary_mark_divisor_norm	unitary-mark-eligible,unitary-mark-linear,unitary-prescription-norm	Norm of the simultaneous prescribed divisor
+unitary-mark-reinsert	lemma	checked	§19	Manin.unitary_mark_reinsert	unitary-mem-mark-choices,unitary-mark-hits,unitary-mark-eligible,unitary-mark-linear,unitary-prescription-dvd,unitary-prescription-free,unitary-ray-multiply,unitary-times-exists,unitary-times-inj	Fixed-selection reinsertion with translated class, divided scale and residual collision filter
+unitary-marked-reinsert	lemma	checked	§19	Manin.unitary_marked_reinsert	unitary-mark-reinsert,unitary-mark-test-collision	Finite marked-sum reinsertion over exact divided boxes
+unitary-mem-mark-pair-primes	lemma	checked	§19	Manin.unitary_mem_mark_pair_primes	-	Membership in the union of two selections, including diagonals
+unitary-mark-pair-eligible	lemma	checked	§19	Manin.unitary_mark_pair_eligible	unitary-mem-mark-pair-primes	Pair-selected primes are outside support
+unitary-mark-pair-linear	lemma	checked	§19	Manin.unitary_mark_pair_linear	-	A pair-selected place has norm equal to its prime
+unitary-mark-pair-place-at	lemma	checked	§19	Manin.unitary_mark_pair_place_at	unitary-mem-mark-pair-primes	Pair-selected place agrees with the chosen labeled place
+unitary-mark-pair-hits	lemma	checked	§19	Manin.unitary_mark_pair_hits	unitary-mark-pair-place-at,unitary-mem-mark-choices	Pair prescription is equivalent to both marked hit events
+unitary-mark-first-moment	lemma	checked	§19	Manin.unitary_mark_first_moment	unitary-mark-choices-card,unitary-mark-hits,unitary-mem-mark-choices	First moment is a finite sum of prescribed event weights
+unitary-mark-second-moment	lemma	checked	§19	Manin.unitary_mark_second_moment	unitary-mark-pair-hits,unitary-mark-choices-card	Second moment collapses repeated-prime diagonals
+unitary-mark-first-reciprocal	lemma	checked	§19	Manin.unitary_mark_first_reciprocal	unitary-mark-injective,unitary-mark-m-pos	Reciprocal prescription weights sum to one
+unitary-mark-pair-reciprocal	lemma	checked	§19	Manin.unitary_mark_pair_reciprocal	unitary-mark-injective	Pair reciprocal product factors across disjoint windows
+unitary-mark-pair-inner	lemma	checked	§19	Manin.unitary_mark_pair_inner	-	Single-window diagonal correction for pair reciprocal sums
+unitary-mark-second-reciprocal	lemma	checked	§19	Manin.unitary_mark_second_reciprocal	unitary-mark-pair-reciprocal,unitary-mark-pair-inner,unitary-mark-m-pos	Pair reciprocal model bounded by product of one plus inverse window mass
+unitary-mark-pair-weights	reduction	checked	§19	Manin.unitary_mark_pair_weights	unitary-div-weights,unitary-mark-pair-eligible,unitary-mark-pair-linear	Apply prescribed divisibility estimate to varying pair selections
