@@ -1193,6 +1193,65 @@ nil-block-count	lemma	checked	Corollary 6.4	Manin.tendsto_dyadic_block_counts	-	
 nil-dyadic	lemma	checked	Corollary 6.4	Manin.split_reciprocals_of_dyadic_counts	nil-blocks,nil-block-count	Divergence from a positive dyadic counting asymptotic
 nil-density-primes	lemma	checked	Corollary 6.4	Manin.split_reciprocals_of_density	nil-dyadic,nil-density-limit	Derive divergent reciprocals from positive normalized prime counts for one fixed split set
 nil-main	paper	open	§6	-	nil-end,nil-conclusion,geometry	Identify the positive-rank split boundary basis, generators, beta one, full adelic measure and lattice volume for the unipotent application
-nil-translates	paper	open	§6	-	nil-main	Obtain uniform angular and smoothed counting on all translates and allow bounded locally constant tests at finitely many finite places
+nil-translates	paper	open	§6	-	nil-main,nil-uniform-distribution	Apply uniform angular and smoothed counting to the arithmetic lattice and the actual measures
 nil-density-scale	lemma	checked	Corollary 6.4	Manin.dyadic_density_rescale	-	Cancel the logarithm after restricting the prime density to powers of two
 nil-density-limit	lemma	checked	Corollary 6.4	Manin.tendsto_dyadic_density	nil-density-scale	Pass a normalized counting limit to the dyadic subsequence
+nil-translate-ratios	lemma	checked	§6	Manin.localMetricRatios_right_translate	-	Transport local metric ratios by conjugating the compact set of increments
+nil-translate-window	lemma	checked	§6	Manin.nilShift_window_bound	bounded	Control the original height by a constant times the translated height
+nil-shift-omega	lemma	checked	§6	Manin.nilShift_omega	-	Keep the adelic measure fixed
+nil-shift-beta	lemma	checked	§6	Manin.nilShift_beta	-	Keep the arithmetic factor fixed
+nil-shift-rank	lemma	checked	§6	Manin.nilShift_b	-	Keep the rank fixed
+nil-shift-slice	lemma	checked	§6	Manin.nilShift_sigma	-	Keep the slice measure fixed
+nil-shift-vector	lemma	checked	§6	Manin.nilShift_multiheight	-	Evaluate the multiheight on the translated points
+nil-shift-adelic	lemma	checked	§6	Manin.nilShift_adelic	-	Evaluate the orbit embedding on the translated points
+nil-shift-height	lemma	checked	§6	Manin.nilShift_height	-	Evaluate the paired exponential on the translated points
+nil-shift-data	lemma	checked	§6	Manin.groupHeight_nilShift	nil-shift-vector,nil-shift-height,nil-translate-ratios,nil-translate-window	Obtain the group height identities and metric ratios after right translation
+nil-shift-box	lemma	checked	§6	Manin.boxMass_nilShift	nil-compact-box,nil-shift-vector,nil-shift-height	Transfer the inverse-height box estimate by restriction of the full sum
+nil-shift-lower	lemma	checked	§6	Manin.lower_nilShift	bounded,nil-shift-vector	Transfer each generator lower bound using bounded variation
+nil-sandwich	lemma	checked	§6	Manin.nilShift_window_sandwich	nil-height,nil-shift-height	Sandwich the moving height window between fixed dilations
+nil-sum-one	reduction	checked	§6	Manin.nilShift_angular_one	nil-shift-height,nil-shift-adelic,nil-shift-vector,nil-shift-rank	Translation by the identity leaves each angular sum unchanged
+nil-sum-composition	reduction	checked	§6	Manin.nilShift_angular_mul	nil-shift-data,nil-shift-height,nil-shift-adelic,nil-shift-vector,nil-shift-rank	Compose two translations of an angular sum in the order of the group arguments
+nil-dilation	lemma	checked	§6	Manin.tendsto_scale_mul	-	Asymptotic ratio of leading scales under fixed positive dilation
+nil-rescaled-count	lemma	checked	§6	Manin.normalizedCount_mul_of_formula5	constant-tests,nil-dilation,scale	Evaluate the normalized count on a dilated window
+nil-signed-shell	lemma	checked	§6	Manin.normalizedShell_of_formula5	nil-rescaled-count	Subtract two normalized counts at opposite logarithmic shifts
+nil-shell	lemma	checked	§6	Manin.normalizedShell_card_of_formula5	nil-signed-shell	Evaluate the normalized cardinality of a shell open at its lower end
+nil-small-shell	lemma	checked	§6	Manin.exists_small_shell_of_formula5	nil-shell	Choose the width for an arbitrarily small eventual shell contribution
+nil-angle-compact	lemma	checked	§6	Manin.nil_angular_compact	-	Control the directions on the larger window at the original logarithmic scale
+nil-angle-bound	lemma	checked	§6	Manin.nil_angular_bound	nil-angle-compact	Bound the test on the expanded height window
+nil-angle-variation	lemma	checked	§6	Manin.nil_angular_variation	nil-angle-compact,displacement	Bound the effect of a small right increment uniformly over the expanded window
+nil-angle-both	lemma	checked	§6	Manin.nil_angular_common_bound	nil-angle-bound,nil-angle-variation	Bound both test values on the expanded window
+nil-finite-bound	lemma	checked	§6	Manin.nil_sum_bound	-	Bound a finite sum by the size of a larger set and a pointwise bound
+nil-angle-finite	lemma	checked	§6	Manin.nil_angular_finite	nil-finite-bound	Separate variation of the test and change in the window in finite sums
+nil-angle-error	reduction	checked	§6	Manin.nil_angular_error	nil-angle-bound,nil-rescaled-count,nil-small-shell,nil-sandwich,nil-angle-variation,nil-angle-finite,scale	The change in the normalized sum tends to zero near the identity
+nil-angle-one	lemma	checked	§6	Manin.nil_angular_joint_one	nil-angle-error	Obtain joint convergence for a diverging cutoff and an increment tending to the identity
+nil-log-continuous	lemma	checked	§6	Manin.continuous_nil_exp	-	Continuity of the positive test in logarithmic coordinates
+nil-log-compact	lemma	checked	§6	Manin.compact_nil_exp	-	Compact support of the positive test in logarithmic coordinates
+nil-exp-continuous	lemma	checked	§6	Manin.continuous_nil_exp_weight	nil-log-continuous	Continuity after inserting the Jacobian of the exponential map
+nil-exp-compact	lemma	checked	§6	Manin.compact_nil_exp_weight	nil-log-compact	Compact support of the weighted logarithmic test
+nil-exp-cutoff	lemma	checked	§6	Manin.exists_nil_exp_cutoff	nil-log-compact	Choose a positive logarithmic upper cutoff
+nil-exp-integrable	lemma	checked	§6	Manin.integrableOn_nil_exp	nil-exp-continuous,nil-exp-compact	Integrability on the open positive ray
+nil-exp-substitution	lemma	checked	§6	Manin.integral_nil_exp_weight	-	Compute the weighted logarithmic integral by change of variables
+nil-complex-products	lemma	checked	§6	Manin.complexProductSum_parts	-	Split the complex displacement sum into two real displacement sums
+nil-smooth-products	lemma	checked	§6	Manin.nilSmooth_eq_complexProductSum	-	Transform the smoothed height sum to a displacement sum
+nil-complex-product-limit	lemma	checked	§6	Manin.tendsto_complexProductSum	integral-parts,nil-complex-products	Extend convergence to compactly supported complex displacement tests
+nil-smooth-limit	lemma	checked	§6	Manin.tendsto_nilSmooth	nil-complex-product-limit,nil-smooth-products	Deduce the smoothed count for compactly supported angular tests
+nil-joint-uniform	lemma	checked	§6	Manin.nil_uniform_of_joint	nil-cover	Pass joint convergence to all representatives through a compact cover
+nil-translate-sum	lemma	checked	§6	Manin.nil_shift_sum	nil-shift-height	Reindex by the right multiplication permutation of the lattice
+nil-angle-invariant	lemma	checked	§6	Manin.nil_angular_invariant	nil-translate-sum	The angular sum depends only on the left coset
+nil-joint-transport	lemma	checked	§6	Manin.nil_joint_of_one	-	Transport joint convergence by changing the base point
+nil-angle-all	reduction	checked	§6	Manin.nil_angular_uniform	nil-joint-uniform,nil-angle-invariant,nil-joint-transport,nil-angle-one,nil-shift-data,nil-sum-composition	Deduce angular counting uniform over all right translates of the lattice
+nil-fixed	reduction	checked	§6	Manin.nil_angular_fixed	nil-shift-data,nil-shift-lower,support,nil-shift-box,nil-shift-omega,nil-count,nil-deep,haar-factor,quotient,slice-mass,control,vague,fixed-ray	Obtain angular and displacement limits and compact control for every fixed translate
+nil-smooth-invariant	lemma	checked	§6	Manin.nil_smooth_invariant	nil-translate-sum	The weighted sum depends only on the left coset
+nil-smooth-mul	reduction	checked	§6	Manin.nil_smooth_mul	nil-shift-data,nil-shift-height,nil-shift-adelic,nil-shift-vector,nil-shift-rank	Compose successive shifts in the weighted sum
+nil-smooth-superset	lemma	checked	§6	Manin.nil_smooth_superset	-	Extend the smoothed sum to any larger finite window
+nil-smooth-enlarge	lemma	checked	§6	Manin.nil_smooth_enlarge	nil-smooth-superset	Independence of the logarithmic cutoff beyond the support
+nil-smooth-uc	lemma	checked	§6	Manin.nil_smooth_move_of_uniform	nil-height	Control the weight variation under a uniformly continuous logarithmic test
+nil-smooth-move	lemma	checked	§6	Manin.nil_smooth_move	nil-smooth-uc,nil-log-compact,nil-log-continuous	Uniform motion of the smoothed height test for all positive cutoff heights
+nil-smooth-fixed	reduction	checked	§6	Manin.nil_smooth_fixed	nil-angle-compact,window,nil-smooth-limit,nil-exp-continuous,nil-exp-compact,nil-exp-substitution	Use compact control to remove the support restriction on the angular test and evaluate the main integral
+nil-smooth-product	lemma	checked	§6	Manin.nil_smooth_product	-	Bound motion of the product in terms of its two factors
+nil-smooth-variation	reduction	checked	§6	Manin.nil_smooth_variation	nil-angle-bound,nil-log-compact,nil-log-continuous,nil-angle-variation,nil-smooth-move,nil-smooth-product	Control all summands on the single larger window
+nil-smooth-error	reduction	checked	§6	Manin.nil_smooth_error	nil-rescaled-count,nil-sandwich,nil-smooth-variation,nil-smooth-superset,nil-shift-rank,scale,nil-finite-bound	The difference of normalized smoothed sums tends to zero jointly
+nil-smooth-one	lemma	checked	§6	Manin.nil_smooth_joint_one	nil-smooth-fixed,window,nil-smooth-error	Joint convergence for the smoothed sum at the identity
+nil-smooth-all	reduction	checked	§6	Manin.nil_smooth_uniform	nil-joint-uniform,nil-smooth-invariant,nil-joint-transport,nil-smooth-one,nil-shift-data,nil-smooth-mul	Deduce the smoothed distribution uniformly on all translates
+nil-uniform-distribution	reduction	checked	§6	Manin.nil_translates_of_actions	nil-box-coordinates,nil-volume-order,nil-both,nil-scaled-support,nil-fixed,nil-volume-box,nil-angle-all,window,nil-exp-cutoff,nil-smooth-all	Obtain sharp and smoothed angular limits on all translates from the same hypotheses as the counting application at the identity
+nil-local-tests	paper	open	§6	-	nil-translates	Allow bounded locally constant tests at finitely many finite places by removing null boundaries

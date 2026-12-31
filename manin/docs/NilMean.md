@@ -40,4 +40,4 @@ Use a continuous linear equivalence e from the dual Picard space to real tuples 
 
 [NilEnd](../Manin/NilEnd.lean) combines the two volume estimates, the quotient and central actions, the phase data and the generator hypotheses in one theorem. [NilFullSupport](../Manin/NilFullSupport.lean) derives full support of the adelic measure from the local probabilities and positive total mass. The proof uses positive measure of a finite-coordinate cylinder inside each nonempty open set. The theorem derives the inverse-height box bound and the uniform limit internally. The rank is positive by the definition of CountingData.
 
-This application does not yet establish the final uniform angular and smoothed assertions for every lattice translate. The distribution statement here concerns the original rational points.
+[Uniform angular and smoothed counting](NilTranslates.md) uses the same inputs, now for all translates of the rational subgroup.

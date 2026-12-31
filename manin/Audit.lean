@@ -223,7 +223,18 @@ run_cmd do
     `Manin.untwistedLimit_of_lifted_coordinates,
     `Manin.isOpenPosMeasure_smul_infinitePi,
     `Manin.nil_counting_of_actions,
-    `Manin.split_reciprocals_of_density]
+    `Manin.split_reciprocals_of_density,
+    `Manin.groupHeight_nilShift,
+    `Manin.nil_angular_fixed,
+    `Manin.nilShift_window_sandwich,
+    `Manin.normalizedShell_card_of_formula5,
+    `Manin.nil_angular_joint_one,
+    `Manin.nil_angular_uniform,
+    `Manin.integral_nil_exp_weight,
+    `Manin.nil_smooth_fixed,
+    `Manin.nil_smooth_error,
+    `Manin.nil_smooth_uniform,
+    `Manin.nil_translates_of_actions]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -569,3 +580,14 @@ run_cmd do
 #check Manin.isOpenPosMeasure_smul_infinitePi
 #check Manin.nil_counting_of_actions
 #check Manin.split_reciprocals_of_density
+#check Manin.groupHeight_nilShift
+#check Manin.nil_angular_fixed
+#check Manin.nilShift_window_sandwich
+#check Manin.normalizedShell_card_of_formula5
+#check Manin.nil_angular_joint_one
+#check Manin.nil_angular_uniform
+#check Manin.integral_nil_exp_weight
+#check Manin.nil_smooth_fixed
+#check Manin.nil_smooth_error
+#check Manin.nil_smooth_uniform
+#check Manin.nil_translates_of_actions
