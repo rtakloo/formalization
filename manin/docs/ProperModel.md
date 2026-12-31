@@ -32,6 +32,8 @@ An automorphism over the base preserves the tube if it and its inverse restrict 
 
 Here q is the absolute ideal norm. The chart measure uses the good-place normalization described in [PlaceTubes](PlaceTubes.md).
 
+[The split component calculation](ModelCounts.md) gives the total mass and the error for one component with explicit geometric hypotheses and point bounds.
+
 ## Work still required
 
 Spread out the paper's compactification, boundary strata, group action, and adapted étale charts outside a finite set. Establish the local-field topology comparison and the metric measure formula in those charts. Check that the integral translations preserve the stratum and the divisor as subschemes. Relate the scheme-theoretic tube to the open group and the model metric to the chosen heights. Supply the uniform point counts and identify the geometric components at split places. The finite cardinality result alone gives no uniform estimate.

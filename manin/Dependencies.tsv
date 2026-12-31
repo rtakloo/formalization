@@ -1096,8 +1096,8 @@ shell-fraction	lemma	checked	Lemma 6.3	Manin.shell_exceptional_fraction	-	Bound 
 shell-count	lemma	checked	Lemma 6.3	Manin.shell_point_lower	-	A square root error gives the required lower bound at large primes
 shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,tube-bad,shell-fraction	Normalized probability of the complement of the good fibers
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
-tube-model	data	open	Lemma 6.2	Manin.ModelFiberChart	local-fibers,local-orders,vchart-place-tube,vchart-place-measure,etale-place,etale-frame,etale-order,etale-overlap,edisk-metric,edisk-atlas,model-atlas-mass,model-volume,model-cell,model-stable,model-order-test,model-contact-ideal,model-place-local,model-height-chart,model-action-ideal	Construct adapted charts for the spread of the compactification with the raw metric comparison and integral actions preserving the stratum and divisor
-tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
+tube-model	data	open	Lemma 6.2	Manin.ModelFiberChart	local-fibers,local-orders,vchart-place-tube,vchart-place-measure,etale-place,etale-frame,etale-order,etale-overlap,edisk-metric,edisk-atlas,model-atlas-mass,model-volume,model-cell,model-stable,model-order-test,model-contact-ideal,model-place-local,model-height-chart,model-action-ideal,center-adapted,center-smooth,orbit-image	Construct adapted charts for the spread of the compactification with the raw metric comparison and integral actions preserving the stratum and divisor
+tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split,vol-total,vol-split,vol-point,vol-realize,orbit-weight	Verify the contact tube assertions on the actual local compactification
 shell-model	data	open	Lemma 6.3	Manin.PadicDisk	nil-completion,pdisk-frame,pdisk-raw,pdisk-compact-tube,pdisk-relative,pdisk-height,pdisk-stable,pchart-tube,pdisk-joint-limit,pdisk-joint-quotient,pchart-series,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted,etale-padic-principal,etale-padic-unramified,etale-padic-continuity	Match the raw measure to the integral metric charts and identify the character, regular numerators and uniform point counts on the selected component
 shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
 nil-integrable	lemma	checked	Corollary 6.4	Manin.nil_window_integrable	volume-integrable	Integrability of every translated real window from the group volume bound
@@ -1936,3 +1936,46 @@ character-twist-trivial	lemma	checked	Lemma 8.3	Manin.characterTwist_trivial	-	I
 character-row	reduction	checked	Lemma 8.3	Manin.character_row	pole-ordinary-row,residue-modulus-complex,global-row	Use the trivial branch or the analytic comparison for a single row
 common-character-rows	reduction	checked	Lemma 8.3	Manin.common_character_rows	unitary-common-support,character-row	Validate every row of the given finite family for all larger sets
 character-volume-zero	reduction	checked	Lemma 8.3	Manin.character_volume_zero	pole-ordinary-row,character-row,row-limit,residue-zero,twist-zero,character-twist-trivial	Vanishing on the restricted product from local comparisons and a nontrivial boundary character
+vol-disk	lemma	checked	Lemma 6.2	Manin.local_disk_volume	vchart-fiber	Compute the raw mass of a full disk in all coordinates
+vol-fiber	reduction	checked	Lemma 6.2	Manin.local_atlas_fiber_volume	vchart-haar,vchart-probability,vchart-clopen,vol-disk	Transfer the full disk mass along the measurable coordinates of a single fiber
+vol-partition	lemma	checked	Lemma 6.2	Manin.local_atlas_volume	vol-fiber	Sum the total mass for a clopen partition into full fibers
+vol-ennreal	lemma	checked	Lemma 6.2	Manin.local_atlas_fiber_measure	vol-fiber	Exclude infinite mass by positivity of the real mass and recover the extended measure
+vol-ennreal-total	lemma	checked	Lemma 6.2	Manin.local_atlas_measure	vol-ennreal	Add the extended masses over the whole atlas including the empty case
+vol-finite	lemma	checked	Lemma 6.2	Manin.local_atlas_finite	vol-ennreal-total	Derive finite total measure from the full comparisons on finitely many fibers
+vol-density	reduction	checked	Lemma 6.2	Manin.smooth_fiber_density	etale-place,model-place-fiber,etale-frame,edisk-residue-normal,edisk-residue-transverse,vchart-place-compact	Construct the density comparison in arbitrary smooth charts with every coordinate shifted
+vol-proper	reduction	checked	Lemma 6.2	Manin.proper_model_volume	model-finite,model-disjoint,vchart-kernel,vol-density,vol-ennreal-total,vchart-residue,vchart-place-compact	Sum all smooth fibers of a proper model to count the entire special fiber
+vol-field	lemma	checked	Lemma 6.2	Manin.field_point_factor_iff	-	Factor a field point through a morphism surjective on stalks from membership in its image
+vol-subscheme	lemma	checked	Lemma 6.2	Manin.scalar_subscheme_card	vol-field	Count the scalar morphisms of a preimmersion on its underlying image
+vol-open	lemma	checked	Lemma 6.2	Manin.scalar_complement_card	vol-subscheme	Split the count between an open subscheme and a complementary closed subscheme
+vol-canonical	lemma	checked	Lemma 6.2	Manin.scalar_open_closed_card	vol-open	Count the canonical open complement of a closed subscheme
+vol-deletion	lemma	checked	Lemma 6.2	Manin.scalar_open_estimate	open-real,vol-open	Apply the two point bounds to the actual complementary open
+vol-affine	lemma	checked	Lemma 6.2	Manin.scalar_affine_card	-	Calculate the scalar points of affine space by evaluating at all coordinate tuples
+vol-orbit	lemma	checked	Lemma 6.2	Manin.scalar_affine_card_of_iso	vol-affine	Count an affine orbit given by an isomorphism over the base
+vol-comparison	lemma	checked	Lemma 6.2	Manin.affine_volume_estimate	open-tail	Compare the normalized point count with one using an upper bound on the boundary
+vol-raw	lemma	checked	Lemma 6.2	Manin.scalar_orbit_estimate	vol-comparison,vol-open,vol-orbit	Apply the boundary estimate to a scheme with an affine orbit
+vol-total	reduction	checked	Lemma 6.2	Manin.proper_orbit_volume	model-finite,vchart-residue,vol-raw,vol-proper	Bound the raw mass of the proper model and prove nonvanishing
+vol-nonzero	lemma	checked	Lemma 6.2	Manin.finite_mass_of_error	tube-reciprocal	Derive finite and positive mass from the total-mass error for sufficiently large norms
+vol-split	reduction	checked	Lemma 6.2	Manin.split_model_estimate	model-finite,vol-nonzero,vol-deletion,model-atlas-mass,tube-rate	Deduce the one-component mass estimate from point bounds and total mass control
+vol-section	lemma	checked	Lemma 6.2	Manin.scalar_iso_card	-	Count the points of an isomorphic copy of the base
+vol-point	reduction	checked	Lemma 6.2	Manin.split_point_estimate	vol-nonzero,model-atlas-mass,vol-section,tube-rate	Obtain the split error for a single section of a relative curve
+center-translate	lemma	checked	Lemma 6.2	Manin.disk_shift	-	A translation permuting a measurable set preserves its induced measure
+center-product	lemma	checked	Lemma 6.2	Manin.disk_product_measurable_add	-	Addition on a product of measurable additive groups is separately measurable
+center-disk	reduction	checked	Lemma 6.2	Manin.local_disk_shift	center-product,vchart-haar,vchart-probability,center-translate	Coordinate translations permuting the disk preserve its product Haar measure
+center-shift	lemma	checked	Lemma 6.2	Manin.local_disk_shift_of_formula	center-product,center-disk	A translation taking the disk into itself is automatically a measurable permutation
+center-transition	lemma	checked	Lemma 6.2	Manin.chart_center_shift	-	The transition map between two shifted parametrizations translates by the difference of centers
+center-transport	lemma	checked	Lemma 6.2	Manin.chart_center_transport	center-transition	Compare pushforwards of the unit densities by a translation on the intrinsic disk
+center-evaluation	lemma	checked	Lemma 6.2	Manin.etale_disk_coordinates_eq	-	Read transverse and normal evaluations together in disk coordinates
+center-push	lemma	checked	Lemma 6.2	Manin.etale_chart_center	center-transport,center-disk	Compare the two affine chart measures for a common function on integral points
+center-compare	lemma	checked	Lemma 6.2	Manin.etale_chart_pushforward	center-push	Equal integral points mapping to equal scalar points suffice for equality of the pushforwards
+center-frame	reduction	checked	Lemma 6.2	Manin.metric_at_center	vchart-kernel,vchart-clopen,center-compare,etale-frame,vchart-place-compact	A single centered expression of the metric determines its expression at any other lift of the center
+center-smooth	lemma	checked	Lemma 6.2	Manin.smooth_chart_of_center	center-frame,center-evaluation,vchart-place-compact	Obtain the ambient smooth chart comparison from one local metric identity
+center-adapted	lemma	checked	Lemma 6.2	Manin.adapted_chart_of_center	center-frame,vchart-place-compact	Obtain the adapted chart comparison with unshifted normal coordinate from one local metric identity
+orbit-injective	lemma	checked	Lemma 6.2	Manin.scalar_point_map_injective	-	An immersion induces an injection on scalar points
+orbit-range	lemma	checked	Lemma 6.2	Manin.model_factors_iff_mem_scalar_range	-	Characterize membership in the image of the scalar points by factorization
+orbit-reduction	lemma	checked	Lemma 6.2	Manin.proper_reduction_map	model-restrict	The scalar point map for proper models commutes with all reductions
+orbit-factor	lemma	checked	Lemma 6.2	Manin.model_factors_proper_reduction	orbit-range,orbit-reduction	Factorization through a proper submodel at the generic point persists at every reduction
+orbit-contact	lemma	checked	Lemma 6.2	Manin.scheme_contact_subset_range	orbit-range,vol-field,orbit-factor	First contact at a disjoint stratum implies membership in the open orbit
+orbit-image	lemma	checked	Lemma 6.2	Manin.scheme_contact_image_preimage	orbit-contact	Recover the contact set as the image of the group tube
+orbit-conditional	lemma	checked	Lemma 6.2	Manin.map_cond_on_image	-	Transport conditional measures on an image without a hypothesis on the ambient complement
+orbit-weight	lemma	checked	Lemma 6.2	Manin.scheme_contact_cond	orbit-conditional,orbit-contact,nil-raw-condition	The conditional group law on the tube pushes forward to the conditional geometric measure
+vol-realize	data	open	Lemma 6.2	Manin.SmoothFiberChart	gl-projective,gl-deleted,vol-density,vol-proper,vol-orbit,vol-deletion,vol-total,vol-split,vol-point	Spread out the affine orbit and charts and verify uniform point-count inputs on the actual special fibers
