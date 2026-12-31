@@ -240,7 +240,21 @@ run_cmd do
     `Manin.measure_nilLocalBad,
     `Manin.nil_angular_null,
     `Manin.nil_smooth_null,
-    `Manin.nil_local_tests_of_actions]
+    `Manin.nil_local_tests_of_actions,
+    `Manin.measure_zero_mvPolynomial,
+    `Manin.boundary_polynomial_charts_null,
+    `Manin.chart_polynomial_of_algebraic,
+    `Manin.boundary_finite_extension_charts_null,
+    `Manin.orbit_eq_iff_comap,
+    `Manin.orbit_eq_of_polynomial_charts,
+    `Manin.peyreProbability_openProbability_eq_map,
+    `Manin.nil_place_data,
+    `Manin.nil_mass_of_places,
+    `Manin.nil_model_of_presentation,
+    `Manin.nil_mass_of_presentation,
+    `Manin.nil_volume_of_presentations,
+    `Manin.nilLocalTest_orbit_apply,
+    `Manin.nil_distribution_of_presentations]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -603,3 +617,17 @@ run_cmd do
 #check Manin.nil_angular_null
 #check Manin.nil_smooth_null
 #check Manin.nil_local_tests_of_actions
+#check Manin.measure_zero_mvPolynomial
+#check Manin.boundary_polynomial_charts_null
+#check Manin.chart_polynomial_of_algebraic
+#check Manin.boundary_finite_extension_charts_null
+#check Manin.orbit_eq_iff_comap
+#check Manin.orbit_eq_of_polynomial_charts
+#check Manin.peyreProbability_openProbability_eq_map
+#check Manin.nil_place_data
+#check Manin.nil_mass_of_places
+#check Manin.nil_model_of_presentation
+#check Manin.nil_mass_of_presentation
+#check Manin.nil_volume_of_presentations
+#check Manin.nilLocalTest_orbit_apply
+#check Manin.nil_distribution_of_presentations

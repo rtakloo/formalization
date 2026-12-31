@@ -1173,7 +1173,7 @@ nil-pole	paper	open	Corollary 6.4	-	nil-normal,nil-proper,geometry	Locate a pole
 nil-split-family	data	open	Corollary 6.4	-	nil-chebotarev,nil-density-primes,nil-primes,nil-split-diverge,tube-application	Select norm-p places over the split primes and realize the divergence and component identities
 nil-local-model	data	open	Corollary 6.4	Manin.SliceAt	nil-pole,nil-split-family,nil-chart-action,shell-application,unipotent-contraction,avg-first,avg-higher,avg-rate	Identify the local Haar chart and carry the two shell bounds to the squared norm estimate
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
-nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phases,nil-both,volume-bound,volume-zero	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
+nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phases,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
 nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
 nil-complex-weight	lemma	checked	Corollary 6.4	Manin.nil_tendsto_complexWeight	nil-at-one	Pass to the lattice sum for any family of escaping centers
 nil-along	lemma	checked	Corollary 6.4	Manin.translatedAlong_of_nil_uniform	nil-complex-weight	Recover the translated estimate for real displacement tests with beta one
@@ -1254,7 +1254,7 @@ nil-smooth-error	reduction	checked	§6	Manin.nil_smooth_error	nil-rescaled-count
 nil-smooth-one	lemma	checked	§6	Manin.nil_smooth_joint_one	nil-smooth-fixed,window,nil-smooth-error	Joint convergence for the smoothed sum at the identity
 nil-smooth-all	reduction	checked	§6	Manin.nil_smooth_uniform	nil-joint-uniform,nil-smooth-invariant,nil-joint-transport,nil-smooth-one,nil-shift-data,nil-smooth-mul	Deduce the smoothed distribution uniformly on all translates
 nil-uniform-distribution	reduction	checked	§6	Manin.nil_translates_of_actions	nil-box-coordinates,nil-volume-order,nil-both,nil-scaled-support,nil-fixed,nil-volume-box,nil-angle-all,window,nil-exp-cutoff,nil-smooth-all	Obtain sharp and smoothed angular limits on all translates from the same hypotheses as the counting application at the identity
-nil-local-tests	paper	open	§6	-	nil-translates,nil-distribution-local	Identify the sampled local points with open group orbits, prove outer regularity and verify local boundary nullity
+nil-local-tests	paper	open	§6	-	nil-translates,nil-distribution-present	Identify the pointwise orbit maps, local tests and Borel product topology for the arithmetic data
 nil-boundary-integrable	lemma	checked	§6	Manin.integrable_nil_boundary	-	Integrability of bounded functions continuous off the closed null set
 nil-boundary-approx	lemma	checked	§6	Manin.nil_boundary_approx	-	Continuous approximation with a continuous pointwise majorant whose integral is small
 nil-majorants	lemma	checked	§6	Manin.nil_uniform_of_majorants	nil-boundary-approx,nil-boundary-integrable	Pass uniform convergence to the limiting test through continuous majorants
@@ -1270,3 +1270,57 @@ nil-smooth-change	lemma	checked	§6	Manin.nil_smooth_change_cutoff	nil-smooth-en
 nil-angular-null	lemma	checked	§6	Manin.nil_angular_null	nil-majorants,nil-angle-majorant	Extend the sharp angular distribution to bounded tests continuous off a closed null set
 nil-smooth-null	lemma	checked	§6	Manin.nil_smooth_null	nil-majorants,nil-smooth-change,nil-smooth-majorant	Extend the smoothed angular distribution to bounded tests continuous off a closed null set
 nil-distribution-local	reduction	checked	§6	Manin.nil_local_tests_of_actions	nil-uniform-distribution,nil-bad-closed,nil-bad-null,nil-local-continuous,nil-local-bounded,nil-boundary-integrable,nil-angular-null,nil-exp-cutoff,nil-smooth-null	Allow bounded locally constant factors at finitely many open orbits with null boundaries
+nil-chart-null	lemma	checked	Corollary 6.4	Manin.boundary_chart_null	-	Transfer a nullity assertion along a single chart by absolute continuity
+nil-countable-null	lemma	checked	Corollary 6.4	Manin.boundary_countable_charts_null	nil-chart-null	Deduce nullity from a countable covering family of charts
+nil-compact-null	lemma	checked	Corollary 6.4	Manin.boundary_compact_charts_null	nil-chart-null	Extract a finite open cover of the compact exceptional set
+nil-orbit-null	lemma	checked	Corollary 6.4	Manin.boundary_null_of_orbit_map	-	Absolute continuity with respect to an orbit pushforward excludes boundary mass
+nil-map-null	lemma	checked	Corollary 6.4	Manin.boundary_null_of_full_pushforward	nil-orbit-null	A full pushforward supported on an open orbit has zero boundary mass
+nil-cond-null	lemma	checked	Corollary 6.4	Manin.peyreProbability_null	-	Null sets stay null upon normalization
+nil-polynomial-atomless	lemma	checked	Corollary 6.4	Manin.measure_zero_mvPolynomial_of_noAtoms	-	A nonzero polynomial has null zero locus for the product of an atomless sigma finite measure
+nil-polynomial-haar	lemma	checked	Corollary 6.4	Manin.measure_zero_mvPolynomial	nil-polynomial-atomless	Specialize the polynomial argument to products of additive Haar measure
+nil-polynomial-chart	lemma	checked	Corollary 6.4	Manin.boundary_polynomial_charts_null	nil-compact-null,nil-polynomial-haar	Apply the polynomial nullity result on a cover of the complement of the open orbit
+nil-polynomial-probability	lemma	checked	Corollary 6.4	Manin.peyreProbability_polynomial_charts_null	nil-cond-null,nil-polynomial-chart	Transfer local nullity through the conditional probability
+nil-rational-chart	lemma	checked	Corollary 6.4	Manin.boundary_rational_charts_null	nil-polynomial-chart	Include a possible exceptional denominator by multiplying the two nonzero polynomials
+nil-place-reindex	lemma	checked	Corollary 6.4	Manin.nilPlaceIndex_bijective	-	Reindex all places after enlarging a finite exceptional set
+nil-artin-positive	lemma	checked	Corollary 6.4	Manin.nilArtin_pos	extension-zeta-pos	The product of the component zeta factors is everywhere positive
+nil-artin-index	lemma	checked	Corollary 6.4	Manin.nilArtin_coe	nil-place-reindex,boundary-arch	Identify the reindexed product with the grouped factors in Section 3
+nil-artin-inverse	lemma	checked	Corollary 6.4	Manin.nilArtin_inverse	nil-artin-index	Identify the inverse convergence factor in complex integral formulas
+nil-order-one	lemma	checked	Corollary 6.4	Manin.nil_order_formulas	-	Zero-dimensional character matrices give the unit order formula
+nil-reference-one	lemma	checked	Corollary 6.4	Manin.nil_place_data	nil-order-one	Realize the untwisted place data from unit integral mass and contact cells
+nil-mass-product	lemma	checked	Corollary 6.4	Manin.nil_mass_of_good_errors	-	Positive product from summable deviations off a finite exceptional set
+nil-mass-contacts	reduction	checked	Corollary 6.4	Manin.nil_mass_of_places	place-inputs,field-valid,row-series,place-norm,mass-deviations,prime-below,prime-lower,prime-fiber,nil-mass-product,box-operator-mass,field-corrections	Deduce existence and positivity of the local mass product from contact estimates
+nil-factor-map	lemma	checked	Corollary 6.4	Manin.nil_factor_integral	-	Evaluate an integral after scaling the full pushforward by an inverse local factor
+nil-exceptional-product	lemma	checked	Corollary 6.4	Manin.nil_exceptional_product	-	Restrict a finite test to the exceptional places using the place equivalence
+nil-product-factors	lemma	checked	Corollary 6.4	Manin.nil_productFactors	-	Identify the Artin product for a unipotent group with trivial character module
+nil-probability-map	lemma	checked	Corollary 6.4	Manin.peyreProbability_openProbability_eq_map	-	Normalizing removes a positive scalar and commutes with pushforward
+nil-range-null	lemma	checked	Corollary 6.4	Manin.openProbability_null_of_range	nil-map-null	A measurable set containing the image has null complement for the scaled pushforward
+nil-open-boundary	lemma	checked	Corollary 6.4	Manin.openProbability_boundary_null	nil-range-null	The full scaled pushforward along the open embedding has null boundary
+nil-map-support	lemma	checked	Corollary 6.4	Manin.openProbability_isOpenPosMeasure	-	Dense continuous images transfer full support
+nil-map-nonzero	lemma	checked	Corollary 6.4	Manin.openProbability_ne_zero	-	Nonzero mass survives the scaled pushforward
+nil-normalized-support	lemma	checked	Corollary 6.4	Manin.peyreProbability_openProbability_isOpenPosMeasure	nil-map-support	Full support of the normalized scaled pushforward
+nil-peyre-id	lemma	checked	Corollary 6.4	Manin.peyreMeasure_id	peyre-probability	Rewrite the identity pushforward as the supplied global factor and mass parameter times the product probability
+nil-model-criterion	lemma	checked	Corollary 6.4	Manin.nil_volume_of_coordinate_models	peyre-finite,volume-inputs,peyre-test	Product tests with finite support suffice for both unipotent volume inputs
+nil-model-present	reduction	checked	Corollary 6.4	Manin.nil_model_of_presentation	place-data-sum,nil-exceptional-product,nil-product-factors,nil-factor-map,nil-artin-inverse	Derive a Section 3 product model for each finite test using the exceptional places and fixed raw measures
+nil-corrected-finite	lemma	checked	Corollary 6.4	Manin.nil_corrected_finite	-	Finite raw measures give finite corrected local measures
+nil-mass-of-presentation	reduction	checked	Corollary 6.4	Manin.nil_mass_of_presentation	place-data-sum,nil-corrected-finite,nil-factor-map,nil-artin-inverse,nil-mass-contacts	Determine the unordered product and its positivity from the presentation for the empty support
+nil-corrected-positive	lemma	checked	Corollary 6.4	Manin.nil_corrected_ne_zero	nil-map-nonzero,nil-artin-positive	A positive correction preserves nonzero total mass for a nonempty source with full support
+nil-volume-present	reduction	checked	Corollary 6.4	Manin.nil_volume_of_presentations	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-mass-of-presentation,nil-model-criterion,nil-model-present,nil-peyre-id	Prove both volume inputs and positivity for the normalized product from the restricted product presentations
+nil-orbit-constant	lemma	checked	§6	Manin.isLocallyConstant_nilOrbitTest	-	Transport a locally constant test through the open embedding
+nil-orbit-bound	lemma	checked	§6	Manin.bounded_nilOrbitTest	-	Preserve the bound on the transported test
+nil-orbit-value	lemma	checked	§6	Manin.nilOrbitTest_apply	-	Recover the given test at each group point
+nil-orbit-product	lemma	checked	§6	Manin.nilLocalTest_orbit_apply	nil-orbit-value	Evaluate the product at every compatible family of local points
+nil-chart-relation	lemma	checked	Corollary 6.4	Manin.chart_polynomial_relation	-	Remove powers of the indeterminate from the algebraic relation of a nonzero boundary equation
+nil-chart-integral	lemma	checked	Corollary 6.4	Manin.chart_polynomial_relation_of_integral	nil-chart-relation	A monic relation suffices for the same conclusion
+nil-chart-coordinates	lemma	checked	Corollary 6.4	Manin.chart_eval_of_coordinates	-	Check the chart evaluation homomorphism on constants and variables
+nil-chart-coefficient	lemma	checked	Corollary 6.4	Manin.chart_eval_coeff_zero	-	Evaluate the constant coefficient at a point where the boundary equation vanishes
+nil-chart-algebraic	lemma	checked	Corollary 6.4	Manin.chart_polynomial_of_algebraic	nil-chart-relation,nil-chart-coefficient	Obtain a nonzero polynomial vanishing at all the projected boundary points
+nil-distribution-present	reduction	checked	§6	Manin.nil_distribution_of_presentations	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-normalized-support,nil-artin-positive,nil-volume-present,group-cont,nil-end,nil-orbit-product,nil-distribution-local,nil-cond-null,nil-open-boundary,nil-orbit-constant,nil-orbit-bound	Derive positive-rank counting and uniform local product tests from restricted product presentations and the group action hypotheses
+nil-orbit-restrict	lemma	checked	Corollary 6.4	Manin.orbit_eq_of_restrict	nil-range-null	Recover the full measure from agreement on the orbit and nullity of the boundary
+nil-orbit-comap	lemma	checked	Corollary 6.4	Manin.orbit_eq_of_comap	-	Compare the full measure with the scaled pushforward by computing the pullback and boundary mass
+nil-orbit-probability	lemma	checked	Corollary 6.4	Manin.orbit_probability_eq_of_comap	nil-orbit-comap,nil-probability-map	Normalize after computing the pullback and boundary mass
+nil-orbit-criterion	lemma	checked	Corollary 6.4	Manin.orbit_eq_iff_comap	nil-open-boundary,nil-orbit-comap	Characterize equality of measures by boundary nullity and pullback equality
+nil-orbit-polynomial	lemma	checked	Corollary 6.4	Manin.orbit_eq_of_polynomial_charts	nil-orbit-comap,nil-polynomial-chart	Deduce equality from the pullback using polynomial charts for the full measure
+nil-chart-fraction	lemma	checked	Corollary 6.4	Manin.chart_algebraic_of_fraction	-	Descend algebraicity from the fraction fields to the ring of chart coordinates
+nil-algebraic-null	lemma	checked	Corollary 6.4	Manin.boundary_algebraic_charts_null	nil-polynomial-chart,nil-chart-algebraic	Prove boundary nullity from algebraic equations and absolute continuity in charts
+nil-finite-extension-null	lemma	checked	Corollary 6.4	Manin.boundary_finite_extension_charts_null	nil-algebraic-null,nil-chart-fraction	Use finite extensions of coordinate fields to give boundary nullity in charts
+nil-adelic-realization	data	open	Corollary 6.4	Manin.NilPresentation	nil-volume-present,nil-reference-one,nil-artin-index,nil-orbit-criterion,nil-finite-extension-null,first-contacts,ray-input,geometry	Construct the restricted product presentations, identify local Haar measures and compare the global product with the geometric Peyre measure
