@@ -2113,3 +2113,68 @@ biquad-image-top-iff	lemma	checked	Example 9.3	Manin.biquad_image_top_iff	-	The 
 biquad-three-image	lemma	checked	Example 9.3	Manin.biquad_three_image	biquad-image-card,biquad-image-top-iff,biquad-three-degree	The actual sign image of the first pair is full at three
 biquad-finite-image	lemma	checked	Example 9.3	Manin.biquad_finite_image	biquad-image-card,biquad-finite-degree,biquad-image-top-iff	The actual sign image of the second pair is proper at every finite place
 biquad-real-image	lemma	checked	Example 9.3	Manin.biquad_real_image	biquad-image-card,biquad-real-degree,biquad-image-top-iff	The actual sign image of the second pair is proper at the real place
+biquad-shift-iff	lemma	checked	Example 9.3	Manin.biquad_shift_iff	-	Transpose crossed homomorphisms on normalized functions to normalized two-cocycles
+biquad-shift-classes	lemma	checked	Example 9.3	Manin.biquad_shift_classes	biquad-cocycle-classes,biquad-shift-iff	Detect equivalence of crossed maps by the alternating value on two generators
+biquad-half	lemma	checked	Example 9.3	Manin.biquad_half	-	Every rational class modulo the integers admits a half
+biquad-circle-two	lemma	checked	Example 9.3	Manin.biquad_circle_two	-	Exactly two rational classes modulo the integers are killed by two
+biquad-normalize-eq-iff	lemma	checked	Example 9.3	Manin.biquad_normalize_eq_iff	-	Identify functions differing by a constant after normalization
+biquad-normalize-invariant	lemma	checked	Example 9.3	Manin.biquad_normalize_invariant	-	Translate invariance of a class into a constant difference for each translation
+biquad-hom-double	lemma	checked	Example 9.3	Manin.biquad_hom_double	-	Values of an additive map on the sign group are killed by two
+biquad-invariant-card	lemma	checked	Example 9.3	Manin.biquad_invariant_card	biquad-hom-double	Count the fixed classes by the two independent choices of generator values
+biquad-invariant-four	lemma	checked	Example 9.3	Manin.biquad_invariant_four	biquad-invariant-card	Two choices for each generator give four invariant classes
+biquad-invariant-zero	lemma	checked	Example 9.3	Manin.biquad_invariant_zero	biquad-hom-double	A torsion-free coefficient group gives no nonzero normalized invariant
+biquad-detect-iff	lemma	checked	Example 9.3	Manin.biquad_detect_iff	biquad-shift-classes,biquad-half,biquad-cocycle-double	Equality of the commutator detects equality of crossed-map classes
+biquad-detect-surjective	lemma	checked	Example 9.3	Manin.biquad_detect_surjective	biquad-cross-cocycle,biquad-shift-iff,biquad-detect-iff	Every element killed by two occurs as a commutator
+biquad-classes-two	lemma	checked	Example 9.3	Manin.biquad_classes_two	biquad-detect-iff,biquad-detect-surjective,biquad-circle-two	Count the two classes of crossed maps with values in normalized rational circle functions
+biquad-pair-primitive	lemma	checked	Example 9.3	Manin.biquad_pair_primitive	-	Construct a primitive by choosing a representative in each translated pair
+biquad-cyclic-split	lemma	checked	Example 9.3	Manin.biquad_cyclic_split	biquad-pair-primitive	Split crossed maps on a translation of order two
+biquad-proper-split	lemma	checked	Example 9.3	Manin.biquad_proper_split	biquad-cyclic-split	Split crossed maps on every proper subgroup of the sign group
+biquad-kernel-of-full	lemma	checked	Example 9.3	Manin.biquad_kernel_of_full	biquad-detect-iff	A full restriction subgroup leaves only the zero class
+biquad-kernel-of-proper	lemma	checked	Example 9.3	Manin.biquad_kernel_of_proper	biquad-proper-split,biquad-half,biquad-detect-iff	All classes vanish under restriction to a family of proper subgroups
+biquad-kernel-card	lemma	checked	Example 9.3	Manin.biquad_kernel_card	biquad-kernel-of-full,biquad-kernel-of-proper,biquad-classes-two	Compute the size of the simultaneous restriction kernel
+example-cocycle-kernel	lemma	checked	Example 9.3	Manin.example_cocycle_kernel	-	A finite-range cocycle has zero value at any element acting trivially on torsion-free coefficients
+biquad-inflation-fiber	lemma	checked	Example 9.3	Manin.biquad_inflation_fiber	example-cocycle-kernel	Any continuous primitive of an inflated two-cochain is constant on fibers
+biquad-inflation-descend	lemma	checked	Example 9.3	Manin.biquad_inflation_descend	biquad-inflation-fiber	Descend the primitive along a surjection from a compact group
+biquad-inflation-normalized	lemma	checked	Example 9.3	Manin.biquad_inflation_normalized	biquad-inflation-descend	Retain normalization after descending a primitive
+biquad-inflation-injective	lemma	checked	Example 9.3	Manin.biquad_inflation_injective	biquad-inflation-descend	Inflation reflects equivalence of two-cochains modulo continuous coboundaries
+biquad-permutation-iff	lemma	checked	Example 9.3	Manin.biquad_permutation_iff	-	Detect principal crossed maps on permutation modules by stabilizer values
+biquad-permutation-split	lemma	checked	Example 9.3	Manin.biquad_permutation_split	biquad-permutation-iff	Crossed maps from finite groups to torsion-free permutation lattices split
+biquad-circle-lift	lemma	checked	Example 9.3	Manin.biquad_circle_lift	-	Choose rational representatives preserving zero
+biquad-integral-iff	lemma	checked	Example 9.3	Manin.biquad_integral_iff	-	Characterize the kernel of reduction modulo the integers
+biquad-average-spec	lemma	checked	Example 9.3	Manin.biquad_average_spec	-	A negative average gives the normalized primitive of a rational crossed map
+biquad-rational-average	lemma	checked	Example 9.3	Manin.biquad_rational_average	biquad-average-spec	Every rational crossed map for the shifted action is principal
+biquad-rational-unique	lemma	checked	Example 9.3	Manin.biquad_rational_unique	-	The normalized rational primitive is unique
+biquad-primitive-spec	lemma	checked	Example 9.3	Manin.biquad_primitive_spec	biquad-average-spec,biquad-integral-iff	Compute the coboundary of the rational primitive of an integral crossed map
+biquad-h-one-iff	lemma	checked	Example 9.3	Manin.biquad_h_one_iff	biquad-primitive-spec,biquad-integral-iff,biquad-rational-unique	Integral crossed maps have equal circle invariants exactly modulo principal maps
+biquad-h-one-surjective	reduction	checked	Example 9.3	Manin.biquad_h_one_surjective	biquad-circle-lift,biquad-integral-iff,biquad-rational-unique,biquad-primitive-spec,biquad-h-one-iff	Every invariant of the circle module is obtained from an integral crossed map
+biquad-h-one-four	lemma	checked	Example 9.3	Manin.biquad_h_one_four	biquad-invariant-four,biquad-circle-two,biquad-h-one-surjective,biquad-h-one-iff	The integral first cohomology of the finite sign group has order four
+biquad-delta-two	lemma	checked	Example 9.3	Manin.biquad_delta_two	-	The normalized coboundary satisfies the two-cocycle equation
+biquad-delta-sub	lemma	checked	Example 9.3	Manin.biquad_delta_sub	-	Coboundary commutes with subtraction
+biquad-delta-principal	lemma	checked	Example 9.3	Manin.biquad_delta_principal	-	A principal crossed map has zero coboundary
+biquad-two-of-cast	lemma	checked	Example 9.3	Manin.biquad_two_of_cast	-	Reflect the two-cocycle identities from rational to integral functions
+biquad-two-average-zero	lemma	checked	Example 9.3	Manin.biquad_two_average_zero	-	Normalize the rational primitive at the identity
+biquad-two-average-normal	lemma	checked	Example 9.3	Manin.biquad_two_average_normal	-	Normalize the rational primitive in the function coordinate
+biquad-two-average	lemma	checked	Example 9.3	Manin.biquad_two_average	-	Averaging in the last group argument splits an integral two-cocycle over the rationals
+biquad-delta-cast	lemma	checked	Example 9.3	Manin.biquad_delta_cast	-	Extend the coboundary to rational coefficients
+biquad-delta-reduce	lemma	checked	Example 9.3	Manin.biquad_delta_reduce	-	Reduce the coboundary modulo the integers
+biquad-shift-delta-iff	lemma	checked	Example 9.3	Manin.biquad_shift_delta_iff	-	Identify crossed maps with normalized one-cochains of zero coboundary
+biquad-two-reduction	reduction	checked	Example 9.3	Manin.biquad_two_reduction	biquad-shift-delta-iff,biquad-two-average-zero,biquad-two-average-normal,biquad-delta-reduce,biquad-two-average,biquad-integral-iff	The rational primitive modulo integers gives a crossed map
+biquad-two-lift	reduction	checked	Example 9.3	Manin.biquad_two_lift	biquad-circle-lift,biquad-integral-iff,biquad-delta-reduce,biquad-shift-delta-iff,biquad-two-of-cast,biquad-delta-two	Lift a circle-valued crossed map to a rational cochain with integral coboundary
+biquad-two-boundary-of-principal	reduction	checked	Example 9.3	Manin.biquad_two_boundary_of_principal	biquad-circle-lift,biquad-integral-iff,biquad-delta-cast,biquad-delta-sub,biquad-delta-principal	A principal reduction forces integral splitting on the specified subgroup
+biquad-two-principal-of-boundary	reduction	checked	Example 9.3	Manin.biquad_two_principal_of_boundary	biquad-shift-delta-iff,biquad-delta-sub,biquad-delta-cast,biquad-rational-average,biquad-integral-iff	An integral splitting gives a principal reduction
+biquad-h-two-test	lemma	checked	Example 9.3	Manin.biquad_h_two_test	biquad-two-boundary-of-principal,biquad-two-principal-of-boundary,biquad-detect-iff	Compare a rational primitive with two circle-valued crossed maps
+biquad-h-two-iff	reduction	checked	Example 9.3	Manin.biquad_h_two_iff	biquad-h-two-test,biquad-two-average-zero,biquad-two-average-normal,biquad-delta-sub,biquad-two-average,biquad-two-reduction	Equality of the reduced classes detects an integral coboundary
+biquad-h-two-surjective	reduction	checked	Example 9.3	Manin.biquad_h_two_surjective	biquad-two-lift,biquad-h-two-test,biquad-two-average-zero,biquad-two-average-normal,biquad-delta-sub,biquad-two-average,biquad-two-reduction	Lift every crossed-map class to an integral two-cocycle
+biquad-h-two-classes	lemma	checked	Example 9.3	Manin.biquad_h_two_classes	biquad-h-two-iff,biquad-h-two-surjective	Identify the equivalence relation with integral cohomology
+biquad-h-two-apply	lemma	checked	Example 9.3	Manin.biquad_h_two_apply	biquad-h-two-surjective	Evaluate the degree-two comparison on a representative
+biquad-h-two-two	lemma	checked	Example 9.3	Manin.biquad_h_two_two	biquad-classes-two,biquad-h-two-apply,biquad-h-two-classes	Count the integral degree-two classes on the finite sign group
+biquad-h-two-restrict	reduction	checked	Example 9.3	Manin.biquad_h_two_restrict	biquad-two-principal-of-boundary,biquad-two-average-zero,biquad-two-average-normal,biquad-two-average,biquad-proper-split,biquad-half,biquad-two-boundary-of-principal,biquad-two-reduction	The degree shift preserves vanishing on a subgroup
+biquad-h-two-local-iff	lemma	checked	Example 9.3	Manin.biquad_h_two_local_iff	biquad-h-two-restrict,biquad-detect-iff	Characterize simultaneous vanishing of a reduced representative
+biquad-h-two-kernel-iff	lemma	checked	Example 9.3	Manin.biquad_h_two_kernel_iff	biquad-h-two-local-iff,biquad-h-two-apply,biquad-h-two-classes	Transport the simultaneous kernel across the quotient equivalence
+biquad-h-two-kernel-card	lemma	checked	Example 9.3	Manin.biquad_h_two_kernel_card	biquad-h-two-kernel-iff,biquad-kernel-card	Count the integral classes vanishing on the prescribed family
+biquad-local-split-iff	lemma	checked	Example 9.3	Manin.biquad_local_split_iff	biquad-inflation-fiber	Detect continuous splitting after inflation by the integral equations on the image
+biquad-localization-iff	lemma	checked	Example 9.3	Manin.biquad_localization_iff	biquad-h-two-local-iff,biquad-local-split-iff	Express all local tests on an integral representative in the shifted quotient
+biquad-radical-sq	lemma	checked	Example 9.3	Manin.biquad_radical_sq	-	Choose roots of the specified elements in an algebraic closure
+biquad-places-first	lemma	checked	Example 9.3	Manin.biquad_places_first	biquad-three-image,biquad-radical-sq	The first family has full image at the rational prime three
+biquad-places-second	lemma	checked	Example 9.3	Manin.biquad_places_second	biquad-real-image,biquad-radical-sq,biquad-finite-image	Every member of the second family has proper image
+biquad-arithmetic-kernels	lemma	checked	Example 9.3	Manin.biquad_arithmetic_kernels	biquad-h-two-kernel-card,biquad-places-first,biquad-places-second	Compute both finite-group restriction kernels on the actual sign images at all rational places

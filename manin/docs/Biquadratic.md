@@ -27,3 +27,13 @@ In a Galois overfield containing both roots, [restriction to the radical field](
 [The normalized cocycle identities](../Manin/BiquadCocycle.lean) and [the cross term](../Manin/BiquadClasses.lean) describe two-cocycles on the sign group with trivial coefficients admitting halves. Their commutator on the two generators detects the class. Every value killed by two occurs.
 
 To obtain the table in the paper, relate the character lattice to the geometric boundary and Picard groups, compare continuous global and local cohomology with these explicit classes, and specialize the evaluation map and duality from Lemma 8.2. The local image computations alone do not identify a Brauer group or a Tate–Shafarevich group.
+
+## Character lattice and local restrictions
+
+Let V be the sign group and let M be the lattice of integer-valued functions on V modulo constants. Each class has one representative vanishing at zero. For such a representative f the action of g sends f(x) to f(x+g) − f(g).
+
+* [Degree one](../Manin/BiquadHOne.lean) uses the negative average of a crossed map as a rational primitive. Its reduction modulo the integers is invariant. The invariant functions are the homomorphisms from V into ℚ/ℤ, so there are four classes.
+* [Degree two](../Manin/BiquadHTwo.lean) uses a positive average in the last argument. The reduction is a crossed map with values in functions into ℚ/ℤ modulo constants. Transposing its two indices gives the ordinary cocycles described above. The two possible commutators give exactly two classes.
+* [Subgroup restriction](../Manin/BiquadHTwoRestrict.lean) preserves the criterion for being a coboundary. Every proper subgroup is cyclic, and the primitive is computed on the pairs interchanged by a nontrivial translation. [Continuous inflation](../Manin/BiquadLocalization.lean) reflects splitting with integral coefficients. The compactness and torsion-free hypotheses are used before taking any reduction modulo the integers.
+
+[The two arithmetic kernels](../Manin/BiquadLaw.lean) have sizes one for the pair 2, 3 and two for the pair 13, 17. These are kernels on the finite sign group, using the actual sign images over ℝ and every ℚₚ. Identifying them with localization inside the global boundary kernel requires comparison with the continuous cochains of the absolute Galois group.
