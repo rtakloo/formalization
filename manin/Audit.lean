@@ -2157,7 +2157,23 @@ run_cmd do
     `Manin.big_arithmetic_lower,
     `Manin.big_arithmetic_blocks,
     `Manin.big_arithmetic_volume,
-    `Manin.big_arithmetic_count]
+    `Manin.big_arithmetic_count,
+    `Manin.big_pack_disjoint,
+    `Manin.big_pack_open,
+    `Manin.big_windows_of_finite,
+    `Manin.big_finite_balls_of_packing,
+    `Manin.big_finite_balls,
+    `Manin.big_conjugate_mul,
+    `Manin.big_conjugate_ratios,
+    `Manin.big_conjugate_metric,
+    `Manin.big_conjugate_orbit,
+    `Manin.big_closure_compact,
+    `Manin.big_closure_open,
+    `Manin.big_conjugate_open,
+    `Manin.big_closure_action,
+    `Manin.big_conjugate_action,
+    `Manin.big_closure_delete,
+    `Manin.big_closure_delete_weighted]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4458,3 +4474,19 @@ run_cmd do
 #check Manin.big_arithmetic_blocks
 #check Manin.big_arithmetic_volume
 #check Manin.big_arithmetic_count
+#check Manin.big_pack_disjoint
+#check Manin.big_pack_open
+#check Manin.big_windows_of_finite
+#check Manin.big_finite_balls_of_packing
+#check Manin.big_finite_balls
+#check Manin.big_conjugate_mul
+#check Manin.big_conjugate_ratios
+#check Manin.big_conjugate_metric
+#check Manin.big_conjugate_orbit
+#check Manin.big_closure_compact
+#check Manin.big_closure_open
+#check Manin.big_conjugate_open
+#check Manin.big_closure_action
+#check Manin.big_conjugate_action
+#check Manin.big_closure_delete
+#check Manin.big_closure_delete_weighted

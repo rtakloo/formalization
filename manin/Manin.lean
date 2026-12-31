@@ -872,3 +872,6 @@ import Manin.BigProjectedCount
 import Manin.BigWindowCount
 import Manin.BigArithmeticLaw
 import Manin.BigArithmeticCount
+import Manin.BigPackOpen
+import Manin.BigFiniteBalls
+import Manin.BigConjugate
