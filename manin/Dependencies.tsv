@@ -3083,3 +3083,99 @@ rel-unfold	reduction	checked	§9 conclusion	Manin.relative_unfold	rel-mixed-quot
 rel-criterion	lemma	checked	§9 conclusion	Manin.relative_criterion	group-cont,rel-limit,rel-unfold	Derive both discrete estimates from the partial sum, mixed chart, quotient and local phase families
 rel-mixed-data	data	open	§9 conclusion	-	geometry,nil-quotient,rel-height-chart,rel-action,rel-pairing	Identify the rational lattice, mixed subgroup and quotient with their Haar normalizations, ratios and projected heights
 rel-solvable	paper	open	§9 conclusion	-	rel-mixed-data,rel-averaging,rel-unfold,rel-end,rel-end-shift,rel-deep,rel-criterion,big,generators,height-lower,transverse-measures,pairing,brauer,beta-positive,metric-data	Apply the counting argument for the mixed case of (S) under strict normal crossings with the arithmetic Brauer, Picard, metric and cone data
+mem-big-critical	lemma	checked	Theorem 10.1	Manin.mem_bigCritical	-	Critical indices are exactly the maximizing ratios
+big-slack-zero-iff	lemma	checked	Theorem 10.1	Manin.bigSlack_zero_iff	mem-big-critical	The adjoint coefficient vanishes precisely on the critical set
+big-ratio-le	lemma	checked	Theorem 10.1	Manin.big_ratio_le	-	The threshold bounds each ratio
+big-a-pos	lemma	checked	Theorem 10.1	Manin.bigA_pos	big-ratio-le	Positive coefficients give a positive threshold
+big-critical-nonempty	lemma	checked	Theorem 10.1	Manin.bigCritical_nonempty	mem-big-critical	The maximizing set is nonempty
+big-b-pos	lemma	checked	Theorem 10.1	Manin.bigB_pos	big-critical-nonempty	The critical cardinality is positive
+big-effective-iff	lemma	checked	Theorem 10.1	Manin.big_effective_iff	-	Nonnegativity of every adjoint coordinate is equivalent to the threshold inequality
+big-threshold	lemma	checked	Theorem 10.1	Manin.big_threshold	big-effective-iff	Express the critical exponent as the infimum of effective parameters
+big-slack-nonneg	lemma	checked	Theorem 10.1	Manin.bigSlack_nonneg	big-threshold	Adjoint coefficients are nonnegative
+big-slack-pos	lemma	checked	Theorem 10.1	Manin.bigSlack_pos	big-slack-nonneg,big-slack-zero-iff	Strict positivity away from the critical set
+big-ratio-lt	lemma	checked	Theorem 10.1	Manin.big_ratio_lt	big-slack-pos	Strict ratio inequality away from the critical set
+big-uniform-gap	lemma	checked	Theorem 10.1	Manin.big_uniform_gap	big-slack-pos,big-ratio-lt	A common positive gap for all noncritical components
+big-allowance-iff	lemma	checked	Theorem 10.1	Manin.big_allowance_iff	big-slack-zero-iff,big-slack-pos	A common integral multiple bounds the poles exactly when the critical components require no poles
+big-face-convex	lemma	checked	Theorem 10.1	Manin.bigFace_convex	-	Convexity of the critical face
+big-face-extreme	lemma	checked	Theorem 10.1	Manin.bigFace_extreme	-	The critical face is extreme in the positive orthant
+big-face-zero	lemma	checked	Theorem 10.1	Manin.bigFace_zero	-	The face contains zero
+big-face-least	reduction	checked	Theorem 10.1	Manin.bigFace_least	big-face-convex,big-face-extreme,big-slack-nonneg,big-slack-zero-iff,big-allowance-iff	Minimality among faces containing the adjoint coefficient vector
+big-critical-restriction-surjective	lemma	checked	Theorem 10.1	Manin.bigCriticalRestriction_surjective	-	Extend any vector on the critical set to all coordinates
+big-face-span	lemma	checked	Theorem 10.1	Manin.bigFace_span	-	The span is the kernel of restriction
+big-face-codimension	lemma	checked	Theorem 10.1	Manin.bigFace_codimension	big-face-span,big-critical-restriction-surjective	The codimension of the span is the critical cardinality
+big-stabilizer-iff	lemma	checked	Theorem 10.1	Manin.big_stabilizer_iff	-	Identify the stabilizer by evaluation at the identity
+big-stabilizer-anti	lemma	checked	Theorem 10.1	Manin.big_stabilizer_anti	-	Inclusion of algebras reverses inclusion of stabilizers
+big-stage-sup	lemma	checked	Theorem 10.1	Manin.big_stage_sup	-	Finite stable stages are directed by joins
+big-stage-exhaust	lemma	checked	Theorem 10.1	Manin.big_stage_exhaust	-	Local finiteness supplies a stable finite stage for every element
+big-stage-minimal	lemma	checked	Theorem 10.1	Manin.big_stage_minimal	-	Choose a stage of minimal stabilizer dimension
+big-stabilizer-minimal	reduction	checked	Theorem 10.1	Manin.big_stabilizer_minimal	big-stage-minimal,big-stabilizer-anti,big-stage-exhaust,big-stage-sup	Strict dimension drop gives stabilization at the full stabilizer
+big-stabilization	lemma	checked	Theorem 10.1	Manin.big_stabilization	big-stabilizer-minimal	Finite generation and invariant description from finite-stage descent
+big-projection-eq	lemma	checked	Theorem 10.1	Manin.big_projection_eq	-	Criterion for equality of left subgroup orbits
+big-projection-mul	lemma	checked	Theorem 10.1	Manin.big_projection_mul	big-projection-eq	Left multiplication preserves the orbit
+big-section	lemma	checked	Theorem 10.1	Manin.big_section	big-projection-eq	Choose a normalized section on points
+big-factor-mul	lemma	checked	Theorem 10.1	Manin.big_factor_mul	big-projection-mul,big-projection-eq	Recover the subgroup factor
+big-fiber-translate	lemma	checked	Theorem 10.1	Manin.big_fiber_translate	-	Right translation between two section fibers
+big-stabilizer-fiber	lemma	checked	Theorem 10.1	Manin.big_stabilizer_fiber	big-projection-eq,big-stabilizer-iff	The functions in the algebra separate the stabilizer orbits
+big-quotient-descent	lemma	checked	Theorem 10.1	Manin.big_quotient_descent	big-section,big-stabilizer-fiber	Factor functions through the orbit space
+big-quotient-regular	lemma	checked	Theorem 10.1	Manin.big_quotient_regular	big-quotient-descent,big-projection-mul	Characterize regular functions in the algebra under invariant descent
+big-stabilizer-ne-bot	lemma	checked	Theorem 10.1	Manin.big_stabilizer_ne_bot	-	A proper algebra with invariant descent has nontrivial stabilizer
+big-stabilizer-top	lemma	checked	Theorem 10.1	Manin.big_stabilizer_top	-	Constants have full stabilizer
+big-sharp-mul	lemma	checked	Theorem 10.1	Manin.big_sharp_mul	big-factor-mul	Evaluate the lifted subgroup function in a fiber
+big-sharp-not-mem	lemma	checked	Theorem 10.1	Manin.big_sharp_not_mem	big-sharp-mul	Lifting a nonconstant subgroup function leaves the algebra
+big-sharp-pole	lemma	checked	Theorem 10.1	Manin.big_sharp_pole	big-sharp-not-mem	A regular lift of a nontrivial additive character must have a critical pole
+mem-big-other	lemma	checked	Theorem 10.1	Manin.mem_bigOther	mem-big-critical	Membership in the noncritical set
+big-projection-apply	lemma	checked	Theorem 10.1	Manin.big_projection_apply	-	Distribute the noncritical weighted height among the critical components
+big-projection-axis	lemma	checked	Theorem 10.1	Manin.big_projection_axis	mem-big-other,big-projection-apply	Fix each critical coordinate axis
+big-projection-height	lemma	checked	Theorem 10.1	Manin.big_projection_height	big-b-pos,big-projection-apply	Preserve the weighted height
+big-projection-mono	lemma	checked	Theorem 10.1	Manin.big_projection_mono	big-projection-apply	Monotonicity of the height projection
+big-projection-nonneg	lemma	checked	Theorem 10.1	Manin.big_projection_nonneg	big-projection-mono	Positivity on the orthant
+big-projection-lower	lemma	checked	Theorem 10.1	Manin.big_projection_lower	big-projection-mono	Transfer coordinate lower bounds through the projection
+big-gain-pos	lemma	checked	Theorem 10.1	Manin.big_gain_pos	-	Strict positivity of the metric factor
+big-gain-zero	lemma	checked	Theorem 10.1	Manin.big_gain_zero	-	The origin has factor one
+continuous-big-gain	lemma	checked	Theorem 10.1	Manin.continuous_bigGain	-	Continuity of the metric factor
+big-gain-product	lemma	checked	Theorem 10.1	Manin.big_gain_product	-	Separate the factors by boundary component
+big-gain-height	lemma	checked	Theorem 10.1	Manin.big_gain_height	-	Rewrite the metric factor by the two weighted heights
+big-gain-le-one	lemma	checked	Theorem 10.1	Manin.big_gain_le_one	big-slack-nonneg	Bound on the positive orthant
+big-gain-axis	lemma	checked	Theorem 10.1	Manin.big_gain_axis	-	Compute the single coordinate weight
+big-gain-critical	lemma	checked	Theorem 10.1	Manin.big_gain_critical	big-gain-axis,big-slack-zero-iff	The critical axes have weight one
+big-critical-contact	lemma	checked	Theorem 10.1	Manin.big_critical_contact	big-projection-axis,big-gain-critical	A critical contact retains its coefficient
+big-gain-log	lemma	checked	Theorem 10.1	Manin.big_gain_log	big-gain-axis	Compute the power of the residue size on a single axis
+big-gain-uniform	lemma	checked	Theorem 10.1	Manin.big_gain_uniform	big-uniform-gap,big-gain-log	Uniform additional decay for a single noncritical contact
+big-fiber-summable	lemma	checked	Theorem 10.1	Manin.big_fiber_summable	-	Summability of nonnegative pointwise limits by finite truncation
+big-fiber-limit	lemma	checked	Theorem 10.1	Manin.big_fiber_limit	big-fiber-summable	Limit of the total from pointwise convergence and uniform control of the omitted fibers
+big-count-partition	lemma	checked	Theorem 10.1	Manin.big_count_partition	-	Partition the selected points according to their fiber
+big-count-subset	lemma	checked	Theorem 10.1	Manin.big_count_subset	big-count-partition	Bound the count over any finite set of fibers
+big-count-tight	lemma	checked	Theorem 10.1	Manin.big_count_tight	big-count-partition	Translate an outside count estimate into an approximation by finite sums
+big-count	reduction	checked	Theorem 10.1	Manin.big_count	big-count-tight,big-fiber-summable,big-count-subset,big-fiber-limit	Sum the limits for the normalized counts
+big-packing	lemma	checked	Theorem 10.1	Manin.big_packing	-	Bound the number of disjoint equal-volume sets in a set of finite volume
+big-count-truncate	lemma	checked	Theorem 10.1	Manin.big_count_truncate	big-packing	Convert volume control into a count estimate outside finitely many fibers
+big-escape	lemma	checked	Theorem 10.1	Manin.big_escape	-	Enlarge the compact set by a continuous action and retain finitely many base points
+big-translate-mass	lemma	checked	Theorem 10.1	Manin.big_translate_mass	-	Left translation preserves the neighborhood volume
+big-escape-bound	lemma	checked	Theorem 10.1	Manin.big_escape_bound	big-count-truncate,big-translate-mass,big-escape	Translates outside the enlarged compact give the required count bound
+big-scale-pos	lemma	checked	Theorem 10.1	Manin.big_scale_pos	-	Positivity of the normalization above one
+big-scale-mul	lemma	checked	Theorem 10.1	Manin.big_scale_mul	-	Limit ratio of the normalization at a fixed dilation
+big-volume-mul	lemma	checked	Theorem 10.1	Manin.big_volume_mul	big-scale-mul,big-scale-pos	Asymptotic volume under a fixed dilation
+big-tail-scale	lemma	checked	Theorem 10.1	Manin.big_tail_scale	big-volume-mul,big-scale-pos	Transfer projected tightness to bounds at a dilated height
+big-count-asymptotic	reduction	checked	Theorem 10.1	Manin.big_count_asymptotic	big-scale-pos,big-escape-bound,big-tail-scale,big-count	Count asymptotic with positive summable coefficients from projected tightness and fixed fiber estimates
+big-volume-upper	lemma	checked	Theorem 10.1	Manin.big_volume_upper	big-scale-pos	Global volume bound from asymptotic growth and the height lower bound
+big-volume-ratio	lemma	checked	Theorem 10.1	Manin.big_volume_ratio	big-volume-upper,big-scale-pos	Control every shrinking factor at once for large height
+big-volume-delete	lemma	checked	Theorem 10.1	Manin.big_volume_delete	-	Insertion of a unit set bounds the volume with one place omitted
+big-product-tail	lemma	checked	Theorem 10.1	Manin.big_product_tail	big-volume-delete	Integrate the volume ratio against the weighted exceptional local set
+big-union-bound	lemma	checked	Theorem 10.1	Manin.big_union_bound	-	Control the volume of a countable union within a ball
+big-union-split	lemma	checked	Theorem 10.1	Manin.big_union_split	big-union-bound	Split finitely many exceptional coordinates from a summable tail
+big-projected-tight-of-boxes	lemma	checked	Theorem 10.1	Manin.big_projected_tight_of_boxes	big-union-split	Obtain tightness from compact boxes and coordinate bounds
+big-compact-box	lemma	checked	Theorem 10.1	Manin.big_compact_box	-	Construct compact boxes in the restricted product
+big-projected-tight	lemma	checked	Theorem 10.1	Manin.big_projected_tight	big-projected-tight-of-boxes,big-compact-box	Use tightness at fixed places and uniform summable exceptional bounds
+big-place-ball	lemma	checked	Theorem 10.1	Manin.big_place_ball	-	Compute the ball mass in a product presentation
+big-place-bound	lemma	checked	Theorem 10.1	Manin.big_place_bound	big-place-ball,big-product-tail	Transfer the product estimate to the original measure
+big-adelic-tight	lemma	checked	Theorem 10.1	Manin.big_adelic_tight	big-volume-ratio,big-projected-tight,big-place-bound	Tightness in the restricted product from a common volume ratio and local product presentations
+big-local-bump	lemma	checked	Theorem 10.1	Manin.big_local_bump	-	A compactly supported continuous cutoff of arbitrarily large probability integral
+big-bump-capture	lemma	checked	Theorem 10.1	Manin.big_bump_capture	-	Bound the probability outside the closed support
+big-conditional-complement	lemma	checked	Theorem 10.1	Manin.big_conditional_complement	-	Conditional probability of a projected complement
+big-local-tight	lemma	checked	Theorem 10.1	Manin.big_local_tight	big-local-bump,big-conditional-complement,big-bump-capture	Tightness from convergence at each nonnegative continuous compactly supported test
+big-local-tight-of-integrals	lemma	checked	Theorem 10.1	Manin.big_local_tight_of_integrals	big-local-tight	Convert the normalized ball integrals to the conditional probabilities
+big-application	reduction	checked	Theorem 10.1	Manin.big_application	big-adelic-tight,big-a-pos,big-local-tight-of-integrals,big-count-asymptotic	Count in the open set with summable positive leading coefficients from product data and the fixed fiber limits
+big-geometric-model	data	open	Theorem 10.1	-	geometry,big-face-codimension,big-stabilization,big-quotient-regular,big-projection-height	Identify the boundary cone, connected algebraic stabilizer, quotient, polynomial section, measure identity and actual height on the unipotent compactification
+big-local-model	data	open	Theorem 10.1	-	big-geometric-model,big-gain-uniform,first-contacts	Prove the critical and noncritical contact laws, higher-contact errors, integrality on critical tubes and summable bad-base bound for the actual adelic heights
+big-fiber-inputs	data	open	Theorem 10.1	-	big-geometric-model,big-local-model	Apply Propositions 11.1 and 11.2 to every rational fiber meeting the open set and identify the positive Euler-product coefficients
+big-theorem	paper	open	Theorem 10.1	-	big-application,big-geometric-model,big-local-model,big-fiber-inputs	Instantiate the asymptotic for every nonempty Zariski open subset and identify a, b, the quotient, the coefficients and the positive total

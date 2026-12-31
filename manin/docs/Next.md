@@ -14,6 +14,10 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md). Read the arithmetic branch tip and its progress file, compare the latest unintegrated commits, and replenish the queue as needed. Keep the published queue and the arithmetic branch's completion records separate. The queue is available on GitHub. Confirm worker activation from a run or a published receipt before reporting that the second Mac is polling.
 
+## Sections 10 and 11
+
+See [the big line bundle argument](Big.md) for conditional deductions and the remaining applications.
+
 ## Examples in Section 9
 
 For Example 9.4, [the unitary Borel calculation](Borel.md) gives the matrix and lattice models, the continuous cocycle calculation and the normalized volume of the slice. The geometric identifications remain open.

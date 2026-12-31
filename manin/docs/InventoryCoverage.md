@@ -35,7 +35,7 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 | Proposition 9.2 | Contact conditions for averaging at fixed torus coordinate | [`rel-tubes`](../Dependencies.tsv#L3010) (line 3010; Proposition 9.2) | 55 (e.g. `rel-preimage`, `rel-compact`) |
 | Example 9.3 | Biquadratic norm torus and its Brauer condition | No dedicated application row | 221 (e.g. `biquad-square-hensel`, `biquad-zero-residue`) |
 | Example 9.4 | Quasi-split unitary Borel subgroup and its constants | [`unitary-example-application`](../Dependencies.tsv#L2951) (line 2951; Example 9.4) | 90 (e.g. `unitary-example-diag`, `unitary-example-bracket`) |
-| Theorem 10.1 | Counting on open subsets of a unipotent group for big line bundles | No dedicated application row | 0 |
+| Theorem 10.1 | Counting on open subsets of a unipotent group for big line bundles | [`big-theorem`](../Dependencies.tsv#L3181) (line 3181; Theorem 10.1) | 92 (e.g. `big-threshold`, `big-application`; conditional) |
 | Proposition 11.1 | Fiber volume asymptotic and normalized local measures | No dedicated application row | 0 |
 | Proposition 11.2 | Rational fiber count and removal of proper closed subsets | No dedicated application row | 0 |
 | Corollary 12.1 | Schubert cell counts and boundary coefficients on a Bott–Samelson resolution | No dedicated application row | 0 |
