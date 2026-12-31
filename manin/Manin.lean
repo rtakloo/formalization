@@ -89,3 +89,5 @@ import Manin.StageBase
 import Manin.StageInduction
 import Manin.UnipotentAverage
 import Manin.SliceDensity
+import Manin.NarrowCounts
+import Manin.NarrowIdele

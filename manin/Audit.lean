@@ -430,3 +430,64 @@ run_cmd do
 
 #check Manin.slice_density_integral
 #print axioms Manin.slice_density_integral
+
+#check Manin.narrowRel_refl
+#print axioms Manin.narrowRel_refl
+#check Manin.narrowRel_symm
+#print axioms Manin.narrowRel_symm
+#check Manin.narrowRel_iff_normalized
+#print axioms Manin.narrowRel_iff_normalized
+#check Manin.narrowRel_trans
+#print axioms Manin.narrowRel_trans
+#check Manin.narrowRel_mul
+#print axioms Manin.narrowRel_mul
+#check Manin.narrowClass_eq_iff
+#print axioms Manin.narrowClass_eq_iff
+#check Manin.narrowClass_surjective
+#print axioms Manin.narrowClass_surjective
+#check Manin.narrowClass_multiplicative
+#print axioms Manin.narrowClass_multiplicative
+#check Manin.narrowClass_finite
+#print axioms Manin.narrowClass_finite
+#check Manin.narrow_residue_limit
+#print axioms Manin.narrow_residue_limit
+#check Manin.narrow_estimate
+#print axioms Manin.narrow_estimate
+#check Manin.narrow_field_input
+#print axioms Manin.narrow_field_input
+#check Manin.narrow_field_count
+#print axioms Manin.narrow_field_count
+#check Manin.narrow_character_mean
+#print axioms Manin.narrow_character_mean
+#check Manin.narrow_deleted_series
+#print axioms Manin.narrow_deleted_series
+#check Manin.narrowClass_eq_iff_fraction
+#print axioms Manin.narrowClass_eq_iff_fraction
+#check Manin.narrowPrincipal_local
+#print axioms Manin.narrowPrincipal_local
+#check Manin.narrowLocal_principal
+#print axioms Manin.narrowLocal_principal
+#check Manin.narrowClass_eq_iff_local
+#print axioms Manin.narrowClass_eq_iff_local
+#check Manin.narrowFraction_eq_iff
+#print axioms Manin.narrowFraction_eq_iff
+#check Manin.narrowFraction_representative
+#print axioms Manin.narrowFraction_representative
+#check Manin.narrow_window
+#print axioms Manin.narrow_window
+#check Manin.narrowFraction_denominator
+#print axioms Manin.narrowFraction_denominator
+#check Manin.narrowFraction_integral
+#print axioms Manin.narrowFraction_integral
+#check Manin.narrow_uniformizer_exists
+#print axioms Manin.narrow_uniformizer_exists
+#check Manin.narrow_descent
+#print axioms Manin.narrow_descent
+#check Manin.narrow_idele_mean
+#print axioms Manin.narrow_idele_mean
+#check Manin.narrowLocalUnits_of_dvd
+#print axioms Manin.narrowLocalUnits_of_dvd
+#check Manin.narrow_conductor_limits
+#print axioms Manin.narrow_conductor_limits
+#check Manin.narrowSingleAdele_mul
+#print axioms Manin.narrowSingleAdele_mul
