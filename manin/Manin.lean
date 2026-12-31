@@ -543,3 +543,8 @@ import Manin.UnitaryGeneralTate
 import Manin.TateContinuation
 import Manin.TateVolume
 import Manin.TateWindows
+import Manin.UnitaryKato
+import Manin.UnitaryVoight
+import Manin.UnitaryLiterature
+import Manin.LiteratureVolume
+import Manin.LiteratureWindows

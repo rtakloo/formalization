@@ -1125,7 +1125,14 @@ run_cmd do
     `Manin.unitary_class_line,
     `Manin.unitary_specialize_tate,
     `Manin.tate_volume_zero,
-    `Manin.tate_windows]
+    `Manin.tate_windows,
+    `Manin.unitary_full_group,
+    `Manin.unitary_voight_residue,
+    `Manin.unitary_voight_apply,
+    `Manin.unitary_kato_apply,
+    `Manin.unitary_simultaneous_of_literature,
+    `Manin.literature_volume_zero,
+    `Manin.literature_windows]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2373,3 +2380,10 @@ run_cmd do
 #check Manin.unitary_specialize_tate
 #check Manin.tate_volume_zero
 #check Manin.tate_windows
+#check Manin.unitary_full_group
+#check Manin.unitary_voight_residue
+#check Manin.unitary_voight_apply
+#check Manin.unitary_kato_apply
+#check Manin.unitary_simultaneous_of_literature
+#check Manin.literature_volume_zero
+#check Manin.literature_windows
