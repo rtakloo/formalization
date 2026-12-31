@@ -1254,4 +1254,19 @@ nil-smooth-error	reduction	checked	§6	Manin.nil_smooth_error	nil-rescaled-count
 nil-smooth-one	lemma	checked	§6	Manin.nil_smooth_joint_one	nil-smooth-fixed,window,nil-smooth-error	Joint convergence for the smoothed sum at the identity
 nil-smooth-all	reduction	checked	§6	Manin.nil_smooth_uniform	nil-joint-uniform,nil-smooth-invariant,nil-joint-transport,nil-smooth-one,nil-shift-data,nil-smooth-mul	Deduce the smoothed distribution uniformly on all translates
 nil-uniform-distribution	reduction	checked	§6	Manin.nil_translates_of_actions	nil-box-coordinates,nil-volume-order,nil-both,nil-scaled-support,nil-fixed,nil-volume-box,nil-angle-all,window,nil-exp-cutoff,nil-smooth-all	Obtain sharp and smoothed angular limits on all translates from the same hypotheses as the counting application at the identity
-nil-local-tests	paper	open	§6	-	nil-translates	Allow bounded locally constant tests at finitely many finite places by removing null boundaries
+nil-local-tests	paper	open	§6	-	nil-translates,nil-distribution-local	Identify the sampled local points with open group orbits, prove outer regularity and verify local boundary nullity
+nil-boundary-integrable	lemma	checked	§6	Manin.integrable_nil_boundary	-	Integrability of bounded functions continuous off the closed null set
+nil-boundary-approx	lemma	checked	§6	Manin.nil_boundary_approx	-	Continuous approximation with a continuous pointwise majorant whose integral is small
+nil-majorants	lemma	checked	§6	Manin.nil_uniform_of_majorants	nil-boundary-approx,nil-boundary-integrable	Pass uniform convergence to the limiting test through continuous majorants
+nil-sum-majorant	lemma	checked	§6	Manin.nil_sum_dominate	-	Bound the error in finite weighted sums by the majorant sum with absolute weights
+nil-angle-majorant	lemma	checked	§6	Manin.nil_angular_dominate	nil-sum-majorant	Bound the angular sum error using the norm of the directional test
+nil-smooth-majorant	lemma	checked	§6	Manin.nil_smooth_dominate	nil-sum-majorant	Bound the smoothed sum error using the norms of both tests
+nil-bad-cylinder	lemma	checked	§6	Manin.nilLocalBad_eq	-	Identify the bad adelic set with the complement of a cylinder
+nil-bad-closed	lemma	checked	§6	Manin.isClosed_nilLocalBad	nil-bad-cylinder	A finite family of open orbits gives a closed exceptional set
+nil-bad-null	lemma	checked	§6	Manin.measure_nilLocalBad	nil-bad-cylinder	Compute the measure of the exceptional set from the local probabilities
+nil-local-continuous	lemma	checked	§6	Manin.continuousOn_nilLocalTest	-	The product of the zero extensions is continuous off the exceptional set
+nil-local-bounded	lemma	checked	§6	Manin.bounded_nilLocalTest	-	Bound the adelic test with finitely many local factors
+nil-smooth-change	lemma	checked	§6	Manin.nil_smooth_change_cutoff	nil-smooth-enlarge	Transfer uniform convergence between any two sufficient logarithmic cutoffs
+nil-angular-null	lemma	checked	§6	Manin.nil_angular_null	nil-majorants,nil-angle-majorant	Extend the sharp angular distribution to bounded tests continuous off a closed null set
+nil-smooth-null	lemma	checked	§6	Manin.nil_smooth_null	nil-majorants,nil-smooth-change,nil-smooth-majorant	Extend the smoothed angular distribution to bounded tests continuous off a closed null set
+nil-distribution-local	reduction	checked	§6	Manin.nil_local_tests_of_actions	nil-uniform-distribution,nil-bad-closed,nil-bad-null,nil-local-continuous,nil-local-bounded,nil-boundary-integrable,nil-angular-null,nil-exp-cutoff,nil-smooth-null	Allow bounded locally constant factors at finitely many open orbits with null boundaries

@@ -168,3 +168,9 @@ import Manin.NilSmoothFixed
 import Manin.NilSmoothError
 import Manin.NilSmoothUniform
 import Manin.NilTranslates
+import Manin.NilBoundary
+import Manin.NilLocalTest
+import Manin.NilApprox
+import Manin.NilDominate
+import Manin.NilNull
+import Manin.NilLocalEnd

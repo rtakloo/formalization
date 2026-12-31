@@ -234,7 +234,13 @@ run_cmd do
     `Manin.nil_smooth_fixed,
     `Manin.nil_smooth_error,
     `Manin.nil_smooth_uniform,
-    `Manin.nil_translates_of_actions]
+    `Manin.nil_translates_of_actions,
+    `Manin.nil_boundary_approx,
+    `Manin.nil_uniform_of_majorants,
+    `Manin.measure_nilLocalBad,
+    `Manin.nil_angular_null,
+    `Manin.nil_smooth_null,
+    `Manin.nil_local_tests_of_actions]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -591,3 +597,9 @@ run_cmd do
 #check Manin.nil_smooth_error
 #check Manin.nil_smooth_uniform
 #check Manin.nil_translates_of_actions
+#check Manin.nil_boundary_approx
+#check Manin.nil_uniform_of_majorants
+#check Manin.measure_nilLocalBad
+#check Manin.nil_angular_null
+#check Manin.nil_smooth_null
+#check Manin.nil_local_tests_of_actions
