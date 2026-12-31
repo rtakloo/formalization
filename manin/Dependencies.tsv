@@ -1302,3 +1302,10 @@ unitary-factorization-apply	reduction	checked	Lemma 8.1	Manin.unitary_factorizat
 unitary-infinite-l1	lemma	checked	Lemma 8.1	Manin.unitary_infinite_L1	unitary-infinite-fubini,unitary-arch-integral,unitary-gamma-ne	Integrability from the nonzero value of the mixed integral
 unitary-block-l1	lemma	checked	Lemma 8.1	Manin.unitary_block_L1	-	Integrability of each finite block from its local factors
 unitary-conclusion-apply	reduction	checked	Lemma 8.3	Manin.unitary_simultaneous_of_continuation	unitary-simultaneous-transport-apply,unitary-cylinder-apply,unitary-schwartz-global,unitary-full-zeta,kato-simple	Simultaneous normalized limits from ordinary zeta, Tauberian and global continuation with cylinder transport proved
+unitary-box-compact	lemma	checked	Lemma 8.1	Manin.unitaryBox_compact_interior	unitary-kernel-compact,unitary-extra,unitary-cylinder-open,unitary-join-box,unitary-box-subset	The global box is compact with nonempty interior
+unitary-idele-compact	lemma	checked	Lemma 8.1	Manin.unitaryIdele_locallyCompact	unitary-box-compact	Local compactness from the box
+unitary-global-box-mass	lemma	checked	Lemma 8.1	Manin.unitaryBox_mass	unitary-box-compact	Positive finite mass for any Haar measure
+unitary-haar-unique	lemma	checked	Lemma 8.1	Manin.unitaryHaar_exists_unique	unitary-idele-compact,unitary-box-compact,unitary-idele-countable,unitary-idele-borel	Construct the unique regular Haar measure normalized on the global box
+unitary-haar-cylinders	lemma	checked	Lemma 8.1	Manin.unitaryHaar_cylinders	unitary-haar-unique,unitary-cylinder-measure	Identify all cylinder restrictions for the normalized measure
+unitary-test-zero	lemma	checked	Lemma 8.1	Manin.unitary_test_at_zero	-	Evaluate omitted and standard finite tests at zero
+unitary-pure-test	lemma	checked	Lemma 8.1	Manin.unitary_pure_test	unitary-test-support,ideal-primes	Verify every factor of a pure additive Schwartz–Bruhat tensor including zero

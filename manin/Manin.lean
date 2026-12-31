@@ -115,3 +115,5 @@ import Manin.UnitaryRect
 import Manin.UnitaryProductMeasure
 import Manin.UnitaryFubini
 import Manin.UnitaryConclusion
+import Manin.UnitaryNormalization
+import Manin.UnitaryBruhat

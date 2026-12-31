@@ -989,3 +989,17 @@ run_cmd do
 #print axioms Manin.unitary_block_L1
 #check Manin.unitary_simultaneous_of_continuation
 #print axioms Manin.unitary_simultaneous_of_continuation
+#check Manin.unitaryBox_compact_interior
+#print axioms Manin.unitaryBox_compact_interior
+#check Manin.unitaryIdele_locallyCompact
+#print axioms Manin.unitaryIdele_locallyCompact
+#check Manin.unitaryBox_mass
+#print axioms Manin.unitaryBox_mass
+#check Manin.unitaryHaar_exists_unique
+#print axioms Manin.unitaryHaar_exists_unique
+#check Manin.unitaryHaar_cylinders
+#print axioms Manin.unitaryHaar_cylinders
+#check Manin.unitary_test_at_zero
+#print axioms Manin.unitary_test_at_zero
+#check Manin.unitary_pure_test
+#print axioms Manin.unitary_pure_test
