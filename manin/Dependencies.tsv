@@ -2839,3 +2839,16 @@ unitary-endpoint-final	lemma	checked	§33	Manin.unitary_endpoint_final	unitary-e
 unitary-endpoint-vanish	lemma	checked	§33	Manin.unitary_endpoint_vanish	unitary-endpoint-final	Final endpoint contribution vanishes
 unitary-deletion-bound	lemma	checked	§33	Manin.unitary_deletion_bound	unitary-slot-bounds	Geometric tail including empty ranges
 unitary-deletion-small	lemma	checked	§33	Manin.unitary_deletion_small	unitary-deletion-bound	Uniform comparison with next depth
+unitary-strip	lemma	checked	§19	Manin.unitary_strip	unitary-ray-uniform,ideal-membership,unitary-mem-ray-box,unitary-interval-subset	Uniform two endpoint strip estimate
+unitary-strip-product	lemma	checked	§19	Manin.unitary_strip_product	-	Bound filtered product differences by one-coordinate strip counts
+unitary-strip-relative	lemma	checked	§19	Manin.unitary_strip_relative	unitary-strip-product,unitary-strip,unitary-ray-linear,unitary-scalar-pos,unitary-scalar-lower,unitary-volume-pos	Relative difference of squarefree boxes with changing scales
+unitary-ratio	lemma	checked	§19	Manin.unitary_ratio	unitary-original-top,unitary-vary-classes,unitary-scalar,unitary-scalar-pos,unitary-volume-pos,unitary-div-volume	Uniform ratio for full divided boxes
+unitary-ratio-prior	lemma	checked	§19	Manin.unitary_ratio_prior	unitary-ratio	Normalization after earlier insertions
+unitary-ratio-bound	lemma	checked	§19	Manin.unitary_ratio_bound	unitary-scalar-pos,unitary-scalar-lower,unitary-volume-pos,unitary-original-top,unitary-ratio,ideal-norm	Both counts positive and ratio bounded by twice reciprocal norm
+unitary-endpoint-volume	lemma	checked	§19	Manin.unitary_endpoint_volume	-	Volume after dividing by each endpoint once
+unitary-enlarged-subset	lemma	checked	§19	Manin.unitary_enlarged_subset	ideal-membership	Enlarge each unrestricted coordinate at the lower dyadic endpoint
+unitary-prescription-scale	lemma	checked	§19	Manin.unitary_prescription_scale	unitary-atom-same,unitary-atom-ne	Scale after used prime insertions
+unitary-enlarged-prescription	lemma	checked	§19	Manin.unitary_enlarged_prescription	unitary-prescription-scale,unitary-enlarged-subset	Exact residual tuples lie in the enlargement
+unitary-enlarged-bound	lemma	checked	§19	Manin.unitary_enlarged_bound	unitary-ray-linear,unitary-endpoint-volume,unitary-div-volume,unitary-times-inj,unitary-times-exists,ideal-norm,ideal-membership	Linear estimate with arbitrary additional divisors
+unitary-enlarged-card	lemma	checked	§19	Manin.unitary_enlarged_card	unitary-enlarged-bound	Unrestricted enlarged count
+unitary-enlarged-unused	lemma	checked	§19	Manin.unitary_enlarged_unused	unitary-enlarged-bound,unitary-prescription-dvd,unitary-prescription-norm	Cost of unused prescribed marks

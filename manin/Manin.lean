@@ -680,3 +680,7 @@ import Manin.UnitaryLeast
 import Manin.UnitaryMargins
 import Manin.UnitaryDeletion
 import Manin.UnitaryEndpoint
+import Manin.UnitaryDivRatio
+import Manin.UnitaryEnlarged
+import Manin.UnitaryStrip
+import Manin.UnitaryStrips

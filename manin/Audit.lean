@@ -1551,7 +1551,20 @@ run_cmd do
     `Manin.unitary_endpoint_final,
     `Manin.unitary_endpoint_vanish,
     `Manin.unitary_deletion_bound,
-    `Manin.unitary_deletion_small]
+    `Manin.unitary_deletion_small,
+    `Manin.unitary_strip,
+    `Manin.unitary_strip_product,
+    `Manin.unitary_strip_relative,
+    `Manin.unitary_ratio,
+    `Manin.unitary_ratio_prior,
+    `Manin.unitary_ratio_bound,
+    `Manin.unitary_endpoint_volume,
+    `Manin.unitary_enlarged_subset,
+    `Manin.unitary_prescription_scale,
+    `Manin.unitary_enlarged_prescription,
+    `Manin.unitary_enlarged_bound,
+    `Manin.unitary_enlarged_card,
+    `Manin.unitary_enlarged_unused]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -3225,3 +3238,16 @@ run_cmd do
 #check Manin.unitary_endpoint_vanish
 #check Manin.unitary_deletion_bound
 #check Manin.unitary_deletion_small
+#check Manin.unitary_strip
+#check Manin.unitary_strip_product
+#check Manin.unitary_strip_relative
+#check Manin.unitary_ratio
+#check Manin.unitary_ratio_prior
+#check Manin.unitary_ratio_bound
+#check Manin.unitary_endpoint_volume
+#check Manin.unitary_enlarged_subset
+#check Manin.unitary_prescription_scale
+#check Manin.unitary_enlarged_prescription
+#check Manin.unitary_enlarged_bound
+#check Manin.unitary_enlarged_card
+#check Manin.unitary_enlarged_unused

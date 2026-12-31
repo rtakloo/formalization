@@ -541,3 +541,25 @@ Read bootstrap `0528a1dfd72319bf53635e49169ce0bd08245a86` under RUN with arithme
 For actual marked primes `unitary_deletion_bound` gives the tail from k+h with constant twice the number of labels, including the empty range. Theorem `unitary_deletion_small` gives a uniform little-o estimate relative to dₖ₊₁ for 0.9 r^h > r. Theorem `unitary_endpoint_slot` extracts the upper endpoint 2Q of a complete dyadic block. With the actual ceiling T, `unitary_endpoint_round` bounds (1 + log(2Q)/T)/(d′/2) by 2(L^(−β) + exp(−3γs)). At the final endpoint β = 2γ, `unitary_endpoint_final` and `unitary_endpoint_vanish` bound log(2Q)/T by L^(−2γ+8γ²) and prove decay for 0 < γ < 1/4. No literature input or prime power or contact estimates enter these bounds.
 
 A39 and A40 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1391 public theorems and checked 2174 references across 2853 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## Arithmetic branch [1301871](https://github.com/rtakloo/formalization/commit/13018710c2a54c80b80f93e349a9ebc275031671)
+
+### A41 · done · Relative mass of strips
+
+Read bootstrap `ef5e5f7a230787ff1d50e8db75a58e73530021a9` under RUN with arithmetic parent `5758230e2c392f204465fc1804b9b8047070e595`.
+
+Theorem `unitary_strip` bounds the two moving endpoint strips by fixed prefix estimates at uY and uX−1 for each endpoint u. It allows every interval convention and all ray classes. The product argument in `unitary_strip_relative` counts the other coordinates unrestrictedly and divides by the original squarefree count. For each ε > 0 the bound Cδ + ε holds once the minimum scale is large, simultaneously for 0 ≤ δ ≤ 1, X ≤ Y ≤ (1+δ)X and all classes. C is independent of ε. Inputs are A37's fixed interval, support, higher-degree GRS and residue positivity hypotheses. The coordinator handles test averages and mesh products.
+
+### A42 · done · Full divided normalization
+
+Read bootstrap `ef5e5f7a230787ff1d50e8db75a58e73530021a9` under RUN with arithmetic parent `5758230e2c392f204465fc1804b9b8047070e595`.
+
+Theorem `unitary_ratio` compares full squarefree counts with unrelated changing classes on any filter. Divide their ratio by the product of reciprocal component norms. The limit is one as the minimum final scale diverges. No residual collision exclusion or small reciprocal sum is needed. Component ideals may group arbitrarily many insertions by multiplicativity of the absolute norm. Theorem `unitary_ratio_prior` starts from the translated classes and scales of any earlier tuple. Theorem `unitary_ratio_bound` gives eventual positivity of both counts and a factor two bound. Same inputs as A37.
+
+### A43 · done · Enlarged residual boxes
+
+Read bootstrap `ef5e5f7a230787ff1d50e8db75a58e73530021a9` under RUN with arithmetic parent `5758230e2c392f204465fc1804b9b8047070e595`.
+
+Theorem `unitary_enlarged_prescription` embeds the exact divided box into unrestricted coordinate windows at twice the scales divided by the used lower endpoints. Labels can repeat. Theorem `unitary_enlarged_bound` divides by any additional tuple and bounds the result by C times the original volume divided by the endpoint product and the additional tuple norm. Theorems `unitary_enlarged_card` and `unitary_enlarged_unused` cover the empty case and unused lists of labeled primes. The constant is the product of twice each unrestricted linear constant, independent even of the number of used slots, classes and interval choices. All positive residual scales are allowed. Uses only higher-degree NarrowGRS for counting and the support and prime conditions for prescribed slots. List sums and local weights remain with the coordinator.
+
+A41, A42, A43 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1404 public theorems and checked 2206 references across 2888 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
