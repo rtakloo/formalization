@@ -503,3 +503,8 @@ import Manin.UnitaryFront
 import Manin.UnitaryKernel
 import Manin.UnitaryCoordinates
 import Manin.UnitaryRect
+import Manin.UnitaryScaling
+import Manin.UnitaryCountable
+import Manin.UnitaryUniqueness
+import Manin.UnitaryDensity
+import Manin.UnitaryProductMeasure

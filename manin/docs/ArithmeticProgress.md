@@ -325,3 +325,17 @@ In `UnitaryCoordinates`, `unitaryCoordinates S` is a continuous multiplicative e
 A21 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1173 public theorems and checked 1779 references across 2357 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
 
 The coordinate isomorphism and the normalization box are available. The Haar measure comparison and the factorization of the cylinder integral remain open in the bootstrap application.
+
+## Arithmetic branch [350ceab](https://github.com/rtakloo/formalization/commit/350ceab5c7372835fc28f05fed012b50306741f2)
+
+### A22 · done · restriction of Haar measure
+
+Read bootstrap `74c13334b03d79d8f0de137b3e67334d2fc51e9a` under RUN with arithmetic parent `d872bfab0b0c3e6a068a918ce7d37c43f3682bb7`.
+
+In `UnitaryScaling` and `UnitaryDensity`, multiplication scales additive volume by the real absolute value or the square of the complex radius. The resulting measures on units from dx/|x| and 2 dx dy/‖z‖² are invariant and σ-finite, with annulus masses 2 and 4π. The value assigned by the lift at zero is immaterial by absolute continuity. `UnitaryCountable` supplies second countability for local groups and the idèles. `UnitaryUniqueness` compares an invariant measure on product coordinates to the pullback from an open subgroup using σ-finiteness and equality on one box of finite positive mass.
+
+In `UnitaryProductMeasure`, `unitary_tail_probability` supplies invariant probability on the compact tail. `unitary_product_mass` uses unit mass on each finite unit group and the archimedean integrals. `unitary_cylinder_measure` proves equality to the restricted global measure under the A21 map for every normalized family and invariant tail probability. The finite local σ-finiteness instances follow from Haar measure and local compactness with second countability. The global restriction is σ-finite by σ-compactness of the coordinates. The common nonzero finite mass forces scalar one. The compactness argument remains the A15 coordinator interface. There is no new literature input.
+
+A22 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1207 public theorems and checked 1829 references across 2421 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+The bootstrap audit checked 2,154 names and 3,297 direct references across 3,948 distinct declarations. Independent Lean checks matched all 34 imported signatures and their axiom lists. The normalized measure is identified on each cylinder. When applying `unitary_cylinder_measure`, supply `[∀ v, SigmaFinite (ν v)]` for the finite local measures. The theorem derives σ-finiteness for the restricted global measure. Tensor factorization and the application of global continuation remain open.

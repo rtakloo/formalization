@@ -956,7 +956,41 @@ run_cmd do
     `Manin.unitaryJoin_omitted,
     `Manin.unitaryJoin_additional,
     `Manin.unitaryJoin_infinity,
-    `Manin.unitary_cylinder_coordinates]
+    `Manin.unitary_cylinder_coordinates,
+    `Manin.unitaryAdic_countable,
+    `Manin.unitaryFinite_countable,
+    `Manin.unitaryIdele_countable,
+    `Manin.unitary_real_scaling,
+    `Manin.unitary_complex_scaling,
+    `Manin.unitaryLift_val,
+    `Manin.unitaryLift_ne,
+    `Manin.unitaryLift_measurable,
+    `Manin.unitaryRealBorel,
+    `Manin.unitaryComplexBorel,
+    `Manin.unitary_real_sigma,
+    `Manin.unitary_real_transport,
+    `Manin.unitary_real_integrable_iff,
+    `Manin.unitary_real_left,
+    `Manin.unitary_real_mass,
+    `Manin.unitary_complex_sigma,
+    `Manin.unitary_complex_transport,
+    `Manin.unitary_complex_integrable_iff,
+    `Manin.unitary_complex_left,
+    `Manin.unitary_complex_mass,
+    `Manin.unitary_restrict_sigmaFinite,
+    `Manin.unitary_compare_haar,
+    `Manin.unitaryIdeleBorelSpace,
+    `Manin.unitary_local_compact,
+    `Manin.unitary_tail_probability,
+    `Manin.unitary_block_mass,
+    `Manin.unitary_product_mass,
+    `Manin.unitary_product_invariant,
+    `Manin.unitary_product_sigma,
+    `Manin.unitary_cylinder_measure,
+    `Manin.unitaryTailBorel,
+    `Manin.unitary_real_countable,
+    `Manin.unitary_complex_countable,
+    `Manin.unitary_tail_countable]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2035,3 +2069,37 @@ run_cmd do
 #check Manin.unitaryJoin_additional
 #check Manin.unitaryJoin_infinity
 #check Manin.unitary_cylinder_coordinates
+#check Manin.unitaryAdic_countable
+#check Manin.unitaryFinite_countable
+#check Manin.unitaryIdele_countable
+#check Manin.unitary_real_scaling
+#check Manin.unitary_complex_scaling
+#check Manin.unitaryLift_val
+#check Manin.unitaryLift_ne
+#check Manin.unitaryLift_measurable
+#check Manin.unitaryRealBorel
+#check Manin.unitaryComplexBorel
+#check Manin.unitary_real_sigma
+#check Manin.unitary_real_transport
+#check Manin.unitary_real_integrable_iff
+#check Manin.unitary_real_left
+#check Manin.unitary_real_mass
+#check Manin.unitary_complex_sigma
+#check Manin.unitary_complex_transport
+#check Manin.unitary_complex_integrable_iff
+#check Manin.unitary_complex_left
+#check Manin.unitary_complex_mass
+#check Manin.unitary_restrict_sigmaFinite
+#check Manin.unitary_compare_haar
+#check Manin.unitaryIdeleBorelSpace
+#check Manin.unitary_local_compact
+#check Manin.unitary_tail_probability
+#check Manin.unitary_block_mass
+#check Manin.unitary_product_mass
+#check Manin.unitary_product_invariant
+#check Manin.unitary_product_sigma
+#check Manin.unitary_cylinder_measure
+#check Manin.unitaryTailBorel
+#check Manin.unitary_real_countable
+#check Manin.unitary_complex_countable
+#check Manin.unitary_tail_countable
