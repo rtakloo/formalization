@@ -2,6 +2,8 @@
 
 [The manuscript, v1, pp. 24–25](https://arxiv.org/pdf/2612.37749v1#page=25) needs a linear main term for counts prime to a finite set and cancellation for nontrivial characters. These lead to limits for translates of the weighted log-norm series. The algebraic and analytic inputs have different scopes.
 
+See [the formal application of the external inputs](RaySources.md) for the current quotient, prime convention and residue normalization.
+
 ## The class estimate
 
 Reference [37] is Gun, Ramaré and Sivaraman, *Counting ideals in ray classes*, Journal of Number Theory 243 (2023), 13–37. [Published Theorem 1, p. 14](https://ramare-olivier.github.io/Maths/CountingIdeals-jnt.pdf#page=2) and [arXiv:2208.06602v2, p. 2](https://arxiv.org/pdf/2208.06602v2#page=2) agree on the estimate used here. The notation on the next page assumes an absolute degree of at least two.
@@ -25,6 +27,6 @@ For the finite character interpretation, [Milne, *Class Field Theory*, v4.03, Ch
 
 Over ℚ the [progression count](../Manin/Progression.lean) proves an error of at most one for every positive modulus. [The series limit](../Manin/RationalIdeals.lean) then holds for every character of the unit group modulo q on positive integers prime to q. It includes q = 1 and proves the deleted Euler product by the totient identity. [Degree-one fields](../Manin/DegreeOneIdeals.lean) now use the norm-preserving bijection with those positive integers. The quotient ring equivalence identifies the unit proportion, giving the ordinary count with residue parameter one. Identifying the character with the manuscript's idèle character is a separate step.
 
-[Larger moduli](../Manin/LargerModulus.lean) allow arbitrary conductor powers over the omitted places while preserving both the indexing condition and the deleted residue. The application must still identify that conductor.
+[Larger moduli](../Manin/LargerModulus.lean) allow arbitrary conductor powers over the omitted places while preserving both the indexing condition and the deleted residue. The finite conductor is supplied by [continuity and finite order](../Manin/NarrowConductor.lean).
 
 For general unitary characters [the analytic source notes](HeckeSources.md) give the precise simple-pole Tauberian input and the global zeta integral comparison used in Lemma 8.1. The Lean deduction now obtains the three real means from these data.

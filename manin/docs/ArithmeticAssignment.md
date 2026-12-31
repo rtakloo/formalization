@@ -1,8 +1,10 @@
 # Parallel assignment for the arithmetic branch
 
-The [arithmetic branch](https://github.com/rtakloo/formalization/tree/manin/2612-37749-arithmetic) starts at [ab268d2](https://github.com/rtakloo/formalization/commit/ab268d2b657cfff152b40cd2a4caef6307267986). Its [first two checkpoints](ArithmeticProgress.md) supply ten modules on narrow classes, counts, finite conductors and character descent. The bootstrap branch copies the Lean sources at `97fc6a0` and uses its own batch audit. The finite conductor proof replaces the original open conductor entry. Verify newer work against that revision before bringing it into this branch.
+The [arithmetic branch](https://github.com/rtakloo/formalization/tree/manin/2612-37749-arithmetic) starts at [ab268d2](https://github.com/rtakloo/formalization/commit/ab268d2b657cfff152b40cd2a4caef6307267986). Its [first two checkpoints](ArithmeticProgress.md) supply ten modules on narrow classes, counts, finite conductors and character descent. The bootstrap branch copies the Lean sources at `97fc6a0` and uses its own batch audit. The finite conductor proof replaces the original open conductor entry. The [third checkpoint](https://github.com/rtakloo/formalization/commit/8a5f967eceb747a9d1774429e1216c4364e683ab) adds finite character cancellation in absolute degree one. Its local adaptation of the prime splitting theorem uses the existing Section 6 proof here. Compare subsequent additions against this third revision.
 
-## Scope
+See the [arithmetic queue](ArithmeticQueue.md) for the current unitary assignments following the initial narrow class work.
+
+## Initial scope
 
 Use a separate checkout. Read [AGENTS.md](../AGENTS.md), the register, [the ideal source notes](IdealSources.md) and [the analytic source notes](HeckeSources.md). The main checkout continues Sections 5–6. The arithmetic checkout owns new `Manin/Narrow*.lean` modules for Lemmas 3.3 and 8.1 and its own `docs/ArithmeticProgress.md`.
 

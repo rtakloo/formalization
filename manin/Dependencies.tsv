@@ -289,7 +289,7 @@ slice-push-limit	reduction	checked	(4.8)	Manin.vagueSlice_of_products	slice-prod
 full-vague	reduction	checked	(4.8)	Manin.vagueSlice_of_translated	slice-push-limit,haar-factor,quotient,vague	All compact tests from translated interior rays, boxes and geometric data
 grs	literature	reference	[37] Theorem 1	-	-	Narrow ray class counts in degree at least two, reviewed in docs/IdealSources.md
 ray-descent	literature	reference	Milne CFT V.4.6	-	-	Ray class interpretation of the finite idèle quotient, reviewed in docs/IdealSources.md
-ray-input	data	open	Lemma 3.3	-	grs,ray-descent	Identify ideals, conductor, finite character quotient and residue normalization. Treat degree one separately
+ray-input	data	open	Lemma 3.3	-	grs,ray-descent,rmod-limits	Match the actual geometric character data and the omitted prime support to the finite order application
 power-saving	lemma	checked	Lemma 3.3	Manin.tendsto_count_of_power_saving	-	An error of order X raised to one minus a positive exponent gives a normalized limit
 norm-windows	data	open	(3.4)	-	ideal-norm,ideal-membership	Identify coprimality to the chosen modulus with omission of the prescribed finite places
 ideal-count	lemma	checked	Lemma 3.3	Manin.ideal_count_bound	-	Linear bound from the counting limit for all positive real thresholds
@@ -323,7 +323,7 @@ first-contacts	paper	open	Lemma 3.2	-	geometry,contact-reduction,branch-norm,pai
 prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers,larger-away,good-row-factors	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
 ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row,expand-tensor,expand-ideal,expand-missing	Identify the geometric expansion with ideals supported over the given places
 ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique,borel-fields	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation	Prove the tensor limits, uniform bound, convolution and mass normalization
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation,ray-input,fchar-specialize,fchar-local,fchar-bounds	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -346,7 +346,7 @@ rational-series	reduction	checked	Lemma 3.3	Manin.tendsto_coprime_series	coprime
 ideal-norm	lemma	checked	(3.4)	Manin.one_le_idealNorm	-	Positive integral absolute norm
 ideal-finite	lemma	checked	(3.4)	Manin.finite_idealNorm_le	-	Finiteness of nonzero integral ideals prime to the modulus below any cutoff
 ideal-membership	lemma	checked	(3.4)	Manin.mem_normWindow	ideal-finite	Exact norm-window membership
-field-estimate	reduction	checked	Lemma 3.3	Manin.rayClassCount_of_estimate	ray-count-input,ray-input	Use the fixed-modulus error bound on concrete ideals in degree at least two
+field-estimate	reduction	checked	Lemma 3.3	Manin.rayClassCount_of_estimate	ray-count-input,rmod-coefficient	Use the fixed-modulus error bound on concrete ideals in degree at least two
 field-series	reduction	checked	Lemma 3.3	Manin.tendsto_numberField_series	field-estimate,ideal-norm,ideal-membership,ray-series	Series limit on actual ideals from the given class map and estimate
 unit-ratio	lemma	checked	Lemma 3.3	Manin.card_units_ratio_of_kernel	-	Proportion of units in a finite ring when the nonunits form the kernel
 power-unit	lemma	checked	Lemma 3.3	Manin.isUnit_of_prime_power_iff	-	Reduction modulo the maximal ideal detects units modulo any positive power
@@ -664,9 +664,9 @@ one-classes	lemma	checked	Lemma 3.3	Manin.degreeOne_rayClassCount	one-residue,ra
 one-count	lemma	checked	Lemma 3.3	Manin.tendsto_degreeOne_count	ray-count,one-classes	Count of ideals prime to an arbitrary degree-one modulus
 field-correction	lemma	checked	Lemma 3.3	Manin.fieldRow_correction	extension-zeta,zeta-inverse,relative-norm	Good-place mass correction is the inverse local zeta value
 field-count-row	lemma	checked	Lemma 3.3	Manin.validRow_field_of_count	residue-modulus-complex,arithmetic-row,ideal-coordinate	Trivial prime row from the ordinary ideal count
-field-estimate-row	reduction	checked	Lemma 3.3	Manin.validRow_field_of_estimate	field-count-row,ray-count,field-estimate,ray-input	Trivial prime row from the higher-degree estimate
+field-estimate-row	reduction	checked	Lemma 3.3	Manin.validRow_field_of_estimate	field-count-row,ray-count,field-estimate,rmod-coefficient	Trivial prime row from the higher-degree estimate
 field-corrections	lemma	checked	Lemma 3.3	Manin.rowCorrection_field	field-correction	Product of the corrections across all extension fields
-field-count-all	reduction	checked	Lemma 3.3	Manin.tendsto_field_count	one-count,ray-count,field-estimate,ray-input	Ordinary ideal count by absolute degree
+field-count-all	reduction	checked	Lemma 3.3	Manin.tendsto_field_count	one-count,ray-count,field-estimate,rmod-coefficient	Ordinary ideal count by absolute degree
 field-valid	reduction	checked	Lemma 3.3	Manin.validRow_field	field-count-row,field-count-all	Validity of the trivial row in both degree ranges
 field-valid-one	reduction	checked	Lemma 3.3	Manin.validRow_field_degreeOne	field-valid	Degree-one row with no character estimate
 infinite-ones	lemma	checked	Lemma 3.3	Manin.prod_exceptionalZeta_inv	-	The archimedean local factors contribute one
@@ -1323,7 +1323,7 @@ nil-orbit-polynomial	lemma	checked	Corollary 6.4	Manin.orbit_eq_of_polynomial_ch
 nil-chart-fraction	lemma	checked	Corollary 6.4	Manin.chart_algebraic_of_fraction	-	Descend algebraicity from the fraction fields to the ring of chart coordinates
 nil-algebraic-null	lemma	checked	Corollary 6.4	Manin.boundary_algebraic_charts_null	nil-polynomial-chart,nil-chart-algebraic	Prove boundary nullity from algebraic equations and absolute continuity in charts
 nil-finite-extension-null	lemma	checked	Corollary 6.4	Manin.boundary_finite_extension_charts_null	nil-algebraic-null,nil-chart-fraction	Use finite extensions of coordinate fields to give boundary nullity in charts
-nil-adelic-realization	data	open	Corollary 6.4	Manin.NilPresentation	nil-volume-present,nil-reference-one,nil-artin-index,nil-orbit-criterion,nil-finite-extension-null,first-contacts,ray-input,geometry	Construct the restricted product presentations, identify local Haar measures and compare the global product with the geometric Peyre measure
+nil-adelic-realization	data	open	Corollary 6.4	Manin.NilPresentation	nil-volume-present,nil-reference-one,nil-artin-index,nil-orbit-criterion,nil-finite-extension-null,first-contacts,rmod-coefficient,geometry	Construct the restricted product presentations, identify local Haar measures and compare the global product with the geometric Peyre measure
 nil-generator-level	lemma	checked	Corollary 6.4	Manin.sliceLevel_of_centralGenerator	-	Extract the original compact character and all but finitely many local invariances of a central generator
 nil-generator-larger	lemma	checked	Corollary 6.4	Manin.sliceLevel_of_centralGenerator_extend	nil-generator-level	Enlarge the finite set to include any prescribed exceptions
 nil-orbit-ratio	lemma	checked	Corollary 6.4	Manin.orbit_mass_eq_ratio	nil-probability-map,tube-subset	Normalize the pushed measure of an orbit subset by the raw total mass
@@ -1728,9 +1728,8 @@ narrow-eq	lemma	checked	Lemma 3.3	Manin.narrowClass_eq_iff	narrow-refl,narrow-sy
 narrow-onto	lemma	checked	Lemma 3.3	Manin.narrowClass_surjective	narrow-eq	Every quotient class has an integral representative
 narrow-mult	lemma	checked	Lemma 3.3	Manin.narrowClass_multiplicative	narrow-product,narrow-onto	Unit and product laws on allowed ideals
 narrow-finite	lemma	checked	Lemma 3.3	Manin.narrowClass_finite	narrow-onto	Use ordinary ideal classes, residues and signs
-narrow-grs	data	open	[37] Theorem 1	-	grs,narrow-integral	Specialize the literature statement as NarrowGRS with full zeta normalization
-narrow-residue	reduction	checked	Lemma 3.3	Manin.narrow_residue_limit	narrow-grs	Full Dedekind zeta residue as a right limit
-narrow-estimate	reduction	checked	Lemma 3.3	Manin.narrow_estimate	narrow-grs,narrow-window,narrow-onto	Count the actual narrow classes with nonnegative error constants
+narrow-residue	reduction	checked	Lemma 3.3	Manin.narrow_residue_limit	rmod-coefficient	Full Dedekind zeta residue as a right limit
+narrow-estimate	reduction	checked	Lemma 3.3	Manin.narrow_estimate	rmod-coefficient,narrow-window,narrow-onto	Count the actual narrow classes with nonnegative error constants
 narrow-input	reduction	checked	Lemma 3.3	Manin.narrow_field_input	narrow-estimate	Supply the higher degree branch of FieldCountInput
 narrow-count	reduction	checked	Lemma 3.3	Manin.narrow_field_count	narrow-input,field-count-all	Ordinary count with omitted Euler factors
 narrow-mean	reduction	checked	Lemma 8.1	Manin.narrow_character_mean	narrow-estimate,field-estimate,ray-cancel	Mean zero for nontrivial narrow class characters
@@ -1745,8 +1744,7 @@ narrow-window	lemma	checked	Lemma 3.3	Manin.narrow_window	narrow-local	Identify 
 narrow-denominator	lemma	checked	Lemma 3.3	Manin.narrowFraction_denominator	away-coprime	Separate positive and negative exponents of every fractional ideal coprime to the modulus
 narrow-integral	lemma	checked	Lemma 3.3	Manin.narrowFraction_integral	narrow-denominator,narrow-representative	Integral representatives for all source classes
 narrow-uniformizer	lemma	checked	Lemma 8.1	Manin.narrow_uniformizer_exists	narrow-single	Construct an idele with additive valuation one at the chosen prime and ones elsewhere
-narrow-milne	data	open	Milne CFT V.4.6	-	ray-descent,narrow-integral,narrow-ratios	Valuation isomorphism on the full idele quotient with the specified orientation
-narrow-descent	reduction	checked	Lemma 8.1	Manin.narrow_descent	narrow-milne	Descend a character killing the diagonal and modulus subgroup and preserve nontriviality
+narrow-descent	reduction	checked	Lemma 8.1	Manin.narrow_descent	rmod-compare	Descend a character killing the diagonal and modulus subgroup and preserve nontriviality
 narrow-idele-mean	reduction	checked	Lemma 8.1	Manin.narrow_idele_mean	narrow-descent,narrow-uniformizer,narrow-mean,narrow-mult,ideal-mult-comp,ideal-mult-prod	Mean zero for the multiplicative extension of the uniformizer values
 narrow-depth	lemma	checked	Lemma 8.1	Manin.narrowLocalUnits_of_dvd	-	Compare the local conditions under enlargement of a conductor
 narrow-conductor	reduction	checked	Lemma 8.1	Manin.narrow_conductor_limits	narrow-depth,narrow-count,narrow-idele-mean,larger-factors	Enlarge a conductor bound over the omitted places and recover both means
@@ -1757,3 +1755,44 @@ narrow-convergence	lemma	checked	Lemma 8.1	Manin.narrow_idele_tendsto	-	Converge
 narrow-exists	lemma	checked	Lemma 8.1	Manin.narrow_conductor_exists	narrow-infinity,narrow-adic,narrow-convergence,narrow-single	Discharge narrow-conductor-choice by continuity and finite order
 narrow-finite-descent	reduction	checked	Lemma 8.1	Manin.narrow_finite_descent	narrow-exists,narrow-descent,narrow-depth,narrow-uniformizer,narrow-mult,ideal-mult-comp,ideal-mult-prod	Compare every allowed uniformizer and ideal weight in any degree
 narrow-finite-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits	narrow-exists,narrow-conductor,larger-support,modulus-support	Recover both limits for a continuous finite order character with the prescribed omissions
+narrow-one-split	lemma	checked	Lemma 8.1	Manin.narrowOne_split	nil-degree-one-split	A unique prime over each rational prime in absolute degree one
+narrow-one-class	lemma	checked	Lemma 8.1	Manin.narrowOne_class_eq	one-bijection,narrow-eq,one-generator	Positive norm generators with equal residues represent the same narrow class
+narrow-one-zeta	lemma	checked	Lemma 3.3	Manin.narrowOne_residue_limit	one-generator,one-span-norm	Reindex the full ideal series and use the real Riemann zeta limit
+narrow-one-residue	lemma	checked	Lemma 3.3	Manin.narrowOne_residue	narrow-one-zeta	Identify the full degree-one residue with one
+narrow-one-pullback	lemma	checked	Lemma 8.1	Manin.narrowOne_pullback	narrow-one-class,narrow-onto,one-bijection	Pull a nontrivial narrow character back to residue units using positive lifts
+narrow-one-mean	lemma	checked	Lemma 8.1	Manin.narrowOne_character_mean	narrow-one-pullback,one-classes,ray-cancel	Cancel nontrivial narrow characters on the actual ideal norm windows
+narrow-one-limits	reduction	checked	Lemma 8.1	Manin.narrowOne_finite_limits	narrow-one-split,narrow-one-residue,narrow-one-mean,narrow-finite-descent,larger-support,modulus-support,larger-factors,one-count	Obtain degree-one counts and finite-order cancellation with exactly the omitted primes
+narrow-all-limits	reduction	checked	Lemma 8.1	Manin.narrow_finite_limits_all	narrow-one-limits,narrow-finite-limits	Unify degrees with GRS guarded by absolute degree at least two
+rmod-depth	lemma	checked	Lemma 8.1	Manin.ray_aligned_unit	-	Positive conductor depth forces a local unit at that prime
+rmod-one	lemma	checked	Lemma 8.1	Manin.ray_aligned_one	-	The identity has positive real components and all required conductor depths
+rmod-mul	lemma	checked	Lemma 8.1	Manin.ray_aligned_mul	rmod-depth	The conductor and sign conditions are multiplicative
+rmod-inv	lemma	checked	Lemma 8.1	Manin.ray_aligned_inv	rmod-depth	The conductor and sign conditions are stable under inversion
+rmod-units	lemma	checked	Lemma 8.1	Manin.ray_local_units_iff	-	Recover the local subgroup by adding the unit condition at all finite primes
+rmod-real	lemma	checked	Lemma 8.1	Manin.ray_real_place	-	Every real embedding arises from a real infinite place
+rmod-diagonal	lemma	checked	Lemma 8.1	Manin.ray_diagonal_iff	rmod-real	Match the diagonal condition with the principal narrow generator
+rmod-closure	lemma	checked	Lemma 8.1	Manin.ray_unit_closure	-	Identify the subgroup generated by the local units
+rmod-kernel	reduction	checked	Lemma 8.1	Manin.ray_kernel_iff	rmod-closure,rmod-mul,rmod-inv,rmod-units,rmod-diagonal,rmod-one	Identify the kernel restricted to the modulus subgroup with the product of principal and local factors
+rmod-prime	lemma	checked	Lemma 8.1	Manin.ray_uniformizer_aligned	-	A uniformizer away from the modulus lies in the modulus subgroup
+rmod-sign	lemma	checked	Lemma 8.1	Manin.ray_uniformizer_count	-	Compute the positive exponent of the ideal of an allowed uniformizer
+rmod-surjective	lemma	checked	Lemma 8.1	Manin.ray_aligned_surjective	ray-descent	Use representatives modulo the diagonal to reach the full idèle quotient
+rmod-compare	reduction	checked	Lemma 8.1	Manin.ray_milne_comparison	rmod-kernel,rmod-surjective,rmod-prime,rmod-sign,ray-descent,narrow-integral,narrow-ratios	Combine the two parts of the modulus theorem and verify the orientation on primes
+rmod-totient	lemma	checked	Lemma 3.3	Manin.grs_totient_eq	ideal-totient	Match the source product with the cardinality of the group of units
+rmod-coefficient	lemma	checked	Lemma 3.3	Manin.grs_narrow_input	rmod-totient,narrow-window,grs,grs-zeta,narrow-integral,narrow-ratios	Match the count indexed by narrow classes with the count indexed by representatives
+rmod-limits	lemma	checked	Lemma 8.1	Manin.ray_literature_limits	narrow-all-limits,rmod-compare,rmod-coefficient	Apply the external results at the conductor supplied by continuity and finite order
+grs-zeta	literature	reference	[37] §2.2	-	-	Simple pole of the full Dedekind zeta series restricted to the real right limit, reviewed in docs/RaySources.md
+fchar-mult	lemma	checked	Lemma 3.3	Manin.narrowIdealWeight_multiplicative	away-recover,narrow-uniformizer	Multiplicativity of the ideal weight from the idèle evaluations
+fchar-prime	lemma	checked	Lemma 3.3	Manin.narrowIdealWeight_prime	narrow-uniformizer	Identify the prime weight with the value at the chosen uniformizer
+fchar-norm	lemma	checked	Lemma 3.3	Manin.norm_narrowIdealWeight	narrow-uniformizer	Finite exponent implies norm one on all ideals
+fchar-euler	lemma	checked	Lemma 3.3	Manin.eulerCoordinate_narrowIdealWeight	ideal-coordinate,fchar-mult,fchar-norm	Construct the zero mean Euler coordinate from the count and twisted mean
+fchar-valid	lemma	checked	Lemma 3.3	Manin.validRow_narrowIdealWeight	prime-support-row,fchar-norm,fchar-euler	Regroup the coordinate over the base primes
+fchar-enlarged	reduction	checked	Lemma 3.3	Manin.narrow_finite_valid_row	rmod-limits,modulus-support,modulus-away,fchar-valid	Obtain the zero row at the conductor using the count and cancellation for the same modulus
+fchar-same	lemma	checked	Lemma 3.3	Manin.finite_weight_same_prime	fchar-prime	The chosen idèle at a given prime does not depend on the ambient modulus
+fchar-row	lemma	checked	Lemma 3.3	Manin.finite_row_modulus	fchar-same	The arithmetic row depends only on the omitted prime support
+fchar-original	lemma	checked	Lemma 3.3	Manin.finite_character_row	modulus-away,fchar-enlarged,fchar-row	Recover the zero mean row for the original modulus
+fchar-bounds	lemma	checked	Lemma 3.3	Manin.finite_twist_bounds	fchar-mult,fchar-norm	Prove the bounds used in the Borel identity for all three finite twist cases
+fchar-twist	reduction	checked	Lemma 3.3	Manin.validRow_finite_twist	missing-row,residue-modulus-complex,field-valid,fchar-original	Validate a row in the missing, untwisted and finite character cases
+fchar-vanish	reduction	checked	Lemma 3.3	Manin.finite_volume_of_fields_zero	norm-reference,field-valid,fchar-twist,row-limit,twist-zero,residue-zero	Prove the zero limit for compact tests with ordinary counts and both local estimates
+fchar-independent	lemma	checked	Lemma 3.3	Manin.finite_uniformizer_independent	-	Single-place unramifiedness identifies any two normalizations of additive order one
+fchar-local	lemma	checked	Lemma 3.3	Manin.finite_weight_uniformizer	fchar-prime,fchar-independent,narrow-uniformizer	Evaluate the prime weight at any admissible local uniformizer
+fchar-count	lemma	checked	Lemma 3.3	Manin.finite_field_count_input	narrow-one-residue,narrow-input,rmod-coefficient	Supply the ordinary count in every degree with the elementary normalization in degree one
+fchar-specialize	lemma	checked	Lemma 3.3	Manin.finite_volume_of_narrow_zero	norm-reference,fchar-vanish,fchar-count	Apply the vanishing theorem from narrow class inputs and the two local estimates
