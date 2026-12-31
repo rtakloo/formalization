@@ -1501,3 +1501,49 @@ run_cmd do
 #print axioms Manin.unitary_mark_second_reciprocal
 #check Manin.unitary_mark_pair_weights
 #print axioms Manin.unitary_mark_pair_weights
+#check Manin.unitary_mark_prior_division
+#print axioms Manin.unitary_mark_prior_division
+#check Manin.unitary_mark_prior_test
+#print axioms Manin.unitary_mark_prior_test
+#check Manin.unitary_mark_probability_nonneg
+#print axioms Manin.unitary_mark_probability_nonneg
+#check Manin.unitary_mark_probability
+#print axioms Manin.unitary_mark_probability
+#check Manin.unitary_mark_probability_sum
+#print axioms Manin.unitary_mark_probability_sum
+#check Manin.unitary_mark_fixed_exact
+#print axioms Manin.unitary_mark_fixed_exact
+#check Manin.unitary_mark_divided_bound
+#print axioms Manin.unitary_mark_divided_bound
+#check Manin.unitary_mark_fixed_error
+#print axioms Manin.unitary_mark_fixed_error
+#check Manin.unitary_mark_forget_error
+#print axioms Manin.unitary_mark_forget_error
+#check Manin.unitary_mark_fixed_unmarked
+#print axioms Manin.unitary_mark_fixed_unmarked
+#check Manin.unitary_mark_ratio_uniform
+#print axioms Manin.unitary_mark_ratio_uniform
+#check Manin.unitary_mark_fixed_uniform
+#print axioms Manin.unitary_mark_fixed_uniform
+#check Manin.unitary_mark_fixed_limit
+#print axioms Manin.unitary_mark_fixed_limit
+#check Manin.unitary_mark_pair_mass
+#print axioms Manin.unitary_mark_pair_mass
+#check Manin.unitary_mark_diagonal_primes
+#print axioms Manin.unitary_mark_diagonal_primes
+#check Manin.unitary_mark_L1_sq
+#print axioms Manin.unitary_mark_L1_sq
+#check Manin.unitary_mark_weight_uniform
+#print axioms Manin.unitary_mark_weight_uniform
+#check Manin.unitary_mark_moments_uniform
+#print axioms Manin.unitary_mark_moments_uniform
+#check Manin.unitary_mark_grid_loss
+#print axioms Manin.unitary_mark_grid_loss
+#check Manin.unitary_mark_grid_margins
+#print axioms Manin.unitary_mark_grid_margins
+#check Manin.unitary_mark_grid_limits
+#print axioms Manin.unitary_mark_grid_limits
+#check Manin.unitary_mark_moments_limit
+#print axioms Manin.unitary_mark_moments_limit
+#check Manin.unitary_mark_fixed_moments
+#print axioms Manin.unitary_mark_fixed_moments
