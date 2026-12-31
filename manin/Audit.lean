@@ -716,7 +716,26 @@ run_cmd do
     `Manin.scheme_contact_subset_range,
     `Manin.scheme_contact_image_preimage,
     `Manin.map_cond_on_image,
-    `Manin.scheme_contact_cond]
+    `Manin.scheme_contact_cond,
+    `Manin.unitary_trivial_windows,
+    `Manin.unitary_enlarged_windows,
+    `Manin.unitary_family_windows,
+    `Manin.unitary_family_global,
+    `Manin.unitary_half_gaussian,
+    `Manin.unitary_real_mellin,
+    `Manin.unitary_real_integral,
+    `Manin.unitary_real_integrable,
+    `Manin.unitary_complex_mellin,
+    `Manin.unitary_complex_integral,
+    `Manin.unitary_complex_integrable,
+    `Manin.unitary_mellin_all,
+    `Manin.unitary_arch_integral,
+    `Manin.unitary_frequency,
+    `Manin.unitary_real_parameter,
+    `Manin.unitary_complex_parameter,
+    `Manin.unitary_matches_exists,
+    `Manin.unitary_simultaneous,
+    `Manin.mellin_volume_zero]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -1555,3 +1574,22 @@ run_cmd do
 #check Manin.scheme_contact_image_preimage
 #check Manin.map_cond_on_image
 #check Manin.scheme_contact_cond
+#check Manin.unitary_trivial_windows
+#check Manin.unitary_enlarged_windows
+#check Manin.unitary_family_windows
+#check Manin.unitary_family_global
+#check Manin.unitary_half_gaussian
+#check Manin.unitary_real_mellin
+#check Manin.unitary_real_integral
+#check Manin.unitary_real_integrable
+#check Manin.unitary_complex_mellin
+#check Manin.unitary_complex_integral
+#check Manin.unitary_complex_integrable
+#check Manin.unitary_mellin_all
+#check Manin.unitary_arch_integral
+#check Manin.unitary_frequency
+#check Manin.unitary_real_parameter
+#check Manin.unitary_complex_parameter
+#check Manin.unitary_matches_exists
+#check Manin.unitary_simultaneous
+#check Manin.mellin_volume_zero

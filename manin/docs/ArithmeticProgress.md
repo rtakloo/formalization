@@ -205,3 +205,59 @@ A11 passed independent mathematical review, serial direct Lean checks and indepe
 The [ordinary count](../Manin/PoleCount.lean) applies the same Tauberian theorem at z = 0 to the deleted zeta function. The residue is the full pole coefficient multiplied by the inverse local factors at the omitted primes, in every degree. This argument requires no ray class estimate. The separate ray class argument for finite-order characters remains available.
 
 For [a fixed finite family](../Manin/CommonRows.lean), choose the common exceptional set before enumerating the remaining places. Every enlargement works. The analytic specializations are used on nontrivial rows. For the trivial character use the ordinary row with its correct residue. [The product-test application](../Manin/CharacterVolume.lean) gives a zero limit as soon as one boundary character is nontrivial. It keeps the untwisted and twisted local estimates, unramifiedness outside the chosen set, the restricted product model and the stated analytic inputs explicit. Comparing the characters with those induced by the boundary cocharacters and matching the actual local measures and first-contact phases remain geometric tasks.
+
+## Arithmetic branch [fef6de2](https://github.com/rtakloo/formalization/commit/fef6de2b8f267e2b06b60a402ded0caf9ae2fdd1), [5c05860](https://github.com/rtakloo/formalization/commit/5c05860bf960a47c622713401aaf089af53fe22b) and [1e28693](https://github.com/rtakloo/formalization/commit/1e28693704b29e40d24a3fdca21e65a08e1ffbec)
+
+### A12 · done · simultaneous norm windows
+
+Read bootstrap `5384e8626a20ea475e8bde92be4b1233b291f083` under RUN with arithmetic parent `12dfd72b0e57a1706b2b0d58983b1054b599d2bd`.
+
+In `UnitaryTrivial.lean`, `unitary_trivial_windows` uses `UnitaryFullZeta` and `SimplePoleTauberian` with the zero perturbation to count the actual norm windows. Both means equal the deleted residue in the limit. This needs neither a character comparison nor GRS.
+
+In `UnitaryFamily.lean`, `unitary_enlarged_windows` transports the comparison for a nontrivial character and proves both limits. `unitary_family_windows` starts from individual admissible moduli, requiring `UnitaryTate` only for nontrivial characters. After a common enlargement every larger base set works, with the exact product of inverse extension factors in the ordinary residue. `UnitaryWindowResult` gives zero for both nontrivial means and the enlarged residue for the trivial character.
+
+`unitary_family_global` chooses admissible moduli by continuity and applies A09 to continuous unitary characters trivial on principal idèles and the positive diagonal. Its explicit inputs are `UnitaryFullZeta`, `UnitaryLocalData`, `UnitaryMellin`, `UnitaryContinuation`, `UnitaryFactorization` and `SimplePoleTauberian` as documented at A09. The set depends on the family and the limits are pointwise.
+
+A12 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1091 public theorems and checked 1653 references across 2078 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### A13 · done · real Gaussian Mellin integral
+
+Read bootstrap `5384e8626a20ea475e8bde92be4b1233b291f083` under RUN with arithmetic parent `fef6de2b8f267e2b06b60a402ded0caf9ae2fdd1`.
+
+In `UnitaryReal.lean`, `unitary_half_gaussian` substitutes the square and scales the Gamma integral on the positive half-line. `unitary_real_mellin` uses reflection and evenness to recover the integral on the line. The half-lines are disjoint, with zero included on the nonpositive side. The integrand there has value zero at zero by division by zero in Lean, and the singleton is null. Combining powers only requires strictly positive arguments.
+
+`unitary_real_integral` evaluates the actual signed test for both parities and all real shifts with dx/|x| when Re(s) > 1. `unitary_real_integrable` proves integrability from the nonzero value of the Bochner integral, since Mathlib assigns zero to a nonintegrable function. No literature hypothesis is required.
+
+### A14 · done · complex Gaussian and joint evaluation
+
+Read bootstrap `5384e8626a20ea475e8bde92be4b1233b291f083` under RUN with arithmetic parent `fef6de2b8f267e2b06b60a402ded0caf9ae2fdd1`.
+
+In `UnitaryComplex.lean`, `unitary_complex_mellin` uses polar coordinates with angular length 2π, the Jacobian r and density 2/r². The radial substitution from A13 gives π times Deligne’s Γℂ at s + |m|/2 + it. `unitary_complex_integral` checks the angular factor for every integer m and handles zero separately. `unitary_complex_integrable` obtains integrability from nonvanishing as in A13.
+
+`unitary_mellin_all` proves `UnitaryMellin` without hypotheses. `unitary_arch_integral` now identifies the full Gaussian product with `unitaryGamma` in Re(s) > 1. This removes the A09 and A12 Mellin premise without changing their interfaces.
+
+A13 and A14 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1100 public theorems and checked 1665 references across 2094 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### A15 · done · archimedean parameters
+
+Read bootstrap `8a43bab472e25fc5e720364ca77a8d5a6de3e4c8` under RUN with arithmetic parent `5c05860bf960a47c622713401aaf089af53fe22b`.
+
+In `UnitaryFrequency.lean`, `unitary_frequency` matches the argument of a continuous unitary character of the real line at a small positive number. Its agreement subgroup with the resulting exponential is dense. A least positive agreement point would have a smaller half with the same image under both characters, since their squares agree and the real parts select the same square root. Continuity extends agreement everywhere.
+
+In `UnitaryParameters.lean`, `unitary_real_parameter` separates the sign at −1 from the positive line. `unitary_complex_parameter` obtains the integer angular frequency from periodicity at 2π and divides the radial frequency by two for the squared norm. In `UnitaryComponents.lean`, `unitary_matches_exists` splits the infinite idèle into individual components and proves the parameter clause of `UnitaryLocalData`. No character classification theorem remains as an assumption. The separate compactness clause is supplied by `Manin.valuation_integer_compact` in the coordinator’s `Manin/ValuationCompact.lean` at the above bootstrap revision.
+
+### A16 · done · normalized comparison for the family
+
+Read bootstrap `8a43bab472e25fc5e720364ca77a8d5a6de3e4c8` under RUN with arithmetic parent `5c05860bf960a47c622713401aaf089af53fe22b`.
+
+In `UnitarySimultaneous.lean`, `unitary_simultaneous` chooses a common set after fixing the characters. For every further enlargement it proves unramifiedness and the exact ordinary residue with the inverse extension factors at precisely those omitted places. It supplies the comparison and both zero means in the nontrivial case, and both ordinary residue limits for the trivial character. There is no assertion of uniformity across characters.
+
+The character hypotheses are continuity, unit modulus, and triviality on principal idèles and the positive archimedean diagonal. A13–A15 supply both Mellin evaluations and all archimedean parameters. The remaining analytic inputs are `UnitaryFullZeta`, `UnitaryContinuation` and `UnitaryFactorization` per field and `SimplePoleTauberian`, in the precise A09 normalizations. The explicit local compactness argument is the A15 coordinator interface. Neither `UnitaryTate` nor any cancellation limit is a premise.
+
+A15 and A16 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1105 public theorems and checked 1672 references across 2118 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### Application to the vanishing row
+
+The bootstrap proof of [the trivial windows](../Manin/UnitaryTrivial.lean) uses the existing deleted pole count with the same statement as on the arithmetic branch. The family result is pointwise for each fixed family and support. The residue must be recomputed when the support changes.
+
+[The Gaussian application](../Manin/MellinVolume.lean) removes the parameter classification and radial integral hypotheses from the product-test zero limit. The remaining global continuation, product factorization, ordinary pole, simple-pole Tauberian theorem and the geometric and local hypotheses are explicit. The formulas in the real and complex tests use the multiplicative measures dx/|x| and 2 dx dy/|z|².
