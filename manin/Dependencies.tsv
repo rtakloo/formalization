@@ -1331,3 +1331,15 @@ unitary-identity-density	lemma	checked	§19	Manin.unitary_identity_density	-	Ide
 unitary-chebotarev	literature	reference	Thorner–Zaman (1.1)–(1.2), Sutherland §7.3	Manin.UnitaryChebotarev	-	Effective class counts over the rational base with Frobenius orders equal to residue degrees
 unitary-split-count-apply	reduction	checked	§19	Manin.unitary_split_estimate	unitary-chebotarev,unitary-identity-primes,unitary-identity-density,unitary-li-bound,unitary-li-linear,unitary-exceptional-decay,unitary-cheb-decay	Fixed extension split count with log squared saving
 unitary-exclude-count	lemma	checked	§19	Manin.unitary_exclude_estimate	unitary-scale-top	Finite exclusions preserve the prime estimate
+unitary-mem-below	lemma	checked	§19	Manin.unitary_mem_below	-	Strict real upper endpoint
+unitary-mem-window	lemma	checked	§19	Manin.unitary_mem_window	unitary-mem-below	Exact half-open window with positive integer indices
+unitary-below-mono	lemma	checked	§19	Manin.unitary_below_mono	unitary-mem-below	Monotonicity in the upper bound
+unitary-boundary	lemma	checked	§19	Manin.unitary_boundary	unitary-mem-below	Separate the possible integer at the upper endpoint
+unitary-below-count	lemma	checked	§19	Manin.unitary_below_estimate	unitary-boundary,unitary-scale-top	Strict inequality preserves the quantitative count
+unitary-window-ratio	lemma	checked	§19	Manin.unitary_window_ratio	unitary-below-count,unitary-below-mono	Count in a fixed-ratio half-open window
+unitary-split-ratio-apply	reduction	checked	§19	Manin.unitary_split_window_ratio	unitary-window-ratio,unitary-split-count-apply,unitary-exclude-count,unitary-chebotarev	Apply the interval count with finitely many split primes excluded
+unitary-count-div	lemma	checked	§19	Manin.unitary_count_div_top	-	The prime count divided by x vanishes
+unitary-error-limit	lemma	checked	§19	Manin.unitary_error_limit	-	Integrable counting discrepancy divided by x squared
+unitary-reciprocal-limit	lemma	checked	§19	Manin.unitary_reciprocal_limit	unitary-error-limit,unitary-count-div,unitary-boundary	Partial summation with a constant and a vanishing remainder at a strict endpoint
+unitary-window-mass	lemma	checked	§19	Manin.unitary_window_mass	unitary-reciprocal-limit,unitary-below-mono	Uniform reciprocal sum for every larger upper endpoint
+unitary-split-mass-apply	reduction	checked	§19	Manin.unitary_split_window_mass	unitary-window-mass,unitary-exclude-count,unitary-split-count-apply,unitary-chebotarev	Uniform reciprocal sum for split primes with exclusions

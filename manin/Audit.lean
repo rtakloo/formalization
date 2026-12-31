@@ -1039,3 +1039,27 @@ run_cmd do
 #print axioms Manin.unitary_split_estimate
 #check Manin.unitary_exclude_estimate
 #print axioms Manin.unitary_exclude_estimate
+#check Manin.unitary_mem_below
+#print axioms Manin.unitary_mem_below
+#check Manin.unitary_mem_window
+#print axioms Manin.unitary_mem_window
+#check Manin.unitary_below_mono
+#print axioms Manin.unitary_below_mono
+#check Manin.unitary_boundary
+#print axioms Manin.unitary_boundary
+#check Manin.unitary_below_estimate
+#print axioms Manin.unitary_below_estimate
+#check Manin.unitary_window_ratio
+#print axioms Manin.unitary_window_ratio
+#check Manin.unitary_split_window_ratio
+#print axioms Manin.unitary_split_window_ratio
+#check Manin.unitary_count_div_top
+#print axioms Manin.unitary_count_div_top
+#check Manin.unitary_error_limit
+#print axioms Manin.unitary_error_limit
+#check Manin.unitary_reciprocal_limit
+#print axioms Manin.unitary_reciprocal_limit
+#check Manin.unitary_window_mass
+#print axioms Manin.unitary_window_mass
+#check Manin.unitary_split_window_mass
+#print axioms Manin.unitary_split_window_mass

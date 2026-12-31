@@ -336,3 +336,17 @@ The external input packages the order of an unramified Frobenius representative 
 unitary_split_estimate bounds the discrepancy from x/(n log x) by a constant times x/(log x)² for all sufficiently large real x. The threshold may depend on the field and its fixed exceptional zero. UnitaryLi proves the needed logarithmic integral estimates by differentiation and UnitaryDecay absorbs both errors. unitary_exclude_estimate loses at most the cardinality of an arbitrary fixed finite set, absorbed by the same scale. The counting convention includes the upper endpoint. Neither window formula is an input.
 
 A29 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1243 public theorems and checked 1909 references across 2522 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A30 · done · fixed-ratio half-open prime counts
+
+Read bootstrap `171d063f3b5d28fe240931f5b0e747531fd420ba` under RUN with arithmetic parent `ae695d34d9f4f3e02e89f2a59649913b943e45ca`.
+
+UnitaryPrimeWindow defines the positive elements of a set strictly below a real cutoff and differences of these sets. unitary_mem_window proves that a lower-endpoint prime belongs while an upper-endpoint prime is omitted. unitary_boundary isolates at most one integer when passing from ≤ to <. In UnitaryRatio the estimate survives this change. For every fixed 0 < a < b, unitary_window_ratio gives the count in [aR,bR) times log R / R tending to δ(b−a). The positive constant for unitary_split_window_ratio is (b−a)/[E:ℚ] after deleting any given finite set. The only external input here is A29’s UnitaryChebotarev.
+
+## A31 · done · uniform reciprocal sums on marked windows
+
+Read bootstrap `171d063f3b5d28fe240931f5b0e747531fd420ba` under RUN with arithmetic parent `ae695d34d9f4f3e02e89f2a59649913b943e45ca`.
+
+UnitaryError uses the quantitative estimate from A29. After division by x² the discrepancy has an integrable majorant C/(x log² x) near infinity, with primitive −C/log x. On the bounded initial range the count is monotone. The boundary term count(x)/x tends to zero. UnitaryAbel applies partial summation from 2 and changes ≤ to < with an error at most 1/x. unitary_reciprocal_limit gives convergence of the strict sum minus δ log log x to a constant depending on the set. unitary_window_mass subtracts two strict sums, so the constant cancels and the absolute error is less than ε for every V > U once U is sufficiently large. unitary_split_window_mass applies this to [U,V) after any fixed finite exclusions. The threshold depends on ε, the fixed field including any exceptional zero, and the exclusions. Only UnitaryChebotarev is external.
+
+A30 and A31 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1255 public theorems and checked 1923 references across 2570 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
