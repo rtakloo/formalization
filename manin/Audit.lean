@@ -647,7 +647,34 @@ run_cmd do
     `Manin.valuation_finite_test_compact,
     `Manin.valuation_restricted_finprod,
     `Manin.valuation_finite_test_locally_constant,
-    `Manin.valuation_finite_bruhat]
+    `Manin.valuation_finite_bruhat,
+    `Manin.arch_local_data,
+    `Manin.unitary_euler_product,
+    `Manin.unitaryGamma_diff,
+    `Manin.unitaryGamma_ne,
+    `Manin.unitary_mellin,
+    `Manin.unitary_shell_sum,
+    `Manin.unitary_shell_product,
+    `Manin.unitary_ready,
+    `Manin.unitary_global_tate,
+    `Manin.unitary_lemma_8_1_aux,
+    `Manin.unitary_lemma_8_1,
+    `Manin.unitary_tail_units,
+    `Manin.unitary_finite_ramification,
+    `Manin.global_twist_input,
+    `Manin.global_unitary_row,
+    `Manin.unitaryBelow_dvd,
+    `Manin.unitary_modulus_mono,
+    `Manin.unitary_common_empty,
+    `Manin.unitary_common_support,
+    `Manin.unitary_common_cover,
+    `Manin.pole_count_deleted,
+    `Manin.pole_count,
+    `Manin.pole_ordinary_row,
+    `Manin.characterTwist_trivial,
+    `Manin.character_row,
+    `Manin.common_character_rows,
+    `Manin.character_volume_zero]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -1417,3 +1444,30 @@ run_cmd do
 #check Manin.valuation_restricted_finprod
 #check Manin.valuation_finite_test_locally_constant
 #check Manin.valuation_finite_bruhat
+#check Manin.arch_local_data
+#check Manin.unitary_euler_product
+#check Manin.unitaryGamma_diff
+#check Manin.unitaryGamma_ne
+#check Manin.unitary_mellin
+#check Manin.unitary_shell_sum
+#check Manin.unitary_shell_product
+#check Manin.unitary_ready
+#check Manin.unitary_global_tate
+#check Manin.unitary_lemma_8_1_aux
+#check Manin.unitary_lemma_8_1
+#check Manin.unitary_tail_units
+#check Manin.unitary_finite_ramification
+#check Manin.global_twist_input
+#check Manin.global_unitary_row
+#check Manin.unitaryBelow_dvd
+#check Manin.unitary_modulus_mono
+#check Manin.unitary_common_empty
+#check Manin.unitary_common_support
+#check Manin.unitary_common_cover
+#check Manin.pole_count_deleted
+#check Manin.pole_count
+#check Manin.pole_ordinary_row
+#check Manin.characterTwist_trivial
+#check Manin.character_row
+#check Manin.common_character_rows
+#check Manin.character_volume_zero

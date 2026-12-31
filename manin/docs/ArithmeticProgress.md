@@ -152,3 +152,56 @@ For a number field the [compact integer ring](../Manin/PlaceHaar.lean) supplies 
 For character parameters compare Tate, [§2.3, Theorem 2.3.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=14) and [§2.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=20). In the complex case use squared absolute value and the inverse angular polynomial in the Gaussian. The shift parameters still need identification with the given character. An omitted unramified prime uses the unit indicator. Recover this by subtracting the indicator of the maximal ideal from the integer indicator, or transfer the analytic comparison by [restoration](../Manin/UnitaryRestore.lean).
 
 Check the global test hypotheses in [§4.4](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=49) and the local and global normalization in [§4.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=56). At a finite place the self-dual additive measure gives the ring of integers mass equal to the inverse square root of the norm of the different. With the usual reciprocal factor 1/(1 − 1/q) the multiplicative measure gives that same mass to the units. The probability measure on the integers in the separate contact-counting argument does not identify these constants. Compute the local Mellin factors, prove nonvanishing, establish the factorization and apply global continuation before using the comparison as a theorem.
+
+## Arithmetic branch [17e614f](https://github.com/rtakloo/formalization/commit/17e614f5b240113b66f055882f2d919333ad9e7b) and [bda1154](https://github.com/rtakloo/formalization/commit/bda115425dde2f9246cf2d1c31a06712aaa04fb2)
+
+### A09 · done · normalized Euler comparison
+
+Queue read at bootstrap `658a2c30119daab8dca179b1f0f2d8314dc9dd3e`, after the separate test checkpoint `2517d1b`. The target in [UnitaryGlobal](../Manin/UnitaryGlobal.lean) is `unitary_lemma_8_1`. It takes the original character hypotheses, the full zeta and simple-pole Tauberian inputs, and the four specializations listed below. [UnitaryShell](../Manin/UnitaryShell.lean) evaluates the geometric sums for unramified primes. [UnitaryEulerProduct](../Manin/UnitaryEulerProduct.lean) proves the product identity by taking the limit of finite deletions from A05. Absolute convergence gives domination, and only the unit ideal survives. This proves nonvanishing in the convergence region and identifies the limit of the reciprocal products with the ordinary ideal series.
+
+[UnitaryMellin](../Manin/UnitaryMellin.lean) cancels the phases of the selected character. [UnitaryGamma](../Manin/UnitaryGamma.lean) proves holomorphy and nonvanishing on Re s > 0 of the product of Γℝ(s+δ+iτ) and πΓℂ(s+|m|/2+iτ) in Mathlib’s Deligne convention. The factor π at each complex place comes from the polar integral with measure 2 dx dy / r². The complex absolute value in the idèle norm is r². The real measure is dx/|x|. Normalize every finite unit group to volume one, absorbing the finitely many different-dependent constants by rescaling Haar measure. In `UnitaryHaar` the regular Borel Haar measure has global box volume 2^r₁ (4π)^r₂, with ordinary radii from 1 to exp(1) and finite units. This fixes the scalar. Auxiliary deletions are optional under this normalization. `unitary_lemma_8_1_aux` also allows any larger prime support and restores the original sums by A08.
+
+#### A09 external applications
+
+* `UnitaryLocalData` uses compactness of local integer rings and the classification of continuous unitary characters at infinity. The parameters must agree with the actual restriction to idèles with identity finite component. See [Poonen, Tate’s thesis, §4 and Corollary 4.15](https://math.mit.edu/~poonen/786/notes.pdf).
+* `UnitaryMellin` supplies the real and complex radial Gaussian integrals on Re s > 1, in the conventions of [Tate §2.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=20).
+* `UnitaryContinuation` specializes [Tate, Main Theorem 4.4.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50) and [Poonen, §5.10, Theorem 5.16](https://math.mit.edu/~poonen/786/notes.pdf#page=34) to the explicit tensor. It provides normalized regular Haar measure, integrability and equality to the actual integral on Re s > 1, and differentiability away from the two exceptional quasi-characters.
+* `UnitaryFactorization` specializes [Tate, Theorem 3.3.1 and §§2.5, 4.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=32) to this same integral. It includes restricted-product factorization and the local decomposition into unit-volume shells. The omitted integrals equal one. The input ends with a product of shell sums and archimedean integrals. Constructing the Haar measure, proving the general global integral theorem, and deriving those local integration formulas from measure theory remain external. Lean supplies the ordinary ideal-series identity, the comparison factor, both character comparisons and both limits.
+
+A09 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1080 public theorems and checked 1629 references across 2060 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### A10 · done · finite ramification
+
+Read bootstrap `658a2c30119daab8dca179b1f0f2d8314dc9dd3e` under RUN with arithmetic parent `17e614f5b240113b66f055882f2d919333ad9e7b`.
+
+In `UnitaryRamification.lean`, `unitary_tail_units` bounds the image of the whole product of local unit groups outside a finite set by the open unit ball around one. Otherwise the counterexamples indexed by finite sets converge to one by `narrow_idele_tendsto`, which checks the idèle and its inverse in the restricted product. Every natural power stays in the subgroup, so `unitary_small_powers` forces the image to equal one.
+
+`unitary_finite_ramification` gives `NarrowUnramified` for every modulus whose support covers the same exceptional set. Only continuity and unit norm are needed for the multiplicative character. There is no finite order restriction or new literature input.
+
+A10 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1082 public theorems and checked 1632 references across 2062 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### What remains on bootstrap
+
+[GlobalRow](../Manin/GlobalRow.lean) uses compactness of the finite integer rings already proved here. For the remaining archimedean classification, split the restriction to the infinite idèles into its individual factors and apply [Poonen, Corollary 4.15](https://math.mit.edu/~poonen/786/notes.pdf#page=18). The complex norm is the square of the radius. For angular exponent m the Gaussian polynomial has the opposite phase. The factor π in the complex integral compensates for the factor 1/π in [Poonen’s test function](https://math.mit.edu/~poonen/786/notes.pdf#page=21).
+
+The four applications remain explicit. Besides classification and both radial calculations, check the Gaussian Schwartz bounds and apply [Tate, Theorem 4.4.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50) in the [Schwartz–Bruhat formulation of Poonen, Theorem 5.16](https://math.mit.edu/~poonen/786/notes.pdf#page=34). Identify the rescaled product measure by the Haar box. For [Tate, Theorem 3.3.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=32), verify the local integrability, the value one on the reference subgroups outside a finite set and convergence of the product of absolute integrals. The latter requires the ordinary zeta majorant at Re s > 1. Then evaluate the omitted units and the remaining valuation shells. These steps explain the separate open entries for continuation and factorization.
+
+The resulting row also uses an ordinary zeta pole and the simple-pole Tauberian input. The earlier twist input is obtained without the Tauberian theorem. Finite ramification supplies a sufficient exceptional set for each character. A prescribed smaller set requires its own unramifiedness proof.
+
+## Arithmetic branch [12dfd72](https://github.com/rtakloo/formalization/commit/12dfd72b0e57a1706b2b0d58983b1054b599d2bd)
+
+### A11 · done · common omitted primes
+
+Read bootstrap `658a2c30119daab8dca179b1f0f2d8314dc9dd3e` under RUN with arithmetic parent `bda115425dde2f9246cf2d1c31a06712aaa04fb2`.
+
+In `UnitaryCommon.lean`, `unitaryBelow_dvd` identifies the primes dividing a base-induced modulus by contraction. `unitary_modulus_mono` proves stability of support under enlargement. The finite union of the contractions of the A10 exceptional sets together with the prescribed base set works for all the characters and every further enlargement by `unitary_common_support`. With an empty family `unitary_common_empty` works with the initial set itself.
+
+`unitary_common_cover` also covers the full supports of arbitrary individual moduli, including extra primes used for comparisons. The choices depend on the finite family. No new literature input is required.
+
+A11 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1087 public theorems and checked 1636 references across 2072 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### Application to a family of boundary characters
+
+The [ordinary count](../Manin/PoleCount.lean) applies the same Tauberian theorem at z = 0 to the deleted zeta function. The residue is the full pole coefficient multiplied by the inverse local factors at the omitted primes, in every degree. This argument requires no ray class estimate. The separate ray class argument for finite-order characters remains available.
+
+For [a fixed finite family](../Manin/CommonRows.lean), choose the common exceptional set before enumerating the remaining places. Every enlargement works. The analytic specializations are used on nontrivial rows. For the trivial character use the ordinary row with its correct residue. [The product-test application](../Manin/CharacterVolume.lean) gives a zero limit as soon as one boundary character is nontrivial. It keeps the untwisted and twisted local estimates, unramifiedness outside the chosen set, the restricted product model and the stated analytic inputs explicit. Comparing the characters with those induced by the boundary cocharacters and matching the actual local measures and first-contact phases remain geometric tasks.
