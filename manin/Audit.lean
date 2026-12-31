@@ -345,7 +345,32 @@ run_cmd do
     `Manin.exists_padic_haar_probability,
     `Manin.padicTransverse_map,
     `Manin.padicTransverse_mass,
-    `Manin.padic_raw_of_centered]
+    `Manin.padic_raw_of_centered,
+    `Manin.padicOrderOne_preimage,
+    `Manin.padic_scale_zero_fiber,
+    `Manin.padic_disk_law_of_subset,
+    `Manin.padicUnscale_measurable,
+    `Manin.padic_scale_order_one,
+    `Manin.padic_scale_product,
+    `Manin.padic_scale_law,
+    `Manin.padic_disk_to_chart,
+    `Manin.padic_raw_of_disk,
+    `Manin.padicPunctured_restrict,
+    `Manin.padic_punctured_frame,
+    `Manin.padic_phase_continuous,
+    `Manin.padic_phase_norm,
+    `Manin.padic_phase_integrable,
+    `Manin.nil_residue_of_disks,
+    `Manin.padic_order_one_norm,
+    `Manin.padic_contact_clopen,
+    `Manin.padic_contact_stable,
+    `Manin.padic_contact_height,
+    `Manin.padic_disk_mass,
+    `Manin.padic_disk_relative,
+    `Manin.padic_contact_compact,
+    `Manin.padic_compact_open_tube,
+    `Manin.padic_joint_limit,
+    `Manin.padic_joint_quotient]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -813,3 +838,28 @@ run_cmd do
 #check Manin.padicTransverse_map
 #check Manin.padicTransverse_mass
 #check Manin.padic_raw_of_centered
+#check Manin.padicOrderOne_preimage
+#check Manin.padic_scale_zero_fiber
+#check Manin.padic_disk_law_of_subset
+#check Manin.padicUnscale_measurable
+#check Manin.padic_scale_order_one
+#check Manin.padic_scale_product
+#check Manin.padic_scale_law
+#check Manin.padic_disk_to_chart
+#check Manin.padic_raw_of_disk
+#check Manin.padicPunctured_restrict
+#check Manin.padic_punctured_frame
+#check Manin.padic_phase_continuous
+#check Manin.padic_phase_norm
+#check Manin.padic_phase_integrable
+#check Manin.nil_residue_of_disks
+#check Manin.padic_order_one_norm
+#check Manin.padic_contact_clopen
+#check Manin.padic_contact_stable
+#check Manin.padic_contact_height
+#check Manin.padic_disk_mass
+#check Manin.padic_disk_relative
+#check Manin.padic_contact_compact
+#check Manin.padic_compact_open_tube
+#check Manin.padic_joint_limit
+#check Manin.padic_joint_quotient

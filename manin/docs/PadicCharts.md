@@ -2,6 +2,8 @@
 
 The [tube calculation](../Manin/PadicTube.lean) starts at a split place. It takes a finite disjoint covering of a first-contact tube by residue cells, the local chart data, two point counts and a character of modulus one with kernel ℤₚ. It also requires almost everywhere strong measurability of the phase for the conditioned measure. It proves the raw tube mass, the bound for every integral coset and the character estimate. [The character construction](PadicShell.md) gives one choice of local character.
 
+[The unscaled calculation](PadicDisk.md) gives the centered hypothesis from the original metric coordinates. It also derives phase integrability from continuity of the local function and the kernel of the character.
+
 ## Coordinate law
 
 Take d ≥ 1 and the [additive Haar probability](../Manin/PadicHaar.lean) σ on ℤₚ. Use w in ℤₚ with nonzero reduction, normal coordinate x = pw and d−1 centered tangential coordinates y. Each tangential coordinate belongs to the subtype of elements reducing to zero. The [transverse measure](../Manin/PadicTransverse.lean) is the product of the restrictions to these disks times 1/p. Its mass is p⁻ᵈ, including for d = 1. Using the subtype ensures that the chart inverse is required only on the centered disks.

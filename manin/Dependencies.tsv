@@ -1098,7 +1098,7 @@ shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,t
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
 tube-model	data	open	Lemma 6.2	Manin.contactTube	local-fibers,local-orders	Realize integral translation, second reduction and the metric on smooth boundary charts
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
-shell-model	data	open	Lemma 6.3	Manin.PadicRaw	nil-completion,pchart-centered,pchart-tube,pchart-series,pchart-rational,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Transport the character and realize the centered product charts, integral pole numerators and uniform point counts on the chosen component
+shell-model	data	open	Lemma 6.3	Manin.PadicDisk	nil-completion,pdisk-frame,pdisk-raw,pdisk-compact-tube,pdisk-relative,pdisk-height,pdisk-stable,pchart-tube,pdisk-joint-limit,pdisk-joint-quotient,pchart-series,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Match the raw measure to the integral metric charts and identify the character, regular numerators and uniform point counts on the selected component
 shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
 nil-integrable	lemma	checked	Corollary 6.4	Manin.nil_window_integrable	volume-integrable	Integrability of every translated real window from the group volume bound
 nil-finite	lemma	checked	Corollary 6.4	Manin.nil_window_finite	nil-integrable	Finiteness of the weighted sampling measures
@@ -1171,7 +1171,7 @@ nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
 nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-completion,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and transport the character, Haar measure and component data through the completion isometries
-nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,pchart-nil,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
+nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,pdisk-nil,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
 nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
@@ -1531,3 +1531,49 @@ pchart-disk-sfinite	lemma	checked	Lemma 6.2	Manin.padicTransverse_sFinite	pchart
 pchart-disk-map	lemma	checked	Lemma 6.2	Manin.padicTransverse_map	pchart-measurable	Forget the zero fiber conditions to obtain the ambient restricted product measure
 pchart-disk-mass	lemma	checked	Lemma 6.2	Manin.padicTransverse_mass	pchart-transverse-mass,pchart-disk-map	The transverse measure on centered coordinates has mass one over the dth power of p
 pchart-centered	reduction	checked	Lemma 6.3	Manin.padic_raw_of_centered	pchart-haar-invariant,pchart-haar-probability,pchart-disk-sfinite,pchart-disk-mass	Build the raw cell hypothesis using the normalized Haar measure and the centered transverse coordinates
+pdisk-div	lemma	checked	Lemma 6.2	Manin.padic_zero_iff_dvd	-	The zero residue fiber consists of multiples of p
+pdisk-order	lemma	checked	Lemma 6.2	Manin.padicOrderOne_iff	pdisk-div	Order one means divisibility by p but not by its square
+pdisk-preimage	lemma	checked	Lemma 6.2	Manin.padicOrderOne_preimage	pdisk-order,pdisk-div	The preimage of the order one shell under multiplication by p is the set of units
+pdisk-image	lemma	checked	Lemma 6.2	Manin.padicOrderOne_image	pdisk-preimage,pdisk-div	Multiplication by p maps the units onto the order one shell
+pdisk-measurable	lemma	checked	Lemma 6.2	Manin.padicOrderOne_measurable	pdisk-order	The order one shell is measurable
+pdisk-restrict	lemma	checked	Lemma 6.2	Manin.padicOrderOne_restrict	-	Restricting the centered disk to order one simply restricts the original measure
+pdisk-range	lemma	checked	Lemma 6.2	Manin.padic_scale_range	-	Multiplication by p has image the full residue disk of zero
+pdisk-embedding	lemma	checked	Lemma 6.2	Manin.padic_scale_embedding	-	Normal scaling is a measurable embedding
+pdisk-scale	lemma	checked	Lemma 6.2	Manin.padic_scale_zero_fiber	pdisk-embedding,pdisk-range,pchart-all-mass	Uniqueness of additive Haar measure gives the exact Jacobian on the zero residue disk
+pdisk-restrict-subset	lemma	checked	Lemma 6.2	Manin.padic_disk_law_of_subset	pdisk-measurable	Restrict the original chart law to first contact on any domain containing the shell
+pdisk-law	lemma	checked	Lemma 6.2	Manin.padic_disk_law	pdisk-restrict-subset	Restrict the full disk law to first contact
+pdisk-left	lemma	checked	Lemma 6.2	Manin.padicUnscale_mul	-	Division inverts scaling on every normal coordinate
+pdisk-right	lemma	checked	Lemma 6.2	Manin.mul_padicUnscale	pdisk-range,pdisk-left	Multiplication by p recovers the given point on the centered disk
+pdisk-outside	lemma	checked	Lemma 6.2	Manin.padicUnscale_of_nonzero_residue	pdisk-range	The extended division map is zero off the centered disk
+pdisk-inverse	lemma	checked	Lemma 6.2	Manin.padicUnscale_measurable	pdisk-embedding	The extended division map is measurable
+pdisk-one	reduction	checked	Lemma 6.2	Manin.padic_scale_order_one	pdisk-preimage,pdisk-embedding,pdisk-measurable,pdisk-scale,pdisk-restrict	The inverse p factor transports the restricted unit measure to order one
+pdisk-product	lemma	checked	Lemma 6.2	Manin.padic_scale_product	pdisk-embedding,pdisk-one	Transfer the normal scaling factor to the transverse measure
+pdisk-map	lemma	checked	Lemma 6.2	Manin.padic_scale_law	pdisk-embedding,pdisk-product	Compute the first contact chart measure in rescaled coordinates
+pdisk-unit	lemma	checked	Lemma 6.2	Manin.padic_contact_unit	pdisk-image,pdisk-left	Dividing an element of order one by p gives a unit
+pdisk-chart	reduction	checked	Lemma 6.2	Manin.padic_disk_to_chart	pdisk-preimage,pdisk-measurable,pdisk-embedding,pdisk-inverse,pdisk-unit,pdisk-map,pdisk-restrict-subset,pdisk-left	Pass from unscaled normal coordinates to the unit chart with the exact scaling factor
+pdisk-raw	reduction	checked	Lemma 6.3	Manin.padic_raw_of_disk	pchart-haar-invariant,pchart-haar-probability,pchart-centered,pdisk-chart,pdisk-unit	Use the unscaled law with the pole expression only on first contact
+pdisk-puncture-open	lemma	checked	Lemma 6.2	Manin.padicPunctured_open	pdisk-div	The centered disk with its origin removed is open
+pdisk-puncture-measurable	lemma	checked	Lemma 6.2	Manin.padicPunctured_measurable	pdisk-puncture-open	The centered disk with its origin removed is measurable
+pdisk-puncture-subset	lemma	checked	Lemma 6.2	Manin.padicOrderOne_subset_punctured	-	The punctured disk contains all points of order one
+pdisk-zero	lemma	checked	Lemma 6.2	Manin.padic_zero_mass	-	Every finite additive invariant measure assigns zero mass to the origin
+pdisk-puncture	lemma	checked	Lemma 6.2	Manin.padicPunctured_restrict	pdisk-zero	Removing zero does not change the restriction of the additive measure
+pdisk-frame	reduction	checked	Lemma 6.2	Manin.padic_punctured_frame	pdisk-puncture-subset,pdisk-puncture-measurable,pdisk-div,pchart-unit,padic-unit	Remove the local density on the punctured disk using a congruence preserving frame coefficient with nonzero reduction
+pdisk-phase-eq	lemma	checked	Lemma 6.3	Manin.padic_phase_equal	-	Integral differences give equal phases
+pdisk-phase-continuous	lemma	checked	Lemma 6.3	Manin.padic_phase_continuous	pdisk-phase-eq	The kernel condition implies local constancy and continuity
+pdisk-phase-norm	lemma	checked	Lemma 6.3	Manin.padic_phase_norm	padic-representative,padic-finite-character,pdisk-phase-eq	The finite level characters give modulus one
+pdisk-phase-integrable	lemma	checked	Lemma 6.3	Manin.padic_phase_integrable	pdisk-phase-continuous,pdisk-phase-norm	A continuous function composed with the character is integrable for the conditional measure
+pdisk-nil	reduction	checked	Corollary 6.4	Manin.nil_residue_of_disks	pchart-haar-invariant,pchart-haar-probability,pchart-nil,pdisk-phase-norm,pdisk-phase-integrable,pdisk-raw	Construct the residue data on the open group from disjoint unscaled charts and a continuous local pole function
+pdisk-norm	lemma	checked	Lemma 6.2	Manin.padic_order_one_norm	pdisk-image,padic-unit	The order one shell consists exactly of elements of norm one over p
+pdisk-clopen	lemma	checked	Lemma 6.2	Manin.padic_order_one_clopen	pdisk-norm	The order one shell is clopen
+pdisk-tube-clopen	lemma	checked	Lemma 6.2	Manin.padic_contact_clopen	pdisk-clopen	A finite union of first-contact parts of clopen charts is clopen for continuous normal parameters
+pdisk-stable	lemma	checked	Lemma 6.2	Manin.padic_contact_stable	pdisk-norm	An action permuting the residue disks and multiplying local equations by units preserves the tube
+pdisk-height	lemma	checked	Lemma 6.2	Manin.padic_contact_height	pdisk-norm	The local coordinate norm and the model metric give the logarithmic vector and local height on first contact
+pdisk-mass	reduction	checked	Lemma 6.2	Manin.padic_disk_mass	pchart-haar-invariant,pchart-haar-probability,pdisk-chart,pchart-cell-mass,pchart-disk-mass,tube-partition	Obtain the exact tube mass directly from the unscaled coordinate laws
+pdisk-relative	lemma	checked	Lemma 6.2	Manin.padic_disk_relative	pdisk-mass	Compute the normalized probability of the tube in the full ambient space
+pdisk-compact-center	lemma	checked	Lemma 6.2	Manin.padic_zero_fiber_compact	pdisk-range	The zero residue fiber is a compact space
+pdisk-compact	lemma	checked	Lemma 6.2	Manin.padic_contact_compact	pdisk-clopen,pdisk-restrict-subset	The open contact cell is the compact image of the parameter shell under a full support hypothesis
+pdisk-compact-tube	reduction	checked	Lemma 6.2	Manin.padic_compact_open_tube	pdisk-compact-center,pchart-haar-probability,pdisk-clopen,pdisk-compact	Derive compactness and openness of a finite union of contact cells on the open group
+pdisk-joint-normal	lemma	checked	Lemma 6.3	Manin.padic_joint_normal	-	Specialize all tangent coordinates of the multivariate polynomial to get a normal polynomial
+pdisk-joint-polynomial	lemma	checked	Lemma 6.3	Manin.padic_joint_polynomial	pdisk-joint-normal,pchart-polynomial	An integral polynomial has constant residue and preserves normal congruences
+pdisk-joint-limit	reduction	checked	Lemma 6.3	Manin.padic_joint_limit	pdisk-joint-normal,pchart-limit,pchart-open,pdisk-joint-polynomial	Pointwise polynomial limits preserve normal congruences and have the residue at the chart center
+pdisk-joint-quotient	lemma	checked	Lemma 6.3	Manin.padic_joint_quotient	pdisk-joint-normal,pchart-rational,pdisk-joint-polynomial	Regular quotients with denominator a unit at the center have common residue and preserve normal congruences
