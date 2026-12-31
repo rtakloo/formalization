@@ -2275,3 +2275,122 @@ unitary-test-zero	lemma	checked	Lemma 8.1	Manin.unitary_test_at_zero	-	Evaluate 
 unitary-pure-test	lemma	checked	Lemma 8.1	Manin.unitary_pure_test	unitary-test-support,ideal-primes	Verify every factor of a pure additive Schwartz–Bruhat tensor including zero
 tensor-haar	reduction	checked	Lemma 8.1	Manin.tensor_haar	unitary-haar-unique,valuation-compact	Construct the unique normalized regular global Haar measure on the given number field
 tensor-data	reduction	checked	Lemma 8.1	Manin.tensor_data	unitary-ready,unitary-local-data,unitary-matches,unitary-real-schwartz,unitary-complex-schwartz,unitary-gaussian-tensor,unitary-pure-test,valuation-bruhat	Exhibit the actual pure test and the global finite Bruhat property for a unitary character
+tor-degree	lemma	checked	§7	Manin.torus_degree_log	-	Negative log of the norm on the positive diagonal with a single integer exponent
+tor-degree-prod	lemma	checked	§7	Manin.torus_degree_log_prod	tor-degree	Sum of the logarithms for finitely many cocharacters
+tor-degree-coord	lemma	checked	§7	Manin.torus_degree_coordinate	tor-degree-prod	Recover the real coordinate pairing after summing local degrees
+tor-fst	lemma	checked	§7	Manin.torusSplit_fst	-	Kernel projection divides by the section
+tor-snd	lemma	checked	§7	Manin.torusSplit_snd	-	Second coordinate is the logarithm
+tor-inverse	lemma	checked	§7	Manin.torusSplit_symm	-	Reconstruct the original quotient element
+tor-kernel	lemma	checked	§7	Manin.torusSplit_kernel	-	Coordinate of a norm-one element
+tor-section	lemma	checked	§7	Manin.torusSplit_section	-	Coordinate of a section element
+tor-cont	lemma	checked	§7	Manin.torusExtend_continuous	-	Continuity of character extension
+tor-extend	lemma	checked	§7	Manin.torusExtend_apply	-	Evaluation of the extension
+tor-restrict	lemma	checked	§7	Manin.torusExtend_kernel	tor-extend,tor-kernel	Restricting to the kernel recovers the original character
+tor-trivial	lemma	checked	§7	Manin.torusExtend_section	tor-extend,tor-section	The extension is trivial on the section
+tor-unique	lemma	checked	§7	Manin.torusExtend_unique	-	Uniqueness with both restrictions prescribed
+tor-faithful	lemma	checked	§7	Manin.torusExtend_ne_one	tor-restrict	Preserve nontriviality under extension
+tor-positive	lemma	checked	§7	Manin.torusExtend_on_diagonal	tor-trivial	Triviality on any diagonal carried into the section
+tor-sigma	lemma	checked	Lemma 7.1	Manin.torus_norm_sigma	-	The positive norm measure is sigma finite
+tor-interval	lemma	checked	Lemma 7.1	Manin.torus_norm_interval	-	Mass of a positive multiplicative interval
+tor-log	lemma	checked	Lemma 7.1	Manin.torus_neg_log	tor-interval	Negative logarithm carries dt/t to Lebesgue measure
+tor-log-pi	lemma	checked	Lemma 7.1	Manin.torus_neg_log_pi	tor-sigma,tor-log	Product negative logarithm gives volume in lattice coordinates
+tor-log-marginal	lemma	checked	Lemma 7.1	Manin.torus_log_marginal	tor-log-pi	Transport the canonical norm marginal to the log coordinates
+tor-prod-marginal	lemma	checked	Lemma 7.1	Manin.torus_product_marginal	-	The logarithm marginal reads off the kernel mass
+tor-scale	lemma	checked	Lemma 7.1	Manin.torus_quotient_scale	-	Compare the two quotient measures via common discriminant normalization
+tor-marginal	lemma	checked	Lemma 7.1	Manin.torus_marginal_mass	-	Recover the total real mass by testing the unit cube
+tor-mass	reduction	checked	Lemma 7.1	Manin.torus_norm_mass	tor-marginal,tor-scale,tor-prod-marginal,tor-log-marginal,tor-measures,tor-ono	Finite positive mass of the norm-one group from the two disintegrations and Ono
+tor-compact	lemma	checked	Lemma 7.1	Manin.torus_kernel_compact	tor-loyy,tor-quotient	Pass compactness from the norm-one quotient to the kernel on the full quotient
+tor-trace-inv	lemma	checked	§7	Manin.torus_trace_invariant	-	Invariance of the sum over the splitting group
+tor-trace-fixed	lemma	checked	§7	Manin.torus_trace_fixed	-	The trace on invariants is multiplication by the group order
+tor-pair	lemma	checked	§7	Manin.torus_trace_pair_invariant	tor-trace-inv	Each dual coordinate after trace is an invariant cocharacter
+tor-pair-basis	lemma	checked	§7	Manin.torus_trace_pair_basis	tor-trace-fixed	The resulting integer matrix is scalar
+tor-div	lemma	checked	§7	Manin.torus_trace_scale_apply	-	Divide by the group order over the real coefficient space
+tor-right	lemma	checked	§7	Manin.torus_trace_right_inverse	tor-pair-basis,tor-div	Construct a real right inverse of the cocharacter pairing
+tor-combine	lemma	checked	§7	Manin.torusSection_apply	-	Evaluate the real combination of one-parameter subgroups
+tor-logs	lemma	checked	§7	Manin.torus_log_cocharacters	tor-degree	The logarithm is the integral pairing on each real parameter
+tor-split	lemma	checked	§7	Manin.torusSection_log	tor-combine,tor-logs,tor-cochars	The cocharacter combination splits the logarithm
+tor-range	lemma	checked	Lemma 8.2	Manin.torus_range_eq_kernel	-	Identify the image with the pullback kernel from the cardinality comparison
+tor-detect	lemma	checked	Lemma 8.2	Manin.torusDetect_apply	-	The value in the pullback kernel is the restriction followed by evaluation
+tor-lift	lemma	checked	Lemma 8.2	Manin.torus_detect_lift	tor-range	A class whose evaluation pulls back trivially extends
+tor-surj	lemma	checked	Lemma 8.2	Manin.torusDetect_surjective	tor-lift,tor-detect	Torsion lifts and the common annihilator imply surjectivity
+tor-order	lemma	checked	Lemma 8.2	Manin.torusDetect_kernel_card	tor-lift	Evaluation on the compactification has the same kernel order as on the torus
+tor-multiplicity	lemma	checked	Lemma 8.2	Manin.torus_character_multiplicity	-	Sum a function by the fibers of an additive surjection
+tor-dense	lemma	checked	Lemma 8.2	Manin.torus_brauer_extension	-	Descend locally constant extensions using the dense adelic image of G
+tor-sum	lemma	checked	Lemma 8.2	Manin.torus_brauer_sum	tor-dense,tor-multiplicity,brauer-sum	Weighted sum of characters equals the Brauer indicator times the group order
+tor-eval	lemma	checked	Lemma 8.2	Manin.torusEvaluation_apply	-	Transport the evaluation to an equivalent character group
+tor-eval-surj	lemma	checked	Lemma 8.2	Manin.torusEvaluation_surjective	tor-surj	Surjectivity after transport
+tor-eval-order	lemma	checked	Lemma 8.2	Manin.torusEvaluation_kernel_card	tor-eval,tor-order	Kernel cardinality after transport
+tor-eval-sum	lemma	checked	Lemma 8.2	Manin.torusEvaluation_sum	tor-eval-surj,tor-eval-order,tor-sum	Deduce finiteness and the character sum from the evaluation diagram
+tor-expansion	lemma	checked	§8.1	Manin.torus_trace_expansion	-	Expand a multiple of an invariant cocharacter in the trace coordinates
+tor-expansion-subgroup	lemma	checked	§8.1	Manin.torus_trace_dual_expansion	tor-expansion,tor-pair	The expansion holds inside the invariant subgroup
+tor-diagonal	lemma	checked	§8.1	Manin.torus_diagonal_value	tor-expansion-subgroup,tor-combine,tor-div	Evaluate an invariant cocharacter using the real section
+tor-diagonal-range	lemma	checked	§8.1	Manin.torus_diagonal_mem_range	tor-diagonal	The one-parameter subgroup lies in the section
+tor-diagonal-character	lemma	checked	§8.1	Manin.torus_diagonal_character	tor-diagonal	Triviality on invariant cocharacters for a character trivial on the section
+tor-pull	lemma	checked	Lemma 8.2	Manin.torusPullback_apply	-	Evaluate pullback by composition
+tor-pull-ker	lemma	checked	Lemma 8.2	Manin.torusPullback_mem_ker	-	The pullback kernel consists of characters trivial on the image
+tor-pull-pow	lemma	checked	Lemma 8.2	Manin.torusPullback_pow	tor-pull-ker	Pointwise power from a quasi-section
+tor-pull-kill	lemma	checked	Lemma 8.2	Manin.torusPullback_killed	tor-pull-pow	The quasi-section degree annihilates the pullback kernel
+tor-pull-div	lemma	checked	Lemma 8.2	Manin.torusPullback_section	tor-pull-pow	The pullback kernel vanishes on a divisible section
+tor-pull-restrict	lemma	checked	Lemma 8.2	Manin.torusRestrict_apply	-	Restrict a full character to the norm-one subgroup
+tor-pull-extend	lemma	checked	Lemma 8.2	Manin.torusAddExtend_apply	-	Extend a character additively by one on the section
+tor-pull-left	lemma	checked	Lemma 8.2	Manin.torusRestrict_extend	tor-restrict	Extension is a section of restriction
+tor-pull-right	lemma	checked	Lemma 8.2	Manin.torusExtend_restrict_pullback	tor-unique,tor-pull-div,tor-pull-left	Restriction on the pullback kernel is inverted by extension
+tor-pull-equiv	lemma	checked	Lemma 8.2	Manin.torusPullbackKernelEquiv_apply	tor-pull-left,tor-pull-right	Restriction realizes the equivalence of the two pullback kernels
+tor-pull-inv	lemma	checked	Lemma 8.2	Manin.torusPullbackKernelEquiv_symm	tor-pull-left,tor-pull-right	Extension realizes its inverse
+tor-lattice	lemma	checked	Lemma 8.2	Manin.torus_lattice_retract	-	The projective quotient gives an integral retraction
+tor-conjugates	lemma	checked	Lemma 8.2	Manin.torusRetractSum_equivariant	-	Summing conjugates gives equivariance
+tor-power	lemma	checked	Lemma 8.2	Manin.torus_lattice_power	tor-lattice,tor-conjugates	Produce an equivariant reverse map up to the splitting group order
+tor-boundary	lemma	checked	Lemma 8.2	Manin.torusBoundaryMap_apply	-	Restriction of the boundary torus map to a single factor
+tor-boundary-value	lemma	checked	Lemma 8.2	Manin.torusBoundaryCharacter_apply	-	The individual Hecke character is the pullback on that factor
+tor-boundary-pos	lemma	checked	Lemma 8.2	Manin.torusBoundaryCharacter_diagonal	tor-positive,tor-diagonal-range,tor-norm	The boundary character kills the positive diagonal given section membership
+tor-boundary-prod	lemma	checked	Lemma 8.2	Manin.torusBoundary_prod	-	Product of all individual boundary characters
+tor-boundary-point	lemma	checked	Lemma 8.2	Manin.torusBoundary_mem_ker	tor-pull-ker,tor-pull-extend,tor-boundary-prod	Detect the full pullback kernel on the individual factors
+tor-boundary-all	lemma	checked	Lemma 8.2	Manin.torusBoundary_mem_ker_iff	tor-boundary-point	The selected characters have exactly the prescribed trivial boundary characters
+tor-criterion	reduction	checked	Lemma 8.2	Manin.torus_evaluation_criterion	tor-eval-surj,tor-pull-kill,tor-eval-order,tor-pull-right,tor-comparison,tor-quasi,tor-orders	Obtain the surjection and its kernel order on the selected circle-valued characters
+tor-brauer	lemma	checked	Lemma 8.2	Manin.torus_brauer_criterion	tor-criterion,tor-sum,tor-orbit-data	Derive the character sum on the compactification from the torus diagram
+tor-orbit-sum	lemma	checked	§8.1	Manin.torus_orbit_invariant	-	A permutation of embeddings leaves the sum of cocharacters invariant
+tor-orbit-exp	lemma	checked	§8.1	Manin.torus_orbit_exp	-	Recover the positive parameter from its scaled negative logarithm
+tor-orbit	lemma	checked	§8.1	Manin.torus_boundary_orbit_character	tor-diagonal-character,tor-trivial,tor-orbit-sum,tor-norm	Triviality on the boundary orbit with its positive parameter
+tor-orbit-scaled	lemma	checked	§8.1	Manin.torus_boundary_orbit_exp	tor-orbit,tor-orbit-exp	Triviality from the norm formula in exponential coordinates
+tor-precompose	lemma	checked	§7	Manin.torusPrDual_apply	-	Precomposition acts on additive functionals
+tor-pr-coords	lemma	checked	§7	Manin.torusPrCoords_apply	-	The chosen section and inclusion give integral coordinates
+tor-pr-first	lemma	checked	§7	Manin.torusPr_fst	-	The first restriction evaluates on the chosen section
+tor-pr-second	lemma	checked	§7	Manin.torusPr_snd	-	The second restriction evaluates on the image of the characters
+tor-pr-inverse	lemma	checked	§7	Manin.torusPr_symm_apply	-	Recover a functional by the two projections
+tor-pr-eval	lemma	checked	§7	Manin.torusPr_reconstruct	tor-pr-inverse,tor-pr-coords	Evaluate the recovered functional on the integral splitting
+tor-pr-ker	lemma	checked	§7	Manin.torusPr_ker	-	Vanishing on rational characters is equivalent to descent
+tor-pr-descend	lemma	checked	§7	Manin.torusPr_ker_reconstruct	tor-pr-ker	Identify the kernel functional via the chosen section
+tor-index-fin	lemma	checked	§7	Manin.torus_index_finite	-	An inclusion with matching finite bases has finite cokernel
+tor-index-positive	lemma	checked	§7	Manin.torus_index_pos	tor-index-fin	The index is strictly positive
+tor-index-inj	lemma	checked	§7	Manin.torus_index_dual_injective	tor-index-positive	Restriction of integral functionals is injective
+tor-index-nat	lemma	checked	§7	Manin.torus_index_natAbs	-	The natural absolute determinant computes the index
+tor-index-real	lemma	checked	§7	Manin.torus_index_det	tor-index-nat	Real determinant of the inclusion in lattice bases
+tor-index-trans	lemma	checked	§7	Manin.torus_index_transpose	tor-index-real	Real determinant of the transpose
+tor-index-dual-mat	lemma	checked	§7	Manin.torus_index_dual_matrix	-	Compute the restriction matrix on the dual bases
+tor-index-dual	lemma	checked	§7	Manin.torus_index_dual	tor-index-nat,tor-index-inj,tor-index-dual-mat	The integral dual restriction has the same index
+tor-index-measure	lemma	checked	§7	Manin.torus_matrix_measure	-	The pushforward scales volume by the inverse absolute determinant
+tor-unimodular	lemma	checked	§7	Manin.torus_unimodular_split	tor-index-measure	Split the coordinates of a unimodular matrix with product volume
+tor-picard	lemma	checked	§7	Manin.torus_picard_volume	tor-index-positive,tor-index-measure,tor-index-trans	The index rescales the normalized Picard measure to coordinate volume
+tor-jacobian	lemma	checked	§7	Manin.torus_jacobian	tor-unimodular,tor-picard	Derive the measure change for any unimodular splitting
+tor-dual-matrix	lemma	checked	§7	Manin.torus_dual_matrix_apply	-	Real transpose evaluation in integral bases
+tor-dual-unit	lemma	checked	§7	Manin.torus_dual_unimodular	tor-index-trans	An integral isomorphism gives absolute determinant one
+tor-coordinates	lemma	checked	§7	Manin.torus_coordinate_split	tor-dual-matrix,tor-pr-first,tor-pr-second	Identify the matrix action with the two restrictions
+tor-coordinate-jac	lemma	checked	§7	Manin.torus_coordinate_jacobian	tor-jacobian,tor-dual-unit	Apply the Jacobian to the transpose of the actual integral splitting
+tor-orthogonality	lemma	checked	Proposition 8.4	Manin.torus_character_orthogonal	avg-mean	Distinct characters are orthogonal for the invariant measure
+tor-orthogonal-integrable	lemma	checked	Proposition 8.4	Manin.torus_orthogonal_integrable	-	Integrability of the product test
+tor-orthogonal-integral	lemma	checked	Proposition 8.4	Manin.torus_orthogonal_integral	tor-orthogonality	The Fourier coefficient retains the full mass of the compact group
+tor-orthogonal	lemma	checked	Proposition 8.4	Manin.torus_orthogonal	tor-orthogonal-integrable,tor-orthogonal-integral	Both integrability and the normalized coefficient for the product test
+tor-loyy	literature	reference	LOYY §2A Def 2.2–2.4	-	-	Canonical measure, norm coordinates and compactness in docs/TorusSources.md
+tor-ono	literature	reference	LOYY Theorem 2.5	-	-	Ono mass formula over a number field as recorded in docs/TorusSources.md
+tor-loughran	literature	reference	Loughran 4.1–2, 4.5–6 and (4.5)	-	-	Evaluation, torsion lifting, rationality and duality in docs/DetectionSources.md
+tor-purity	literature	reference	Poonen 6.8.5, 6.9.8–10	-	-	Extension across codimension two and projective invariance in docs/DetectionSources.md
+tor-quotient	data	open	Lemma 7.1	-	-	Construct the adelic quotient and logarithm on rational characters
+tor-measures	data	open	Lemma 7.1	-	tor-quotient,tor-loyy	Realize the normalized quotient disintegrations and cohomological identifications
+tor-cochars	data	open	§7	-	tor-quotient,tor-right	Realize the invariant lattice, archimedean evaluation and character pairing
+tor-norm	data	open	§8.1	-	tor-cochars,tor-split	Identify each boundary norm on the positive diagonal with the sum over embeddings
+tor-quasi	data	open	Lemma 8.2	-	tor-power	Apply torus duality to transport the lattice composite to a power on adelic quotients
+tor-comparison	data	open	Lemma 8.2	-	tor-loughran,tor-purity	Identify the pullback and evaluation diagram, including the finite order circle lifts
+tor-orders	data	open	Lemma 8.2	-	tor-loughran	Realize the geometric boundary sequence and compute the kernel orders via cohomology
+tor-orbit-data	data	open	Lemma 8.2	-	tor-purity	Density, local constancy, normalization and factorization on the open orbit
+tor-picard-index	data	open	§7	-	tor-coordinate-jac	Realize the rational boundary sequence, choose the section and identify the Picard lattice index with the cohomological order
+tor-application	paper	open	Lemma 8.2	-	tor-brauer,tor-boundary-all	Identify actual selected characters and the Brauer set with the criterion
