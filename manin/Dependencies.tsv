@@ -1313,3 +1313,10 @@ unitary-general-tate	literature	reference	Poonen §5.4 Thm 5.16(a,b), Tate 4.4.1
 unitary-class-module	lemma	checked	Lemma 8.1	Manin.unitary_class_module	-	Product of place modules on the class quotient
 unitary-class-line	lemma	checked	Lemma 8.1	Manin.unitary_class_line	unitary-class-cont,unitary-class-pos	Continuous quotient twists have the predicted exponent
 unitary-specialize-tate-apply	reduction	checked	Lemma 8.1	Manin.unitary_specialize_tate	unitary-general-tate,unitary-haar-unique,unitary-idele-compact,unitary-idele-countable,unitary-idele-borel,unitary-pure-test,unitary-class-line,unitary-class-mk	Transport global zeta integrals to the normalized test and both exceptional characters
+unitary-voight	literature	reference	Voight §26.2.1 and Thm 26.2.3	Manin.UnitaryVoight	-	Absolute ordinary ideal series and analytic pole-cleared function with positive value at one
+unitary-kato	literature	reference	Kato Thm 3.1 with d=m=ℓ=1	Manin.UnitaryKato	-	Positive indices and real cutoffs for the ratio to the main term with a simple pole
+unitary-full-group	lemma	checked	Lemma 8.1	Manin.unitary_full_group	unitary-zeta-delete,unitary-zeta-one,norm-hasSum,norm-fiber	Group the full unordered ideal sum by absolute norm
+unitary-voight-residue	lemma	checked	Lemma 8.1	Manin.unitary_voight_residue	-	Identify the right real limit with the value of the pole-cleared analytic continuation
+unitary-voight-apply	reduction	checked	Lemma 8.1	Manin.unitary_voight_apply	unitary-voight,unitary-voight-residue	Derive the full zeta input using the divided difference on the open right half-plane
+unitary-kato-apply	reduction	checked	Lemma 8.1	Manin.unitary_kato_apply	unitary-kato	Convert positive-index absolute series and the asymptotic ratio to the padded sequence with floor cutoff
+unitary-literature-apply	reduction	checked	Lemma 8.3	Manin.unitary_simultaneous_of_literature	unitary-conclusion-apply,unitary-voight-apply,unitary-kato-apply,unitary-specialize-tate-apply,unitary-general-tate,unitary-voight,unitary-kato	Simultaneous limits from the three independent classical results and compact valuation rings

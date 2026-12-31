@@ -1009,3 +1009,13 @@ run_cmd do
 #print axioms Manin.unitary_class_line
 #check Manin.unitary_specialize_tate
 #print axioms Manin.unitary_specialize_tate
+#check Manin.unitary_full_group
+#print axioms Manin.unitary_full_group
+#check Manin.unitary_voight_residue
+#print axioms Manin.unitary_voight_residue
+#check Manin.unitary_voight_apply
+#print axioms Manin.unitary_voight_apply
+#check Manin.unitary_kato_apply
+#print axioms Manin.unitary_kato_apply
+#check Manin.unitary_simultaneous_of_literature
+#print axioms Manin.unitary_simultaneous_of_literature

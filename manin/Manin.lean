@@ -118,3 +118,6 @@ import Manin.UnitaryConclusion
 import Manin.UnitaryNormalization
 import Manin.UnitaryBruhat
 import Manin.UnitaryGeneralTate
+import Manin.UnitaryVoight
+import Manin.UnitaryKato
+import Manin.UnitaryLiterature
