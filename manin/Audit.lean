@@ -303,7 +303,18 @@ run_cmd do
     `Manin.boundary_component_of_dim_one,
     `Manin.pole_affine_neighborhood,
     `Manin.pole_equation_of_boundary_pole,
-    `Manin.pole_component_of_identity]
+    `Manin.pole_component_of_identity,
+    `Manin.ramificationIdx_one_of_split_extension,
+    `Manin.split_descends,
+    `Manin.norm_prime_unramified,
+    `Manin.norm_rat_split,
+    `Manin.split_quotient_equiv,
+    `Manin.rational_dense_of_congruences,
+    `Manin.padic_comparison,
+    `Manin.completion_of_absolute_degree_one,
+    `Manin.completion_of_split_extension,
+    `Manin.split_integer_identification,
+    `Manin.nil_local_completion]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -729,3 +740,14 @@ run_cmd do
 #check Manin.pole_affine_neighborhood
 #check Manin.pole_equation_of_boundary_pole
 #check Manin.pole_component_of_identity
+#check Manin.ramificationIdx_one_of_split_extension
+#check Manin.split_descends
+#check Manin.norm_prime_unramified
+#check Manin.norm_rat_split
+#check Manin.split_quotient_equiv
+#check Manin.rational_dense_of_congruences
+#check Manin.padic_comparison
+#check Manin.completion_of_absolute_degree_one
+#check Manin.completion_of_split_extension
+#check Manin.split_integer_identification
+#check Manin.nil_local_completion

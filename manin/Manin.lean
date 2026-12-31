@@ -236,3 +236,12 @@ import Manin.BoundaryGeneric
 import Manin.BoundaryComponent
 import Manin.PoleNeighborhood
 import Manin.PoleComponent
+import Manin.SplitRamification
+import Manin.SplitMetric
+import Manin.SplitRationals
+import Manin.SplitDigits
+import Manin.RationalDense
+import Manin.PadicComparison
+import Manin.SplitCompletion
+import Manin.SplitIntegers
+import Manin.NilCompletion

@@ -20,6 +20,6 @@ In [GaloisSplit](../Manin/GaloisSplit.lean) choose an integral element separatin
 
 ## Application and scope
 
-[NilFromGalois](../Manin/NilFromGalois.lean) uses one Galois field over ℚ containing the base field per nontrivial conjugated layer character. [SplitNorm](../Manin/SplitNorm.lean) supplies a place of the base field of norm p for each split prime. The remaining [local model](../Manin/NilOnPrimes.lean) must work on all such places apart from a finite exceptional set. The choice of fields of definition, completion maps, character and pole data, residue charts, and the scalar and global hypotheses remain to be realized.
+[NilFromGalois](../Manin/NilFromGalois.lean) uses one Galois field over ℚ containing the base field per nontrivial conjugated layer character. [SplitNorm](../Manin/SplitNorm.lean) supplies a place of the base field of norm p for each split prime. The remaining [local model](../Manin/NilOnPrimes.lean) must work on all such places apart from a finite exceptional set. The [completion maps](SplitCompletion.md) are available for all these places. The fields of definition, transport of character and pole data, residue charts, and the scalar and global hypotheses remain to be realized.
 
 The conclusion about primes is qualitative. The [alternative counting argument](SplitSources.md) takes a fixed-field asymptotic as input. The later estimates of §19 require separate work.

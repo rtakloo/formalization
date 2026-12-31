@@ -1170,7 +1170,7 @@ nil-chebotarev	literature	reference	Corollary 6.4	-	-	Thorner and Zaman 2019 Sec
 nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 on height-one localizations of a Noetherian normal domain
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
-nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and verify the local completion identifications and component data
+nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-completion,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and transport the character, Haar measure and component data through the completion isometries
 nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
@@ -1431,3 +1431,27 @@ nil-germ-field	lemma	checked	Corollary 6.4	Manin.germ_to_field_of_section	-	Comp
 nil-unit-neighborhood	lemma	checked	Corollary 6.4	Manin.pole_affine_neighborhood	nil-germ-field	Spread the uniformizer and unit to a common affine neighborhood inside any prescribed open
 nil-pole-equation	lemma	checked	Corollary 6.4	Manin.pole_equation_of_boundary_pole	nil-stalk-domain,nil-unit-neighborhood	Realize the positive order by a regular local parameter and a unit on an affine neighborhood
 nil-pole-component	lemma	checked	Corollary 6.4	Manin.pole_component_of_identity	nil-pole-id,nil-boundary-component,nil-pole-equation	Find an irreducible boundary component with the local pole equation for a nonzero section vanishing at the identity
+local-index	lemma	checked	Lemma 6.3	Manin.ramificationIdx_one_of_split	nil-rational-maximal,nil-inertia-split	Complete splitting forces ramification index one
+local-over	lemma	checked	Lemma 6.3	Manin.primesOver_of_absNorm	prime-divides,prime-below,prime-span	Every place of prime norm lies over that rational prime
+local-tower	lemma	checked	Lemma 6.3	Manin.ramification_and_inertia_of_split_extension	nil-rational-maximal,local-index,nil-inertia-split	Ramification and inertia degrees are one at every intermediate place over a split prime
+local-extension-index	lemma	checked	Lemma 6.3	Manin.ramificationIdx_one_of_split_extension	local-tower,local-over	Deduce ramification index one from a place of norm p when p splits in an extension
+local-descend	lemma	checked	Lemma 6.3	Manin.split_descends	nil-rational-maximal,local-tower	Complete splitting descends to any intermediate field
+local-count	lemma	checked	Lemma 6.3	Manin.ramification_eq_count	-	Identify the ramification index with the exponent of the place in the ideal of p
+local-norm-p	lemma	checked	Lemma 6.3	Manin.norm_prime_unramified	local-count	Compute the normalized absolute value of p for an unramified prime of norm p
+local-norm-unit	lemma	checked	Lemma 6.3	Manin.norm_nat_cast_of_not_dvd	prime-divides,prime-below,prime-span	Integers prime to p have absolute value one at a place of norm p
+local-norm-nat	lemma	checked	Lemma 6.3	Manin.norm_nat_split	local-norm-p,local-norm-unit	Compare the absolute value of natural numbers with the rational p-adic norm
+local-norm-rat	lemma	checked	Lemma 6.3	Manin.norm_rat_split	local-norm-nat	The restriction to the rational field agrees with the p-adic absolute value
+local-power	lemma	checked	Lemma 6.3	Manin.split_natCast_mem_pow_iff	-	Identify natural number membership in the prime power with divisibility by p to that power
+local-char	lemma	checked	Lemma 6.3	Manin.split_quotient_charP	local-power	The residue quotient modulo the nth power has characteristic p to the nth power
+local-residue	lemma	checked	Lemma 6.3	Manin.split_quotient_equiv	local-char	Identify the prime power quotient with the residue ring of integers modulo p to that power
+local-reps	lemma	checked	Lemma 6.3	Manin.exists_int_sub_mem_split_pow	local-residue	Integer representatives exist at every level
+local-norm-bound	lemma	checked	Lemma 6.3	Manin.norm_le_of_ideal_pow	-	Bound the completion norm by membership in an ideal power
+local-dense	lemma	checked	Lemma 6.3	Manin.rational_dense_of_congruences	local-norm-bound	Existence of integer lifts at every level implies the rationals are dense in the completion
+local-comparison	lemma	checked	Lemma 6.3	Manin.ringEquiv_of_dense_subfield	-	Extend a norm comparison on a common dense subfield to an isometric ring isomorphism of the complete fields
+local-comparison-padic	lemma	checked	Lemma 6.3	Manin.padic_comparison	local-comparison	Recognize a complete normed field as the p-adic field from its dense rational subfield
+local-dense-unramified	reduction	checked	Lemma 6.3	Manin.dense_of_absolute_degree_one	local-dense,local-reps,local-norm-nat,local-norm-bound	Rationals are dense in every unramified completion of residue degree one
+local-completion-unramified	lemma	checked	Lemma 6.3	Manin.completion_of_absolute_degree_one	local-dense-unramified,local-comparison-padic,local-norm-rat	Compare the unramified degree-one completion to the p-adic field by an isometry fixing the rationals
+local-completion	lemma	checked	Lemma 6.3	Manin.completion_of_split_extension	local-completion-unramified,local-extension-index	Compare the completion at a place of norm p to the p-adics when p splits in an extension
+local-integral-iff	lemma	checked	Lemma 6.3	Manin.split_integer_iff	-	Characterize integral elements by the norm of their preimage under the isometry
+local-integral-equiv	lemma	checked	Lemma 6.3	Manin.split_integer_identification	local-integral-iff	Restrict the isometry to a ring equivalence of the integer subrings
+nil-completion	lemma	checked	Corollary 6.4	Manin.nil_local_completion	local-completion,local-integral-equiv	Identify every active completion over the split set with the corresponding rational p-adic field
