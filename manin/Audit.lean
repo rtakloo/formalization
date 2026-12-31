@@ -1539,7 +1539,19 @@ run_cmd do
     `Manin.torus_box_expansion,
     `Manin.torus_smooth_of_boxes,
     `Manin.torus_partial_of_boxes,
-    `Manin.relative_torus]
+    `Manin.relative_torus,
+    `Manin.unitary_least_slot,
+    `Manin.unitary_slot_reciprocals,
+    `Manin.unitary_disjoint_control,
+    `Manin.unitary_margin_loss,
+    `Manin.unitary_slot_margins,
+    `Manin.unitary_endpoint,
+    `Manin.unitary_endpoint_slot,
+    `Manin.unitary_endpoint_round,
+    `Manin.unitary_endpoint_final,
+    `Manin.unitary_endpoint_vanish,
+    `Manin.unitary_deletion_bound,
+    `Manin.unitary_deletion_small]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -3201,3 +3213,15 @@ run_cmd do
 #check Manin.torus_smooth_of_boxes
 #check Manin.torus_partial_of_boxes
 #check Manin.relative_torus
+#check Manin.unitary_least_slot
+#check Manin.unitary_slot_reciprocals
+#check Manin.unitary_disjoint_control
+#check Manin.unitary_margin_loss
+#check Manin.unitary_slot_margins
+#check Manin.unitary_endpoint
+#check Manin.unitary_endpoint_slot
+#check Manin.unitary_endpoint_round
+#check Manin.unitary_endpoint_final
+#check Manin.unitary_endpoint_vanish
+#check Manin.unitary_deletion_bound
+#check Manin.unitary_deletion_small

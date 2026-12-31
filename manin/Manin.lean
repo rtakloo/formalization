@@ -676,3 +676,7 @@ import Manin.TorusBoxExpansion
 import Manin.TorusBridge
 import Manin.TorusAssemble
 import Manin.ToricApplication
+import Manin.UnitaryLeast
+import Manin.UnitaryMargins
+import Manin.UnitaryDeletion
+import Manin.UnitaryEndpoint
