@@ -3177,5 +3177,98 @@ big-local-tight-of-integrals	lemma	checked	Theorem 10.1	Manin.big_local_tight_of
 big-application	reduction	checked	Theorem 10.1	Manin.big_application	big-adelic-tight,big-a-pos,big-local-tight-of-integrals,big-count-asymptotic	Count in the open set with summable positive leading coefficients from product data and the fixed fiber limits
 big-geometric-model	data	open	Theorem 10.1	-	geometry,big-face-codimension,big-stabilization,big-quotient-regular,big-projection-height	Identify the boundary cone, connected algebraic stabilizer, quotient, polynomial section, measure identity and actual height on the unipotent compactification
 big-local-model	data	open	Theorem 10.1	-	big-geometric-model,big-gain-uniform,first-contacts	Prove the critical and noncritical contact laws, higher-contact errors, integrality on critical tubes and summable bad-base bound for the actual adelic heights
-big-fiber-inputs	data	open	Theorem 10.1	-	big-geometric-model,big-local-model	Apply Propositions 11.1 and 11.2 to every rational fiber meeting the open set and identify the positive Euler-product coefficients
+big-orthant-base-preserving	lemma	checked	Proposition 11.1	Manin.big_orthant_base_preserving	-	The sum coordinate and the remaining coordinates preserve Lebesgue measure
+big-orthant-height	lemma	checked	Proposition 11.1	Manin.big_orthant_height	-	Compute the weighted height in the orthant chart
+big-orthant-scale-map	lemma	checked	Proposition 11.1	Manin.big_orthant_scale_map	-	The diagonal change of variables contributes the inverse product of weights
+big-orthant-map	lemma	checked	Proposition 11.1	Manin.big_orthant_map	big-orthant-scale-map,big-orthant-base-preserving	Product measure in weighted height coordinates
+big-orthant-unit	lemma	checked	Proposition 11.1	Manin.big_orthant_unit	-	The unit section maps to a standard simplex
+big-simplex-mass	lemma	checked	Proposition 11.1	Manin.big_simplex_mass	big-orthant-unit,biquad-simplex	Compute the mass of the scaled simplex
+big-simplex-dual	lemma	checked	Proposition 11.1	Manin.big_simplex_dual	-	Describe the dual of a finitely generated cone in generator coordinates
+big-simplex-height	lemma	checked	Proposition 11.1	Manin.big_simplex_height	big-orthant-height	The height is evaluation at the weighted sum of generators
+big-simplex-directions	lemma	checked	Proposition 11.1	Manin.big_simplex_directions	-	Identify the transverse directions with the standard simplex
+big-simplex	reduction	checked	Proposition 11.1	Manin.big_simplex	big-orthant-map,quotient,big-simplex-directions,big-simplex-mass	Compute quotient slice mass in normalized orthant coordinates
+big-simplex-of-generators	lemma	checked	Proposition 11.1	Manin.big_simplex_of_generators	big-simplex,big-simplex-dual	Apply the slice formula to an explicit generating system
+big-euler-factor-eq	lemma	checked	Proposition 11.1	Manin.big_euler_factor_eq	-	Write the normalized local factor using inverse local zeta values
+big-euler-archimedean	lemma	checked	Proposition 11.1	Manin.big_euler_archimedean	-	Unit local zeta factors leave the integral unchanged
+big-euler-modify	lemma	checked	Proposition 11.1	Manin.big_euler_modify	-	Modify an unordered product at finitely many places
+big-euler-product	lemma	checked	Proposition 11.1	Manin.big_euler_product	-	Positivity and convergence of the normalized product under absolute summability
+big-euler-tested	lemma	checked	Proposition 11.1	Manin.big_euler_tested	big-euler-modify,big-euler-product	Compute the product for a finite set of local tests
+big-euler-ratio	lemma	checked	Proposition 11.1	Manin.big_euler_ratio	big-euler-product	Compute the infinite product of local ratios between positive systems
+big-constant-eq-leading	lemma	checked	Proposition 11.1	Manin.big_constant_eq_leading	-	Separate the leading factor from the volume denominator
+big-constant-simplex	lemma	checked	Proposition 11.1	Manin.big_constant_simplex	big-constant-eq-leading,big-simplex-mass	Insert the weighted simplex mass and exponential integral into the coefficient
+big-volume-constant	lemma	checked	Proposition 11.1	Manin.big_volume_constant	big-constant-simplex	Translate the limit into the stated coefficient
+big-prefactor-pos	lemma	checked	Proposition 11.1	Manin.big_prefactor_pos	-	The residue and height prefactor is positive
+big-constant-pos	lemma	checked	Proposition 11.1	Manin.big_constant_pos	big-prefactor-pos,big-euler-product	The full volume coefficient is positive
+big-constant-tested	lemma	checked	Proposition 11.1	Manin.big_constant_tested	big-euler-tested	A finite change of local integrals multiplies the coefficient by the product of local ratios
+big-constant-comparison	lemma	checked	Proposition 11.1	Manin.big_constant_comparison	big-prefactor-pos,big-euler-ratio	The ratio of fiber and total constants is the product of integral ratios
+big-local-ratio	reduction	checked	Proposition 11.1	Manin.big_local_ratio	big-constant-eq-leading,big-constant-pos,big-constant-tested,big-scale-pos	Divide a tested volume limit by the untested limit
+big-slab-mass	lemma	checked	Proposition 11.1	Manin.big_slab_mass	-	Remove the exponential weight on one unit interval
+big-slab-tail	lemma	checked	Proposition 11.1	Manin.big_slab_tail	big-slab-mass,big-scale-pos	Sum the geometric series for the lower tail
+big-slab-finite	lemma	checked	Proposition 11.1	Manin.big_slab_finite	big-slab-tail	Finiteness of every sublevel from the uniform unit slab bound
+big-slab-transfer	reduction	checked	Proposition 11.1	Manin.big_slab_transfer	tail-limit,big-slab-tail,big-slab-finite,big-scale-pos	Pass from a finite interval to the closed upper cutoff
+big-vague-interval	reduction	checked	Proposition 11.1	Manin.big_vague_interval	bump-density,density-bc,density-ac,endpoints,density-interval	Localize vague convergence by a compact cutoff and handle both endpoints
+big-angular-interval	lemma	checked	Proposition 11.1	Manin.big_angular_interval	big-scale-pos,big-vague-interval	Recover the unweighted volume in an interval of translated log heights
+big-angular-limit	lemma	checked	Proposition 11.1	Manin.big_angular_limit	big-slab-transfer,big-angular-interval,big-slab-finite	Integrate the exponential up to zero and remove the lower truncation
+big-height-finite	lemma	checked	Proposition 11.1	Manin.big_height_finite	big-slab-finite	Finiteness of the positive height balls at all real bounds
+big-height-limit	lemma	checked	Proposition 11.1	Manin.big_height_limit	big-angular-limit	Pass from the logarithmic variable to the height itself
+big-volume-asymptotic	reduction	checked	Proposition 11.1	Manin.big_volume_asymptotic	big-constant-pos,big-constant-simplex,big-height-limit,big-height-finite,big-scale-pos	Volume equivalence with the explicit positive coefficient given the simplex mass
+big-volume-simplex	lemma	checked	Proposition 11.1	Manin.big_volume_simplex	big-simplex,big-volume-asymptotic	Apply the quotient slice formula with a normalized orthant chart
+big-test-slabs	lemma	checked	Proposition 11.1	Manin.big_test_slabs	-	Transfer the slab bound to a bounded nonnegative test density
+big-test-mass	lemma	checked	Proposition 11.1	Manin.big_test_mass	-	Identify the weighted mass of a ball with its test integral
+big-test-angular	lemma	checked	Proposition 11.1	Manin.big_test_angular	-	Rewrite the angular hypothesis using the weighted measure
+big-test-height-limit	reduction	checked	Proposition 11.1	Manin.big_test_height_limit	big-test-slabs,big-height-limit,big-test-angular,big-test-mass	Obtain the tested volume limit including zero leading coefficient
+big-test-limit	reduction	checked	Proposition 11.1	Manin.big_test_limit	big-euler-tested,big-euler-product,big-test-height-limit,big-volume-asymptotic,big-constant-simplex,big-constant-eq-leading,big-local-ratio	Normalize a bounded nonnegative test by the full volume
+big-product-test-limit	lemma	checked	Proposition 11.1	Manin.big_product_test_limit	big-test-limit	Limit of finite products of nonnegative bounded continuous tests
+big-compact-test-limit	lemma	checked	Proposition 11.1	Manin.big_compact_test_limit	big-test-limit	Recover the projected compact test without requiring compact support of the pullback
+big-nonneg-products-one	lemma	checked	Proposition 11.1	Manin.big_nonneg_products_one	-	The empty product supplies the unit function
+big-nonneg-products-mul	lemma	checked	Proposition 11.1	Manin.big_nonneg_products_mul	-	Nonnegative coordinate products are closed under multiplication
+big-nonneg-products-star	lemma	checked	Proposition 11.1	Manin.big_nonneg_products_star	-	Nonnegative coordinate products are fixed by conjugation
+big-nonneg-algebra-span	lemma	checked	Proposition 11.1	Manin.big_nonneg_algebra_span	big-nonneg-products-one,big-nonneg-products-mul	Identify the underlying complex span
+big-nonneg-separates-points	lemma	checked	Proposition 11.1	Manin.big_nonneg_separates_points	-	Separate two points by a single nonnegative coordinate function
+big-dense-nonneg-products	lemma	checked	Proposition 11.1	Manin.big_dense_nonneg_products	big-nonneg-algebra-span,big-nonneg-separates-points	Density of the complex span on a compact model
+big-scalar-stage-of-products	lemma	checked	Proposition 11.1	Manin.big_scalar_stage_of_products	probability-test,avg-test-span,big-dense-nonneg-products	Extend the product test limits to scalar stage tests
+big-scalar-stage-of-balls	lemma	checked	Proposition 11.1	Manin.big_scalar_stage_of_balls	big-scalar-stage-of-products	Apply the extension to conditional measures on balls
+big-stage-of-angular	lemma	checked	Proposition 11.1	Manin.big_stage_of_angular	big-scalar-stage-of-balls,big-product-test-limit	Deduce the scalar input of Proposition 6.1 from tested angular convergence and local integral formulas
+big-tube-rect	lemma	checked	Proposition 11.2	Manin.big_tube_rect	-	Stability across integral base points makes the tube a rectangle
+big-tube-mass	lemma	checked	Proposition 11.2	Manin.big_tube_mass	-	The tube and its slice have the same mass
+big-tube-push	lemma	checked	Proposition 11.2	Manin.big_tube_push	big-tube-mass	The conditional law of a function pulled back from the slice is unchanged
+big-tube-sharp	reduction	checked	Proposition 11.2	Manin.big_tube_sharp	big-tube-rect,big-tube-mass,big-tube-push,big-sharp-mul,big-projection-eq,big-projection-mul,big-factor-mul	Identify the law of the lifted additive function in section coordinates
+big-volume-eventually-pos	lemma	checked	Proposition 11.2	Manin.big_volume_eventually_pos	big-scale-pos	Eventual positivity from the volume asymptotic
+big-rescale-test	lemma	checked	Proposition 11.2	Manin.big_rescale_test	big-volume-eventually-pos,big-volume-mul,big-scale-pos	Effect of a fixed dilation on a normalized average
+big-sandwich	lemma	checked	Proposition 11.2	Manin.big_sandwich	big-rescale-test,big-volume-eventually-pos	Let logarithmic distortion decrease to zero between two dilated estimates
+big-height-sandwich	lemma	checked	Proposition 11.2	Manin.big_height_sandwich	-	Inclusion of the two translated height windows
+big-weight-sandwich	lemma	checked	Proposition 11.2	Manin.big_weight_sandwich	-	Compare nonnegative test sums with additive error proportional to cardinality
+big-shift-integrable	lemma	checked	Proposition 11.2	Manin.big_shift_integrable	-	Integrate a variable finite sum in a common window
+big-smoothed-bound	lemma	checked	Proposition 11.2	Manin.big_smoothed_bound	big-shift-integrable,big-weight-sandwich,big-height-sandwich	Integrate the upper and lower translated estimates against a bump probability
+big-smoothed-limit	lemma	checked	Proposition 11.2	Manin.big_smoothed_limit	big-sandwich,big-smoothed-bound	Remove smoothing for bounded nonnegative tests
+big-remove-bump	lemma	checked	Proposition 11.2	Manin.big_remove_bump	-	A continuous majorant for a closed null set with arbitrarily small integral
+big-filter-lower	lemma	checked	Proposition 11.2	Manin.big_filter_lower	-	Estimate the surviving count by subtracting a cutoff sum
+big-remove	lemma	checked	Proposition 11.2	Manin.big_remove	big-remove-bump,big-filter-lower	Deletion of points mapping into a closed null set
+big-unfold-indicator	lemma	checked	Proposition 11.2	Manin.big_unfold_indicator	period-inv	Unfold a compactly supported bump with the indicator of a measurable set
+big-unfold-ball	lemma	checked	Proposition 11.2	Manin.big_unfold_ball	bump-density,big-unfold-indicator	Derive the exact integral of shifted rational sums over a sharp height ball
+big-rational-test	lemma	checked	Proposition 11.2	Manin.big_rational_test	big-smoothed-limit,bump-group,big-unfold-ball	Recover the unsmoothed rational test limit from the periodized limits
+big-exp-compare	lemma	checked	Proposition 11.2	Manin.big_exp_compare	-	Exponentiate a bound for logarithmic distortion
+big-shift-windows	lemma	checked	Proposition 11.2	Manin.big_shift_windows	bounded,big-exp-compare	Construct each shifted window from an unshifted finite height bound
+big-shift-distortion	lemma	checked	Proposition 11.2	Manin.big_shift_distortion	uniform,big-exp-compare	Uniform relative height distortion from continuous metric ratios
+big-height-continuous	lemma	checked	Proposition 11.2	Manin.big_height_continuous	uniform	Continuity of the positive height from its metric ratios
+big-local-continuous	lemma	checked	Proposition 11.2	Manin.big_local_continuous	-	Continuity of the equivariant coordinate
+big-local-variation	lemma	checked	Proposition 11.2	Manin.big_local_variation	-	Uniform variation of a test on a compact local model
+big-fixed-test	reduction	checked	Proposition 11.2	Manin.big_fixed_test	big-shift-windows,big-rational-test,big-height-continuous,big-local-continuous,big-shift-distortion,big-local-variation	Deduce all local rational limits from periodized limits on the compactified fiber
+big-fixed-count	lemma	checked	Proposition 11.2	Manin.big_fixed_count	big-fixed-test	Recover the full count using the constant test
+big-fixed-remove	lemma	checked	Proposition 11.2	Manin.big_fixed_remove	big-remove,big-volume-eventually-pos,big-fixed-test	Deduce the count after removal of a subset with closed null image
+big-coordinate-integral	lemma	checked	Proposition 11.2	Manin.big_coordinate_integral	-	A coordinate of the probability product has the given marginal law
+big-mean-of-stages	lemma	checked	Proposition 11.2	Manin.big_mean_of_stages	fourier-average,big-coordinate-integral	Apply Proposition 6.1 to the conditional ball measures and a continuous local test
+big-mean-of-balls	lemma	checked	Proposition 11.2	Manin.big_mean_of_balls	big-mean-of-stages,big-scalar-stage-of-balls	Supply the scalar test condition by finite products on the height balls
+big-period-quotient	lemma	checked	Proposition 11.2	Manin.big_period_quotient	nil-descend,nil-unfold-integral	Descend the periodized compactly supported bump and compute its mean on the quotient
+big-period-of-mean	lemma	checked	Proposition 11.2	Manin.big_period_of_mean	big-period-quotient	Insert the periodized bump into the joint local limit
+big-rational-of-mean	lemma	checked	Proposition 11.2	Manin.big_rational_of_mean	big-fixed-remove,big-period-of-mean	Obtain the fixed rational count after deletion from the joint limit
+big-critical-card	lemma	checked	Theorem 10.1	Manin.big_critical_card	-	Identify the index cardinality with the exponent parameter b
+big-coefficient-volume	lemma	checked	Theorem 10.1	Manin.big_coefficient_volume	big-critical-card,big-volume-asymptotic,big-a-pos	Compute the volume coefficient and finiteness for the supplied height and angular limits
+big-coefficient-ratio	lemma	checked	Theorem 10.1	Manin.big_coefficient_ratio	big-constant-comparison,big-a-pos	Compare fiber and full leading coefficients place by place
+big-coefficient-test	lemma	checked	Theorem 10.1	Manin.big_coefficient_test	big-critical-card,big-compact-test-limit,big-a-pos	Deduce the projected compact test limit from the weighted angular coefficient
+big-explicit	reduction	checked	Theorem 10.1	Manin.big_explicit	big-coefficient-volume,big-coefficient-ratio,big-application,big-coefficient-test	Sum the explicit positive fiber constants from angular estimates and fixed fiber counts
+big-fibervolume-application	paper	open	Proposition 11.1	-	big-volume-simplex,big-test-height-limit,big-stage-of-angular,big-local-model,big-geometric-model	Instantiate the adelic heights and measures and prove the angular, slab and local product limits with the actual Euler factors
+big-fiberrational-application	paper	open	Proposition 11.2	-	big-rational-of-mean,big-fixed-remove,big-fibervolume-application,big-geometric-model,big-local-model	Realize the rational fiber lattice, phase slices, tube laws, periodization, metric comparison and null closed complement for every fiber
+big-coefficient-identification	data	open	Theorem 10.1	-	big-explicit,big-fibervolume-application,big-fiberrational-application	Identify the supplied local integrals, residues and zeta factors with the manuscript Euler-product coefficient on every rational fiber
+big-fiber-inputs	data	open	Theorem 10.1	-	big-fibervolume-application,big-fiberrational-application,big-coefficient-identification	Apply the two fixed-fiber results with their actual positive coefficients to every rational fiber meeting the open set
 big-theorem	paper	open	Theorem 10.1	-	big-application,big-geometric-model,big-local-model,big-fiber-inputs	Instantiate the asymptotic for every nonempty Zariski open subset and identify a, b, the quotient, the coefficients and the positive total
