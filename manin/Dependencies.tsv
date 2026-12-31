@@ -2659,3 +2659,75 @@ unitary-example-projective-open	reduction	checked	Example 9.4	Manin.unitary_exam
 unitary-example-open-injective	lemma	checked	Example 9.4	Manin.unitary_example_open_injective	-	The affine chart is injective where the section does not vanish
 unitary-example-projective-infinity	lemma	checked	Example 9.4	Manin.unitary_example_projective_infinity	unitary-example-hom-scale,unitary-example-affine-trace,unitary-example-hom-ne-zero	The action preserves the hyperplane on projective classes
 unitary-example-open-iff	lemma	checked	Example 9.4	Manin.unitary_example_open_iff	-	The affine chart fills the complement of infinity when the section is nonzero
+tex-factors	lemma	checked	Lemma 8.3	Manin.torus_product_factors	-	The torus density and Picard correction give the product model normalization
+tex-scale	lemma	checked	Lemma 8.3	Manin.torus_peyre_scale	peyre-probability	The torus residue scales the integral against Peyre measure
+tex-ordinary	lemma	checked	Lemma 8.3	Manin.torus_ordinary_limit	peyre-volume,tex-scale	Obtain the untwisted limit with its full torus residue
+tex-zero	reduction	checked	Lemma 8.3	Manin.torus_unselected_limit	volume-model,products-one,functional-uniform,density-limit,products-dense	Obtain the vanishing limit given a nonzero boundary tag
+tex-limit	lemma	checked	Lemma 8.3	Manin.torus_box_limit	-	Express both cases by a finite sum over the selected characters
+tex-bounds	lemma	checked	Lemma 8.3	Manin.torus_box_bound	functional-test	Uniform translated bound for each unitary mode
+tex-continuous	lemma	checked	Proposition 8.4	Manin.continuous_torusWindow	-	Continuity of the product test on boundary coordinates
+tex-compact	lemma	checked	Proposition 8.4	Manin.compact_torusWindow	-	Compact support of the product test on boundary coordinates
+tex-shift	lemma	checked	Proposition 8.4	Manin.torusWindow_translate	-	Translation in the kernel leaves the logarithmic test unchanged
+tex-integral	lemma	checked	Proposition 8.4	Manin.integral_torusWindow	-	Integrate the product test with the lattice index
+tex-mass	lemma	checked	Proposition 8.4	Manin.torus_mass_coefficient	-	Compare the cohomological coefficients in the two normalizations
+tex-fourier	lemma	checked	Proposition 8.4	Manin.torus_mode_coefficient	tor-orthogonal-integral,tex-mass	Identify the coefficient by orthogonality on the compact torus quotient
+tex-mode	reduction	checked	Proposition 8.4	Manin.torus_mode_limit	tex-continuous,tex-compact,tex-integral,tex-fourier,tex-shift	The weighted limit for one character and one compactly supported amplitude
+tex-average	lemma	checked	Proposition 8.4	Manin.torus_averaged	-	Integrate the finite sum identity for coefficients equal to one
+tex-kernel	lemma	checked	Proposition 8.4	Manin.torus_common_kernel	-	The common kernel contains a neighborhood of the identity
+tex-bump	lemma	checked	Proposition 8.4	Manin.torus_bump_coefficient	-	A normalized bump in the kernel has every selected coefficient equal to one
+tex-normalized	lemma	checked	Proposition 8.4	Manin.exists_torus_bump	tex-kernel,bump-exists,tex-bump	Construct these bumps in arbitrarily small neighborhoods
+tex-one	lemma	checked	Proposition 8.4	Manin.torus_modes_one	-	The product tests include constants
+tex-mul	lemma	checked	Proposition 8.4	Manin.torus_modes_mul	-	Products of modes are modes
+tex-star	lemma	checked	Proposition 8.4	Manin.torus_modes_star	-	Stability under conjugation
+tex-separate	lemma	checked	Proposition 8.4	Manin.torus_modes_separate	-	Separation of the compact group and logarithm coordinates
+tex-dense	reduction	checked	Proposition 8.4	Manin.torus_modes_dense	tex-star,tex-one,tex-mul,tex-separate	Finite combinations of modes are dense on a compact cylinder
+tex-approx	lemma	checked	Proposition 8.4	Manin.exists_torus_mode_approximation	tex-dense	Uniform approximation on one compact window
+tex-cutoff	lemma	checked	Proposition 8.4	Manin.exists_torus_cutoff	-	Choose a compact cutoff equal to one on the projection of the support
+tex-extend	lemma	checked	Proposition 8.4	Manin.torusCutoff_continuous	-	Continuity across the edge of the compact window
+tex-meas	lemma	checked	Proposition 8.4	Manin.torusCutoff_measurable	tex-extend	Measurability of the extended test
+tex-support	lemma	checked	Proposition 8.4	Manin.torusCutoff_compact	-	Compact support after extension
+tex-norm	lemma	checked	Proposition 8.4	Manin.torusCutoff_norm_le	-	Bound the extension by the cutoff and the supremum norm
+tex-add	lemma	checked	Proposition 8.4	Manin.torusCutoff_add	-	Linearity of extension under addition
+tex-smul	lemma	checked	Proposition 8.4	Manin.torusCutoff_smul	-	Linearity of extension under scalar multiplication
+tex-product	lemma	checked	Proposition 8.4	Manin.torusCutoff_product	-	For a mode the extension multiplies the logarithmic amplitude by the cutoff
+tex-recover	lemma	checked	Proposition 8.4	Manin.torusCutoff_recover	-	Recover the original function at each point of the cylinder and outside
+tex-restrict	lemma	checked	Proposition 8.4	Manin.torusCutoff_restrict	tex-recover	Extension after restriction equals the original compact test
+tex-single	reduction	checked	Proposition 8.4	Manin.exists_torus_single_coefficient	tex-norm,tex-extend,tex-add,tex-smul	One Fourier coefficient is a continuous linear functional
+tex-sum	lemma	checked	Proposition 8.4	Manin.exists_torus_coefficient	tex-single	The weighted finite coefficient sum is a continuous linear functional
+tex-weight	lemma	checked	Proposition 8.4	Manin.torus_cutoff_bound	tex-meas,tex-norm	Uniform integral bound in the cutoff norm
+tex-functionals	lemma	checked	Proposition 8.4	Manin.torus_cutoff_functional	tex-weight,tex-add,tex-smul	Build uniformly bounded linear functionals of the test on the compact window
+tex-control	reduction	checked	Proposition 8.4	Manin.torus_control	tex-continuous,tex-compact,volume-majorant,tex-shift	Uniform control for the logarithmic cutoff and the translated height test
+tex-density	reduction	checked	Proposition 8.4	Manin.torus_approximation	tex-cutoff,tex-functionals,tex-sum,tex-product,density-limit,tex-dense,tex-restrict	Pass the mode limit to all continuous compactly supported quotient tests
+tex-expansion	lemma	checked	Proposition 8.4	Manin.torus_expansion	tex-control,tex-mode,tex-density	The finite Fourier expansion of the limiting weighted integral
+tex-direction	lemma	checked	Proposition 8.4	Manin.torus_direction	-	Pull the positive orthant filter back along the inverse linear identification
+tex-ray	lemma	checked	Proposition 8.4	Manin.torus_direction_ray	-	A strictly positive vector with zero logarithm yields an escaping ray
+tex-nonempty	lemma	checked	Proposition 8.4	Manin.torus_direction_neBot	tex-ray	Nontriviality from a positive vector
+tex-strict	lemma	checked	Proposition 8.4	Manin.torus_direction_neBot_iff	tex-nonempty,tex-direction	Nontriviality is equivalent to the existence of a positive vector
+tex-deep	lemma	checked	Proposition 8.4	Manin.torus_deep_escape	deep	Effective nonzero boundary classes give escape along the intrinsic deep filter
+tex-interior	lemma	checked	Proposition 8.4	Manin.torus_direction_neBot_of_interior	tex-nonempty,direction-pos	Obtain a positive vector from an interior dual point
+tex-filter	lemma	checked	Proposition 8.4	Manin.torus_direction_eq_deepFilter	tex-deep,deep,tex-direction	Compare the two direction filters when the boundary generates the cone
+tex-period	lemma	checked	Proposition 8.4	Manin.exists_torus_periodization	nil-descend	A compact bump has a continuous compactly supported periodization on the quotient
+tex-period-integral	lemma	checked	Proposition 8.4	Manin.torus_periodization_integral	nil-unfold-integral	Unfold the quotient integral against a continuous test
+tex-period-exists	lemma	checked	Proposition 8.4	Manin.exists_torus_unfold	tex-period,tex-period-integral	Construct a periodization with the integral identity
+tex-absolute	lemma	checked	Proposition 8.4	Manin.torus_unfold_of_finite	period-inv	Exchange the sum and the integral under an absolute convergence hypothesis
+tex-enorm	lemma	checked	Proposition 8.4	Manin.torus_periodize_enorm	period-finite,period-positive,period-inv	Compute the norm sum by positivity of the bump
+tex-unfold	lemma	checked	Proposition 8.4	Manin.torus_unfold	tex-absolute,tex-enorm	Unfold a periodized nonnegative bump against an integrable weighted test
+tex-smoothing	lemma	checked	Proposition 8.4	Manin.exists_torus_smoothing	tex-normalized,tex-period-exists	Choose a normalized bump with all selected Fourier coefficients equal to one
+tex-smoothed	lemma	checked	Proposition 8.4	Manin.torus_smoothed	tex-smoothing,tex-average	Derive the smoothed Brauer limit from the quotient expansion
+tex-absolute-bound	reduction	checked	Proposition 8.4	Manin.torus_absolute	tex-cutoff,tex-control,tex-restrict,tex-norm	Integrability and absolute integral bound for every fixed quotient and translated test
+tex-dominance	lemma	checked	Proposition 8.4	Manin.torus_majorant	-	Transfer a bound from the averaged majorant to each original integral
+tex-slices	lemma	checked	Proposition 8.4	Manin.torus_count_unfold	-	Counting measure gives integrable slices everywhere and a summable family
+tex-count	lemma	checked	Proposition 8.4	Manin.torus_majorant_count	tex-dominance,tex-slices	Uniform bound on the sum of the absolute slice integrals for every translate
+tex-shrink	lemma	checked	Proposition 8.4	Manin.torus_shrink	approx-limit	Pass from shrinking probability averages to the original integral using a fixed majorant
+tex-translate	lemma	checked	Proposition 8.4	Manin.torus_transport	period-finite,period-inv	Translate each term of a nonnegative periodization before assuming finiteness
+tex-conjugate	lemma	checked	Proposition 8.4	Manin.torus_conjugate	-	Pass from nonnegative translated terms to the conjugated product measure
+tex-push	lemma	checked	Proposition 8.4	Manin.torus_push	period-cont,tex-translate,tex-conjugate	The inverse conjugation modulus and bump measure push forward to the periodized density
+tex-density-transfer	lemma	checked	Proposition 8.4	Manin.torus_transfer_density	-	Pull back integrable tests through an equality of weighted measures
+tex-transfer	reduction	checked	Proposition 8.4	Manin.torus_transfer	period-cont,tex-push,tex-density-transfer,period-positive	Transfer integrability and integral with the inverse conjugation modulus
+tex-roeder	literature	reference	Roeder (1974), p.524 and Theorem 5	-	-	Continuous circle characters separate compact abelian groups as in docs/ExpansionSources.md
+tex-duality	data	open	Proposition 8.4	-	tex-roeder,tor-compact	Realize separation on the actual norm-one quotient
+tex-local	data	open	Lemma 8.3	-	tex-factors,tor-density-input,tor-inverse-estimate	Construct local measures and identify the first contact phases and coefficients
+tex-row	data	open	Lemma 8.3	-	tor-application,tor-norm,tor-boundary-pos,common-character-rows	Realize boundary characters and unramified field comparisons for the product model
+tex-box	paper	open	Lemma 8.3	-	tex-local,tex-row,tex-ordinary,tex-zero,tex-limit,tex-bounds,kato-simple	Apply the product models to the actual adelic tests and measures
+tex-quotient	data	open	Proposition 8.4	-	tex-duality,tex-box,tex-deep,tex-expansion,tex-smoothed,tor-measures,tor-application,tor-mass,tor-picard-index	Identify the real quotient and measures and apply the smoothed limit
+tex-partial	paper	open	Proposition 8.4	-	tex-quotient,tex-unfold,tex-absolute-bound,tex-count,tex-shrink,tex-transfer	Control the adjoint change of variables, enlarged boxes and removal of smoothing

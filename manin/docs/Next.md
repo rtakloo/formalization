@@ -42,6 +42,10 @@ The register records uses of earlier implications. When an application supplies 
 
 For [Lemma 7.1](TorusSources.md) the abstract arguments give compactness and positive finite mass from the specified lattice and measure data. Realize the quotient and compare the arithmetic measures. The trace construction gives a real section from the invariant cocharacters. Identify the norm maps on the positive diagonal with the orbit sums of cocharacters. For [Lemma 8.2](DetectionSources.md) the diagram gives the selected character sum. The geometric, cohomological and adelic comparisons remain open. The [lattice change of variables](../Manin/TorusCoordinates.lean) uses the section of the rational boundary sequence and the index of the boundary lattice in the Picard lattice. Identify the exact sequence, the basis of boundary components and the cohomological index. The [orthogonality calculation](../Manin/TorusOrthogonal.lean) keeps the full mass of the compact group. Continue the weighted limits in §8.
 
+## Translated integrals in §8
+
+The [box and smoothing arguments](ExpansionSources.md) give the character expansion and smoothed limit on specified data. Construct the local product models and quotient identifications. Prove the modulus comparison, uniform bounds and removal of smoothing for the actual partial sum.
+
 ## Next parallel assignments
 
 Work on [v1 §§5–6](https://arxiv.org/pdf/2612.37749v1#page=33) in parallel with the arithmetic realizations.
