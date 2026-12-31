@@ -261,7 +261,19 @@ run_cmd do
     `Manin.sliceAt_of_nilTubeAt,
     `Manin.nil_reciprocals_of_prime_set,
     `Manin.nil_phase_of_tubes,
-    `Manin.nil_distribution_of_split_tubes]
+    `Manin.nil_distribution_of_split_tubes,
+    `Manin.cond_tube_inverse_height,
+    `Manin.map_raw_inverse_height,
+    `Manin.tube_pullback_phase,
+    `Manin.integrable_tube_pullback,
+    `Manin.exists_tube_representation,
+    `Manin.nil_operator_of_shell,
+    `Manin.nil_shell_bounds,
+    `Manin.nil_shell_sizes,
+    `Manin.nil_shell_of_residue,
+    `Manin.nil_tube_of_chart,
+    `Manin.nil_split_of_residues,
+    `Manin.nil_distribution_of_residues]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -645,3 +657,15 @@ run_cmd do
 #check Manin.nil_phase_of_tubes
 #check Manin.nil_distribution_of_split_tubes
 #check Manin.nil_reciprocals_of_prime_set
+#check Manin.cond_tube_inverse_height
+#check Manin.map_raw_inverse_height
+#check Manin.tube_pullback_phase
+#check Manin.integrable_tube_pullback
+#check Manin.exists_tube_representation
+#check Manin.nil_operator_of_shell
+#check Manin.nil_shell_bounds
+#check Manin.nil_shell_sizes
+#check Manin.nil_shell_of_residue
+#check Manin.nil_tube_of_chart
+#check Manin.nil_split_of_residues
+#check Manin.nil_distribution_of_residues

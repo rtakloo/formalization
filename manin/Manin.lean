@@ -196,3 +196,14 @@ import Manin.NilTubeAt
 import Manin.NilSplitTubes
 import Manin.NilFromTubes
 import Manin.NilPrimeSet
+import Manin.TubeDensity
+import Manin.TubePullback
+import Manin.NilOperator
+import Manin.NilShellBounds
+import Manin.NilShellChart
+import Manin.TubeRepresentation
+import Manin.TubeSize
+import Manin.NilResidue
+import Manin.NilLocalChart
+import Manin.NilFamily
+import Manin.NilFromResidues

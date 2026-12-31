@@ -1171,7 +1171,7 @@ nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-normal,nil-proper,geometry	Locate a pole of each nonzero additive homomorphism on a geometric boundary divisor
 nil-split-family	data	open	Corollary 6.4	-	nil-chebotarev,nil-density-primes,nil-primes,nil-split-diverge,tube-application	Select norm-p places over the split primes and realize the divergence and component identities
-nil-local-model	data	open	Corollary 6.4	Manin.NilSplitTubes	nil-pole,nil-split-family,nil-tube-active,nil-orbit-parts,nil-chart-action,shell-application,unipotent-contraction,avg-first,avg-higher,avg-rate	Identify the local Haar chart and carry the two shell bounds to the squared norm estimate
+nil-local-model	data	open	Corollary 6.4	Manin.NilResidueFamily	nil-pole,nil-split-family,nil-residue-family,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
 nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
@@ -1254,7 +1254,7 @@ nil-smooth-error	reduction	checked	§6	Manin.nil_smooth_error	nil-rescaled-count
 nil-smooth-one	lemma	checked	§6	Manin.nil_smooth_joint_one	nil-smooth-fixed,window,nil-smooth-error	Joint convergence for the smoothed sum at the identity
 nil-smooth-all	reduction	checked	§6	Manin.nil_smooth_uniform	nil-joint-uniform,nil-smooth-invariant,nil-joint-transport,nil-smooth-one,nil-shift-data,nil-smooth-mul	Deduce the smoothed distribution uniformly on all translates
 nil-uniform-distribution	reduction	checked	§6	Manin.nil_translates_of_actions	nil-box-coordinates,nil-volume-order,nil-both,nil-scaled-support,nil-fixed,nil-volume-box,nil-angle-all,window,nil-exp-cutoff,nil-smooth-all	Obtain sharp and smoothed angular limits on all translates from the same hypotheses as the counting application at the identity
-nil-local-tests	paper	open	§6	-	nil-translates,nil-end-tubes	Identify the pointwise orbit maps, local tests and Borel product topology for the arithmetic data
+nil-local-tests	paper	open	§6	-	nil-translates,nil-end-residues	Identify the pointwise orbit maps, local tests and Borel product topology for the arithmetic data
 nil-boundary-integrable	lemma	checked	§6	Manin.integrable_nil_boundary	-	Integrability of bounded functions continuous off the closed null set
 nil-boundary-approx	lemma	checked	§6	Manin.nil_boundary_approx	-	Continuous approximation with a continuous pointwise majorant whose integral is small
 nil-majorants	lemma	checked	§6	Manin.nil_uniform_of_majorants	nil-boundary-approx,nil-boundary-integrable	Pass uniform convergence to the limiting test through continuous majorants
@@ -1334,3 +1334,20 @@ nil-tube-active	lemma	checked	Corollary 6.4	Manin.sliceAt_of_nilTubeAt	nil-chart
 nil-phase-tubes	reduction	checked	Corollary 6.4	Manin.nil_phase_of_tubes	nil-generator-level,nil-orbit-raw,nil-phases,nil-prime-set,nil-tube-active	Build the phase data for each generator using the character, split primes and local tube estimates
 nil-end-tubes	reduction	checked	§6	Manin.nil_distribution_of_split_tubes	peyre-probability,nil-corrected-finite,nil-corrected-positive,group-cont,nil-volume-present,nil-distribution-present,nil-phase-tubes,nil-artin-positive,nil-box-coordinates	Obtain uniform counting from the presentations and character-specific estimates without separate phase or scalar limit hypotheses
 nil-prime-set	lemma	checked	Corollary 6.4	Manin.nil_reciprocals_of_prime_set	nil-density-primes	Use the Mathlib prime reciprocal theorem in the trivial case or the counting density for a fixed splitting field
+nil-raw-restrict	lemma	checked	Corollary 6.4	Manin.restrict_tube_inverse_height	-	A constant inverse-height density on the tube factors out after restriction
+nil-raw-condition	lemma	checked	Corollary 6.4	Manin.cond_tube_inverse_height	tube-condition,nil-raw-restrict	Cancel the constant density when conditioning the metric and Haar measures
+nil-raw-chart	lemma	checked	Corollary 6.4	Manin.map_raw_inverse_height	-	Transport an inverse-height measure through a chart with matching heights almost everywhere
+nil-vector-pullback	lemma	checked	Corollary 6.4	Manin.tube_pullback_phase	-	Lift a central phase to the Hilbert representation
+nil-vector-level	lemma	checked	Corollary 6.4	Manin.tube_pullback_level	-	Pull back invariance by a local level element
+nil-vector-orbit	lemma	checked	Corollary 6.4	Manin.continuous_tube_pullback	-	Derive continuity of the orbit of each continuous test in the Hilbert space
+nil-vector-integral	lemma	checked	Corollary 6.4	Manin.integrable_tube_pullback	layer-orbit-integral,nil-vector-orbit,avg-compact-prob	Integrate the pullback against Haar measure conditioned on a nonempty compact open tube
+nil-shell-operator	reduction	checked	Corollary 6.4	Manin.nil_operator_of_shell	central-first,nil-vector-pullback,avg-compact-prob,central-higher,nil-vector-level,nil-vector-integral	Give the uniform contraction for every eligible continuous vector from scalar character or coset bounds
+nil-shell-half	lemma	checked	Corollary 6.4	Manin.nil_shell_bounds	shell-tube	Reduce both scalar bounds to the common shell data and one fixed size threshold
+nil-tube-shell	lemma	checked	Corollary 6.4	Manin.nil_tube_of_shell_action	nil-shell-operator	Supply the tube input at rate one half from the chart and the local character calculation
+nil-representation-ae	lemma	checked	Corollary 6.4	Manin.exists_tube_representation_ae	-	Construct the isometric representation of the measure-preserving right action on the full Hilbert space
+nil-representation	lemma	checked	Corollary 6.4	Manin.exists_tube_representation	nil-representation-ae	Identify the representation on vectors given by continuous functions
+nil-size-threshold	lemma	checked	Corollary 6.4	Manin.nil_shell_sizes	-	Obtain uniform numerical constants and simultaneous eventual residue field bounds
+nil-shell-residue	lemma	checked	Corollary 6.4	Manin.nil_shell_of_residue	nil-shell-half,tube-partition	Compute the mass and both character alternatives from one residue model of the chosen component
+nil-chart-residue	reduction	checked	Corollary 6.4	Manin.nil_tube_of_chart	nil-raw-condition,nil-shell-residue,nil-representation,nil-tube-shell	Construct the operator and the full tube estimate from the quotient action, local density and residue data
+nil-residue-family	lemma	checked	Corollary 6.4	Manin.nil_split_of_residues	nil-size-threshold,nil-chart-residue	Choose simultaneous exceptions and derive the full split tube data from local charts and point counts
+nil-end-residues	reduction	checked	§6	Manin.nil_distribution_of_residues	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-end-tubes,nil-residue-family	Use residue charts for each nontrivial character to obtain the unipotent distribution and counting conclusions
