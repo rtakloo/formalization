@@ -43,3 +43,11 @@ Use a continuous linear equivalence e from the dual Picard space to real tuples 
 [Uniform angular and smoothed counting](NilTranslates.md) uses the same inputs, now for all translates of the rational subgroup.
 
 [The restricted product argument](NilMeasures.md) supplies both scalar volume estimates and the positive mass product for this case directly from the inputs of Lemma 3.3.
+
+## The character hypotheses in the counting theorem
+
+[NilFromTubes](../Manin/NilFromTubes.lean) removes the PhaseSlices premise of the application from local measures. The replacement [NilSplitTubes](../Manin/NilSplitTubes.lean) concerns each nontrivial compact character, pulled back and conjugated. A single family of local actions must lie inside every chosen finite level away from finitely many places. [SliceLevel](../Manin/SliceLevel.lean) extracts a generator's character and level invariance. We take the union of its exceptional set and the one attached to the character.
+
+For each such character the hypotheses include [a positive counting density or the full set of primes](../Manin/NilPrimeSet.lean), a corresponding place selection, raw mass and component count estimates, and [a Haar chart and squared norm bound](../Manin/NilTubeAt.lean). They are independent of the displacement test, translating center and choice of eigenfunction. [OrbitMass](../Manin/OrbitMass.lean) converts a raw subset mass into a lower bound for the normalized event, with the Artin factor canceled. The squared contraction estimate must hold over the entire chosen tube, for every continuous eigenfunction invariant under the relevant local level.
+
+To realize this input, identify the compact characters with rational linear forms, keeping the conjugation sign. Choose a component where the resulting additive map has a pole. Verify the density, cardinality, geometric and level hypotheses at the selected places. Derive the full tube bound from the §5 operators and §6 shell estimates. In particular, compare conditional Haar measure with the inverse-height measure using proportionality on the tube. The numerical hypotheses alone do not specify which primes or which residue points were counted.

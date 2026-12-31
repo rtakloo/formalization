@@ -254,7 +254,14 @@ run_cmd do
     `Manin.nil_mass_of_presentation,
     `Manin.nil_volume_of_presentations,
     `Manin.nilLocalTest_orbit_apply,
-    `Manin.nil_distribution_of_presentations]
+    `Manin.nil_distribution_of_presentations,
+    `Manin.sliceLevel_of_centralGenerator,
+    `Manin.orbit_mass_of_raw,
+    `Manin.orbit_mass_contactTube_of_equal_parts,
+    `Manin.sliceAt_of_nilTubeAt,
+    `Manin.nil_reciprocals_of_prime_set,
+    `Manin.nil_phase_of_tubes,
+    `Manin.nil_distribution_of_split_tubes]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -631,3 +638,10 @@ run_cmd do
 #check Manin.nil_volume_of_presentations
 #check Manin.nilLocalTest_orbit_apply
 #check Manin.nil_distribution_of_presentations
+#check Manin.sliceLevel_of_centralGenerator
+#check Manin.orbit_mass_of_raw
+#check Manin.orbit_mass_contactTube_of_equal_parts
+#check Manin.sliceAt_of_nilTubeAt
+#check Manin.nil_phase_of_tubes
+#check Manin.nil_distribution_of_split_tubes
+#check Manin.nil_reciprocals_of_prime_set

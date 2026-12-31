@@ -190,3 +190,9 @@ import Manin.ChartPolynomial
 import Manin.NilFromPlaces
 import Manin.OrbitEquality
 import Manin.AlgebraicCharts
+import Manin.SliceLevel
+import Manin.OrbitMass
+import Manin.NilTubeAt
+import Manin.NilSplitTubes
+import Manin.NilFromTubes
+import Manin.NilPrimeSet
