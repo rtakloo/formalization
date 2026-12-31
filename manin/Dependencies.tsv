@@ -1376,3 +1376,29 @@ unitary-cost	lemma	checked	§33	Manin.unitary_cost	unitary-block-decay	Uniform l
 unitary-depth-floor	lemma	checked	§33	Manin.unitary_depth_floor	-	The logarithmic depth fits every round up to the final parameter
 unitary-slot-loss	lemma	checked	§33	Manin.unitary_slot_loss	unitary-round-small,unitary-slot-bounds	Negligible total loss for actual marked choices
 unitary-slot-base	lemma	checked	§33	Manin.unitary_slot_base	unitary-mem-dyadic,unitary-mem-window	Transfer slot estimates to dyadic scales
+unitary-artin	literature	reference	Sutherland 18.785 (2019) §§7.3, 21.1–2 and 22.5	Manin.UnitaryArtin	-	Full ray Artin kernel, unramified outside the finite part, Frobenius orders and every real place included
+unitary-split-fiber	lemma	checked	§19	Manin.unitary_split_fiber	-	Rational splitting gives residue degree one at all primes
+unitary-fiber-below	lemma	checked	§19	Manin.unitary_fiber_below	-	Descend residue degree through arbitrary intermediate fields
+unitary-rational-norm	lemma	checked	§19	Manin.unitary_rational_norm	-	Prime ideal norm is the residue power of the underlying rational prime
+unitary-base-choice	lemma	checked	§19	Manin.unitary_base_choice	unitary-rational-norm	Choose a base prime of prescribed rational norm
+unitary-artin-class-apply	reduction	checked	§19	Manin.unitary_artin_class	unitary-artin,narrow-local	Identify the kernel at relative degree one with the trivial narrow class
+unitary-distinguished-apply	reduction	checked	§19	Manin.unitary_distinguished	unitary-artin-class-apply,unitary-artin,unitary-split-fiber,unitary-fiber-below,unitary-rational-norm,prime-below,prime-divides,away-coprime	Choose a prime over a specified base place with norm and class controlled
+unitary-marking-primes-apply	reduction	checked	§19	Manin.unitary_marking_primes	unitary-distinguished-apply,unitary-artin,unitary-base-choice,unitary-split-fiber,unitary-fiber-below	Choose a common base place and all labeled primes simultaneously
+unitary-ray-density	lemma	checked	§19	Manin.unitaryRayDensity_pos	narrow-one-residue,narrow-finite	Positive class density using the degree one residue
+unitary-ray-estimate	lemma	checked	§19	Manin.unitary_ray_estimate	narrow-estimate,narrow-one-residue,narrow-onto,narrow-one-class,coprime-error,ideal-membership	Uniform class error with the degree dependent exponent including degree one
+unitary-ray-prefix	lemma	checked	§19	Manin.unitary_ray_prefix	unitary-ray-estimate,ray-count-input	Limit on each narrow class
+unitary-ray-uniform	lemma	checked	§19	Manin.unitary_ray_uniform	unitary-ray-prefix	Uniformity on the finite class group
+unitary-ray-linear	lemma	checked	§19	Manin.unitary_ray_linear	unitary-ray-estimate,ray-count-input,ideal-count,ideal-norm,ideal-membership,ray-count	All positive scales linear upper bound
+unitary-ray-class-linear	lemma	checked	§19	Manin.unitary_ray_class_linear	unitary-ray-linear	Linear upper bound uniform over classes
+unitary-mem-ray-box	lemma	checked	§19	Manin.unitary_mem_ray_box	ideal-membership	Exact interval membership
+unitary-ray-multiply	lemma	checked	§19	Manin.unitary_ray_multiply_mem	ideal-norm,norm-mult,narrow-mult,ideal-membership	Multiplication rescales both endpoints and shifts the class
+unitary-ray-division	lemma	checked	§19	Manin.unitary_ray_division	unitary-ray-multiply	Parametrize multiples by an embedding of the divided box
+unitary-ray-division-card	lemma	checked	§19	Manin.unitary_ray_division_card	unitary-ray-division	Cardinality of a prescribed divisibility event
+unitary-mem-above	lemma	checked	§19	Manin.unitary_mem_above	prime-fiber	Membership in a rational prime fiber
+unitary-above-card	lemma	checked	§19	Manin.unitary_above_card	prime-fiber,unitary-mem-above	Bound local prime count by absolute degree
+unitary-local-zeta-inv	lemma	checked	§19	Manin.unitary_local_zeta_inv	-	Reciprocal rational Euler factor
+unitary-local-zeta-pos	lemma	checked	§19	Manin.unitary_local_zeta_pos	prime-below,prime-lower	Positive rational Euler factor
+unitary-ray-residue	lemma	checked	§19	Manin.unitary_ray_residue	deleted-product,unitary-local-zeta-inv,unitary-mem-above	Group omitted factors including full finite modulus support
+unitary-interval-subset	lemma	checked	§19	Manin.unitary_interval_subset	-	Intervals lie inside the specified band
+unitary-ray-interval	lemma	checked	§19	Manin.unitary_ray_interval	unitary-ray-prefix,unitary-interval-subset,unitary-mem-ray-box,ideal-membership	Limit in any nondegenerate interval with arbitrary endpoint convention
+unitary-interval-uniform	lemma	checked	§19	Manin.unitary_interval_uniform	unitary-ray-interval	Simultaneous interval limit over narrow classes

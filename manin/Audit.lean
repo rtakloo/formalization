@@ -1129,3 +1129,53 @@ run_cmd do
 #print axioms Manin.unitary_slot_loss
 #check Manin.unitary_slot_base
 #print axioms Manin.unitary_slot_base
+#check Manin.unitary_split_fiber
+#print axioms Manin.unitary_split_fiber
+#check Manin.unitary_fiber_below
+#print axioms Manin.unitary_fiber_below
+#check Manin.unitary_rational_norm
+#print axioms Manin.unitary_rational_norm
+#check Manin.unitary_base_choice
+#print axioms Manin.unitary_base_choice
+#check Manin.unitary_artin_class
+#print axioms Manin.unitary_artin_class
+#check Manin.unitary_distinguished
+#print axioms Manin.unitary_distinguished
+#check Manin.unitary_marking_primes
+#print axioms Manin.unitary_marking_primes
+#check Manin.unitaryRayDensity_pos
+#print axioms Manin.unitaryRayDensity_pos
+#check Manin.unitary_ray_estimate
+#print axioms Manin.unitary_ray_estimate
+#check Manin.unitary_ray_prefix
+#print axioms Manin.unitary_ray_prefix
+#check Manin.unitary_ray_uniform
+#print axioms Manin.unitary_ray_uniform
+#check Manin.unitary_ray_linear
+#print axioms Manin.unitary_ray_linear
+#check Manin.unitary_ray_class_linear
+#print axioms Manin.unitary_ray_class_linear
+#check Manin.unitary_mem_ray_box
+#print axioms Manin.unitary_mem_ray_box
+#check Manin.unitary_ray_multiply_mem
+#print axioms Manin.unitary_ray_multiply_mem
+#check Manin.unitary_ray_division
+#print axioms Manin.unitary_ray_division
+#check Manin.unitary_ray_division_card
+#print axioms Manin.unitary_ray_division_card
+#check Manin.unitary_mem_above
+#print axioms Manin.unitary_mem_above
+#check Manin.unitary_above_card
+#print axioms Manin.unitary_above_card
+#check Manin.unitary_local_zeta_inv
+#print axioms Manin.unitary_local_zeta_inv
+#check Manin.unitary_local_zeta_pos
+#print axioms Manin.unitary_local_zeta_pos
+#check Manin.unitary_ray_residue
+#print axioms Manin.unitary_ray_residue
+#check Manin.unitary_interval_subset
+#print axioms Manin.unitary_interval_subset
+#check Manin.unitary_ray_interval
+#print axioms Manin.unitary_ray_interval
+#check Manin.unitary_interval_uniform
+#print axioms Manin.unitary_interval_uniform
