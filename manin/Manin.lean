@@ -207,3 +207,10 @@ import Manin.NilResidue
 import Manin.NilLocalChart
 import Manin.NilFamily
 import Manin.NilFromResidues
+import Manin.NilNorm
+import Manin.NilRawMass
+import Manin.NilOnPrimes
+import Manin.SplitNorm
+import Manin.DegreeOneSplit
+import Manin.NilSplitting
+import Manin.NilFromPrimes

@@ -273,7 +273,15 @@ run_cmd do
     `Manin.nil_shell_of_residue,
     `Manin.nil_tube_of_chart,
     `Manin.nil_split_of_residues,
-    `Manin.nil_distribution_of_residues]
+    `Manin.nil_distribution_of_residues,
+    `Manin.nil_error_of_listing,
+    `Manin.nil_raw_mass_of_presentation,
+    `Manin.nil_family_of_primes,
+    `Manin.inertiaDeg_one_of_split,
+    `Manin.exists_place_absNorm_of_split_extension,
+    `Manin.degree_one_split,
+    `Manin.nil_prime_set_of_split_count,
+    `Manin.nil_distribution_of_split_primes]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -669,3 +677,11 @@ run_cmd do
 #check Manin.nil_tube_of_chart
 #check Manin.nil_split_of_residues
 #check Manin.nil_distribution_of_residues
+#check Manin.nil_error_of_listing
+#check Manin.nil_raw_mass_of_presentation
+#check Manin.nil_family_of_primes
+#check Manin.inertiaDeg_one_of_split
+#check Manin.exists_place_absNorm_of_split_extension
+#check Manin.degree_one_split
+#check Manin.nil_prime_set_of_split_count
+#check Manin.nil_distribution_of_split_primes
