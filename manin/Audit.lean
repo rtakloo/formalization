@@ -1227,7 +1227,32 @@ run_cmd do
     `Manin.biquad_pairing_order,
     `Manin.biquad_group_two,
     `Manin.biquad_not_dense,
-    `Manin.biquad_conclusion]
+    `Manin.biquad_conclusion,
+    `Manin.unitary_exceptional_decay,
+    `Manin.unitary_cheb_decay,
+    `Manin.unitary_scale_top,
+    `Manin.unitary_li_bound,
+    `Manin.unitary_li_linear,
+    `Manin.unitary_identity_primes,
+    `Manin.unitary_degree_one_primes,
+    `Manin.unitary_identity_density,
+    `Manin.unitary_split_estimate,
+    `Manin.unitary_exclude_estimate,
+    `Manin.split_normalization,
+    `Manin.split_count_nat,
+    `Manin.nil_chebotarev_apply,
+    `Manin.unitary_mem_below,
+    `Manin.unitary_mem_window,
+    `Manin.unitary_below_mono,
+    `Manin.unitary_boundary,
+    `Manin.unitary_below_estimate,
+    `Manin.unitary_window_ratio,
+    `Manin.unitary_split_window_ratio,
+    `Manin.unitary_count_div_top,
+    `Manin.unitary_error_limit,
+    `Manin.unitary_reciprocal_limit,
+    `Manin.unitary_window_mass,
+    `Manin.unitary_split_window_mass]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2577,3 +2602,28 @@ run_cmd do
 #check Manin.biquad_group_two
 #check Manin.biquad_not_dense
 #check Manin.biquad_conclusion
+#check Manin.unitary_exceptional_decay
+#check Manin.unitary_cheb_decay
+#check Manin.unitary_scale_top
+#check Manin.unitary_li_bound
+#check Manin.unitary_li_linear
+#check Manin.unitary_identity_primes
+#check Manin.unitary_degree_one_primes
+#check Manin.unitary_identity_density
+#check Manin.unitary_split_estimate
+#check Manin.unitary_exclude_estimate
+#check Manin.split_normalization
+#check Manin.split_count_nat
+#check Manin.nil_chebotarev_apply
+#check Manin.unitary_mem_below
+#check Manin.unitary_mem_window
+#check Manin.unitary_below_mono
+#check Manin.unitary_boundary
+#check Manin.unitary_below_estimate
+#check Manin.unitary_window_ratio
+#check Manin.unitary_split_window_ratio
+#check Manin.unitary_count_div_top
+#check Manin.unitary_error_limit
+#check Manin.unitary_reciprocal_limit
+#check Manin.unitary_window_mass
+#check Manin.unitary_split_window_mass

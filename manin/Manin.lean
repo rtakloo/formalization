@@ -579,3 +579,13 @@ import Manin.BiquadInfinity
 import Manin.BiquadToric
 import Manin.BiquadDuality
 import Manin.BiquadConclusion
+import Manin.UnitaryDecay
+import Manin.UnitaryLi
+import Manin.UnitarySplitClass
+import Manin.UnitaryChebotarev
+import Manin.SplitNormalization
+import Manin.UnitaryPrimeWindow
+import Manin.UnitaryRatio
+import Manin.UnitaryError
+import Manin.UnitaryAbel
+import Manin.UnitaryReciprocal

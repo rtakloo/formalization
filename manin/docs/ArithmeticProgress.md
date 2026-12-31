@@ -419,3 +419,35 @@ unitary_simultaneous_of_literature combines both specializations with A27 and A2
 A28 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1233 public theorems and checked 1901 references across 2490 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
 
 The [simultaneous limits](../Manin/LiteratureWindows.lean) supply compactness directly. [Twisted vanishing](../Manin/LiteratureVolume.lean) uses the same three analytic inputs, with Tate required only on nontrivial rows. The canonical full residue comes from Voight. A separately prescribed residue in the earlier interface still requires identification. The [published Kato theorem, p. 52](https://rikkyo.repo.nii.ac.jp/record/11536/files/AA00610867_64-01_04.pdf#page=6) is the remaining Tauberian input. The reduction to the padded sequence is now checked under `kato-simple`. The grouping by norm is a separate lemma. Geometric characters, the enumeration of places, and the local estimates still need their applications to the paper.
+
+## Arithmetic branch [ae695d3](https://github.com/rtakloo/formalization/commit/ae695d34d9f4f3e02e89f2a59649913b943e45ca)
+
+### A29 · done · effective count for completely split primes
+
+Read bootstrap `1e1c9a92c85a0feb05e8cacc9b151a9c2a5d134c` under RUN with arithmetic parent `8d0ae40bb121f4c288aae3c047cd8782b000fcd0`.
+
+For §19, Marking prime divisors, UnitaryChebotarev uses [Thorner–Zaman, arXiv v3 (1.1)–(1.2)](https://arxiv.org/pdf/1803.02823#page=1) over ℚ, whose prime ideals are indexed by rational primes of norm p. The common positive constants c, B, A control the exponential, range and error respectively. With n the absolute degree and D the absolute discriminant, take x ≥ 3 and log x ≥ B((log D)²/n + n(log n)²). The error inside the class-density factor is bounded by A x exp(−c √(log x/n)). The exceptional term is θ Li(x^β), with fixed 0 < β < 1, θ in {−1,0,1} depending on the class and zero for no exceptional zero. A dummy β then suffices. Li integrates from 2. Changing its additive constant is harmless within this error. The rational base includes degree one in (1.2).
+
+The external input packages the order of an unramified Frobenius representative as its residue degree by [Sutherland, §7.3](https://math.mit.edu/classes/18.785/2019fa/LectureNotes7.pdf#page=6). Only its conjugacy class enters. unitary_identity_primes proves via g e f = n that unramified identity is equivalent to exactly n primes above p. unitarySplit is definitionally the set in bootstrap Manin/NilSplitting.lean (nilSplitPrimes). unitary_degree_one_primes gives all primes when n = 1. unitary_identity_density uses the order of the Galois group to give 1/n.
+
+unitary_split_estimate bounds the discrepancy from x/(n log x) by a constant times x/(log x)² for all sufficiently large real x. The threshold may depend on the field and its fixed exceptional zero. UnitaryLi proves the needed logarithmic integral estimates by differentiation and UnitaryDecay absorbs both errors. unitary_exclude_estimate loses at most the cardinality of an arbitrary fixed finite set, absorbed by the same scale. The counting convention includes the upper endpoint. Neither window formula is an input.
+
+A29 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1243 public theorems and checked 1909 references across 2522 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+On the bootstrap branch, [normalization](../Manin/SplitNormalization.lean) supplies the integer prime-count limit used in Section 6 for a fixed Galois field. The prime sets are definitionally equal. The [published estimate (1-2)](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-p.pdf#page=3) is specialized to rational base field. The Frobenius representative is used only through its order and the identity conjugacy class. The error constants in the resulting asymptotic can depend on the field. The separate proof of divergence of the reciprocal sum in Section 6 does not need this estimate.
+
+## Arithmetic branch [00c0f01](https://github.com/rtakloo/formalization/commit/00c0f01e8ccacfbc65a66123187febc07d215e92)
+
+### A30 · done · fixed-ratio half-open prime counts
+
+Read bootstrap `171d063f3b5d28fe240931f5b0e747531fd420ba` under RUN with arithmetic parent `ae695d34d9f4f3e02e89f2a59649913b943e45ca`.
+
+UnitaryPrimeWindow defines the positive elements of a set strictly below a real cutoff and differences of these sets. unitary_mem_window proves that a lower-endpoint prime belongs while an upper-endpoint prime is omitted. unitary_boundary isolates at most one integer when passing from ≤ to <. In UnitaryRatio the estimate survives this change. For every fixed 0 < a < b, unitary_window_ratio gives the count in [aR,bR) times log R / R tending to δ(b−a). The positive constant for unitary_split_window_ratio is (b−a)/[E:ℚ] after deleting any given finite set. The only external input here is A29’s UnitaryChebotarev.
+
+### A31 · done · uniform reciprocal sums on marked windows
+
+Read bootstrap `171d063f3b5d28fe240931f5b0e747531fd420ba` under RUN with arithmetic parent `ae695d34d9f4f3e02e89f2a59649913b943e45ca`.
+
+UnitaryError uses the quantitative estimate from A29. After division by x² the discrepancy has an integrable majorant C/(x log² x) near infinity, with primitive −C/log x. On the bounded initial range the count is monotone. The boundary term count(x)/x tends to zero. UnitaryAbel applies partial summation from 2 and changes ≤ to < with an error at most 1/x. unitary_reciprocal_limit gives convergence of the strict sum minus δ log log x to a constant depending on the set. unitary_window_mass subtracts two strict sums, so the constant cancels and the absolute error is less than ε for every V > U once U is sufficiently large. unitary_split_window_mass applies this to [U,V) after any fixed finite exclusions. The threshold depends on ε, the fixed field including any exceptional zero, and the exclusions. Only UnitaryChebotarev is external.
+
+A30 and A31 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1255 public theorems and checked 1923 references across 2570 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.

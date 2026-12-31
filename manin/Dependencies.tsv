@@ -1165,7 +1165,6 @@ nil-chart-action	lemma	checked	Corollary 6.4	Manin.sliceAt_of_tube	nil-tube-oper
 slice-id-chart	lemma	checked	Proposition 6.1	Manin.sliceSplit_id	-	A one-point inner chart realizes an identity coordinate
 slice-empty	lemma	checked	Proposition 6.1	Manin.sliceAt_empty	slice-id-chart,slice-adm-insert	Identity step at every inactive place for finite measures
 nil-phases	reduction	checked	Corollary 6.4	Manin.nil_phases_of_split	nil-finite,nil-split-diverge,nil-primes,slice-assemble,slice-empty	Construct phase data using the divergent active places and identity elsewhere
-nil-chebotarev	literature	reference	Corollary 6.4	-	-	Thorner and Zaman 2019 Section 1A and Theorem 1.1 for the fixed normal extension over the rationals
 nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 on height-one localizations of a Noetherian normal domain
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
@@ -2503,3 +2502,29 @@ biquad-pairing-order	lemma	checked	Example 9.3	Manin.biquad_pairing_order	-	A fi
 biquad-group-two	lemma	checked	Example 9.3	Manin.biquad_group_two	-	Identify any abelian group of order two with the integers modulo two
 biquad-not-dense	lemma	checked	Example 9.3	Manin.biquad_not_dense	-	Reciprocity and properness of the Brauer set obstruct density of rational points
 biquad-conclusion	reduction	checked	Example 9.3	Manin.biquad_conclusion	biquad-detection,biquad-pairing-order,biquad-evaluation-order,biquad-rational-rows,biquad-brauer-proper,biquad-not-dense,biquad-group-two,biquad-brauer-all	Use the continuous localization calculation to derive both rows and the conclusions on adelic points under the stated comparisons
+unitary-exceptional-decay	lemma	checked	§19	Manin.unitary_exceptional_decay	-	Bound a fixed exceptional power by x divided by log squared
+unitary-cheb-decay	lemma	checked	§19	Manin.unitary_cheb_decay	-	Bound the exponential error for a fixed positive degree
+unitary-scale-top	lemma	checked	§19	Manin.unitary_scale_top	-	Growth of x divided by log squared
+unitary-li-bound	lemma	checked	§19	Manin.unitary_li_bound	-	Logarithmic integral with second order bound
+unitary-li-linear	lemma	checked	§19	Manin.unitary_li_linear	unitary-li-bound	Eventual linear bound for the logarithmic integral
+unitary-identity-primes	lemma	checked	§19	Manin.unitary_identity_primes	-	Unramified identity Frobenius is equivalent to full splitting via the fundamental identity
+unitary-degree-one-primes	lemma	checked	§19	Manin.unitary_degree_one_primes	-	All rational primes split in degree one
+unitary-identity-density	lemma	checked	§19	Manin.unitary_identity_density	-	Identity class density is inverse absolute degree
+unitary-chebotarev	literature	reference	Thorner–Zaman (1.1)–(1.2), Sutherland §7.3	Manin.UnitaryChebotarev	-	Effective class counts over the rational base with Frobenius orders equal to residue degrees
+unitary-split-count-apply	reduction	checked	§19	Manin.unitary_split_estimate	unitary-chebotarev,unitary-identity-primes,unitary-identity-density,unitary-li-bound,unitary-li-linear,unitary-exceptional-decay,unitary-cheb-decay	Fixed extension split count with log squared saving
+unitary-exclude-count	lemma	checked	§19	Manin.unitary_exclude_estimate	unitary-scale-top	Finite exclusions preserve the prime estimate
+split-normalization	lemma	checked	§19	Manin.split_normalization	-	Normalize the real cutoff and squeeze the error by a multiple of the reciprocal logarithm
+split-count-nat	lemma	checked	§19	Manin.split_count_nat	-	Identify the integer cutoff with the interval used in Section 6
+nil-chebotarev	reduction	checked	Corollary 6.4	Manin.nil_chebotarev_apply	unitary-split-count-apply,split-normalization,split-count-nat	Supply the normalized prime count for a fixed Galois field
+unitary-mem-below	lemma	checked	§19	Manin.unitary_mem_below	-	Strict real upper endpoint
+unitary-mem-window	lemma	checked	§19	Manin.unitary_mem_window	unitary-mem-below	Exact half-open window with positive integer indices
+unitary-below-mono	lemma	checked	§19	Manin.unitary_below_mono	unitary-mem-below	Monotonicity in the upper bound
+unitary-boundary	lemma	checked	§19	Manin.unitary_boundary	unitary-mem-below	Separate the possible integer at the upper endpoint
+unitary-below-count	lemma	checked	§19	Manin.unitary_below_estimate	unitary-boundary,unitary-scale-top	Strict inequality preserves the quantitative count
+unitary-window-ratio	lemma	checked	§19	Manin.unitary_window_ratio	unitary-below-count,unitary-below-mono	Count in a fixed-ratio half-open window
+unitary-split-ratio-apply	reduction	checked	§19	Manin.unitary_split_window_ratio	unitary-window-ratio,unitary-split-count-apply,unitary-exclude-count,unitary-chebotarev	Apply the interval count with finitely many split primes excluded
+unitary-count-div	lemma	checked	§19	Manin.unitary_count_div_top	-	The prime count divided by x vanishes
+unitary-error-limit	lemma	checked	§19	Manin.unitary_error_limit	-	Integrable counting discrepancy divided by x squared
+unitary-reciprocal-limit	lemma	checked	§19	Manin.unitary_reciprocal_limit	unitary-error-limit,unitary-count-div,unitary-boundary	Partial summation with a constant and a vanishing remainder at a strict endpoint
+unitary-window-mass	lemma	checked	§19	Manin.unitary_window_mass	unitary-reciprocal-limit,unitary-below-mono	Uniform reciprocal sum for every larger upper endpoint
+unitary-split-mass-apply	reduction	checked	§19	Manin.unitary_split_window_mass	unitary-window-mass,unitary-exclude-count,unitary-split-count-apply,unitary-chebotarev	Uniform reciprocal sum for split primes with exclusions
