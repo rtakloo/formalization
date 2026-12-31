@@ -1301,3 +1301,4 @@ unitary-cylinder-apply	reduction	checked	Lemma 8.1	Manin.unitary_cylinder_transp
 unitary-factorization-apply	reduction	checked	Lemma 8.1	Manin.unitary_factorization_of_full_zeta	unitary-full-zeta,unitary-transport-apply,unitary-cylinder-apply	Global factorization via exhaustion with cylinder transport proved
 unitary-infinite-l1	lemma	checked	Lemma 8.1	Manin.unitary_infinite_L1	unitary-infinite-fubini,unitary-arch-integral,unitary-gamma-ne	Integrability from the nonzero value of the mixed integral
 unitary-block-l1	lemma	checked	Lemma 8.1	Manin.unitary_block_L1	-	Integrability of each finite block from its local factors
+unitary-conclusion-apply	reduction	checked	Lemma 8.3	Manin.unitary_simultaneous_of_continuation	unitary-simultaneous-transport-apply,unitary-cylinder-apply,unitary-schwartz-global,unitary-full-zeta,kato-simple	Simultaneous normalized limits from ordinary zeta, Tauberian and global continuation with cylinder transport proved

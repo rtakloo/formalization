@@ -987,3 +987,5 @@ run_cmd do
 #print axioms Manin.unitary_infinite_L1
 #check Manin.unitary_block_L1
 #print axioms Manin.unitary_block_L1
+#check Manin.unitary_simultaneous_of_continuation
+#print axioms Manin.unitary_simultaneous_of_continuation
