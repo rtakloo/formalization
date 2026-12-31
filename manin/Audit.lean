@@ -819,3 +819,83 @@ run_cmd do
 #print axioms Manin.unitary_schwartz_continuation
 #check Manin.unitary_simultaneous_of_transport
 #print axioms Manin.unitary_simultaneous_of_transport
+#check Manin.unitaryInfinityIn_continuous
+#print axioms Manin.unitaryInfinityIn_continuous
+#check Manin.unitaryInfinityOut_real
+#print axioms Manin.unitaryInfinityOut_real
+#check Manin.unitaryInfinityOut_complex
+#print axioms Manin.unitaryInfinityOut_complex
+#check Manin.unitaryInfinityOut_continuous
+#print axioms Manin.unitaryInfinityOut_continuous
+#check Manin.unitaryInfinityIn_finite
+#print axioms Manin.unitaryInfinityIn_finite
+#check Manin.unitaryInfinityIn_mixed
+#print axioms Manin.unitaryInfinityIn_mixed
+#check Manin.unitaryInfinityOut_in
+#print axioms Manin.unitaryInfinityOut_in
+#check Manin.unitaryInfinityIn_out
+#print axioms Manin.unitaryInfinityIn_out
+#check Manin.unitaryAt_continuous
+#print axioms Manin.unitaryAt_continuous
+#check Manin.unitaryPlace_injective
+#print axioms Manin.unitaryPlace_injective
+#check Manin.unitaryPack_continuous
+#print axioms Manin.unitaryPack_continuous
+#check Manin.unitaryAt_pack
+#print axioms Manin.unitaryAt_pack
+#check Manin.unitaryAt_outside
+#print axioms Manin.unitaryAt_outside
+#check Manin.unitaryPack_single
+#print axioms Manin.unitaryPack_single
+#check Manin.unitaryPack_infinite
+#print axioms Manin.unitaryPack_infinite
+#check Manin.unitarySelected_mem
+#print axioms Manin.unitarySelected_mem
+#check Manin.unitarySelected_away
+#print axioms Manin.unitarySelected_away
+#check Manin.unitaryKernel_compact
+#print axioms Manin.unitaryKernel_compact
+#check Manin.unitaryCylinder_open
+#print axioms Manin.unitaryCylinder_open
+#check Manin.unitaryFront_continuous
+#print axioms Manin.unitaryFront_continuous
+#check Manin.unitaryRead_continuous
+#print axioms Manin.unitaryRead_continuous
+#check Manin.unitaryFront_arch
+#print axioms Manin.unitaryFront_arch
+#check Manin.unitaryFront_left
+#print axioms Manin.unitaryFront_left
+#check Manin.unitaryFront_right
+#print axioms Manin.unitaryFront_right
+#check Manin.unitaryFront_other
+#print axioms Manin.unitaryFront_other
+#check Manin.unitaryFront_read
+#print axioms Manin.unitaryFront_read
+#check Manin.unitaryJoin_continuous
+#print axioms Manin.unitaryJoin_continuous
+#check Manin.unitaryJoin_arch
+#print axioms Manin.unitaryJoin_arch
+#check Manin.unitaryJoin_selected
+#print axioms Manin.unitaryJoin_selected
+#check Manin.unitaryJoin_other
+#print axioms Manin.unitaryJoin_other
+#check Manin.unitaryRead_join
+#print axioms Manin.unitaryRead_join
+#check Manin.unitaryBox_subset
+#print axioms Manin.unitaryBox_subset
+#check Manin.unitaryJoin_left
+#print axioms Manin.unitaryJoin_left
+#check Manin.unitaryJoin_right
+#print axioms Manin.unitaryJoin_right
+#check Manin.unitaryJoin_box
+#print axioms Manin.unitaryJoin_box
+#check Manin.unitaryJoin_omitted
+#print axioms Manin.unitaryJoin_omitted
+#check Manin.unitaryJoin_additional
+#print axioms Manin.unitaryJoin_additional
+#check Manin.unitaryJoin_infinity
+#print axioms Manin.unitaryJoin_infinity
+#check Manin.unitary_cylinder_coordinates
+#print axioms Manin.unitary_cylinder_coordinates
+#check Manin.unitaryCoordinates
+#print axioms Manin.unitaryCoordinates

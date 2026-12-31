@@ -111,3 +111,4 @@ import Manin.UnitaryLayer
 import Manin.UnitaryTensor
 import Manin.UnitaryTransport
 import Manin.UnitaryApplication
+import Manin.UnitaryRect
