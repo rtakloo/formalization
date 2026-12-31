@@ -2095,7 +2095,15 @@ run_cmd do
     `Manin.big_places_support,
     `Manin.big_places_block,
     `Manin.big_places_of_cofinal,
-    `Manin.big_places]
+    `Manin.big_places,
+    `Manin.big_compact_moments,
+    `Manin.big_scalar_of_marginals,
+    `Manin.big_cond_density,
+    `Manin.big_slice_of_tube,
+    `Manin.big_ball_phases_of_split,
+    `Manin.big_ball_phase_of_tubes,
+    `Manin.big_ball_mean,
+    `Manin.big_rational_of_blocks]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4313,3 +4321,11 @@ run_cmd do
 #check Manin.big_places_block
 #check Manin.big_places_of_cofinal
 #check Manin.big_places
+#check Manin.big_compact_moments
+#check Manin.big_scalar_of_marginals
+#check Manin.big_cond_density
+#check Manin.big_slice_of_tube
+#check Manin.big_ball_phases_of_split
+#check Manin.big_ball_phase_of_tubes
+#check Manin.big_ball_mean
+#check Manin.big_rational_of_blocks

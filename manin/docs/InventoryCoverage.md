@@ -35,9 +35,9 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 | Proposition 9.2 | Contact conditions for averaging at fixed torus coordinate | [`rel-tubes`](../Dependencies.tsv#L3010) (line 3010; Proposition 9.2) | 55 (e.g. `rel-preimage`, `rel-compact`) |
 | Example 9.3 | Biquadratic norm torus and its Brauer condition | No dedicated application row | 221 (e.g. `biquad-square-hensel`, `biquad-zero-residue`) |
 | Example 9.4 | Quasi-split unitary Borel subgroup and its constants | [`unitary-example-application`](../Dependencies.tsv#L2951) (line 2951; Example 9.4) | 90 (e.g. `unitary-example-diag`, `unitary-example-bracket`) |
-| Theorem 10.1 | Counting on open subsets of a unipotent group for big line bundles | [`big-theorem`](../Dependencies.tsv#L3406) (line 3406; Theorem 10.1) | 131 (e.g. `big-threshold`, `big-local-comparison`; conditional) |
+| Theorem 10.1 | Counting on open subsets of a unipotent group for big line bundles | [`big-theorem`](../Dependencies.tsv#L3415) (line 3415; Theorem 10.1) | 131 (e.g. `big-threshold`, `big-local-comparison`; conditional) |
 | Proposition 11.1 | Fiber volume asymptotic and normalized local measures | [`big-fibervolume-application`](../Dependencies.tsv#L3402) (line 3402; Proposition 11.1) | 141 (e.g. `big-volume-simplex`, `big-volume-law`; conditional) |
-| Proposition 11.2 | Rational fiber count and removal of proper closed subsets | [`big-fiberrational-application`](../Dependencies.tsv#L3403) (line 3403; Proposition 11.2) | 33 (e.g. `big-fixed-remove`, `big-rational-of-mean`; conditional) |
+| Proposition 11.2 | Rational fiber count and removal of proper closed subsets | [`big-fiberrational-application`](../Dependencies.tsv#L3412) (line 3412; Proposition 11.2) | 41 (e.g. `big-ball-phase-of-tubes`, `big-rational-of-blocks`; conditional) |
 | Corollary 12.1 | Schubert cell counts and boundary coefficients on a Bott–Samelson resolution | No dedicated application row | 0 |
 | Corollary 12.2 | Counting on relative cells for big line bundles | No dedicated application row | 0 |
 | Proposition 13.1 | Unfolding rational orbits into adelic periods | No dedicated application row | 0 |

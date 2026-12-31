@@ -850,3 +850,8 @@ import Manin.BigSupport
 import Manin.BigRawBlock
 import Manin.BigVolumeLaw
 import Manin.BigPlaces
+import Manin.BigScalarLaw
+import Manin.BigBallSlice
+import Manin.BigBallPhase
+import Manin.BigBallMean
+import Manin.BigBallCount
