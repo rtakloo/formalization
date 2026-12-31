@@ -315,7 +315,7 @@ ray-interval	reduction	checked	Lemma 3.3	Manin.tendsto_ray_class_interval	ideal-
 ray-series	reduction	checked	Lemma 3.3	Manin.tendsto_ray_class_series	ideal-series,ray-count,ray-unit,ray-character	Compact test limit for any specified finite character
 ray-application	reduction	checked	Lemma 3.3	Manin.tendsto_ray_series_of_power_saving	ray-series,ray-count-input	Direct weighted test limit from per-class power savings
 hecke-positive	lemma	checked	Lemma 8.1	Manin.hecke_twist_nonneg	-	The three real coefficient sequences are nonnegative
-hecke-analytic	paper	open	Lemma 8.1	-	hecke-means	Prove the three equal-residue limits using the analytic continuations and Wiener–Ikehara
+hecke-analytic	paper	open	Lemma 8.1	-	hecke-means	Apply the equal-residue argument on general data. See unitary-single-apply for the specialized conditional result
 hecke-split	reduction	checked	Lemma 8.1	Manin.tendsto_hecke_split	hecke-analytic	Extract counts and complex cancellation from the common main term
 hecke-series	reduction	checked	Lemma 3.3	Manin.tendsto_hecke_series	ideal-series,hecke-split	Weighted test limit zero from the three real asymptotics
 ideal-missing	lemma	checked	Lemma 3.3	Manin.tendsto_missing_coordinate	-	The fixed Dirac mass gives zero in an escaping coordinate
@@ -323,7 +323,7 @@ first-contacts	paper	open	Lemma 3.2	-	geometry,contact-reduction,branch-norm,pai
 prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers,larger-away,good-row-factors	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
 ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row,expand-tensor,expand-ideal,expand-missing	Identify the geometric expansion with ideals supported over the given places
 ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique,borel-fields	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation,ray-input,fchar-specialize,fchar-local,fchar-bounds	Prove the tensor limits, uniform bound, convolution and mass normalization
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation,ray-input,fchar-specialize,fchar-local,fchar-bounds,unitary-bounds,unitary-input-single,unitary-row-single	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -652,7 +652,7 @@ residue-modulus-pos	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus_pos	re
 residue-modulus-complex	lemma	checked	Lemma 3.3	Manin.rayResidue_primeModulus_complex	residue-modulus	Deleted factors in the complex product normalization
 kato-simple	literature	reference	Kato (2015) Thm 3.1	Manin.SimplePoleTauberian	-	Simple pole case with d, m and pole order one and positive residue
 tate-zeta	literature	reference	Tate (1950) Thm 4.4.1 and §4.5	-	-	Continuation of global zeta integrals and comparison with the Hecke series
-ideal-analytic-input	data	open	Lemma 8.1	Manin.IdealContinuations	tate-common,tate-zeta	Apply continuation to both characters and the untwisted series and identify the ordinary deleted residue
+ideal-analytic-input	data	open	Lemma 8.1	Manin.IdealContinuations	tate-common,tate-zeta	General continuation premise. For actual idèles the single-character path supplies it via unitary-comparison and reflection
 one-span-norm	lemma	checked	Lemma 3.3	Manin.degreeOne_absNorm_span	-	Absolute norm of the ideal generated by a natural number
 one-generator	lemma	checked	Lemma 3.3	Manin.degreeOne_span_absNorm	one-span-norm	Every ideal generated by its absolute norm in degree one
 one-membership	lemma	checked	Lemma 3.3	Manin.degreeOne_natCast_mem_iff	one-span-norm,one-generator	Integral membership detected by divisibility
@@ -1796,3 +1796,70 @@ fchar-independent	lemma	checked	Lemma 3.3	Manin.finite_uniformizer_independent	-
 fchar-local	lemma	checked	Lemma 3.3	Manin.finite_weight_uniformizer	fchar-prime,fchar-independent,narrow-uniformizer	Evaluate the prime weight at any admissible local uniformizer
 fchar-count	lemma	checked	Lemma 3.3	Manin.finite_field_count_input	narrow-one-residue,narrow-input,rmod-coefficient	Supply the ordinary count in every degree with the elementary normalization in degree one
 fchar-specialize	lemma	checked	Lemma 3.3	Manin.finite_volume_of_narrow_zero	norm-reference,fchar-vanish,fchar-count	Apply the vanishing theorem from narrow class inputs and the two local estimates
+unitary-tate-input	data	open	Lemma 8.1	Manin.UnitaryTate	tate-zeta,unitary-principal,unitary-weight-prime,unitary-class-char,unitary-class-cont,unitary-class-pos,unitary-diag-cont	Global continuation and nonvanishing local comparison for this character
+unitary-arch-finite	lemma	checked	Lemma 8.1	Manin.unitaryArch_finite	-	The archimedean diagonal has trivial finite components
+unitary-arch-mul	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_mul	-	Multiplication of normalized archimedean factors
+unitary-arch-pos	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_pos	unitary-arch-mul	Strict positivity of the infinite factor
+unitary-arch-degree	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_arch	-	Real and complex multiplicities give the absolute degree
+unitary-finite-pos	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_pos	-	Positive finite product supported at finitely many places
+unitary-finite-mul	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_mul	-	Multiply local factors with finite support
+unitary-finite-one	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_one	-	Trivial finite components give finite factor one
+unitary-finite-prime	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_uniformizer	-	A finite uniformizer contributes inverse absolute ideal norm
+unitary-finite-field	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_principal	-	Identify the finite product on principal ideles
+unitary-ideal-mul	lemma	checked	Lemma 8.1	Manin.unitaryIdealIdele_multiplicative	away-recover,narrow-uniformizer	Multiply ideles representing ideals by addition of exponents
+unitary-ideal-prime	lemma	checked	Lemma 8.1	Manin.unitaryIdealIdele_prime	narrow-uniformizer,away-bijective	Recover the chosen single-place uniformizer
+unitary-weight	lemma	checked	Lemma 8.1	Manin.unitary_weight	narrow-uniformizer	Identify the weight as character evaluation on an actual idele
+unitary-weight-mul	lemma	checked	Lemma 8.1	Manin.unitary_weight_multiplicative	unitary-weight,unitary-ideal-mul,ideal-mult-comp	Multiplicativity on all allowed ideals
+unitary-weight-norm	lemma	checked	Lemma 8.1	Manin.unitary_weight_norm	unitary-weight	Ideal weights have modulus one
+unitary-weight-prime	lemma	checked	Lemma 8.1	Manin.unitary_weight_prime	unitary-weight,unitary-ideal-prime,narrow-uniformizer	Unramifiedness gives independence of uniformizer
+unitary-weight-conj	lemma	checked	Lemma 8.1	Manin.unitary_weight_conj	unitary-weight	Conjugation commutes with ideal evaluation
+unitary-pos	lemma	checked	Lemma 8.1	Manin.unitaryNorm_pos	unitary-arch-pos,unitary-finite-pos	Strict positivity of the idele norm
+unitary-mul	lemma	checked	Lemma 8.1	Manin.unitaryNorm_mul	unitary-arch-mul,unitary-finite-mul	Multiplicativity of the idele norm
+unitary-degree	lemma	checked	Lemma 8.1	Manin.unitaryNorm_arch	unitary-arch-degree,unitary-arch-finite,unitary-finite-one	Compute the norm on the positive diagonal
+unitary-principal	lemma	checked	Lemma 8.1	Manin.unitaryNorm_principal	unitary-finite-field	Product formula on principal ideles
+unitary-prime	lemma	checked	Lemma 8.1	Manin.unitaryNorm_uniformizer	unitary-finite-prime	Exact local normalization at every allowed prime
+unitary-ideal	lemma	checked	Lemma 8.1	Manin.unitaryNorm_ideal	unitary-principal,unitary-mul,unitary-ideal-mul,unitary-ideal-prime,unitary-prime,ideal-mult-prod,norm-mult,narrow-uniformizer	The representative of an integral ideal has inverse ideal norm
+unitary-conj	lemma	checked	Lemma 8.1	Manin.unitary_conj_character	-	Conjugation preserves all character hypotheses
+unitary-term	lemma	checked	Lemma 8.1	Manin.unitary_tate_term	unitary-weight,unitary-ideal,ideal-norm	Compare the idelic power with the ordinary ideal term at the same s
+unitary-comparison	reduction	checked	Lemma 8.1	Manin.unitary_tate_comparison	unitary-term,unitary-weight-norm,unitary-deleted,unitary-tate-input	Recover summability and the ordinary comparison for one character
+unitary-cancel	reduction	checked	Lemma 8.1	Manin.unitary_cancellation_of_tate	unitary-comparison,unitary-weight-conj,unitary-conj,unitary-degree,unitary-pos,unitary-weight-norm,tate-cancellation,kato-simple	Apply the Tate and Tauberian deduction on actual norm windows
+unitary-both	reduction	checked	Lemma 8.1	Manin.unitary_cancellation	unitary-cancel,unitary-conj,unitary-weight-conj	Obtain cancellation for both characters with the same deletions
+unitary-omitted	reduction	checked	Lemma 8.1	Manin.unitary_omitted_limits	unitary-both,unitary-conj,modulus-support,residue-modulus	Preserve precisely the base omissions and the deleted residue
+unitary-bounds	lemma	checked	Lemma 3.3	Manin.unitary_twist_bounds	unitary-weight-mul,unitary-weight-norm	The Borel row bounds only use unit modulus
+unitary-twist	reduction	checked	Lemma 3.3	Manin.unitary_twist_input	unitary-comparison,unitary-conj,unitary-weight-conj,unitary-degree,unitary-pos,unitary-weight-norm,tate-twist,unitary-weight-mul	Specialize the analytic twist to an actual idèle character
+unitary-row	reduction	checked	Lemma 8.3	Manin.unitary_valid_row	unitary-twist,arithmetic-row,hecke-analytic-row,kato-simple	Obtain the zero mean row from the analytic continuation and Tauberian inputs
+unitary-full-zeta	reduction	checked	Lemma 8.1	Manin.unitaryFullZeta_of_ordinary	ordinary-residue	Use the analytic residue in the right-limit normalization
+unitary-delete	lemma	checked	Lemma 8.1	Manin.unitary_delete	-	Delete finitely many distinct primes from a multiplicative ideal sum
+unitary-pole	lemma	checked	Lemma 8.1	Manin.unitary_pole_mul	-	Multiply a simple pole by a holomorphic factor via its divided difference
+unitary-extra	lemma	checked	Lemma 8.1	Manin.unitaryExtra_mem	ideal-primes	Determine the additional prime divisors
+unitary-restrict	lemma	checked	Lemma 8.1	Manin.unitaryRestrict_sum	unitary-extra,unitary-restrict-val	Reindex the surviving terms on the new prime-to-modulus subtype
+unitary-one-nested	lemma	checked	Lemma 8.1	Manin.unitary_one_nested	-	The unit modulus omits no primes
+unitary-norm-term	lemma	checked	Lemma 8.1	Manin.unitary_norm_term_mul	norm-mult,ideal-norm	Complex norm powers are multiplicative on allowed ideals
+unitary-zeta-diff	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_diff	ideal-norm	The deleted Euler multiplier is entire
+unitary-zeta-residue	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_residue	deleted-product,unitary-extra	Identify the ordinary residue after multiplying by the deleted Euler factors
+unitary-zeta-delete	lemma	checked	Lemma 8.1	Manin.unitary_zeta_delete	unitary-restrict,unitary-one-nested,unitary-delete,unitary-norm-term	Reindex all nonzero ideals and remove precisely the prime divisors
+unitary-deleted	lemma	checked	Lemma 8.1	Manin.unitary_deleted_zeta	unitary-full-zeta,unitary-pole,unitary-zeta-diff,unitary-zeta-residue,unitary-zeta-delete	Supply the deleted comparison from the full zeta input
+unitary-zeta-one	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_one	unitary-extra	At the unit modulus the multiplier is one
+unitary-zeta-pow	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_pow	unitary-extra	Positive powers of the modulus give the same factor
+unitary-full-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_full	unitary-omitted,unitary-deleted	Apply the full zeta specialization to both omitted-window limits
+unitary-restrict-val	lemma	checked	Lemma 8.1	Manin.unitaryRestrict_val	-	The inclusion of prime-to-modulus ideals preserves the underlying ideal
+ordinary-zeta	literature	reference	Voight §26.2 Theorem 26.2.3	Manin.OrdinaryZetaPole	-	Ordinary series, positive residue and holomorphic remainder near the closed right half-plane
+ordinary-scaled	lemma	checked	Lemma 8.1	Manin.fullZetaScaled_of_hasSum	-	Real restriction of the ideal series in the half-plane of convergence
+ordinary-residue-limit	lemma	checked	Lemma 8.1	Manin.ordinary_zeta_residue_limit	ordinary-zeta,ordinary-scaled	Restrict to the real line and identify the right limit of the full scaled series
+ordinary-residue	lemma	checked	Lemma 8.1	Manin.ordinary_zeta_residue	ordinary-residue-limit	Identify fullZetaResidue with the supplied ordinary residue
+unitary-row-full	reduction	checked	Lemma 8.3	Manin.unitary_valid_row_full	unitary-row,unitary-deleted,unitary-full-zeta	Supply the zero mean arithmetic row from the ordinary zeta pole, the two comparisons and the Tauberian input
+unitary-finite-cont	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_continuous	unitary-finite-mul	Continuity by translating the open finite integral units
+unitary-arch-cont	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_continuous	-	Mixed archimedean norm is continuous for the idèle topology
+unitary-diag-cont	lemma	checked	Lemma 8.1	Manin.unitaryArch_continuous	-	The positive diagonal and its inverse coordinates are continuous
+unitary-norm-cont	lemma	checked	Lemma 8.1	Manin.unitaryNorm_continuous	unitary-arch-cont,unitary-finite-cont	Continuity of the global normalized idèle module
+unitary-class-mk	lemma	checked	Lemma 8.1	Manin.unitaryClassNorm_mk	unitary-principal,unitary-mul	Compute the descended module on an idèle representative
+unitary-class-pos	lemma	checked	Lemma 8.1	Manin.unitaryClassNorm_pos	unitary-pos,unitary-class-mk	Positivity on the idèle class group
+unitary-class-cont	lemma	checked	Lemma 8.1	Manin.unitaryClassNorm_continuous	unitary-norm-cont,unitary-class-mk	Continuity in the quotient topology
+unitary-class-char	lemma	checked	Lemma 8.1	Manin.unitaryClass_character	-	Descend the nontrivial continuous unitary character to the same quotient
+unitary-reflect-diff	lemma	checked	Lemma 8.1	Manin.unitary_reflect_diff	-	Conjugate the derivative limit in argument and value
+unitary-reflect-term	lemma	checked	Lemma 8.1	Manin.unitary_reflect_term	unitary-pos	Reflect an actual idèle term using positivity of the norm
+unitary-reflect-tate	lemma	checked	Lemma 8.1	Manin.unitary_reflect_tate	unitary-reflect-term,unitary-reflect-diff	Transport the domain, exceptional lines, nonvanishing and the series identity
+unitary-single-apply	reduction	checked	Lemma 8.1	Manin.unitary_single_cancellation	unitary-reflect-tate,unitary-both,unitary-deleted	Both character means from one comparison
+unitary-single-omitted-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_single	unitary-full-apply,unitary-reflect-tate	Apply one Tate comparison with exact omissions and residue
+unitary-input-single	reduction	checked	Lemma 8.3	Manin.unitary_twist_single	unitary-twist,unitary-deleted,unitary-full-zeta,unitary-reflect-tate	Supply the twist input from the full pole and a single Tate comparison
+unitary-row-single	reduction	checked	Lemma 8.3	Manin.unitary_row_single	unitary-row-full,unitary-reflect-tate	Obtain the zero row for one analytic comparison
