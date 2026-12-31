@@ -1019,3 +1019,23 @@ run_cmd do
 #print axioms Manin.unitary_kato_apply
 #check Manin.unitary_simultaneous_of_literature
 #print axioms Manin.unitary_simultaneous_of_literature
+#check Manin.unitary_exceptional_decay
+#print axioms Manin.unitary_exceptional_decay
+#check Manin.unitary_cheb_decay
+#print axioms Manin.unitary_cheb_decay
+#check Manin.unitary_scale_top
+#print axioms Manin.unitary_scale_top
+#check Manin.unitary_li_bound
+#print axioms Manin.unitary_li_bound
+#check Manin.unitary_li_linear
+#print axioms Manin.unitary_li_linear
+#check Manin.unitary_identity_primes
+#print axioms Manin.unitary_identity_primes
+#check Manin.unitary_degree_one_primes
+#print axioms Manin.unitary_degree_one_primes
+#check Manin.unitary_identity_density
+#print axioms Manin.unitary_identity_density
+#check Manin.unitary_split_estimate
+#print axioms Manin.unitary_split_estimate
+#check Manin.unitary_exclude_estimate
+#print axioms Manin.unitary_exclude_estimate

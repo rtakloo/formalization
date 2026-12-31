@@ -121,3 +121,7 @@ import Manin.UnitaryGeneralTate
 import Manin.UnitaryVoight
 import Manin.UnitaryKato
 import Manin.UnitaryLiterature
+import Manin.UnitaryDecay
+import Manin.UnitaryLi
+import Manin.UnitarySplitClass
+import Manin.UnitaryChebotarev
