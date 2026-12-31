@@ -597,3 +597,9 @@ import Manin.UnitaryCost
 import Manin.UnitarySlots
 import Manin.UnitarySlotMass
 import Manin.UnitaryMarked
+import Manin.UnitaryRayTower
+import Manin.UnitaryArtin
+import Manin.UnitaryRayLocal
+import Manin.UnitaryRayCount
+import Manin.UnitaryRayDivision
+import Manin.UnitaryRayInterval

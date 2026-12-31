@@ -1285,7 +1285,32 @@ run_cmd do
     `Manin.unitary_cost,
     `Manin.unitary_depth_floor,
     `Manin.unitary_slot_loss,
-    `Manin.unitary_slot_base]
+    `Manin.unitary_slot_base,
+    `Manin.unitary_split_fiber,
+    `Manin.unitary_fiber_below,
+    `Manin.unitary_rational_norm,
+    `Manin.unitary_base_choice,
+    `Manin.unitary_artin_class,
+    `Manin.unitary_distinguished,
+    `Manin.unitary_marking_primes,
+    `Manin.unitaryRayDensity_pos,
+    `Manin.unitary_ray_estimate,
+    `Manin.unitary_ray_prefix,
+    `Manin.unitary_ray_uniform,
+    `Manin.unitary_ray_linear,
+    `Manin.unitary_ray_class_linear,
+    `Manin.unitary_mem_ray_box,
+    `Manin.unitary_ray_multiply_mem,
+    `Manin.unitary_ray_division,
+    `Manin.unitary_ray_division_card,
+    `Manin.unitary_mem_above,
+    `Manin.unitary_above_card,
+    `Manin.unitary_local_zeta_inv,
+    `Manin.unitary_local_zeta_pos,
+    `Manin.unitary_ray_residue,
+    `Manin.unitary_interval_subset,
+    `Manin.unitary_ray_interval,
+    `Manin.unitary_interval_uniform]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2693,3 +2718,28 @@ run_cmd do
 #check Manin.unitary_depth_floor
 #check Manin.unitary_slot_loss
 #check Manin.unitary_slot_base
+#check Manin.unitary_split_fiber
+#check Manin.unitary_fiber_below
+#check Manin.unitary_rational_norm
+#check Manin.unitary_base_choice
+#check Manin.unitary_artin_class
+#check Manin.unitary_distinguished
+#check Manin.unitary_marking_primes
+#check Manin.unitaryRayDensity_pos
+#check Manin.unitary_ray_estimate
+#check Manin.unitary_ray_prefix
+#check Manin.unitary_ray_uniform
+#check Manin.unitary_ray_linear
+#check Manin.unitary_ray_class_linear
+#check Manin.unitary_mem_ray_box
+#check Manin.unitary_ray_multiply_mem
+#check Manin.unitary_ray_division
+#check Manin.unitary_ray_division_card
+#check Manin.unitary_mem_above
+#check Manin.unitary_above_card
+#check Manin.unitary_local_zeta_inv
+#check Manin.unitary_local_zeta_pos
+#check Manin.unitary_ray_residue
+#check Manin.unitary_interval_subset
+#check Manin.unitary_ray_interval
+#check Manin.unitary_interval_uniform
