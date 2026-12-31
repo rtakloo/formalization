@@ -1118,3 +1118,15 @@ unitary-reflect-term	lemma	checked	Lemma 8.1	Manin.unitary_reflect_term	unitary-
 unitary-reflect-tate	lemma	checked	Lemma 8.1	Manin.unitary_reflect_tate	unitary-reflect-term,unitary-reflect-diff	Transport the domain, exceptional lines, nonvanishing and the series identity
 unitary-single-apply	reduction	checked	Lemma 8.1	Manin.unitary_single_cancellation	unitary-reflect-tate,unitary-both,unitary-deleted	Both character means from one comparison
 unitary-single-omitted-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_single	unitary-full-apply,unitary-reflect-tate	Apply one Tate comparison with exact omissions and residue
+unitary-nested-unramified	lemma	checked	Lemma 8.1	Manin.unitary_nested_unramified	-	Omission of additional primes preserves unramifiedness off the support
+unitary-nested-weight	lemma	checked	Lemma 8.1	Manin.unitary_nested_weight	unitary-restrict-val,unitary-weight-mul,ideal-mult-prod,unitary-weight-prime,narrow-uniformizer,unitary-nested-unramified	Weights on surviving ideals agree independently of uniformizer choices
+unitary-euler-diff	lemma	checked	Lemma 8.1	Manin.unitaryEuler_diff	ideal-norm	Entire deletion factor for the added primes
+unitary-euler-ne	lemma	checked	Lemma 8.1	Manin.unitaryEuler_ne	place-norm,unitary-weight-norm	No zero in the open right half-plane
+unitary-series-sum	lemma	checked	Lemma 8.1	Manin.unitary_series_sum	unitary-deleted,unitary-weight-norm	Absolute convergence on the actual ideals
+unitary-series-delete	lemma	checked	Lemma 8.1	Manin.unitary_series_delete	unitary-series-sum,unitary-weight-mul,unitary-norm-term,unitary-restrict,unitary-delete,unitary-nested-weight,unitary-restrict-val	Remove the additional primes in the ordinary series
+unitary-series-restore	lemma	checked	Lemma 8.1	Manin.unitary_series_restore	unitary-series-delete,unitary-euler-ne	Restore the extra Euler factors by division
+unitary-tate-on	lemma	checked	Lemma 8.1	Manin.unitary_tate_iff_on	unitary-term	Express the comparison with named global and local factors
+unitary-comparison-delete	lemma	checked	Lemma 8.1	Manin.unitary_comparison_delete	unitary-euler-ne,unitary-euler-diff,unitary-series-delete	Divide the local comparison factor by D at fixed integral
+unitary-comparison-restore	lemma	checked	Lemma 8.1	Manin.unitary_comparison_restore	unitary-euler-ne,unitary-euler-diff,unitary-series-delete	Multiply the local comparison factor by D at fixed integral
+unitary-nested-tate	lemma	checked	Lemma 8.1	Manin.unitary_nested_tate_iff	unitary-tate-on,unitary-comparison-delete,unitary-comparison-restore	Transfer the comparison in both directions
+unitary-restore-apply	reduction	checked	Lemma 8.1	Manin.unitary_restored_cancellation	unitary-nested-tate,unitary-single-apply	Recover the original two window limits after auxiliary omissions

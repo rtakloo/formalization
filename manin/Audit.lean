@@ -629,3 +629,27 @@ run_cmd do
 #print axioms Manin.unitary_single_cancellation
 #check Manin.unitary_omitted_single
 #print axioms Manin.unitary_omitted_single
+#check Manin.unitary_nested_unramified
+#print axioms Manin.unitary_nested_unramified
+#check Manin.unitary_nested_weight
+#print axioms Manin.unitary_nested_weight
+#check Manin.unitaryEuler_diff
+#print axioms Manin.unitaryEuler_diff
+#check Manin.unitaryEuler_ne
+#print axioms Manin.unitaryEuler_ne
+#check Manin.unitary_series_sum
+#print axioms Manin.unitary_series_sum
+#check Manin.unitary_series_delete
+#print axioms Manin.unitary_series_delete
+#check Manin.unitary_series_restore
+#print axioms Manin.unitary_series_restore
+#check Manin.unitary_tate_iff_on
+#print axioms Manin.unitary_tate_iff_on
+#check Manin.unitary_comparison_delete
+#print axioms Manin.unitary_comparison_delete
+#check Manin.unitary_comparison_restore
+#print axioms Manin.unitary_comparison_restore
+#check Manin.unitary_nested_tate_iff
+#print axioms Manin.unitary_nested_tate_iff
+#check Manin.unitary_restored_cancellation
+#print axioms Manin.unitary_restored_cancellation
