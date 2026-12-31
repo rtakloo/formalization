@@ -95,3 +95,5 @@ import Manin.NarrowConductor
 import Manin.NarrowOneLimits
 import Manin.UnitaryLimits
 import Manin.UnitaryZeta
+import Manin.UnitaryTopology
+import Manin.UnitaryConjugate

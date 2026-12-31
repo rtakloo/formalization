@@ -1105,3 +1105,16 @@ unitary-zeta-one	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_one	unitary-ext
 unitary-zeta-pow	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_pow	unitary-extra	Positive powers of the modulus give the same factor
 unitary-full-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_full	unitary-omitted,unitary-deleted	Apply the full zeta specialization to both omitted-window limits
 unitary-restrict-val	lemma	checked	Lemma 8.1	Manin.unitaryRestrict_val	-	The inclusion of prime-to-modulus ideals preserves the underlying ideal
+unitary-finite-cont	lemma	checked	Lemma 8.1	Manin.unitaryFiniteNorm_continuous	unitary-finite-mul	Continuity by translating the open finite integral units
+unitary-arch-cont	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_continuous	-	Mixed archimedean norm is continuous for the idèle topology
+unitary-diag-cont	lemma	checked	Lemma 8.1	Manin.unitaryArch_continuous	-	The positive diagonal and its inverse coordinates are continuous
+unitary-norm-cont	lemma	checked	Lemma 8.1	Manin.unitaryNorm_continuous	unitary-arch-cont,unitary-finite-cont	Continuity of the global normalized idèle module
+unitary-class-mk	lemma	checked	Lemma 8.1	Manin.unitaryClassNorm_mk	unitary-principal,unitary-mul	Compute the descended module on an idèle representative
+unitary-class-pos	lemma	checked	Lemma 8.1	Manin.unitaryClassNorm_pos	unitary-pos,unitary-class-mk	Positivity on the idèle class group
+unitary-class-cont	lemma	checked	Lemma 8.1	Manin.unitaryClassNorm_continuous	unitary-norm-cont,unitary-class-mk	Continuity in the quotient topology
+unitary-class-char	lemma	checked	Lemma 8.1	Manin.unitaryClass_character	-	Descend the nontrivial continuous unitary character to the same quotient
+unitary-reflect-diff	lemma	checked	Lemma 8.1	Manin.unitary_reflect_diff	-	Conjugate the derivative limit in argument and value
+unitary-reflect-term	lemma	checked	Lemma 8.1	Manin.unitary_reflect_term	unitary-pos	Reflect an actual idèle term using positivity of the norm
+unitary-reflect-tate	lemma	checked	Lemma 8.1	Manin.unitary_reflect_tate	unitary-reflect-term,unitary-reflect-diff	Transport the domain, exceptional lines, nonvanishing and the series identity
+unitary-single-apply	reduction	checked	Lemma 8.1	Manin.unitary_single_cancellation	unitary-reflect-tate,unitary-both,unitary-deleted	Both character means from one comparison
+unitary-single-omitted-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_single	unitary-full-apply,unitary-reflect-tate	Apply one Tate comparison with exact omissions and residue

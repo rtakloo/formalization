@@ -603,3 +603,29 @@ run_cmd do
 #print axioms Manin.unitary_omitted_full
 #check Manin.unitaryRestrict_val
 #print axioms Manin.unitaryRestrict_val
+#check Manin.unitaryFiniteNorm_continuous
+#print axioms Manin.unitaryFiniteNorm_continuous
+#check Manin.unitaryArchNorm_continuous
+#print axioms Manin.unitaryArchNorm_continuous
+#check Manin.unitaryArch_continuous
+#print axioms Manin.unitaryArch_continuous
+#check Manin.unitaryNorm_continuous
+#print axioms Manin.unitaryNorm_continuous
+#check Manin.unitaryClassNorm_mk
+#print axioms Manin.unitaryClassNorm_mk
+#check Manin.unitaryClassNorm_pos
+#print axioms Manin.unitaryClassNorm_pos
+#check Manin.unitaryClassNorm_continuous
+#print axioms Manin.unitaryClassNorm_continuous
+#check Manin.unitaryClass_character
+#print axioms Manin.unitaryClass_character
+#check Manin.unitary_reflect_diff
+#print axioms Manin.unitary_reflect_diff
+#check Manin.unitary_reflect_term
+#print axioms Manin.unitary_reflect_term
+#check Manin.unitary_reflect_tate
+#print axioms Manin.unitary_reflect_tate
+#check Manin.unitary_single_cancellation
+#print axioms Manin.unitary_single_cancellation
+#check Manin.unitary_omitted_single
+#print axioms Manin.unitary_omitted_single
