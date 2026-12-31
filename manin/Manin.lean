@@ -223,3 +223,16 @@ import Manin.LatticeBox
 import Manin.LatticeDensity
 import Manin.GaloisReciprocals
 import Manin.NilFromGalois
+import Manin.AffinePole
+import Manin.ChartExtension
+import Manin.ChartPole
+import Manin.ProperConstants
+import Manin.IdentitySection
+import Manin.PoleOrder
+import Manin.UniformPole
+import Manin.BoundaryPole
+import Manin.PoleAtIdentity
+import Manin.BoundaryGeneric
+import Manin.BoundaryComponent
+import Manin.PoleNeighborhood
+import Manin.PoleComponent

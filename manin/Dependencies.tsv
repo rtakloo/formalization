@@ -1169,7 +1169,7 @@ nil-phases	reduction	checked	Corollary 6.4	Manin.nil_phases_of_split	nil-finite,
 nil-chebotarev	literature	reference	Corollary 6.4	-	-	Thorner and Zaman 2019 Section 1A and Theorem 1.1 for the fixed normal extension over the rationals
 nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 on height-one localizations of a Noetherian normal domain
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
-nil-pole	paper	open	Corollary 6.4	-	nil-normal,nil-proper,geometry	Locate a pole of each nonzero additive homomorphism on a geometric boundary divisor
+nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
 nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and verify the local completion identifications and component data
 nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
@@ -1395,3 +1395,39 @@ gal-box-diverge	lemma	checked	Corollary 6.4	Manin.ideal_reciprocals_of_box	gal-d
 gal-primes-diverge	lemma	checked	Corollary 6.4	Manin.numberField_prime_divergence	gal-diverge-prime,gal-box-diverge,gal-box-count	The sum of inverse prime ideal norms in every number field diverges
 gal-split-diverge	lemma	checked	Corollary 6.4	Manin.galois_split_reciprocals	gal-primes-diverge,gal-selected-sum,gal-criterion	Divergence of reciprocal completely split rational primes for a finite absolute Galois extension
 nil-end-galois	reduction	checked	§6	Manin.nil_distribution_of_galois_primes	peyre-probability,nil-corrected-finite,nil-corrected-positive,nil-end-residues,nil-family-primes,gal-split-diverge,nil-split-actual	Obtain the arithmetic split-prime application without any hypothesis on the number or density of split primes
+nil-denom	lemma	checked	Corollary 6.4	Manin.mem_affineDenominator	-	Characterize the denominator ideal of a rational function
+nil-denom-prime	lemma	checked	Corollary 6.4	Manin.exists_prime_affineDenominator	nil-denom	Enlarge the denominator ideal of a nonregular fraction to a prime denominator ideal
+nil-denom-below	lemma	checked	Corollary 6.4	Manin.prime_below_affineDenominator	nil-denom	A prime strictly below a proper denominator ideal is zero by integral closure
+nil-denom-nonzero	lemma	checked	Corollary 6.4	Manin.affineDenominator_ne_bot	nil-denom	Every fraction has a nonzero denominator ideal
+nil-affine-pole	reduction	checked	Corollary 6.4	Manin.exists_affine_pole	nil-denom-prime,nil-denom-below,nil-denom-nonzero,nil-denom	Detect nonregularity at a prime of height one by the denominator argument
+nil-affine-outside	lemma	checked	Corollary 6.4	Manin.exists_affine_boundary_pole	nil-affine-pole,nil-denom	Locate an affine pole outside the principal opens of regularity
+nil-global-cover	lemma	checked	Corollary 6.4	Manin.functionField_global_of_cover	-	Glue representatives of the same rational function on an open cover
+nil-global-affine	lemma	checked	Corollary 6.4	Manin.functionField_global_of_affine	nil-global-cover	Deduce a global section from membership in each nonempty affine coordinate ring
+nil-chart-bad	lemma	checked	Corollary 6.4	Manin.exists_bad_affine_chart	nil-global-affine	Failure of global regularity implies failure on some affine chart
+nil-chart-section	lemma	checked	Corollary 6.4	Manin.bad_affine_chart_of_no_extension	nil-chart-bad	Nonextension of an orbit section gives an affine chart missing its generic germ
+nil-chart-local	lemma	checked	Corollary 6.4	Manin.mem_localization_of_stalk_image	-	Map regularity in a stalk to membership in the corresponding localization
+nil-chart-normal	lemma	checked	Corollary 6.4	Manin.chart_integrallyClosed_of_stalks	nil-chart-local	Deduce integral closure of the affine coordinate ring from integral closure of its stalks
+nil-chart-dim	lemma	checked	Corollary 6.4	Manin.exists_chart_pole	nil-chart-normal,nil-affine-pole,nil-chart-local	Locate a point with one-dimensional stalk where the rational function is nonregular
+nil-chart-outside	lemma	checked	Corollary 6.4	Manin.exists_chart_boundary_pole	nil-chart-dim	Exclude every point of stalkwise regularity from the selected pole
+nil-chart-orbit	lemma	checked	Corollary 6.4	Manin.exists_chart_pole_of_regular_on_open	nil-chart-dim	Find a pole with Noetherian local ring outside the open where the function is regular
+nil-proper-closed	lemma	checked	Corollary 6.4	Manin.proper_constants_algClosed	-	The structural scalars give all global functions over an algebraically closed field
+nil-proper-point	lemma	checked	Corollary 6.4	Manin.proper_constants_of_point	-	A rational point suffices to identify global functions with the scalar field
+nil-proper-eval	lemma	checked	Corollary 6.4	Manin.proper_eval_eq	nil-proper-point	A global function has equal evaluations at rational points
+nil-proper-values	lemma	checked	Corollary 6.4	Manin.no_global_extension_of_values	nil-proper-eval	A function separating two rational points cannot extend globally
+nil-proper-scalar	lemma	checked	Corollary 6.4	Manin.no_global_extension_of_nonconstant	nil-proper-closed	A nonscalar section over an algebraically closed field cannot extend globally
+nil-proper-zero	lemma	checked	Corollary 6.4	Manin.no_extension_of_zero_evaluation	nil-proper-point	A nonzero section killed by a unital evaluation cannot extend globally
+nil-proper-identity	lemma	checked	Corollary 6.4	Manin.no_extension_of_identity	nil-proper-zero	Apply the vanishing criterion to the evaluation at an identity point
+nil-pole-dvr	lemma	checked	Corollary 6.4	Manin.discrete_of_normal_dim_one	-	A normal one-dimensional Noetherian local domain is a discrete valuation ring
+nil-pole-order	lemma	checked	Corollary 6.4	Manin.pole_order_of_nonregular	-	Factor a fraction outside a discrete valuation ring as a unit divided by a positive parameter power
+nil-pole-uniform	lemma	checked	Corollary 6.4	Manin.pole_order_all_parameters	nil-pole-order	Take the pole order before choosing the uniformizer
+nil-stalk-domain	lemma	checked	Corollary 6.4	Manin.domain_of_integral_stalk	-	Embed each stalk of an integral scheme into the function field
+nil-pole-nonextend	reduction	checked	Corollary 6.4	Manin.boundary_pole_of_no_extension	nil-stalk-domain,nil-chart-section,nil-chart-orbit,nil-pole-dvr,nil-pole-uniform	A section without global extension has positive order of pole at a boundary point of codimension one
+nil-pole-id	lemma	checked	Corollary 6.4	Manin.boundary_pole_of_identity	nil-pole-nonextend,nil-proper-identity	A nonzero section vanishing at the identity has a boundary pole
+nil-strict-generic	lemma	checked	Corollary 6.4	Manin.generic_or_eq_of_specializes_dim_one	-	A strict generalization of a codimension-one point on an integral scheme is the generic point
+nil-boundary-minimal	lemma	checked	Corollary 6.4	Manin.boundary_eq_of_specializes_dim_one	nil-strict-generic	No strict generalization of this point lies in the boundary
+nil-closure-component	lemma	checked	Corollary 6.4	Manin.component_of_no_generalization	-	A point with no strict generalization in a quasi-sober space determines an irreducible component
+nil-boundary-component	lemma	checked	Corollary 6.4	Manin.boundary_component_of_dim_one	nil-closure-component,nil-boundary-minimal	The selected codimension-one point is generic in a boundary component
+nil-germ-field	lemma	checked	Corollary 6.4	Manin.germ_to_field_of_section	-	Compare a germ mapped to the function field with the generic germ
+nil-unit-neighborhood	lemma	checked	Corollary 6.4	Manin.pole_affine_neighborhood	nil-germ-field	Spread the uniformizer and unit to a common affine neighborhood inside any prescribed open
+nil-pole-equation	lemma	checked	Corollary 6.4	Manin.pole_equation_of_boundary_pole	nil-stalk-domain,nil-unit-neighborhood	Realize the positive order by a regular local parameter and a unit on an affine neighborhood
+nil-pole-component	lemma	checked	Corollary 6.4	Manin.pole_component_of_identity	nil-pole-id,nil-boundary-component,nil-pole-equation	Find an irreducible boundary component with the local pole equation for a nonzero section vanishing at the identity

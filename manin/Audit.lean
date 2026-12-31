@@ -291,7 +291,19 @@ run_cmd do
     `Manin.ideal_reciprocals_of_box,
     `Manin.numberField_prime_divergence,
     `Manin.galois_split_reciprocals,
-    `Manin.nil_distribution_of_galois_primes]
+    `Manin.nil_distribution_of_galois_primes,
+    `Manin.exists_affine_pole,
+    `Manin.bad_affine_chart_of_no_extension,
+    `Manin.exists_chart_pole_of_regular_on_open,
+    `Manin.proper_constants_of_point,
+    `Manin.no_extension_of_identity,
+    `Manin.discrete_of_normal_dim_one,
+    `Manin.pole_order_all_parameters,
+    `Manin.boundary_pole_of_identity,
+    `Manin.boundary_component_of_dim_one,
+    `Manin.pole_affine_neighborhood,
+    `Manin.pole_equation_of_boundary_pole,
+    `Manin.pole_component_of_identity]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -705,3 +717,15 @@ run_cmd do
 #check Manin.numberField_prime_divergence
 #check Manin.galois_split_reciprocals
 #check Manin.nil_distribution_of_galois_primes
+#check Manin.exists_affine_pole
+#check Manin.bad_affine_chart_of_no_extension
+#check Manin.exists_chart_pole_of_regular_on_open
+#check Manin.proper_constants_of_point
+#check Manin.no_extension_of_identity
+#check Manin.discrete_of_normal_dim_one
+#check Manin.pole_order_all_parameters
+#check Manin.boundary_pole_of_identity
+#check Manin.boundary_component_of_dim_one
+#check Manin.pole_affine_neighborhood
+#check Manin.pole_equation_of_boundary_pole
+#check Manin.pole_component_of_identity
