@@ -2038,7 +2038,7 @@ unitary-real-schwartz	lemma	checked	Lemma 8.1	Manin.unitary_real_schwartz	unitar
 unitary-complex-schwartz	lemma	checked	Lemma 8.1	Manin.unitary_complex_schwartz	unitary-gaussian-schwartz,unitary-schwartz-mul	The complex test for each angular exponent is Schwartz over the reals
 unitary-tensor-schwartz	lemma	checked	Lemma 8.1	Manin.unitary_tensor_schwartz	unitary-gaussian-schwartz,unitary-schwartz-mul	Arbitrary finite products of the real and complex tests are Schwartz on the mixed real space
 unitary-gaussian-tensor	lemma	checked	Lemma 8.1	Manin.unitary_gaussian_tensor	unitary-tensor-schwartz	The actual infinite test is the pullback of a Schwartz function on the mixed space
-unitary-cylinder-transport	data	open	Lemma 8.1	Manin.UnitaryCylinderTransport	unitary-box-mass,unitary-compact-tail,unitary-local-l1,unitary-cylinder-measurable	Identify each cylinder with its finite coordinates and compact tail, transport Haar measure and factor the integrand
+unitary-cylinder-transport	data	open	Lemma 8.1	Manin.UnitaryCylinderTransport	unitary-box-mass,unitary-compact-tail,unitary-local-l1,unitary-cylinder-measurable,unitary-cylinder-coordinates,valuation-compact	Transport the normalized Haar measure and the full tensor integral through the cylinder coordinates
 unitary-real-box	lemma	checked	Lemma 8.1	Manin.unitary_real_box	-	Multiplicative volume of the real normalization annulus
 unitary-complex-box	lemma	checked	Lemma 8.1	Manin.unitary_complex_box	-	Multiplicative volume of the complex normalization annulus
 unitary-cylinder-measurable	lemma	checked	Lemma 8.1	Manin.unitaryCylinder_measurable	places-countable	The finite cylinder is Borel
@@ -2178,3 +2178,42 @@ biquad-radical-sq	lemma	checked	Example 9.3	Manin.biquad_radical_sq	-	Choose roo
 biquad-places-first	lemma	checked	Example 9.3	Manin.biquad_places_first	biquad-three-image,biquad-radical-sq	The first family has full image at the rational prime three
 biquad-places-second	lemma	checked	Example 9.3	Manin.biquad_places_second	biquad-real-image,biquad-radical-sq,biquad-finite-image	Every member of the second family has proper image
 biquad-arithmetic-kernels	lemma	checked	Example 9.3	Manin.biquad_arithmetic_kernels	biquad-h-two-kernel-card,biquad-places-first,biquad-places-second	Compute both finite-group restriction kernels on the actual sign images at all rational places
+unitary-inf-in-cont	lemma	checked	Lemma 8.1	Manin.unitaryInfinityIn_continuous	-	Continuous insertion from the mixed product of infinite units
+unitary-inf-out-real	lemma	checked	Lemma 8.1	Manin.unitaryInfinityOut_real	-	Real values of the infinite projection
+unitary-inf-out-complex	lemma	checked	Lemma 8.1	Manin.unitaryInfinityOut_complex	-	Complex values of the infinite projection
+unitary-inf-out-cont	lemma	checked	Lemma 8.1	Manin.unitaryInfinityOut_continuous	-	Continuity of the infinite projection in the idèle topology
+unitary-inf-in-finite	lemma	checked	Lemma 8.1	Manin.unitaryInfinityIn_finite	-	Infinite insertion has trivial finite part
+unitary-inf-in-mixed	lemma	checked	Lemma 8.1	Manin.unitaryInfinityIn_mixed	-	Mixed coordinates of infinite insertion
+unitary-inf-out-in	lemma	checked	Lemma 8.1	Manin.unitaryInfinityOut_in	unitary-inf-out-real,unitary-inf-out-complex,unitary-inf-in-mixed	Infinite projection after insertion
+unitary-inf-in-out	lemma	checked	Lemma 8.1	Manin.unitaryInfinityIn_out	-	Infinite insertion recovers the original archimedean part
+unitary-at-cont	lemma	checked	Lemma 8.1	Manin.unitaryAt_continuous	-	Continuity of finite projections to local multiplicative groups
+unitary-place-injective	lemma	checked	Lemma 8.1	Manin.unitaryPlace_injective	-	Distinct allowed prime ideals index distinct places
+unitary-pack-cont	lemma	checked	Lemma 8.1	Manin.unitaryPack_continuous	unitary-local-cont	Continuous product of single-place insertions
+unitary-at-pack	lemma	checked	Lemma 8.1	Manin.unitaryAt_pack	unitary-place-injective,unitary-local-same,unitary-local-other	Recover coordinates of a finite block
+unitary-at-outside	lemma	checked	Lemma 8.1	Manin.unitaryAt_outside	unitary-local-other	Finite blocks have trivial outside coordinates
+unitary-pack-single	lemma	checked	Lemma 8.1	Manin.unitaryPack_single	-	A singleton coordinate recovers the single-place map
+unitary-pack-infinite	lemma	checked	Lemma 8.1	Manin.unitaryPack_infinite	-	Finite blocks have trivial infinite part
+unitary-selected-mem	lemma	checked	Lemma 8.1	Manin.unitarySelected_mem	unitary-extra	Membership in the union of omitted and additional places
+unitary-selected-away	lemma	checked	Lemma 8.1	Manin.unitarySelected_away	unitary-selected-mem,unitary-place-injective	An allowed place belongs to the union exactly when selected
+unitary-kernel-compact	lemma	checked	Lemma 8.1	Manin.unitaryKernel_compact	-	Compactness of the tail from local integer compactness
+unitary-cylinder-open	lemma	checked	Lemma 8.1	Manin.unitaryCylinder_open	-	Openness of the cylinder in the idèle topology
+unitary-front-cont	lemma	checked	Lemma 8.1	Manin.unitaryFront_continuous	unitary-inf-in-cont,unitary-pack-cont	Continuous insertion of the finitely many free coordinates
+unitary-read-cont	lemma	checked	Lemma 8.1	Manin.unitaryRead_continuous	unitary-inf-out-cont,unitary-at-cont	Continuous projection onto the free coordinates
+unitary-front-arch	lemma	checked	Lemma 8.1	Manin.unitaryFront_arch	unitary-pack-infinite	Archimedean part of the finite-coordinate insertion
+unitary-front-left	lemma	checked	Lemma 8.1	Manin.unitaryFront_left	unitary-at-pack,unitary-at-outside,unitary-extra	Recover the omitted block
+unitary-front-right	lemma	checked	Lemma 8.1	Manin.unitaryFront_right	unitary-at-pack,unitary-at-outside,unitary-extra	Recover the additional block
+unitary-front-other	lemma	checked	Lemma 8.1	Manin.unitaryFront_other	unitary-at-outside	Free-coordinate insertion is trivial on the tail
+unitary-front-read	lemma	checked	Lemma 8.1	Manin.unitaryFront_read	unitary-front-left,unitary-front-right	Reading and reinserting preserves every selected coordinate
+unitary-join-cont	lemma	checked	Lemma 8.1	Manin.unitaryJoin_continuous	unitary-front-cont	Continuous multiplication of the free coordinates and the tail
+unitary-join-arch	lemma	checked	Lemma 8.1	Manin.unitaryJoin_arch	unitary-front-arch	Archimedean part of cylinder assembly
+unitary-join-selected	lemma	checked	Lemma 8.1	Manin.unitaryJoin_selected	-	The tail does not alter selected coordinates
+unitary-join-other	lemma	checked	Lemma 8.1	Manin.unitaryJoin_other	unitary-front-other	Unselected coordinates remain units
+unitary-read-join	lemma	checked	Lemma 8.1	Manin.unitaryRead_join	unitary-inf-out-in,unitary-inf-out-real,unitary-inf-out-complex,unitary-join-arch,unitary-join-selected,unitary-selected-away,unitary-front-left,unitary-front-right	Recover all free coordinates after assembly
+unitary-box-subset	lemma	checked	Lemma 8.1	Manin.unitaryBox_subset	-	The normalization box lies in every cylinder
+unitary-join-left	lemma	checked	Lemma 8.1	Manin.unitaryJoin_left	unitary-join-selected,unitary-front-left	Omitted coordinates after assembly
+unitary-join-right	lemma	checked	Lemma 8.1	Manin.unitaryJoin_right	unitary-join-selected,unitary-selected-away,unitary-front-right	Additional coordinates after assembly
+unitary-join-box	lemma	checked	Lemma 8.1	Manin.unitaryJoin_box	unitary-join-arch,unitary-inf-in-mixed,unitary-join-left,unitary-join-right,unitary-join-other	The normalization box pulls back to the product rectangle
+unitary-join-omitted	lemma	checked	Lemma 8.1	Manin.unitaryJoin_omitted	unitary-pack-single	Insert a single omitted place
+unitary-join-additional	lemma	checked	Lemma 8.1	Manin.unitaryJoin_additional	unitary-pack-single	Insert a single additional place
+unitary-join-infinity	lemma	checked	Lemma 8.1	Manin.unitaryJoin_infinity	-	Insert the infinite product alone
+unitary-cylinder-coordinates	lemma	checked	Lemma 8.1	Manin.unitary_cylinder_coordinates	unitary-cylinder-open,unitary-kernel-compact,unitary-join-box,unitary-read-join,unitary-join-cont,unitary-read-cont,unitary-front-cont,unitary-front-read,unitary-front-arch,unitary-inf-in-out,unitary-front-other,unitary-selected-mem,unitary-selected-away,unitary-join-other	Topological group coordinates for the open cylinder with compact tail and normalization box

@@ -311,3 +311,17 @@ A20 passed independent mathematical review, serial direct Lean checks and indepe
 [The vanishing theorem](../Manin/CylinderVolume.lean) works at a fixed exceptional set where unramifiedness is supplied. It proves the zero limit for product tests. At each index with nontrivial character it requires continuation and finite-cylinder transport for all admissible test data on that field. [The separate simultaneous theorem](../Manin/UnitaryApplication.lean) takes these hypotheses at every index and chooses an enlarged exceptional set. The global factorization follows from this identity and exhaustion. The ordinary pole hypothesis supplies the convergence used for the independent product over ideals. Local compactness follows from [the integral model](../Manin/ValuationCompact.lean).
 
 The cylinder identity remains an internal proof obligation for every allowed measure, with the Haar scalar fixed by the normalization box. The archimedean Schwartz calculation supplies part of the admissibility check for Tate continuation. The application of that theorem, the simple-pole Tauberian input, the prime set conditions and the two local estimates remain explicit.
+
+## Arithmetic branch [d872bfa](https://github.com/rtakloo/formalization/commit/d872bfab0b0c3e6a068a918ce7d37c43f3682bb7)
+
+### A21 · done · topological cylinder coordinates
+
+Read bootstrap `0cbba0007eb53808565c69549f89c53e243313fd` under RUN with arithmetic parent `d8e1c24b7029cae6d8972854a8ed89390c38e21a`.
+
+In `UnitaryInfinity`, `UnitaryPack` and `UnitaryFront` the free coordinates are the real and complex unit groups, one local multiplicative group for each distinct prime dividing the modulus, and another block for S. `UnitaryKernel` proves openness of the actual A19 cylinder and compactness of its tail from the local integer compactness of A15. The tail consists of idèles with identity infinite and selected parts and unit valuation everywhere. It is a continuous image of the product of local unit groups.
+
+In `UnitaryCoordinates`, `unitaryCoordinates S` is a continuous multiplicative equivalence to the cylinder subgroup. It uses the idèle topology with both value and inverse. The inverse reads off the free components and divides out their product to recover the tail. In `UnitaryRect`, `unitary_cylinder_coordinates` packages the equivalence, openness, compactness and box formula. `unitaryJoin_omitted`, `unitaryJoin_additional` and `unitaryJoin_infinity` identify the individual insertions. `unitaryJoin_box` gives exactly the two archimedean annuli, unit groups in both finite blocks and the whole compact tail. No further external premise is used.
+
+A21 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1173 public theorems and checked 1779 references across 2357 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+The coordinate isomorphism and the normalization box are available. The Haar measure comparison and the factorization of the cylinder integral remain open in the bootstrap application.

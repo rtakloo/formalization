@@ -497,3 +497,9 @@ import Manin.BiquadHTwo
 import Manin.BiquadHTwoRestrict
 import Manin.BiquadLocalization
 import Manin.BiquadLaw
+import Manin.UnitaryPack
+import Manin.UnitaryInfinity
+import Manin.UnitaryFront
+import Manin.UnitaryKernel
+import Manin.UnitaryCoordinates
+import Manin.UnitaryRect
