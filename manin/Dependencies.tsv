@@ -2782,3 +2782,18 @@ unitary-scalar	lemma	checked	§19	Manin.unitary_scalar	unitary-sieve-product,uni
 unitary-vary-classes	lemma	checked	§19	Manin.unitary_vary_classes	narrow-finite,ideal-finite	Uniformity for moving ray classes
 unitary-scalar-lower	lemma	checked	§19	Manin.unitary_scalar_lower	unitary-scalar,unitary-scalar-pos,unitary-volume-pos,narrow-finite	Uniform positive lower bound
 unitary-weight-one	lemma	checked	§19	Manin.unitary_weight_one	unitary-scalar-lower,unitary-volume-pos,unitary-scalar-pos	Normalization of uniform weights
+unitary-chebyshev	lemma	checked	§19	Manin.unitary_chebyshev	-	Rational Chebyshev bound from the primorial
+unitary-log-reciprocal	lemma	checked	§19	Manin.unitary_log_reciprocal	unitary-chebyshev	Partial summation with prime logarithms
+unitary-log-bound	lemma	checked	§19	Manin.unitary_log_bound	unitary-log-reciprocal	Weighted sum through a real power
+unitary-prescription-norm	lemma	checked	§19	Manin.unitary_prescription_norm	unitary-atom-norm	Norm of the prescribed tuple
+unitary-prescription-dvd	lemma	checked	§19	Manin.unitary_prescription_dvd	unitary-atom-dvd,unitary-atom-same,unitary-atom-ne,unitary-hits-atom-iff	Componentwise division at distinct primes
+unitary-prescription-free	lemma	checked	§19	Manin.unitary_prescription_free	unitary-times-norm,unitary-prescription-norm	Residual squarefreeness and avoidance
+unitary-prescription	lemma	checked	§19	Manin.unitary_prescription	unitary-prescription-norm,unitary-prescription-dvd,unitary-prescription-free	Simultaneous prescription tuple
+unitary-prescription-population	lemma	checked	§19	Manin.unitary_prescription_population	unitary-population-div,unitary-prescription-dvd,unitary-prescription-free	Exact population after simultaneous division
+unitary-residual-bound	lemma	checked	§19	Manin.unitary_residual_bound	unitary-population-mono,unitary-population-or,unitary-population-cover,unitary-volume-pos,unitary-prime-bound	Cost of excluding residual collisions
+unitary-residual-limit	lemma	checked	§19	Manin.unitary_residual_limit	unitary-boxes-bound,unitary-vary-classes,unitary-scalar,unitary-residual-bound,unitary-population-mono,unitary-volume-pos	Varying residual lists and classes
+unitary-prime-weight	lemma	checked	§19	Manin.unitary_prime_weight	unitary-boxes-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-volume-pos,unitary-population-mono,unitary-prime-bound	Unconditional single prime estimate on squarefree tuples
+unitary-log-weight	lemma	checked	§19	Manin.unitary_log_weight	unitary-prime-weight,unitary-log-bound	Logarithmic cost on squarefree tuples
+unitary-marking-linear	lemma	checked	§19	Manin.unitary_marking_linear	unitary-mem-places,prime-below,prime-divides	Distinguished primes give admissible labeled places
+unitary-original-top	lemma	checked	§19	Manin.unitary_original_top	ideal-norm	Recover divergence of original scales
+unitary-div-weights	lemma	checked	§19	Manin.unitary_div_weights	unitary-original-top,unitary-vary-classes,unitary-scalar,unitary-residual-limit,unitary-scalar-pos,unitary-volume-pos,unitary-prescription-population,unitary-div-volume,unitary-prescription-norm	Uniform prescribed divisibility weights

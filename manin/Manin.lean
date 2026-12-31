@@ -651,3 +651,7 @@ import Manin.UnitarySieveStep
 import Manin.UnitaryTailBound
 import Manin.UnitarySquareTail
 import Manin.UnitaryScalar
+import Manin.UnitaryLogBound
+import Manin.UnitaryPrescription
+import Manin.UnitaryResidual
+import Manin.UnitaryDivWeights

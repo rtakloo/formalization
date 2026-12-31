@@ -1498,7 +1498,22 @@ run_cmd do
     `Manin.unitary_scalar,
     `Manin.unitary_vary_classes,
     `Manin.unitary_scalar_lower,
-    `Manin.unitary_weight_one]
+    `Manin.unitary_weight_one,
+    `Manin.unitary_chebyshev,
+    `Manin.unitary_log_reciprocal,
+    `Manin.unitary_log_bound,
+    `Manin.unitary_prescription_norm,
+    `Manin.unitary_prescription_dvd,
+    `Manin.unitary_prescription_free,
+    `Manin.unitary_prescription,
+    `Manin.unitary_prescription_population,
+    `Manin.unitary_residual_bound,
+    `Manin.unitary_residual_limit,
+    `Manin.unitary_prime_weight,
+    `Manin.unitary_log_weight,
+    `Manin.unitary_marking_linear,
+    `Manin.unitary_original_top,
+    `Manin.unitary_div_weights]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -3119,3 +3134,18 @@ run_cmd do
 #check Manin.unitary_vary_classes
 #check Manin.unitary_scalar_lower
 #check Manin.unitary_weight_one
+#check Manin.unitary_chebyshev
+#check Manin.unitary_log_reciprocal
+#check Manin.unitary_log_bound
+#check Manin.unitary_prescription_norm
+#check Manin.unitary_prescription_dvd
+#check Manin.unitary_prescription_free
+#check Manin.unitary_prescription
+#check Manin.unitary_prescription_population
+#check Manin.unitary_residual_bound
+#check Manin.unitary_residual_limit
+#check Manin.unitary_prime_weight
+#check Manin.unitary_log_weight
+#check Manin.unitary_marking_linear
+#check Manin.unitary_original_top
+#check Manin.unitary_div_weights
