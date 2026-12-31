@@ -689,3 +689,23 @@ run_cmd do
 #print axioms Manin.unitary_test_locally_constant
 #check Manin.unitary_test_compact
 #print axioms Manin.unitary_test_compact
+#check Manin.unitary_euler_product
+#print axioms Manin.unitary_euler_product
+#check Manin.unitaryGamma_diff
+#print axioms Manin.unitaryGamma_diff
+#check Manin.unitaryGamma_ne
+#print axioms Manin.unitaryGamma_ne
+#check Manin.unitary_mellin
+#print axioms Manin.unitary_mellin
+#check Manin.unitary_shell_sum
+#print axioms Manin.unitary_shell_sum
+#check Manin.unitary_shell_product
+#print axioms Manin.unitary_shell_product
+#check Manin.unitary_ready
+#print axioms Manin.unitary_ready
+#check Manin.unitary_global_tate
+#print axioms Manin.unitary_global_tate
+#check Manin.unitary_lemma_8_1_aux
+#print axioms Manin.unitary_lemma_8_1_aux
+#check Manin.unitary_lemma_8_1
+#print axioms Manin.unitary_lemma_8_1

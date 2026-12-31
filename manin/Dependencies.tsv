@@ -1148,3 +1148,17 @@ unitary-test-one	lemma	checked	Lemma 8.1	Manin.unitary_test_one	unitary-gaussian
 unitary-local-prime	lemma	checked	Lemma 8.1	Manin.unitary_local_prime	unitary-weight-prime,unitary-local-same,unitary-local-other	Match the local uniformizer value with the ideal coefficient
 unitary-test-constant	lemma	checked	Lemma 8.1	Manin.unitary_test_locally_constant	unitary-test-depth,unitary-test-out	Finite local tests are locally constant on the entire completion
 unitary-test-compact	reduction	checked	Lemma 8.1	Manin.unitary_test_compact	unitary-test-out	Compact support from compactness of the local integer ring
+unitary-local-data	literature	reference	Poonen §4 and Cor 4.15	Manin.UnitaryLocalData	-	Local compact integer rings and archimedean classification for continuous unitary characters
+unitary-radial	literature	reference	Tate §2.5	Manin.UnitaryMellin	-	Real and complex Gaussian radial integrals in the region of convergence
+unitary-continuation	literature	reference	Tate 4.4.1 and Poonen 5.16	Manin.UnitaryContinuation	-	Normalized global integral and meromorphic continuation for the standard pure tensor
+unitary-tensor	literature	reference	Tate 3.3.1 and §§2.5,4.5	Manin.UnitaryFactorization	-	Restricted product integral and normalized finite shell calculations
+unitary-euler-product	lemma	checked	Lemma 8.1	Manin.unitary_euler_product	unitary-delete,unitary-weight-mul,unitary-norm-term,unitary-series-sum	Recover the ordinary Euler product by dominated convergence after finite deletions
+unitary-gamma-diff	lemma	checked	Lemma 8.1	Manin.unitaryGamma_diff	-	Shifted gamma factors are holomorphic on the open right half-plane
+unitary-gamma-ne	lemma	checked	Lemma 8.1	Manin.unitaryGamma_ne	-	Nonvanishing of the normalized infinite factor
+unitary-mellin	lemma	checked	Lemma 8.1	Manin.unitary_mellin	unitary-real-phase,unitary-complex-phase,unitary-radial	Convert the local integrals to shifted gamma factors
+unitary-shell-sum	lemma	checked	Lemma 8.1	Manin.unitary_shell_sum	unitary-weight-prime,unitary-prime,unitary-weight-norm,place-norm,narrow-uniformizer	Sum the normalized finite shells at each permitted prime
+unitary-shell-prod	lemma	checked	Lemma 8.1	Manin.unitary_shell_product	unitary-shell-sum,unitary-euler-product	Identify the product of the local transforms with the ordinary ideal series
+unitary-ready	lemma	checked	Lemma 8.1	Manin.unitary_ready	unitary-class-cont,unitary-class-pos,unitary-class-char,unitary-test-constant,unitary-test-compact,unitary-test-away,unitary-test-unit,unitary-local-data	Verify the standard test and character hypotheses
+unitary-global-apply	reduction	checked	Lemma 8.1	Manin.unitary_global_tate	unitary-ready,unitary-continuation,unitary-tensor,unitary-gamma-diff,unitary-gamma-ne,unitary-shell-prod,unitary-mellin,unitary-tate-on	Supply the comparison from normalized global and local inputs
+unitary-aux-apply	reduction	checked	Lemma 8.1	Manin.unitary_lemma_8_1_aux	unitary-nested-unramified,unitary-restore-apply,unitary-global-apply	Restore auxiliary deletions after the normalized comparison
+unitary-lemma-apply	reduction	checked	Lemma 8.1	Manin.unitary_lemma_8_1	unitary-aux-apply	Apply the normalized comparison without enlarging the omitted set
