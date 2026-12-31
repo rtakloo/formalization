@@ -339,3 +339,35 @@ In `UnitaryProductMeasure`, `unitary_tail_probability` supplies invariant probab
 A22 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1207 public theorems and checked 1829 references across 2421 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
 
 The bootstrap audit checked 2,154 names and 3,297 direct references across 3,948 distinct declarations. Independent Lean checks matched all 34 imported signatures and their axiom lists. The normalized measure is identified on each cylinder. When applying `unitary_cylinder_measure`, supply `[∀ v, SigmaFinite (ν v)]` for the finite local measures. The theorem derives σ-finiteness for the restricted global measure. Tensor factorization and the application of global continuation remain open.
+
+## Arithmetic branch [494ec90](https://github.com/rtakloo/formalization/commit/494ec90e3820f75dd9e9c6f2808de896921e6184)
+
+### A23 · done · Fubini on the actual tensor
+
+Read bootstrap `b54e068b57ebf1c9d4c8f74f6ff6791ec94ea1ec` under RUN with arithmetic parent `350ceab5c7372835fc28f05fed012b50306741f2`.
+
+In `UnitaryFactors`, `unitaryJoin_factors` decomposes the finite test, character and norm. The compact tail has norm one and is killed by the A19 identity. Its finite test is one. Prime powers in the modulus still give one omitted coordinate per distinct prime. In `UnitaryInfiniteFactors`, `unitaryInfinity_factors` uses the actual archimedean parameters and squared complex radii.
+
+In `UnitaryFubini`, `unitary_infinite_fubini` and `unitary_block_fubini` give the corresponding product integrals including empty products. Integrability of each finite block follows from local integrability. The mixed integral is nonzero by the Gaussian evaluations, giving `unitary_infinite_L1`. `unitary_cylinder_transport` applies A22, Fubini and probability of the unit tail. Only the local compactness argument is required to prove `UnitaryCylinderTransport`. Finally `unitary_factorization_of_full_zeta` applies A19 to take the limit under the global integrability in the statement. This removes both transport and factorization as assumptions. Full zeta and the coordinator compactness interface remain explicit.
+
+A23 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1217 public theorems and checked 1869 references across 2453 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+On bootstrap, [the twisted test limit](../Manin/TensorVolume.lean) now supplies compactness of local integers and derives the full factorization from ordinary zeta. Local Haar measures are σ-finite by local compactness and countability in the cylinder calculation. Continuation on Schwartz tests, ordinary zeta and the Tauberian theorem still require their literature comparisons. Identification of the twists and measures on the geometric spaces remains separate.
+
+For A27, [Tate, thesis §§2.2–2.3, pp. 8 and 10](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=15) uses the same multiplicative densities at the real and complex places. At a finite place the mass of the units in that normalization is the inverse square root of the local norm of the different. Our mass is one. Thus comparison with that specific measure requires a factor equal to the product of the square roots of these local norms, in the direction from Tate to our measure. Either justify the rescaling in the continuation argument or apply a statement for arbitrary Haar measure. The cylinder proof uses our convention throughout.
+
+## Arithmetic branch [0be0bef](https://github.com/rtakloo/formalization/commit/0be0befbf1ac7fa74407b75e719076bf4bcb3168)
+
+### A24 · done · simultaneous limits from global continuation
+
+Read bootstrap `f1ca3b43f7d8b87b85979e0b2f2c332c4685bc96` under RUN with arithmetic parent `494ec90e3820f75dd9e9c6f2808de896921e6184`.
+
+Manin.unitary_simultaneous_of_continuation supplies A23 to A20. The character decomposition and finite-cylinder Fubini comparison are proved. There is no factorization, transport, finite-order or cancellation hypothesis. The local compactness input on valuation rings matches the coordinator's valuation_integer_compact. On every enlarged omitted set the limits use the original norm windows and both weights, with zero for nontrivial characters and the deleted Euler factors multiplying the ordinary residue otherwise.
+
+The ordinary series input is UnitaryFullZeta (Voight §26.2, Thm 26.2.3). The separate positive-coefficient input is SimplePoleTauberian (Kato 2015, Thm 3.1). For UnitarySchwartzContinuation see [Tate, Main Theorem 4.4.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50) and the Schwartz–Bruhat formulation in [Poonen, Thm 5.16(a,b)](https://math.mit.edu/~poonen/786/notes.pdf#page=34). The global zeta integral converges absolutely for exponent greater than one and extends meromorphically in the character, holomorphically off the trivial and norm characters. On the principal quotient the line χ |·|^s has exponent Re s. The positive diagonal and its norm exp([K:ℚ] t) exclude both exceptions for nontrivial χ and its conjugate by tateLine_avoids_poles and tateLine_star_avoids_poles.
+
+The specialization still requires identifying the adelic test, principal quotient, Haar convention and holomorphic parameter with the published theorem. A18 provides the additive Schwartz property of the mixed polynomial Gaussian including zero and empty factors. At finite places the locally constant compactly supported factors are integer-ring indicators except at omitted primes, where the inverse character on units is extended by zero. The global regular multiplicative measure is supplied in this input. A21–A23 compare its restrictions with finite units of mass one, real dx/|x| and complex 2 dx dy/|z|², giving box mass 2^r₁ (4π)^r₂. A positive constant change of Haar scales the integral and continuation together. No functional equation or Tate residue formula is needed.
+
+A24 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1218 public theorems and checked 1871 references across 2454 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+On bootstrap, [the common norm windows](../Manin/TensorWindows.lean) use the supplied ordinary residues. The application proves compactness of local integers and keeps the exceptional set dependent on the family of characters. The hypotheses on continuation and the Tauberian theorem remain explicit.

@@ -509,3 +509,9 @@ import Manin.UnitaryUniqueness
 import Manin.UnitaryDensity
 import Manin.UnitaryProductMeasure
 import Manin.TorusReciprocal
+import Manin.UnitaryFactors
+import Manin.UnitaryInfiniteFactors
+import Manin.UnitaryFubini
+import Manin.TensorVolume
+import Manin.UnitaryConclusion
+import Manin.TensorWindows

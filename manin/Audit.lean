@@ -992,7 +992,20 @@ run_cmd do
     `Manin.unitary_complex_countable,
     `Manin.unitary_tail_countable,
     `Manin.torus_inverse_factor,
-    `Manin.torus_order_formulas]
+    `Manin.torus_order_formulas,
+    `Manin.unitaryJoin_factors,
+    `Manin.unitaryInfinity_factors,
+    `Manin.unitary_real_fubini,
+    `Manin.unitary_complex_fubini,
+    `Manin.unitary_infinite_fubini,
+    `Manin.unitary_block_fubini,
+    `Manin.unitary_cylinder_transport,
+    `Manin.unitary_factorization_of_full_zeta,
+    `Manin.unitary_infinite_L1,
+    `Manin.unitary_block_L1,
+    `Manin.tensor_volume_zero,
+    `Manin.unitary_simultaneous_of_continuation,
+    `Manin.tensor_windows]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2107,3 +2120,16 @@ run_cmd do
 #check Manin.unitary_tail_countable
 #check Manin.torus_inverse_factor
 #check Manin.torus_order_formulas
+#check Manin.unitaryJoin_factors
+#check Manin.unitaryInfinity_factors
+#check Manin.unitary_real_fubini
+#check Manin.unitary_complex_fubini
+#check Manin.unitary_infinite_fubini
+#check Manin.unitary_block_fubini
+#check Manin.unitary_cylinder_transport
+#check Manin.unitary_factorization_of_full_zeta
+#check Manin.unitary_infinite_L1
+#check Manin.unitary_block_L1
+#check Manin.tensor_volume_zero
+#check Manin.unitary_simultaneous_of_continuation
+#check Manin.tensor_windows
