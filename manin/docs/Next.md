@@ -1,5 +1,9 @@
 # Formalization handoff
 
+[The mixed group](MixedSources.md) reduces counting to the weighted product limit, height and quotient data. Realize the subgroup and the full boundary action, then apply the criterion to the arithmetic data.
+
+[The Section 9 average](RectanglesSources.md) retains the mass of each Brauer rectangle. Verify the phase families and the common measure on the unipotent quotient.
+
 [Transverse slice estimates](TransverseSources.md) use a common cutoff in both pole orders. Supply uniform geometric counts, the joint laws, the split family and the layer action.
 
 [The leading form](LeadSources.md) uses the identity fiber and tangent detection in characteristic zero. Build the geometric models, compare their residues and descend the data.

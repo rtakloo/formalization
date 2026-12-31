@@ -3008,3 +3008,78 @@ rel-model	data	open	Proposition 9.2	-	rel-leading-form,rel-project,rel-fixed-haa
 rel-split	data	open	Proposition 9.2	-	rel-model,rel-diverge,gal-split-diverge	Realize the divergent split set with the fixed residue polynomial and the required local mass estimates
 rel-phase-action	data	open	Proposition 9.2	-	rel-model,rel-layer,unipotent-action	Realize the layer action and the global product chart with compatible additive characters
 rel-tubes	paper	open	Proposition 9.2	-	rel-model,rel-split,rel-phase-action,rel-square,rel-chart,rel-labels	Apply the level and critical bounds and contraction on all nonempty slices of the actual tubes
+rel-phases	reduction	checked	§9 conclusion	Manin.relative_phases	rel-diverge,rel-rate,slice-assemble,slice-empty	Apply the split divergence and contraction after finite changes to the factors
+rel-mem	lemma	checked	§9 conclusion	Manin.relative_rectangle_mem	-	Check rectangle membership at the finitely many restricted coordinates
+rel-nonneg	lemma	checked	§9 conclusion	Manin.relative_indicator_nonneg	-	Preserve nonnegativity when restricting the inverse height
+rel-indicator-slice	lemma	checked	§9 conclusion	Manin.relative_indicator_slice	rel-mem	Prove constancy of the restricted density outside the exceptional support
+rel-preimage-meas	lemma	checked	§9 conclusion	Manin.relative_rectangle_preimage	rel-mem	Prove measurability of the rectangle preimage
+rel-indicator-meas	lemma	checked	§9 conclusion	Manin.relative_indicator_measurable	-	Prove measurability of the restricted density
+rel-indicator-density	lemma	checked	§9 conclusion	Manin.relative_indicator_density	-	Identify restriction with multiplication by the rectangle indicator
+rel-indicator-window	lemma	checked	§9 conclusion	Manin.relative_indicator_window	-	Commute a window with restriction to the rectangle
+rel-indicator-finite	lemma	checked	§9 conclusion	Manin.relative_indicator_finite	rel-indicator-window	Deduce finiteness from the unrestricted window
+rel-rectangle-pi	lemma	checked	§9 conclusion	Manin.relative_rectangle_pi	-	Reduce the rectangle to its finite support
+rel-rectangle-meas	lemma	checked	§9 conclusion	Manin.relative_rectangle_measurable	rel-rectangle-pi	Prove the rectangle measurable
+rel-rectangle-mass	lemma	checked	§9 conclusion	Manin.relative_rectangle_mass	rel-rectangle-pi	Multiply the local masses on the finite support
+rel-rectangle-pos	lemma	checked	§9 conclusion	Manin.relative_rectangle_pos	rel-rectangle-mass	Prove positive mass of the rectangle
+rel-rectangle-outside	lemma	checked	§9 conclusion	Manin.relative_rectangle_outside	-	Conditioning preserves the factors outside the support
+rel-rectangle-cond	lemma	checked	§9 conclusion	Manin.relative_rectangle_cond	rel-rectangle-meas,rel-rectangle-mass	Condition a product measure on one rectangle
+rel-rectangle-restrict	lemma	checked	§9 conclusion	Manin.relative_rectangle_restrict	rel-rectangle-pos,rel-rectangle-cond,rel-rectangle-mass	Recover the restricted measure with its exact mass
+rel-scale	lemma	checked	§9 conclusion	Manin.relative_rectangle_scale	rel-rectangle-restrict,rel-rectangle-mass	Identify the Brauer restriction on one rectangle with the normalized product
+rel-scalar	lemma	checked	§9 conclusion	Manin.relative_scalar	rel-scale,rel-indicator-window	Obtain the scalar test limit on one rectangle with its mass
+rel-count-integral	lemma	checked	§9 conclusion	Manin.relative_count_integral	tex-slices	Integrate a summable family over counting measure times Haar measure
+rel-fubini	lemma	checked	§9 conclusion	Manin.relative_fubini	rel-count-integral	Recover the product integral and the uniform bound of Proposition 8.4
+rel-window	lemma	checked	§9 conclusion	Manin.relative_window	rel-fubini,nil-window	Obtain finite translated measures and the scalar limit from Proposition 8.4
+rel-sum-windows	lemma	checked	§9 conclusion	Manin.relative_sum	-	Combine disjoint restricted limits covering every sample
+rel-product-sum	lemma	checked	§9 conclusion	Manin.relative_product_sum	rel-sum-windows,avg-integrable	Sum product integrals against finite measures
+rel-profile-replace	lemma	checked	§9 conclusion	Manin.relative_profile_replace	-	Preserve membership under single-coordinate replacement
+rel-profile-local	lemma	checked	§9 conclusion	Manin.relative_profile_locally_constant	-	Show that coordinate membership profiles are locally constant
+rel-clopen-support	lemma	checked	§9 conclusion	Manin.relative_clopen_support	-	Reduce a clopen condition to finitely many coordinates
+rel-decompose	lemma	checked	§9 conclusion	Manin.relative_decompose	rel-clopen-support,rel-profile-local,rel-profile-replace	Partition a clopen set into disjoint nonempty clopen rectangles
+rel-average	reduction	checked	§9 conclusion	Manin.relative_average	rel-indicator-finite,rel-scalar,fourier-average,rel-scale,rel-indicator-window	Deduce the two-test average on a fixed rectangle by Proposition 6.1
+rel-join	lemma	checked	§9 conclusion	Manin.relative_join	rel-rectangle-pi,rel-product-sum,rel-average	Combine the two-test averages preserving the full restricted measure
+rel-application	lemma	checked	§9 conclusion	Manin.relative_application	rel-window,rel-decompose,rel-join	Pass from the rational torus limit to a nonnegative window average
+rel-brauer	lemma	checked	§9 conclusion	Manin.relative_brauer	-	Verify the Brauer condition for each point of the partial sum
+rel-cells-square	lemma	checked	§9 conclusion	Manin.relative_cells_square	rel-square	Obtain the uniform operator estimate from local cell data
+rel-restricted-slice	reduction	checked	§9 conclusion	Manin.relative_restricted_slice	rel-preimage-meas,rel-chart,rel-indicator-density,rel-indicator-meas,rel-nonneg,rel-indicator-slice,rel-rate,rel-compact,rel-cells-square	Construct the contraction on a slice outside the support of the restriction
+rel-central-phase	lemma	checked	§9 conclusion	Manin.relative_central_phase	nil-generator-larger,rel-rectangle-outside,rel-phases	Select a divergent family after fixing the central character and the level
+rel-integrable-recovery	lemma	checked	§9 conclusion	Manin.relative_integrable_recovery	piece-recover	Recover integrability by combining the three window components
+rel-window-integrable	lemma	checked	§9 conclusion	Manin.relative_window_integrable	-	Use a finite window to integrate a bounded measurable function
+rel-complex	reduction	checked	§9 conclusion	Manin.relative_complex	nil-positive-part,rel-window-integrable,rel-integrable-recovery,nil-window,nil-integral-parts	Recover the complex window limit along the same direction filter
+rel-boxes	lemma	checked	§9 conclusion	Manin.relative_boxes	majorant-box,rel-fubini	Extract the mixed box bound from the absolute estimate at the constant test
+rel-limit	reduction	checked	§9 conclusion	Manin.relative_limit	rel-boxes,rel-complex,rel-window,rel-application,rel-rectangle-meas,rel-indicator-finite,rel-central-phase	Combine the mixed volume estimate and the two-test limit from the phase families
+rel-phase-family	data	open	§9 conclusion	Manin.RelativeFamily	rel-tubes,rel-restricted-slice	Realize the action and slice data outside the exceptional levels of each fixed character and rectangle
+rel-averaging	paper	open	§9 conclusion	-	rel-phase-family,rel-central-phase,tex-partial,rel-limit,rel-brauer	Apply the two-test limit to the adelic coordinates, Tamagawa factors and the actual Brauer restriction
+rel-uniform	lemma	checked	§9 conclusion	Manin.translatedAlong_of_relative_uniform	nil-at-one	Evaluate a uniform limit at the identity with the arithmetic coefficient
+rel-uniform-quotient	lemma	checked	§9 conclusion	Manin.relative_uniform_of_quotient	nil-uniform	Transfer weak convergence and equicontinuity on a compact quotient
+rel-weak	lemma	checked	§9 conclusion	Manin.translatedAlong_of_relative_weak	rel-uniform,nil-group-uniform	Deduce translated counting from the mixed weak limit and box estimate
+rel-mixed-invariant	lemma	checked	§9 conclusion	Manin.relative_mixed_invariant	-	Prove left invariance of the mixed measure from the chart multiplication law
+rel-mixed-translate	lemma	checked	§9 conclusion	Manin.relative_mixed_translate	-	Identify the translates of the mixed fundamental set
+rel-mixed-domain	lemma	checked	§9 conclusion	Manin.relative_mixed_domain	rel-mixed-translate	Transport an almost-everywhere fundamental domain from the unipotent subgroup
+rel-mixed-normalization	lemma	checked	§9 conclusion	Manin.relative_mixed_normalization	-	Identify the quotient measure in the mixed presentation
+rel-pairing	lemma	checked	§9 conclusion	Manin.relative_pairing	-	Recover the full height pairing on the rational torus slice
+rel-density	lemma	checked	§9 conclusion	Manin.relative_density	-	Transport the inverse height into the mixed group measure
+rel-group-integral	lemma	checked	§9 conclusion	Manin.relative_group_integral	nil-density	Write the product average as a mixed group integral
+rel-counting	reduction	checked	§9 conclusion	Manin.relative_counting	group-cont,rel-density,volume-push,nil-volume-box,rel-weak,rel-group-integral	Obtain the lattice box estimate and the translated sum in the mixed chart
+rel-deep	lemma	checked	§9 conclusion	Manin.relative_deep	along-comp,tex-deep	Restrict the simultaneous translated limit to all escaping effective pairings
+rel-end	lemma	checked	§9 conclusion	Manin.relative_end	common,deep-uniform,moving-four	Apply the counting criterion in the compact and moving ranges
+rel-end-shift	lemma	checked	§9 conclusion	Manin.relative_end_shift	metric-common,deep-uniform,metric-moving	Recover both ranges after changing the metric
+rel-mixed-conjugate	lemma	checked	§9 conclusion	Manin.relative_mixed_conjugate	-	Deduce preservation of the unipotent lattice under conjugation
+rel-mixed-quotient	lemma	checked	§9 conclusion	Manin.relative_mixed_quotient	rel-mixed-conjugate	Identify the mixed quotient map and its fibers
+rel-lattice-apply	lemma	checked	§9 conclusion	Manin.relativeMixedLattice_apply	-	Compute the mixed lattice homeomorphism on a pair
+rel-lattice-discrete	lemma	checked	§9 conclusion	Manin.relative_mixed_discrete	-	Transfer discreteness to the mixed lattice
+rel-lattice-countable	lemma	checked	§9 conclusion	Manin.relative_mixed_countable	-	Transfer countability to the mixed lattice
+rel-lattice-closed	lemma	checked	§9 conclusion	Manin.relative_mixed_closed	-	Transfer closedness to the mixed lattice
+rel-ratios-base	lemma	checked	§9 conclusion	Manin.relative_ratios_at_points	-	Restrict the ambient metric identity to translated base points
+rel-ratios-project	lemma	checked	§9 conclusion	Manin.relative_metric_ratios	-	Pull back the ratios along a homomorphism and project the coefficients
+rel-orbit-continuous	lemma	checked	§9 conclusion	Manin.relative_orbit_continuous	-	Recover continuity of the orbit map at all points
+rel-action	lemma	checked	§9 conclusion	Manin.relative_action	-	Restrict the compactification action to the mixed group
+rel-height	lemma	checked	§9 conclusion	Manin.relative_groupHeight	rel-ratios-project	Identify the projected height and adelic point on the lattice
+rel-height-chart	lemma	checked	§9 conclusion	Manin.relative_groupHeight_chart	rel-height,rel-pairing	Obtain height compatibility using the vanishing logarithmic coordinate
+rel-mixed-finite	lemma	checked	§9 conclusion	Manin.relative_mixed_finite	-	Establish compact finiteness of the mixed measure
+rel-mixed-positive	lemma	checked	§9 conclusion	Manin.relative_mixed_positive	-	Establish positivity on every nonempty open set
+rel-mixed-haar	lemma	checked	§9 conclusion	Manin.relative_mixed_haar	rel-mixed-finite,rel-mixed-positive,rel-mixed-invariant	Derive Haar measure on the mixed group from the homeomorphic chart
+rel-mixed-actions	lemma	checked	§9 conclusion	Manin.relative_mixed_actions	-	Verify the subgroup action instances for the mixed measure
+rel-unfold	reduction	checked	§9 conclusion	Manin.relative_unfold	rel-mixed-quotient,rel-lattice-discrete,rel-lattice-countable,rel-mixed-haar,rel-lattice-closed,rel-mixed-domain,rel-mixed-normalization,rel-counting	Deduce both counting estimates from the two-test limit on the rational torus slice
+rel-criterion	lemma	checked	§9 conclusion	Manin.relative_criterion	group-cont,rel-limit,rel-unfold	Derive both discrete estimates from the partial sum, mixed chart, quotient and local phase families
+rel-mixed-data	data	open	§9 conclusion	-	geometry,nil-quotient,rel-height-chart,rel-action,rel-pairing	Identify the rational lattice, mixed subgroup and quotient with their Haar normalizations, ratios and projected heights
+rel-solvable	paper	open	§9 conclusion	-	rel-mixed-data,rel-averaging,rel-unfold,rel-end,rel-end-shift,rel-deep,rel-criterion,big,generators,height-lower,transverse-measures,pairing,brauer,beta-positive,metric-data	Apply the counting argument for the mixed case of (S) under strict normal crossings with the arithmetic Brauer, Picard, metric and cone data
