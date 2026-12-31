@@ -515,3 +515,6 @@ import Manin.UnitaryFubini
 import Manin.TensorVolume
 import Manin.UnitaryConclusion
 import Manin.TensorWindows
+import Manin.UnitaryBruhat
+import Manin.UnitaryNormalization
+import Manin.TensorData

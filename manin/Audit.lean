@@ -1005,7 +1005,16 @@ run_cmd do
     `Manin.unitary_block_L1,
     `Manin.tensor_volume_zero,
     `Manin.unitary_simultaneous_of_continuation,
-    `Manin.tensor_windows]
+    `Manin.tensor_windows,
+    `Manin.unitaryBox_compact_interior,
+    `Manin.unitaryIdele_locallyCompact,
+    `Manin.unitaryBox_mass,
+    `Manin.unitaryHaar_exists_unique,
+    `Manin.unitaryHaar_cylinders,
+    `Manin.unitary_test_at_zero,
+    `Manin.unitary_pure_test,
+    `Manin.tensor_haar,
+    `Manin.tensor_data]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2133,3 +2142,12 @@ run_cmd do
 #check Manin.tensor_volume_zero
 #check Manin.unitary_simultaneous_of_continuation
 #check Manin.tensor_windows
+#check Manin.unitaryBox_compact_interior
+#check Manin.unitaryIdele_locallyCompact
+#check Manin.unitaryBox_mass
+#check Manin.unitaryHaar_exists_unique
+#check Manin.unitaryHaar_cylinders
+#check Manin.unitary_test_at_zero
+#check Manin.unitary_pure_test
+#check Manin.tensor_haar
+#check Manin.tensor_data

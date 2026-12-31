@@ -371,3 +371,21 @@ The specialization still requires identifying the adelic test, principal quotien
 A24 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1218 public theorems and checked 1871 references across 2454 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
 
 On bootstrap, [the common norm windows](../Manin/TensorWindows.lean) use the supplied ordinary residues. The application proves compactness of local integers and keeps the exceptional set dependent on the family of characters. The hypotheses on continuation and the Tauberian theorem remain explicit.
+
+## Arithmetic branch [3a5f4c1](https://github.com/rtakloo/formalization/commit/3a5f4c19c3abfca351d3cb6e90e979af513cd4c8)
+
+### A25 · done · construct normalized global Haar measure
+
+Read bootstrap `f1ca3b43f7d8b87b85979e0b2f2c332c4685bc96` under RUN with arithmetic parent `0be0befbf1ac7fa74407b75e719076bf4bcb3168`.
+
+UnitaryNormalization uses compact valuation rings, independently of continuation. In the modulus-one cylinder with empty extra support both finite blocks are empty. The compact tail and the archimedean closed annuli with interior give unitaryBox_compact_interior by the open embedding. This proves unitaryIdele_locallyCompact and unitaryBox_mass for any Haar measure. In unitaryHaar_exists_unique the Haar measure attached to that positive compact has box mass one. Scaling by 2^r₁ (4π)^r₂ gives the unique regular UnitaryHaar. Only then does unitaryHaar_cylinders use A22 to identify its restrictions simultaneously for every normalized local system and invariant probability tail.
+
+### A26 · done · global Schwartz–Bruhat test
+
+Read bootstrap `f1ca3b43f7d8b87b85979e0b2f2c332c4685bc96` under RUN with arithmetic parent `0be0befbf1ac7fa74407b75e719076bf4bcb3168`.
+
+UnitaryBruhat uses the elementary tensor criterion in [Poonen, Tate’s thesis, §5.4, p. 28](https://math.mit.edu/~poonen/786/notes.pdf#page=28). A single product is a one-term linear combination. UnitaryPureTest specifies local Schwartz functions, finite locally constant compactly supported tests and a uniform cofinite set of standard indicators. The separate finite multiplicative support at each argument ensures the product means the usual restricted tensor. Given UnitaryReady and UnitarySchwartzTest, unitary_pure_test proves the identity on additive adèles, including zero coordinates. In unitary_test_at_zero the value is zero at omitted places and one elsewhere. This criterion needs no additional hypothesis on the whole finite adèle ring.
+
+A25 and A26 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1225 public theorems and checked 1884 references across 2471 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+The [bootstrap application](../Manin/TensorData.lean) supplies compactness of the local integer rings, archimedean parameters and all three Schwartz witnesses. The normalized Haar measure exists uniquely, and a unitary character at the specified modulus supplies the tensor. Analytic continuation and the measure comparison with the selected literature statement are still separate.
