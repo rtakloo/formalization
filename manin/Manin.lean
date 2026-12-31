@@ -245,3 +245,14 @@ import Manin.PadicComparison
 import Manin.SplitCompletion
 import Manin.SplitIntegers
 import Manin.NilCompletion
+import Manin.PadicShell
+import Manin.PadicLastDigit
+import Manin.PadicParameters
+import Manin.PadicCharacter
+import Manin.PadicCoset
+import Manin.PadicShift
+import Manin.PadicPoint
+import Manin.PadicReduction
+import Manin.PadicEstimate
+import Manin.PadicResidue
+import Manin.PadicStandard

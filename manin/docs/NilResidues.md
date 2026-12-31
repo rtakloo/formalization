@@ -11,7 +11,7 @@ The assumed point counts are N = p^(d−1) + O(p^(d−3/2)) and J = O(p^(d−2))
 * The character integral has modulus at most 1/2.
 * Each coset has probability at most (2C + 2m)/p, hence at most 1/4.
 
-The local input includes the residue field, the truncated ring and characters, the point identities of [ShellPoint](../Manin/ShellData.lean), the phase integrability and a unit bound. The N in this discussion is the actual count. The main term parameter of the underlying shell estimate is p^(d−1).
+The local input includes the residue field, the truncated ring and characters, the point identities of [ShellPoint](../Manin/ShellData.lean), the phase integrability and a unit bound. [The p-adic calculation](PadicShell.md) supplies the finite characters and point identities using one local character and the normal coordinate. The N in this discussion is the actual count. The main term parameter of the underlying shell estimate is p^(d−1).
 
 ## From scalar bounds to actions
 

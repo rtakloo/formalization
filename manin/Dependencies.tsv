@@ -1098,8 +1098,8 @@ shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,t
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
 tube-model	data	open	Lemma 6.2	Manin.contactTube	local-fibers,local-orders	Realize integral translation, second reduction and the metric on smooth boundary charts
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
-shell-model	data	open	Lemma 6.3	Manin.ShellPoint	tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Realize the normal residues, numerator and last digit translations and count the exceptional points
-shell-application	paper	open	Lemma 6.3	-	shell-model,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
+shell-model	data	open	Lemma 6.3	Manin.PadicPoint	nil-completion,padic-shell-point,padic-both,padic-shift-residue,padic-shift-measure,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Transport the character and realize the normal units, numerator and measure-preserving last digit shifts and count the exceptional points
+shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
 nil-integrable	lemma	checked	Corollary 6.4	Manin.nil_window_integrable	volume-integrable	Integrability of every translated real window from the group volume bound
 nil-finite	lemma	checked	Corollary 6.4	Manin.nil_window_finite	nil-integrable	Finiteness of the weighted sampling measures
 nil-window	lemma	checked	Corollary 6.4	Manin.nil_window_integral	-	Express the integral for nonnegative windows against the base measure
@@ -1171,7 +1171,7 @@ nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
 nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-completion,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and transport the character, Haar measure and component data through the completion isometries
-nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
+nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,padic-residue,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
 nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
@@ -1455,3 +1455,33 @@ local-completion	lemma	checked	Lemma 6.3	Manin.completion_of_split_extension	loc
 local-integral-iff	lemma	checked	Lemma 6.3	Manin.split_integer_iff	-	Characterize integral elements by the norm of their preimage under the isometry
 local-integral-equiv	lemma	checked	Lemma 6.3	Manin.split_integer_identification	local-integral-iff	Restrict the isometry to a ring equivalence of the integer subrings
 nil-completion	lemma	checked	Corollary 6.4	Manin.nil_local_completion	local-completion,local-integral-equiv	Identify every active completion over the split set with the corresponding rational p-adic field
+padic-phase-eq	lemma	checked	Lemma 6.3	Manin.padic_shell_eq_iff	-	At scale p to the negative m the phase distinguishes precisely the residues modulo the mth power
+padic-finite-character	lemma	checked	Lemma 6.3	Manin.exists_padic_shell_character	padic-phase-eq	Induce an injective finite additive character at each level
+padic-evaluate	lemma	checked	Lemma 6.3	Manin.padic_shell_toZModPow	padic-phase-eq	Evaluate the finite character on the reduction of a p-adic integer
+padic-last-digit	lemma	checked	Lemma 6.3	Manin.padic_last_digit	-	Compute the restriction of the level-m character to the last digit
+padic-parameters	lemma	checked	Lemma 6.3	Manin.padic_shell_parameters	padic-last-digit	Check the finite field and ring hypotheses of the shell estimates
+padic-both	reduction	checked	Lemma 6.3	Manin.exists_padic_shell_parameters	padic-finite-character,padic-parameters,padic-evaluate,padic-phase-eq	Choose the two compatible finite characters from a single character on the local field
+padic-fraction-add	lemma	checked	Lemma 6.3	Manin.padicFraction_add	-	Add two rationals with denominators powers of p
+padic-fraction-neg	lemma	checked	Lemma 6.3	Manin.padicFraction_neg	-	Negate a rational with denominator a power of p
+padic-fraction-div	lemma	checked	Lemma 6.3	Manin.padicFraction_div	-	Integer multiples of inverse powers of p belong to the localized integer ring
+padic-representative	lemma	checked	Lemma 6.3	Manin.exists_padic_fraction	padic-fraction-div	Represent a p-adic number modulo the integer ring by a rational with denominator a power of p
+padic-intersection	lemma	checked	Lemma 6.3	Manin.padicFraction_integral	-	A rational with denominator a power of p that is integral at p is an integer
+padic-exp-well-defined	lemma	checked	Lemma 6.3	Manin.padic_fraction_exp_eq	padic-fraction-add,padic-fraction-neg,padic-intersection	Representatives in the same integral coset give equal exponentials
+padic-standard	reduction	checked	Lemma 6.3	Manin.exists_standard_padic_character	padic-representative,padic-exp-well-defined,padic-fraction-add,padic-fraction-div	Construct a continuous additive character with kernel the integers and the specified positive exponential
+padic-common-residue	lemma	checked	Lemma 6.3	Manin.padic_coset_toZMod	-	Integral differences of scaled numerators give the same reduction
+padic-inverse-power	lemma	checked	Lemma 6.3	Manin.padic_toZMod_mul_inv_pow	-	Reduce the inverse power of a normal unit
+padic-unit	lemma	checked	Lemma 6.3	Manin.padic_unit_iff_residue	-	A p-adic integer is a unit precisely when its residue is nonzero
+padic-add-unit	lemma	checked	Lemma 6.3	Manin.padic_add_unit_of_zero_residue	padic-unit	Translation by a multiple of p preserves units
+padic-zero-digit	lemma	checked	Lemma 6.3	Manin.padic_shift_zero	-	The highest digit shift vanishes modulo p when m exceeds one
+padic-shift-lift	lemma	checked	Lemma 6.3	Manin.padicDigitShift_apply	padic-add-unit,padic-zero-digit	Evaluate the permutation of p-adic units
+padic-shift-residue	lemma	checked	Lemma 6.3	Manin.padicDigitShift_residue	padic-shift-lift,padic-zero-digit	The permutation preserves the normal residue
+padic-shift-level	lemma	checked	Lemma 6.3	Manin.padicDigitShift_mod_pow	padic-shift-lift	The permutation translates the digit at level m
+padic-shift-measure	lemma	checked	Lemma 6.3	Manin.padic_shift_preserving	padic-zero-digit	The digit translation preserves additive Haar measure on each residue fiber
+padic-leading	lemma	checked	Lemma 6.3	Manin.padic_leading_residue	padic-inverse-power	Compute the residue of the scaled local function
+padic-coset	lemma	checked	Lemma 6.3	Manin.padic_leading_coset	padic-common-residue,padic-leading	The leading residue is constant on the intersection of the cell with one integral coset of function values
+padic-reduce	lemma	checked	Lemma 6.3	Manin.padic_reduce_level	-	Recover the residue modulo p from the residue modulo a positive power of p
+padic-shell-point	reduction	checked	Lemma 6.3	Manin.shell_point_of_padic	padic-coset,padic-leading,padic-reduce,padic-shift-level	Obtain the finite shell data on a single cell from a p-adic numerator and normal coordinate
+padic-two	lemma	checked	Lemma 6.3	Manin.padic_shell_estimates	padic-both,shell-both,padic-shell-point	Apply both shell estimates to all the good p-adic cells at once
+padic-higher	lemma	checked	Lemma 6.3	Manin.padic_higher_layer	-	The kernel supplies the integral separating direction at a split place
+padic-residue	lemma	checked	Lemma 6.3	Manin.nil_residue_of_padic	padic-both,padic-shell-point	Assemble the local residue data from a p-adic character and coordinate expressions
+padic-standard-two	lemma	checked	Lemma 6.3	Manin.exists_padic_estimates	padic-standard,padic-two	A single explicitly normalized character works in both estimates for all pole charts at a fixed prime

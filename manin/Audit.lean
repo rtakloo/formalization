@@ -314,7 +314,21 @@ run_cmd do
     `Manin.completion_of_absolute_degree_one,
     `Manin.completion_of_split_extension,
     `Manin.split_integer_identification,
-    `Manin.nil_local_completion]
+    `Manin.nil_local_completion,
+    `Manin.exists_padic_shell_character,
+    `Manin.padic_shell_toZModPow,
+    `Manin.padic_last_digit,
+    `Manin.exists_padic_shell_parameters,
+    `Manin.exists_standard_padic_character,
+    `Manin.padic_coset_toZMod,
+    `Manin.padicDigitShift_mod_pow,
+    `Manin.padic_shift_preserving,
+    `Manin.padic_leading_coset,
+    `Manin.shell_point_of_padic,
+    `Manin.padic_shell_estimates,
+    `Manin.padic_higher_layer,
+    `Manin.nil_residue_of_padic,
+    `Manin.exists_padic_estimates]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -751,3 +765,17 @@ run_cmd do
 #check Manin.completion_of_split_extension
 #check Manin.split_integer_identification
 #check Manin.nil_local_completion
+#check Manin.exists_padic_shell_character
+#check Manin.padic_shell_toZModPow
+#check Manin.padic_last_digit
+#check Manin.exists_padic_shell_parameters
+#check Manin.exists_standard_padic_character
+#check Manin.padic_coset_toZMod
+#check Manin.padicDigitShift_mod_pow
+#check Manin.padic_shift_preserving
+#check Manin.padic_leading_coset
+#check Manin.shell_point_of_padic
+#check Manin.padic_shell_estimates
+#check Manin.padic_higher_layer
+#check Manin.nil_residue_of_padic
+#check Manin.exists_padic_estimates
