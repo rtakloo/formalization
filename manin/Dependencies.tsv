@@ -1182,3 +1182,8 @@ unitary-complex-integral	lemma	checked	Lemma 8.1	Manin.unitary_complex_integral	
 unitary-complex-integrable	lemma	checked	Lemma 8.1	Manin.unitary_complex_integrable	unitary-complex-integral	The complex Gaussian integrand is integrable in the comparison half-plane
 unitary-mellin-all	lemma	checked	Lemma 8.1	Manin.unitary_mellin_all	unitary-real-mellin,unitary-complex-mellin	Both Gaussian Mellin evaluations in the specified normalization
 unitary-arch-integral	lemma	checked	Lemma 8.1	Manin.unitary_arch_integral	unitary-mellin,unitary-mellin-all	The product of archimedean integrals equals the normalized Gamma product
+unitary-frequency	lemma	checked	Lemma 8.1	Manin.unitary_frequency	-	A continuous character of the additive real line into the unit circle is a pure frequency
+unitary-real-parameter	lemma	checked	Lemma 8.1	Manin.unitary_real_parameter	unitary-frequency	Real multiplicative characters have a parity and a radial shift
+unitary-complex-parameter	lemma	checked	Lemma 8.1	Manin.unitary_complex_parameter	unitary-frequency	Complex multiplicative characters have integral angular frequency and a shift on squared radius
+unitary-matches	lemma	checked	Lemma 8.1	Manin.unitary_matches_exists	unitary-real-parameter,unitary-complex-parameter	The separate infinite components give matching archimedean parameters for every continuous unitary character
+unitary-simultaneous-apply	reduction	checked	Lemma 8.3	Manin.unitary_simultaneous	unitary-common-support,unitary-global-apply,unitary-matches,unitary-mellin-all,unitary-family-apply	Simultaneous normalized comparisons with both nontrivial cancellations and exact trivial residues at all further enlargements

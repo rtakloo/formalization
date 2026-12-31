@@ -105,3 +105,5 @@ import Manin.UnitaryCommon
 import Manin.UnitaryFamily
 import Manin.UnitaryReal
 import Manin.UnitaryComplex
+import Manin.UnitaryComponents
+import Manin.UnitarySimultaneous

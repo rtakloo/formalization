@@ -749,3 +749,13 @@ run_cmd do
 #print axioms Manin.unitary_mellin_all
 #check Manin.unitary_arch_integral
 #print axioms Manin.unitary_arch_integral
+#check Manin.unitary_frequency
+#print axioms Manin.unitary_frequency
+#check Manin.unitary_real_parameter
+#print axioms Manin.unitary_real_parameter
+#check Manin.unitary_complex_parameter
+#print axioms Manin.unitary_complex_parameter
+#check Manin.unitary_matches_exists
+#print axioms Manin.unitary_matches_exists
+#check Manin.unitary_simultaneous
+#print axioms Manin.unitary_simultaneous

@@ -188,3 +188,21 @@ In `UnitaryComplex.lean`, `unitary_complex_mellin` uses polar coordinates with a
 `unitary_mellin_all` proves `UnitaryMellin` without hypotheses. `unitary_arch_integral` now identifies the full Gaussian product with `unitaryGamma` in Re(s) > 1. This removes the A09 and A12 Mellin premise without changing their interfaces.
 
 A13 and A14 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1100 public theorems and checked 1665 references across 2094 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A15 · done · archimedean parameters
+
+Read bootstrap `8a43bab472e25fc5e720364ca77a8d5a6de3e4c8` under RUN with arithmetic parent `5c05860bf960a47c622713401aaf089af53fe22b`.
+
+In `UnitaryFrequency.lean`, `unitary_frequency` matches the argument of a continuous unitary character of the real line at a small positive number. Its agreement subgroup with the resulting exponential is dense. A least positive agreement point would have a smaller half with the same image under both characters, since their squares agree and the real parts select the same square root. Continuity extends agreement everywhere.
+
+In `UnitaryParameters.lean`, `unitary_real_parameter` separates the sign at −1 from the positive line. `unitary_complex_parameter` obtains the integer angular frequency from periodicity at 2π and divides the radial frequency by two for the squared norm. In `UnitaryComponents.lean`, `unitary_matches_exists` splits the infinite idèle into individual components and proves the parameter clause of `UnitaryLocalData`. No character classification theorem remains as an assumption. The separate compactness clause is supplied by `Manin.valuation_integer_compact` in the coordinator’s `Manin/ValuationCompact.lean` at the above bootstrap revision.
+
+## A16 · done · normalized comparison for the family
+
+Read bootstrap `8a43bab472e25fc5e720364ca77a8d5a6de3e4c8` under RUN with arithmetic parent `5c05860bf960a47c622713401aaf089af53fe22b`.
+
+In `UnitarySimultaneous.lean`, `unitary_simultaneous` chooses a common set after fixing the characters. For every further enlargement it proves unramifiedness and the exact ordinary residue with the inverse extension factors at precisely those omitted places. It supplies the comparison and both zero means in the nontrivial case, and both ordinary residue limits for the trivial character. There is no assertion of uniformity across characters.
+
+The character hypotheses are continuity, unit modulus, and triviality on principal idèles and the positive archimedean diagonal. A13–A15 supply both Mellin evaluations and all archimedean parameters. The remaining analytic inputs are `UnitaryFullZeta`, `UnitaryContinuation` and `UnitaryFactorization` per field and `SimplePoleTauberian`, in the precise A09 normalizations. The explicit local compactness argument is the A15 coordinator interface. Neither `UnitaryTate` nor any cancellation limit is a premise.
+
+A15 and A16 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1105 public theorems and checked 1672 references across 2118 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
