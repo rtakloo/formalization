@@ -328,7 +328,24 @@ run_cmd do
     `Manin.padic_shell_estimates,
     `Manin.padic_higher_layer,
     `Manin.nil_residue_of_padic,
-    `Manin.exists_padic_estimates]
+    `Manin.exists_padic_estimates,
+    `Manin.padic_numerator_rational,
+    `Manin.padic_numerator_series,
+    `Manin.padic_unit_fiber_measureReal,
+    `Manin.padic_prod_shift_preserving,
+    `Manin.chart_transport_subset,
+    `Manin.padic_point_of_chart,
+    `Manin.padic_transverse_mass,
+    `Manin.padic_cell_mass,
+    `Manin.padic_chart_cond_law,
+    `Manin.padic_raw_cell,
+    `Manin.padic_partition,
+    `Manin.padic_tube_estimates,
+    `Manin.nil_residue_of_raw,
+    `Manin.exists_padic_haar_probability,
+    `Manin.padicTransverse_map,
+    `Manin.padicTransverse_mass,
+    `Manin.padic_raw_of_centered]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -779,3 +796,20 @@ run_cmd do
 #check Manin.padic_higher_layer
 #check Manin.nil_residue_of_padic
 #check Manin.exists_padic_estimates
+#check Manin.padic_numerator_rational
+#check Manin.padic_numerator_series
+#check Manin.padic_unit_fiber_measureReal
+#check Manin.padic_prod_shift_preserving
+#check Manin.chart_transport_subset
+#check Manin.padic_point_of_chart
+#check Manin.padic_transverse_mass
+#check Manin.padic_cell_mass
+#check Manin.padic_chart_cond_law
+#check Manin.padic_raw_cell
+#check Manin.padic_partition
+#check Manin.padic_tube_estimates
+#check Manin.nil_residue_of_raw
+#check Manin.exists_padic_haar_probability
+#check Manin.padicTransverse_map
+#check Manin.padicTransverse_mass
+#check Manin.padic_raw_of_centered

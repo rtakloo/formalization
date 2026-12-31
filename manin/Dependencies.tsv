@@ -1098,7 +1098,7 @@ shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,t
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
 tube-model	data	open	Lemma 6.2	Manin.contactTube	local-fibers,local-orders	Realize integral translation, second reduction and the metric on smooth boundary charts
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
-shell-model	data	open	Lemma 6.3	Manin.PadicPoint	nil-completion,padic-shell-point,padic-both,padic-shift-residue,padic-shift-measure,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Transport the character and realize the normal units, numerator and measure-preserving last digit shifts and count the exceptional points
+shell-model	data	open	Lemma 6.3	Manin.PadicRaw	nil-completion,pchart-centered,pchart-tube,pchart-series,pchart-rational,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Transport the character and realize the centered product charts, integral pole numerators and uniform point counts on the chosen component
 shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
 nil-integrable	lemma	checked	Corollary 6.4	Manin.nil_window_integrable	volume-integrable	Integrability of every translated real window from the group volume bound
 nil-finite	lemma	checked	Corollary 6.4	Manin.nil_window_finite	nil-integrable	Finiteness of the weighted sampling measures
@@ -1171,7 +1171,7 @@ nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 
 nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
 nil-pole	paper	open	Corollary 6.4	-	nil-pole-component,geometry	Realize each nonzero additive homomorphism as a section on the geometric open orbit with zero evaluation at the identity and supply the compactification hypotheses
 nil-split-family	data	open	Corollary 6.4	-	gal-split-diverge,nil-split-actual,nil-completion,nil-family-primes,nil-primes,nil-split-diverge,tube-application	Choose the normal splitting field and transport the character, Haar measure and component data through the completion isometries
-nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,padic-residue,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
+nil-local-model	data	open	Corollary 6.4	Manin.NilAtPrimes	nil-pole,nil-split-family,nil-residue-family,pchart-nil,padic-higher,shell-model,tube-application,unipotent-places,unipotent-action	Realize local product charts, right translations, character and level identities, point counts and residue lifts for the chosen component
 nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
 nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phase-tubes,nil-both,nil-adelic-realization	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
 nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
@@ -1485,3 +1485,49 @@ padic-two	lemma	checked	Lemma 6.3	Manin.padic_shell_estimates	padic-both,shell-b
 padic-higher	lemma	checked	Lemma 6.3	Manin.padic_higher_layer	-	The kernel supplies the integral separating direction at a split place
 padic-residue	lemma	checked	Lemma 6.3	Manin.nil_residue_of_padic	padic-both,padic-shell-point	Assemble the local residue data from a p-adic character and coordinate expressions
 padic-standard-two	lemma	checked	Lemma 6.3	Manin.exists_padic_estimates	padic-standard,padic-two	A single explicitly normalized character works in both estimates for all pole charts at a fixed prime
+pchart-polynomial	lemma	checked	Lemma 6.3	Manin.padic_numerator_polynomial	-	Congruences for a polynomial in the normal parameter
+pchart-residue	lemma	checked	Lemma 6.3	Manin.padic_numerator_residue	-	The reduction of the regular numerator is independent of the normal unit
+pchart-unit	lemma	checked	Lemma 6.3	Manin.padic_numerator_isUnit	pchart-residue	A denominator invertible at zero stays a unit throughout the disk
+pchart-rational	lemma	checked	Lemma 6.3	Manin.padic_numerator_rational	pchart-polynomial,pchart-unit	Congruences for a rational function with denominator a unit at zero
+pchart-shift-mul	lemma	checked	Lemma 6.3	Manin.padic_numerator_shift_mul	-	Changing the normal unit by a multiple of the highest digit fixes the numerator modulo the mth power
+pchart-shift	lemma	checked	Lemma 6.3	Manin.padic_numerator_shift	pchart-shift-mul	The last digit translation fixes the numerator modulo the mth power
+pchart-open	lemma	checked	Lemma 6.3	Manin.padic_fiber_open	-	The residue fibers are open
+pchart-measurable	lemma	checked	Lemma 6.3	Manin.padic_fiber_measurable	pchart-open	The residue fibers are measurable
+pchart-units	lemma	checked	Lemma 6.3	Manin.padic_units_measurable	pchart-measurable	The unit locus is measurable
+pchart-translate	lemma	checked	Lemma 6.3	Manin.padic_fiber_measure_eq	-	Addition of an integer lift identifies the masses of any two residue fibers
+pchart-mass	lemma	checked	Lemma 6.3	Manin.padic_fiber_measureReal	pchart-measurable,pchart-translate	A finite union of distinct residue fibers gives equal weight to each
+pchart-unit-mass	lemma	checked	Lemma 6.3	Manin.padic_unit_fiber_measureReal	pchart-mass	Each nonzero normal residue has the same share of the mass of the units
+pchart-all-mass	lemma	checked	Lemma 6.3	Manin.padic_full_fiber_measureReal	pchart-mass	Each normal residue receives one pth of the full mass
+pchart-prod-shift	lemma	checked	Lemma 6.3	Manin.padic_prod_shift_preserving	padic-shift-measure	Translation in the normal coordinate preserves each restricted product measure
+pchart-prod-mass	lemma	checked	Lemma 6.3	Manin.padic_prod_unit_fiber_measureReal	pchart-unit-mass	The residue mass ratio persists with the tangential factor
+pchart-transport	lemma	checked	Lemma 6.3	Manin.chart_transport	-	Transport a measure-preserving map using an almost everywhere inverse
+pchart-transport-restrict	lemma	checked	Lemma 6.3	Manin.chart_map_restrict	-	Restrict the image measure to a measurable target and pull back the condition
+pchart-transport-subset	lemma	checked	Lemma 6.3	Manin.chart_map_restrict_subset	pchart-transport-restrict	Restrict a measure on a chart cell to a subset of the cell
+pchart-transport-map	lemma	checked	Lemma 6.3	Manin.chart_transport_subset	pchart-transport,pchart-transport-subset	Transfer a measure-preserving transformation on a restricted chart to the corresponding subset
+pchart-normal	lemma	checked	Lemma 6.3	Manin.padic_normal_unit_eq	padic-unit	Recover the value of the normal unit above a nonzero residue
+pchart-law-mass	lemma	checked	Lemma 6.3	Manin.chart_mass_of_restriction	-	A pushforward identity of restrictions gives equality of their total masses
+pchart-measurable-law	lemma	checked	Lemma 6.3	Manin.padic_cell_measurable	pchart-normal,pchart-measurable	The inverse coordinates make each normal fiber in the cell measurable
+pchart-law-fiber	reduction	checked	Lemma 6.3	Manin.padic_chart_fiber	pchart-units,pchart-transport-subset,pchart-measurable-law,pchart-normal	Restrict the product parametrization to one nonzero normal residue
+pchart-law-ratio	lemma	checked	Lemma 6.3	Manin.padic_chart_mass	pchart-law-mass,pchart-law-fiber,pchart-prod-mass	Obtain the uniform residue law in the given cell measure
+pchart-law-shift	reduction	checked	Lemma 6.3	Manin.padic_chart_shift	pchart-transport,pchart-law-fiber,pchart-prod-shift,pchart-measurable	Transport the highest digit shift to a measure-preserving map on the ambient space restricted to a single fiber
+pchart-point	reduction	checked	Lemma 6.3	Manin.padic_point_of_chart	pchart-normal,pchart-measurable-law,pchart-law-ratio,pchart-residue,pchart-law-shift,padic-zero-digit,padic-shift-lift,pchart-shift	Derive the uniformity and shift requirements of PadicPoint from the product law and the pole expression
+pchart-divisibility	lemma	checked	Lemma 6.3	Manin.padic_numerator_of_dvd	-	Divisibility of differences gives congruence preservation
+pchart-limit	lemma	checked	Lemma 6.3	Manin.padic_numerator_limit	pchart-divisibility	Pointwise limits of integral polynomials preserve congruences on the centered disk
+pchart-series	lemma	checked	Lemma 6.3	Manin.padic_numerator_series	pchart-limit	A convergent series with integral coefficients preserves congruences
+pchart-units-mass	lemma	checked	Lemma 6.2	Manin.padic_units_mass	pchart-measurable,pchart-all-mass	Compute the additive mass of the unit locus
+pchart-transverse-mass	lemma	checked	Lemma 6.2	Manin.padic_transverse_mass	pchart-all-mass	Compute the scaled product of the centered transverse masses
+pchart-cell-mass	lemma	checked	Lemma 6.2	Manin.padic_cell_mass	pchart-units-mass	Obtain the raw cell mass directly from the pushforward law and the transverse mass
+pchart-cond	lemma	checked	Lemma 6.3	Manin.padic_chart_cond_law	-	Conditioning on the full tube rescales the transverse factor of a cell
+pchart-cond-finite	lemma	checked	Lemma 6.3	Manin.padic_chart_cond_sfinite	-	The rescaled transverse measure remains s-finite
+pchart-raw	reduction	checked	Lemma 6.3	Manin.padic_raw_cell	pchart-cell-mass,pchart-cond,pchart-cond-finite,pchart-point	The unconditioned product chart yields the cell mass and the conditioned good point law
+pchart-partition	lemma	checked	Lemma 6.3	Manin.padic_partition	pchart-raw,tube-partition	Sum all cell masses including the exceptions and get the conditioned good point law
+pchart-tube	reduction	checked	Lemma 6.3	Manin.padic_tube_estimates	pchart-partition,shell-count,tube-probability,shell-bad,padic-two	Use raw charts and the two point counts to derive the tube mass and both estimates
+pchart-nil	lemma	checked	Corollary 6.4	Manin.nil_residue_of_raw	pchart-partition,padic-residue	Use raw charts to construct the finite data in the layer argument
+pchart-haar-probability	lemma	checked	Lemma 6.2	Manin.padic_haar_probability	-	Normalize the additive Haar measure of the p-adic integers on the whole compact ring
+pchart-haar-invariant	lemma	checked	Lemma 6.2	Manin.padic_haar_addHaar	-	Identify the normalized measure as additive Haar measure
+pchart-haar	lemma	checked	Lemma 6.2	Manin.exists_padic_haar_probability	pchart-haar-invariant,pchart-haar-probability	Construct the Borel measurable space and the additive Haar probability together
+pchart-disk-finite	lemma	checked	Lemma 6.2	Manin.padicTransverse_finite	-	The scaled product on the actual zero fibers is finite
+pchart-disk-sfinite	lemma	checked	Lemma 6.2	Manin.padicTransverse_sFinite	pchart-disk-finite	The scaled product on the actual zero fibers is s-finite
+pchart-disk-map	lemma	checked	Lemma 6.2	Manin.padicTransverse_map	pchart-measurable	Forget the zero fiber conditions to obtain the ambient restricted product measure
+pchart-disk-mass	lemma	checked	Lemma 6.2	Manin.padicTransverse_mass	pchart-transverse-mass,pchart-disk-map	The transverse measure on centered coordinates has mass one over the dth power of p
+pchart-centered	reduction	checked	Lemma 6.3	Manin.padic_raw_of_centered	pchart-haar-invariant,pchart-haar-probability,pchart-disk-sfinite,pchart-disk-mass	Build the raw cell hypothesis using the normalized Haar measure and the centered transverse coordinates
