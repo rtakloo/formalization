@@ -1393,3 +1393,11 @@ run_cmd do
 #print axioms Manin.unitary_split_contact
 #check Manin.unitary_full_contact
 #print axioms Manin.unitary_full_contact
+#check Manin.unitary_beta_range
+#print axioms Manin.unitary_beta_range
+#check Manin.unitary_fixed_choice
+#print axioms Manin.unitary_fixed_choice
+#check Manin.unitary_fixed_grid
+#print axioms Manin.unitary_fixed_grid
+#check Manin.unitary_marked_rounds
+#print axioms Manin.unitary_marked_rounds

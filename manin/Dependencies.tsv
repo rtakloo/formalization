@@ -1509,3 +1509,7 @@ unitary-contact-weights	lemma	checked	§32	Manin.unitary_contact_weights	unitary
 unitary-contact-restrict	lemma	checked	§32	Manin.unitary_contact_restrict	unitary-contact-weights	Domination after restricting without renormalization
 unitary-split-contact	lemma	checked	§32	Manin.unitary_split_contact	unitary-chebotarev,unitary-exclude-count,unitary-split-count-apply,unitary-interval-lower,unitary-mem-window,unitary-contact-weights	Uniform last contact bounds for a finite mesh
 unitary-full-contact	lemma	checked	§32	Manin.unitary_full_contact	unitary-split-contact	Last contact in a full dyadic interval
+unitary-beta-range	lemma	checked	§33	Manin.unitary_beta_range	unitary-scale-beta,unitary-block-bounds,unitary-last-block,unitary-gamma-pos	Admissible exponent for every block count
+unitary-fixed-choice	lemma	checked	§33	Manin.unitary_fixed_choice	unitary-chebotarev,unitary-beta-range,unitary-block-slots,unitary-block-bounds,unitary-disjoint-control	Simultaneous ordered fixed windows across factors and rounds
+unitary-fixed-grid	lemma	checked	§33	Manin.unitary_fixed_grid	unitary-beta-range,unitary-grid,unitary-grid-slots	Joint endpoint and summation estimates on the fixed family
+unitary-marked-rounds	lemma	checked	§33	Manin.unitary_marked_rounds	unitary-chebotarev,unitary-fixed-choice,unitary-fixed-grid	Use one fixed ordered family for every preliminary scale and deletion offset

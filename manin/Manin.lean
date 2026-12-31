@@ -173,3 +173,4 @@ import Manin.UnitaryGrid
 import Manin.UnitaryScaleCost
 import Manin.UnitaryScalePower
 import Manin.UnitaryContactWeight
+import Manin.UnitaryFixed
