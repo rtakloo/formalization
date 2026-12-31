@@ -899,3 +899,71 @@ run_cmd do
 #print axioms Manin.unitary_cylinder_coordinates
 #check Manin.unitaryCoordinates
 #print axioms Manin.unitaryCoordinates
+#check Manin.unitaryAdic_countable
+#print axioms Manin.unitaryAdic_countable
+#check Manin.unitaryFinite_countable
+#print axioms Manin.unitaryFinite_countable
+#check Manin.unitaryIdele_countable
+#print axioms Manin.unitaryIdele_countable
+#check Manin.unitary_real_scaling
+#print axioms Manin.unitary_real_scaling
+#check Manin.unitary_complex_scaling
+#print axioms Manin.unitary_complex_scaling
+#check Manin.unitaryLift_val
+#print axioms Manin.unitaryLift_val
+#check Manin.unitaryLift_ne
+#print axioms Manin.unitaryLift_ne
+#check Manin.unitaryLift_measurable
+#print axioms Manin.unitaryLift_measurable
+#check Manin.unitaryRealBorel
+#print axioms Manin.unitaryRealBorel
+#check Manin.unitaryComplexBorel
+#print axioms Manin.unitaryComplexBorel
+#check Manin.unitary_real_sigma
+#print axioms Manin.unitary_real_sigma
+#check Manin.unitary_real_transport
+#print axioms Manin.unitary_real_transport
+#check Manin.unitary_real_integrable_iff
+#print axioms Manin.unitary_real_integrable_iff
+#check Manin.unitary_real_left
+#print axioms Manin.unitary_real_left
+#check Manin.unitary_real_mass
+#print axioms Manin.unitary_real_mass
+#check Manin.unitary_complex_sigma
+#print axioms Manin.unitary_complex_sigma
+#check Manin.unitary_complex_transport
+#print axioms Manin.unitary_complex_transport
+#check Manin.unitary_complex_integrable_iff
+#print axioms Manin.unitary_complex_integrable_iff
+#check Manin.unitary_complex_left
+#print axioms Manin.unitary_complex_left
+#check Manin.unitary_complex_mass
+#print axioms Manin.unitary_complex_mass
+#check Manin.unitary_restrict_sigmaFinite
+#print axioms Manin.unitary_restrict_sigmaFinite
+#check Manin.unitary_compare_haar
+#print axioms Manin.unitary_compare_haar
+#check Manin.unitaryIdeleBorelSpace
+#print axioms Manin.unitaryIdeleBorelSpace
+#check Manin.unitary_local_compact
+#print axioms Manin.unitary_local_compact
+#check Manin.unitary_tail_probability
+#print axioms Manin.unitary_tail_probability
+#check Manin.unitary_block_mass
+#print axioms Manin.unitary_block_mass
+#check Manin.unitary_product_mass
+#print axioms Manin.unitary_product_mass
+#check Manin.unitary_product_invariant
+#print axioms Manin.unitary_product_invariant
+#check Manin.unitary_product_sigma
+#print axioms Manin.unitary_product_sigma
+#check Manin.unitary_cylinder_measure
+#print axioms Manin.unitary_cylinder_measure
+#check Manin.unitaryTailBorel
+#print axioms Manin.unitaryTailBorel
+#check Manin.unitary_real_countable
+#print axioms Manin.unitary_real_countable
+#check Manin.unitary_complex_countable
+#print axioms Manin.unitary_complex_countable
+#check Manin.unitary_tail_countable
+#print axioms Manin.unitary_tail_countable

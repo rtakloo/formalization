@@ -1257,3 +1257,37 @@ unitary-join-omitted	lemma	checked	Lemma 8.1	Manin.unitaryJoin_omitted	unitary-p
 unitary-join-additional	lemma	checked	Lemma 8.1	Manin.unitaryJoin_additional	unitary-pack-single	Insert a single additional place
 unitary-join-infinity	lemma	checked	Lemma 8.1	Manin.unitaryJoin_infinity	-	Insert the infinite product alone
 unitary-cylinder-coordinates	lemma	checked	Lemma 8.1	Manin.unitary_cylinder_coordinates	unitary-cylinder-open,unitary-kernel-compact,unitary-join-box,unitary-read-join,unitary-join-cont,unitary-read-cont,unitary-front-cont,unitary-front-read,unitary-front-arch,unitary-inf-in-out,unitary-front-other,unitary-selected-mem,unitary-selected-away,unitary-join-other	Topological group coordinates for the open cylinder with compact tail and normalization box
+unitary-adic-countable	lemma	checked	Lemma 8.1	Manin.unitaryAdic_countable	-	Second countability of the local fields
+unitary-finite-countable	lemma	checked	Lemma 8.1	Manin.unitaryFinite_countable	unitary-adic-countable	Second countability of the local multiplicative groups
+unitary-idele-countable	lemma	checked	Lemma 8.1	Manin.unitaryIdele_countable	places-countable,unitary-adic-countable	Second countability for the restricted product topology and units
+unitary-real-scaling	lemma	checked	Lemma 8.1	Manin.unitary_real_scaling	-	Real volume scales by absolute value
+unitary-complex-scaling	lemma	checked	Lemma 8.1	Manin.unitary_complex_scaling	-	Complex volume scales by squared radius
+unitary-lift-val	lemma	checked	Lemma 8.1	Manin.unitaryLift_val	-	Lift the nonzero coordinate of a unit
+unitary-lift-ne	lemma	checked	Lemma 8.1	Manin.unitaryLift_ne	-	The lift agrees with its nonzero input
+unitary-lift-measurable	lemma	checked	Lemma 8.1	Manin.unitaryLift_measurable	unitary-lift-ne	Measurability of the lift from the additive space
+unitary-real-borel	lemma	checked	Lemma 8.1	Manin.unitaryRealBorel	-	The measurable structure of real units is Borel
+unitary-complex-borel	lemma	checked	Lemma 8.1	Manin.unitaryComplexBorel	-	The measurable structure of complex units is Borel
+unitary-real-sigma	lemma	checked	Lemma 8.1	Manin.unitary_real_sigma	unitary-lift-measurable,unitary-lift-ne	Sigma finiteness of multiplicative real measure
+unitary-real-transport	lemma	checked	Lemma 8.1	Manin.unitary_real_transport	unitary-lift-measurable,unitary-lift-ne,unitary-lift-val	Real unit integral against the weighted Lebesgue measure
+unitary-real-integrable-iff	lemma	checked	Lemma 8.1	Manin.unitary_real_integrable_iff	unitary-lift-measurable,unitary-lift-ne,unitary-lift-val	Integrability equivalence for real units
+unitary-real-left	lemma	checked	Lemma 8.1	Manin.unitary_real_left	unitary-real-scaling,unitary-lift-measurable,unitary-lift-ne,unitary-lift-val	Left invariance with the real density
+unitary-real-mass	lemma	checked	Lemma 8.1	Manin.unitary_real_mass	unitary-real-box,unitary-lift-measurable,unitary-lift-ne	Real annulus mass
+unitary-complex-sigma	lemma	checked	Lemma 8.1	Manin.unitary_complex_sigma	unitary-lift-measurable,unitary-lift-ne	Sigma finiteness of multiplicative complex measure
+unitary-complex-transport	lemma	checked	Lemma 8.1	Manin.unitary_complex_transport	unitary-lift-measurable,unitary-lift-ne,unitary-lift-val	Complex unit integral against the weighted Lebesgue measure
+unitary-complex-integrable-iff	lemma	checked	Lemma 8.1	Manin.unitary_complex_integrable_iff	unitary-lift-measurable,unitary-lift-ne,unitary-lift-val	Integrability equivalence for complex units
+unitary-complex-left	lemma	checked	Lemma 8.1	Manin.unitary_complex_left	unitary-complex-scaling,unitary-lift-measurable,unitary-lift-ne,unitary-lift-val	Left invariance with the complex density
+unitary-complex-mass	lemma	checked	Lemma 8.1	Manin.unitary_complex_mass	unitary-complex-box,unitary-lift-measurable,unitary-lift-ne	Complex annulus mass
+unitary-restrict-sigma	lemma	checked	Lemma 8.1	Manin.unitary_restrict_sigmaFinite	-	Sigma finiteness on an open subgroup with sigma compact coordinates
+unitary-compare-haar	lemma	checked	Lemma 8.1	Manin.unitary_compare_haar	-	Uniqueness from agreement on a finite positive box
+unitary-idele-borel	lemma	checked	Lemma 8.1	Manin.unitaryIdeleBorelSpace	-	The idele group carries its Borel structure
+unitary-local-compact	lemma	checked	Lemma 8.1	Manin.unitary_local_compact	-	Local compactness of finite multiplicative groups from compact integer rings
+unitary-tail-probability	lemma	checked	Lemma 8.1	Manin.unitary_tail_probability	unitary-idele-borel,unitary-idele-countable,unitary-tail-borel,unitary-tail-countable	Invariant probability on the compact unit tail
+unitary-block-mass	lemma	checked	Lemma 8.1	Manin.unitary_block_mass	-	Each finite unit rectangle has mass one
+unitary-product-mass	lemma	checked	Lemma 8.1	Manin.unitary_product_mass	unitary-block-mass,unitary-real-mass,unitary-complex-mass,unitary-tail-countable,unitary-real-sigma,unitary-complex-sigma	Product and global measures agree on the box
+unitary-product-invariant	lemma	checked	Lemma 8.1	Manin.unitary_product_invariant	unitary-real-left,unitary-complex-left,unitary-real-borel,unitary-complex-borel,unitary-finite-borel,unitary-idele-borel,unitary-finite-countable,unitary-idele-countable,unitary-real-sigma,unitary-complex-sigma,unitary-tail-borel,unitary-tail-countable,unitary-real-countable,unitary-complex-countable	Left invariance of the full product
+unitary-product-sigma	lemma	checked	Lemma 8.1	Manin.unitary_product_sigma	unitary-tail-countable,unitary-real-sigma,unitary-complex-sigma	Sigma finiteness of the product
+unitary-cylinder-measure	lemma	checked	Lemma 8.1	Manin.unitary_cylinder_measure	unitary-compare-haar,unitary-restrict-sigma,unitary-product-invariant,unitary-product-sigma,unitary-product-mass,unitary-join-box,unitary-box-subset,unitary-cylinder-open,unitary-kernel-compact,unitary-local-compact,unitary-idele-borel,unitary-real-borel,unitary-complex-borel,unitary-finite-borel,unitary-finite-countable,unitary-idele-countable,unitary-tail-borel,unitary-tail-countable,unitary-real-countable,unitary-complex-countable	Pushforward of the normalized product is the restriction of every allowed global measure
+unitary-tail-borel	lemma	checked	Lemma 8.1	Manin.unitaryTailBorel	unitary-idele-borel	Borel structure of the compact tail
+unitary-real-countable	lemma	checked	Lemma 8.1	Manin.unitary_real_countable	-	Second countability for real units
+unitary-complex-countable	lemma	checked	Lemma 8.1	Manin.unitary_complex_countable	-	Second countability for complex units
+unitary-tail-countable	lemma	checked	Lemma 8.1	Manin.unitary_tail_countable	unitary-idele-countable	Second countability for tail subgroups
