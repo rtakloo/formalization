@@ -575,3 +575,31 @@ run_cmd do
 #print axioms Manin.unitary_cancellation
 #check Manin.unitary_omitted_limits
 #print axioms Manin.unitary_omitted_limits
+#check Manin.unitary_delete
+#print axioms Manin.unitary_delete
+#check Manin.unitary_pole_mul
+#print axioms Manin.unitary_pole_mul
+#check Manin.unitaryExtra_mem
+#print axioms Manin.unitaryExtra_mem
+#check Manin.unitaryRestrict_sum
+#print axioms Manin.unitaryRestrict_sum
+#check Manin.unitary_one_nested
+#print axioms Manin.unitary_one_nested
+#check Manin.unitary_norm_term_mul
+#print axioms Manin.unitary_norm_term_mul
+#check Manin.unitaryZetaFactor_diff
+#print axioms Manin.unitaryZetaFactor_diff
+#check Manin.unitaryZetaFactor_residue
+#print axioms Manin.unitaryZetaFactor_residue
+#check Manin.unitary_zeta_delete
+#print axioms Manin.unitary_zeta_delete
+#check Manin.unitary_deleted_zeta
+#print axioms Manin.unitary_deleted_zeta
+#check Manin.unitaryZetaFactor_one
+#print axioms Manin.unitaryZetaFactor_one
+#check Manin.unitaryZetaFactor_pow
+#print axioms Manin.unitaryZetaFactor_pow
+#check Manin.unitary_omitted_full
+#print axioms Manin.unitary_omitted_full
+#check Manin.unitaryRestrict_val
+#print axioms Manin.unitaryRestrict_val

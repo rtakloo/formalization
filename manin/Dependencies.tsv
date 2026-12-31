@@ -1090,3 +1090,18 @@ unitary-comparison	reduction	checked	Lemma 8.1	Manin.unitary_tate_comparison	uni
 unitary-cancel	reduction	checked	Lemma 8.1	Manin.unitary_cancellation_of_tate	unitary-comparison,unitary-weight-conj,unitary-conj,unitary-degree,unitary-pos,unitary-weight-norm,tate-cancellation,kato-simple	Apply the Tate and Tauberian deduction on actual norm windows
 unitary-both	reduction	checked	Lemma 8.1	Manin.unitary_cancellation	unitary-cancel,unitary-conj,unitary-weight-conj	Obtain cancellation for both characters with the same deletions
 unitary-omitted	reduction	checked	Lemma 8.1	Manin.unitary_omitted_limits	unitary-both,unitary-conj,modulus-support,residue-modulus	Preserve precisely the base omissions and the deleted residue
+unitary-full-zeta	literature	reference	Voight §26.2 Thm 26.2.3	Manin.UnitaryFullZeta	-	Ordinary full Dedekind series, positive residue and regular part near the closed right half-plane
+unitary-delete	lemma	checked	Lemma 8.1	Manin.unitary_delete	-	Delete finitely many distinct primes from a multiplicative ideal sum
+unitary-pole	lemma	checked	Lemma 8.1	Manin.unitary_pole_mul	-	Multiply a simple pole by a holomorphic factor via its divided difference
+unitary-extra	lemma	checked	Lemma 8.1	Manin.unitaryExtra_mem	ideal-primes	Determine the additional prime divisors
+unitary-restrict	lemma	checked	Lemma 8.1	Manin.unitaryRestrict_sum	unitary-extra,unitary-restrict-val	Reindex the surviving terms on the new prime-to-modulus subtype
+unitary-one-nested	lemma	checked	Lemma 8.1	Manin.unitary_one_nested	-	The unit modulus omits no primes
+unitary-norm-term	lemma	checked	Lemma 8.1	Manin.unitary_norm_term_mul	norm-mult,ideal-norm	Complex norm powers are multiplicative on allowed ideals
+unitary-zeta-diff	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_diff	ideal-norm	The deleted Euler multiplier is entire
+unitary-zeta-residue	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_residue	deleted-product,unitary-extra	Identify the ordinary residue after multiplying by the deleted Euler factors
+unitary-zeta-delete	lemma	checked	Lemma 8.1	Manin.unitary_zeta_delete	unitary-restrict,unitary-one-nested,unitary-delete,unitary-norm-term	Reindex all nonzero ideals and remove precisely the prime divisors
+unitary-deleted	lemma	checked	Lemma 8.1	Manin.unitary_deleted_zeta	unitary-full-zeta,unitary-pole,unitary-zeta-diff,unitary-zeta-residue,unitary-zeta-delete	Supply the deleted comparison from the full zeta input
+unitary-zeta-one	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_one	unitary-extra	At the unit modulus the multiplier is one
+unitary-zeta-pow	lemma	checked	Lemma 8.1	Manin.unitaryZetaFactor_pow	unitary-extra	Positive powers of the modulus give the same factor
+unitary-full-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_full	unitary-omitted,unitary-deleted	Apply the full zeta specialization to both omitted-window limits
+unitary-restrict-val	lemma	checked	Lemma 8.1	Manin.unitaryRestrict_val	-	The inclusion of prime-to-modulus ideals preserves the underlying ideal
