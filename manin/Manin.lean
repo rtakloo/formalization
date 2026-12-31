@@ -397,3 +397,13 @@ import Manin.UnitaryTopology
 import Manin.UnitaryReflect
 import Manin.UnitaryConjugate
 import Manin.SingleRow
+import Manin.UnitaryNestedWeight
+import Manin.UnitaryEuler
+import Manin.UnitaryRestore
+import Manin.RestoreRow
+import Manin.UnitarySmall
+import Manin.UnitaryLocal
+import Manin.UnitaryGaussian
+import Manin.UnitaryTest
+import Manin.ValuationCompact
+import Manin.ValuationSchwartz

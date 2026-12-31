@@ -323,7 +323,7 @@ first-contacts	paper	open	Lemma 3.2	-	geometry,contact-reduction,branch-norm,pai
 prime-data	data	open	Lemma 3.3	-	good-factors,corrected-mass,places-list,arithmetic-row,missing-row,row-series,norm-errors,norm-powers,larger-away,good-row-factors	Enumerate all indexed prime pairs, verify norm powers, multiplicity bound, strict contraction, summability and residual kernel identification
 ideal-expansion	data	open	(3.5)	-	norm-windows,atom-inverse,finite-cancel,euler-finsupp,inverse-stable,away-recover,norm-log-sum,weight-prod,tensor-index,arithmetic-row,expand-tensor,expand-ideal,expand-missing	Identify the geometric expansion with ideals supported over the given places
 ideal-regular	paper	open	(3.5)	-	prime-data,ideal-expansion,restricted-cylinders,lower-atoms,lower-product,lower-limit,lower-shift,regular-perm,kernel-bound,kernel-error,kernel-orthant-limit,lower-stable,lower-sum,lower-continuous,corrected-action,compact-unique,borel-fields	Prove regularization and the restricted product convolution identity
-twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation,ray-input,fchar-specialize,fchar-local,fchar-bounds,unitary-bounds,unitary-input-single,unitary-row-single	Prove the tensor limits, uniform bound, convolution and mass normalization
+twisted-volume	paper	open	Lemma 3.3	-	ideal-regular,fields-bound,fields-limit,fields-zero,tate-twist,translated-exhaustion,row-bound,row-limit,complete-coefficient,mass-unordered,field-valid,hecke-analytic-row,larger-complex,residue-modulus-complex,residue-regroup,residue-zero,zeta-combined,deleted-coordinate,hecke-coordinate,interval-ideal,interval-missing,rational-series,deleted-series,norm-windows,hecke-series,ideal-missing,ideal-variation,ray-input,fchar-specialize,fchar-local,fchar-bounds,unitary-bounds,unitary-input-single,unitary-row-single,unitary-input-restored,unitary-row-restored	Prove the tensor limits, uniform bound, convolution and mass normalization
 place-split	data	open	Corollary 3.4	-	geometry	Exhibit each measurable splitting, the product measures, additive heights and nonzero local masses
 place-delete	lemma	checked	Corollary 3.4	Manin.deleted_ball_bound	-	Insert a set of positive local mass to control the remaining product
 place-integrate	lemma	checked	Corollary 3.4	Manin.place_mass_bound	-	Integrate the shifted bound on local restrictions
@@ -1796,7 +1796,7 @@ fchar-independent	lemma	checked	Lemma 3.3	Manin.finite_uniformizer_independent	-
 fchar-local	lemma	checked	Lemma 3.3	Manin.finite_weight_uniformizer	fchar-prime,fchar-independent,narrow-uniformizer	Evaluate the prime weight at any admissible local uniformizer
 fchar-count	lemma	checked	Lemma 3.3	Manin.finite_field_count_input	narrow-one-residue,narrow-input,rmod-coefficient	Supply the ordinary count in every degree with the elementary normalization in degree one
 fchar-specialize	lemma	checked	Lemma 3.3	Manin.finite_volume_of_narrow_zero	norm-reference,fchar-vanish,fchar-count	Apply the vanishing theorem from narrow class inputs and the two local estimates
-unitary-tate-input	data	open	Lemma 8.1	Manin.UnitaryTate	tate-zeta,unitary-principal,unitary-weight-prime,unitary-class-char,unitary-class-cont,unitary-class-pos,unitary-diag-cont	Global continuation and nonvanishing local comparison for this character
+unitary-tate-input	data	open	Lemma 8.1	Manin.UnitaryTate	tate-zeta,unitary-principal,unitary-weight-prime,unitary-class-char,unitary-class-cont,unitary-class-pos,unitary-diag-cont,valuation-bruhat,unitary-test-one,unitary-local-prime,unitary-gaussian-cont,unitary-real-phase,unitary-complex-phase	Global continuation and nonvanishing local comparison for this character
 unitary-arch-finite	lemma	checked	Lemma 8.1	Manin.unitaryArch_finite	-	The archimedean diagonal has trivial finite components
 unitary-arch-mul	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_mul	-	Multiplication of normalized archimedean factors
 unitary-arch-pos	lemma	checked	Lemma 8.1	Manin.unitaryArchNorm_pos	unitary-arch-mul	Strict positivity of the infinite factor
@@ -1863,3 +1863,42 @@ unitary-single-apply	reduction	checked	Lemma 8.1	Manin.unitary_single_cancellati
 unitary-single-omitted-apply	reduction	checked	Lemma 8.1	Manin.unitary_omitted_single	unitary-full-apply,unitary-reflect-tate	Apply one Tate comparison with exact omissions and residue
 unitary-input-single	reduction	checked	Lemma 8.3	Manin.unitary_twist_single	unitary-twist,unitary-deleted,unitary-full-zeta,unitary-reflect-tate	Supply the twist input from the full pole and a single Tate comparison
 unitary-row-single	reduction	checked	Lemma 8.3	Manin.unitary_row_single	unitary-row-full,unitary-reflect-tate	Obtain the zero row for one analytic comparison
+unitary-nested-unramified	lemma	checked	Lemma 8.1	Manin.unitary_nested_unramified	-	Omission of additional primes preserves unramifiedness off the support
+unitary-nested-weight	lemma	checked	Lemma 8.1	Manin.unitary_nested_weight	unitary-restrict-val,unitary-weight-mul,ideal-mult-prod,unitary-weight-prime,narrow-uniformizer,unitary-nested-unramified	Weights on surviving ideals agree independently of uniformizer choices
+unitary-euler-diff	lemma	checked	Lemma 8.1	Manin.unitaryEuler_diff	ideal-norm	Entire deletion factor for the added primes
+unitary-euler-ne	lemma	checked	Lemma 8.1	Manin.unitaryEuler_ne	place-norm,unitary-weight-norm	No zero in the open right half-plane
+unitary-series-sum	lemma	checked	Lemma 8.1	Manin.unitary_series_sum	unitary-deleted,unitary-weight-norm	Absolute convergence on the actual ideals
+unitary-series-delete	lemma	checked	Lemma 8.1	Manin.unitary_series_delete	unitary-series-sum,unitary-weight-mul,unitary-norm-term,unitary-restrict,unitary-delete,unitary-nested-weight,unitary-restrict-val	Remove the additional primes in the ordinary series
+unitary-series-restore	lemma	checked	Lemma 8.1	Manin.unitary_series_restore	unitary-series-delete,unitary-euler-ne	Restore the extra Euler factors by division
+unitary-tate-on	lemma	checked	Lemma 8.1	Manin.unitary_tate_iff_on	unitary-term	Express the comparison with named global and local factors
+unitary-comparison-delete	lemma	checked	Lemma 8.1	Manin.unitary_comparison_delete	unitary-euler-ne,unitary-euler-diff,unitary-series-delete	Divide the local comparison factor by D at fixed integral
+unitary-comparison-restore	lemma	checked	Lemma 8.1	Manin.unitary_comparison_restore	unitary-euler-ne,unitary-euler-diff,unitary-series-delete	Multiply the local comparison factor by D at fixed integral
+unitary-nested-tate	lemma	checked	Lemma 8.1	Manin.unitary_nested_tate_iff	unitary-tate-on,unitary-comparison-delete,unitary-comparison-restore	Transfer the comparison in both directions
+unitary-restore-apply	reduction	checked	Lemma 8.1	Manin.unitary_restored_cancellation	unitary-nested-tate,unitary-single-apply	Recover the original two window limits after auxiliary omissions
+unitary-input-restored	reduction	checked	Lemma 8.3	Manin.unitary_twist_restored	unitary-input-single,unitary-nested-tate,unitary-full-zeta	Use a single comparison after extra unramified omissions for the original twist
+unitary-row-restored	reduction	checked	Lemma 8.3	Manin.unitary_row_restored	unitary-row-single,unitary-nested-tate,unitary-full-zeta	Restore the original row after auxiliary unramified omissions
+unitary-small	lemma	checked	Lemma 8.1	Manin.unitary_small_powers	-	A small arc contains no nontrivial subgroup of the unit circle
+unitary-local-same	lemma	checked	Lemma 8.1	Manin.unitaryLocal_same	narrow-single	Read the inserted finite component
+unitary-local-other	lemma	checked	Lemma 8.1	Manin.unitaryLocal_ne	narrow-single	All other finite components are trivial
+unitary-local-cont	lemma	checked	Lemma 8.1	Manin.unitaryLocal_continuous	unitary-local-same,unitary-local-other,narrow-convergence	Continuous inclusion of one local multiplicative group
+unitary-local-depth	lemma	checked	Lemma 8.1	Manin.unitaryLocal_conductor	unitary-local-cont,unitary-small,narrow-adic,narrow-convergence,unitary-local-same,unitary-local-other	A principal unit subgroup lies in the local kernel
+unitary-real-phase	lemma	checked	Lemma 8.1	Manin.unitary_real_phase	-	Cancel the real sign against the Gaussian polynomial
+unitary-complex-phase	lemma	checked	Lemma 8.1	Manin.unitary_complex_phase	-	Cancel complex angular character against the Gaussian polynomial
+unitary-gaussian-cont	lemma	checked	Lemma 8.1	Manin.unitaryGaussian_continuous	-	The archimedean tensor test is continuous
+unitary-gaussian-one	lemma	checked	Lemma 8.1	Manin.unitaryGaussian_one_ne	-	Nonvanishing at the identity
+unitary-test-unit	lemma	checked	Lemma 8.1	Manin.unitary_test_unit	-	The omitted local test cancels the character on units
+unitary-test-away	lemma	checked	Lemma 8.1	Manin.unitary_test_away	-	Use the standard integral test at every other prime
+unitary-test-depth	lemma	checked	Lemma 8.1	Manin.unitary_test_conductor	unitary-local-depth,unitary-test-unit,unitary-test-away	Local test invariant by sufficiently deep principal units
+unitary-test-support	lemma	checked	Lemma 8.1	Manin.unitary_test_support	unitary-test-away,ideal-primes	Finite support for the local product on every finite adele
+unitary-test-out	lemma	checked	Lemma 8.1	Manin.unitary_test_outside	-	All finite local tests vanish outside the integers
+unitary-test-one	lemma	checked	Lemma 8.1	Manin.unitary_test_one	unitary-gaussian-one,unitary-test-unit,unitary-test-away	The global test is nonzero at the identity
+unitary-local-prime	lemma	checked	Lemma 8.1	Manin.unitary_local_prime	unitary-weight-prime,unitary-local-same,unitary-local-other	Match the local uniformizer value with the ideal coefficient
+unitary-test-constant	lemma	checked	Lemma 8.1	Manin.unitary_test_locally_constant	unitary-test-depth,unitary-test-out	Finite local tests are locally constant on the entire completion
+unitary-test-compact	reduction	checked	Lemma 8.1	Manin.unitary_test_compact	unitary-test-out	Compact support from compactness of the local integer ring
+valuation-compact	lemma	checked	Lemma 8.1	Manin.valuation_integer_compact	vchart-place-compact	Compactness of the local integers as a subset of the completion
+valuation-test	lemma	checked	Lemma 8.1	Manin.valuation_test_compact	unitary-test-compact,valuation-compact	Compact support without an additional local premise
+valuation-finite-compact	lemma	checked	Lemma 8.1	Manin.valuation_finite_integer_compact	vchart-place-compact	Compactness of integral finite adèles
+valuation-product-compact	lemma	checked	Lemma 8.1	Manin.valuation_finite_test_compact	valuation-finite-compact,unitary-test-out,unitary-test-support	Support of the finite adelic factor is contained in the compact integral product
+valuation-locally-constant	lemma	checked	Lemma 8.1	Manin.valuation_restricted_finprod	-	Local constancy on a restricted product from the distinguished open sets
+valuation-finite-constant	lemma	checked	Lemma 8.1	Manin.valuation_finite_test_locally_constant	valuation-locally-constant,unitary-test-constant,ideal-primes,unitary-test-away	Control all but finitely many integer coordinates at once
+valuation-bruhat	reduction	checked	Lemma 8.1	Manin.valuation_finite_bruhat	valuation-finite-constant,valuation-product-compact	The finite adelic test is locally constant with compact support

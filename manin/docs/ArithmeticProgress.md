@@ -118,3 +118,37 @@ A06 and A07 passed independent mathematical review, serial direct Lean checks an
 ### Application on bootstrap
 
 [SingleRow](../Manin/SingleRow.lean) uses reflection for both the twist input and the zero-mean row. The latter also uses the Tauberian input. The ordinary Dedekind pole and one comparison for the specified character remain explicit. The topology results give continuity and the principal quotient but leave the Haar measure and the realization of the comparison by test functions open.
+
+## Arithmetic branch [74bc1e6](https://github.com/rtakloo/formalization/commit/74bc1e6de600e3e9c53379345d7cc54812b01621)
+
+### A08 · done · auxiliary Euler deletions
+
+Queue read at bootstrap `30ea6f81d6ca69211d815247ac60302c18a70284`, arithmetic parent `045298d`. Assume a unitary character, containment of prime supports from q to Q and unramifiedness outside q. [UnitaryNestedWeight](../Manin/UnitaryNestedWeight.lean) gives equality of character weights on every surviving ideal. The [Euler multiplier](../Manin/UnitaryEuler.lean) D includes exactly the primes of Q away from q. It is entire and nonzero on Re s > 0 because the modulus of each subtracted term is strictly less than one there.
+
+[UnitaryRestore](../Manin/UnitaryRestore.lean) uses the ordinary full zeta input for summability. On Re s > 1, `unitary_series_delete` and `unitary_series_restore` prove L_Q = D L_q and its converse on the actual ideal subtypes. At fixed global J, `unitary_comparison_delete` divides F_q by D and `unitary_comparison_restore` takes F_q = D F_Q. Both restrict the original domain to Re s > 0, retaining the closed half-plane Re s ≥ 1. The equivalence `unitary_nested_tate_iff` gives both directions. The two original windows in `unitary_restored_cancellation` require only the single comparison at Q, the original character hypotheses at q, the full zeta and simple-pole Tauberian inputs.
+
+A08 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1052 public theorems and checked 1584 references across 1943 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### Applying the comparison after auxiliary omissions
+
+[RestoreRow](../Manin/RestoreRow.lean) uses the nested comparison to supply both the arithmetic twist and the vanishing row at the original modulus. The nontrivial character must already be unramified outside the original support. The auxiliary modulus can repeat primes or omit more primes. The comparison at that auxiliary modulus and the ordinary Dedekind pole remain explicit, as does the simple-pole Tauberian theorem for the row.
+
+## Arithmetic branch [2517d1b](https://github.com/rtakloo/formalization/commit/2517d1b74b04fdff04fc550f2319f03348e7198d)
+
+### A09 · in progress · test functions
+
+Queue read at bootstrap `30ea6f81d6ca69211d815247ac60302c18a70284`, arithmetic parent `74bc1e6`. This is the test-function checkpoint. [UnitarySmall](../Manin/UnitarySmall.lean) proves a small arc of the unit circle contains no nontrivial subgroup by repeated squaring. [UnitaryLocal](../Manin/UnitaryLocal.lean) inserts each finite multiplicative group continuously into the actual idèles. `unitaryLocal_conductor` finds a positive principal-unit depth killed by χ using continuity and the small-arc result. No finite exponent or minimal conductor is needed.
+
+[UnitaryGaussian](../Manin/UnitaryGaussian.lean) constructs the polynomial Gaussians of [Tate §2.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=20) and proves real sign and complex phase cancellation. The polynomial for angular exponent m is conjugate(z)^m for m ≥ 0 and z^(−m) otherwise. [UnitaryTest](../Manin/UnitaryTest.lean) forms a tensor on the adèles. Use the inverse local character on omitted units, zero elsewhere at omitted places, and the integer indicator at every other finite place. The finite tests are locally constant, supported in the integer rings, and compactly supported given compactness of those rings. Only finitely many components differ from one on any given adèle. The global test is nonzero at one. `unitary_local_prime` identifies the unramified coefficient with any local uniformizer value.
+
+The next checkpoint must match archimedean parameters to χ and normalize the Euler comparison. Inputs still to be used include the finite local-field compactness fact, archimedean character classification, normalized Tate integral continuation and tensor factorization, and local Mellin calculations. The full zeta and Tauberian inputs from the preceding checkpoints remain explicit.
+
+The A09 test-function checkpoint passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1070 public theorems and checked 1600 references across 2012 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+### The finite adelic test on bootstrap
+
+For a number field the [compact integer ring](../Manin/PlaceHaar.lean) supplies the finite-place compactness used above. [The product support](../Manin/ValuationCompact.lean) lies in the compact image of the product of the local integer rings. For [local constancy](../Manin/ValuationSchwartz.lean), at a given finite adèle fix the finitely many nonintegral coordinates and those dividing the modulus. All remaining coordinates can be required to be integral in one open neighborhood for the restricted product topology. The factors there are one. This proves the two properties required of the finite Schwartz–Bruhat test. Global admissibility is a separate obligation.
+
+For character parameters compare Tate, [§2.3, Theorem 2.3.1](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=14) and [§2.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=20). In the complex case use squared absolute value and the inverse angular polynomial in the Gaussian. The shift parameters still need identification with the given character. An omitted unramified prime uses the unit indicator. Recover this by subtracting the indicator of the maximal ideal from the integer indicator, or transfer the analytic comparison by [restoration](../Manin/UnitaryRestore.lean).
+
+Check the global test hypotheses in [§4.4](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=49) and the local and global normalization in [§4.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=56). At a finite place the self-dual additive measure gives the ring of integers mass equal to the inverse square root of the norm of the different. With the usual reciprocal factor 1/(1 − 1/q) the multiplicative measure gives that same mass to the units. The probability measure on the integers in the separate contact-counting argument does not identify these constants. Compute the local Mellin factors, prove nonvanishing, establish the factorization and apply global continuation before using the comparison as a theorem.
