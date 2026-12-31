@@ -2052,3 +2052,64 @@ unitary-schwartz-global	data	open	Lemma 8.1	Manin.UnitarySchwartzContinuation	ta
 unitary-schwartz-continuation-apply	reduction	checked	Lemma 8.3	Manin.unitary_schwartz_continuation	unitary-schwartz-global,unitary-real-schwartz,unitary-complex-schwartz,unitary-gaussian-tensor	Discharge all archimedean Schwartz membership obligations for the continuation input
 unitary-simultaneous-transport-apply	reduction	checked	Lemma 8.3	Manin.unitary_simultaneous_of_transport	unitary-simultaneous-apply,unitary-schwartz-continuation-apply,unitary-transport-apply,unitary-full-zeta,kato-simple	Simultaneous window limits from global continuation and finite-cylinder transport with explicit ordinary analytic inputs
 cylinder-volume-zero	reduction	checked	Lemma 8.3	Manin.cylinder_volume_zero	mellin-volume-zero,unitary-schwartz-continuation-apply,unitary-transport-apply,valuation-compact,unitary-full-zeta	Use the finite-coordinate transport input in the vanishing limit with factorization proved by exhaustion
+biquad-square-hensel	lemma	checked	Example 9.3	Manin.biquad_square_hensel	-	Lift a sufficiently close square by the norm form of Hensel's lemma
+biquad-zero-residue	lemma	checked	Example 9.3	Manin.biquad_zero_residue	-	Identify zero residue by strict inequality of the p-adic norm
+biquad-square-lift	lemma	checked	Example 9.3	Manin.biquad_square_lift	biquad-zero-residue,biquad-square-hensel	Lift a nonzero square residue in odd characteristic
+biquad-square-reduce	lemma	checked	Example 9.3	Manin.biquad_square_reduce	-	Reduce a p-adic square of an integer to a square modulo p
+biquad-valuation-one-nonsquare	lemma	checked	Example 9.3	Manin.biquad_valuation_one_nonsquare	-	Rule out squares of valuation one
+biquad-square-units	lemma	checked	Example 9.3	Manin.biquad_square_units	biquad-square-lift	For odd p one of two units or their product is a square
+biquad-three-unit	lemma	checked	Example 9.3	Manin.biquad_three_unit	biquad-zero-residue	The integer two is a unit at three
+biquad-three-valuations	lemma	checked	Example 9.3	Manin.biquad_three_valuations	-	Compute the valuations of two, three and six at three
+biquad-three-obstruction	lemma	checked	Example 9.3	Manin.biquad_three_obstruction	biquad-valuation-one-nonsquare,biquad-three-valuations,biquad-square-reduce	Rule out all three square classes at the place three
+biquad-thirteen-residue	lemma	checked	Example 9.3	Manin.biquad_thirteen_residue	-	Compute the square residue of seventeen modulo thirteen
+biquad-seventeen-residue	lemma	checked	Example 9.3	Manin.biquad_seventeen_residue	-	Compute the square residue of thirteen modulo seventeen
+biquad-square-at-thirteen	lemma	checked	Example 9.3	Manin.biquad_square_at_thirteen	biquad-thirteen-residue,biquad-square-lift	Lift the square root of seventeen at thirteen
+biquad-square-at-seventeen	lemma	checked	Example 9.3	Manin.biquad_square_at_seventeen	biquad-seventeen-residue,biquad-square-lift	Lift the square root of thirteen at seventeen
+biquad-square-at-two	lemma	checked	Example 9.3	Manin.biquad_square_at_two	biquad-square-hensel	Use the stronger Hensel criterion for seventeen at two
+biquad-local-square	reduction	checked	Example 9.3	Manin.biquad_local_square	biquad-square-at-two,biquad-square-at-thirteen,biquad-square-at-seventeen,biquad-square-units	At every finite prime one of thirteen, seventeen and their product is a square
+biquad-real-squares	lemma	checked	Example 9.3	Manin.biquad_real_squares	-	Both positive radicands have real square roots
+biquad-root-integral	lemma	checked	Example 9.3	Manin.biquad_root_integral	-	A radical is integral over the base field
+biquad-root-minpoly	lemma	checked	Example 9.3	Manin.biquad_root_minpoly	-	Identify the minimal polynomial of a square root of a nonsquare
+biquad-simple-two	lemma	checked	Example 9.3	Manin.biquad_simple_two	biquad-root-integral,biquad-root-minpoly	The nonsquare case gives degree two
+biquad-simple-one	lemma	checked	Example 9.3	Manin.biquad_simple_one	-	A square gives the trivial extension
+biquad-simple-bounds	lemma	checked	Example 9.3	Manin.biquad_simple_bounds	biquad-simple-one,biquad-simple-two	Bound the degree of any simple square root extension
+biquad-affine-basis	lemma	checked	Example 9.3	Manin.biquad_affine_basis	biquad-root-integral,biquad-root-minpoly	Write elements of a quadratic extension in the radical basis
+biquad-affine-square	lemma	checked	Example 9.3	Manin.biquad_affine_square	-	A base-field scalar with a square root in the extension has one of two square classes
+biquad-nonsquare-adjoin	lemma	checked	Example 9.3	Manin.biquad_nonsquare_adjoin	biquad-affine-basis,biquad-affine-square	Exclude the second radical from the first quadratic extension
+biquad-degree-tower	lemma	checked	Example 9.3	Manin.biquad_degree_tower	-	Compute the degree by adjoining one radical at a time
+biquad-degree-four	lemma	checked	Example 9.3	Manin.biquad_degree_four	biquad-degree-tower,biquad-simple-two,biquad-nonsquare-adjoin	Independent square classes give a degree-four compositum
+biquad-square-adjoin-of-product	lemma	checked	Example 9.3	Manin.biquad_square_adjoin_of_product	-	A square product gives the second square root over the first field
+biquad-degree-le-two	reduction	checked	Example 9.3	Manin.biquad_degree_le_two	biquad-degree-tower,biquad-simple-one,biquad-simple-bounds,biquad-square-adjoin-of-product	Dependent square classes give degree at most two
+biquad-degree-positive	lemma	checked	Example 9.3	Manin.biquad_degree_positive	biquad-degree-tower,biquad-simple-bounds	Establish finite positive degree for the two-generator field
+biquad-simple-normal	lemma	checked	Example 9.3	Manin.biquad_simple_normal	biquad-simple-one,biquad-simple-two	Establish normality for a simple quadratic radical
+biquad-galois	lemma	checked	Example 9.3	Manin.biquad_galois	biquad-degree-positive,biquad-simple-normal	The compositum of the two radical fields is Galois in characteristic zero
+biquad-aut-card	lemma	checked	Example 9.3	Manin.biquad_aut_card	biquad-degree-positive,biquad-galois	Count automorphisms of the compositum by its degree
+biquad-distinct-primes-degree	lemma	checked	Example 9.3	Manin.biquad_distinct_primes_degree	biquad-degree-four	Distinct rational primes supply independent square classes
+biquad-global-first	lemma	checked	Example 9.3	Manin.biquad_global_first	biquad-distinct-primes-degree	Compute the global degree for the first row
+biquad-global-second	lemma	checked	Example 9.3	Manin.biquad_global_second	biquad-distinct-primes-degree	Compute the global degree for the second row
+biquad-three-degree	lemma	checked	Example 9.3	Manin.biquad_three_degree	biquad-three-obstruction,biquad-degree-four	The first radical compositum has local degree four at three
+biquad-finite-degree	lemma	checked	Example 9.3	Manin.biquad_finite_degree	biquad-degree-le-two,biquad-local-square	The second compositum has degree at most two at every finite prime
+biquad-real-degree	lemma	checked	Example 9.3	Manin.biquad_real_degree	biquad-real-squares,biquad-degree-tower,biquad-simple-one	The second compositum has real degree one
+biquad-decomposition-card	lemma	checked	Example 9.3	Manin.biquad_decomposition_card	biquad-aut-card	Transfer the local degree to an identified automorphism group
+biquad-three-decomposition	lemma	checked	Example 9.3	Manin.biquad_three_decomposition	biquad-decomposition-card,biquad-three-degree	The subgroup at three is full under the stated comparison
+biquad-finite-decomposition	lemma	checked	Example 9.3	Manin.biquad_finite_decomposition	biquad-decomposition-card,biquad-degree-positive,biquad-finite-degree	The finite-place subgroups are cyclic under the stated comparisons
+biquad-real-decomposition	lemma	checked	Example 9.3	Manin.biquad_real_decomposition	biquad-decomposition-card,biquad-real-degree	The real subgroup is trivial under the stated comparison
+biquad-cocycle-left	lemma	checked	Example 9.3	Manin.biquad_cocycle_left	-	Apply the normalized cocycle identity to left translation by an involution
+biquad-cocycle-right	lemma	checked	Example 9.3	Manin.biquad_cocycle_right	-	Apply the normalized cocycle identity to right translation by an involution
+biquad-cocycle-double	lemma	checked	Example 9.3	Manin.biquad_cocycle_double	biquad-cocycle-right,biquad-cocycle-left	The commutator is killed by two
+biquad-cocycle-split	lemma	checked	Example 9.3	Manin.biquad_cocycle_split	biquad-cocycle-left,biquad-cocycle-right	A vanishing commutator detects coboundaries when coefficients admit halves
+biquad-cross-add	lemma	checked	Example 9.3	Manin.biquad_cross_add	-	The cross term of an element killed by two is biadditive
+biquad-cross-cocycle	lemma	checked	Example 9.3	Manin.biquad_cross_cocycle	biquad-cross-add	Realize each allowed commutator by a normalized cocycle
+biquad-cocycle-classes	lemma	checked	Example 9.3	Manin.biquad_cocycle_classes	biquad-cocycle-split	Equality of commutators characterizes cohomologous normalized cocycles
+biquad-sign-cases	lemma	checked	Example 9.3	Manin.biquad_sign_cases	-	Every automorphism fixes or negates a radical
+biquad-sign-add	lemma	checked	Example 9.3	Manin.biquad_sign_add	biquad-sign-cases	Action on one radical gives an additive sign modulo two
+biquad-sign-injective	lemma	checked	Example 9.3	Manin.biquad_sign_injective	biquad-sign-cases,biquad-sign-add	The sign determines the image of a radical
+biquad-signs-injective	lemma	checked	Example 9.3	Manin.biquad_signs_injective	biquad-sign-injective	The two signs determine an automorphism of the radical field
+biquad-sign-equiv	lemma	checked	Example 9.3	Manin.biquad_sign_equiv	biquad-signs-injective,biquad-aut-card	The sign map identifies the degree-four Galois group with the Klein four-group
+biquad-restrict-sign	lemma	checked	Example 9.3	Manin.biquad_restrict_sign	-	Restriction to a normal subfield preserves the sign of a radical
+biquad-image-mem	lemma	checked	Example 9.3	Manin.biquad_image_mem	-	Express the image subgroup by the sign coordinates of automorphisms
+biquad-image-card	reduction	checked	Example 9.3	Manin.biquad_image_card	biquad-degree-positive,biquad-galois,biquad-signs-injective,biquad-restrict-sign,biquad-aut-card	The locally constant sign map has image of order the radical degree
+biquad-image-top-iff	lemma	checked	Example 9.3	Manin.biquad_image_top_iff	-	The sign subgroup is full exactly when its order is four
+biquad-three-image	lemma	checked	Example 9.3	Manin.biquad_three_image	biquad-image-card,biquad-image-top-iff,biquad-three-degree	The actual sign image of the first pair is full at three
+biquad-finite-image	lemma	checked	Example 9.3	Manin.biquad_finite_image	biquad-image-card,biquad-finite-degree,biquad-image-top-iff	The actual sign image of the second pair is proper at every finite place
+biquad-real-image	lemma	checked	Example 9.3	Manin.biquad_real_image	biquad-image-card,biquad-real-degree,biquad-image-top-iff	The actual sign image of the second pair is proper at the real place

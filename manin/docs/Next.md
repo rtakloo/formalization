@@ -6,6 +6,10 @@ Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.
 
 At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md). Read the arithmetic branch tip and its progress file, compare the latest unintegrated commits, and replenish the queue as needed. Keep the published queue and the arithmetic branch's completion records separate. The queue is available on GitHub. Confirm worker activation from a run or a published receipt before reporting that the second Mac is polling.
 
+## Examples in Section 9
+
+For Example 9.3, [the sign coordinates](Biquadratic.md) identify the local Galois images for both pairs of square roots. The localization computation requires the exact sequence of geometric divisors and compatibility of restriction to the completions with the sign coordinates.
+
 ## Current theorem
 
 [The unipotent application](../Manin/NilEnd.lean) proves the conditional counting and distribution results at the identity in positive rank. See [the argument for Corollary 6.4](NilMean.md) and [the split-prime inputs](SplitSources.md). The uniform lattice sum uses inverse-height weights and compactly supported displacement tests. [Uniform counting for translates](NilTranslates.md) includes both sharp and smoothed height weights. [The application from local measures](NilMeasures.md) derives both volume inputs, full support and local boundary nullity for the corrected pushforwards. Realize the restricted product presentations for each finite test support. Compare the geometric measures using the full charts and pullbacks, and verify the sampled coordinates pointwise.

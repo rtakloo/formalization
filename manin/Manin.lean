@@ -470,3 +470,13 @@ import Manin.UnitaryExhaust
 import Manin.UnitaryTransport
 import Manin.UnitaryApplication
 import Manin.CylinderVolume
+import Manin.BiquadSquare
+import Manin.BiquadLocal
+import Manin.BiquadBasis
+import Manin.BiquadDegree
+import Manin.BiquadFields
+import Manin.BiquadCocycle
+import Manin.BiquadClasses
+import Manin.BiquadSigns
+import Manin.BiquadImage
+import Manin.BiquadPlaces
