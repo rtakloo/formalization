@@ -1281,3 +1281,33 @@ run_cmd do
 #print axioms Manin.unitary_scalar_lower
 #check Manin.unitary_weight_one
 #print axioms Manin.unitary_weight_one
+#check Manin.unitary_chebyshev
+#print axioms Manin.unitary_chebyshev
+#check Manin.unitary_log_reciprocal
+#print axioms Manin.unitary_log_reciprocal
+#check Manin.unitary_log_bound
+#print axioms Manin.unitary_log_bound
+#check Manin.unitary_prescription_norm
+#print axioms Manin.unitary_prescription_norm
+#check Manin.unitary_prescription_dvd
+#print axioms Manin.unitary_prescription_dvd
+#check Manin.unitary_prescription_free
+#print axioms Manin.unitary_prescription_free
+#check Manin.unitary_prescription
+#print axioms Manin.unitary_prescription
+#check Manin.unitary_prescription_population
+#print axioms Manin.unitary_prescription_population
+#check Manin.unitary_residual_bound
+#print axioms Manin.unitary_residual_bound
+#check Manin.unitary_residual_limit
+#print axioms Manin.unitary_residual_limit
+#check Manin.unitary_prime_weight
+#print axioms Manin.unitary_prime_weight
+#check Manin.unitary_log_weight
+#print axioms Manin.unitary_log_weight
+#check Manin.unitary_marking_linear
+#print axioms Manin.unitary_marking_linear
+#check Manin.unitary_original_top
+#print axioms Manin.unitary_original_top
+#check Manin.unitary_div_weights
+#print axioms Manin.unitary_div_weights
