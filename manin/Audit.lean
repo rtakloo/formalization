@@ -430,7 +430,44 @@ run_cmd do
     `Manin.local_gluing_tag,
     `Manin.local_contacts_eq,
     `Manin.local_disk_of_tag,
-    `Manin.local_atlas_mass]
+    `Manin.local_atlas_mass,
+    `Manin.proper_section_unique,
+    `Manin.proper_section_restrict,
+    `Manin.local_factor_of_residue,
+    `Manin.affine_section_lift,
+    `Manin.affine_generic_equiv,
+    `Manin.place_model_reduction_section,
+    `Manin.affine_residue_lift_iff,
+    `Manin.isOpen_affine_residue_fiber,
+    `Manin.affine_generic_image,
+    `Manin.generic_fiber_open,
+    `Manin.proper_reduction_action,
+    `Manin.generic_fiber_homeo,
+    `Manin.proper_reduction_chart,
+    `Manin.place_residue_isClopen,
+    `Manin.place_model_fiber,
+    `Manin.local_equation_span_at_residue,
+    `Manin.local_equation_order_iff,
+    `Manin.place_local_pullback,
+    `Manin.model_transition_eval,
+    `Manin.chart_overlap,
+    `Manin.model_contact_ideal,
+    `Manin.scheme_contact_stable,
+    `Manin.divisor_chart_iff,
+    `Manin.scheme_contact_in_chart,
+    `Manin.stratum_coverage,
+    `Manin.stratum_contacts,
+    `Manin.stratum_contact_mass,
+    `Manin.finite_scalarPoint_affine,
+    `Manin.finite_scalarPoint,
+    `Manin.place_stratum_cell,
+    `Manin.place_scheme_contact_mass,
+    `Manin.model_height,
+    `Manin.scheme_contact_height,
+    `Manin.divisor_ideal_transition,
+    `Manin.divisor_action_ideal,
+    `Manin.model_chart_density,
+    `Manin.proper_atlas_mass]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -983,3 +1020,40 @@ run_cmd do
 #check Manin.local_contacts_eq
 #check Manin.local_disk_of_tag
 #check Manin.local_atlas_mass
+#check Manin.proper_section_unique
+#check Manin.proper_section_restrict
+#check Manin.local_factor_of_residue
+#check Manin.affine_section_lift
+#check Manin.affine_generic_equiv
+#check Manin.place_model_reduction_section
+#check Manin.affine_residue_lift_iff
+#check Manin.isOpen_affine_residue_fiber
+#check Manin.affine_generic_image
+#check Manin.generic_fiber_open
+#check Manin.proper_reduction_action
+#check Manin.generic_fiber_homeo
+#check Manin.proper_reduction_chart
+#check Manin.place_residue_isClopen
+#check Manin.place_model_fiber
+#check Manin.local_equation_span_at_residue
+#check Manin.local_equation_order_iff
+#check Manin.place_local_pullback
+#check Manin.model_transition_eval
+#check Manin.chart_overlap
+#check Manin.model_contact_ideal
+#check Manin.scheme_contact_stable
+#check Manin.divisor_chart_iff
+#check Manin.scheme_contact_in_chart
+#check Manin.stratum_coverage
+#check Manin.stratum_contacts
+#check Manin.stratum_contact_mass
+#check Manin.finite_scalarPoint_affine
+#check Manin.finite_scalarPoint
+#check Manin.place_stratum_cell
+#check Manin.place_scheme_contact_mass
+#check Manin.model_height
+#check Manin.scheme_contact_height
+#check Manin.divisor_ideal_transition
+#check Manin.divisor_action_ideal
+#check Manin.model_chart_density
+#check Manin.proper_atlas_mass

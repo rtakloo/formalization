@@ -32,4 +32,6 @@ Measurability of the fiber and the zero test alone do not imply local constancy 
 
 ## Remaining comparisons
 
-Construct the integral affine charts of the compactification, with a normal variable defining the chosen boundary and no other boundary through the residue point. Identify the geometric fiber with these integral points and the open orbit with its punctured part. Verify the metric measure in these coordinates, including the local normalization in [the volume calculation](PlaceTubes.md). Establish the pole expression after spreading out, count the exceptional residue points uniformly, and identify the action on full reductions. The affine homeomorphism alone leaves the measure comparison open.
+[The proper model argument](ProperModel.md) gives the geometric fiber identification for a prescribed model and compatible affine point topology. It also constructs the order test from the pullback square for a divisor.
+
+Construct the integral affine charts of the compactification, with a normal variable defining the chosen boundary and no other boundary through the residue point. Identify the open orbit with the punctured part of each adapted chart. Verify the metric measure in these coordinates, including the local normalization in [the volume calculation](PlaceTubes.md). Establish the pole expression after spreading out, count the exceptional residue points uniformly, and identify the action on full reductions. The affine homeomorphism alone leaves the measure comparison open.

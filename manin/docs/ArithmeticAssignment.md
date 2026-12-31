@@ -1,6 +1,6 @@
 # Parallel assignment for the arithmetic branch
 
-The arithmetic team reports working on `manin/2612-37749-arithmetic` in `rtakloo/formalization`, starting at [ab268d2](https://github.com/rtakloo/formalization/commit/ab268d2b657cfff152b40cd2a4caef6307267986). Its publication and verification are separate from the main branch. The team reports work on narrow equivalence, finiteness and the group structure. A local branch report does not establish that a checkpoint has been published.
+The [arithmetic branch](https://github.com/rtakloo/formalization/tree/manin/2612-37749-arithmetic) began at [ab268d2](https://github.com/rtakloo/formalization/commit/ab268d2b657cfff152b40cd2a4caef6307267986). The arithmetic team has published [seven modules](https://github.com/rtakloo/formalization/commit/ee998bf6d08e98d8170913c85b5e96e8e97e2d02) followed by [three further modules](https://github.com/rtakloo/formalization/commit/97fc6a022f0fa3764614ab4e5b5b255582674370). The second checkpoint supplies the finite conductor proof. The ten files and 36 public theorem names await the combined bootstrap build and audit. The GRS specialization, full zeta residue limit and idèle quotient comparison remain explicit inputs.
 
 ## Scope
 

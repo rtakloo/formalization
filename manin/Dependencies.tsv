@@ -1096,7 +1096,7 @@ shell-fraction	lemma	checked	Lemma 6.3	Manin.shell_exceptional_fraction	-	Bound 
 shell-count	lemma	checked	Lemma 6.3	Manin.shell_point_lower	-	A square root error gives the required lower bound at large primes
 shell-bad	lemma	checked	Lemma 6.3	Manin.shell_bad_probability	tube-probability,tube-bad,shell-fraction	Normalized probability of the complement of the good fibers
 shell-tube	reduction	checked	Lemma 6.3	Manin.shell_tube_bounds	shell-count,tube-probability,shell-bad,shell-both	Both estimates on the normalized tube from chart data and uniform point estimates
-tube-model	data	open	Lemma 6.2	Manin.LocalModelDisk	local-fibers,local-orders,vchart-place-tube,vchart-place-measure,etale-place,etale-frame,etale-order,etale-overlap,edisk-metric,edisk-atlas	Construct smooth integral charts with the uncorrected local measure, second reduction and integral translation law
+tube-model	data	open	Lemma 6.2	Manin.ModelFiberChart	local-fibers,local-orders,vchart-place-tube,vchart-place-measure,etale-place,etale-frame,etale-order,etale-overlap,edisk-metric,edisk-atlas,model-atlas-mass,model-volume,model-cell,model-stable,model-order-test,model-contact-ideal,model-place-local,model-height-chart,model-action-ideal	Construct adapted charts for the spread of the compactification with the raw metric comparison and integral actions preserving the stratum and divisor
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
 shell-model	data	open	Lemma 6.3	Manin.PadicDisk	nil-completion,pdisk-frame,pdisk-raw,pdisk-compact-tube,pdisk-relative,pdisk-height,pdisk-stable,pchart-tube,pdisk-joint-limit,pdisk-joint-quotient,pchart-series,tube-model,tube-condition,tube-lift,tate-additive,gl-deleted,etale-padic-principal,etale-padic-unramified,etale-padic-continuity	Match the raw measure to the integral metric charts and identify the character, regular numerators and uniform point counts on the selected component
 shell-application	paper	open	Lemma 6.3	-	shell-model,padic-two,padic-standard-two,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
@@ -1657,3 +1657,65 @@ edisk-tag	lemma	checked	Lemma 6.2	Manin.local_gluing_tag	-	The tag of the glued 
 edisk-union	lemma	checked	Lemma 6.2	Manin.local_contacts_eq	edisk-tag	Identify the union of local first-contact sets with the tube of the tagged reduction
 edisk-tagged	lemma	checked	Lemma 6.2	Manin.local_disk_of_tag	edisk-tag,edisk-model	Obtain the coordinate law above a tag from its individual geometric fiber comparison
 edisk-atlas	reduction	checked	Lemma 6.2	Manin.local_atlas_mass	edisk-glue,edisk-union,tube-clopen,vchart-model,edisk-tagged,vchart-clopen	Derive clopenness and normalized tube mass from the separate disjoint full-fiber comparisons
+model-section	lemma	checked	Lemma 6.2	Manin.proper_section_unique	-	Properness gives a unique integral section above a point over the fraction field
+model-restrict	lemma	checked	Lemma 6.2	Manin.proper_section_restrict	model-section	Restricting the integral extension to the generic point recovers the original point
+model-factor	lemma	checked	Lemma 6.2	Manin.local_factor_of_closedPoint	-	A section factors uniquely through an open neighborhood of the image of the closed point
+model-factor-residue	lemma	checked	Lemma 6.2	Manin.local_factor_of_residue	model-factor	Recover the prescribed residue factorization after lifting to the open chart
+model-affine-section	lemma	checked	Lemma 6.2	Manin.affine_section_exists	-	An affine point defines a section in the prescribed reduction fiber
+model-affine-lift	lemma	checked	Lemma 6.2	Manin.affine_section_lift	model-factor-residue,etale-point-ext	Every integral section over that residue admits a unique chart homomorphism
+model-section-equiv	lemma	checked	Lemma 6.2	Manin.affine_section_equiv	model-affine-section,model-affine-lift	Identify integral sections in the fiber with chart points
+model-generic-equiv	lemma	checked	Lemma 6.2	Manin.affine_generic_equiv	model-section-equiv,model-section	Transport the identification to the local field using the valuative criterion
+model-place-reduction	lemma	checked	Lemma 6.2	Manin.place_model_reduction_section	model-section	Compute all local reductions of the generic restriction of an integral section
+model-affine-lift-test	lemma	checked	Lemma 6.2	Manin.affine_residue_lift_iff	-	Integral values with prescribed residues assemble to a single ring homomorphism
+model-closed	lemma	checked	Lemma 6.2	Manin.isClosed_affine_residue_fiber	model-affine-lift-test	The affine congruence conditions are closed when residue classes are closed in the field
+model-open	lemma	checked	Lemma 6.2	Manin.isOpen_affine_residue_fiber	model-affine-lift-test	Finitely many generators suffice to see that the integral reduction fiber is open in an affine chart
+model-valuation	lemma	checked	Lemma 6.2	Manin.affine_value_continuous	-	Evaluation on any regular function is continuous on affine points
+model-value-open	lemma	checked	Lemma 6.2	Manin.affine_value_open	model-open,model-valuation	The affine reduction fiber is open in the pointwise topology
+model-image	lemma	checked	Lemma 6.2	Manin.affine_generic_image	model-factor-residue,model-section	The integral congruence locus maps onto the full geometric fiber
+model-fiber-open	lemma	checked	Lemma 6.2	Manin.generic_fiber_open	model-image,model-value-open	An open chart on field points gives openness of the model fiber
+model-action	lemma	checked	Lemma 6.2	Manin.section_point_action	-	Specialization of sections commutes with endomorphisms over the base
+model-action-inverse	lemma	checked	Lemma 6.2	Manin.proper_section_action	model-action,model-restrict	The unique proper extension is equivariant for the model action
+model-action-reduce	lemma	checked	Lemma 6.2	Manin.proper_reduction_action	model-action-inverse,model-action	Reduction of field points is compatible with base endomorphisms at every precision
+model-homeo	lemma	checked	Lemma 6.2	Manin.generic_fiber_homeo	model-generic-equiv,etale-point-continuity	A compact chart of integral points identifies homeomorphically with the geometric fiber
+model-chart-reduction	lemma	checked	Lemma 6.2	Manin.proper_reduction_chart	model-affine-section	Reduce the affine presentation of the field point to compute its geometric reductions
+model-place-embedding	lemma	checked	Lemma 6.2	Manin.place_integer_embedding	-	The completed integers embed openly in the local field
+model-place-residue	reduction	checked	Lemma 6.2	Manin.place_residue_isClopen	vchart-place-compact,vchart-kernel,vchart-clopen,model-place-embedding,vchart-residue	Every residue class is clopen in the ambient local field
+model-place-fiber	reduction	checked	Lemma 6.2	Manin.place_model_fiber	vchart-place-compact,vchart-kernel,vchart-clopen,etale-place,model-homeo,model-place-embedding,model-fiber-open,model-place-residue,model-chart-reduction,vchart-residue	For an affine étale chart over completed integers prove clopenness and identify all reductions of the geometric fiber
+model-localization	lemma	checked	Lemma 6.2	Manin.local_equation_span_of_localization	-	Equality of localized ideals persists under compatible evaluation
+model-away	lemma	checked	Lemma 6.2	Manin.local_equation_span_of_away	model-localization	Transfer ideal equality from a principal open on which the parameter is invertible
+model-residue-localize	lemma	checked	Lemma 6.2	Manin.local_equation_span_at_residue	model-localization	A residue test allows transfer of ideal equality at every integral lift
+model-ideal-test	lemma	checked	Lemma 6.2	Manin.local_equation_mod_iff	-	Equal principal ideals give the same quotient vanishing tests
+model-ideal-order	lemma	checked	Lemma 6.2	Manin.local_equation_order_iff	model-ideal-test	Equal principal ideals give the same exact orders
+model-ideal-norm	lemma	checked	Lemma 6.2	Manin.local_equation_norm	-	Equal principal ideals give equal norms under bounded evaluation in a normed field
+model-place-pullback	lemma	checked	Lemma 6.2	Manin.place_equation_pullback	model-away,model-ideal-test,model-ideal-norm	Compare equations evaluated at a finite place via a global affine map
+model-local-eval	lemma	checked	Lemma 6.2	Manin.local_pullback_eval_comp	-	Extend evaluation to the principal open containing the residue point
+model-local-unique	lemma	checked	Lemma 6.2	Manin.local_pullback_eval_unique	model-local-eval	Uniqueness of the extension to the localization
+model-local-span	lemma	checked	Lemma 6.2	Manin.local_pullback_span_of_extension	-	Transfer an equation ideal along a homomorphism defined on a principal open
+model-local-residue	lemma	checked	Lemma 6.2	Manin.local_pullback_span	model-local-span,model-local-eval	Apply the transfer simultaneously to points with the specified reduction
+model-place-norm	lemma	checked	Lemma 6.2	Manin.place_local_norm_of_span	model-ideal-norm	Equality of principal ideals preserves the finite-place absolute value
+model-place-local	reduction	checked	Lemma 6.2	Manin.place_local_pullback	model-local-residue,model-ideal-test,model-ideal-order,model-place-norm	Compare vanishing tests and norms using a transition defined only on the overlap
+model-transition	lemma	checked	Lemma 6.2	Manin.model_transition_eval	-	Determine the evaluation in the second chart using the generic point and localized transition
+model-transition-span	lemma	checked	Lemma 6.2	Manin.model_transition_span	model-transition,model-local-eval,model-local-residue	Equality of equation ideals on an overlap implies equality of the two evaluated principal ideals
+model-overlap	lemma	checked	Lemma 6.2	Manin.chart_overlap	-	Construct a principal open supporting an affine transition at a common residue point
+model-contact-ideal	lemma	checked	Lemma 6.2	Manin.model_contact_ideal	model-overlap,model-transition-span	Obtain equality of evaluated principal ideals by shrinking the source chart
+model-factor-map	lemma	checked	Lemma 6.2	Manin.model_factors_map	-	A compatible endomorphism preserves factorization
+model-factor-iff	lemma	checked	Lemma 6.2	Manin.model_factors_iff	model-factor-map	Compatible lifts of a model automorphism and its inverse preserve and reflect factorization
+model-stable	lemma	checked	Lemma 6.2	Manin.scheme_contact_stable	model-action-reduce,model-factor-iff	Automorphisms preserving both the smooth stratum and the divisor stabilize first contact
+model-divisor	lemma	checked	Lemma 6.2	Manin.divisor_chart_iff	-	On a principal chart the factorization test for a divisor is equation vanishing over every coefficient ring
+model-disjoint	lemma	checked	Lemma 6.2	Manin.generic_fiber_disjoint	-	Different residue points give disjoint fibers
+model-order-test	lemma	checked	Lemma 6.2	Manin.scheme_contact_in_chart	model-chart-reduction,model-divisor	On the smooth stratum detect first contact by the normal equation modulo the square
+model-stratum-disjoint	lemma	checked	Lemma 6.2	Manin.stratum_disjoint	model-disjoint	Distinct points of an immersed stratum give disjoint fibers
+model-stratum-cover	lemma	checked	Lemma 6.2	Manin.stratum_coverage	-	The fibers indexed by the actual residue-field points cover the first reduction condition
+model-stratum-contact	lemma	checked	Lemma 6.2	Manin.stratum_contacts	model-stratum-cover	Identify the scheme-theoretic tube with the union tested on the individual fibers
+model-stratum-mass	lemma	checked	Lemma 6.2	Manin.stratum_contact_mass	model-stratum-contact,edisk-atlas,model-stratum-disjoint	Normalize the tube measure from density laws over the stratum points
+model-finite-affine	lemma	checked	Lemma 6.2	Manin.finite_scalarPoint_affine	-	Count finitely many scalar points on an affine chart by the images of finitely many generators
+model-finite	lemma	checked	Lemma 6.2	Manin.finite_scalarPoint	model-finite-affine	A finite affine subcover gives finiteness of all points over the specified finite field
+model-cell	reduction	checked	Lemma 6.2	Manin.place_stratum_cell	edisk-place,model-place-fiber,model-divisor,etale-frame,vchart-place-compact	Construct the geometric coordinates and the second-reduction test before applying the metric comparison
+model-volume	reduction	checked	Lemma 6.2	Manin.place_scheme_contact_mass	model-finite,vchart-kernel,model-stratum-mass,vchart-residue,vchart-place-compact	Prove clopenness and the normalized volume formula in terms of the actual finite stratum cardinality
+model-height	lemma	checked	Lemma 6.2	Manin.model_height	etale-order,etale-frame	Derive the contribution of all model equations to the vector and scalar heights
+model-height-chart	lemma	checked	Lemma 6.2	Manin.scheme_contact_height	model-order-test,model-height	Apply the scheme contact test to the height calculation on the chosen chart
+model-quotient-test	lemma	checked	Lemma 6.2	Manin.principal_ideal_by_quotients	-	Vanishing over every quotient determines a principal ideal
+model-divisor-ideal	lemma	checked	Lemma 6.2	Manin.divisor_ideal_transition	model-quotient-test,model-divisor,model-factor-iff	Scheme-theoretic invariance identifies the equation ideals under a chart transition
+model-action-ideal	lemma	checked	Lemma 6.2	Manin.divisor_action_ideal	model-contact-ideal,model-divisor-ideal	A model action preserving a divisor gives equal equation ideals on the two integral lifts
+model-atlas-density	lemma	checked	Lemma 6.2	Manin.model_chart_density	model-cell,vchart-place-compact	Derive the full geometric fiber comparison from an adapted chart and metric formula
+model-atlas-mass	lemma	checked	Lemma 6.2	Manin.proper_atlas_mass	model-volume,model-atlas-density	Apply the normalized first-contact formula on the proper model from compatible adapted charts
