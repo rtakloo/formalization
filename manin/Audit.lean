@@ -783,3 +783,34 @@ run_cmd do
 #print axioms Manin.unitary_local_ratio
 #check Manin.unitary_away_integral
 #print axioms Manin.unitary_away_integral
+#check Manin.unitary_gaussian_schwartz
+#print axioms Manin.unitary_gaussian_schwartz
+#check Manin.unitary_schwartz_mul_pow
+#print axioms Manin.unitary_schwartz_mul_pow
+#check Manin.unitary_real_schwartz
+#print axioms Manin.unitary_real_schwartz
+#check Manin.unitary_complex_schwartz
+#print axioms Manin.unitary_complex_schwartz
+#check Manin.unitary_tensor_schwartz
+#print axioms Manin.unitary_tensor_schwartz
+#check Manin.unitary_gaussian_tensor
+#print axioms Manin.unitary_gaussian_tensor
+#check Manin.UnitaryCylinderTransport
+#check Manin.unitary_real_box
+#print axioms Manin.unitary_real_box
+#check Manin.unitary_complex_box
+#print axioms Manin.unitary_complex_box
+#check Manin.unitaryCylinder_measurable
+#print axioms Manin.unitaryCylinder_measurable
+#check Manin.unitaryCylinder_eventually
+#print axioms Manin.unitaryCylinder_eventually
+#check Manin.unitary_exhaust
+#print axioms Manin.unitary_exhaust
+#check Manin.unitary_compact_tail
+#print axioms Manin.unitary_compact_tail
+#check Manin.unitary_box_mass
+#print axioms Manin.unitary_box_mass
+#check Manin.unitary_local_L1
+#print axioms Manin.unitary_local_L1
+#check Manin.unitary_transport_factorization
+#print axioms Manin.unitary_transport_factorization

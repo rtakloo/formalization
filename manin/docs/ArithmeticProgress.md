@@ -216,3 +216,23 @@ In `UnitaryStrata.lean`, `unitary_finite_haar` constructs a Haar measure giving 
 In `UnitaryLayer.lean`, the local twist uses the actual character and norm on the single-place insertion. `unitary_local_norm_one` and `unitary_local_ratio` identify their values independently of uniformizer. At every prime dividing the modulus, regardless of multiplicity, `unitary_omitted_integral` reduces the inverse-character test to the unit indicator, with both integrals one. For Re(s) > 0, unramifiedness and unit modulus suffice for `unitary_away_integral`. It proves integrability by summing the integrals of the norms on the strata, the value `unitaryShell` and the absolute value integral 1/(1 − N(P)^(−Re(s))). There is no additional literature input.
 
 A17 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1117 public theorems and checked 1699 references across 2151 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A18 · done · additive Schwartz tests
+
+Read bootstrap `199b96538726a59f83f4cac7de3fb2f40e58e9e9` under RUN with arithmetic parent `604eb987d7e77eafd97c430c2ac9721ecc4175fe`.
+
+In `UnitarySchwartz.lean`, `unitary_gaussian_schwartz` bounds every derivative by induction using the linear logarithmic derivative. `unitary_schwartz_mul_pow` permits polynomial factors from real-linear complex forms. `unitary_real_schwartz` and `unitary_complex_schwartz` treat both parities and every integer angular exponent on the underlying real vector spaces, using the original polynomial formulas even at zero.
+
+In `UnitaryTensor.lean`, `unitary_tensor_schwartz` applies a real linear equivalence to the Euclidean product, scaling complex coordinates by √2 to recover the exponent −2π. The proof allows either finite index type to be empty. `unitary_gaussian_tensor` identifies the actual infinite test at every point in mixed coordinates. These additive Schwartz results use no analytic assumptions and are separate from the A13–A14 multiplicative integrals.
+
+## A19 · done · finite cylinder transport and exhaustion
+
+Read bootstrap `199b96538726a59f83f4cac7de3fb2f40e58e9e9` under RUN with arithmetic parent `604eb987d7e77eafd97c430c2ac9721ecc4175fe`.
+
+In `UnitaryBox.lean` the annuli of radii 1 through exp(1) have mass 2 for dx/|x| and 4π for 2 dx dy/r². `unitary_box_mass` matches their product to the global normalization, with finite unit masses one by A17. In `UnitaryTail.lean`, `unitary_compact_tail` kills the entire subgroup of local units with identity omitted and infinite components. In `UnitaryExhaust.lean`, `unitary_exhaust` proves convergence of integrals over the increasing cylinders for any integrable function on the idèles. Each cylinder leaves the archimedean and omitted components free and requires unit valuation outside the finite set of additional primes.
+
+In `UnitaryTransport.lean`, `unitary_local_L1` proves integrability of the true local factors. The remaining `UnitaryCylinderTransport` is a finite-coordinate change of variables for the global integral restricted to each cylinder. It requires factoring the tensor, character and norm in those coordinates and transporting regular Haar measure to the finite factors and compact unit tail with its probability measure. Its hypotheses include the proven tail identity, the individual integrability statements and the matching box normalization. Its conclusion contains only finite products of actual local integrals. See [Tate §§3.3 and 4.5](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf) for the restricted product method. The specialized transport statement is an explicit input.
+
+`unitary_transport_factorization` uses A17 on the distinct divisors and the additional finite coordinates, then takes the limit by dominated convergence using the given global integrability. The A09 shell product uses full zeta convergence. The resulting `UnitaryFactorization` retains archimedean integrals for evaluation by A13–A14. No infinite product identity or local integral value is a transport premise.
+
+A18 and A19 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1132 public theorems and checked 1724 references across 2193 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
