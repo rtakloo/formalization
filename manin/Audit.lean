@@ -39,6 +39,233 @@ run_cmd do
   let unique := roots.foldl (fun (ns : NameSet) n => ns.insert n) {}
   logInfo m!"Audited {unique.toList.length} distinct declarations in {roots.size} module entries. Axioms {s.axioms}"
 
+  -- Print the designated reports as a batch. Use the closure already discovered
+  -- by the stock collector, including private and generated declarations.
+  let requested : Array Name := #[
+    `Manin.count_asymptotic_of_truncation,
+    `Manin.isCompact_dualSlice,
+    `Manin.count_asymptotic_of_intervalTests_and_boxes,
+    `Manin.count_and_closure_of_formula5,
+    `Manin.jointLimit_of_chart,
+    `Manin.sectionFour_of_localizedMeasures,
+    `Manin.sectionFour_of_vagueProducts,
+    `Manin.vagueProducts_of_translated,
+    `Manin.sectionFour_of_translated_and_smoothing,
+    `Manin.sectionFour_of_generators,
+    `Manin.moving_and_compact_of_comparison,
+    `Manin.commonLimits_of_comparison,
+    `Manin.commonLimits_of_shiftedComparison,
+    `Manin.movingFormula4_of_shiftedComparison,
+    `Manin.commonLimits_of_adelicComparison,
+    `Manin.movingFormula4_of_adelicComparison,
+    `Manin.integral_groupWeight,
+    `Manin.upper_of_groupBoundary,
+    `Manin.commonLimits_of_periodComparison,
+    `Manin.vagueSlice_of_translated,
+    `Manin.tendsto_ray_series_of_power_saving,
+    `Manin.tendsto_hecke_series,
+    `Manin.uniform_place_bound,
+    `Manin.exceptional_place_bound,
+    `Manin.uniform_place_boxes,
+    `Manin.tendsto_coprime_series,
+    `Manin.tendsto_numberField_series,
+    `Manin.tendsto_deleted_prime_series,
+    `Manin.regularizedLimit_of_prime_contacts,
+    `Manin.corrected_mass,
+    `Manin.partitionVariationLE_limit,
+    `Manin.partitionVariationLE_error,
+    `Manin.regularProduct_perm,
+    `Manin.regularProduct_cancel_localInverse,
+    `Manin.atomicInverse_apply,
+    `Manin.respectsLowerSets_of_tendsto,
+    `Manin.kernelMeasure_orthant_of_uniformSetLimit,
+    `Manin.eventually_ideal_sum_stable,
+    `Manin.tendsto_corrected_action,
+    `Manin.translated_limit_of_exhaustion,
+    `Manin.exists_tensor_limit,
+    `Manin.regularProduct_localInverse_expansion,
+    `Manin.eventually_inverse_eq_ideal,
+    `Manin.volumeBoxBound_of_majorants,
+    `Manin.translatedMajorants_of_cylinders,
+    `Manin.translated_twist_of_cylinders,
+    `Manin.goodFactors_of_contacts,
+    `Manin.finiteVolumeLimit_of_euler,
+    `Manin.eulerIndexing_of_finsupp,
+    `Manin.volumeBoxBound_of_cylinders,
+    `Manin.twisted_limit_of_cylinders,
+    `Manin.existsUnique_restricted_ambient,
+    `Manin.restrictedMeasure_marginal,
+    `Manin.restrictedMeasure_cylinderFormula,
+    `Manin.volumeBoxBound_restricted,
+    `Manin.twisted_limit_restricted,
+    `Manin.prod_idealExponentEquiv,
+    `Manin.finiteVolumeLimit_of_contacts,
+    `Manin.log_idealNorm_eq_sum,
+    `Manin.idealWeight_eq_prod,
+    `Manin.volumeBoxBound_of_contacts,
+    `Manin.twisted_volume_of_contacts,
+    `Manin.exists_primeListing,
+    `Manin.dvd_primeModulus_iff,
+    `Manin.primeIndexEquiv_absNorm,
+    `Manin.eulerCoordinate_of_rayClassEstimate,
+    `Manin.eulerCoordinate_hecke,
+    `Manin.validRow_arithmetic,
+    `Manin.contactSeries_of_localEstimate,
+    `Manin.volumeBoxBound_of_rows,
+    `Manin.twisted_volume_of_rows,
+    `Manin.validRow_of_primeSupport,
+    `Manin.rayResidue_primeModulus_complex,
+    `Manin.boxMeasure_eq_of_compact_tests,
+    `Manin.tendsto_degreeOne_count,
+    `Manin.rayResidue_largerModulus_complex,
+    `Manin.hasProd_mass_of_contacts,
+    `Manin.kernelMeasure_of_limit,
+    `Manin.borelExpansion_of_fields,
+    `Manin.volumeBoxBound_of_fields,
+    `Manin.twisted_volume_of_fields,
+    `Manin.twisted_volume_of_fields_zero,
+    `Manin.hasSum_heckeCoeff,
+    `Manin.hecke_cancellation_of_tate,
+    `Manin.twistInput_of_tate,
+    `Manin.relativePrime_equal_norm_iff,
+    `Manin.order_ratio_of_determinant_errors,
+    `Manin.phase_integral_of_branchLifts,
+    `Manin.localEstimates_of_goodReduction,
+    `Manin.boundaryVolumeLimit_of_products,
+    `Manin.untwistedLimit_of_boundary,
+    `Manin.volumeBoxBound_transport,
+    `Manin.tendsto_volume_transport,
+    `Manin.norm_open_count_error,
+    `Manin.pairedEstimates_of_goodReduction,
+    `Manin.normalizedFactor_eq_artin,
+    `Manin.artin_main_term,
+    `Manin.unramified_volume_of_fields,
+    `Manin.tendsto_field_zero_of_purity,
+    `Manin.localInputs_of_placeData,
+    `Manin.volume_of_productModel,
+    `Manin.adelicVolume_of_productModels,
+    `Manin.volumeInputs_of_productModels,
+    `Manin.uniform_deletion_tail_of_inv_sq,
+    `Manin.uniform_nonintegral_mass,
+    `Manin.peyre_test_integral,
+    `Manin.exists_peyre_mass_of_artin,
+    `Manin.productFactors_of_peyre,
+    `Manin.volume_of_peyre_models,
+    `Manin.additive_map_of_layer,
+    `Manin.first_layer_contraction,
+    `Manin.layer_commutator,
+    `Manin.cofinite_localLayer,
+    `Manin.cofinite_higher_contraction,
+    `Manin.integrable_unitary_orbit,
+    `Manin.central_phase_on_translated_average,
+    `Manin.higher_slice_contraction,
+    `Manin.integral_prod_weighted_slice_replace,
+    `Manin.sliceProduct_bounds,
+    `Manin.integral_slice_independent,
+    `Manin.exists_slice_product_lt,
+    `Manin.slice_vanishing,
+    `Manin.exists_slice_cylinder_partition,
+    `Manin.cylinderInduction_of_lower_stage,
+    `Manin.layerBCH_of_expansion,
+    `Manin.log_additive_mod_derived_of_expansion,
+    `Manin.tendsto_mass_of_lower_stage,
+    `Manin.slice_vanishing_of_lower_stage,
+    `Manin.slice_orbit_independent,
+    `Manin.exists_slice_operators,
+    `Manin.slice_action_step,
+    `Manin.slice_eval_of_action,
+    `Manin.integral_sliceProduct,
+    `Manin.slice_phase_limit,
+    `Manin.lower_stage_of_scalar,
+    `Manin.lower_stage_all_continuous,
+    `Manin.averaging_of_stage_induction,
+    `Manin.phase_limit_of_slices,
+    `Manin.averaging_of_phase_slices,
+    `Manin.slice_density_integral,
+    `Manin.exists_finite_level_of_action,
+    `Manin.orbit_mem_fourier_closure,
+    `Manin.central_stage_span,
+    `Manin.centralAction_of_chart,
+    `Manin.averaging_of_centralActions,
+    `Manin.contactTube_stable,
+    `Manin.contactTube_height,
+    `Manin.measureReal_contactTube_of_equal_parts,
+    `Manin.relative_mass_contactTube,
+    `Manin.split_contact_rate,
+    `Manin.cond_real_tube_point_lift,
+    `Manin.shell_phase_shifts,
+    `Manin.shell_coset_estimate,
+    `Manin.shell_two_estimates,
+    `Manin.shell_tube_bounds,
+    `Manin.nil_scalar_of_volume,
+    `Manin.nil_mean_of_centralActions,
+    `Manin.nil_box_uniform_bound,
+    `Manin.nil_box_compact,
+    `Manin.nil_groupWeight_variation,
+    `Manin.hasCompactSupport_groupWeight,
+    `Manin.nil_group_equicontinuous,
+    `Manin.nil_unfold,
+    `Manin.nil_uniform_of_unfold,
+    `Manin.nil_uniform_groupWeight,
+    `Manin.nil_box_of_volume,
+    `Manin.nil_mean_and_uniform,
+    `Manin.slice_divergence_of_split_contact,
+    `Manin.sliceSplit_of_window_action,
+    `Manin.admissible_slice_average,
+    `Manin.exists_tube_labels,
+    `Manin.exists_tube_operator,
+    `Manin.phaseSlices_of_local,
+    `Manin.sliceAt_of_tube,
+    `Manin.sliceAt_empty,
+    `Manin.nil_phases_of_split,
+    `Manin.nil_deep_translated,
+    `Manin.nil_counting_of_uniform,
+    `Manin.untwistedLimit_of_lifted_coordinates,
+    `Manin.isOpenPosMeasure_smul_infinitePi,
+    `Manin.nil_counting_of_actions,
+    `Manin.split_reciprocals_of_density]
+  -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
+  -- environment, not the elaborator or the source-level dependency graph.
+  let deps (c : Name) : Array Name :=
+    match env.checked.get.find? c with
+    | some (.defnInfo v)   => v.type.getUsedConstants ++ v.value.getUsedConstants
+    | some (.thmInfo v)    => v.type.getUsedConstants ++ v.value.getUsedConstants
+    | some (.opaqueInfo v) => v.type.getUsedConstants ++ v.value.getUsedConstants
+    | some (.ctorInfo v)   => v.type.getUsedConstants
+    | some (.recInfo v)    => v.type.getUsedConstants
+    | some (.inductInfo v) => v.type.getUsedConstants ++ v.ctors.toArray
+    | some (.axiomInfo _) | some (.quotInfo _) | none => #[]
+  let visited := s.visited.toList
+  let mut parents : Std.HashMap Name (List Name) := {}
+  for c in visited do
+    for d in deps c do
+      parents := parents.alter d (fun old => some (c :: old.getD []))
+  -- For each axiom separately compute all its ancestors as a least fixed
+  -- point. Reaching a cycle from any one of its nodes reaches every node.
+  let mut reaches : Array (Name × Std.HashSet Name) := #[]
+  for a in s.axioms do
+    let mut seen : Std.HashSet Name := {}
+    let mut todo := [a]
+    for _ in [:visited.length + 1] do
+      if todo.isEmpty then break
+      let mut next := []
+      for c in todo do
+        if seen.contains c then continue
+        seen := seen.insert c
+        for p in parents[c]?.getD [] do
+          next := p :: next
+      todo := next
+    unless todo.isEmpty do throwError "Axiom propagation did not stabilize for {a}"
+    reaches := reaches.push (a, seen)
+  for n in requested do
+    unless unique.contains n && (env.checked.get.find? n).isSome do
+      throwError "Not an audited project declaration: {n}"
+    let axs := reaches.filterMap fun (a, seen) => if seen.contains n then some a else none
+    if axs.isEmpty then
+      logInfo m!"'{n}' does not depend on any axioms"
+    else
+      logInfo m!"'{n}' depends on axioms: {axs.qsort Name.lt |>.toList}"
+
 /- Check direct references between registered theorem types and proof terms.
 The work plan may record intermediate steps or extra prerequisites.
 This check intentionally follows register paths through open data nodes too.
@@ -88,185 +315,111 @@ run_cmd do
 #check Manin.count_asymptotic_of_formula5
 #check Manin.formula5_of_truncation
 #check Manin.count_asymptotic_of_truncation
-#print axioms Manin.count_asymptotic_of_truncation
-#print axioms Manin.isCompact_dualSlice
 #check Manin.formula5_of_intervalTests_and_boxes
 #check Manin.count_asymptotic_of_intervalTests_and_boxes
-#print axioms Manin.count_asymptotic_of_intervalTests_and_boxes
 #check Manin.formula5_of_comparison
 #check Manin.count_and_closure_of_formula5
-#print axioms Manin.count_and_closure_of_formula5
 #check Manin.jointLimit_of_chart
-#print axioms Manin.jointLimit_of_chart
 #check Manin.sectionFour_of_localizedMeasures
-#print axioms Manin.sectionFour_of_localizedMeasures
 #check Manin.count_upper_of_smoothing
 #check Manin.sectionFour_of_vagueProducts
-#print axioms Manin.sectionFour_of_vagueProducts
 #check Manin.vagueProducts_of_translated
-#print axioms Manin.vagueProducts_of_translated
 #check Manin.sectionFour_of_translated
 #check Manin.sectionFour_of_translated_and_smoothing
-#print axioms Manin.sectionFour_of_translated_and_smoothing
 #check Manin.sectionFour_of_generators
-#print axioms Manin.sectionFour_of_generators
 #check Manin.translatedAlong_of_family
 #check Manin.formula4Along_of_translated
 #check Manin.moving_and_compact_of_comparison
 #check Manin.commonLimits_of_comparison
 #print Manin.CommonLimits
-#print axioms Manin.moving_and_compact_of_comparison
-#print axioms Manin.commonLimits_of_comparison
 #check Manin.tendsto_jointSum
 #check Manin.translatedAlong_of_metricShift
 #check Manin.commonLimits_of_shiftedComparison
 #check Manin.movingFormula4_of_shiftedComparison
 #print Manin.MetricShift
-#print axioms Manin.commonLimits_of_shiftedComparison
-#print axioms Manin.movingFormula4_of_shiftedComparison
 #check Manin.sum_integral_brauer_box
 #check Manin.meanLimit_of_untwisted
 #check Manin.commonLimits_of_adelicComparison
 #check Manin.movingFormula4_of_adelicComparison
-#print axioms Manin.commonLimits_of_adelicComparison
-#print axioms Manin.movingFormula4_of_adelicComparison
 #check Manin.integral_groupWeight
 #check Manin.upper_of_groupVolume
 #check Manin.upper_of_groupBoundary
 #check Manin.exists_rightLevel_bump
 #check Manin.commonLimits_of_periodComparison
-#print axioms Manin.integral_groupWeight
-#print axioms Manin.upper_of_groupBoundary
-#print axioms Manin.commonLimits_of_periodComparison
 #check Manin.map_inverseHeightMeasure
 #check Manin.integral_limitSlice
 #check Manin.sliceConvergence_of_tripleTests
 #check Manin.vagueSlice_of_translated
 #print Manin.SliceConvergence
-#print axioms Manin.vagueSlice_of_translated
 #check Manin.tendsto_ideal_series
 #check Manin.tendsto_ray_series_of_power_saving
 #check Manin.tendsto_hecke_series
 #check Manin.uniform_place_bound
 #check Manin.exceptional_place_bound
-#print axioms Manin.tendsto_ray_series_of_power_saving
-#print axioms Manin.tendsto_hecke_series
-#print axioms Manin.uniform_place_bound
-#print axioms Manin.exceptional_place_bound
 #check Manin.uniform_place_boxes
-#print axioms Manin.uniform_place_boxes
 #check Manin.tendsto_coprime_series
 #check Manin.tendsto_numberField_series
 #print Manin.RayClassEstimate
-#print axioms Manin.tendsto_coprime_series
-#print axioms Manin.tendsto_numberField_series
 #check Manin.ideal_totient_ratio
 #check Manin.tendsto_deleted_prime_series
-#print axioms Manin.tendsto_deleted_prime_series
 #check Manin.regularizedLimit_of_prime_contacts
-#print axioms Manin.regularizedLimit_of_prime_contacts
 #check Manin.corrected_mass
-#print axioms Manin.corrected_mass
 #check Manin.partitionVariationLE_limit
-#print axioms Manin.partitionVariationLE_limit
 #check Manin.partitionVariationLE_error
-#print axioms Manin.partitionVariationLE_error
 #check Manin.regularProduct_perm
-#print axioms Manin.regularProduct_perm
 #check Manin.regularProduct_cancel_localInverse
-#print axioms Manin.regularProduct_cancel_localInverse
 #check Manin.atomicInverse_apply
-#print axioms Manin.atomicInverse_apply
 #check Manin.respectsLowerSets_of_tendsto
-#print axioms Manin.respectsLowerSets_of_tendsto
 #print Manin.RegularizedLimit
 #print Manin.PartitionVariationLE
 #print Manin.KernelMeasure
 #check Manin.kernelMeasure_orthant_of_uniformSetLimit
-#print axioms Manin.kernelMeasure_orthant_of_uniformSetLimit
 #check Manin.eventually_ideal_sum_stable
-#print axioms Manin.eventually_ideal_sum_stable
 #check Manin.tendsto_corrected_action
-#print axioms Manin.tendsto_corrected_action
 #check Manin.translated_limit_of_exhaustion
-#print axioms Manin.translated_limit_of_exhaustion
 #check Manin.exists_tensor_limit
-#print axioms Manin.exists_tensor_limit
 #check Manin.regularProduct_localInverse_expansion
-#print axioms Manin.regularProduct_localInverse_expansion
 #check Manin.eventually_inverse_eq_ideal
-#print axioms Manin.eventually_inverse_eq_ideal
 #check Manin.volumeBoxBound_of_majorants
-#print axioms Manin.volumeBoxBound_of_majorants
 #check Manin.translatedMajorants_of_cylinders
-#print axioms Manin.translatedMajorants_of_cylinders
 #check Manin.translated_twist_of_cylinders
-#print axioms Manin.translated_twist_of_cylinders
 #check Manin.goodFactors_of_contacts
-#print axioms Manin.goodFactors_of_contacts
 #check Manin.finiteVolumeLimit_of_euler
-#print axioms Manin.finiteVolumeLimit_of_euler
 #print Manin.CylinderFormula
 #print Manin.EulerIndexing
 #print Manin.GoodFactors
 #print Manin.FiniteVolumeLimit
 #check Manin.eulerIndexing_of_finsupp
-#print axioms Manin.eulerIndexing_of_finsupp
 #check Manin.volumeBoxBound_of_cylinders
-#print axioms Manin.volumeBoxBound_of_cylinders
 #check Manin.twisted_limit_of_cylinders
-#print axioms Manin.twisted_limit_of_cylinders
 #check Manin.existsUnique_restricted_ambient
-#print axioms Manin.existsUnique_restricted_ambient
 #check Manin.restrictedMeasure_marginal
-#print axioms Manin.restrictedMeasure_marginal
 #check Manin.restrictedMeasure_cylinderFormula
-#print axioms Manin.restrictedMeasure_cylinderFormula
 #check Manin.volumeBoxBound_restricted
-#print axioms Manin.volumeBoxBound_restricted
 #check Manin.twisted_limit_restricted
-#print axioms Manin.twisted_limit_restricted
 #check Manin.prod_idealExponentEquiv
-#print axioms Manin.prod_idealExponentEquiv
 #check Manin.finiteVolumeLimit_of_contacts
-#print axioms Manin.finiteVolumeLimit_of_contacts
 #print Manin.ContactSeries
 #print Manin.restrictedMeasure
 #check Manin.log_idealNorm_eq_sum
-#print axioms Manin.log_idealNorm_eq_sum
 #check Manin.idealWeight_eq_prod
-#print axioms Manin.idealWeight_eq_prod
 #check Manin.volumeBoxBound_of_contacts
-#print axioms Manin.volumeBoxBound_of_contacts
 #check Manin.twisted_volume_of_contacts
-#print axioms Manin.twisted_volume_of_contacts
 #print Manin.ValidRow
 #print Manin.LocalEstimate
 #print Manin.firstContact
 #check Manin.exists_primeListing
-#print axioms Manin.exists_primeListing
 #check Manin.dvd_primeModulus_iff
-#print axioms Manin.dvd_primeModulus_iff
 #check Manin.primeIndexEquiv_absNorm
-#print axioms Manin.primeIndexEquiv_absNorm
 #check Manin.eulerCoordinate_of_rayClassEstimate
-#print axioms Manin.eulerCoordinate_of_rayClassEstimate
 #check Manin.eulerCoordinate_hecke
-#print axioms Manin.eulerCoordinate_hecke
 #check Manin.validRow_arithmetic
-#print axioms Manin.validRow_arithmetic
 #check Manin.contactSeries_of_localEstimate
-#print axioms Manin.contactSeries_of_localEstimate
 #check Manin.volumeBoxBound_of_rows
-#print axioms Manin.volumeBoxBound_of_rows
 #check Manin.twisted_volume_of_rows
-#print axioms Manin.twisted_volume_of_rows
 #check Manin.validRow_of_primeSupport
-#print axioms Manin.validRow_of_primeSupport
 #check Manin.rayResidue_primeModulus_complex
-#print axioms Manin.rayResidue_primeModulus_complex
 #check Manin.boxMeasure_eq_of_compact_tests
-#print axioms Manin.boxMeasure_eq_of_compact_tests
 #print Manin.RowExpansion
 #print Manin.BorelExpansion
 #print Manin.FieldCountInput
@@ -276,27 +429,16 @@ run_cmd do
 #print Manin.TwistInput
 #print Manin.TwistBounds
 #check Manin.tendsto_degreeOne_count
-#print axioms Manin.tendsto_degreeOne_count
 #check Manin.rayResidue_largerModulus_complex
-#print axioms Manin.rayResidue_largerModulus_complex
 #check Manin.hasProd_mass_of_contacts
-#print axioms Manin.hasProd_mass_of_contacts
 #check Manin.kernelMeasure_of_limit
-#print axioms Manin.kernelMeasure_of_limit
 #check Manin.borelExpansion_of_fields
-#print axioms Manin.borelExpansion_of_fields
 #check Manin.volumeBoxBound_of_fields
-#print axioms Manin.volumeBoxBound_of_fields
 #check Manin.twisted_volume_of_fields
-#print axioms Manin.twisted_volume_of_fields
 #check Manin.twisted_volume_of_fields_zero
-#print axioms Manin.twisted_volume_of_fields_zero
 #check Manin.hasSum_heckeCoeff
-#print axioms Manin.hasSum_heckeCoeff
 #check Manin.hecke_cancellation_of_tate
-#print axioms Manin.hecke_cancellation_of_tate
 #check Manin.twistInput_of_tate
-#print axioms Manin.twistInput_of_tate
 
 #print Manin.OrderFormulas
 #print Manin.ExceptionalCover
@@ -306,162 +448,124 @@ run_cmd do
 #print Manin.BranchSums
 #print Manin.BoundaryVolumeLimit
 #check Manin.relativePrime_equal_norm_iff
-#print axioms Manin.relativePrime_equal_norm_iff
 #check Manin.order_ratio_of_determinant_errors
-#print axioms Manin.order_ratio_of_determinant_errors
 #check Manin.phase_integral_of_branchLifts
-#print axioms Manin.phase_integral_of_branchLifts
 #check Manin.localEstimates_of_goodReduction
-#print axioms Manin.localEstimates_of_goodReduction
 #check Manin.boundaryVolumeLimit_of_products
-#print axioms Manin.boundaryVolumeLimit_of_products
 #check Manin.untwistedLimit_of_boundary
-#print axioms Manin.untwistedLimit_of_boundary
 #check Manin.volumeBoxBound_transport
-#print axioms Manin.volumeBoxBound_transport
 #check Manin.tendsto_volume_transport
-#print axioms Manin.tendsto_volume_transport
 #check Manin.norm_open_count_error
-#print axioms Manin.norm_open_count_error
 #check Manin.pairedEstimates_of_goodReduction
-#print axioms Manin.pairedEstimates_of_goodReduction
 #check Manin.normalizedFactor_eq_artin
-#print axioms Manin.normalizedFactor_eq_artin
 #check Manin.artin_main_term
-#print axioms Manin.artin_main_term
 
 #print Manin.PlaceData
 #print Manin.ProductFactors
 #print Manin.ProductModel
 #check Manin.unramified_volume_of_fields
-#print axioms Manin.unramified_volume_of_fields
 #check Manin.tendsto_field_zero_of_purity
-#print axioms Manin.tendsto_field_zero_of_purity
 #check Manin.localInputs_of_placeData
-#print axioms Manin.localInputs_of_placeData
 #check Manin.volume_of_productModel
-#print axioms Manin.volume_of_productModel
 #check Manin.adelicVolume_of_productModels
-#print axioms Manin.adelicVolume_of_productModels
 #check Manin.volumeInputs_of_productModels
-#print axioms Manin.volumeInputs_of_productModels
 #check Manin.uniform_deletion_tail_of_inv_sq
-#print axioms Manin.uniform_deletion_tail_of_inv_sq
 #check Manin.uniform_nonintegral_mass
-#print axioms Manin.uniform_nonintegral_mass
 #check Manin.peyre_test_integral
-#print axioms Manin.peyre_test_integral
 #check Manin.exists_peyre_mass_of_artin
-#print axioms Manin.exists_peyre_mass_of_artin
 #check Manin.productFactors_of_peyre
-#print axioms Manin.productFactors_of_peyre
 #check Manin.volume_of_peyre_models
-#print axioms Manin.volume_of_peyre_models
 
 #print Manin.LayerBCH
 #print Manin.LocalLayer
 #check Manin.additive_map_of_layer
-#print axioms Manin.additive_map_of_layer
 #check Manin.first_layer_contraction
-#print axioms Manin.first_layer_contraction
 #check Manin.layer_commutator
-#print axioms Manin.layer_commutator
 #check Manin.cofinite_localLayer
-#print axioms Manin.cofinite_localLayer
 #check Manin.cofinite_higher_contraction
-#print axioms Manin.cofinite_higher_contraction
 #check Manin.integrable_unitary_orbit
-#print axioms Manin.integrable_unitary_orbit
 #check Manin.central_phase_on_translated_average
-#print axioms Manin.central_phase_on_translated_average
 #check Manin.higher_slice_contraction
-#print axioms Manin.higher_slice_contraction
 #check Manin.integral_prod_weighted_slice_replace
-#print axioms Manin.integral_prod_weighted_slice_replace
 #check Manin.sliceProduct_bounds
-#print axioms Manin.sliceProduct_bounds
 #check Manin.integral_slice_independent
-#print axioms Manin.integral_slice_independent
 #check Manin.exists_slice_product_lt
-#print axioms Manin.exists_slice_product_lt
 #check Manin.slice_vanishing
-#print axioms Manin.slice_vanishing
 #print Manin.CylinderInduction
 #print Manin.LowerStageTests
 #check Manin.exists_slice_cylinder_partition
-#print axioms Manin.exists_slice_cylinder_partition
 #check Manin.cylinderInduction_of_lower_stage
-#print axioms Manin.cylinderInduction_of_lower_stage
 #print Manin.BCHExpansion
 #check Manin.layerBCH_of_expansion
-#print axioms Manin.layerBCH_of_expansion
 #check Manin.log_additive_mod_derived_of_expansion
-#print axioms Manin.log_additive_mod_derived_of_expansion
 #check Manin.tendsto_mass_of_lower_stage
-#print axioms Manin.tendsto_mass_of_lower_stage
 #check Manin.slice_vanishing_of_lower_stage
-#print axioms Manin.slice_vanishing_of_lower_stage
 
 #print Manin.ScalarStageTests
 #print Manin.SliceSplit
 #print Manin.PhaseSlices
 #check Manin.slice_orbit_independent
-#print axioms Manin.slice_orbit_independent
 #check Manin.exists_slice_operators
-#print axioms Manin.exists_slice_operators
 #check Manin.slice_action_step
-#print axioms Manin.slice_action_step
 #check Manin.slice_eval_of_action
-#print axioms Manin.slice_eval_of_action
 #check Manin.integral_sliceProduct
-#print axioms Manin.integral_sliceProduct
 #check Manin.slice_phase_limit
-#print axioms Manin.slice_phase_limit
 #check Manin.lower_stage_of_scalar
-#print axioms Manin.lower_stage_of_scalar
 #check Manin.lower_stage_all_continuous
-#print axioms Manin.lower_stage_all_continuous
 #check Manin.averaging_of_stage_induction
-#print axioms Manin.averaging_of_stage_induction
 #check Manin.phase_limit_of_slices
-#print axioms Manin.phase_limit_of_slices
 #check Manin.averaging_of_phase_slices
-#print axioms Manin.averaging_of_phase_slices
 
 #check Manin.slice_density_integral
-#print axioms Manin.slice_density_integral
 
 #print Manin.LevelAction
 #print Manin.CentralAction
 #print Manin.centralGenerators
 #check Manin.exists_finite_level_of_action
-#print axioms Manin.exists_finite_level_of_action
 #check Manin.orbit_mem_fourier_closure
-#print axioms Manin.orbit_mem_fourier_closure
 #check Manin.central_stage_span
-#print axioms Manin.central_stage_span
 #check Manin.centralAction_of_chart
-#print axioms Manin.centralAction_of_chart
 #check Manin.averaging_of_centralActions
-#print axioms Manin.averaging_of_centralActions
 #check Manin.contactTube_stable
-#print axioms Manin.contactTube_stable
 #check Manin.contactTube_height
-#print axioms Manin.contactTube_height
 #check Manin.measureReal_contactTube_of_equal_parts
-#print axioms Manin.measureReal_contactTube_of_equal_parts
 #check Manin.relative_mass_contactTube
-#print axioms Manin.relative_mass_contactTube
 #check Manin.split_contact_rate
-#print axioms Manin.split_contact_rate
 #check Manin.cond_real_tube_point_lift
-#print axioms Manin.cond_real_tube_point_lift
 #check Manin.shell_phase_shifts
-#print axioms Manin.shell_phase_shifts
 #check Manin.shell_coset_estimate
-#print axioms Manin.shell_coset_estimate
 #print Manin.ShellPoint
 #check Manin.shell_two_estimates
-#print axioms Manin.shell_two_estimates
 #check Manin.shell_tube_bounds
-#print axioms Manin.shell_tube_bounds
+
+#print Manin.nilWindow
+#print Manin.sliceLevel
+#print Manin.admissible
+#print Manin.SliceAt
+#check Manin.nil_scalar_of_volume
+#check Manin.nil_mean_of_centralActions
+#check Manin.nil_box_uniform_bound
+#check Manin.nil_box_compact
+#check Manin.nil_groupWeight_variation
+#check Manin.hasCompactSupport_groupWeight
+#check Manin.nil_group_equicontinuous
+#check Manin.nil_unfold
+#check Manin.nil_uniform_of_unfold
+#check Manin.nil_uniform_groupWeight
+#check Manin.nil_box_of_volume
+#check Manin.nil_mean_and_uniform
+#check Manin.slice_divergence_of_split_contact
+#check Manin.sliceSplit_of_window_action
+#check Manin.admissible_slice_average
+#check Manin.exists_tube_labels
+#check Manin.exists_tube_operator
+#check Manin.phaseSlices_of_local
+#check Manin.sliceAt_of_tube
+#check Manin.sliceAt_empty
+#check Manin.nil_phases_of_split
+#check Manin.nil_deep_translated
+#check Manin.nil_counting_of_uniform
+#check Manin.untwistedLimit_of_lifted_coordinates
+#check Manin.isOpenPosMeasure_smul_infinitePi
+#check Manin.nil_counting_of_actions
+#check Manin.split_reciprocals_of_density

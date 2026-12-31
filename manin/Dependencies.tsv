@@ -1011,7 +1011,7 @@ avg-evaluate	lemma	checked	Proposition 6.1	Manin.slice_eval_of_action	avg-realiz
 avg-phase-data	lemma	checked	Proposition 6.1	Manin.phase_limit_of_slices	avg-cont-rep,avg-cont-norm,avg-phase	Deduce the induction step on a generator from its phase and slice data
 avg-unipotent	lemma	checked	Proposition 6.1	Manin.averaging_of_phase_slices	avg-end,avg-phase-data	Deduce the two-test conclusion from scalar convergence and phase data at each stage
 avg-span	paper	open	Proposition 6.1	-	unipotent-action,coset-level,coset-action,fourier-stage	Identify compact central layers, level subgroups, quotient maps and rational lifts
-avg-slices	data	open	Proposition 6.1	Manin.PhaseSlices	avg-integral,avg-operators	Construct uniform data from the fixed rational map, divergence and local hypotheses before choosing the auxiliary test
+avg-slices	data	open	Proposition 6.1	Manin.PhaseSlices	avg-integral,avg-operators,slice-assemble,slice-adm-pullback	Construct uniform data from the fixed rational map, divergence and local hypotheses before choosing the auxiliary test
 avg-density	lemma	checked	Proposition 6.1	Manin.slice_density_integral	-	Split an integrable test by pushing forward the weighted product measure
 fourier-one	lemma	checked	Proposition 6.1	Manin.phaseCharacters_one	-	The constant function one is a unitary character
 fourier-mul	lemma	checked	Proposition 6.1	Manin.phaseCharacters_mul	-	Characters are closed under pointwise products
@@ -1100,3 +1100,99 @@ tube-model	data	open	Lemma 6.2	Manin.contactTube	local-fibers,local-orders	Reali
 tube-application	paper	open	Lemma 6.2	-	tube-model,first-contacts,tube-clopen,tube-stable,tube-height,tube-lifts,tube-proportion,tube-split	Verify the contact tube assertions on the actual local compactification
 shell-model	data	open	Lemma 6.3	Manin.ShellPoint	tube-model,tube-condition,tube-lift,tate-additive,gl-deleted	Realize the normal residues, numerator and last digit translations and count the exceptional points
 shell-application	paper	open	Lemma 6.3	-	shell-model,shell-tube,tube-application	Identify both estimates for sufficiently large completely split primes
+nil-integrable	lemma	checked	Corollary 6.4	Manin.nil_window_integrable	volume-integrable	Integrability of every translated real window from the group volume bound
+nil-finite	lemma	checked	Corollary 6.4	Manin.nil_window_finite	nil-integrable	Finiteness of the weighted sampling measures
+nil-window	lemma	checked	Corollary 6.4	Manin.nil_window_integral	-	Express the integral for nonnegative windows against the base measure
+nil-scalar	lemma	checked	Corollary 6.4	Manin.nil_scalar_of_volume	nil-window	Obtain scalar tests and the nonnegative coefficient from the untwisted limit
+nil-positive	reduction	checked	Corollary 6.4	Manin.nil_mean_nonneg	nil-finite,nil-scalar,fourier-average,nil-window	Weak limit from the central actions for one nonnegative window
+nil-positive-part	lemma	checked	Corollary 6.4	Manin.nil_part_nonneg	piece-pos	Every component window is nonnegative
+nil-integral-parts	lemma	checked	Corollary 6.4	Manin.nil_integral_recovery	piece-recover	Reconstruct the complex integral from three real windows
+nil-complex	lemma	checked	Corollary 6.4	Manin.nil_mean_complex	nil-positive-part,nil-integral-parts	Extend convergence to complex compactly supported windows
+nil-action-mean	lemma	checked	Corollary 6.4	Manin.nil_mean_of_centralActions	nil-complex,volume-integrable,nil-positive	Weak limit from central actions for all continuous complex tests
+nil-open-lower	lemma	checked	Corollary 6.4	Manin.nil_translate_open_lower	-	Construct open subsets of translated neighborhoods of uniformly positive mass
+nil-volume-lower	lemma	checked	Corollary 6.4	Manin.nil_translate_volume_lower	nil-open-lower	Bound the measures of all translated neighborhoods below
+nil-volume-bound	lemma	checked	Corollary 6.4	Manin.nil_box_uniform_bound	nil-open-lower	Control periodized boxes by the integral on an enlargement
+nil-compact-box	lemma	checked	Corollary 6.4	Manin.nil_box_compact	bounded,ball-points	Bound translated inverse-height sums on a compact set of representatives using Section 4
+nil-product	lemma	checked	Corollary 6.4	Manin.nil_weight_product_bound	-	Bound variation of one weighted summand
+nil-weights	lemma	checked	Corollary 6.4	Manin.nil_weight_variation	nil-product	Obtain the termwise estimate on a fixed enlarged box independent of the tolerance
+nil-equicontinuity	lemma	checked	Corollary 6.4	Manin.nil_equicontinuous_of_variation	-	Use small right translations to get equicontinuity from open orbit maps
+nil-sum-variation	lemma	checked	Corollary 6.4	Manin.nil_periodized_variation	-	Transfer termwise changes to summable periodizations
+nil-sum-equicontinuity	lemma	checked	Corollary 6.4	Manin.nil_periodized_equicontinuous	nil-equicontinuity,nil-sum-variation	Obtain equicontinuity from a bound on periodized majorants
+nil-adelic	lemma	checked	Corollary 6.4	Manin.nil_adelic_variation	-	Control the adelic test on the whole group from continuity of the compact action
+nil-height	lemma	checked	Corollary 6.4	Manin.nil_groupHeight_variation	uniform	Control variation of the group height from local metric ratios
+nil-inverse	lemma	checked	Corollary 6.4	Manin.nil_inverse_height_variation	nil-height	Bound the relative variation of inverse heights uniformly
+nil-group-variation	reduction	checked	Corollary 6.4	Manin.nil_groupWeight_variation	nil-weights,nil-inverse,nil-adelic,nil-height	Apply the enlarged box inequality to the actual group weight
+nil-cover	lemma	checked	Corollary 6.4	Manin.exists_nil_compact_cover	-	Find a compact set of representatives using an open surjection
+nil-support	lemma	checked	Corollary 6.4	Manin.hasCompactSupport_groupHeight_test	nil-cover,group-window	A height window restricts support to finitely many compact translates
+nil-group-support	lemma	checked	Corollary 6.4	Manin.hasCompactSupport_groupWeight	nil-support	Compact support of the complex group weight at each fixed center
+nil-group-equicontinuity	reduction	checked	Corollary 6.4	Manin.nil_group_equicontinuous	nil-group-variation,nil-cover,nil-compact-box,nil-equicontinuity	Combine the compact box bound with variation of the group weight
+nil-unfold-integral	lemma	checked	Corollary 6.4	Manin.nil_periodization_integral	-	Unfold over a fundamental domain and obtain integrability on the quotient
+nil-unfold	lemma	checked	Corollary 6.4	Manin.nil_unfold	nil-unfold-integral	Unfold a periodization paired with a bounded continuous quotient test
+nil-pointwise	reduction	checked	Corollary 6.4	Manin.nil_pointwise_of_weak	bump-exists,bump-prob,bump-density,bump-ae	Deduce convergence at one point by a normalized continuous bump
+nil-uniform	lemma	checked	Corollary 6.4	Manin.nil_uniform_of_weak	nil-pointwise	Use equicontinuity on the compact quotient to get uniform convergence
+nil-sup	lemma	checked	Corollary 6.4	Manin.nil_continuousMap_of_weak	nil-uniform	Obtain convergence in the space of continuous functions
+nil-unfold-uniform	lemma	checked	Corollary 6.4	Manin.nil_uniform_of_unfold	nil-uniform,nil-unfold	Upgrade weak convergence on the group to uniform convergence on the quotient
+nil-finite-translates	lemma	checked	Corollary 6.4	Manin.nil_finite_translates	-	Finitely many nonzero summands uniformly on a compact set
+nil-summable	lemma	checked	Corollary 6.4	Manin.nil_periodization_summable	nil-finite-translates	Summability over the discrete subgroup for compact support
+nil-continuous	lemma	checked	Corollary 6.4	Manin.nil_periodization_continuous	nil-finite-translates	Continuity of the periodization on the group
+nil-descend	lemma	checked	Corollary 6.4	Manin.exists_nil_periodization	nil-continuous	Descend the periodization to a continuous function on the quotient
+nil-group-continuous	lemma	checked	Corollary 6.4	Manin.nil_groupWeight_continuous	group-cont	Continuity of the individual complex group weight
+nil-group-uniform	reduction	checked	Corollary 6.4	Manin.nil_uniform_groupWeight	nil-group-continuous,nil-group-support,nil-descend,group-series,nil-group-equicontinuity,nil-unfold-uniform	Uniform convergence of the lattice sums from the adelic mean
+nil-density	lemma	checked	Corollary 6.4	Manin.nil_groupWeight_integral	group-cont	Identify the inverse-height factor in the two normalizations of the integral
+nil-volume-box	reduction	checked	Corollary 6.4	Manin.nil_box_of_volume	bump-exists,bump-prob,bump-ae,group-smooth,motion,group-one,box-mass	Apply Section 4 with a general linear pairing to obtain the inverse-height sum bound
+nil-both	reduction	checked	Corollary 6.4	Manin.nil_mean_and_uniform	nil-action-mean,group-cont,nil-density,nil-group-uniform,nil-volume-box	Weak and uniform limits from volume, central actions, slice data and a fundamental domain
+nil-primes	lemma	checked	Corollary 6.4	Manin.split_norm_reciprocals_not_summable	-	Divergence of reciprocal norms via split rational primes outside a finite set
+nil-events	lemma	checked	Corollary 6.4	Manin.slice_divergence_of_split_lower	-	Transfer the lower bound for event masses to divergence of the sum
+nil-split-diverge	lemma	checked	Corollary 6.4	Manin.slice_divergence_of_split_contact	nil-events,tube-split	Apply the split component asymptotic along the chosen family of places
+nil-window-chart	lemma	checked	Corollary 6.4	Manin.slice_window_map	-	Push the weighted chart forward to the measure with two densities
+nil-split-integral	lemma	checked	Corollary 6.4	Manin.slice_window_integral	avg-density,nil-window-chart	Derive integrability and the splitting formula in Haar coordinates
+nil-window-constant	lemma	checked	Corollary 6.4	Manin.slice_window_const	-	The two group heights give a constant weight on each slice
+nil-split-window	lemma	checked	Corollary 6.4	Manin.sliceSplit_of_window	nil-split-integral,nil-window-constant	One-place splitting for arbitrary translates in the weighted chart
+nil-window-action	lemma	checked	Corollary 6.4	Manin.sliceSplit_of_window_action	nil-split-window,avg-cont-rep,avg-evaluate	Determine the normalized orbit integral at a sampled point
+slice-adm-phase	lemma	checked	Proposition 6.1	Manin.admissible_phase	-	Extract the continuous representative and its central phase
+slice-adm-level	lemma	checked	Proposition 6.1	Manin.admissible_level	-	Extract invariance at an unused good place
+slice-adm-monotone	lemma	checked	Proposition 6.1	Manin.admissible_mono	-	Allow the remaining set of levels to decrease
+slice-adm-insert	lemma	checked	Proposition 6.1	Manin.admissible_insert	slice-adm-monotone	Forget one more level
+slice-adm-zero	lemma	checked	Proposition 6.1	Manin.admissible_zero	-	Admissibility of zero under the level predicates
+slice-adm-base	lemma	checked	Proposition 6.1	Manin.admissible_level_zero	slice-adm-zero	Invariance conditions admit the zero function
+slice-adm-kernel	lemma	checked	Proposition 6.1	Manin.admissible_phase_kernel	slice-adm-phase,avg-cont-rep	Elements in the phase kernel preserve the continuous representative
+slice-adm-average	lemma	checked	Proposition 6.1	Manin.admissible_average	avg-pullback,layer-translate,avg-rep-mean	An average preserves the phase and invariance at other places
+slice-adm-pullback	lemma	checked	Proposition 6.1	Manin.admissible_slice_average	slice-adm-average	Deduce preservation by conjugation and commutation of distinct local factors
+nil-tube-constant	lemma	checked	Corollary 6.4	Manin.locallyConstant_translated_tube	-	Compactness and openness make the translated subset locally constant
+nil-tube-labels	lemma	checked	Corollary 6.4	Manin.exists_tube_labels	nil-tube-constant	Descend the partition across the open embedding and give the complement a separate label
+nil-tube-operator	reduction	checked	Corollary 6.4	Manin.exists_tube_operator	nil-tube-labels,avg-operator-exists,avg-step-squared,slice-adm-insert,slice-adm-base,avg-compact-prob,slice-adm-pullback,slice-adm-level	Construct the translated tube operators and their local step from the unshifted estimate
+slice-assemble	lemma	checked	Proposition 6.1	Manin.phaseSlices_of_local	slice-adm-phase	Choose the operators independently at the allowed places
+nil-chart-action	lemma	checked	Corollary 6.4	Manin.sliceAt_of_tube	nil-tube-operator,nil-window-action,slice-adm-phase	Derive the single-place step for every center from the Haar chart and the local estimate
+slice-id-chart	lemma	checked	Proposition 6.1	Manin.sliceSplit_id	-	A one-point inner chart realizes an identity coordinate
+slice-empty	lemma	checked	Proposition 6.1	Manin.sliceAt_empty	slice-id-chart,slice-adm-insert	Identity step at every inactive place for finite measures
+nil-phases	reduction	checked	Corollary 6.4	Manin.nil_phases_of_split	nil-finite,nil-split-diverge,nil-primes,slice-assemble,slice-empty	Construct phase data using the divergent active places and identity elsewhere
+nil-chebotarev	literature	reference	Corollary 6.4	-	-	Thorner and Zaman 2019 Section 1A and Theorem 1.1 for the fixed normal extension over the rationals
+nil-normal	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 10.157.6 on height-one localizations of a Noetherian normal domain
+nil-proper	literature	reference	Corollary 6.4	-	-	Stacks Project Lemma 33.9.3 on regular functions on a proper geometrically integral scheme
+nil-pole	paper	open	Corollary 6.4	-	nil-normal,nil-proper,geometry	Locate a pole of each nonzero additive homomorphism on a geometric boundary divisor
+nil-split-family	data	open	Corollary 6.4	-	nil-chebotarev,nil-density-primes,nil-primes,nil-split-diverge,tube-application	Select norm-p places over the split primes and realize the divergence and component identities
+nil-local-model	data	open	Corollary 6.4	Manin.SliceAt	nil-pole,nil-split-family,nil-chart-action,shell-application,unipotent-contraction,avg-first,avg-higher,avg-rate	Identify the local Haar chart and carry the two shell bounds to the squared norm estimate
+nil-quotient	data	open	Corollary 6.4	-	unipotent-action,avg-span,geometry	Realize the compact quotient, probability, fundamental domain and invariant measures
+nil-conclusion	paper	open	Corollary 6.4	-	nil-local-model,nil-quotient,nil-phases,nil-both,volume-bound,volume-zero	Verify the actual scalar measure, metric ratios, level groups and both limits for every continuous test
+nil-at-one	lemma	checked	Corollary 6.4	Manin.groupWeight_one_eq_complexWeight	-	Evaluate the group weight at the identity
+nil-complex-weight	lemma	checked	Corollary 6.4	Manin.nil_tendsto_complexWeight	nil-at-one	Pass to the lattice sum for any family of escaping centers
+nil-along	lemma	checked	Corollary 6.4	Manin.translatedAlong_of_nil_uniform	nil-complex-weight	Recover the translated estimate for real displacement tests with beta one
+nil-ray	lemma	checked	Corollary 6.4	Manin.translatedAt_of_nil_uniform	nil-along	Evaluate along a fixed logarithmic ray
+nil-deep-escape	lemma	checked	Corollary 6.4	Manin.nil_deep_escape	deep	Recover the coordinate order from divergence on all effective classes
+nil-compact-escape	lemma	checked	Corollary 6.4	Manin.nil_compact_escape	nil-deep-escape,deep-compact	Escape uniformly for all directions in a compact subset of the interior
+nil-deep	lemma	checked	Corollary 6.4	Manin.nil_deep_translated	nil-along,nil-deep-escape,deep-uniform	Recover deep and compact translated limits from the uniform lattice estimate
+nil-count	lemma	checked	Corollary 6.4	Manin.nil_counting_of_uniform	nil-deep,generator-conclusion,fixed-ray	Derive the unipotent counting and closure consequences under the Section 4 hypotheses
+nil-box-coordinates	lemma	checked	Corollary 6.4	Manin.volumeBoxBound_of_coordinates	-	Pull the uniform volume bound back from the boundary coordinates
+nil-volume-coordinates	lemma	checked	Corollary 6.4	Manin.untwistedLimit_of_coordinates	-	Transfer the scalar volume limit by the coordinate chart
+nil-volume-order	lemma	checked	Corollary 6.4	Manin.untwistedLimit_of_lifted_coordinates	nil-volume-coordinates	Pull back the order and the volume limit simultaneously
+nil-full-support	lemma	checked	Corollary 6.4	Manin.isOpenPosMeasure_infinitePi	-	Every nonempty open set contains a cylinder of positive product probability
+nil-scaled-support	lemma	checked	Corollary 6.4	Manin.isOpenPosMeasure_smul_infinitePi	nil-full-support	Preserve full support after multiplying by the positive total mass
+nil-end	reduction	checked	Corollary 6.4	Manin.nil_counting_of_actions	nil-box-coordinates,nil-volume-order,nil-both,nil-scaled-support,nil-deep,nil-count,nil-volume-box	Combine the two scalar volume estimates, central actions and phase data with the Section 4 generator and measure comparisons for positive rank
+nil-blocks	lemma	checked	Corollary 6.4	Manin.split_reciprocals_of_blocks	-	Disjoint dyadic intervals with sufficiently many primes imply divergence
+nil-block-count	lemma	checked	Corollary 6.4	Manin.tendsto_dyadic_block_counts	-	Subtract consecutive cumulative counts on the dyadic sequence
+nil-dyadic	lemma	checked	Corollary 6.4	Manin.split_reciprocals_of_dyadic_counts	nil-blocks,nil-block-count	Divergence from a positive dyadic counting asymptotic
+nil-density-primes	lemma	checked	Corollary 6.4	Manin.split_reciprocals_of_density	nil-dyadic,nil-density-limit	Derive divergent reciprocals from positive normalized prime counts for one fixed split set
+nil-main	paper	open	§6	-	nil-end,nil-conclusion,geometry	Identify the positive-rank split boundary basis, generators, beta one, full adelic measure and lattice volume for the unipotent application
+nil-translates	paper	open	§6	-	nil-main	Obtain uniform angular and smoothed counting on all translates and allow bounded locally constant tests at finitely many finite places
+nil-density-scale	lemma	checked	Corollary 6.4	Manin.dyadic_density_rescale	-	Cancel the logarithm after restricting the prime density to powers of two
+nil-density-limit	lemma	checked	Corollary 6.4	Manin.tendsto_dyadic_density	nil-density-scale	Pass a normalized counting limit to the dyadic subsequence

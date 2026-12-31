@@ -31,6 +31,10 @@ The [phase calculation](../Manin/CentralMean.lean) gives zero mean and invarianc
 
 [Central approximation](CentralActions.md) proves the closed-span condition from group actions, small compact subgroups and separation by characters on the compact central quotients. [StageActions](../Manin/StageActions.lean) applies this result directly to the two-test limit. [First-contact tubes](ContactTubes.md) gives the separate deductions for Lemmas 6.2 and 6.3, including the local bounds needed for the unipotent application.
 
+## The case of a trivial torus
+
+[The conditional mean and uniform limit](NilMean.md) use the box bound and untwisted limit of Proposition 3.1 for the zero class, a compact quotient with a fundamental domain and a local phase construction. [Split primes and poles](SplitSources.md) identifies the arithmetic and geometric inputs to the construction. The one-place operator used in this case takes the whole tube as a slice, with only one parameter value. The general parameter version of Proposition 6.1 still needs the compatibility of different parameter slices with a common partition.
+
 ## Remaining proof obligations
 
 1. Use the action of the full subgroup Nₙ₊₁ on X at stage n. On functions invariant under Nₙ₊₂ this action descends to the compact central quotient. Realize the quotient homomorphisms, rational lifts, compact open levels and additive duality identifications for these actions.
