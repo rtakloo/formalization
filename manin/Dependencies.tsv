@@ -2949,3 +2949,62 @@ unitary-example-fiber-partial	lemma	checked	Example 9.4	Manin.unitary_example_fi
 unitary-example-fiber-regular	lemma	checked	Example 9.4	Manin.unitary_example_fiber_regular	unitary-example-fiber-polynomial,unitary-example-fiber-partial	The differential detects the trace at every point of the punctured model
 unitary-example-initial	reduction	checked	Example 9.4	Manin.unitary_example_initial	unitary-example-polynomial-trace,unitary-example-split-coefficients,unitary-example-fiber-regular,unitary-example-chart-order	Apply trace classification and scalar extension to the chart valuation and the fiber derivative
 unitary-example-application	paper	open	Example 9.4	-	unitary-example-initial,unitary-example-fraction	Realize the projective bundle, boundary, Picard descent, actual character chart, punctured normal fiber and reduction measures for the paper example
+rel-preimage	lemma	checked	Proposition 9.2	Manin.relative_slice_preimage	-	Express the translated slice as a preimage in the product group
+rel-compact	lemma	checked	Proposition 9.2	Manin.relative_slice_compact_open	-	Each fixed slice is compact open
+rel-constant	lemma	checked	Proposition 9.2	Manin.relative_slice_locally_constant	rel-preimage,nil-tube-constant	Translated slices are locally constant on the product
+rel-partition	lemma	checked	Proposition 9.2	Manin.relative_slice_partition	rel-constant	The partition into translated slice values is finite and clopen
+rel-labels	lemma	checked	Proposition 9.2	Manin.exists_relative_tube_labels	rel-constant	Extend the finite labels to the compact local space
+rel-raw	lemma	checked	Proposition 9.2	Manin.relative_slice_raw	rel-constant	Compute mass on an open rectangle of fixed slices
+rel-fixed	lemma	checked	Proposition 9.2	Manin.relative_fixed_mass	rel-raw	Recover the mass at every fixed parameter
+rel-dim-zero	lemma	checked	Proposition 9.2	Manin.relative_bad_dim_zero	-	A surviving constant polynomial has no exceptional parameters
+rel-bad-count	lemma	checked	Proposition 9.2	Manin.relative_bad_count	-	Bound excluded torus parameters by polynomial degree
+rel-bad-fraction	lemma	checked	Proposition 9.2	Manin.relative_bad_fraction	rel-bad-count	Normalize the excluded count by the size of the unit torus
+rel-bad-card	lemma	checked	Proposition 9.2	Manin.relative_bad_card	rel-bad-count	Give a dimension-dependent cardinality bound on excluded parameters
+rel-exponent	lemma	checked	Proposition 9.2	Manin.relative_exponent_cast	-	Express the shifted integer exponents as natural powers
+rel-exponent-inj	lemma	checked	Proposition 9.2	Manin.relative_exponent_injOn	rel-exponent	Preserve distinct exponent vectors when clearing negative powers
+rel-poly-nz	lemma	checked	Proposition 9.2	Manin.relative_polynomial_ne_zero	rel-exponent-inj	Prove that the cleared polynomial is nonzero
+rel-poly-degree	lemma	checked	Proposition 9.2	Manin.relative_polynomial_degree	-	Control total degree by the fixed exponent data
+rel-multiplier	lemma	checked	Proposition 9.2	Manin.relative_multiplier_ne_zero	-	The clearing monomial is nonzero on the torus
+rel-poly-eval	lemma	checked	Proposition 9.2	Manin.relative_polynomial_eval	rel-exponent	Compute the cleared polynomial on unit parameters
+rel-laurent-zero	lemma	checked	Proposition 9.2	Manin.relative_laurent_zero	rel-poly-eval,rel-multiplier	Transfer zeros of the Laurent sum to the polynomial
+rel-laurent	reduction	checked	Proposition 9.2	Manin.relative_laurent_fraction	rel-bad-fraction,rel-poly-nz,rel-laurent-zero,rel-poly-degree	Apply the uniform fraction bound to the Laurent sum
+rel-clopen-ext	lemma	checked	Proposition 9.2	Manin.relative_clopen_ext	-	Identify finite measures on profinite spaces from their clopen masses
+rel-fixed-haar	lemma	checked	Proposition 9.2	Manin.relative_fixed_haar	rel-clopen-ext,rel-fixed	Recover the fixed-slice pushforward from the joint measure identity
+rel-units	lemma	checked	Proposition 9.2	Manin.relative_units_card	-	Count the nonzero residues
+rel-torus-card	lemma	checked	Proposition 9.2	Manin.relative_torus_card	rel-units	Bound the full number of torus parameters from below
+rel-good	lemma	checked	Proposition 9.2	Manin.relative_good_card	rel-units,rel-torus-card,rel-laurent	Count parameters retaining a nonzero differential
+rel-mass	reduction	checked	Proposition 9.2	Manin.relative_mass	rel-units,rel-good,tube-partition,tube-subset	Prove the normalized tube mass is at least one over eight times the prime
+rel-diverge	lemma	checked	Proposition 9.2	Manin.relative_split_divergence	nil-primes,rel-mass,rel-units	Deduce divergence of tube masses at split places
+rel-chord	lemma	checked	Proposition 9.2	Manin.relative_chord	-	Bound a chord deficit by comparison with a geometric sum
+rel-off-diagonal	lemma	checked	Proposition 9.2	Manin.relative_moment_off_diagonal	shell-affine	Cancel distinct frequencies below the prime
+rel-moment	lemma	checked	Proposition 9.2	Manin.relative_moment	rel-off-diagonal	Evaluate the exact second moment on the finite field
+rel-direction	lemma	checked	Proposition 9.2	Manin.relative_direction	-	Rotate a complex mean to the nonnegative real axis
+rel-mean	lemma	checked	Proposition 9.2	Manin.relative_mean_bound	rel-direction,rel-moment,rel-chord	Obtain a uniform gap for character means with bounded atom weights
+rel-group	lemma	checked	Proposition 9.2	Manin.relative_group_fibers	-	Group finite sums by the leading residue
+rel-weight-sum	lemma	checked	Proposition 9.2	Manin.relative_fibers_sum	rel-group	The grouped weights sum to one
+rel-integral	lemma	checked	Proposition 9.2	Manin.relative_tube_integral	rel-group,tube-point	Integrate a phase constant on each residue cell
+rel-weighted	lemma	checked	Proposition 9.2	Manin.relative_weighted	rel-integral,rel-mean,rel-weight-sum	Apply the mean estimate after a common unit rotation
+rel-residue-value	lemma	checked	Proposition 9.2	Manin.relative_residue_value	-	Recover the unscaled difference from its integral coordinate
+rel-residue-coset	lemma	checked	Proposition 9.2	Manin.relative_residue_coset	rel-residue-value,padic-common-residue	A coset determines at most one residue level
+rel-residue-phase	lemma	checked	Proposition 9.2	Manin.relative_residue_phase	padic-both,rel-residue-value	Identify the rotated finite character in order one
+rel-event	lemma	checked	Proposition 9.2	Manin.relative_event_level	tube-bad	Control a conditional event contained in one level
+rel-coset	lemma	checked	Proposition 9.2	Manin.relative_coset	rel-residue-coset,rel-event	Bound the conditional probability of any coset
+rel-critical	lemma	checked	Proposition 9.2	Manin.relative_critical	tube-point	Only the critical fraction contributes after cancellation
+rel-shift	lemma	checked	Proposition 9.2	Manin.relative_shift	pdisk-phase-continuous,padic-shift-measure	Translation within a good residue ball forces the higher-order integral to vanish
+rel-two	reduction	checked	Proposition 9.2	Manin.relative_two_estimates	rel-coset,pdisk-phase-integrable,rel-residue-phase,rel-weighted,pdisk-phase-norm,rel-critical,rel-shift	Derive both estimates for the full slice with fixed cutoff
+rel-cover	lemma	checked	Proposition 9.2	Manin.relative_cover_count	-	Count points over a finite cover allowing overlaps
+rel-chart-fraction	lemma	checked	Proposition 9.2	Manin.relative_chart_fraction	shell-fraction,rel-cover	Normalize the exceptional count using the lower bound on the fiber
+rel-level-fraction	lemma	checked	Proposition 9.2	Manin.relative_level_fraction	rel-chart-fraction	Bound every level proportion from the chart estimates
+rel-counts	lemma	checked	Proposition 9.2	Manin.relative_counts	rel-level-fraction,rel-chart-fraction	Obtain a common coefficient for level and critical fractions
+rel-marginal	lemma	checked	Proposition 9.2	Manin.relative_product_marginal	-	Absorb the transverse mass into the invariant measure
+rel-project	lemma	checked	Proposition 9.2	Manin.relative_fixed_project	rel-fixed-haar	Project the fixed-slice distribution to one coordinate
+rel-product	lemma	checked	Proposition 9.2	Manin.relative_fixed_product	rel-marginal,rel-project	Obtain the scaled difference law at every parameter from the joint Haar law
+rel-operator	reduction	checked	Proposition 9.2	Manin.exists_relative_operator	rel-labels,avg-operator-exists,avg-step-squared,slice-adm-insert,slice-adm-base,rel-compact,avg-compact-prob,slice-adm-pullback,slice-adm-level	Choose locally constant averaging operators on all slices at a place
+rel-chart	reduction	checked	Proposition 9.2	Manin.sliceAt_of_relative	rel-operator,rel-compact,nil-split-window,slice-adm-phase,avg-cont-rep,avg-evaluate	Apply the weighted product chart to the entire slice at a fixed torus coordinate
+rel-layer	reduction	checked	Proposition 9.2	Manin.relative_layer_square	central-first,nil-vector-pullback,avg-compact-prob,central-higher,nil-vector-level,nil-vector-integral	Convert the two scalar bounds to a squared operator norm bound
+rel-rate	lemma	checked	Proposition 9.2	Manin.relative_rate	avg-rate	Choose a common contraction factor for the fixed cutoff
+rel-square	reduction	checked	Proposition 9.2	Manin.relative_square	rel-level-fraction,rel-two,rel-chart-fraction,rel-rate,rel-layer	Use the uniform chart counts and the local layer action on every nonempty slice
+rel-model	data	open	Proposition 9.2	-	rel-leading-form,rel-project,rel-fixed-haar,rel-residue-value,rel-counts	Construct the good integral models, uniform exceptional counts and joint laws for raw metric masses and fixed-parameter Haar densities on their cells
+rel-split	data	open	Proposition 9.2	-	rel-model,rel-diverge,gal-split-diverge	Realize the divergent split set with the fixed residue polynomial and the required local mass estimates
+rel-phase-action	data	open	Proposition 9.2	-	rel-model,rel-layer,unipotent-action	Realize the layer action and the global product chart with compatible additive characters
+rel-tubes	paper	open	Proposition 9.2	-	rel-model,rel-split,rel-phase-action,rel-square,rel-chart,rel-labels	Apply the level and critical bounds and contraction on all nonempty slices of the actual tubes

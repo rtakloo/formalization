@@ -1,5 +1,7 @@
 # Formalization handoff
 
+[Transverse slice estimates](TransverseSources.md) use a common cutoff in both pole orders. Supply uniform geometric counts, the joint laws, the split family and the layer action.
+
 [The leading form](LeadSources.md) uses the identity fiber and tangent detection in characteristic zero. Build the geometric models, compare their residues and descend the data.
 
 Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.tsv](../Dependencies.tsv) for individual deductions. The register is an acyclic work plan. Lemmas listed as checked can still have ordinary hypotheses. Keep an actual application with the discharged premise removed, and inspect its type.
