@@ -2805,7 +2805,23 @@ run_cmd do
     `Manin.entropy_flatten_factors,
     `Manin.entropy_flatten_weight,
     `Manin.unitary_mix_parent_sum,
-    `Manin.unitary_mix_reindex_of_window]
+    `Manin.unitary_mix_reindex_of_window,
+    `Manin.complex_height_test_re,
+    `Manin.complex_height_test_im,
+    `Manin.complex_height_test_ofReal,
+    `Manin.complex_target_ofReal,
+    `Manin.complex_target_split,
+    `Manin.meanLimit_of_complex,
+    `Manin.complexMeanLimit_of_real,
+    `Manin.finite_compacts_of_adelicData,
+    `Manin.hom_height_mean_limit,
+    `Manin.hom_height_mean_boundary,
+    `Manin.hom_height_mean_brauer,
+    `Manin.complex_smoothed_limit,
+    `Manin.complex_transported_one,
+    `Manin.complex_translated_limit,
+    `Manin.hom_height_translated_limit,
+    `Manin.hom_height_translated]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

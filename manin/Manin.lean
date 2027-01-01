@@ -973,6 +973,7 @@ import Manin.UnitaryContactBoxBridge
 import Manin.UnitaryContactBox
 import Manin.UnitaryContactExhaustion
 import Manin.HomComparisonComplexHeight
+import Manin.HomComparisonLimitComplex
 import Manin.EntropyAttainedFiber
 import Manin.UnitaryActualMixLimit
 import Manin.EntropyAuxiliaryFlattening

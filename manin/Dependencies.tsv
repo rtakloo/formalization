@@ -3602,7 +3602,7 @@ cusp-unitary-weight	paper	open	Lemma 19.1 application	-	unitary-scalar,unitary-d
 cusp-initial	paper	open	Proposition 27.1	-	cusp-avg,cusp-fixed-planes,cusp-frame-lattice,cusp-minor-classes,cusp-unitary-weight	Prove power saving for large cusp depth on admissible boxes
 theorem2-S	paper	open	Theorem 2 case (S)	-	geometry,nil-main,nil-local-tests,toric-application,rel-solvable	Cover the unipotent, toric and mixed solvable applications, including the moving-direction range and actual measures
 h-period-equi	paper	open	Theorem 14.4	-	hom-unfold-application	Apply the stabilizer period equidistribution to the actual homogeneous quotient and test functions
-h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height,hom-brauer-bump-error,hom-period-compare,hom-cheight-compare	Realize the conditional complex-test open-period comparison with the actual homogeneous orbit, heights, local factors and measures
+h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height,hom-brauer-bump-error,hom-period-compare,hom-cheight-compare,hom-climit-h	Realize the conditional complex-test open-period comparison with the actual homogeneous orbit, heights, local factors and measures
 theorem2-H	paper	open	Theorem 2 case (H)	-	geometry,h-openperiod-application,adelic-comparison,adelic-moving	Apply Proposition 4.3 to Proposition 15.1, including the moving-direction range and angular limit
 frame-mixing-application	paper	open	§§28–35	-	geometry,unitary-actual-mix-limit,unitary-mix-reindex-window,unitary-contact-replacement,unitary-contact-box-partition,reference-finite-lower,unitary-contact-box-of-splitting,unitary-contact-replacement-of-exhaustion,unitary-contact-replacement-uniform	Apply the conditional mixing limit and contact replacement to actual rational points and quotient measures; identify the joint splitting, finite frame sums, conditional tests and infinite evaluation limits
 frame-cone-application	paper	open	Theorem 18.1	-	geometry,generators	Identify the full effective cone, its positive interior and the normalization used by the frame criterion
@@ -4164,3 +4164,19 @@ entropy-auxiliary-flatten-factors	lemma	checked	§30	Manin.entropy_flatten_facto
 entropy-auxiliary-flatten-weight	lemma	checked	§30	Manin.entropy_flatten_weight	entropy-auxiliary-flatten-factors	An arbitrary ordered product of raw slot weights is preserved by flattening
 unitary-mix-parent-sum	lemma	checked	§35	Manin.unitary_mix_parent_sum	unitary-actual-mix-disjoint	The sum over the disjoint finite dyadic parent union equals the sum over its offsets
 unitary-mix-reindex-window	reduction	checked	§35	Manin.unitary_mix_reindex_of_window	unitary-mix-parent-sum,unitary-actual-mix-cover	A supported fixed-class reciprocal tuple sum equals its dyadic-parent sum under the compact window and finite coefficient-support hypotheses
+hom-climit-re	lemma	checked	§1	Manin.complex_height_test_re	-	The real part of a complex height test
+hom-climit-im	lemma	checked	§1	Manin.complex_height_test_im	-	The imaginary part of a complex height test
+hom-climit-test-real	lemma	checked	§1	Manin.complex_height_test_ofReal	-	Real height tests are complex height tests
+hom-climit-target-real	lemma	checked	(4.5)	Manin.complex_target_ofReal	-	The target for a real height test
+hom-climit-target	lemma	checked	(4.5)	Manin.complex_target_split	integral-parts	Split the target for a complex height test
+hom-climit-contains	lemma	checked	(4.5)	Manin.meanLimit_of_complex	hom-climit-test-real,hom-climit-target-real	The complex mean limit contains the real one
+hom-climit-real	reduction	checked	(4.5)	Manin.complexMeanLimit_of_real	hom-climit-re,hom-climit-im,hom-climit-target	The real mean limit gives the complex one for a mean that splits
+hom-climit-compact	lemma	checked	§1, eqn:lattice	Manin.finite_compacts_of_adelicData	adelic-data	The lattice measure is finite on compact sets
+hom-climit-mean	reduction	checked	(4.5)	Manin.hom_height_mean_limit	hom-climit-real,hom-climit-compact,hom-cheight-mean,mean,adelic-data	Complex height-test mean limit on the deep filter
+hom-climit-boundary	reduction	checked	(4.5)	Manin.hom_height_mean_boundary	hom-climit-real,hom-climit-compact,hom-cheight-mean,mean-boundary,adelic-clopen,adelic-data	Complex height-test mean limit when only the boundary coordinates escape
+hom-climit-brauer	reduction	checked	(4.5)	Manin.hom_height_mean_brauer	hom-climit-mean,adelic-data	Complex mean limit with the integral over the Brauer set
+hom-climit-smoothed	lemma	checked	Proposition 4.3	Manin.complex_smoothed_limit	family	Limit of the smoothed sums for each bump from the complex estimates
+hom-climit-one	lemma	checked	(4.1)	Manin.complex_transported_one	-	The transported sum at the identity
+hom-climit-remove	reduction	checked	(4.1)	Manin.complex_translated_limit	complex-translate,family-limit,family	Remove the bump for a complex height test
+hom-climit-translated	reduction	checked	(4.1)	Manin.hom_height_translated_limit	hom-climit-remove,hom-climit-compact,mean,error,family,adelic-data	Complex translated limit from the real comparison estimate
+hom-climit-h	reduction	checked	(4.1)	Manin.hom_height_translated	hom-climit-translated,hom-period-compare,hom-period-inputs,hom-period-model,hom-bump-mean,hom-unfold-application,hom-brauer-data,hom-brauer-orbits,hom-index-one,volume-ramified,h-period-equi,family,adelic-data	Conditional translated limit in case H for complex height tests
