@@ -1627,3 +1627,97 @@ run_cmd do
 #print axioms Manin.unitary_enlarged_local_average_eq
 #check Manin.unitary_hit_enlarged_local
 #print axioms Manin.unitary_hit_enlarged_local
+#check Manin.unitary_marking_place
+#print axioms Manin.unitary_marking_place
+#check Manin.unitary_marking_atom
+#print axioms Manin.unitary_marking_atom
+#check Manin.unitary_mark_coherent
+#print axioms Manin.unitary_mark_coherent
+#check Manin.unitary_mark_coherent_at
+#print axioms Manin.unitary_mark_coherent_at
+#check Manin.unitary_marked_partial
+#print axioms Manin.unitary_marked_partial
+#check Manin.unitary_unused_hits
+#print axioms Manin.unitary_unused_hits
+#check Manin.unitary_unused_density
+#print axioms Manin.unitary_unused_density
+#check Manin.unitary_marked_partial_reinsert
+#print axioms Manin.unitary_marked_partial_reinsert
+#check Manin.unitary_unused_density_nonneg
+#print axioms Manin.unitary_unused_density_nonneg
+#check Manin.unitary_unused_expansion
+#print axioms Manin.unitary_unused_expansion
+#check Manin.unitary_unused_box_bound
+#print axioms Manin.unitary_unused_box_bound
+#check Manin.unitary_unused_measure_nonneg
+#print axioms Manin.unitary_unused_measure_nonneg
+#check Manin.unitary_unused_mass
+#print axioms Manin.unitary_unused_mass
+#check Manin.unitary_unused_domination
+#print axioms Manin.unitary_unused_domination
+#check Manin.unitary_unused_local_one
+#print axioms Manin.unitary_unused_local_one
+#check Manin.unitary_unused_local_mass
+#print axioms Manin.unitary_unused_local_mass
+#check Manin.unitary_unused_local_average_eq
+#print axioms Manin.unitary_unused_local_average_eq
+#check Manin.unitary_unused_local_domination
+#print axioms Manin.unitary_unused_local_domination
+#check Manin.unitary_mark_slice_disjoint
+#print axioms Manin.unitary_mark_slice_disjoint
+#check Manin.unitary_marked_slice_pair
+#print axioms Manin.unitary_marked_slice_pair
+#check Manin.unitary_marked_slice_measure
+#print axioms Manin.unitary_marked_slice_measure
+#check Manin.unitary_deleted_normalize
+#print axioms Manin.unitary_deleted_normalize
+#check Manin.unitary_marked_delete
+#print axioms Manin.unitary_marked_delete
+#check Manin.unitary_mark_round_cost
+#print axioms Manin.unitary_mark_round_cost
+#check Manin.unitary_mark_round_limits
+#print axioms Manin.unitary_mark_round_limits
+#check Manin.unitary_marked_delete_pair
+#print axioms Manin.unitary_marked_delete_pair
+#check Manin.unitary_deletion_domination
+#print axioms Manin.unitary_deletion_domination
+#check Manin.unitary_deletion_average_eq
+#print axioms Manin.unitary_deletion_average_eq
+#check Manin.unitary_deletion_outer_mass
+#print axioms Manin.unitary_deletion_outer_mass
+#check Manin.unitary_deletion_residual_norm
+#print axioms Manin.unitary_deletion_residual_norm
+#check Manin.unitary_intervening_card
+#print axioms Manin.unitary_intervening_card
+#check Manin.unitary_active_card
+#print axioms Manin.unitary_active_card
+#check Manin.unitary_deletion_count
+#print axioms Manin.unitary_deletion_count
+#check Manin.unitary_initial_deletion_count
+#print axioms Manin.unitary_initial_deletion_count
+#check Manin.unitary_mark_transition_uniform
+#print axioms Manin.unitary_mark_transition_uniform
+#check Manin.unitary_mark_tail_empty
+#print axioms Manin.unitary_mark_tail_empty
+#check Manin.unitary_mark_tail
+#print axioms Manin.unitary_mark_tail
+#check Manin.unitary_mark_depth_scales
+#print axioms Manin.unitary_mark_depth_scales
+#check Manin.unitary_mark_deletion_limits
+#print axioms Manin.unitary_mark_deletion_limits
+#check Manin.unitary_mark_final_weights
+#print axioms Manin.unitary_mark_final_weights
+#check Manin.unitary_mark_final_grid
+#print axioms Manin.unitary_mark_final_grid
+#check Manin.unitary_mark_final_scales
+#print axioms Manin.unitary_mark_final_scales
+#check Manin.unitary_mark_final_cells
+#print axioms Manin.unitary_mark_final_cells
+#check Manin.unitary_mark_final_mesh
+#print axioms Manin.unitary_mark_final_mesh
+#check Manin.unitary_mark_final_fibre
+#print axioms Manin.unitary_mark_final_fibre
+#check Manin.unitary_mark_final_partition
+#print axioms Manin.unitary_mark_final_partition
+#check Manin.unitary_mark_final_compare
+#print axioms Manin.unitary_mark_final_compare

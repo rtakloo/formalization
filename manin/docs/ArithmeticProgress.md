@@ -537,6 +537,28 @@ Independent mathematical review compared A53 and A54 to v1 §§19 and 34 and fou
 
 Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `94a11de78f60d84ea714b6d2f2178fea8cc09ea8`. `UnitaryMarkEnlarged` constructs nonempty dyadic block vectors, exact reciprocal masses and conditional prime laws. `unitary_enlarged_measure_bound` controls total outer mass independently of all window counts, `unitary_hit_enlarged_domination` proves the second positive domination bound with residual collisions set to zero, and `unitary_hit_enlarged_local` inserts arbitrary supplied product probability laws. Direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py` and independent source review passed. The audit checked 1537 theorem names, 2459 direct references and 3246 distinct declarations. All 22 new axiom reports used only Quot.sound, propext and Classical.choice. Geometric identification of local probability laws remains separate.
 
-## A60 · in progress · coherent concrete place chooser
+## A56 · done · growing unused marks
 
-In parallel with A55, `UnitaryMarkCoherent` selects one base place per eligible split rational prime and a labeled degree-one, narrow-class-one place in every field, then applies the same choices to A47 slots and A50 prescriptions. The common tower, Artin reciprocity and ray support are explicit inputs. The draft passed a direct Lean check and narrow axiom inspection. It remains outside the import closure until independent review and full verification.
+`UnitaryMarkUnused` proves the exact used/unused expansion with residual collisions retained, uniform unrestricted unused-density bounds and positive domination with fixed used count and arbitrarily many unused windows. The supplied local probability law remains explicit. Independent source review found no scope or circularity defect.
+
+## A57 · done · simultaneous round marking
+
+`UnitaryMarkRounds` reindexes one marked measure by arbitrary deleted subsets, proves exact reinsertion with the translated class and collision filter, and gives the A47 grid with full-test variation, strict prime threshold, at most two divisions per slot, half margins, exact terminal scale and uniformly bounded deleted weights. The witness uses supplied labeled windows; A60 provides concrete coherence. The returned grid does not claim A47's separate bar-s bracketing property. Independent source review found no circular premise.
+
+## A58 · done · deletion bookkeeping
+
+`UnitaryMarkDeletion` normalizes initial and intervening deleted lists with exact divided weights, residual collisions and unused densities. `unitary_mark_transition_uniform` gives the uniform arithmetic outer mass and domination inputs, and `unitary_mark_deletion_limits` combines the actual mark tail and summed numerical errors. The local coset and depth comparison remain separate bootstrap inputs. Independent source review found no circular premise.
+
+## A59 · done · final fixed mesh
+
+`UnitaryMarkFinalMesh` extracts the final slots from the A47 grid, preserves all factor copies, labels and exact divided classes, and partitions the full eligible set by half-open dyadic cells with product weights. `unitary_mark_final_mesh` gives the fixed-subset marked and unmarked estimates under the stated postdivision margin; for prior omitted primes this requires a half margin before the final division. `unitary_mark_final_compare` keeps the geometric last-contact law and test-average comparison as independent inputs. Independent source review found no scope or circularity defect.
+
+## A60 · done · coherent concrete place chooser
+
+`UnitaryMarkCoherent` selects one base place per eligible split rational prime and a labeled degree-one, narrow-class-one place in every field, then applies the same choices to A47 slots and A50 prescriptions. The common tower, Artin reciprocity and ray support are explicit inputs. Independent source review found no circularity or scope defect.
+
+Independent Lean verification reran direct checks of all five modules, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1584 public theorem names, checked 2599 direct references and audited 3408 distinct declarations in 3417 module entries. All 47 new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice. Four generated `lcProof` helpers were removed by making the dependent definitions noncomputable; two missing `ideal-norm` dependency edges were added before the final successful audit.
+
+## A61 · in progress · actual omitted support
+
+`UnitaryActualSupport` is drafted for the active field labels and finite omitted places of the base field in v1 §3. The positive-exponent auxiliary moduli include all primes over each omitted place; the draft proves their exact support and a value-preserving `PrimeToIdeal` equivalence with the canonical modulus. Independent source review confirmed the conditional arithmetic statement and noted that the manuscript's chosen labels, fields and omitted places still need explicit identification at application time. The draft has not yet received a Lean check and remains outside the import closure.
