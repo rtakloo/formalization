@@ -649,6 +649,20 @@ Read remote bootstrap `4e5da2b055cd271662abd5b4be1e45ff8866ef47` under RUN and a
 
 Independent verification reran direct Lean checks, both module targets, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source, dependency, elaborated-type, axiom and Git whitespace reviews. The audit matched 1704 public theorem names in 1805 entries, checked 2869 direct references and audited 3814 distinct declarations in 3823 module entries, with 103 inventory entries. All eight new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
 
+## Provisional A79 · done · inactive actual Euler row
+
+Read remote bootstrap `4e5da2b055cd271662abd5b4be1e45ff8866ef47` under RUN and arithmetic parent `62a6846995337da89ed1150113d44e167e342fae`. All published queue IDs A05–A78 are done. Per the worker protocol, this is a provisional disjoint arithmetic obligation for the bootstrap coordinator to assign a canonical ID. Source: §3, v1 lines 1470–1560. Prerequisites: A62, A65, A66. `UnitaryActualInactive` proves the active ideal Euler rows and inactive singleton zero atoms have exact full-space tuple support, weights, means, expansions, strict slots, finite Euler series and convolution under arbitrary full-space shifts, including empty and full active sets. Its degree-one phase theorem keeps the local lift and original ray character explicit. Geometric local atom/phase identification, measure transport and the translated volume limit remain separate inputs. Independent mathematical source review found no circular premise.
+
+## Provisional A80 · done · marked initial depth bracket
+
+Read the same remote queue under RUN after A77. Source: §§33–34, v1 lines 7730–7885. Prerequisites: A47, A58, A78. `UnitaryMarkInitial` preserves A47's lower and upper scale brackets through the *same* selected grid, round, deletion and A78 handoff witness; it proves `L exp(-u L)/2 ≤ L exp(-s L)/2` and transfers a supplied geometric depth bound to the actual initial marked scale. The original theorem signatures remain available as projections. The geometric depth estimate remains an explicit input. Independent mathematical source review checked the shared witness and inequality direction. Its canonical queue ID is for the bootstrap coordinator to assign.
+
+Independent verification reran direct Lean checks, both module targets, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source, dependency, elaborated-type, axiom and Git whitespace reviews. The audit matched 1717 public theorem names in 1818 entries, checked 2925 direct references and audited 3863 distinct declarations in 3872 module entries, with 103 inventory entries. All 13 new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
+## Provisional A81 · in progress · actual cusp weight application
+
+Read the same remote queue and the new `cusp-unitary-weight` dependency in bootstrap `3d35cbf`. Source: §19, v1 Lemma 19.1 application and §27 lines 6445–6459. Prerequisites: A37, A38, A41, A42, A43. Exact target: specialize the squarefree, prescribed-divisibility and residual collision bounds to the manuscript's finite labelled admissible ideal boxes at their fixed §19 modulus, including repeated labels, translated classes and unconditional `O(1/p)` costs, then prove the per-tuple reciprocal count bound under finite deletion. Keep this fixed modulus distinct from A62's §3 conductor powers and leave geometric admissibility, cusp depth and local contact separate. `UnitaryActualCuspWeights` is in draft; its canonical queue ID is for the bootstrap coordinator to assign.
+
 ## Queue replenishment proposals · for bootstrap coordinator
 
 - §3, v1 lines 1470–1560; prerequisites A62, A65, A66. Insert the inactive `I \ I′` zero atoms into the actual full finite row using the checked `validRow_missing` construction, preserving the active ideal series and its exact Euler convolution. Require the geometric local atom and phase identification as separate inputs; do not infer a volume limit. This is disjoint from A70–A77.

@@ -1961,3 +1961,29 @@ run_cmd do
 #print axioms Manin.unitary_torus_jacobian
 #check Manin.unitary_torus_partial
 #print axioms Manin.unitary_torus_partial
+#check Manin.unitary_actual_inactive_tuple
+#print axioms Manin.unitary_actual_inactive_tuple
+#check Manin.unitary_actual_inactive_rows
+#print axioms Manin.unitary_actual_inactive_rows
+#check Manin.unitary_actual_inactive_indexing
+#print axioms Manin.unitary_actual_inactive_indexing
+#check Manin.unitary_actual_inactive_strict
+#print axioms Manin.unitary_actual_inactive_strict
+#check Manin.unitary_actual_inactive_euler
+#print axioms Manin.unitary_actual_inactive_euler
+#check Manin.unitary_actual_inactive_convolution
+#print axioms Manin.unitary_actual_inactive_convolution
+#check Manin.unitary_actual_inactive_phase
+#print axioms Manin.unitary_actual_inactive_phase
+#check Manin.unitary_mark_initial_threshold
+#print axioms Manin.unitary_mark_initial_threshold
+#check Manin.unitary_mark_initial_comparison
+#print axioms Manin.unitary_mark_initial_comparison
+#check Manin.unitary_mark_grid_limits_bracketed
+#print axioms Manin.unitary_mark_grid_limits_bracketed
+#check Manin.unitary_mark_round_limits_bracketed
+#print axioms Manin.unitary_mark_round_limits_bracketed
+#check Manin.unitary_mark_deletion_limits_bracketed
+#print axioms Manin.unitary_mark_deletion_limits_bracketed
+#check Manin.unitary_mark_handoff_bracketed
+#print axioms Manin.unitary_mark_handoff_bracketed
