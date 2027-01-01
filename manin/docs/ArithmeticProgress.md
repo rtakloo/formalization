@@ -613,7 +613,17 @@ Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and a
 
 `UnitaryActualTorusDuality` normalizes the supplied boundary quotient, identifies pullback triviality with principal boundary characters, records a finite exponent and extends selected finite-order characters through the A67 class-log section. `unitary_boundary_lift` uses Loughran's lifting, injectivity and a separate functoriality square; it does not infer a Brauer-image statement. The geometric maps, section and duality premises remain explicit. Independent source review found no blocking gap; the converse for arbitrary evaluated norm-one characters is not claimed without torsion.
 
+## A72 · done · torus finite groups and orthogonality
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `3f24db78cf7ee5dd8fea84b212ad4a746de18802`. `UnitaryActualTorusFinite` computes the boundary kernel order from supplied exact cohomology, identifies the selected norm-one characters using A71, and obtains the conditional orders `s_T` and `β(X)/s_T` from explicit localization compatibility and Loughran duality. Its orthogonality locus is the simultaneous vanishing of the boundary-kernel evaluations on `[T]¹`; geometric restriction, purity and Brauer–Manin identification on `X(A)` remain separate bootstrap inputs. Independent source review found the cardinalities and normalization sound with no circular premise.
+
 Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1653 public theorem names, checked 2736 direct references and audited 3614 distinct declarations in 3623 module entries. All 31 new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice; three lattice proofs did not need Classical.choice.
+
+## A70 · done · actual torus boundary norm
+
+`UnitaryActualBoundaryNorm` proves the local negative-log pairing with finite orders, archimedean multiplicities and field-degree factors, then sums to the A67 class logarithm using A69's boundary transpose. It identifies the supplied positive archimedean cocharacter diagonal with the log section and proves selected boundary characters are trivial there, without declaring them globally trivial. The metric tensor isometry, geometric cocharacter and finite-support data remain explicit inputs. Independent source review found the signs and degrees sound.
+
+Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1668 public theorem names, checked 2761 direct references and audited 3653 distinct declarations in 3662 module entries. All 15 new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
 
 ## Queue replenishment proposals · for bootstrap coordinator
 

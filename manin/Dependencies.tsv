@@ -1750,3 +1750,21 @@ unitary-torus-finite-section	lemma	checked	§8	Manin.unitary_torus_finite_sectio
 unitary-torus-extend-unique	lemma	checked	§8	Manin.unitary_torus_extend_unique	unitary-torus-finite-section	Finite-order extension is unique under the log section
 unitary-boundary-lift-iff	reduction	checked	§8	Manin.unitary_boundary_lift_iff	unitary-boundary-pullback-zero,unitary-torus-loughran	Selected finite-order lift criterion with explicit Loughran inputs
 unitary-boundary-lift	reduction	checked	§8	Manin.unitary_boundary_lift	unitary-boundary-pullback-zero,unitary-boundary-pullback-exponent,unitary-boundary-lift-iff,unitary-torus-loughran	Construct selected boundary character lift on the adelic quotient
+unitary-torus-pic-cohomology	data	open	§8 (pic)	-	-	Geometric boundary exact sequence and vanishing permutation H1 supplied independently
+unitary-torus-localization	data	open	§8	-	-	Compatibility of normalized evaluation with full degree-two localization
+unitary-torus-sha-duality	literature	reference	Loughran JEMS 20 (2018) equation (4.5)	-	-	Finite duality of degree-two and degree-one localization kernels
+unitary-torus-boundary-order	lemma	checked	§8	Manin.unitary_torus_boundary_order	unitary-torus-pic-cohomology	Boundary kernel order from supplied exact cohomology
+unitary-torus-selected-order	lemma	checked	§8	Manin.unitary_torus_selected_order	-	Finite selected-group quotient order including trivial groups
+unitary-torus-restriction-extend	lemma	checked	§8	Manin.unitary_torus_restriction_extend	unitary-torus-extend-unique	Restriction to norm one preserves finite-order evaluation
+unitary-torus-restriction-zero	lemma	checked	§8	Manin.unitary_torus_restriction_zero	unitary-torus-restriction-extend	Restricted and full evaluation have the same kernel
+unitary-torus-selected-iff	lemma	checked	§8	Manin.unitary_torus_selected_iff	unitary-boundary-pullback-zero	Selected characters satisfy the principal boundary criterion
+unitary-torus-selected-surjective	lemma	checked	§8	Manin.unitary_torus_selected_surjective	unitary-torus-selected-iff,unitary-boundary-lift,unitary-torus-extend-restrict,unitary-torus-restriction-extend	Boundary kernel surjects onto selected norm-one characters
+unitary-torus-selected-kernel	lemma	checked	§8	Manin.unitary_torus_selected_kernel	unitary-torus-restriction-zero,unitary-torus-restriction-extend,unitary-torus-loughran,unitary-torus-localization,unitary-torus-sha-duality	Selected kernel identified by supplied localization and Loughran duality
+unitary-torus-finite-orders	reduction	checked	§8	Manin.unitary_torus_finite_orders	unitary-torus-boundary-order,unitary-torus-selected-surjective,unitary-torus-selected-kernel,unitary-torus-selected-order	Conditional s_T and beta over s_T selected-character orders
+unitary-torus-selected-orthogonality	reduction	checked	§8	Manin.unitary_torus_selected_orthogonality	unitary-torus-selected-order,brauer-sum	Finite orthogonality on norm-one quotient with geometric purity separate
+unitary-boundary-log-module	lemma	checked	§§7,8	Manin.unitary_boundary_log_module	unitary-arch-pos,unitary-finite-pos	Local idèle norm log includes finite orders and archimedean degree factors
+unitary-torus-boundary-place	lemma	checked	§§7,8	Manin.unitary_torus_boundary_place	unitary-torus-real-boundary-eval	Local boundary pairing has the negative log sign
+unitary-torus-boundary-global	reduction	checked	§§7,8	Manin.unitary_torus_boundary_global	unitary-torus-log-eval,unitary-boundary-log-module,unitary-torus-real-boundary-eval,unitary-torus-boundary-place	Global boundary valuation equals the characterwise torus logarithm
+unitary-boundary-arch-log	lemma	checked	§8	Manin.unitary_boundary_arch_log	unitary-torus-class-log-mk,unitary-torus-arch-pair	Archimedean cocharacter has the required negative degree log
+unitary-boundary-arch-section	lemma	checked	§8	Manin.unitary_boundary_arch_section	unitary-torus-class-log-mk,unitary-torus-arch-pair	Positive diagonal lies in the supplied log section
+unitary-boundary-arch-trivial	reduction	checked	§8	Manin.unitary_boundary_arch_trivial	unitary-boundary-arch-section	Selected boundary character is trivial on positive diagonal only

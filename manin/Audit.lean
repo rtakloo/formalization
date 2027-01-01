@@ -1859,3 +1859,33 @@ run_cmd do
 #print axioms Manin.unitary_boundary_lift_iff
 #check Manin.unitary_boundary_lift
 #print axioms Manin.unitary_boundary_lift
+#check Manin.unitary_torus_boundary_order
+#print axioms Manin.unitary_torus_boundary_order
+#check Manin.unitary_torus_selected_order
+#print axioms Manin.unitary_torus_selected_order
+#check Manin.unitary_torus_restriction_extend
+#print axioms Manin.unitary_torus_restriction_extend
+#check Manin.unitary_torus_restriction_zero
+#print axioms Manin.unitary_torus_restriction_zero
+#check Manin.unitary_torus_selected_iff
+#print axioms Manin.unitary_torus_selected_iff
+#check Manin.unitary_torus_selected_surjective
+#print axioms Manin.unitary_torus_selected_surjective
+#check Manin.unitary_torus_selected_kernel
+#print axioms Manin.unitary_torus_selected_kernel
+#check Manin.unitary_torus_finite_orders
+#print axioms Manin.unitary_torus_finite_orders
+#check Manin.unitary_torus_selected_orthogonality
+#print axioms Manin.unitary_torus_selected_orthogonality
+#check Manin.unitary_boundary_log_module
+#print axioms Manin.unitary_boundary_log_module
+#check Manin.unitary_torus_boundary_place
+#print axioms Manin.unitary_torus_boundary_place
+#check Manin.unitary_torus_boundary_global
+#print axioms Manin.unitary_torus_boundary_global
+#check Manin.unitary_boundary_arch_log
+#print axioms Manin.unitary_boundary_arch_log
+#check Manin.unitary_boundary_arch_section
+#print axioms Manin.unitary_boundary_arch_section
+#check Manin.unitary_boundary_arch_trivial
+#print axioms Manin.unitary_boundary_arch_trivial

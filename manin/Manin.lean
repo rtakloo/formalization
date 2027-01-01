@@ -202,3 +202,5 @@ import Manin.UnitaryActualTorusMass
 import Manin.UnitaryActualTorusLattice
 import Manin.UnitaryActualTorusMeasure
 import Manin.UnitaryActualTorusDuality
+import Manin.UnitaryActualTorusFinite
+import Manin.UnitaryActualBoundaryNorm
