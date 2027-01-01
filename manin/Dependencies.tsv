@@ -3187,6 +3187,8 @@ big-simplex-height	lemma	checked	Proposition 11.1	Manin.big_simplex_height	big-o
 big-simplex-directions	lemma	checked	Proposition 11.1	Manin.big_simplex_directions	-	Identify the transverse directions with the standard simplex
 big-simplex	reduction	checked	Proposition 11.1	Manin.big_simplex	big-orthant-map,quotient,big-simplex-directions,big-simplex-mass	Compute quotient slice mass in normalized orthant coordinates
 big-simplex-of-generators	lemma	checked	Proposition 11.1	Manin.big_simplex_of_generators	big-simplex,big-simplex-dual	Apply the slice formula to an explicit generating system
+big-simplex-mass-index	lemma	checked	Proposition 11.1	Manin.big_simplex_mass_index	big-simplex-mass	Scale the positive height-one simplex mass by an explicit positive lattice index
+big-simplex-index	reduction	checked	Proposition 11.1	Manin.big_simplex_index	big-orthant-map,quotient,big-simplex-directions,big-simplex-mass-index	Compute the indexed quotient slice mass from an explicit coordinate measure identity
 big-euler-factor-eq	lemma	checked	Proposition 11.1	Manin.big_euler_factor_eq	-	Write the normalized local factor using inverse local zeta values
 big-euler-archimedean	lemma	checked	Proposition 11.1	Manin.big_euler_archimedean	-	Unit local zeta factors leave the integral unchanged
 big-euler-modify	lemma	checked	Proposition 11.1	Manin.big_euler_modify	-	Modify an unordered product at finitely many places

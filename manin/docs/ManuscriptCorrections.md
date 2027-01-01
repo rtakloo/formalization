@@ -8,7 +8,7 @@ This register concerns [arXiv:2612.37749v1](https://arxiv.org/pdf/2612.37749v1).
 
 - **Location:** v1 TeX lines 241–256 (cases), 269–290 (Picard rank and slice), 313–331 (count and Theorem 1); [Theorem 1](https://arxiv.org/pdf/2612.37749v1#page=2).
 - **Evidence and status:** Independently checked, also A-6/F-5 in the semantic audit. In case (H), take a nontrivial simply connected semisimple group and (H=G). The stated hypotheses admit (U=H\backslash G=\operatorname{Spec}F), with (H) connected reductive and ([H,H]=G) spherical on a point. Then (X) is a point, (b=\operatorname{rk}\operatorname{Pic}(X)=0), the slice (\kappa(t)=1) is empty, while (N(B)=1) for sufficiently large (B). The right side of the claimed asymptotic has zero leading coefficient. The trivial group gives analogous edge cases in (S) and, if the trivial group is admitted as semisimple, (G).
-- **Proposed manuscript action:** Add “\(\dim U>0\)” to the common hypotheses before Theorem 1 and carry it into Theorem 2. Equivalently, require positive Picard rank here; the dimension formulation states the intended scope directly.
+- **Proposed manuscript action:** Add “\(\dim U>0\)” to the common hypotheses before Theorem 1 and carry it into Theorem 2. The formalization separately assumes positive Picard rank; check its relationship to this dimension condition in each case before using it as a substitute.
 - **Formalization:** Yes. The open `geometry` row already requires rank at least one, so the manuscript should state the restriction used by the formalization.
 
 ## Citation and applicability gaps requiring verification
