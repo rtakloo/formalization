@@ -233,3 +233,4 @@ import Manin.UnitaryContactExhaustion
 import Manin.UnitaryActualMixLimit
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMarkFinalSupport
+import Manin.UnitaryMarkFinalNorm
