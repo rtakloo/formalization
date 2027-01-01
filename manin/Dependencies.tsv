@@ -1840,3 +1840,4 @@ unitary-actual-cusp-partial	reduction	checked	§27	Manin.unitary_actual_cusp_par
 unitary-actual-cusp-insertion	reduction	checked	§27	Manin.unitary_actual_cusp_insertion	unitary-actual-cusp-deletion,unitary-actual-cusp-partial,ideal-membership,ideal-norm	Multi-witness event cover and uniform insertion saving imply normalized bad mass power saving
 unitary-actual-cusp-small-euler	reduction	checked	§27	Manin.unitary_actual_cusp_small_euler	unitary-places-card	Uniform finite Euler bound for the small-product insertion branch
 unitary-actual-cusp-small-insertion	reduction	checked	§27	Manin.unitary_actual_cusp_small_insertion	unitary-actual-cusp-small-euler	Eventual power saving from the exceptional-integer and contact-product inputs
+unitary-actual-cusp-large-insertion	reduction	checked	§27	Manin.unitary_actual_cusp_large_insertion	unitary-places-card,unitary-mark-endpoint-bounds	Uniform dyadic singleton insertion saving from chart and complement estimates
