@@ -3602,7 +3602,7 @@ cusp-unitary-weight	paper	open	Lemma 19.1 application	-	unitary-scalar,unitary-d
 cusp-initial	paper	open	Proposition 27.1	-	cusp-avg,cusp-fixed-planes,cusp-frame-lattice,cusp-minor-classes,cusp-unitary-weight	Prove power saving for large cusp depth on admissible boxes
 theorem2-S	paper	open	Theorem 2 case (S)	-	geometry,nil-main,nil-local-tests,toric-application,rel-solvable	Cover the unipotent, toric and mixed solvable applications, including the moving-direction range and actual measures
 h-period-equi	paper	open	Theorem 14.4	-	hom-unfold-application	Apply the stabilizer period equidistribution to the actual homogeneous quotient and test functions
-h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height,hom-brauer-bump-error	Realize the open-period comparison with the actual homogeneous orbit, heights, local factors and measures
+h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height,hom-brauer-bump-error,hom-period-compare	Realize the conditional open-period comparison with the actual homogeneous orbit, heights, local factors and measures
 theorem2-H	paper	open	Theorem 2 case (H)	-	geometry,h-openperiod-application,adelic-comparison,adelic-moving	Apply Proposition 4.3 to Proposition 15.1, including the moving-direction range and angular limit
 frame-mixing-application	paper	open	§§28–35	-	geometry	Apply frame equidistribution and Hecke comparison to the actual rational points and quotient measures
 frame-cone-application	paper	open	Theorem 18.1	-	geometry,generators	Identify the full effective cone, its positive interior and the normalization used by the frame criterion
@@ -3936,7 +3936,7 @@ entropy-trace-determined-by-base-reductions	lemma	checked	Proposition 30.2	Manin
 entropy-auxiliary-copy-record-trace	reduction	checked	Proposition 30.2	Manin.entropy_auxiliary_copy_record_trace	entropy-recorded-trace-eq-actual,entropy-aux-swap-earlier,entropy-aux-swap-original	After fixed auxiliary-tail exchange, copied local reductions reconstruct the swapped tail trace
 hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
 hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data	Prove orbit identity (13.6) with stabilizer Tamagawa weights and the actual adelic orbit partition
-hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound	Derive the fixed-bump period replacement and mean comparison used in (15.1), including absolute integrability
+hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound,hom-period-bump	Instantiate the conditional fixed-bump period replacement with actual quotient periods, measures and test functions
 hom-index-one	data	open	Proposition 15.1	-	adelic-data	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
 hom-brauer-sum-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_sum_split	-	A sum over Br_U is the sum over Br_X plus the sum over the other classes, with coefficient one on each class
 hom-brauer-card	lemma	checked	Proposition 15.1	Manin.hom_brauer_card	-	The two group orders differ by the index of Br_X in Br_U
@@ -3974,6 +3974,30 @@ hom-brauer-example-window	lemma	checked	§15 model	Manin.hom_brauer_example_wind
 hom-brauer-example-untwisted	lemma	checked	§15 model	Manin.hom_brauer_example_untwisted	hom-brauer-example-line,hom-brauer-example-window	The first half of Proposition 3.1 in the example, with limit measure at the added point
 hom-brauer-example-ramified	lemma	checked	§15 model	Manin.hom_brauer_example_ramified	hom-brauer-example-line,hom-brauer-example-window	The second half of Proposition 3.1 in the example
 hom-brauer-example-limit	lemma	checked	§15 model	Manin.hom_brauer_example_limit	hom-brauer-window-limit,hom-brauer-example-bridge,hom-brauer-example-box,hom-brauer-example-ramified,hom-brauer-example-untwisted	The hypotheses of `hom_brauer_window_limit` hold together in the example
+hom-period-inputs	data	open	Lemmas 14.1–14.2	Manin.HomPeriodInputs	geometry,hom-period-model,place-uniform	Realize measurable orbits, lifts, split-place Lang implication, comparison, tightness, exhaustion and nonzero effective classes
+hom-bump-mean	data	open	§4	-	geometry	Mean one of the periodized bump by unfolding and Tamagawa number one
+hom-period-uniform	lemma	checked	Corollary 14.6	Manin.hom_period_uniform	-	Uniform convergence of periods from a sequential limit at one fixed place
+hom-period-good	reduction	checked	Corollary 14.6	Manin.hom_period_good	hom-period-uniform,hom-period-inputs,h-period-equi	Uniform control of periods on the retained part of a translated box
+hom-orbit-majorant	lemma	checked	Corollary 14.6	Manin.hom_orbit_majorant	-	Bound weighted orbit integrals using multiplicity and a common majorant
+hom-character-box	lemma	checked	Corollary 14.6	Manin.hom_character_box	-	Bound a character integral over a translated box
+hom-period-multiplicity	reduction	checked	Corollary 14.6	Manin.hom_orbit_multiplicity	hom-brauer-data,hom-brauer-orbits,hom-brauer-norm	Bound orbit multiplicity by the order of Br_U from supplied orbit and evaluation data
+hom-period-mean	reduction	checked	Corollary 14.6	Manin.hom_period_mean	hom-period-good,hom-orbit-majorant,hom-character-box,volume-bound,hom-period-multiplicity	Integrated deviation of real periods over all orbits tends to zero under explicit fixed-place and volume inputs
+hom-box-integrable	lemma	checked	(15.1)	Manin.hom_box_integrable	hom-character-box	Integrability of bounded functions supported in a translated box
+hom-orbit-summable	lemma	checked	(15.1)	Manin.hom_orbit_summable	-	Absolute convergence of an orbit sum from iterated absolute integrals
+hom-orbit-box-bound	lemma	checked	(15.1)	Manin.hom_orbit_box_bound	hom-orbit-majorant,hom-character-box,hom-orbit-summable,volume-bound	Uniform translated-box bound for orbit sums
+hom-period-replace-box	reduction	checked	Corollary 14.6	Manin.hom_period_replace	hom-period-mean,hom-box-integrable,hom-orbit-summable,hom-orbit-box-bound	Exchange the real-period limit with orbit sum and integrals under measurable dominated hypotheses
+hom-period-function	lemma	checked	(13.3)	Manin.hom_period_function	hom-period-eq,hom-period-bounded	Bound a descended period function from the abstract homogeneous-period data
+hom-class-pairing	lemma	checked	§1	Manin.hom_class_pairing	adelic-data	Evaluate a divisor class in the height coordinates
+hom-test-box	lemma	checked	(15.1)	Manin.hom_test_box	-	Control test-function support inside a translated box
+hom-test-measurable	lemma	checked	(15.1)	Manin.hom_test_measurable	adelic-data	Joint measurability of the test functions
+hom-period-one	lemma	checked	(15.1)	Manin.hom_period_sum_one	adelic-data	Integrate out character coordinates when periods equal one
+hom-period-bounded-sum	reduction	checked	(15.1)	Manin.hom_period_sum_bounded	hom-period-inputs,hom-period-multiplicity,hom-orbit-box-bound,hom-box-integrable,hom-test-box,hom-test-measurable,adelic-data	Absolute convergence and uniform bound for the conditional unfolded orbit sum
+hom-period-sum-replace	reduction	checked	Proposition 15.1	Manin.hom_period_sum_replace	hom-period-replace-box,hom-period-multiplicity,hom-class-pairing,hom-test-box,hom-test-measurable,hom-period-one,adelic-data,deep	Replace real periods by their mean in one supplied unfolded test
+hom-period-bump	reduction	checked	Proposition 15.1	Manin.hom_period_bumpError	hom-period-sum-replace,hom-bump-mean,hom-unfold-application,adelic-data,family	Derive the bump-error hypothesis for each fixed bump from the conditional period application
+hom-period-compare	reduction	checked	(4.7)	Manin.hom_period_comparison	hom-period-bump,hom-brauer-bump-error,hom-index-one,volume-ramified	Conditional comparison estimate in case H from the unfolded identity
+hom-period-example-inputs	lemma	checked	Corollary 14.6	Manin.hom_period_example_inputs	-	Construct the geometric inputs for a one-orbit real example
+hom-period-example-limit	lemma	checked	Corollary 14.6	Manin.hom_period_example_limit	-	Sequential convergence for the one-orbit example
+hom-period-example-mean	lemma	checked	Corollary 14.6	Manin.hom_period_example_mean	hom-period-mean,hom-period-example-inputs,hom-period-example-limit	Apply the integrated deviation limit to the one-orbit example
 unitary-actual-cusp-support	lemma	checked	§19	Manin.unitary_actual_cusp_support	prime-below,prime-span	Common integral modulus has the prescribed rational prime support at every label
 unitary-actual-cusp-mem	lemma	checked	§19	Manin.unitary_actual_cusp_mem	unitary-mem-ray-box,unitary-interval-subset	Exact labelled ideal box and squarefree membership at the fixed modulus
 unitary-actual-cusp-count	reduction	checked	§19	Manin.unitary_actual_cusp_count	unitary-scalar-pos,unitary-ray-residue,unitary-vary-classes,unitary-scalar	Squarefree labelled count with explicit omitted local factors and repeated fields
