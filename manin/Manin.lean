@@ -983,6 +983,7 @@ import Manin.UnitaryMarkFinalNorm
 import Manin.UnitaryActualMixMargins
 import Manin.UnitaryCyclicRestriction
 import Manin.UnitaryActualContactClass
+import Manin.HomCharacterIndex
 import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold

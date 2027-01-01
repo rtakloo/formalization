@@ -3937,7 +3937,7 @@ entropy-auxiliary-copy-record-trace	reduction	checked	Proposition 30.2	Manin.ent
 hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
 hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data,hom-orbit-fourier,hom-orbit-identification	Instantiate conditional Fourier identity (13.6) with actual Brauer evaluations, stabilizer Tamagawa weights and the adelic orbit partition
 hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound,hom-period-bump,hom-complex-model-mean,hom-complex-model-sum	Instantiate the conditional fixed-bump period replacement with actual quotient periods, measures and test functions
-hom-index-one	data	open	Proposition 15.1	-	adelic-data	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
+hom-index-one	data	open	Proposition 15.1	-	adelic-data,hom-ci-groups,hom-picard-sequence,hom-lattice-measure,hom-picard-coordinates,hom-character-measure	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
 hom-brauer-sum-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_sum_split	-	A sum over Br_U is the sum over Br_X plus the sum over the other classes, with coefficient one on each class
 hom-brauer-card	lemma	checked	Proposition 15.1	Manin.hom_brauer_card	-	The two group orders differ by the index of Br_X in Br_U
 hom-brauer-norm-sub-le	lemma	checked	Proposition 15.1	Manin.hom_brauer_norm_sub_le	hom-brauer-sum-split	Error version, without a limit
@@ -4246,3 +4246,48 @@ unitary-contact-class-eval	lemma	checked	§20	Manin.unitary_contact_class_eval	i
 unitary-contact-class-eq	lemma	checked	§20	Manin.unitary_contact_class_eq	unitary-contact-class-eval	Separate finite abelian characters to compare coarse classes with equal labels
 unitary-contact-class-factor	lemma	checked	§20	Manin.unitary_contact_class_factor	unitary-contact-class-eq,unitary-contact-class-eval	Factor the contact contribution through tuple labels with principal value one
 unitary-contact-class-box	reduction	checked	§§20,35	Manin.unitary_contact_class_box	unitary-contact-class-factor	Fix one coarse class across all actual boxes with the same tuple labels
+hom-picard-sequence	data	open	Proposition 1.1	Manin.HomPicardSequence	geometry	Construct the exact sequences of Galois modules and Pic of G zero
+hom-lattice-measure	data	open	(1.5)	Manin.HomLatticeMeasure	geometry	Identify dt with the lattice measure of the dual Picard lattice
+hom-picard-coordinates	data	open	§1	Manin.HomPicardCoordinates	adelic-data,hom-picard-sequence	Identify the coordinates and measures of the adelic data
+hom-character-measure	data	open	§13	-	hom-picard-coordinates,hom-period-model	Identify the character lattices of all stabilizers and the dual measure da with the lift coordinates
+hom-ci-character-torsion	lemma	checked	Proposition 1.1	Manin.hom_character_torsion	-	A connected group has no nontrivial finite-order character under closed-fiber hypotheses
+hom-ci-connected	lemma	checked	Proposition 1.1	Manin.hom_characters_torsionFree	hom-ci-character-torsion	No torsion in the characters of a connected group
+hom-ci-perfect	lemma	checked	Proposition 1.1	Manin.hom_characters_perfect	-	No characters on a perfect group
+hom-ci-cocycle	lemma	checked	Proposition 1.1	Manin.hom_permutation_cocycle	-	First cohomology of a permutation module vanishes
+hom-ci-boundary-injective	lemma	checked	Proposition 1.1	Manin.hom_boundary_injective	-	Boundary divisor map is injective when geometric Picard of G vanishes
+hom-ci-character-bijective	lemma	checked	Proposition 1.1	Manin.hom_character_bijective	-	Character group identifies with the relative Picard group under the sequence
+hom-ci-surjective	lemma	checked	Proposition 1.1	Manin.hom_restrict_surjective	hom-picard-sequence,hom-ci-cocycle,hom-ci-boundary-injective	Restriction on Galois invariants is onto
+hom-ci-lifts	lemma	checked	Proposition 1.1	Manin.hom_lifts_exist	hom-ci-surjective	Lift a basis of the invariants modulo torsion
+hom-ci-divisor-sum	lemma	checked	Proposition 1.1	Manin.hom_divisor_sum	-	Boundary divisor map is additive across an orbit sum
+hom-ci-restrict-divisor	lemma	checked	Proposition 1.1	Manin.hom_restrict_divisor	-	Boundary divisor classes restrict to zero
+hom-ci-restrict-kernel	lemma	checked	Proposition 1.1	Manin.hom_restrict_kernel	hom-ci-boundary-injective,hom-ci-divisor-sum	Identify the kernel of restriction with boundary divisor classes
+hom-ci-family-restrict	lemma	checked	Proposition 1.1	Manin.hom_family_restrict	hom-ci-restrict-divisor	Boundary and lift family has prescribed restrictions
+hom-ci-independent	lemma	checked	Proposition 1.1	Manin.hom_family_independent	hom-picard-sequence,hom-ci-boundary-injective,hom-ci-divisor-sum,hom-ci-family-restrict	Boundary classes and lifts are independent
+hom-ci-closure-range	lemma	checked	(1.2)	Manin.hom_closure_range	-	Closure of the generated subgroup has the stated range
+hom-ci-torsion-index	lemma	checked	(1.2)	Manin.hom_torsion_index	hom-ci-closure-range	Index of a basis modulo torsion is the torsion order
+hom-ci-family-closure	lemma	checked	(1.2)	Manin.hom_family_closure	hom-ci-restrict-kernel,hom-ci-family-restrict,hom-ci-closure-range	Closure of the boundary and lift family is the restriction preimage
+hom-ci-index	lemma	checked	(1.2)	Manin.hom_picard_index	hom-ci-surjective,hom-ci-torsion-index,hom-ci-family-closure	The index is the order of the torsion of the invariants
+hom-ci-torsion	lemma	checked	Proposition 1.1	Manin.hom_invariants_torsion	hom-picard-sequence,hom-ci-character-bijective	No torsion in the invariants when the characters have none
+hom-ci-one	lemma	checked	(1.2)	Manin.hom_character_index	hom-ci-index,hom-ci-torsion	Index one in case H
+hom-ci-eval-measurable	lemma	checked	(1.5)	Manin.hom_eval_measurable	-	Evaluation chart of a finite family is measurable
+hom-ci-chart	lemma	checked	(1.5)	Manin.hom_lattice_chart	hom-lattice-measure,hom-ci-eval-measurable	Lattice measure in the coordinates of a sublattice
+hom-ci-split	lemma	checked	(1.5)	Manin.hom_lattice_split	hom-ci-chart,hom-ci-eval-measurable	Boundary and lift coordinates with the index
+hom-ci-index-unique	lemma	checked	(1.5)	Manin.hom_index_unique	-	Positive scaling of nonzero product measure is unique
+hom-ci-measure-exists	lemma	checked	(1.5)	Manin.hom_lattice_measure_exists	hom-ci-eval-measurable	Lattice measure exists for the selected basis
+hom-ci-measure-basis	lemma	checked	(1.5)	Manin.hom_lattice_measure_basis	hom-ci-chart	Lattice measure does not depend on the chosen integral basis
+hom-ci-adelic	reduction	checked	(1.5)	Manin.hom_adelic_torsion_index	hom-ci-index,hom-ci-independent,hom-ci-split,hom-ci-index-unique,hom-picard-coordinates,hom-lattice-measure,adelic-data	The index of the adelic data is the order of the torsion
+hom-ci-adelic-one	reduction	checked	Proposition 15.1	Manin.hom_adelic_index_one	hom-ci-adelic,hom-ci-torsion	Index one and the product measure from the exact sequences
+hom-ci-groups	reduction	checked	Proposition 15.1	Manin.hom_adelic_index_groups	hom-ci-adelic-one,hom-ci-perfect,hom-ci-connected	Index one and the product measure from properties of the groups
+hom-ci-test-trivial-sum	lemma	checked	(1.2) model	Manin.hom_index_trivial_smul	-	Galois action on the test module is trivial
+hom-ci-test-split-sequence	lemma	checked	(1.2) model	Manin.hom_index_split_sequence	-	The swapped-component test satisfies the exact Picard sequence
+hom-ci-test-lift-needed	lemma	checked	(1.2) model	Manin.hom_index_lift_needed	-	The obvious lift is not invariant in the swapped-component test
+hom-ci-test-pair-orbit	lemma	checked	(1.2) model	Manin.hom_index_pair_orbit	-	Swapped components give one boundary orbit
+hom-ci-test-int-torsion	lemma	checked	(1.2) model	Manin.hom_index_int_torsion	-	Integers have no additive torsion
+hom-ci-test-split-basis	lemma	checked	(1.2) model	Manin.hom_index_split_basis	hom-ci-test-split-sequence,hom-ci-test-int-torsion,hom-ci-torsion	The corrected invariant lift is a basis modulo torsion
+hom-ci-test-one	lemma	checked	(1.2) model	Manin.hom_index_split_example	hom-ci-one,hom-ci-test-split-sequence,hom-ci-test-split-basis	The swapped-component model has index one
+hom-ci-test-point-orbit	lemma	checked	(1.2) model	Manin.hom_index_point_orbit	-	The single-component test has one boundary orbit
+hom-ci-test-torsion-sequence	lemma	checked	(1.2) model	Manin.hom_index_torsion_sequence	-	The torsion test satisfies the exact Picard sequence
+hom-ci-test-torsion-card	lemma	checked	(1.2) model	Manin.hom_index_torsion_card	-	The invariant torsion subgroup has order two
+hom-ci-test-torsion-basis	lemma	checked	(1.2) model	Manin.hom_index_torsion_basis	hom-ci-test-torsion-sequence	The empty family is a basis modulo torsion in the test
+hom-ci-test-two	lemma	checked	(1.2) model	Manin.hom_index_torsion_example	hom-ci-index,hom-ci-test-torsion-basis,hom-ci-test-torsion-card	The torsion model has index two
+hom-ci-test-torsion-measure	lemma	checked	(1.5) model	Manin.hom_index_torsion_measure	hom-ci-test-two,hom-ci-chart,hom-ci-independent,hom-ci-test-torsion-sequence,hom-ci-test-torsion-basis	The torsion model measure is half of Lebesgue measure
