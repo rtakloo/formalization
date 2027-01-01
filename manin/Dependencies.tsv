@@ -3612,3 +3612,279 @@ schubert-principal-chart	lemma	checked	Corollaries 12.1–12.2	Manin.schubert_pr
 schubert-open-scalar-point	lemma	checked	Corollaries 12.1–12.2	Manin.schubert_open_scalar_point	schubert-principal-chart,schubert-affine-open	Produce a rational scalar point in the open when the specified affine-cell isomorphism is over an infinite ground field
 schubert-cell-chart-application	paper	open	Corollary 12.2	-	schubert-relative-geometry,schubert-open-scalar-point	Identify the actual Schubert cell with affine space over the ground field and match its rational evaluation points with the orbit map used by schubert-cell-count
 schubert-split-chart-application	paper	open	Corollary 12.1	-	schubert-geometry,schubert-open-scalar-point	Identify the split Schubert cell with affine space over the ground field and match rational evaluation points with its orbit parametrization
+unitary-mark-place-choice	lemma	checked	§19	Manin.unitary_mark_place_choice	unitary-base-choice,unitary-fiber-below,unitary-split-fiber,unitary-mem-places,prime-below	Choose an explicit labeled degree-one place above a split rational prime
+unitary-mark-fixed	lemma	checked	§19	Manin.unitary_mark_fixed	unitary-mark-place-choice,unitary-marked-rounds	Use fixed disjoint A47 slots with a place for every label and prime
+unitary-mark-injective	lemma	checked	§19	Manin.unitary_mark_injective	-	Distinct marked windows select distinct rational primes
+unitary-mem-mark-primes	lemma	checked	§19	Manin.unitary_mem_mark_primes	-	Membership in the selected rational prime set
+unitary-mark-primes-card	lemma	checked	§19	Manin.unitary_mark_primes_card	unitary-mark-injective	Cardinality of the selected prime set
+unitary-mark-mass	lemma	checked	§19	Manin.unitary_mark_mass	unitary-mark-injective	Reciprocal mass of selected primes
+unitary-mark-eligible	lemma	checked	§19	Manin.unitary_mark_eligible	unitary-mem-mark-primes	All selected primes are outside support
+unitary-mark-linear	lemma	checked	§19	Manin.unitary_mark_linear	unitary-mem-mark-primes	Selected places have norm equal to the selected prime
+unitary-mark-place-at	lemma	checked	§19	Manin.unitary_mark_place_at	unitary-mark-injective,unitary-mem-mark-primes	Prime-indexed place agrees with the window-indexed place
+unitary-mark-scale	lemma	checked	§19	Manin.unitary_mark_scale	unitary-prescription-scale,unitary-mark-place-at,unitary-mark-eligible,unitary-mark-linear	Exact divided endpoint scale, including repeated field labels
+unitary-mark-hits	lemma	checked	§19	Manin.unitary_mark_hits	unitary-mark-place-at	Equivalent hit tests under prime and window indexing
+unitary-mark-m-pos	lemma	checked	§19	Manin.unitary_mark_m_pos	-	Positive reciprocal mass for a nonempty window
+unitary-mem-mark-choices	lemma	checked	§19	Manin.unitary_mem_mark_choices	-	Selections hit every corresponding labeled place
+unitary-mark-choices-card	lemma	checked	§19	Manin.unitary_mark_choices_card	-	Number of mark selections is the product of window hit counts
+unitary-marked-nonneg	lemma	checked	§19	Manin.unitary_marked_nonneg	unitary-mark-m-pos	Marked measure is nonnegative on nonnegative tests
+unitary-marked-forget	lemma	checked	§19	Manin.unitary_marked_forget	unitary-mark-choices-card	Forgetting marks gives the product of hit ratios exactly
+unitary-marked-empty	lemma	checked	§19	Manin.unitary_marked_empty	unitary-marked-forget	Empty-window family specializes to the original finite average
+unitary-mark-test-collision	lemma	checked	§19	Manin.unitary_mark_test_collision	-	Residual collisions have zero test value
+unitary-mark-divisor-norm	lemma	checked	§19	Manin.unitary_mark_divisor_norm	unitary-mark-eligible,unitary-mark-linear,unitary-prescription-norm	Norm of the simultaneous prescribed divisor
+unitary-mark-reinsert	lemma	checked	§19	Manin.unitary_mark_reinsert	unitary-mem-mark-choices,unitary-mark-hits,unitary-mark-eligible,unitary-mark-linear,unitary-prescription-dvd,unitary-prescription-free,unitary-ray-multiply,unitary-times-exists,unitary-times-inj	Fixed-selection reinsertion with translated class, divided scale and residual collision filter
+unitary-marked-reinsert	lemma	checked	§19	Manin.unitary_marked_reinsert	unitary-mark-reinsert,unitary-mark-test-collision	Finite marked-sum reinsertion over exact divided boxes
+unitary-mem-mark-pair-primes	lemma	checked	§19	Manin.unitary_mem_mark_pair_primes	-	Membership in the union of two selections, including diagonals
+unitary-mark-pair-eligible	lemma	checked	§19	Manin.unitary_mark_pair_eligible	unitary-mem-mark-pair-primes	Pair-selected primes are outside support
+unitary-mark-pair-linear	lemma	checked	§19	Manin.unitary_mark_pair_linear	-	A pair-selected place has norm equal to its prime
+unitary-mark-pair-place-at	lemma	checked	§19	Manin.unitary_mark_pair_place_at	unitary-mem-mark-pair-primes	Pair-selected place agrees with the chosen labeled place
+unitary-mark-pair-hits	lemma	checked	§19	Manin.unitary_mark_pair_hits	unitary-mark-pair-place-at,unitary-mem-mark-choices	Pair prescription is equivalent to both marked hit events
+unitary-mark-first-moment	lemma	checked	§19	Manin.unitary_mark_first_moment	unitary-mark-choices-card,unitary-mark-hits,unitary-mem-mark-choices	First moment is a finite sum of prescribed event weights
+unitary-mark-second-moment	lemma	checked	§19	Manin.unitary_mark_second_moment	unitary-mark-pair-hits,unitary-mark-choices-card	Second moment collapses repeated-prime diagonals
+unitary-mark-first-reciprocal	lemma	checked	§19	Manin.unitary_mark_first_reciprocal	unitary-mark-injective,unitary-mark-m-pos	Reciprocal prescription weights sum to one
+unitary-mark-pair-reciprocal	lemma	checked	§19	Manin.unitary_mark_pair_reciprocal	unitary-mark-injective	Pair reciprocal product factors across disjoint windows
+unitary-mark-pair-inner	lemma	checked	§19	Manin.unitary_mark_pair_inner	-	Single-window diagonal correction for pair reciprocal sums
+unitary-mark-second-reciprocal	lemma	checked	§19	Manin.unitary_mark_second_reciprocal	unitary-mark-pair-reciprocal,unitary-mark-pair-inner,unitary-mark-m-pos	Pair reciprocal model bounded by product of one plus inverse window mass
+unitary-mark-pair-weights	reduction	checked	§19	Manin.unitary_mark_pair_weights	unitary-div-weights,unitary-mark-pair-eligible,unitary-mark-pair-linear	Apply prescribed divisibility estimate to varying pair selections
+unitary-mark-prior-division	lemma	checked	§19	Manin.unitary_mark_prior_division	-	Successive class and scale division equals division by the product
+unitary-mark-prior-test	lemma	checked	§19	Manin.unitary_mark_prior_test	unitary-prescription-free,unitary-times-norm,unitary-mark-eligible,unitary-mark-linear	Earlier and current insertion zeroes squarefree collisions
+unitary-mark-probability-nonneg	lemma	checked	§19	Manin.unitary_mark_probability_nonneg	unitary-mark-m-pos	Mark list probability weight is nonnegative
+unitary-mark-probability	lemma	checked	§19	Manin.unitary_mark_probability	unitary-mark-injective	Mark list weight is the reciprocal prime product divided by window masses
+unitary-mark-probability-sum	lemma	checked	§19	Manin.unitary_mark_probability_sum	unitary-mark-probability,unitary-mark-first-reciprocal	All mark list weights sum to one for nonempty windows
+unitary-mark-fixed-exact	lemma	checked	§19	Manin.unitary_mark_fixed_exact	unitary-marked-reinsert,unitary-mark-divisor-norm,unitary-mark-probability	Exact marked law after arbitrary prior division and count ratios
+unitary-mark-divided-bound	lemma	checked	§19	Manin.unitary_mark_divided_bound	unitary-mark-test-collision	Divided average of a bounded test is bounded
+unitary-mark-fixed-error	lemma	checked	§19	Manin.unitary_mark_fixed_error	unitary-mark-fixed-exact,unitary-mark-probability-sum,unitary-mark-probability-nonneg,unitary-mark-divided-bound	Uniform fixed-window ratio error for prime-dependent tests
+unitary-mark-forget-error	lemma	checked	§19	Manin.unitary_mark_forget_error	unitary-marked-forget	L1 density cost of forgetting the marks
+unitary-mark-fixed-unmarked	lemma	checked	§19	Manin.unitary_mark_fixed_unmarked	unitary-mark-forget-error,unitary-mark-fixed-error	Unmarked fixed-window formula with explicit density error
+unitary-mark-ratio-uniform	reduction	checked	§19	Manin.unitary_mark_ratio_uniform	unitary-ratio-prior	Uniform count ratio threshold after earlier and current divisions
+unitary-mark-fixed-uniform	reduction	checked	§19	Manin.unitary_mark_fixed_uniform	unitary-mark-ratio-uniform,unitary-mark-fixed-error,unitary-mark-fixed-unmarked	One fixed-window ratio threshold for all classes and bounded tests
+unitary-mark-fixed-limit	reduction	checked	§19	Manin.unitary_mark_fixed_limit	unitary-mark-fixed-uniform	Conditional fixed-h unmarked limit with explicit prior-box L1 hypothesis
+unitary-mark-pair-mass	lemma	checked	§19	Manin.unitary_mark_pair_mass	unitary-mark-pair-eligible	Selected pair reciprocal cost bounded by twice least-prime sum
+unitary-mark-diagonal-primes	lemma	checked	§19	Manin.unitary_mark_diagonal_primes	unitary-mem-mark-pair-primes,unitary-mem-mark-primes	Diagonal pair selects each rational prime once
+unitary-mark-L1-sq	lemma	checked	§19	Manin.unitary_mark_L1_sq	-	Mean absolute deviation squared bounded by centered second moment
+unitary-mark-weight-uniform	reduction	checked	§19	Manin.unitary_mark_weight_uniform	unitary-div-weights	Uniform prescribed-divisibility approximation over all prime sets and classes
+unitary-mark-moments-uniform	reduction	checked	§19	Manin.unitary_mark_moments_uniform	unitary-mark-weight-uniform,unitary-mark-first-moment,unitary-mark-second-moment,unitary-mark-second-reciprocal,unitary-mark-L1-sq,unitary-scalar-lower,unitary-mark-pair-mass,unitary-mark-eligible,unitary-mark-linear,unitary-mark-diagonal-primes,unitary-mark-pair-linear	Simultaneous first, second and L1 moment bounds with diagonal correction
+unitary-mark-grid-loss	lemma	checked	§33	Manin.unitary_mark_grid_loss	unitary-slot-loss,unitary-mark-pair-eligible,unitary-beta-range	Logarithmic cost of all selected pair primes on the fixed slots
+unitary-mark-grid-margins	lemma	checked	§33	Manin.unitary_mark_grid_margins	unitary-margin-loss,unitary-mark-grid-loss,unitary-prescription-norm,unitary-mark-diagonal-primes,unitary-mark-eligible,unitary-mark-linear,unitary-mark-pair-linear	Both single and pair exact divisions preserve all scale margins
+unitary-mark-grid-limits	reduction	checked	§33	Manin.unitary_mark_grid_limits	unitary-fixed-grid,unitary-mark-moments-uniform,unitary-mark-grid-margins,unitary-mark-pair-mass	A47 grid yields reciprocal sums, margins and moment bounds uniformly in classes
+unitary-mark-moments-limit	reduction	checked	§19	Manin.unitary_mark_moments_limit	unitary-mark-moments-uniform,unitary-mark-forget-error	Growing-mark moments and total variation under divided-scale and reciprocal hypotheses
+unitary-mark-fixed-moments	reduction	checked	§19	Manin.unitary_mark_fixed_moments	unitary-mark-moments-limit,unitary-mark-fixed-limit	Discharge the fixed-window density input after arbitrary prior divisions under exact scale hypotheses
+unitary-mark-mesh-exists	lemma	checked	§19	Manin.unitary_mark_mesh_exists	-	Fixed half-open relative mesh exists for every positive width
+unitary-mark-cell-bounds	lemma	checked	§19	Manin.unitary_mark_cell_bounds	-	Actual prime lies between cell left endpoint and one plus mesh times it
+unitary-mark-mesh-slots	lemma	checked	§19	Manin.unitary_mark_mesh_slots	unitary-mesh-block,unitary-mem-window,unitary-mesh-subset	Assign every marked prime a fixed relative cell inside its A47 slot
+unitary-mark-mesh-reinsert	lemma	checked	§19	Manin.unitary_mark_mesh_reinsert	unitary-mark-prior-test	Mesh replacement retains actual ideals and collision-zero test
+unitary-mark-mesh-scale-eq	lemma	checked	§19	Manin.unitary_mark_mesh_scale_eq	-	Selections in the same cells have identical background scales
+unitary-mark-mesh-scale	lemma	checked	§19	Manin.unitary_mark_mesh_scale	unitary-mark-scale,unitary-mark-cell-bounds	Cell left endpoints change each divided scale by at most one plus mesh to the fixed mark count
+unitary-mark-mesh-strip	lemma	checked	§19	Manin.unitary_mark_mesh_strip	unitary-strip-relative,unitary-boxes-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-volume-pos	Uniform squarefree symmetric-difference mass for nearby endpoint scales
+unitary-mark-mesh-uniform	reduction	checked	§19	Manin.unitary_mark_mesh_uniform	unitary-mark-mesh-scale,unitary-mark-mesh-strip	Uniform fixed-mark cell replacement error for bounded prime-dependent tests
+unitary-mark-mesh-law	reduction	checked	§19	Manin.unitary_mark_mesh_law	unitary-mark-mesh-uniform,unitary-mark-probability-nonneg,unitary-mark-probability-sum	Probability-weighted fixed mesh law with exact prime reinsertion
+unitary-mark-mesh-marked	reduction	checked	§19	Manin.unitary_mark_mesh_marked	unitary-mark-mesh-law,unitary-mark-fixed-uniform	Marked measure compared with mesh law uniformly in prime-dependent tests
+unitary-mark-mesh-limit	reduction	checked	§19	Manin.unitary_mark_mesh_limit	unitary-mark-mesh-law,unitary-mark-fixed-moments	Unmarked fixed-window mesh limit with prior divisions
+unitary-hit-weight-sum	lemma	checked	§19	Manin.unitary_hit_weight_sum	unitary-mark-choices-card,unitary-mark-m-pos	Inverse hit weights sum to one on half-hit event
+unitary-hit-forget	lemma	checked	§19	Manin.unitary_hit_forget	unitary-hit-weight-sum	Sum unused marks exactly before upper bounding used marks
+unitary-hit-test-times	lemma	checked	§19	Manin.unitary_hit_test_times	unitary-times-inj	Residual test agrees after actual reinsertion
+unitary-hit-marked-bound	lemma	checked	§19	Manin.unitary_hit_marked_bound	unitary-hit-forget,unitary-mark-m-pos	Half-hit event gives positive marked-measure domination independent of unused windows
+unitary-used-empty	lemma	checked	§19	Manin.unitary_used_empty	unitary-mem-mark-primes	No used windows gives the original average
+unitary-hit-ratio-bound	reduction	checked	§19	Manin.unitary_hit_ratio_bound	unitary-boxes-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-div-volume	Uniform divided-count upper bound over classes and divisors
+unitary-hit-domination	reduction	checked	§19	Manin.unitary_hit_domination	unitary-hit-marked-bound,unitary-marked-reinsert,unitary-hit-ratio-bound,unitary-mark-divisor-norm,unitary-mark-probability	First Lemma 19.2(2) domination with fixed used count and arbitrary unused count
+unitary-mark-endpoint-bounds	lemma	checked	§19	Manin.unitary_mark_endpoint_bounds	-	Canonical dyadic endpoint brackets each selected prime
+unitary-mark-endpoint-eq	lemma	checked	§19	Manin.unitary_mark_endpoint_eq	-	Canonical endpoint equals any matching dyadic power
+unitary-mark-mesh-endpoint	lemma	checked	§19	Manin.unitary_mark_mesh_endpoint	unitary-mesh-block,unitary-mark-endpoint-eq,unitary-mem-window	Canonical endpoint matches the full fixed-grid block
+unitary-block-mass-eq	lemma	checked	§19	Manin.unitary_block_mass_eq	unitary-mark-endpoint-bounds,unitary-mark-endpoint-eq	Block mass is reciprocal sum on the half-open dyadic intersection
+unitary-mem-block-choices	lemma	checked	§19	Manin.unitary_mem_block_choices	-	Conditional marks select exactly the prescribed dyadic blocks
+unitary-mark-block-mem	lemma	checked	§19	Manin.unitary_mark_block_mem	-	Every selected list determines an eligible block vector
+unitary-block-pos	lemma	checked	§19	Manin.unitary_block_pos	unitary-mark-endpoint-bounds	Selected dyadic endpoints and block masses are positive
+unitary-block-contact	lemma	checked	§19	Manin.unitary_block_contact	unitary-block-mass-eq,unitary-mark-endpoint-bounds	Conditional prime weights equal the eligible contact weights before restriction
+unitary-block-probability-sum	lemma	checked	§19	Manin.unitary_block_probability_sum	unitary-block-pos	Conditional prime probabilities sum to one on each block vector
+unitary-block-probability	lemma	checked	§19	Manin.unitary_block_probability	unitary-block-pos,unitary-mark-m-pos	Block share times conditional probability equals full mark probability
+unitary-block-sum	lemma	checked	§19	Manin.unitary_block_sum	unitary-mark-block-mem,unitary-mem-block-choices	Regroup full-window sums by block vectors
+unitary-block-share-sum	lemma	checked	§19	Manin.unitary_block_share_sum	unitary-mark-probability-sum,unitary-block-sum,unitary-block-probability-sum,unitary-block-probability	Dyadic block shares sum to one
+unitary-enlarged-average-eq	lemma	checked	§19	Manin.unitary_enlarged_average_eq	unitary-block-sum,unitary-block-probability	Outer dyadic measure with conditional prime law equals the expanded sum
+unitary-enlarged-average-one	lemma	checked	§19	Manin.unitary_enlarged_average_one	unitary-block-probability-sum	Conditional law has mass one before collision restriction
+unitary-enlarged-measure-nonneg	lemma	checked	§19	Manin.unitary_enlarged_measure_nonneg	unitary-block-pos,unitary-mark-m-pos,unitary-volume-pos	Outer enlarged measure is positive
+unitary-enlarged-measure-bound	reduction	checked	§19	Manin.unitary_enlarged_measure_bound	unitary-enlarged-card,unitary-block-share-sum,unitary-block-pos,unitary-volume-pos	Dyadic outer measure has uniform finite mass independent of windows
+unitary-enlarged-test-collision	lemma	checked	§19	Manin.unitary_enlarged_test_collision	-	Residual collisions get zero test value
+unitary-enlarged-test-bound	lemma	checked	§19	Manin.unitary_enlarged_test_bound	unitary-mark-scale,unitary-enlarged-subset,unitary-hit-test-times,unitary-mark-endpoint-bounds	Exact divided test bounded by enlarged residual test for nonnegative data
+unitary-hit-enlarged-domination	reduction	checked	§19	Manin.unitary_hit_enlarged_domination	unitary-hit-marked-bound,unitary-marked-reinsert,unitary-enlarged-average-eq,unitary-enlarged-test-bound,unitary-scalar-lower,unitary-mark-probability-nonneg	Second Lemma 19.2(2) domination with collision-zero conditional prime law
+unitary-enlarged-local-one	lemma	checked	§19	Manin.unitary_enlarged_local_one	-	Supplied product local probability laws have mass one
+unitary-enlarged-local-average-eq	lemma	checked	§19	Manin.unitary_enlarged_local_average_eq	-	Swap finite prime sum and supplied local product integration
+unitary-hit-enlarged-local	reduction	checked	§19	Manin.unitary_hit_enlarged_local	unitary-hit-enlarged-domination,unitary-enlarged-local-average-eq	Second domination with independent supplied local probability factors
+unitary-marking-place	lemma	checked	§19	Manin.unitary_marking_place	unitary-mem-places,unitary-place-norm	Chosen labeled prime has norm p and inertia degree one
+unitary-marking-atom	lemma	checked	§19	Manin.unitary_marking_atom	unitary-marking-place,unitary-atom-same	Selected atom is the chosen narrow class one ideal
+unitary-mark-coherent	reduction	checked	§19	Manin.unitary_mark_coherent	unitary-marking-primes-apply,unitary-slot-bounds,unitary-marking-place	One concrete base-place choice coherently populates all marked slots
+unitary-mark-coherent-at	lemma	checked	§19	Manin.unitary_mark_coherent_at	unitary-mark-place-at	Each rational marked prime retains its chosen labeled place
+unitary-marked-partial	lemma	checked	§19	Manin.unitary_marked_partial	unitary-mark-choices-card,unitary-mem-mark-choices	Sum unused marks while retaining each unused hit ratio
+unitary-unused-hits	lemma	checked	§19	Manin.unitary_unused_hits	unitary-mark-divisor-norm,unitary-mem-mark-primes,unitary-mark-eligible	Used insertions do not create hits in disjoint unused windows
+unitary-unused-density	lemma	checked	§19	Manin.unitary_unused_density	unitary-unused-hits	Unused density survives the used divisor unchanged
+unitary-marked-partial-reinsert	lemma	checked	§19	Manin.unitary_marked_partial_reinsert	unitary-marked-partial,unitary-mark-reinsert,unitary-unused-density,unitary-hit-test-times	Exact divided identity retains the residual collision filter
+unitary-unused-density-nonneg	lemma	checked	§19	Manin.unitary_unused_density_nonneg	-	Unused density is nonnegative
+unitary-unused-expansion	lemma	checked	§19	Manin.unitary_unused_expansion	unitary-mark-choices-card,unitary-mark-hits,unitary-mem-mark-choices	Expand all unused marks on an unrestricted finite box
+unitary-unused-box-bound	reduction	checked	§19	Manin.unitary_unused_box_bound	unitary-unused-expansion,unitary-enlarged-unused,unitary-mark-eligible,unitary-mark-linear,unitary-mark-first-reciprocal	Unrestricted enlarged box has uniform unused-density integral
+unitary-unused-measure-nonneg	lemma	checked	§19	Manin.unitary_unused_measure_nonneg	unitary-enlarged-measure-nonneg,unitary-unused-density-nonneg	Unused enlarged measure is positive
+unitary-unused-mass	reduction	checked	§19	Manin.unitary_unused_mass	unitary-unused-box-bound,unitary-block-share-sum,unitary-block-pos,unitary-mark-m-pos,unitary-volume-pos	Total unused enlarged mass is uniform in both list sizes
+unitary-unused-domination	reduction	checked	§19	Manin.unitary_unused_domination	unitary-marked-partial-reinsert,unitary-unused-density-nonneg,unitary-enlarged-average-eq,unitary-enlarged-test-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-volume-pos,unitary-mark-m-pos,unitary-block-pos,unitary-mark-block-mem,unitary-mark-probability-nonneg,unitary-mark-probability,unitary-mark-injective,unitary-mark-endpoint-bounds	Growing-unused domination with fixed used count
+unitary-unused-local-one	lemma	checked	§19	Manin.unitary_unused_local_one	-	Probability factors integrate one
+unitary-unused-local-mass	lemma	checked	§19	Manin.unitary_unused_local_mass	unitary-unused-mass,unitary-unused-local-one	Local enlarged unused measure has uniform mass
+unitary-unused-local-average-eq	lemma	checked	§19	Manin.unitary_unused_local_average_eq	unitary-enlarged-local-average-eq	Swap finite used-prime sum with supplied local probability integration
+unitary-unused-local-domination	reduction	checked	§19	Manin.unitary_unused_local_domination	unitary-unused-domination,unitary-unused-local-average-eq	Growing-unused bound with independent supplied local laws
+unitary-mark-slice-disjoint	lemma	checked	§33	Manin.unitary_mark_slice_disjoint	-	Deleted and remaining windows are disjoint
+unitary-marked-slice-pair	lemma	checked	§33	Manin.unitary_marked_slice_pair	unitary-mark-slice-disjoint,unitary-mem-mark-choices	Reindex full marked measure by deleted and remaining marks
+unitary-marked-slice-measure	lemma	checked	§33	Manin.unitary_marked_slice_measure	unitary-marked-slice-pair	Sum over complement marks in the reindexed measure
+unitary-deleted-normalize	lemma	checked	§33	Manin.unitary_deleted_normalize	unitary-mark-divisor-norm,unitary-mark-probability,ideal-norm	Normalize deleted-prime weights by the full divided population
+unitary-marked-delete	lemma	checked	§33	Manin.unitary_marked_delete	unitary-marked-slice-measure,unitary-marked-partial-reinsert,unitary-marked-forget,unitary-deleted-normalize	Exact deletion retains residual collision filter
+unitary-mark-round-cost	lemma	checked	§33	Manin.unitary_mark_round_cost	unitary-beta-range,unitary-round-small,unitary-slot-bounds	At most two marks per slot have negligible logarithmic cost
+unitary-mark-round-limits	reduction	checked	§33	Manin.unitary_mark_round_limits	unitary-mark-grid-limits,unitary-unused-mass,unitary-margin-loss,unitary-ratio,unitary-mark-grid-loss,unitary-mark-round-cost,unitary-mark-forget-error,unitary-mark-diagonal-primes,unitary-mark-probability-sum,unitary-mark-probability-nonneg,unitary-mark-scale,unitary-mark-injective,unitary-mem-mark-primes,unitary-mark-eligible,unitary-beta-range,unitary-slot-bounds,unitary-list-scales	One exact grid serves all rounds with division bounds and uniform outer mass
+unitary-marked-delete-pair	lemma	checked	§33	Manin.unitary_marked_delete_pair	unitary-mark-slice-disjoint,unitary-mem-mark-choices,unitary-marked-slice-pair,unitary-mark-reinsert,unitary-unused-hits,unitary-hit-test-times,unitary-deleted-normalize	Exact deletion retains complement marks and residual collisions
+unitary-deletion-domination	reduction	checked	§33	Manin.unitary_deletion_domination	unitary-marked-delete-pair,unitary-mark-m-pos,unitary-marked-slice-measure,unitary-marked-nonneg,unitary-mark-probability-nonneg	Positive deletion bound with exact divided weights
+unitary-deletion-average-eq	lemma	checked	§33	Manin.unitary_deletion_average_eq	-	Conditional deleted average equals the marked measure
+unitary-deletion-outer-mass	lemma	checked	§33	Manin.unitary_deletion_outer_mass	unitary-mark-probability-nonneg,unitary-mark-probability-sum	Deleted outer weights remain uniformly bounded
+unitary-deletion-residual-norm	lemma	checked	§33	Manin.unitary_deletion_residual_norm	ideal-membership,ideal-norm	Residual tuple norm is controlled after deletion
+unitary-intervening-card	lemma	checked	§33	Manin.unitary_intervening_card	-	Count intervening deleted slots
+unitary-active-card	lemma	checked	§33	Manin.unitary_active_card	-	Count active slots under a deletion predicate
+unitary-deletion-count	lemma	checked	§33	Manin.unitary_deletion_count	unitary-intervening-card	Bound intervening and active deletions
+unitary-initial-deletion-count	lemma	checked	§33	Manin.unitary_initial_deletion_count	-	Count initial deleted slots
+unitary-mark-transition-uniform	reduction	checked	§33	Manin.unitary_mark_transition_uniform	unitary-unused-domination,unitary-unused-mass,unitary-deletion-residual-norm,unitary-block-probability-sum,unitary-deletion-outer-mass,unitary-unused-measure-nonneg,unitary-deletion-domination,unitary-mark-slice-disjoint,unitary-active-card	Uniform arithmetic transition bounds for deletion rounds
+unitary-mark-tail-empty	lemma	checked	§33	Manin.unitary_mark_tail_empty	-	Tail after the final round is empty
+unitary-mark-tail	lemma	checked	§33	Manin.unitary_mark_tail	unitary-beta-range,unitary-deletion-bound,unitary-deletion-small	Marked tail logarithmic cost is small
+unitary-mark-depth-scales	lemma	checked	§33	Manin.unitary_mark_depth_scales	unitary-beta-range,unitary-grid-admissible	Exact depth scale comparisons for marked grid
+unitary-mark-deletion-limits	reduction	checked	§33	Manin.unitary_mark_deletion_limits	unitary-mark-round-limits,unitary-mark-transition-uniform,unitary-beta-range,unitary-round-error,unitary-mark-tail,unitary-mark-depth-scales,unitary-initial-deletion-count,unitary-deletion-count	Uniform deletion bookkeeping across initial and intervening rounds
+unitary-mark-final-weights	lemma	checked	§34	Manin.unitary_mark_final_weights	unitary-mem-window,unitary-mark-m-pos	Exact arithmetic prime weights on the full final eligible set
+unitary-mark-final-grid	lemma	checked	§34	Manin.unitary_mark_final_grid	-	Extract exact final slots and labels from the last grid round
+unitary-mark-final-scales	lemma	checked	§34	Manin.unitary_mark_final_scales	unitary-margin-loss,unitary-beta-range,unitary-mark-round-cost,unitary-mark-eligible,unitary-mark-divisor-norm,unitary-mark-diagonal-primes,unitary-mark-pair-eligible,unitary-prescription-norm,unitary-mark-pair-linear,ideal-norm	Divided final scales and postdivision margins for all factor copies
+unitary-mark-final-cells	lemma	checked	§34	Manin.unitary_mark_final_cells	unitary-chebotarev,unitary-mesh-contact,unitary-beta-range,unitary-list-mesh,unitary-mark-mesh-slots,unitary-mark-final-weights	Eligible half-open dyadic cells cover the final prime set
+unitary-mark-final-mesh	reduction	checked	§34	Manin.unitary_mark_final_mesh	unitary-mark-mesh-marked,unitary-mark-moments-uniform,unitary-mark-final-scales,unitary-mark-probability-sum,unitary-mark-forget-error	Fixed-subset final mesh with exact classes and prime-dependent tests
+unitary-mark-final-fibre	lemma	checked	§34	Manin.unitary_mark_final_fibre	unitary-mem-window,unitary-mark-endpoint-eq	Conditional prime fibre is the full eligible cell product
+unitary-mark-final-partition	lemma	checked	§34	Manin.unitary_mark_final_partition	unitary-mark-final-weights	Partition final marks by full-cell product weights
+unitary-mark-final-compare	reduction	checked	§34	Manin.unitary_mark_final_compare	unitary-mark-final-partition,unitary-mark-probability-sum,unitary-mark-m-pos	Conditional frame comparison under separate geometric inputs
+unitary-actual-support	lemma	checked	§3	Manin.unitary_actual_support	modulus-support,relative-nonzero,unitary-below	Positive-exponent modulus has exactly all primes above omitted base places
+unitary-actual-primeToIdeal	reduction	checked	§3	Manin.unitary_actual_primeToIdeal	unitary-actual-support	Exact nonzero ideal coprimality criterion for actual omitted places
+unitary-actual-residue	reduction	checked	§3	Manin.unitary_actual_residue	narrow-finite-descent,unitary-below,unitary-nested-unramified,unitary-weight,unitary-weight-prime,narrow-uniformizer	Actual residue phase descends to a finite-order ray character under explicit inputs
+unitary-actual-residue-family	lemma	checked	§3	Manin.unitary_actual_residue_family	unitary-actual-residue	Apply residue descent across the chosen finite label family
+unitary-actual-residue-coset	lemma	checked	§3	Manin.unitary_actual_residue_coset	ray-orthogonal	Geometric coset cancellation under supplied extraction and reciprocity
+unitary-actual-prime-count	lemma	checked	§3	Manin.unitary_actual_prime_count	place-card,relative-card	All labeled prime fibers are bounded by relative degrees
+unitary-actual-prime-data	lemma	checked	§3	Manin.unitary_actual_prime_data	modulus-away,prime-index,prime-under,prime-val,relative-degree,relative-norm	Exact contraction, residue degree, norm and Euler weight for each labeled prime
+unitary-actual-first-contact	reduction	checked	§3	Manin.unitary_actual_first_contact	branch-contact,branch-norm,modulus-away	Equal-norm first-order contact sum over every active labeled prime
+unitary-mark-divisions	lemma	checked	§§19,33,34	Manin.unitary_mark_divisions	unitary-mark-scale,unitary-mark-test-collision,unitary-mark-coherent-at,unitary-marking-atom,narrow-mult,unitary-atom-ne	Concrete coherent marks preserve class and exact divided scale
+unitary-mark-deletion-law	lemma	checked	§33	Manin.unitary_mark_deletion_law	unitary-mark-divisions,unitary-marked-delete-pair,unitary-mark-probability-nonneg,ideal-norm,unitary-marked-nonneg,unitary-mark-m-pos	Exact conditional deletion law with residual collision filter
+unitary-mark-final-handoff	reduction	checked	§34	Manin.unitary_mark_final_handoff	unitary-mark-final-cells,unitary-mark-final-mesh,unitary-mark-final-scales,unitary-mark-divisions,unitary-mark-probability-sum,unitary-mark-final-partition,unitary-mark-final-compare	Final mesh and geometric-input comparison on the same grid
+unitary-mark-handoff	reduction	checked	§§19,33,34	Manin.unitary_mark_handoff	unitary-mark-deletion-limits,unitary-mark-final-handoff,unitary-mark-round-cost,unitary-mark-coherent,unitary-mark-final-grid,unitary-mark-deletion-law	Unified conditional marked-box handoff across all rounds
+unitary-actual-narrow-label	reduction	checked	§3	Manin.unitary_actual_narrow_label	narrow-all-limits,narrow-count,narrow-one-residue,one-count,modulus-support,residue-modulus,residue-support,modulus-away,unitary-weight,unitary-weight-norm,unitary-weight-mul,interval-ideal,ideal-series,ideal-norm,ideal-membership,prime-support-row,ideal-coordinate	Actual narrow and ray estimate inputs at one label and canonical conductor power
+unitary-actual-narrow	reduction	checked	§3	Manin.unitary_actual_narrow	unitary-actual-narrow-label,unitary-ray-estimate	Uniform finite-family narrow estimate with one exceptional set and deleted residue
+unitary-actual-exponent-support	lemma	checked	§3	Manin.unitary_actual_exponent_support	unitary-actual-support,away-recover,exponent-support,exponent-rename,prime-under,modulus-away	Actual positive-exponent support agrees with the omitted base places
+unitary-actual-euler-factors	lemma	checked	§3	Manin.unitary_actual_euler_factors	unitary-actual-support,unitary-actual-prime-data,place-index,norm-log-sum,weight-prod,exponent-support,exponent-rename	Exact labeled prime factors and norm exponents in the finite Euler row
+unitary-actual-euler-strict	lemma	checked	§3	Manin.unitary_actual_euler_strict	unitary-actual-support,place-all,place-eval,place-norm,relative-degree	Every actual local Euler factor is strictly contractive
+unitary-actual-euler	reduction	checked	§3	Manin.unitary_actual_euler	unitary-actual-exponent-support,unitary-actual-euler-factors,unitary-actual-euler-strict,multi-expansion,exponent-rename	Finite ideal series equals the actual labeled Euler expansion
+unitary-actual-euler-convolution	reduction	checked	§3	Manin.unitary_actual_euler_convolution	unitary-actual-euler,unitary-actual-euler-strict,finite-cancel,kernel-shift	Finite ideal convolution under supplied local atoms and phase weights
+unitary-actual-idele	lemma	checked	§3	Manin.unitary_actual_idele	narrow-infinity,unitary-arch-finite,unitary-class-char	Actual finite-order ray character is continuous unitary principal-trivial and positive-diagonal-trivial
+unitary-actual-idele-support	lemma	checked	§3	Manin.unitary_actual_idele_support	unitary-below,unitary-modulus-mono,unitary-nested-unramified,unitary-nested-weight	Further common omissions preserve support and original ray character weights
+unitary-actual-idele-phase	lemma	checked	§3	Manin.unitary_actual_idele_phase	unitary-modulus-mono,unitary-nested-unramified,narrow-uniformizer,unitary-weight-prime	Actual first-contact phase agrees with ray uniformizer weight
+unitary-actual-idele-windows	reduction	checked	§3	Manin.unitary_actual_idele_windows	unitary-actual-idele,unitary-literature-apply	Simultaneous literature window estimate with explicit local compactness premise
+unitary-actual-idele-family	reduction	checked	§3	Manin.unitary_actual_idele_family	unitary-actual-residue-family,unitary-actual-idele,unitary-modulus-mono,unitary-nested-unramified	Finite family of actual idèle characters under separate geometric residue inputs
+unitary-torus-loyy	literature	reference	LOYY §2A	Manin.UnitaryTorusLOYY	-	Compactness of norm-one adelic torus quotient supplied as independent input
+unitary-torus-log-eval	lemma	checked	§7	Manin.unitary_torus_log_eval	unitary-pos,unitary-mul,unitary-norm-cont,unitary-principal	Characterwise real logarithm from the idèle norm
+unitary-torus-norm-one	lemma	checked	§7	Manin.unitary_torus_norm_one	unitary-torus-log-eval,unitary-pos	Norm-one subgroup is the logarithmic kernel
+unitary-torus-principal	lemma	checked	§7	Manin.unitary_torus_principal	unitary-principal,unitary-pos,unitary-mul,unitary-norm-cont	Log map vanishes on the supplied principal diagonal
+unitary-torus-class-log-mk	lemma	checked	§7	Manin.unitary_torus_class_log_mk	unitary-torus-principal	Descended quotient log agrees with representatives
+unitary-torus-class-eval	lemma	checked	§7	Manin.unitary_torus_class_eval	unitary-torus-log-eval,unitary-torus-class-log-mk	Class log evaluates by the characterwise idèle norm
+unitary-torus-kernel-compact	reduction	checked	§7	Manin.unitary_torus_kernel_compact	unitary-torus-class-log-mk,unitary-torus-principal,unitary-torus-norm-one,unitary-torus-loyy	Compactness transfers from separate LOYY norm-one input
+unitary-torus-arch-pair	lemma	checked	§7	Manin.unitary_torus_arch_pair	unitary-degree,unitary-mul,unitary-principal	Archimedean cocharacter pairing matches the descended log
+unitary-torus-log-surjective	reduction	checked	§7	Manin.unitary_torus_log_surjective	unitary-torus-class-log-mk,unitary-torus-arch-pair	Supplied cocharacter pairing gives full real log coordinates
+bitan-torus-order	literature	reference	Bitan arXiv:1105.3938v1 Definition 2.7 Theorem 2.8 p.7	Manin.UnitaryTorusOrder	-	Primary finite-torus order formula attributed there to Voskresensky Theorem 14.3/3
+unitary-torus-reduction	data	open	§8	Manin.UnitaryTorusReduction	-	Geometric integral model and equal-mass reduction tubes supplied separately
+unitary-torus-order-scale	lemma	checked	§8	Manin.unitary_torus_order_scale	bitan-torus-order	Finite-torus order scales to the determinant reference factor
+unitary-torus-form-mass	lemma	checked	§8	Manin.unitary_torus_form_mass	unitary-torus-order-scale,unitary-torus-reduction	Exact form mass from supplied reduction tubes and finite-torus order
+unitary-torus-reference-mass	lemma	checked	§8	Manin.unitary_torus_reference_mass	unitary-torus-form-mass,unitary-torus-order-scale	Normalized good-place torus reference mass equals one
+unitary-torus-trace-error	lemma	checked	§8	Manin.unitary_torus_trace_error	unitary-torus-order-scale,place-norm	Uniform quadratic Frobenius trace remainder including rank zero
+unitary-torus-rational-groups	lemma	checked	§8	Manin.unitary_torus_rational_groups	place-square	Group good-place errors by rational prime
+unitary-torus-rational-error	reduction	checked	§8	Manin.unitary_torus_rational_error	place-norm,prime-fiber,prime-lower,prime-below	Summable rational-prime quadratic error using fiber degree bound
+unitary-torus-coordinate-input	data	open	§7 (torjac)	Manin.UnitaryTorusCoordinateInput	-	Bootstrap coordinate Jacobian supplied under independent geometric Picard data
+unitary-torus-restrict-invariant	lemma	checked	§7	Manin.unitary_torus_restrict_invariant	-	Invariant character dual restricts through the arithmetic fixed lattice
+unitary-torus-valuation-fixed	lemma	checked	§7	Manin.unitary_torus_valuation_fixed	-	Geometric valuation is fixed on invariant boundary data
+unitary-torus-valuation-orbit	lemma	checked	§7	Manin.unitary_torus_valuation_orbit	unitary-torus-restrict-invariant	Orbit-independent restriction to rational characters
+unitary-torus-boundary-eval	lemma	checked	§7	Manin.unitary_torus_boundary_eval	-	Integral divisor pairing evaluates on invariant characters
+unitary-torus-boundary-transpose	lemma	checked	§7	Manin.unitary_torus_boundary_transpose	unitary-torus-boundary-eval	Boundary map is transpose of the supplied divisor pairing
+unitary-torus-real-boundary-eval	lemma	checked	§7	Manin.unitary_torus_real_boundary_eval	-	Real boundary coordinates agree with character evaluation
+unitary-torus-integral-section	lemma	checked	§7	Manin.unitary_torus_integral_section	-	Surjective integral divisor map has an integral section
+unitary-torus-boundary-surjective	lemma	checked	§7	Manin.unitary_torus_boundary_surjective	unitary-torus-integral-section,unitary-torus-boundary-transpose	Reconstruct surjectivity of boundary map from integral splitting
+unitary-torus-boundary-kernel	lemma	checked	§7	Manin.unitary_torus_boundary_kernel	-	Integral section identifies the boundary kernel
+unitary-torus-covolume	reduction	checked	§7	Manin.unitary_torus_covolume	unitary-torus-integral-section,unitary-torus-coordinate-input	Conditional torus covolume and Jacobian under Picard and H1 comparison inputs
+unitary-torus-counting	data	open	§7	Manin.UnitaryTorusCounting	-	Geometric counting chart and quotient measure supplied independently
+unitary-torus-canonical	literature	reference	LOYY §2A Definitions 2.2 and 2.4	Manin.UnitaryTorusCanonical	-	Canonical norm-one disintegration on a chosen section
+unitary-torus-ono	literature	reference	LOYY §2B Theorem 2.5 and Remark 2.6	Manin.UnitaryTorusOno	-	Ono norm-one mass with finite H1 and localization-kernel orders
+unitary-torus-multiplicative-haar	lemma	checked	§7	Manin.unitary_torus_multiplicative_haar	-	Local multiplicative Haar scaling
+unitary-torus-discriminant	lemma	checked	§7	Manin.unitary_torus_discriminant	-	One global discriminant normalization factor
+unitary-torus-counting-scale	lemma	checked	§7	Manin.unitary_torus_counting_scale	unitary-torus-counting	Counting chart scales the principal quotient measure
+unitary-torus-norm-log	lemma	checked	§7	Manin.unitary_torus_norm_log	-	Positive norm product becomes Lebesgue under logarithm
+unitary-torus-norm-logs	lemma	checked	§7	Manin.unitary_torus_norm_logs	unitary-torus-norm-log	Coordinatewise logarithmic measure transport
+unitary-torus-zero-rank	lemma	checked	§7	Manin.unitary_torus_zero_rank	-	Empty logarithmic basis has unit mass
+unitary-torus-disintegration	lemma	checked	§7	Manin.unitary_torus_disintegration	unitary-torus-norm-logs,unitary-torus-canonical	Canonical section disintegration uses the same norm-one measure
+unitary-torus-measure-index	lemma	checked	§7	Manin.unitary_torus_measure_index	-	Picard quotient equivalence gives the finite index
+unitary-torus-ono-mass	lemma	checked	§7	Manin.unitary_torus_ono_mass	unitary-torus-ono	Finite norm-one quotient mass with Ono's normalization
+unitary-torus-measure-section	lemma	checked	§7	Manin.unitary_torus_measure_section	unitary-torus-class-log-mk,unitary-torus-arch-pair	Archimedean section agrees with the class logarithm
+unitary-torus-measure	reduction	checked	§7	Manin.unitary_torus_measure	unitary-torus-counting-scale,unitary-torus-measure-index,unitary-torus-ono-mass,unitary-torus-kernel-compact,unitary-torus-disintegration	Conditional LOYY/Ono quotient mass with rank and finite-index conventions
+unitary-torus-loughran	literature	reference	Loughran JEMS 20 (2018) Theorem 4.5 Corollary 4.6	Manin.UnitaryTorusLoughran	-	Finite-order lifting and injectivity on quasi-trivial factors under supplied functoriality
+unitary-boundary-character-diagonal	lemma	checked	§8	Manin.unitary_boundary_character_diagonal	-	Boundary character on the full quotient is principal-trivial
+unitary-boundary-class-power	lemma	checked	§8	Manin.unitary_boundary_class_power	-	Reverse-map power gives finite boundary character exponent
+unitary-torus-pullback-zero	lemma	checked	§8	Manin.unitary_torus_pullback_zero	-	Pullback triviality criterion on quotient characters
+unitary-boundary-pullback-zero	reduction	checked	§8	Manin.unitary_boundary_pullback_zero	unitary-torus-pullback-zero,unitary-boundary-character-diagonal	Boundary pullback vanishes exactly when each coordinate character is principal
+unitary-boundary-pullback-exponent	lemma	checked	§8	Manin.unitary_boundary_pullback_exponent	unitary-boundary-class-power,unitary-torus-pullback-zero	Selected pullback has the exact finite exponent
+unitary-torus-extend-restrict	lemma	checked	§8	Manin.unitary_torus_extend_restrict	-	Section extends a norm-one character to the full quotient
+unitary-torus-finite-section	lemma	checked	§8	Manin.unitary_torus_finite_section	-	Finite-order full character restricts through the section
+unitary-torus-extend-unique	lemma	checked	§8	Manin.unitary_torus_extend_unique	unitary-torus-finite-section	Finite-order extension is unique under the log section
+unitary-boundary-lift-iff	reduction	checked	§8	Manin.unitary_boundary_lift_iff	unitary-boundary-pullback-zero,unitary-torus-loughran	Selected finite-order lift criterion with explicit Loughran inputs
+unitary-boundary-lift	reduction	checked	§8	Manin.unitary_boundary_lift	unitary-boundary-pullback-zero,unitary-boundary-pullback-exponent,unitary-boundary-lift-iff,unitary-torus-loughran	Construct selected boundary character lift on the adelic quotient
+unitary-torus-pic-cohomology	data	open	§8 (pic)	-	-	Geometric boundary exact sequence and vanishing permutation H1 supplied independently
+unitary-torus-localization	data	open	§8	-	-	Compatibility of normalized evaluation with full degree-two localization
+unitary-torus-sha-duality	literature	reference	Loughran JEMS 20 (2018) equation (4.5)	-	-	Finite duality of degree-two and degree-one localization kernels
+unitary-torus-boundary-order	lemma	checked	§8	Manin.unitary_torus_boundary_order	unitary-torus-pic-cohomology	Boundary kernel order from supplied exact cohomology
+unitary-torus-selected-order	lemma	checked	§8	Manin.unitary_torus_selected_order	-	Finite selected-group quotient order including trivial groups
+unitary-torus-restriction-extend	lemma	checked	§8	Manin.unitary_torus_restriction_extend	unitary-torus-extend-unique	Restriction to norm one preserves finite-order evaluation
+unitary-torus-restriction-zero	lemma	checked	§8	Manin.unitary_torus_restriction_zero	unitary-torus-restriction-extend	Restricted and full evaluation have the same kernel
+unitary-torus-selected-iff	lemma	checked	§8	Manin.unitary_torus_selected_iff	unitary-boundary-pullback-zero	Selected characters satisfy the principal boundary criterion
+unitary-torus-selected-surjective	lemma	checked	§8	Manin.unitary_torus_selected_surjective	unitary-torus-selected-iff,unitary-boundary-lift,unitary-torus-extend-restrict,unitary-torus-restriction-extend	Boundary kernel surjects onto selected norm-one characters
+unitary-torus-selected-kernel	lemma	checked	§8	Manin.unitary_torus_selected_kernel	unitary-torus-restriction-zero,unitary-torus-restriction-extend,unitary-torus-loughran,unitary-torus-localization,unitary-torus-sha-duality	Selected kernel identified by supplied localization and Loughran duality
+unitary-torus-finite-orders	reduction	checked	§8	Manin.unitary_torus_finite_orders	unitary-torus-boundary-order,unitary-torus-selected-surjective,unitary-torus-selected-kernel,unitary-torus-selected-order	Conditional s_T and beta over s_T selected-character orders
+unitary-torus-selected-orthogonality	reduction	checked	§8	Manin.unitary_torus_selected_orthogonality	unitary-torus-selected-order,brauer-sum	Finite orthogonality on norm-one quotient with geometric purity separate
+unitary-boundary-log-module	lemma	checked	§§7,8	Manin.unitary_boundary_log_module	unitary-arch-pos,unitary-finite-pos	Local idèle norm log includes finite orders and archimedean degree factors
+unitary-torus-boundary-place	lemma	checked	§§7,8	Manin.unitary_torus_boundary_place	unitary-torus-real-boundary-eval	Local boundary pairing has the negative log sign
+unitary-torus-boundary-global	reduction	checked	§§7,8	Manin.unitary_torus_boundary_global	unitary-torus-log-eval,unitary-boundary-log-module,unitary-torus-real-boundary-eval,unitary-torus-boundary-place	Global boundary valuation equals the characterwise torus logarithm
+unitary-boundary-arch-log	lemma	checked	§8	Manin.unitary_boundary_arch_log	unitary-torus-class-log-mk,unitary-torus-arch-pair	Archimedean cocharacter has the required negative degree log
+unitary-boundary-arch-section	lemma	checked	§8	Manin.unitary_boundary_arch_section	unitary-torus-class-log-mk,unitary-torus-arch-pair	Positive diagonal lies in the supplied log section
+unitary-boundary-arch-trivial	reduction	checked	§8	Manin.unitary_boundary_arch_trivial	unitary-boundary-arch-section	Selected boundary character is trivial on positive diagonal only
+unitary-torus-idele-descent	lemma	checked	§8	Manin.unitary_torus_idele_descent	-	Boundary idèle character factors continuously through its own field class group
+unitary-torus-idele-selected-iff	lemma	checked	§8	Manin.unitary_torus_idele_selected_iff	unitary-torus-selected-iff	Selected subgroup is exactly the all-principal boundary family
+unitary-torus-idele-family	lemma	checked	§8	Manin.unitary_torus_idele_family	unitary-boundary-character-diagonal	Arbitrary finite families give continuous unitary principal and positive-diagonal idèle characters under the A70 section identity
+unitary-torus-idele-support	lemma	checked	§8	Manin.unitary_torus_idele_support	unitary-torus-idele-family,unitary-common-support,unitary-nested-weight,unitary-modulus-mono	Common omitted base support preserves original ideal weights
+unitary-torus-selected-idele-family	lemma	checked	§8	Manin.unitary_torus_selected_idele_family	unitary-torus-idele-selected-iff,unitary-weight	Every selected boundary pullback has unit ideal weight at every surviving prime power
+unitary-torus-idele-contact	lemma	checked	§8	Manin.unitary_torus_idele_contact	-	Integral-torus ratio and local kernel identify geometric and uniformizer phases
+unitary-torus-idele-geometric	reduction	checked	§8	Manin.unitary_torus_idele_geometric	unitary-torus-idele-family,unitary-boundary-arch-section	A70 cocharacter calculation supplies positive-diagonal triviality for every norm-one character
+unitary-torus-idele-prime-data	lemma	checked	§8	Manin.unitary_torus_idele_prime_data	unitary-actual-prime-data,unitary-weight-prime,modulus-away	Equal-norm subtype indexes every degree-one branch once with exact shift and coefficient
+unitary-torus-window-row	reduction	checked	§8	Manin.unitary_torus_window_row	unitary-trivial,unitary-voight-apply,kato-simple,unitary-weight-norm,unitary-weight-mul,arithmetic-row,ideal-coordinate,modulus-away	Full ideal row keeps every prime degree and exact deleted-residue or cancellation limit
+unitary-torus-first-contact	reduction	checked	§8	Manin.unitary_torus_first_contact	unitary-actual-first-contact,modulus-away,narrow-uniformizer,unitary-weight-prime,unitary-torus-idele-contact	Degree-one first-contact coefficients agree with geometric phases under explicit ratio and kernel inputs
+unitary-torus-idele-windows	reduction	checked	§8	Manin.unitary_torus_idele_windows	unitary-torus-idele-family,unitary-torus-idele-selected-iff,unitary-common-cover,unitary-literature-apply,unitary-nested-weight	Simultaneous limits for finite arbitrary norm-one characters preserving each conductor and local depth
+unitary-torus-idele-window	reduction	checked	§8	Manin.unitary_torus_idele_window	unitary-torus-idele-windows,unitary-torus-idele-support,unitary-local-depth	Singleton arbitrary Fourier character has a common omitted support and both window branches
+unitary-torus-selected-windows	reduction	checked	§8	Manin.unitary_torus_selected_windows	unitary-torus-idele-windows,unitary-torus-idele-selected-iff,unitary-weight	Entire finite A72 selected subgroup has unit weights and deleted-residue limits
+unitary-torus-local-estimate	lemma	checked	§8	Manin.unitary_torus_local_estimate	partition-bound,cell-evaluate,atom-value,modulus-away	Independent geometric measurable-set law gives the actual first-contact variation estimate
+unitary-torus-trivial-rows	reduction	checked	§8	Manin.unitary_torus_trivial_rows	residue-modulus-complex,field-count-row,unitary-weight,unitary-trivial,unitary-voight-apply,kato-simple,unitary-torus-local-estimate,unitary-actual-first-contact	Ordinary counts and local estimate use the same omitted support as the twisted row
+unitary-torus-rows	reduction	checked	§8	Manin.unitary_torus_rows	unitary-torus-idele-family,unitary-torus-idele-selected-iff,unitary-torus-window-row,unitary-torus-local-estimate,unitary-torus-first-contact,unitary-weight	Twisted arithmetic rows have deleted residue on selected characters and a zero coordinate otherwise
+unitary-torus-rows-window	reduction	checked	§8	Manin.unitary_torus_rows_window	unitary-torus-idele-window,unitary-torus-rows	One arbitrary norm-one character has suitable common support before fixing local models
+unitary-torus-peyre-factors	reduction	checked	§8	Manin.unitary_torus_peyre_factors	peyre-test	Raw local Artin and Peyre identities yield the exact rho_M boundary integral scalar
+unitary-torus-product	reduction	checked	§8	Manin.unitary_torus_product	unitary-torus-trivial-rows,unitary-torus-rows,unitary-torus-peyre-factors,unit-integrable,row-bound,row-limit,norm-reference,volume-push,volume-push-limit,row-series,mass-unordered,prime-fiber,prime-below,prime-lower,box-operator-mass,residue-modulus-complex,complete-coefficient,artin-local,artin-global,residue-zero	Actual product test limit and uniform untwisted bound with independent local laws and transport
+unitary-torus-box	reduction	checked	§8	Manin.unitary_torus_box	unitary-torus-product,products-one,products-dense,functional-test,functional-uniform,density-limit,boundary-apply	Coordinate-product presentations imply the translated bound and continuous-test limit
+entropy-gain-nonneg	lemma	checked	Lemma 30.1	Manin.entropy_gain_nonneg	-	A positive-part tangent correction is nonnegative at every pair of conditional frequencies
+entropy-step-pos	lemma	checked	Lemma 30.1	Manin.entropy_step_pos	-	The grid step min(t,1)/4 is positive for t positive
+entropy-grid-block	lemma	checked	Lemma 30.1	Manin.entropy_grid_block	entropy-step-pos	Find at least t/(4h) consecutive grid indices inside the required exponential interval
+entropy-step-loss	lemma	checked	Lemma 30.1	Manin.entropy_step_loss	entropy-step-pos	Bound the grid step by the loss 1-exp(-t/2)
+entropy-grid-gain	lemma	checked	Lemma 30.1	Manin.entropy_grid_gain	entropy-gain-nonneg,entropy-grid-block,entropy-step-loss	A strict relative-frequency increase yields the explicit factor-four gain on long finite grids
+entropy-fiber-pos	lemma	checked	Lemma 30.1	Manin.entropy_fiber_pos	-	Every sampled record cell has positive weight
+entropy-relative-mem	lemma	checked	Lemma 30.1	Manin.entropy_relative_mem	entropy-fiber-pos	Conditional frequency is nonnegative and at most one on sampled cells
+entropy-sample	lemma	checked	Lemma 30.1	Manin.entropy_sample	-	Rewrite cell-weighted statistics as sums over weighted samples
+entropy-excess-bounds	lemma	checked	Lemma 30.1	Manin.entropy_excess_bounds	entropy-sample,entropy-relative-mem	Bound the complement of the excess by min(1,m u) for a probability weight
+entropy-refinement-gain	lemma	checked	Lemma 30.1	Manin.entropy_refinement_gain	entropy-sample	Express the excess difference exactly as a sum of nonnegative convexity gains
+entropy-refinement-mono	lemma	checked	Lemma 30.1	Manin.entropy_refinement_mono	entropy-refinement-gain,entropy-gain-nonneg	Excess increases when the record is refined
+entropy-refinement-summable	lemma	checked	Lemma 30.1	Manin.entropy_refinement_summable	entropy-step-pos,entropy-excess-bounds,entropy-refinement-mono	The nonnegative grid increments have finite sum
+entropy-refinement	paper	checked	Lemma 30.1	Manin.entropy_refinement	entropy-grid-gain,entropy-relative-mem,entropy-sample,entropy-refinement-gain,entropy-refinement-mono,entropy-refinement-summable	Finite probability refinement lemma with strict sampled event, exact exponential grid and universal constant four
+entropy-excess-telescope	reduction	checked	Proposition 30.2	Manin.entropy_excess_telescope	-	Average of T successive excess increments telescopes to one endpoint difference divided by T
+entropy-excess-increment	reduction	checked	Proposition 30.2	Manin.entropy_excess_increment	entropy-excess-telescope	Endpoint bound min(1,m u) gives the excess increase divided by T
+entropy-record-application	paper	open	Proposition 30.2	-	entropy-refinement,entropy-excess-increment	Realize the auxiliary-list relabeling and independent record copies, prove the averaged-increment hypothesis and sum the exponential grid for the actual residue weights
+unitary-torus-presentation	data	open	Lemma 8.3	Manin.UnitaryTorusPresentation	geometry	Realize both local geometric first-contact laws, the actual restricted-product measure and height, phase factorization, selected boundary extension, and Peyre and Artin normalization in the same torus model
+tex-box-a75-application	paper	open	Lemma 8.3	-	unitary-torus-presentation,unitary-torus-box	Apply the A75 conditional product and box theorems to the actual rational torus sum; this is an alternative route to the older tex-box proof plan

@@ -18,29 +18,29 @@ These entries do **not** assert that the mathematical conclusions are false. The
 ### MC-02 · Brion's Bott–Samelson results need the split-group passage
 
 - **Location:** v1 TeX lines 3653–3665 and 3684–3700, [Corollary 12.1](https://arxiv.org/pdf/2612.37749v1#page=60).
-- **Evidence and status:** Audit reported (12.1-e); the [literature applicability audit, §41](LiteratureApplicabilityAudit.md#geometric-inputs-to-corollary-121) records the precise source scope. [Brion, Propositions 2.2.6–2.2.7](https://arxiv.org/pdf/math/0410240v1#page=26) treat the complex flag model. V1 applies the boundary and canonical formulas to a split semisimple group over (F), including partial flags.
-- **Proposed manuscript action:** Add the construction of the (\mathbf P^1)-bundle tower and its boundary over (F), the adjunction induction for the log-canonical identity, and the full-to-partial-flag comparison, or cite a source that states those versions.
+- **Evidence and status:** The [second iPad source audit](IpadSourceAuditII.md#mc-02--corollary-121-pp-5961) checked [Brion's author preprint, Propositions 2.2.1 and 2.2.6–2.2.7](https://arxiv.org/pdf/math/0410240v1#page=26) against v1. Brion's cited model is over the complex numbers; v1 uses a split group over (F) and a partial flag. V1 already gives the quotient tower and the adjunction induction on pp. 60–61. The typeset Brion chapter was not inspected.
+- **Proposed manuscript action:** Explain the split-field (\mathbf P^1)-bundle, boundary and Picard-basis passage and the full-to-partial-flag cell comparison for a minimal representative. Retain v1's existing adjunction induction rather than requesting a second proof of it.
 - **Formalization:** Yes; `schubert-geometry` and `schubert-coefficient-model` remain open.
 
 ### MC-03 · Explain equivariance of the relative-cell resolution
 
 - **Location:** v1 TeX lines 3733–3748, [Corollary 12.2](https://arxiv.org/pdf/2612.37749v1#page=61).
-- **Evidence and status:** Audit reported (12.2-d). The cited [Bierstone–Milman resolution](https://ems.press/content/serial-article-files/41043#page=3) is described in the semantic audit as functorial for smooth maps and unchanged off the singular locus; equivariance is an application, rather than a verbatim clause of the cited theorem. Its precise version and hypotheses still need a source check.
-- **Proposed manuscript action:** Explain that functoriality applied to the smooth action and projection maps lifts the action, and identify the open cell over which the resolution is unchanged. State separately what boundary control the common refinement requires.
+- **Evidence and status:** The [second iPad source audit](IpadSourceAuditII.md#mc-03--corollary-122-p-61) checked [Bierstone–Milman, Theorem 1.1](https://ems.press/content/serial-article-files/41043#page=3) in the 2008 journal edition. Smooth functoriality supplies the equivariant action lift; the common refinement and boundary comparison require further arguments. This is a source applicability check, not a Lean proof.
+- **Proposed manuscript action:** Apply functoriality to the smooth action and projection maps, identify the open cell over which the resolution is unchanged, and explain the diagonal-closure common refinement. Separate its exceptional divisors from the full boundary when comparing critical coefficients.
 - **Formalization:** Yes; `schubert-relative-geometry` is open.
 
 ### MC-04 · Supply uniform presentation data for the point-count bound
 
 - **Location:** v1 TeX lines 1424–1437, [Lemma 3.2](https://arxiv.org/pdf/2612.37749v1#page=24).
-- **Evidence and status:** Audit reported (B-8); primary-source comparison remains to be independently repeated. The audit says [Ghorpade–Lachaud, Theorem 11.1](https://arxiv.org/pdf/0808.2169v1) controls its error using bounded presentation type, including the number and degrees of equations, beyond the degrees of the closures and deleted loci mentioned in v1.
-- **Proposed manuscript action:** Add a sentence showing that the spread-out family has uniformly bounded presentation type and hence a common constant, including under the twists used in this passage.
+- **Evidence and status:** The [second iPad source audit](IpadSourceAuditII.md#mc-04--lemma-32-steps-34-pp-2324) checked [Lang–Weil, Theorem 1 and Lemma 1](https://archive.org/download/sim_american-journal-of-mathematics_1954_76/sim_american-journal-of-mathematics_1954_76.pdf#page=823) and [Ghorpade–Lachaud, corrected Theorem 11.1](https://arxiv.org/pdf/0808.2169v1#page=35). Lang–Weil already gives uniform constants from ambient dimension, degree and dimension. Ghorpade–Lachaud's displayed explicit constant additionally uses bounded defining equations. The original 2002 printing was not inspected.
+- **Proposed manuscript action:** Cite Lang–Weil Theorem 1 and Lemma 1 and specify degree bounds by dimension for the deleted cycles under twists. If retaining the explicit Ghorpade–Lachaud constant, add bounded scheme-theoretic presentations after spreading out.
 - **Formalization:** Yes; the uniform local estimate is an open application input.
 
 ### MC-05 · Cite the closed-subgroup/Lie-subalgebra correspondence at its full scope
 
 - **Location:** v1 TeX lines 1967–1970, [§5](https://arxiv.org/pdf/2612.37749v1#page=33).
-- **Evidence and status:** Audit reported (C-7). The audit read [Shalika–Tschinkel §2.11](https://arxiv.org/pdf/1501.02399v1) as covering exponential coordinates for a connected unipotent group, without stating that every closed subgroup is connected and corresponds to a Lie subalgebra. Check the published edition or another primary statement before changing the citation.
-- **Proposed manuscript action:** Cite a characteristic-zero theorem for *all* closed subgroups of a unipotent group, or include the short exponential/logarithm argument that yields the assertion used here.
+- **Evidence and status:** The [second iPad source audit](IpadSourceAuditII.md#mc-05--5-p-33) checked [Shalika–Tschinkel §2.11](https://arxiv.org/pdf/1501.02399v1#page=10) and [Milne, Algebraic Groups, Corollary 14.7 and §14d](https://www.jmilne.org/math/Books/iAG2022.pdf#page=300). The inspected Shalika–Tschinkel passages give exponential coordinates but do not state both directions for every closed algebraic subgroup. Milne supplies the characteristic-zero correspondence. The typeset Shalika–Tschinkel article was not inspected.
+- **Proposed manuscript action:** Supplement the citation with Milne's results for all closed algebraic subgroups and their Lie subalgebras, or give the exponential/logarithm and finite Baker–Campbell–Hausdorff argument. State explicitly that the claim concerns algebraic subgroups.
 - **Formalization:** Yes; the subgroup identification is needed in the §5 application.
 
 ### MC-06 · Specify the normalization used with Kaletha in §13
@@ -53,39 +53,53 @@ These entries do **not** assert that the mathematical conclusions are false. The
 ### MC-07 · Separate the general (G) dependence on \((V_0)\) at the theorem statement
 
 - **Location:** v1 TeX lines 313–331 (disclosure and Theorem 1), 398–445 (Theorem 2), 6337–6368 (use in Lemma 26.2), 7989–8000 (case (G) conclusion); [Theorem 1](https://arxiv.org/pdf/2612.37749v1#page=8).
-- **Evidence and status:** The dependence in the introduction and the use in Lemma 26.2 are independently checked in v1. The semantic audit's G-3 comparison with the external [formal source](https://github.com/openai/math) was based on fetched digests, so its statement fidelity and publication assessment remain audit reported. V1 itself says (S), (H), compact (G), and the specified rank-one example avoid \((V_0)\).
-- **Proposed manuscript action:** Repeat the conditional status in or immediately after Theorems 1–2: the general case (G) uses the external Theorem A through \((V_0)\), while the listed cases do not. Keep the exact external statement and its specialization to rational points documented near Lemma A.1.
+- **Evidence and status:** The [iPad V₀ source audit](IpadV0SourceAudit.md) and a separate primary-source recheck compared the pinned [Theorem A signature](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/TruncatedVojta.lean#L282-L293), [solution body](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65), and v1 Appendix A. The empty-divisor, degree-one rational-point specialization matches at statement level, subject to the geometric, height and metric identifications detailed in the report; that application is not proved in this Lean project. [Sutherland's report](https://math.mit.edu/~drew/vojta/) reports passing checks for the pinned external revision; this project did not rerun them or audit the transitive proof dependencies. V1 uses \((V_0)\ in Lemma 26.2 and general (G), while (S), (H), compact (G), and Example 36.1 have separate routes.
+- **Proposed manuscript action:** Repeat the conditional status in or immediately after Theorems 1–2. In Appendix A, correct the external challenge signature locator from lines 252–262 to **282–292** and the counting-model locator from 161–183 to **182–204** (field and discriminant: 163–175). State the rational-point specialization and its metric identifications explicitly near Lemma A.1.
 - **Formalization:** Yes; `v0` is open. The case-specific dependency graph must not make (S) or (H) depend on it.
 
 ### MC-08 · Distinguish the two constant claims in Theorem 42.1
 
 - **Location:** v1 TeX lines 9542–9563, [Theorem 42.1](https://arxiv.org/pdf/2612.37749v1#page=156).
-- **Evidence and status:** Audit reported (J-5), with source comparison still to verify independently. The audit reads [Strauch–Tschinkel, *Height zeta functions of twisted products*, Theorem 1.5](https://math.nyu.edu/~tschinke/papers/yuri/96dec/dec96.pdf) as stating the Peyre-constant identification, but presenting only an outline of proof. It reads [Strauch–Tschinkel, *Height zeta functions of toric bundles over flag varieties*, Theorem 5.6](https://arxiv.org/pdf/alg-geom/9709010v1) as proving an asymptotic with a positive coefficient without that identification. The cited papers and the normalizations of \(\alpha\) must be checked against their exact editions before changing the claim.
-- **Proposed manuscript action:** Give separate citations for the asymptotic and for the anticanonical coefficient, state the factorial relation between the source's \(\alpha\) and v1's slice volume, and include or cite the residue computation identifying the coefficient.
+- **Evidence and status:** The [iPad source audit](IpadSourceAudit.md#mc-08--theorem-421-pp-156157) compared the [published short article](https://archive.intlpress.com/site/pub/files/_fulltext/journals/mrl/1997/0004/0002/MRL-1997-0004-0002-a008.pdf), the [Selecta-linked author copy](https://math.nyu.edu/~tschinke/papers/yuri/99selecta/selecta.pdf) and the [1997 arXiv preprint](https://arxiv.org/pdf/alg-geom/9709010v1). An independent primary-source recheck confirmed the key distinction: the longer paper's Theorem 5.6 proves a positive asymptotic for a suitable metric, while the short paper's Theorem 1.5 states the Peyre identification in an outlined argument. The cone calculation gives the proposed factorial conversion \(\alpha_{73}=(r-1)!\alpha_{v1}\) if the Tamagawa factors match; the arithmetic residue and metric comparison remain unverified. No numerical error in v1 has been established.
+- **Proposed manuscript action:** Cite the positive asymptotic and the anticanonical coefficient identification separately. State the factorial conversion between the source's cone factor and v1's slice volume, and supply or cite the missing residue and Tamagawa-measure comparison for the specified metric.
 - **Formalization:** Yes if Theorem 42.1 is formalized; no current Lean statement of it is recorded in the semantic audit.
 
 ### MC-09 · Pin the edition behind “StrTor, §1.7”
 
-- **Location:** v1 TeX line 9600, [flag-fiber discussion](https://arxiv.org/pdf/2612.37749v1#page=158).
-- **Evidence and status:** Audit reported (J-6). The audit found only §§1.1–1.4 in the introduction of [arXiv:alg-geom/9709010v1](https://arxiv.org/pdf/alg-geom/9709010v1); the published edition has not been checked.
-- **Proposed manuscript action:** Verify §1.7 in the cited edition and name that edition, or replace the section reference with the correct location.
+- **Location:** v1 TeX line 9600, [flag-fiber discussion](https://arxiv.org/pdf/2612.37749v1#page=157).
+- **Evidence and status:** The [iPad source audit](IpadSourceAudit.md#mc-09--flag-fibers-p-157) and an independent recheck located §1.7 in the [Selecta-linked author copy](https://math.nyu.edu/~tschinke/papers/yuri/99selecta/selecta.pdf#page=10); the [1997 arXiv preprint](https://arxiv.org/pdf/alg-geom/9709010v1) has different introduction numbering. The typeset Selecta edition and the precise theorem in Strauch's thesis have not been checked. Section 1.7 mentions flag fibers but does not state their exact asymptotic hypotheses.
+- **Proposed manuscript action:** Identify the longer edition containing §1.7 in the citation and give its page. Keep the flag-fiber assertion qualified until the thesis's hypotheses, twist and height are checked directly.
 - **Formalization:** No direct dependency; it affects source traceability.
 
 ### MC-10 · Scope of the §4 height-variation lemma
 
 - **Location:** v1 TeX lines 1662–1680 (Lemma on variation), 2352 and 2358 (unipotent use).
-- **Evidence and status:** Audit reported (C-8), not independently resolved. The lemma appears after a sentence restricting attention to (H) and (G), then is invoked in (S). Its proof may apply verbatim to the unipotent action, but the stated scope is ambiguous.
-- **Proposed manuscript action:** Clarify that the same norm-ratio argument applies to right translation by the unipotent group and state the almost-everywhere integral-model condition used there.
+- **Evidence and status:** The [second iPad source audit](IpadSourceAuditII.md#mc-10--lemma-41-pp-2728) compared v1's §4 norm-ratio argument with its use in Corollary 6.4. The paragraph introduces (H) and (G), then the result is invoked in unipotent (S). Boundary linearizations and good-place models are present in v1, but the unipotent application is not stated there. This remains an applicability clarification, not a formal proof.
+- **Proposed manuscript action:** State the boundary-coordinate norm-ratio argument for right unipotent translations, including compatible integral models outside a finite set and uniform control on the remaining compact local factors.
 - **Formalization:** Yes; the group-height ratio remains an application hypothesis.
+
+### MC-12 · State the exact fixed-level mixing input and its bridge to Lemma 31.2
+
+- **Location:** [Lemma 31.2](https://arxiv.org/pdf/2612.37749v1#page=120) and its uses in §§32–34.
+- **Evidence and status:** The [third iPad source audit](IpadSourceAuditIII.md) compared v1 with the published [Gorodnik–Maucourant–Oh Theorems 3.22 and 3.27](https://www.numdam.org/item/ASENS_2008_4_41_3_385_0.pdf). It reports that the first clause of Theorem 3.22 supplies the quantitative estimate at a **fixed finite level**, v1's larger compact-type multiplicity estimate supports its Sobolev order, and two square roots yield (q^{-1/16}). It also flags an overbroad classification sentence on source p. 403, bypassed at the distinguished split primes, and a compact-type summation on p. 404 whose sharper printed power is unnecessary here. These source-proof observations are audit reported; the underlying automorphic theorem was not independently reproved.
+- **Proposed manuscript action:** Cite the first clause of Theorem 3.22 and Theorem 3.27 with the product compact open fixed once for each class. Explain the two mean-zero slices, active split place, exceptional mass, compact-type multiplicity bound, and two square roots. For higher absolute rank use the split-place local estimate directly; retain the published automorphic rank-one input. Do not state uniformity as the finite level varies. Keep the separate marking, record and initial (21.2) inputs visible in §§32–34.
+- **Formalization:** Yes; this is a conditional analytic input, not a completed Lean proof of Lemma 31.2.
+
+### MC-13 · Qualify the zero atom in the torus local expansion
+
+- **Location:** v1 TeX line 2646, [Lemma 8.3](https://arxiv.org/pdf/2612.37749v1#page=43), after the first-contact phase comparison.
+- **Evidence and status:** The [fourth iPad source audit](IpadSourceAuditIV.md#a75--rows-and-product) checked the local law against the pinned A75 statements. V1 says “The mass at zero is one by (7.3).” Equation (7.3) gives mass one to the reference integral subset \(T(\mathfrak o_v)\); a full zero fiber may also receive points outside that subset, whose contribution belongs in the stated \(O(q_v^{-3/2})\) error. The audit found no wrong leading coefficient.
+- **Proposed manuscript action:** Say that the integral reference subset contributes an exact unit zero atom by (7.3), while any additional zero-fiber mass is absorbed into the local error term.
+- **Formalization:** The A75 `UnitaryTorusPresentation` distinguishes the exact reference mass from the full zero fiber. Its geometric local law remains an input to be realized.
 
 ## Open mathematical questions
 
-### MC-11 · Highest root in the strongly orthogonal system
+### MC-11 · State the fixed-system root-product argument
 
 - **Location:** v1 TeX lines 7312–7320, [Lemma 31.2](https://arxiv.org/pdf/2612.37749v1#page=120).
-- **Evidence and status:** Audit-reported question (I-7), unresolved here. V1 says the highest root “can be used in the strongly orthogonal system” to obtain the product bound. The semantic audit did not verify this against Oh's construction as used by [Gorodnik–Maucourant–Oh §3.1](https://arxiv.org/abs/math/0601127).
-- **Proposed manuscript action:** Cite a statement showing the required choice of system, or prove directly that the product associated with the actual system is at least \(q\) for every nonzero dominant Cartan parameter. Preserve the quantifiers needed for the uniform mixing estimate.
-- **Formalization:** Yes; Lemma 31.2 and its source input are not yet formalized.
+- **Evidence and status:** The [iPad source audit](IpadSourceAudit.md#mc-11--lemma-312-pp-120121) identified, and an independent primary-source check confirmed, that [Oh defines maximality by coefficientwise domination of root sums](https://bpb-us-w2.wpmucdn.com/campuspress.yale.edu/dist/5/5177/files/2025/11/mat.pdf#page=4). The fixed system used in [Gorodnik–Maucourant–Oh §3.1](https://www.numdam.org/item/10.24033/asens.2071.pdf#page=12) therefore dominates the singleton highest-root system. On a nonzero dominant integral Cartan parameter, the highest root has positive integral valuation, so the actual product is at least \(q\). This resolves the root-system step, not the full Sobolev and mixing argument of Lemma 31.2. The manuscript's membership wording is misleading.
+- **Proposed manuscript action:** Replace “the highest root can be used in the strongly orthogonal system” with the coefficient-domination argument for the *fixed* maximal system, then retain the separate transitivity, spectral and cusp-smoothing hypotheses needed for the uniform estimate.
+- **Formalization:** Yes; the root-product argument and the rest of Lemma 31.2 are not yet Lean-proved in this project. The [third iPad audit](IpadSourceAuditIII.md) records the remaining quantitative-mixing application separately in MC-12.
 
 ## Maintenance
 

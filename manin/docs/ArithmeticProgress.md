@@ -611,3 +611,150 @@ Read bootstrap `c8bc94b4365aba11217b9bb23e0edf05777ec524` under RUN with arithme
 Theorem `unitary_mesh_contact` uses the same A47 endpoints and excluded set. For the finite positive-length cells [aⱼ,bⱼ) of the fixed partition of [1,2], take the eligible split primes in [aⱼQ,bⱼQ) before restricting. Theorem `unitary_final_mesh` applies this directly at s_f to the scales extracted in A48. One constant and one threshold work for every cell of the fixed mesh and every slot. The weight cap is (2/c) log Q/Q. Arbitrary restrictions retain the full cell normalization and the bound for nonnegative tests. The constant may depend on the fixed mesh. Uses UnitaryChebotarev. Bootstrap still supplies the local coset law, its factorization with the prime weights before restriction, and the test-average comparison.
 
 A48 and A49 passed independent mathematical review, serial direct Lean checks and independent reruns on each new module, individual builds, the direct root check, `python3 check.py --plan`, full `python3 check.py` including Lake build and Audit.lean, and Git whitespace checks. The audit matched 1441 public theorems and checked 2272 references across 2973 distinct declarations. Only Quot.sound, propext and Classical.choice appeared.
+
+## A50 · done · finite marked measure
+
+Read remote bootstrap `8c089e240a3f641cb357533cdd7b77edc9ac6a9d` under RUN and remote arithmetic `e92dd196bfce6aab732d3175e8484e28da18bf1c`. The arithmetic checkout was clean. `UnitaryMarkChoices` supplies `UnitaryMarkWindows`, `unitary_mark_fixed`, `unitaryMarkN`, `unitaryMarkM`, `unitary_mark_scale` and the explicit labeled degree-one place selection. `UnitaryMarkMeasure` supplies `unitaryMarkedMeasure`, `unitary_marked_forget`, `unitary_marked_empty`, `unitary_mark_reinsert` and `unitary_marked_reinsert`. Its fixed-choice bijection retains inverse narrow classes, exact divided scales, squarefree residual tuples and avoidance of each selected rational prime across all labels; the test is zero on collisions. It handles empty lists and repeated field labels. The denominator is the original squarefree tuple count, and no count asymptotic or moment claim enters the finite identity.
+
+The coordinating chat cannot change its own model setting to GPT-6 Sol Medium. New formalizers, mathematical auditor and Lean verifier use GPT-6 Sol Medium as requested by the queue protocol.
+
+The remote bootstrap queue advanced to `68c7d5c62a547a41d2f62d99ea2eaee449b3f595` during verification, adding A60–A78. A50–A59 retain their statements. A60 now explicitly calls for the common-base-place and narrow-class-one chooser; the A50 finite identity is conditional on its labeled place data and does not claim that concrete manuscript application.
+
+Before publication, remote bootstrap advanced again to `b6ff97201ab12853c38615d097b0857a9bf26f44`; the A50–A52 queue entries and worker protocol were rechecked and are unchanged. Remote arithmetic remained `e92dd196bfce6aab732d3175e8484e28da18bf1c`.
+
+Independent source review compared both new modules with v1 §19, Lemma 19.2 and found no circular premise or scope defect. The independent Lean verifier reran direct checks of both modules and `UnitaryMarkMoments`, the full `lake build`, `python3 check.py --plan`, full `python3 check.py` including `Audit.lean`, and Git whitespace checks. The audit matched 1474 public theorems, 2321 direct references and 3067 distinct declarations. All 21 new A50 theorem axiom checks used only Quot.sound, propext and Classical.choice. The concrete common-base, narrow-class-one chooser is A60. Later moment, ratio, geometric local-law and manuscript application claims remain separate.
+
+## A51 · done · growing-mark moments
+
+`UnitaryMarkMoments` has finite first and second moment expansions, an exact first reciprocal model, a second reciprocal bound with repeated-prime diagonals, and an A38 varying-pair specialization under explicit divided-scale and reciprocal-sum hypotheses. These statements are not used to prove A50's finite identities.
+
+The finite A51 module passed its direct Lean check and the full project build and audit in the A50 checkpoint. All 12 theorem axiom checks used only Quot.sound, propext and Classical.choice.
+
+`UnitaryMarkMomentLimits` is checked. `unitary_mark_moments_uniform` combines the A38 prescription estimate with the exact finite expansions, counts diagonal primes once and proves first, second and L1 bounds uniformly in classes. `unitary_mark_grid_limits` uses the A47 fixed slots and A48 scale-margin machinery to supply nonempty windows, the two reciprocal controls and exact single/pair divided margins. `unitary_mark_moments_limit` derives total variation for growing lists; `unitary_mark_fixed_moments` discharges A52's prior-box L1 input under explicit postdivision scale and reciprocal hypotheses. The concrete common-base and narrow-class-one place choice remains A60, and deletion weights remain A57.
+
+Independent mathematical review checked the diagonal, uniformity, grid margins and total variation against v1 §§19 and 33 and found no circular premise. The independent Lean verifier reran both new direct checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py` including Audit.lean and Git whitespace checks. The plan matched 1587 entries and 1497 theorem names. All 23 new A51/A52 theorem axiom reports used only Quot.sound, propext and Classical.choice.
+
+Before this checkpoint, remote bootstrap advanced to `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca`; A51–A54 and the worker protocol were rechecked and are unchanged. Remote arithmetic remained `6c02aa02d8aaf51a7b489b14f44a5721507de178`.
+
+## A52 · done · fixed-window marking after prior division
+
+Read remote bootstrap `b6ff97201ab12853c38615d097b0857a9bf26f44` under RUN and arithmetic parent `6c02aa02d8aaf51a7b489b14f44a5721507de178`. `UnitaryMarkFixed` proves the exact finite law after an arbitrary prior divisor, the class and scale composition, probability weights, a uniform count-ratio threshold for bounded tests depending on marked primes, and an unmarked inequality with the L1 density error explicit. `unitary_mark_fixed_limit` records the density-error interface; A51's `unitary_mark_fixed_moments` supplies it for fixed windows with diverging mass, least prime and postdivision scales. The marked estimate permits bounded prime-dependent tests; the unmarked average uses tuple tests, including dependence on any earlier fixed marks as parameters. The collision-zero and endpoint conventions remain exact. The module passed direct Lean and Lake checks, independent source review, and the full independent verification recorded above. A60 still supplies the concrete manuscript chooser.
+
+## A54 · done · first positive domination bound
+
+`UnitaryMarkDomination` proves the first inequality of v1 Lemma 19.2(2). `unitary_hit_forget` sums unused marks exactly on the half-hit event. `unitary_hit_marked_bound` drops the event only for nonnegative tests, and `unitary_hit_domination` reinserts the actual used prime ideals, drops residual collisions only for an upper bound, and compares exact divided counts with a constant fixed before the used and unused index types. The constant depends on a fixed bound for the number of used windows, not on the unused count. `unitary_used_empty` checks the empty used list. The geometric local probability law and dyadic enlarged measure remain A55.
+
+## A53 · done · fixed mesh replacement
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `4e637e79db4a5d21bc3c02985e8d66faabaf7c2d`. `UnitaryMarkMesh` uses a fixed half-open partition of [1,2), assigns each actual mark to a cell in its selected A47 slot, and retains exact prime ideals, classes and collision-zero reinsertion. `unitary_mark_mesh_strip`, `unitary_mark_mesh_law` and `unitary_mark_mesh_limit` bound the scale replacement error by a fixed-mark mesh term plus a vanishing strip error, uniformly in classes and bounded prime-dependent tests under the stated scale hypotheses. The exact prime remains in the test; only background scale parameters use cell left endpoints. The concrete §34 final-round application remains A59, and geometric contact laws are separate.
+
+Independent mathematical review compared A53 and A54 to v1 §§19 and 34 and found no circular premise or scope defect. The independent Lean verifier reran direct checks and individual Lake targets for both modules, the full `lake build`, `python3 check.py --plan`, full `python3 check.py` including Audit.lean, and Git whitespace checks, then reran A54 after the EOF cleanup. The audit matched 1515 public theorems, 2413 direct references and 3193 distinct declarations. All 18 new axiom reports used only Quot.sound, propext and Classical.choice.
+
+## A55 · done · dyadic enlarged measure
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `94a11de78f60d84ea714b6d2f2178fea8cc09ea8`. `UnitaryMarkEnlarged` constructs nonempty dyadic block vectors, exact reciprocal masses and conditional prime laws. `unitary_enlarged_measure_bound` controls total outer mass independently of all window counts, `unitary_hit_enlarged_domination` proves the second positive domination bound with residual collisions set to zero, and `unitary_hit_enlarged_local` inserts arbitrary supplied product probability laws. Direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py` and independent source review passed. The audit checked 1537 theorem names, 2459 direct references and 3246 distinct declarations. All 22 new axiom reports used only Quot.sound, propext and Classical.choice. Geometric identification of local probability laws remains separate.
+
+## A56 · done · growing unused marks
+
+`UnitaryMarkUnused` proves the exact used/unused expansion with residual collisions retained, uniform unrestricted unused-density bounds and positive domination with fixed used count and arbitrarily many unused windows. The supplied local probability law remains explicit. Independent source review found no scope or circularity defect.
+
+## A57 · done · simultaneous round marking
+
+`UnitaryMarkRounds` reindexes one marked measure by arbitrary deleted subsets, proves exact reinsertion with the translated class and collision filter, and gives the A47 grid with full-test variation, strict prime threshold, at most two divisions per slot, half margins, exact terminal scale and uniformly bounded deleted weights. The witness uses supplied labeled windows; A60 provides concrete coherence. The returned grid does not claim A47's separate bar-s bracketing property. Independent source review found no circular premise.
+
+## A58 · done · deletion bookkeeping
+
+`UnitaryMarkDeletion` normalizes initial and intervening deleted lists with exact divided weights, residual collisions and unused densities. `unitary_mark_transition_uniform` gives the uniform arithmetic outer mass and domination inputs, and `unitary_mark_deletion_limits` combines the actual mark tail and summed numerical errors. The local coset and depth comparison remain separate bootstrap inputs. Independent source review found no circular premise.
+
+## A59 · done · final fixed mesh
+
+`UnitaryMarkFinalMesh` extracts the final slots from the A47 grid, preserves all factor copies, labels and exact divided classes, and partitions the full eligible set by half-open dyadic cells with product weights. `unitary_mark_final_mesh` gives the fixed-subset marked and unmarked estimates under the stated postdivision margin; for prior omitted primes this requires a half margin before the final division. `unitary_mark_final_compare` keeps the geometric last-contact law and test-average comparison as independent inputs. Independent source review found no scope or circularity defect.
+
+## A60 · done · coherent concrete place chooser
+
+`UnitaryMarkCoherent` selects one base place per eligible split rational prime and a labeled degree-one, narrow-class-one place in every field, then applies the same choices to A47 slots and A50 prescriptions. The common tower, Artin reciprocity and ray support are explicit inputs. Independent source review found no circularity or scope defect.
+
+Independent Lean verification reran direct checks of all five modules, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1584 public theorem names, checked 2599 direct references and audited 3408 distinct declarations in 3417 module entries. All 47 new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice. Four generated `lcProof` helpers were removed by making the dependent definitions noncomputable; two missing `ideal-norm` dependency edges were added before the final successful audit.
+
+## A61 · done · actual omitted support
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `b5d3aece05616c142d03e67207498203cd0b14f1`. `UnitaryActualSupport` handles the active field labels and finite omitted places of the base field in v1 §3. Positive-exponent auxiliary moduli include every prime above each omitted place. `unitary_actual_support` proves their exact support, `unitary_actual_primeToIdeal` proves the nonzero ideal criterion, and `unitaryActualEquiv` preserves the underlying ideal when comparing with the canonical modulus. The manuscript's chosen labels, fields and omitted places still require geometric identification. Independent source review found no circular premise. Direct Lean and module build passed after making the equivalence's support inclusions explicit.
+
+## A63 · done · actual residue descent
+
+`UnitaryActualResidue` connects the supplied first-contact phase and reciprocity quotient to the checked finite-order ray character, including the trivial branch, uniformizer sign and a finite label family. The geometric lifts, Frobenius, quotient identification, narrow class comparison and `NarrowMilne` remain explicit inputs. Independent source review found no circular premise. Direct Lean and module build passed.
+
+## A64 · done · actual prime indexing
+
+`UnitaryActualPrimeIndex` indexes each labeled prime over a finite place of the manuscript's base field `F`, including repeated field labels and higher residue degrees. `unitary_actual_prime_data` records exact contraction, norm powers and Euler weight, and `unitary_actual_first_contact` isolates the equal-norm first-order term before geometric local mass input. In the manuscript application the full label set is `I`; the twisted term restricts to active `I′`, with inactive labels contributing zero. Independent source review found no circular premise. Direct Lean and module build passed.
+
+Independent verification reran the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1592 public theorem names, checked 2619 direct references and audited 3436 distinct declarations in 3445 module entries. All eight new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
+## A78 · done · marked-box arithmetic handoff
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `cf74bfb365cd17b36677565f6b628836f83601fe`. `UnitaryMarkHandoff` uses the concrete A60 choice across one exact grid, proves class preservation and divided scales for every sliced mark list, carries the exact deletion law and bounded outer measure through initial and intervening rounds, and applies the final fixed mesh with the same cell parameter. The initial depth bound at the chosen `s L` and the geometric final contact and test comparison are independent inputs. A58's grid interface does not expose the separate A47 upper bracket `s L ≤ u L`; this theorem does not infer it. Independent source review identified and resolved the final comparison interface and found no circularity.
+
+## A62 · done · actual finite-family narrow estimates
+
+`UnitaryActualNarrow` specializes the checked narrow and ray estimates to one canonical conductor power for each active field label over the common omitted base places. It supplies one exceptional set and error bound for the finite family, including the trivial branch, deleted residue, character mean, interval variation and valid ideal row. The manuscript's chosen fields, omitted places and phase characters remain identification inputs; GRS and Milne stay independent. The bootstrap-only wrappers `ray_literature_limits` and `narrow_finite_valid_row` are not imported on this branch; their checked arithmetic ingredients are used directly. Independent source review found no circular premise.
+
+Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1598 public theorem names, checked 2654 direct references and audited 3455 distinct declarations in 3464 module entries. All six new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
+## A65 · done · actual ideal Euler expansion
+
+`UnitaryActualEuler` handles active coordinates with exact ideal exponents, residue degrees, strict contraction and finite-place convolution under supplied local atom and phase data. Inactive zero atoms and the geometric local identification remain separate; no volume limit is assumed. Independent source review found no circular premise. The first bounded Lean checks timed out in `unitary_actual_exponent_support` and `unitary_actual_euler_factors`; factoring the dependent equalities into smaller lemmas made the bounded and ordinary direct Lean checks pass. Four local notation macros generated `lcProof` helpers; notation-free noncomputable definitions removed them before the final audit.
+
+## A66 · done · actual idèle family
+
+`UnitaryActualIdele` takes A63's finite-order ray characters and proves continuity, unitarity, principal descent, positive-diagonal triviality, common omitted support and preservation of the original weights under further deletion. It applies the arithmetic branch's checked simultaneous literature interface with local compactness supplied explicitly. The bootstrap-only `literature_windows` wrapper fills that premise from `valuation_integer_compact`; independent source review found the two applications mathematically equivalent under this premise. Geometric residue extraction, reciprocity, Milne and the analytic literature input remain explicit.
+
+## A67 · done · conditional torus quotient logarithm
+
+`UnitaryActualTorusQuotient` constructs the characterwise norm-one kernel and continuous real logarithm from supplied geometric adelic and character-evaluation maps, proves product-formula descent and basis coordinates, and transfers a separately supplied LOYY compactness statement to the class-log kernel. The geometric torus, diagonal, cocharacter pairing and LOYY result remain independent inputs; no torus box limit is assumed. The bootstrap `TorusCompact`, `TorusSection`, `TorusSplit` and `TorusDegree` modules are not imported because they own geometric constructions outside this arithmetic branch. Independent source review found no circularity or formula defect.
+
+## A73 · done · good-prime torus reference mass
+
+`UnitaryActualTorusMass` derives exact normalized reference mass and a quadratic Frobenius trace remainder from separate geometric reduction-tube and finite-torus order premises, then groups the error by rational prime using the actual fiber bound. The order premise is pinned to [Bitan, arXiv:1105.3938v1, Definition 2.7 and Theorem 2.8, p. 7](https://arxiv.org/pdf/1105.3938v1#page=7), which attributes it to Voskresensky Theorem 14.3/3. The integral model, individual tube masses, Frobenius lattice and coverage of good places remain application inputs; geometric first contact is separate. Independent source review found no circularity or formula error.
+
+Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1622 public theorem names, checked 2714 direct references and audited 3509 distinct declarations in 3518 module entries. All 24 new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice. The missing `modulus-away` register edge and generated `lcProof` helpers were corrected before the final successful run.
+
+## A69 · done · torus arithmetic lattice and covolume
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `5548e895b72211e68f28d3ccabce5f2d9fbe7fcd`. `UnitaryActualTorusLattice` constructs invariant character and cocharacter lattices, restricts equivariant valuations, proves the integral boundary transpose, section and surjectivity, then states the covolume and Jacobian on A67 log coordinates under an explicit coordinate calculation and Picard–H¹ equivalence. The geometric boundary representatives and Picard exactness remain inputs. Bootstrap's torus coordinate files were not copied into the arithmetic branch. Independent source review found no circularity or sign error.
+
+## A68 · done · torus measure normalization
+
+`UnitaryActualTorusMeasure` tracks local multiplicative Haar, one discriminant factor, quotient counting charts and canonical section disintegration on A67's class logarithm. It identifies the finite norm-one mass with the LOYY/Ono factor `ρ_M i_T/s_T` under explicit canonical measure, finite Ono measure, Picard index and geometric chart inputs, including empty rank. Independent source review found the sign and normalization consistent after requiring finiteness of the same measure used throughout. The geometric torus and measure identification remain separate.
+
+## A71 · done · torus boundary character lift
+
+`UnitaryActualTorusDuality` normalizes the supplied boundary quotient, identifies pullback triviality with principal boundary characters, records a finite exponent and extends selected finite-order characters through the A67 class-log section. `unitary_boundary_lift` uses Loughran's lifting, injectivity and a separate functoriality square; it does not infer a Brauer-image statement. The geometric maps, section and duality premises remain explicit. Independent source review found no blocking gap; the converse for arbitrary evaluated norm-one characters is not claimed without torsion.
+
+## A72 · done · torus finite groups and orthogonality
+
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `3f24db78cf7ee5dd8fea84b212ad4a746de18802`. `UnitaryActualTorusFinite` computes the boundary kernel order from supplied exact cohomology, identifies the selected norm-one characters using A71, and obtains the conditional orders `s_T` and `β(X)/s_T` from explicit localization compatibility and Loughran duality. Its orthogonality locus is the simultaneous vanishing of the boundary-kernel evaluations on `[T]¹`; geometric restriction, purity and Brauer–Manin identification on `X(A)` remain separate bootstrap inputs. Independent source review found the cardinalities and normalization sound with no circular premise.
+
+Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1653 public theorem names, checked 2736 direct references and audited 3614 distinct declarations in 3623 module entries. All 31 new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice; three lattice proofs did not need Classical.choice.
+
+## A70 · done · actual torus boundary norm
+
+`UnitaryActualBoundaryNorm` proves the local negative-log pairing with finite orders, archimedean multiplicities and field-degree factors, then sums to the A67 class logarithm using A69's boundary transpose. It identifies the supplied positive archimedean cocharacter diagonal with the log section and proves selected boundary characters are trivial there, without declaring them globally trivial. The metric tensor isometry, geometric cocharacter and finite-support data remain explicit inputs. Independent source review found the signs and degrees sound.
+
+Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1668 public theorem names, checked 2761 direct references and audited 3653 distinct declarations in 3662 module entries. All 15 new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
+## A74 · done · torus idèle characters and windows
+
+Read remote bootstrap `60250623f1447339e27022612673fca0c45652cf` under RUN and arithmetic parent `cbea916369b88d987e2dd6f42b535d1c814e45ea`. `UnitaryActualTorusCharacters` pulls arbitrary norm-one quotient characters back to every labelled boundary field, applies A70 to the positive diagonal, preserves the exact equal-norm degree-one prime index and isolates the geometric contact ratio and local kernel inputs. `UnitaryActualTorusWindows` applies the simultaneous literature limit to finite families while preserving each supplied conductor modulus and local depth profile. The A72 selected family has unit ideal weights and deleted-residue limits; arbitrary characters outside it have a nontrivial coordinate and the cancellation branch. The full ideal series retains higher-degree primes, while first contact selects degree one. The geometric torus maps, local contact comparison, reference measure/error and analytic literature inputs remain explicit. Independent mathematical and source review found no circular premise.
+
+Independent verification reran direct Lean checks, both module targets, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source/dependency scans, elaborated-type review and Git whitespace checks. The audit matched 1681 public theorem names, checked 2801 direct references and audited 3686 distinct declarations in 3695 module entries. All 13 new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
+## A75 · done · torus twisted product boxes
+
+Read remote bootstrap `b5ca04e3d70a87307f81cd21902f07ce4be0c6b8` under RUN and arithmetic parent `fa1ee38bb1d474c95db2b966b5791786e5cea3e7`. `UnitaryActualTorusRows` starts from an independent uniform measurable-set estimate for the actual local law, converts it to a first-contact local estimate, supplies the ordinary and twisted ideal rows, and separates the selected deleted-residue branch from the nonselected zero branch. The reference subset has mass one; the full zero fiber is controlled by the local error. `UnitaryActualTorusProduct` proves the product-test limit, exact `ρ_M dω_H` scalar, uniform translated-box bound and extension from coordinate products. The geometric local law, measure transport, selected character extension and Peyre factor identities remain explicit inputs. Independent mathematical and source review found no circular premise; the rational torus sum remains A77.
+
+Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source, dependency, elaborated-type, axiom and Git whitespace reviews. The first full audit found a missing `modulus-away` register edge in the local estimate; after correction the full rerun passed. The final audit matched 1688 public theorem names in 1789 entries, checked 2840 direct references and audited 3718 distinct declarations in 3727 module entries, with 103 inventory entries. All seven new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
+## Queue replenishment proposals · for bootstrap coordinator
+
+- §3, v1 lines 1470–1560; prerequisites A62, A65, A66. Insert the inactive `I \ I′` zero atoms into the actual full finite row using the checked `validRow_missing` construction, preserving the active ideal series and its exact Euler convolution. Require the geometric local atom and phase identification as separate inputs; do not infer a volume limit. This is disjoint from A70–A77.
+- §§33–34, v1 lines 7730–7885; prerequisites A47, A58, A78. Carry A47's upper bracket `s L ≤ u L` through the selected A58 grid and connect the initial depth threshold at `L exp(-u L)/2` to the chosen marked scale. Keep the geometric depth estimate as an input. This closes the arithmetic bracket omitted by the current A78 handoff and is disjoint from the torus assignments.

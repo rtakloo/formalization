@@ -14,6 +14,13 @@ The slow Mac's [independent inventory audit](InventoryIndependentAudit.md) check
 Its [geometry applicability audit for §§16–42 and Appendix A](GeometryApplicabilityAudit.md) identifies exact open geometric and arithmetic applications. It is a pinned historical snapshot; consult the newer dependency register before treating an absent row as still absent.
 Claude's [semantic audit](IndependentSemanticAudit.md) separately compares manuscript statements with Lean theorem types at its pinned bootstrap commit. Treat its branch-specific findings as review leads and recheck them against newer arithmetic and bootstrap work before changing a proof-status claim.
 Keep proposed paper changes and unresolved citation questions in the [manuscript corrections register](ManuscriptCorrections.md); the final report should include a consolidated, source-checked revision document.
+The [first iPad source audit](IpadSourceAudit.md) checks MC-08, MC-09 and MC-11 against named primary editions. Its verified root-system observation updates MC-11's proposed wording; the §42 residue normalization remains open. The [second iPad source audit](IpadSourceAuditII.md) checks MC-02 through MC-05 and MC-10. The [third iPad source audit](IpadSourceAuditIII.md) compares the quantitative mixing estimate and its §§32–34 uses with published sources; its fixed-level qualification and source-proof caveats are recorded as MC-12 in the [manuscript corrections register](ManuscriptCorrections.md). These reports are source reviews, not Lean proofs.
+
+The [fourth iPad source audit](IpadSourceAuditIV.md) compares the pinned arithmetic A75–A77 torus modules with v1 §§7–8. It finds the signs and scalar factors consistent under stated identifications, but the actual adelic presentation, window means, coordinate Jacobian and final rational-sum specialization remain open. Its qualification of the unit zero atom is recorded as MC-13. The iPad report was source reviewed, not Lean checked on that device.
+
+The [V₀ source audit](IpadV0SourceAudit.md) and a separate primary-source recheck match the pinned external Theorem A to v1 Appendix A at statement level and correct two line locators in MC-07. The external verification status is reported by its source; this project has not rerun that Lean proof or formalized the rational-point specialization. General (G) still requires the explicit `v0` input, while the other listed case routes do not.
+
+The [homogeneous-space source audit](HomogeneousAudit.md), prepared on Claude Code's separate branch at `f054d55`, inventories the still-open §§13–15 applications. An independent primary-source reviewer confirmed its main Kaletha convention concern and the missing §14–15 dependency bridges. The report's numerical examples and every internal manuscript step were not independently rechecked. `hom-right-haar-data`, Lemma 13.3, Corollary 14.6 and the Br_U-to-Br_X application remain open; the audit is not a Lean proof.
 
 ## Coordination between Macs
 
@@ -22,6 +29,10 @@ At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md
 ## Section 13
 
 See [the orbit and period calculations](Orbits.md) for measure conventions and open geometric inputs.
+
+## Section 30
+
+[Lemma 30.1](../Manin/EntropyRefinement.lean) is checked for finite probability weights and arbitrary record refinements, with the manuscript's strict sampled event and an explicit universal constant four. [The generic telescope](../Manin/EntropyTelescoping.lean) supplies the finite averaged-increment step of Proposition 30.2 for excess shifted by its initial value; the endpoint bound is false for raw excess. The auxiliary-list relabeling, independence of record copies, and application of the grid sum to the actual residue weights remain open in `entropy-record-application`.
 
 ## Sections 10 through 12
 

@@ -2269,7 +2269,269 @@ run_cmd do
     `Manin.hom_unfold_nonneg,
     `Manin.hom_unfold_integral,
     `Manin.hom_apply_nonneg,
-    `Manin.hom_apply_integral]
+    `Manin.hom_apply_integral,
+    `Manin.unitary_mark_place_choice,
+    `Manin.unitary_mark_fixed,
+    `Manin.unitary_mark_injective,
+    `Manin.unitary_mem_mark_primes,
+    `Manin.unitary_mark_primes_card,
+    `Manin.unitary_mark_mass,
+    `Manin.unitary_mark_eligible,
+    `Manin.unitary_mark_linear,
+    `Manin.unitary_mark_place_at,
+    `Manin.unitary_mark_scale,
+    `Manin.unitary_mark_hits,
+    `Manin.unitary_mark_m_pos,
+    `Manin.unitary_mem_mark_choices,
+    `Manin.unitary_mark_choices_card,
+    `Manin.unitary_marked_nonneg,
+    `Manin.unitary_marked_forget,
+    `Manin.unitary_marked_empty,
+    `Manin.unitary_mark_test_collision,
+    `Manin.unitary_mark_divisor_norm,
+    `Manin.unitary_mark_reinsert,
+    `Manin.unitary_marked_reinsert,
+    `Manin.unitary_mem_mark_pair_primes,
+    `Manin.unitary_mark_pair_eligible,
+    `Manin.unitary_mark_pair_linear,
+    `Manin.unitary_mark_pair_place_at,
+    `Manin.unitary_mark_pair_hits,
+    `Manin.unitary_mark_first_moment,
+    `Manin.unitary_mark_second_moment,
+    `Manin.unitary_mark_first_reciprocal,
+    `Manin.unitary_mark_pair_reciprocal,
+    `Manin.unitary_mark_pair_inner,
+    `Manin.unitary_mark_second_reciprocal,
+    `Manin.unitary_mark_pair_weights,
+    `Manin.unitary_mark_prior_division,
+    `Manin.unitary_mark_prior_test,
+    `Manin.unitary_mark_probability_nonneg,
+    `Manin.unitary_mark_probability,
+    `Manin.unitary_mark_probability_sum,
+    `Manin.unitary_mark_fixed_exact,
+    `Manin.unitary_mark_divided_bound,
+    `Manin.unitary_mark_fixed_error,
+    `Manin.unitary_mark_forget_error,
+    `Manin.unitary_mark_fixed_unmarked,
+    `Manin.unitary_mark_ratio_uniform,
+    `Manin.unitary_mark_fixed_uniform,
+    `Manin.unitary_mark_fixed_limit,
+    `Manin.unitary_mark_pair_mass,
+    `Manin.unitary_mark_diagonal_primes,
+    `Manin.unitary_mark_L1_sq,
+    `Manin.unitary_mark_weight_uniform,
+    `Manin.unitary_mark_moments_uniform,
+    `Manin.unitary_mark_grid_loss,
+    `Manin.unitary_mark_grid_margins,
+    `Manin.unitary_mark_grid_limits,
+    `Manin.unitary_mark_moments_limit,
+    `Manin.unitary_mark_fixed_moments,
+    `Manin.unitary_mark_mesh_exists,
+    `Manin.unitary_mark_cell_bounds,
+    `Manin.unitary_mark_mesh_slots,
+    `Manin.unitary_mark_mesh_reinsert,
+    `Manin.unitary_mark_mesh_scale_eq,
+    `Manin.unitary_mark_mesh_scale,
+    `Manin.unitary_mark_mesh_strip,
+    `Manin.unitary_mark_mesh_uniform,
+    `Manin.unitary_mark_mesh_law,
+    `Manin.unitary_mark_mesh_marked,
+    `Manin.unitary_mark_mesh_limit,
+    `Manin.unitary_hit_weight_sum,
+    `Manin.unitary_hit_forget,
+    `Manin.unitary_hit_test_times,
+    `Manin.unitary_hit_marked_bound,
+    `Manin.unitary_used_empty,
+    `Manin.unitary_hit_ratio_bound,
+    `Manin.unitary_hit_domination,
+    `Manin.unitary_mark_endpoint_bounds,
+    `Manin.unitary_mark_endpoint_eq,
+    `Manin.unitary_mark_mesh_endpoint,
+    `Manin.unitary_block_mass_eq,
+    `Manin.unitary_mem_block_choices,
+    `Manin.unitary_mark_block_mem,
+    `Manin.unitary_block_pos,
+    `Manin.unitary_block_contact,
+    `Manin.unitary_block_probability_sum,
+    `Manin.unitary_block_probability,
+    `Manin.unitary_block_sum,
+    `Manin.unitary_block_share_sum,
+    `Manin.unitary_enlarged_average_eq,
+    `Manin.unitary_enlarged_average_one,
+    `Manin.unitary_enlarged_measure_nonneg,
+    `Manin.unitary_enlarged_measure_bound,
+    `Manin.unitary_enlarged_test_collision,
+    `Manin.unitary_enlarged_test_bound,
+    `Manin.unitary_hit_enlarged_domination,
+    `Manin.unitary_enlarged_local_one,
+    `Manin.unitary_enlarged_local_average_eq,
+    `Manin.unitary_hit_enlarged_local,
+    `Manin.unitary_marking_place,
+    `Manin.unitary_marking_atom,
+    `Manin.unitary_mark_coherent,
+    `Manin.unitary_mark_coherent_at,
+    `Manin.unitary_marked_partial,
+    `Manin.unitary_unused_hits,
+    `Manin.unitary_unused_density,
+    `Manin.unitary_marked_partial_reinsert,
+    `Manin.unitary_unused_density_nonneg,
+    `Manin.unitary_unused_expansion,
+    `Manin.unitary_unused_box_bound,
+    `Manin.unitary_unused_measure_nonneg,
+    `Manin.unitary_unused_mass,
+    `Manin.unitary_unused_domination,
+    `Manin.unitary_unused_local_one,
+    `Manin.unitary_unused_local_mass,
+    `Manin.unitary_unused_local_average_eq,
+    `Manin.unitary_unused_local_domination,
+    `Manin.unitary_mark_slice_disjoint,
+    `Manin.unitary_marked_slice_pair,
+    `Manin.unitary_marked_slice_measure,
+    `Manin.unitary_deleted_normalize,
+    `Manin.unitary_marked_delete,
+    `Manin.unitary_mark_round_cost,
+    `Manin.unitary_mark_round_limits,
+    `Manin.unitary_marked_delete_pair,
+    `Manin.unitary_deletion_domination,
+    `Manin.unitary_deletion_average_eq,
+    `Manin.unitary_deletion_outer_mass,
+    `Manin.unitary_deletion_residual_norm,
+    `Manin.unitary_intervening_card,
+    `Manin.unitary_active_card,
+    `Manin.unitary_deletion_count,
+    `Manin.unitary_initial_deletion_count,
+    `Manin.unitary_mark_transition_uniform,
+    `Manin.unitary_mark_tail_empty,
+    `Manin.unitary_mark_tail,
+    `Manin.unitary_mark_depth_scales,
+    `Manin.unitary_mark_deletion_limits,
+    `Manin.unitary_mark_final_weights,
+    `Manin.unitary_mark_final_grid,
+    `Manin.unitary_mark_final_scales,
+    `Manin.unitary_mark_final_cells,
+    `Manin.unitary_mark_final_mesh,
+    `Manin.unitary_mark_final_fibre,
+    `Manin.unitary_mark_final_partition,
+    `Manin.unitary_mark_final_compare,
+    `Manin.unitary_actual_support,
+    `Manin.unitary_actual_primeToIdeal,
+    `Manin.unitary_actual_residue,
+    `Manin.unitary_actual_residue_family,
+    `Manin.unitary_actual_residue_coset,
+    `Manin.unitary_actual_prime_count,
+    `Manin.unitary_actual_prime_data,
+    `Manin.unitary_actual_first_contact,
+    `Manin.unitary_mark_divisions,
+    `Manin.unitary_mark_deletion_law,
+    `Manin.unitary_mark_final_handoff,
+    `Manin.unitary_mark_handoff,
+    `Manin.unitary_actual_narrow_label,
+    `Manin.unitary_actual_narrow,
+    `Manin.unitary_actual_exponent_support,
+    `Manin.unitary_actual_euler_factors,
+    `Manin.unitary_actual_euler_strict,
+    `Manin.unitary_actual_euler,
+    `Manin.unitary_actual_euler_convolution,
+    `Manin.unitary_actual_idele,
+    `Manin.unitary_actual_idele_support,
+    `Manin.unitary_actual_idele_phase,
+    `Manin.unitary_actual_idele_windows,
+    `Manin.unitary_actual_idele_family,
+    `Manin.unitary_torus_log_eval,
+    `Manin.unitary_torus_norm_one,
+    `Manin.unitary_torus_principal,
+    `Manin.unitary_torus_class_log_mk,
+    `Manin.unitary_torus_class_eval,
+    `Manin.unitary_torus_kernel_compact,
+    `Manin.unitary_torus_arch_pair,
+    `Manin.unitary_torus_log_surjective,
+    `Manin.unitary_torus_order_scale,
+    `Manin.unitary_torus_form_mass,
+    `Manin.unitary_torus_reference_mass,
+    `Manin.unitary_torus_trace_error,
+    `Manin.unitary_torus_rational_groups,
+    `Manin.unitary_torus_rational_error,
+    `Manin.unitary_torus_restrict_invariant,
+    `Manin.unitary_torus_valuation_fixed,
+    `Manin.unitary_torus_valuation_orbit,
+    `Manin.unitary_torus_boundary_eval,
+    `Manin.unitary_torus_boundary_transpose,
+    `Manin.unitary_torus_real_boundary_eval,
+    `Manin.unitary_torus_integral_section,
+    `Manin.unitary_torus_boundary_surjective,
+    `Manin.unitary_torus_boundary_kernel,
+    `Manin.unitary_torus_covolume,
+    `Manin.unitary_torus_multiplicative_haar,
+    `Manin.unitary_torus_discriminant,
+    `Manin.unitary_torus_counting_scale,
+    `Manin.unitary_torus_norm_log,
+    `Manin.unitary_torus_norm_logs,
+    `Manin.unitary_torus_zero_rank,
+    `Manin.unitary_torus_disintegration,
+    `Manin.unitary_torus_measure_index,
+    `Manin.unitary_torus_ono_mass,
+    `Manin.unitary_torus_measure_section,
+    `Manin.unitary_torus_measure,
+    `Manin.unitary_boundary_character_diagonal,
+    `Manin.unitary_boundary_class_power,
+    `Manin.unitary_torus_pullback_zero,
+    `Manin.unitary_boundary_pullback_zero,
+    `Manin.unitary_boundary_pullback_exponent,
+    `Manin.unitary_torus_extend_restrict,
+    `Manin.unitary_torus_finite_section,
+    `Manin.unitary_torus_extend_unique,
+    `Manin.unitary_boundary_lift_iff,
+    `Manin.unitary_boundary_lift,
+    `Manin.unitary_torus_boundary_order,
+    `Manin.unitary_torus_selected_order,
+    `Manin.unitary_torus_restriction_extend,
+    `Manin.unitary_torus_restriction_zero,
+    `Manin.unitary_torus_selected_iff,
+    `Manin.unitary_torus_selected_surjective,
+    `Manin.unitary_torus_selected_kernel,
+    `Manin.unitary_torus_finite_orders,
+    `Manin.unitary_torus_selected_orthogonality,
+    `Manin.unitary_boundary_log_module,
+    `Manin.unitary_torus_boundary_place,
+    `Manin.unitary_torus_boundary_global,
+    `Manin.unitary_boundary_arch_log,
+    `Manin.unitary_boundary_arch_section,
+    `Manin.unitary_boundary_arch_trivial,
+    `Manin.unitary_torus_idele_descent,
+    `Manin.unitary_torus_idele_selected_iff,
+    `Manin.unitary_torus_idele_family,
+    `Manin.unitary_torus_idele_support,
+    `Manin.unitary_torus_selected_idele_family,
+    `Manin.unitary_torus_idele_contact,
+    `Manin.unitary_torus_idele_geometric,
+    `Manin.unitary_torus_idele_prime_data,
+    `Manin.unitary_torus_window_row,
+    `Manin.unitary_torus_first_contact,
+    `Manin.unitary_torus_idele_windows,
+    `Manin.unitary_torus_idele_window,
+    `Manin.unitary_torus_selected_windows,
+    `Manin.unitary_torus_local_estimate,
+    `Manin.unitary_torus_trivial_rows,
+    `Manin.unitary_torus_rows,
+    `Manin.unitary_torus_rows_window,
+    `Manin.unitary_torus_peyre_factors,
+    `Manin.unitary_torus_product,
+    `Manin.unitary_torus_box,
+    `Manin.entropy_gain_nonneg,
+    `Manin.entropy_step_pos,
+    `Manin.entropy_grid_block,
+    `Manin.entropy_step_loss,
+    `Manin.entropy_grid_gain,
+    `Manin.entropy_fiber_pos,
+    `Manin.entropy_relative_mem,
+    `Manin.entropy_sample,
+    `Manin.entropy_excess_bounds,
+    `Manin.entropy_refinement_gain,
+    `Manin.entropy_refinement_mono,
+    `Manin.entropy_refinement_summable,
+    `Manin.entropy_refinement,
+    `Manin.entropy_excess_telescope,
+    `Manin.entropy_excess_increment]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4677,3 +4939,515 @@ run_cmd do
 #check Manin.hom_unfold_integral
 #check Manin.hom_apply_nonneg
 #check Manin.hom_apply_integral
+#check Manin.unitary_mark_place_choice
+#print axioms Manin.unitary_mark_place_choice
+#check Manin.unitary_mark_fixed
+#print axioms Manin.unitary_mark_fixed
+#check Manin.unitary_mark_injective
+#print axioms Manin.unitary_mark_injective
+#check Manin.unitary_mem_mark_primes
+#print axioms Manin.unitary_mem_mark_primes
+#check Manin.unitary_mark_primes_card
+#print axioms Manin.unitary_mark_primes_card
+#check Manin.unitary_mark_mass
+#print axioms Manin.unitary_mark_mass
+#check Manin.unitary_mark_eligible
+#print axioms Manin.unitary_mark_eligible
+#check Manin.unitary_mark_linear
+#print axioms Manin.unitary_mark_linear
+#check Manin.unitary_mark_place_at
+#print axioms Manin.unitary_mark_place_at
+#check Manin.unitary_mark_scale
+#print axioms Manin.unitary_mark_scale
+#check Manin.unitary_mark_hits
+#print axioms Manin.unitary_mark_hits
+#check Manin.unitary_mark_m_pos
+#print axioms Manin.unitary_mark_m_pos
+#check Manin.unitary_mem_mark_choices
+#print axioms Manin.unitary_mem_mark_choices
+#check Manin.unitary_mark_choices_card
+#print axioms Manin.unitary_mark_choices_card
+#check Manin.unitary_marked_nonneg
+#print axioms Manin.unitary_marked_nonneg
+#check Manin.unitary_marked_forget
+#print axioms Manin.unitary_marked_forget
+#check Manin.unitary_marked_empty
+#print axioms Manin.unitary_marked_empty
+#check Manin.unitary_mark_test_collision
+#print axioms Manin.unitary_mark_test_collision
+#check Manin.unitary_mark_divisor_norm
+#print axioms Manin.unitary_mark_divisor_norm
+#check Manin.unitary_mark_reinsert
+#print axioms Manin.unitary_mark_reinsert
+#check Manin.unitary_marked_reinsert
+#print axioms Manin.unitary_marked_reinsert
+#check Manin.unitary_mem_mark_pair_primes
+#print axioms Manin.unitary_mem_mark_pair_primes
+#check Manin.unitary_mark_pair_eligible
+#print axioms Manin.unitary_mark_pair_eligible
+#check Manin.unitary_mark_pair_linear
+#print axioms Manin.unitary_mark_pair_linear
+#check Manin.unitary_mark_pair_place_at
+#print axioms Manin.unitary_mark_pair_place_at
+#check Manin.unitary_mark_pair_hits
+#print axioms Manin.unitary_mark_pair_hits
+#check Manin.unitary_mark_first_moment
+#print axioms Manin.unitary_mark_first_moment
+#check Manin.unitary_mark_second_moment
+#print axioms Manin.unitary_mark_second_moment
+#check Manin.unitary_mark_first_reciprocal
+#print axioms Manin.unitary_mark_first_reciprocal
+#check Manin.unitary_mark_pair_reciprocal
+#print axioms Manin.unitary_mark_pair_reciprocal
+#check Manin.unitary_mark_pair_inner
+#print axioms Manin.unitary_mark_pair_inner
+#check Manin.unitary_mark_second_reciprocal
+#print axioms Manin.unitary_mark_second_reciprocal
+#check Manin.unitary_mark_pair_weights
+#print axioms Manin.unitary_mark_pair_weights
+#check Manin.unitary_mark_prior_division
+#print axioms Manin.unitary_mark_prior_division
+#check Manin.unitary_mark_prior_test
+#print axioms Manin.unitary_mark_prior_test
+#check Manin.unitary_mark_probability_nonneg
+#print axioms Manin.unitary_mark_probability_nonneg
+#check Manin.unitary_mark_probability
+#print axioms Manin.unitary_mark_probability
+#check Manin.unitary_mark_probability_sum
+#print axioms Manin.unitary_mark_probability_sum
+#check Manin.unitary_mark_fixed_exact
+#print axioms Manin.unitary_mark_fixed_exact
+#check Manin.unitary_mark_divided_bound
+#print axioms Manin.unitary_mark_divided_bound
+#check Manin.unitary_mark_fixed_error
+#print axioms Manin.unitary_mark_fixed_error
+#check Manin.unitary_mark_forget_error
+#print axioms Manin.unitary_mark_forget_error
+#check Manin.unitary_mark_fixed_unmarked
+#print axioms Manin.unitary_mark_fixed_unmarked
+#check Manin.unitary_mark_ratio_uniform
+#print axioms Manin.unitary_mark_ratio_uniform
+#check Manin.unitary_mark_fixed_uniform
+#print axioms Manin.unitary_mark_fixed_uniform
+#check Manin.unitary_mark_fixed_limit
+#print axioms Manin.unitary_mark_fixed_limit
+#check Manin.unitary_mark_pair_mass
+#print axioms Manin.unitary_mark_pair_mass
+#check Manin.unitary_mark_diagonal_primes
+#print axioms Manin.unitary_mark_diagonal_primes
+#check Manin.unitary_mark_L1_sq
+#print axioms Manin.unitary_mark_L1_sq
+#check Manin.unitary_mark_weight_uniform
+#print axioms Manin.unitary_mark_weight_uniform
+#check Manin.unitary_mark_moments_uniform
+#print axioms Manin.unitary_mark_moments_uniform
+#check Manin.unitary_mark_grid_loss
+#print axioms Manin.unitary_mark_grid_loss
+#check Manin.unitary_mark_grid_margins
+#print axioms Manin.unitary_mark_grid_margins
+#check Manin.unitary_mark_grid_limits
+#print axioms Manin.unitary_mark_grid_limits
+#check Manin.unitary_mark_moments_limit
+#print axioms Manin.unitary_mark_moments_limit
+#check Manin.unitary_mark_fixed_moments
+#print axioms Manin.unitary_mark_fixed_moments
+#check Manin.unitary_mark_mesh_exists
+#print axioms Manin.unitary_mark_mesh_exists
+#check Manin.unitary_mark_cell_bounds
+#print axioms Manin.unitary_mark_cell_bounds
+#check Manin.unitary_mark_mesh_slots
+#print axioms Manin.unitary_mark_mesh_slots
+#check Manin.unitary_mark_mesh_reinsert
+#print axioms Manin.unitary_mark_mesh_reinsert
+#check Manin.unitary_mark_mesh_scale_eq
+#print axioms Manin.unitary_mark_mesh_scale_eq
+#check Manin.unitary_mark_mesh_scale
+#print axioms Manin.unitary_mark_mesh_scale
+#check Manin.unitary_mark_mesh_strip
+#print axioms Manin.unitary_mark_mesh_strip
+#check Manin.unitary_mark_mesh_uniform
+#print axioms Manin.unitary_mark_mesh_uniform
+#check Manin.unitary_mark_mesh_law
+#print axioms Manin.unitary_mark_mesh_law
+#check Manin.unitary_mark_mesh_marked
+#print axioms Manin.unitary_mark_mesh_marked
+#check Manin.unitary_mark_mesh_limit
+#print axioms Manin.unitary_mark_mesh_limit
+#check Manin.unitary_hit_weight_sum
+#print axioms Manin.unitary_hit_weight_sum
+#check Manin.unitary_hit_forget
+#print axioms Manin.unitary_hit_forget
+#check Manin.unitary_hit_test_times
+#print axioms Manin.unitary_hit_test_times
+#check Manin.unitary_hit_marked_bound
+#print axioms Manin.unitary_hit_marked_bound
+#check Manin.unitary_used_empty
+#print axioms Manin.unitary_used_empty
+#check Manin.unitary_hit_ratio_bound
+#print axioms Manin.unitary_hit_ratio_bound
+#check Manin.unitary_hit_domination
+#print axioms Manin.unitary_hit_domination
+#check Manin.unitary_mark_endpoint_bounds
+#print axioms Manin.unitary_mark_endpoint_bounds
+#check Manin.unitary_mark_endpoint_eq
+#print axioms Manin.unitary_mark_endpoint_eq
+#check Manin.unitary_mark_mesh_endpoint
+#print axioms Manin.unitary_mark_mesh_endpoint
+#check Manin.unitary_block_mass_eq
+#print axioms Manin.unitary_block_mass_eq
+#check Manin.unitary_mem_block_choices
+#print axioms Manin.unitary_mem_block_choices
+#check Manin.unitary_mark_block_mem
+#print axioms Manin.unitary_mark_block_mem
+#check Manin.unitary_block_pos
+#print axioms Manin.unitary_block_pos
+#check Manin.unitary_block_contact
+#print axioms Manin.unitary_block_contact
+#check Manin.unitary_block_probability_sum
+#print axioms Manin.unitary_block_probability_sum
+#check Manin.unitary_block_probability
+#print axioms Manin.unitary_block_probability
+#check Manin.unitary_block_sum
+#print axioms Manin.unitary_block_sum
+#check Manin.unitary_block_share_sum
+#print axioms Manin.unitary_block_share_sum
+#check Manin.unitary_enlarged_average_eq
+#print axioms Manin.unitary_enlarged_average_eq
+#check Manin.unitary_enlarged_average_one
+#print axioms Manin.unitary_enlarged_average_one
+#check Manin.unitary_enlarged_measure_nonneg
+#print axioms Manin.unitary_enlarged_measure_nonneg
+#check Manin.unitary_enlarged_measure_bound
+#print axioms Manin.unitary_enlarged_measure_bound
+#check Manin.unitary_enlarged_test_collision
+#print axioms Manin.unitary_enlarged_test_collision
+#check Manin.unitary_enlarged_test_bound
+#print axioms Manin.unitary_enlarged_test_bound
+#check Manin.unitary_hit_enlarged_domination
+#print axioms Manin.unitary_hit_enlarged_domination
+#check Manin.unitary_enlarged_local_one
+#print axioms Manin.unitary_enlarged_local_one
+#check Manin.unitary_enlarged_local_average_eq
+#print axioms Manin.unitary_enlarged_local_average_eq
+#check Manin.unitary_hit_enlarged_local
+#print axioms Manin.unitary_hit_enlarged_local
+#check Manin.unitary_marking_place
+#print axioms Manin.unitary_marking_place
+#check Manin.unitary_marking_atom
+#print axioms Manin.unitary_marking_atom
+#check Manin.unitary_mark_coherent
+#print axioms Manin.unitary_mark_coherent
+#check Manin.unitary_mark_coherent_at
+#print axioms Manin.unitary_mark_coherent_at
+#check Manin.unitary_marked_partial
+#print axioms Manin.unitary_marked_partial
+#check Manin.unitary_unused_hits
+#print axioms Manin.unitary_unused_hits
+#check Manin.unitary_unused_density
+#print axioms Manin.unitary_unused_density
+#check Manin.unitary_marked_partial_reinsert
+#print axioms Manin.unitary_marked_partial_reinsert
+#check Manin.unitary_unused_density_nonneg
+#print axioms Manin.unitary_unused_density_nonneg
+#check Manin.unitary_unused_expansion
+#print axioms Manin.unitary_unused_expansion
+#check Manin.unitary_unused_box_bound
+#print axioms Manin.unitary_unused_box_bound
+#check Manin.unitary_unused_measure_nonneg
+#print axioms Manin.unitary_unused_measure_nonneg
+#check Manin.unitary_unused_mass
+#print axioms Manin.unitary_unused_mass
+#check Manin.unitary_unused_domination
+#print axioms Manin.unitary_unused_domination
+#check Manin.unitary_unused_local_one
+#print axioms Manin.unitary_unused_local_one
+#check Manin.unitary_unused_local_mass
+#print axioms Manin.unitary_unused_local_mass
+#check Manin.unitary_unused_local_average_eq
+#print axioms Manin.unitary_unused_local_average_eq
+#check Manin.unitary_unused_local_domination
+#print axioms Manin.unitary_unused_local_domination
+#check Manin.unitary_mark_slice_disjoint
+#print axioms Manin.unitary_mark_slice_disjoint
+#check Manin.unitary_marked_slice_pair
+#print axioms Manin.unitary_marked_slice_pair
+#check Manin.unitary_marked_slice_measure
+#print axioms Manin.unitary_marked_slice_measure
+#check Manin.unitary_deleted_normalize
+#print axioms Manin.unitary_deleted_normalize
+#check Manin.unitary_marked_delete
+#print axioms Manin.unitary_marked_delete
+#check Manin.unitary_mark_round_cost
+#print axioms Manin.unitary_mark_round_cost
+#check Manin.unitary_mark_round_limits
+#print axioms Manin.unitary_mark_round_limits
+#check Manin.unitary_marked_delete_pair
+#print axioms Manin.unitary_marked_delete_pair
+#check Manin.unitary_deletion_domination
+#print axioms Manin.unitary_deletion_domination
+#check Manin.unitary_deletion_average_eq
+#print axioms Manin.unitary_deletion_average_eq
+#check Manin.unitary_deletion_outer_mass
+#print axioms Manin.unitary_deletion_outer_mass
+#check Manin.unitary_deletion_residual_norm
+#print axioms Manin.unitary_deletion_residual_norm
+#check Manin.unitary_intervening_card
+#print axioms Manin.unitary_intervening_card
+#check Manin.unitary_active_card
+#print axioms Manin.unitary_active_card
+#check Manin.unitary_deletion_count
+#print axioms Manin.unitary_deletion_count
+#check Manin.unitary_initial_deletion_count
+#print axioms Manin.unitary_initial_deletion_count
+#check Manin.unitary_mark_transition_uniform
+#print axioms Manin.unitary_mark_transition_uniform
+#check Manin.unitary_mark_tail_empty
+#print axioms Manin.unitary_mark_tail_empty
+#check Manin.unitary_mark_tail
+#print axioms Manin.unitary_mark_tail
+#check Manin.unitary_mark_depth_scales
+#print axioms Manin.unitary_mark_depth_scales
+#check Manin.unitary_mark_deletion_limits
+#print axioms Manin.unitary_mark_deletion_limits
+#check Manin.unitary_mark_final_weights
+#print axioms Manin.unitary_mark_final_weights
+#check Manin.unitary_mark_final_grid
+#print axioms Manin.unitary_mark_final_grid
+#check Manin.unitary_mark_final_scales
+#print axioms Manin.unitary_mark_final_scales
+#check Manin.unitary_mark_final_cells
+#print axioms Manin.unitary_mark_final_cells
+#check Manin.unitary_mark_final_mesh
+#print axioms Manin.unitary_mark_final_mesh
+#check Manin.unitary_mark_final_fibre
+#print axioms Manin.unitary_mark_final_fibre
+#check Manin.unitary_mark_final_partition
+#print axioms Manin.unitary_mark_final_partition
+#check Manin.unitary_mark_final_compare
+#print axioms Manin.unitary_mark_final_compare
+#check Manin.unitary_actual_support
+#print axioms Manin.unitary_actual_support
+#check Manin.unitary_actual_primeToIdeal
+#print axioms Manin.unitary_actual_primeToIdeal
+#check Manin.unitary_actual_residue
+#print axioms Manin.unitary_actual_residue
+#check Manin.unitary_actual_residue_family
+#print axioms Manin.unitary_actual_residue_family
+#check Manin.unitary_actual_residue_coset
+#print axioms Manin.unitary_actual_residue_coset
+#check Manin.unitary_actual_prime_count
+#print axioms Manin.unitary_actual_prime_count
+#check Manin.unitary_actual_prime_data
+#print axioms Manin.unitary_actual_prime_data
+#check Manin.unitary_actual_first_contact
+#print axioms Manin.unitary_actual_first_contact
+#check Manin.unitary_mark_divisions
+#print axioms Manin.unitary_mark_divisions
+#check Manin.unitary_mark_deletion_law
+#print axioms Manin.unitary_mark_deletion_law
+#check Manin.unitary_mark_final_handoff
+#print axioms Manin.unitary_mark_final_handoff
+#check Manin.unitary_mark_handoff
+#print axioms Manin.unitary_mark_handoff
+#check Manin.unitary_actual_narrow_label
+#print axioms Manin.unitary_actual_narrow_label
+#check Manin.unitary_actual_narrow
+#print axioms Manin.unitary_actual_narrow
+#check Manin.unitary_actual_exponent_support
+#print axioms Manin.unitary_actual_exponent_support
+#check Manin.unitary_actual_euler_factors
+#print axioms Manin.unitary_actual_euler_factors
+#check Manin.unitary_actual_euler_strict
+#print axioms Manin.unitary_actual_euler_strict
+#check Manin.unitary_actual_euler
+#print axioms Manin.unitary_actual_euler
+#check Manin.unitary_actual_euler_convolution
+#print axioms Manin.unitary_actual_euler_convolution
+#check Manin.unitary_actual_idele
+#print axioms Manin.unitary_actual_idele
+#check Manin.unitary_actual_idele_support
+#print axioms Manin.unitary_actual_idele_support
+#check Manin.unitary_actual_idele_phase
+#print axioms Manin.unitary_actual_idele_phase
+#check Manin.unitary_actual_idele_windows
+#print axioms Manin.unitary_actual_idele_windows
+#check Manin.unitary_actual_idele_family
+#print axioms Manin.unitary_actual_idele_family
+#check Manin.unitary_torus_log_eval
+#print axioms Manin.unitary_torus_log_eval
+#check Manin.unitary_torus_norm_one
+#print axioms Manin.unitary_torus_norm_one
+#check Manin.unitary_torus_principal
+#print axioms Manin.unitary_torus_principal
+#check Manin.unitary_torus_class_log_mk
+#print axioms Manin.unitary_torus_class_log_mk
+#check Manin.unitary_torus_class_eval
+#print axioms Manin.unitary_torus_class_eval
+#check Manin.unitary_torus_kernel_compact
+#print axioms Manin.unitary_torus_kernel_compact
+#check Manin.unitary_torus_arch_pair
+#print axioms Manin.unitary_torus_arch_pair
+#check Manin.unitary_torus_log_surjective
+#print axioms Manin.unitary_torus_log_surjective
+#check Manin.unitary_torus_order_scale
+#print axioms Manin.unitary_torus_order_scale
+#check Manin.unitary_torus_form_mass
+#print axioms Manin.unitary_torus_form_mass
+#check Manin.unitary_torus_reference_mass
+#print axioms Manin.unitary_torus_reference_mass
+#check Manin.unitary_torus_trace_error
+#print axioms Manin.unitary_torus_trace_error
+#check Manin.unitary_torus_rational_groups
+#print axioms Manin.unitary_torus_rational_groups
+#check Manin.unitary_torus_rational_error
+#print axioms Manin.unitary_torus_rational_error
+#check Manin.unitary_torus_restrict_invariant
+#print axioms Manin.unitary_torus_restrict_invariant
+#check Manin.unitary_torus_valuation_fixed
+#print axioms Manin.unitary_torus_valuation_fixed
+#check Manin.unitary_torus_valuation_orbit
+#print axioms Manin.unitary_torus_valuation_orbit
+#check Manin.unitary_torus_boundary_eval
+#print axioms Manin.unitary_torus_boundary_eval
+#check Manin.unitary_torus_boundary_transpose
+#print axioms Manin.unitary_torus_boundary_transpose
+#check Manin.unitary_torus_real_boundary_eval
+#print axioms Manin.unitary_torus_real_boundary_eval
+#check Manin.unitary_torus_integral_section
+#print axioms Manin.unitary_torus_integral_section
+#check Manin.unitary_torus_boundary_surjective
+#print axioms Manin.unitary_torus_boundary_surjective
+#check Manin.unitary_torus_boundary_kernel
+#print axioms Manin.unitary_torus_boundary_kernel
+#check Manin.unitary_torus_covolume
+#print axioms Manin.unitary_torus_covolume
+#check Manin.unitary_torus_multiplicative_haar
+#print axioms Manin.unitary_torus_multiplicative_haar
+#check Manin.unitary_torus_discriminant
+#print axioms Manin.unitary_torus_discriminant
+#check Manin.unitary_torus_counting_scale
+#print axioms Manin.unitary_torus_counting_scale
+#check Manin.unitary_torus_norm_log
+#print axioms Manin.unitary_torus_norm_log
+#check Manin.unitary_torus_norm_logs
+#print axioms Manin.unitary_torus_norm_logs
+#check Manin.unitary_torus_zero_rank
+#print axioms Manin.unitary_torus_zero_rank
+#check Manin.unitary_torus_disintegration
+#print axioms Manin.unitary_torus_disintegration
+#check Manin.unitary_torus_measure_index
+#print axioms Manin.unitary_torus_measure_index
+#check Manin.unitary_torus_ono_mass
+#print axioms Manin.unitary_torus_ono_mass
+#check Manin.unitary_torus_measure_section
+#print axioms Manin.unitary_torus_measure_section
+#check Manin.unitary_torus_measure
+#print axioms Manin.unitary_torus_measure
+#check Manin.unitary_boundary_character_diagonal
+#print axioms Manin.unitary_boundary_character_diagonal
+#check Manin.unitary_boundary_class_power
+#print axioms Manin.unitary_boundary_class_power
+#check Manin.unitary_torus_pullback_zero
+#print axioms Manin.unitary_torus_pullback_zero
+#check Manin.unitary_boundary_pullback_zero
+#print axioms Manin.unitary_boundary_pullback_zero
+#check Manin.unitary_boundary_pullback_exponent
+#print axioms Manin.unitary_boundary_pullback_exponent
+#check Manin.unitary_torus_extend_restrict
+#print axioms Manin.unitary_torus_extend_restrict
+#check Manin.unitary_torus_finite_section
+#print axioms Manin.unitary_torus_finite_section
+#check Manin.unitary_torus_extend_unique
+#print axioms Manin.unitary_torus_extend_unique
+#check Manin.unitary_boundary_lift_iff
+#print axioms Manin.unitary_boundary_lift_iff
+#check Manin.unitary_boundary_lift
+#print axioms Manin.unitary_boundary_lift
+#check Manin.unitary_torus_boundary_order
+#print axioms Manin.unitary_torus_boundary_order
+#check Manin.unitary_torus_selected_order
+#print axioms Manin.unitary_torus_selected_order
+#check Manin.unitary_torus_restriction_extend
+#print axioms Manin.unitary_torus_restriction_extend
+#check Manin.unitary_torus_restriction_zero
+#print axioms Manin.unitary_torus_restriction_zero
+#check Manin.unitary_torus_selected_iff
+#print axioms Manin.unitary_torus_selected_iff
+#check Manin.unitary_torus_selected_surjective
+#print axioms Manin.unitary_torus_selected_surjective
+#check Manin.unitary_torus_selected_kernel
+#print axioms Manin.unitary_torus_selected_kernel
+#check Manin.unitary_torus_finite_orders
+#print axioms Manin.unitary_torus_finite_orders
+#check Manin.unitary_torus_selected_orthogonality
+#print axioms Manin.unitary_torus_selected_orthogonality
+#check Manin.unitary_boundary_log_module
+#print axioms Manin.unitary_boundary_log_module
+#check Manin.unitary_torus_boundary_place
+#print axioms Manin.unitary_torus_boundary_place
+#check Manin.unitary_torus_boundary_global
+#print axioms Manin.unitary_torus_boundary_global
+#check Manin.unitary_boundary_arch_log
+#print axioms Manin.unitary_boundary_arch_log
+#check Manin.unitary_boundary_arch_section
+#print axioms Manin.unitary_boundary_arch_section
+#check Manin.unitary_boundary_arch_trivial
+#print axioms Manin.unitary_boundary_arch_trivial
+#check Manin.unitary_torus_idele_descent
+#print axioms Manin.unitary_torus_idele_descent
+#check Manin.unitary_torus_idele_selected_iff
+#print axioms Manin.unitary_torus_idele_selected_iff
+#check Manin.unitary_torus_idele_family
+#print axioms Manin.unitary_torus_idele_family
+#check Manin.unitary_torus_idele_support
+#print axioms Manin.unitary_torus_idele_support
+#check Manin.unitary_torus_selected_idele_family
+#print axioms Manin.unitary_torus_selected_idele_family
+#check Manin.unitary_torus_idele_contact
+#print axioms Manin.unitary_torus_idele_contact
+#check Manin.unitary_torus_idele_geometric
+#print axioms Manin.unitary_torus_idele_geometric
+#check Manin.unitary_torus_idele_prime_data
+#print axioms Manin.unitary_torus_idele_prime_data
+#check Manin.unitary_torus_window_row
+#print axioms Manin.unitary_torus_window_row
+#check Manin.unitary_torus_first_contact
+#print axioms Manin.unitary_torus_first_contact
+#check Manin.unitary_torus_idele_windows
+#print axioms Manin.unitary_torus_idele_windows
+#check Manin.unitary_torus_idele_window
+#print axioms Manin.unitary_torus_idele_window
+#check Manin.unitary_torus_selected_windows
+#print axioms Manin.unitary_torus_selected_windows
+#check Manin.unitary_torus_local_estimate
+#print axioms Manin.unitary_torus_local_estimate
+#check Manin.unitary_torus_trivial_rows
+#print axioms Manin.unitary_torus_trivial_rows
+#check Manin.unitary_torus_rows
+#print axioms Manin.unitary_torus_rows
+#check Manin.unitary_torus_rows_window
+#print axioms Manin.unitary_torus_rows_window
+#check Manin.unitary_torus_peyre_factors
+#print axioms Manin.unitary_torus_peyre_factors
+#check Manin.unitary_torus_product
+#print axioms Manin.unitary_torus_product
+#check Manin.unitary_torus_box
+#print axioms Manin.unitary_torus_box
+#check Manin.entropy_gain_nonneg
+#check Manin.entropy_step_pos
+#check Manin.entropy_grid_block
+#check Manin.entropy_step_loss
+#check Manin.entropy_grid_gain
+#check Manin.entropy_fiber_pos
+#check Manin.entropy_relative_mem
+#check Manin.entropy_sample
+#check Manin.entropy_excess_bounds
+#check Manin.entropy_refinement_gain
+#check Manin.entropy_refinement_mono
+#check Manin.entropy_refinement_summable
+#check Manin.entropy_refinement
+#print axioms Manin.entropy_refinement
+#check Manin.entropy_excess_telescope
+#check Manin.entropy_excess_increment
+#print axioms Manin.entropy_excess_telescope
+#print axioms Manin.entropy_excess_increment

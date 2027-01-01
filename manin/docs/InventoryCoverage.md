@@ -80,8 +80,8 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 | Theorem 28.2 | Escape of full frames from families of proper subvarieties | No dedicated application row | 0 |
 | Corollary 28.3 | Averaged block escape estimate | No dedicated application row | 0 |
 | Proposition 29.1 | Convolution at fixed prime power from bounds on reductions | No dedicated application row | 0 |
-| Lemma 30.1 | Weight growth under partition refinement | No dedicated application row | 0 |
-| Proposition 30.2 | Probability bound for changes of residue weights | No dedicated application row | 0 |
+| Lemma 30.1 | Weight growth under partition refinement | Checked [`entropy-refinement`](../Dependencies.tsv#L3885), in the finite weighted-record formulation with an explicit constant 4 | 13 checked source-tagged declarations |
+| Proposition 30.2 | Probability bound for changes of residue weights | Open [`entropy-record-application`](../Dependencies.tsv#L3888); its generic telescope is checked | 2 checked source-tagged reductions |
 | Corollary 30.3 | Domination after restricting to controlled residue weights | No dedicated application row | 0 |
 | Lemma 31.1 | Representatives and factorwise minima on the adelic quotient | No dedicated application row | 0 |
 | Lemma 31.2 | Transitivity and the Hecke estimate at a split prime | No dedicated application row | 0 |
