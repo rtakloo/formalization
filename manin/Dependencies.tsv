@@ -1854,3 +1854,4 @@ unitary-actual-mix-disjoint	lemma	checked	§35	Manin.unitary_actual_mix_disjoint
 unitary-actual-mix-cover	reduction	checked	§35	Manin.unitary_actual_mix_cover	unitary-actual-mix-parent-mem	Uniform finite offset cover for supported actual squarefree tuples
 unitary-actual-mix-mass	reduction	checked	§35	Manin.unitary_actual_mix_mass	unitary-boxes-bound,unitary-volume-pos,unitary-mem-ray-box	Uniform reciprocal mass bound over all supported dyadic parents
 unitary-actual-mix-frames	reduction	checked	§35	Manin.unitary_actual_mix_frames	unitary-actual-mix-mass,unitary-actual-mix-mesh,unitary-actual-mix-cell,unitary-volume-pos	Bound the centered frame sum over all actual mesh cells without a cell-count loss
+unitary-contact-variation	lemma	checked	§§20,35	Manin.unitary_contact_variation	branch-square,branch-root	Full one-prime contact-mass variation is O of p to the negative three-halves

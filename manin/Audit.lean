@@ -2061,3 +2061,5 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_mass
 #check Manin.unitary_actual_mix_frames
 #print axioms Manin.unitary_actual_mix_frames
+#check Manin.unitary_contact_variation
+#print axioms Manin.unitary_contact_variation
