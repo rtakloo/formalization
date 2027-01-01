@@ -2189,3 +2189,17 @@ run_cmd do
 #print axioms Manin.unitary_lattice_h1_finite
 #check Manin.unitary_permutation_h1
 #print axioms Manin.unitary_permutation_h1
+#check Manin.unitary_continuous_cocycle_kernel
+#print axioms Manin.unitary_continuous_cocycle_kernel
+#check Manin.unitary_continuous_cocycle_descend
+#print axioms Manin.unitary_continuous_cocycle_descend
+#check Manin.unitary_continuous_cocycle_pullback
+#print axioms Manin.unitary_continuous_cocycle_pullback
+#check Manin.unitary_continuous_cocycle_coboundary_iff
+#print axioms Manin.unitary_continuous_cocycle_coboundary_iff
+#check Manin.unitaryContinuousOnePullback_bijective
+#print axioms Manin.unitaryContinuousOnePullback_bijective
+#check Manin.unitaryContinuousH1Equiv
+#print axioms Manin.unitaryContinuousH1Equiv
+#check Manin.unitaryContinuousH1Equiv_pullback
+#print axioms Manin.unitaryContinuousH1Equiv_pullback

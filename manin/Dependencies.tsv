@@ -1918,3 +1918,9 @@ unitary-coarse-fourier-refinement	reduction	checked	§35	Manin.unitary_coarse_fo
 unitary-lattice-h1-killed	lemma	checked	§§1,2,7,8	Manin.unitary_lattice_h1_killed	-	Show finite-group first cohomology is annihilated by the group order
 unitary-lattice-h1-finite	lemma	checked	§§2,7,8	Manin.unitary_lattice_h1_finite	unitary-lattice-h1-killed	Deduce finiteness of first cohomology for a finitely generated integral lattice
 unitary-permutation-h1	lemma	checked	§§1,7	Manin.unitary_permutation_h1	unitary-lattice-h1-killed	Show first cohomology vanishes for an integral permutation lattice
+unitary-continuous-cocycle-kernel	lemma	checked	§§2,8	Manin.unitary_continuous_cocycle_kernel	-	Kill a continuous cocycle on the finite-action kernel by compactness and torsion-freeness
+unitary-continuous-cocycle-descend	reduction	checked	§8	Manin.unitary_continuous_cocycle_descend	unitary-continuous-cocycle-kernel	Descend a continuous crossed homomorphism uniquely to the finite quotient
+unitary-continuous-cocycle-pullback	lemma	checked	§8	Manin.unitary_continuous_cocycle_pullback	-	Pull a finite cocycle back continuously through a discrete quotient
+unitary-continuous-cocycle-coboundary-iff	lemma	checked	§8	Manin.unitary_continuous_cocycle_coboundary_iff	-	Reflect the same principal cocycle witness through a surjective quotient
+unitary-continuous-one-pullback-bijective	lemma	checked	§8	Manin.unitaryContinuousOnePullback_bijective	unitary-continuous-cocycle-descend	Identify finite cocycles with continuous pulled-back cocycles
+unitary-continuous-h1-equiv-pullback	reduction	checked	§8	Manin.unitaryContinuousH1Equiv_pullback	unitary-continuous-one-pullback-bijective,unitary-continuous-cocycle-coboundary-iff	Evaluate the continuous H1 quotient equivalence on finite cocycle classes
