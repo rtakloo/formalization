@@ -2135,3 +2135,15 @@ run_cmd do
 #print axioms Manin.unitary_residue_ray_unique
 #check Manin.unitary_residue_ray_characters
 #print axioms Manin.unitary_residue_ray_characters
+#check Manin.unitary_selected_local_le
+#print axioms Manin.unitary_selected_local_le
+#check Manin.unitary_selected_order
+#print axioms Manin.unitary_selected_order
+#check Manin.unitary_selected_locus
+#print axioms Manin.unitary_selected_locus
+#check Manin.unitary_selected_orthogonality
+#print axioms Manin.unitary_selected_orthogonality
+#check Manin.unitary_selected_integral
+#print axioms Manin.unitary_selected_integral
+#check Manin.unitary_selected_limit
+#print axioms Manin.unitary_selected_limit

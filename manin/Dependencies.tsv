@@ -1891,3 +1891,9 @@ unitary-residue-characters	reduction	checked	§20	Manin.unitary_residue_characte
 unitary-residue-artin	reduction	checked	§20	Manin.unitary_residue_artin	ideal-mult-comp,ideal-mult-prod,narrow-mult,narrow-uniformizer	Factor reciprocity through a fixed narrow modulus and identify ideal and Frobenius images
 unitary-residue-ray-unique	lemma	checked	§20	Manin.unitary_residue_ray_unique	narrow-onto	Identify a ray character from all prime-to-modulus ideal values
 unitary-residue-ray-characters	reduction	checked	§20	Manin.unitary_residue_ray_characters	unitary-residue-characters,unitary-residue-artin,unitary-residue-ray-unique	Construct and uniquely identify the fixed-modulus ray family, contact law and principal criterion
+unitary-selected-local-le	lemma	checked	§§18,20	Manin.unitary_selected_local_le	-	Place the localization kernel in the compactification image using purity and local residue vanishing
+unitary-selected-order	lemma	checked	§§18,20	Manin.unitary_selected_order	unitary-torus-selected-order	Compute the selected character subgroup order from the localization kernel
+unitary-selected-locus	lemma	checked	§20	Manin.unitary_selected_locus	-	Identify the common selected-character kernel with the compactification evaluation locus
+unitary-selected-orthogonality	reduction	checked	§20	Manin.unitary_selected_orthogonality	brauer-sum,unitary-selected-locus,unitary-selected-order	Evaluate selected-character orthogonality on the supplied Brauer locus
+unitary-selected-integral	reduction	checked	§35	Manin.unitary_selected_integral	brauer-integral,unitary-selected-locus,unitary-selected-order	Cancel the localization factor against the Tamagawa denominator in the weighted integral
+unitary-selected-limit	reduction	checked	§35	Manin.unitary_selected_limit	unitary-selected-integral	Combine the selected integral with vanishing unselected Fourier modes
