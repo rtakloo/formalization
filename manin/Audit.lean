@@ -2009,3 +2009,19 @@ run_cmd do
 #print axioms Manin.unitary_actual_cusp_enlarged
 #check Manin.unitary_actual_cusp_deletion
 #print axioms Manin.unitary_actual_cusp_deletion
+#check Manin.unitary_actual_volume_conductor
+#print axioms Manin.unitary_actual_volume_conductor
+#check Manin.unitary_actual_volume_residue
+#print axioms Manin.unitary_actual_volume_residue
+#check Manin.unitary_actual_volume_rows
+#print axioms Manin.unitary_actual_volume_rows
+#check Manin.unitary_actual_volume_zero
+#print axioms Manin.unitary_actual_volume_zero
+#check Manin.unitary_actual_volume_untwisted
+#print axioms Manin.unitary_actual_volume_untwisted
+#check Manin.unitary_actual_volume_bound
+#print axioms Manin.unitary_actual_volume_bound
+#check Manin.unitary_actual_volume
+#print axioms Manin.unitary_actual_volume
+#check Manin.unitary_actual_volume_at_conductor
+#print axioms Manin.unitary_actual_volume_at_conductor
