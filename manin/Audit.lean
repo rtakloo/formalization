@@ -2929,7 +2929,13 @@ run_cmd do
     `Manin.unitary_residue_characters,
     `Manin.unitary_residue_artin,
     `Manin.unitary_residue_ray_unique,
-    `Manin.unitary_residue_ray_characters]
+    `Manin.unitary_residue_ray_characters,
+    `Manin.unitary_selected_local_le,
+    `Manin.unitary_selected_order,
+    `Manin.unitary_selected_locus,
+    `Manin.unitary_selected_orthogonality,
+    `Manin.unitary_selected_integral,
+    `Manin.unitary_selected_limit]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

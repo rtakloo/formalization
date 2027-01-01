@@ -986,6 +986,7 @@ import Manin.UnitaryCyclicRestriction
 import Manin.UnitaryActualContactClass
 import Manin.HomCharacterIndex
 import Manin.UnitaryResidueCharacters
+import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold
