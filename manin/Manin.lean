@@ -947,6 +947,7 @@ import Manin.EntropyAuxiliarySample
 import Manin.EntropyPositiveSupport
 import Manin.EntropyRecordDeterminacy
 import Manin.HomBrauerBridge
+import Manin.HomOrbitFourier
 import Manin.HomPeriodApplication
 import Manin.UnitaryActualCuspWeights
 import Manin.UnitaryActualVolume

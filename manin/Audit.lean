@@ -3,9 +3,11 @@ import Lean.Util.CollectAxioms
 import Lean.DeclarationRange
 import Lean.ProjFns
 
-/- Enumerate imported project declarations, including generated ones. Use the
-kernel environment for transitive axioms. `AuditReport.lean` holds the optional
-long type and individual `#print axioms` transcript. -/
+/- Enumerate imported project declarations, including generated safe ones. Code
+generation can add unsafe implementation helpers with `lcProof`; exclude only
+those unsafe helpers, and reject source-authored unsafe declarations. Use the
+kernel environment for transitive axioms of every safe declaration.
+`AuditReport.lean` holds the optional type and axiom transcript. -/
 open Lean Elab Command
 
 set_option maxHeartbeats 0 in
@@ -14,9 +16,19 @@ run_cmd do
   let mut roots : Array Name := #[]
   let mut thms : Array String := #[]
   let mut defs : Array String := #[]
+  let mut skippedUnsafe := 0
   for m in env.header.moduleNames, md in env.header.moduleData do
     if (`Manin).isPrefixOf m then
-      roots := roots ++ md.constNames
+      for n in md.constNames do
+        match env.checked.get.find? n with
+        | some ci =>
+          if ci.isUnsafe then
+            if (← findDeclarationRangesCore? n).isSome then
+              throwError "Source-authored unsafe declaration {n}"
+            skippedUnsafe := skippedUnsafe + 1
+          else
+            roots := roots.push n
+        | none => throwError "Project declaration missing from checked environment {n}"
       for ci in md.constants do
         if let .defnInfo info := ci then
           defs := defs.push info.name.toString
@@ -48,7 +60,7 @@ run_cmd do
       throwError "Unexpected axiom {a}"
   -- More than one module can emit the same generated equation.
   let unique := roots.foldl (fun (ns : NameSet) n => ns.insert n) {}
-  logInfo m!"Audited {unique.toList.length} distinct declarations in {roots.size} module entries. Axioms {s.axioms}"
+  logInfo m!"Audited {unique.toList.length} distinct safe declarations in {roots.size} module entries; excluded {skippedUnsafe} generated unsafe code helpers. Axioms {s.axioms}"
 
   -- Print the designated reports as a batch. Use the closure already discovered
   -- by the stock collector, including private and generated declarations.
@@ -2636,6 +2648,35 @@ run_cmd do
     `Manin.hom_period_example_inputs,
     `Manin.hom_period_example_limit,
     `Manin.hom_period_example_mean,
+    `Manin.hom_class_eq,
+    `Manin.hom_class_iff,
+    `Manin.hom_class_self,
+    `Manin.hom_class_surjective,
+    `Manin.hom_localize_class,
+    `Manin.hom_class_global,
+    `Manin.hom_near_equiv,
+    `Manin.hom_adelic_iff,
+    `Manin.hom_adelic_congr,
+    `Manin.hom_orbit_near,
+    `Manin.hom_adelic_trivial,
+    `Manin.hom_eval_character,
+    `Manin.hom_orbit_support,
+    `Manin.hom_orbit_multiplicity_eq,
+    `Manin.hom_orbit_weight_pos,
+    `Manin.hom_orbit_fourier,
+    `Manin.hom_orbit_fourier_integral,
+    `Manin.hom_example_galois,
+    `Manin.hom_example_places,
+    `Manin.hom_example_stabilizer,
+    `Manin.hom_example_value_injective,
+    `Manin.hom_example_value_cases,
+    `Manin.hom_example_sign_add,
+    `Manin.hom_example_hasse,
+    `Manin.hom_example_integral,
+    `Manin.hom_example_pairing,
+    `Manin.hom_example_mass,
+    `Manin.hom_example_sum,
+    `Manin.hom_example_fourier,
     `Manin.unitary_actual_cusp_support,
     `Manin.unitary_actual_cusp_mem,
     `Manin.unitary_actual_cusp_count,

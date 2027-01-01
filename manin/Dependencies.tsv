@@ -3935,7 +3935,7 @@ entropy-recorded-trace-eq-actual	reduction	checked	Proposition 30.2	Manin.entrop
 entropy-trace-determined-by-base-reductions	lemma	checked	Proposition 30.2	Manin.entropy_trace_determined_by_base_reductions	entropy-recorded-trace-eq-actual	Equal initial local reductions yield identical reconstructed traces
 entropy-auxiliary-copy-record-trace	reduction	checked	Proposition 30.2	Manin.entropy_auxiliary_copy_record_trace	entropy-recorded-trace-eq-actual,entropy-aux-swap-earlier,entropy-aux-swap-original	After fixed auxiliary-tail exchange, copied local reductions reconstruct the swapped tail trace
 hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
-hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data	Prove orbit identity (13.6) with stabilizer Tamagawa weights and the actual adelic orbit partition
+hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data,hom-orbit-fourier,hom-orbit-identification	Instantiate conditional Fourier identity (13.6) with actual Brauer evaluations, stabilizer Tamagawa weights and the adelic orbit partition
 hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound,hom-period-bump	Instantiate the conditional fixed-bump period replacement with actual quotient periods, measures and test functions
 hom-index-one	data	open	Proposition 15.1	-	adelic-data	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
 hom-brauer-sum-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_sum_split	-	A sum over Br_U is the sum over Br_X plus the sum over the other classes, with coefficient one on each class
@@ -3949,7 +3949,7 @@ hom-brauer-average	lemma	checked	Proposition 15.1	Manin.hom_brauer_average	hom-b
 hom-brauer-set-subset	lemma	checked	Proposition 15.1	Manin.hom_brauer_set_subset	hom-brauer-data	Orthogonality to Br_U implies orthogonality to Br_X
 hom-brauer-eval-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_eval_split	hom-brauer-sum-split,brauer-sum,hom-brauer-data	The Br_U sum is #Br_X on the preimage of the Brauer set of X, plus the other classes
 hom-brauer-measurable-set	lemma	checked	Proposition 15.1	Manin.hom_brauer_measurableSet	hom-brauer-data	The Brauer set of U is measurable
-hom-brauer-orbit-sum	reduction	checked	Lemma 13.3	Manin.hom_brauer_orbit_sum	hom-brauer-eval-sum,hom-brauer-norm,hom-brauer-measurable-set,hom-brauer-data,hom-brauer-orbits	Integrate the orbit identity of Lemma 13.3, supplied as `horb`, against an integrable function
+hom-brauer-orbit-sum	reduction	checked	Lemma 13.3	Manin.hom_brauer_orbit_sum	hom-brauer-eval-sum,hom-brauer-norm,hom-brauer-measurable-set,hom-brauer-data	Integrate a supplied orbit identity `horb` against an integrable function; the actual identity is tracked by `hom-brauer-orbits`
 hom-brauer-integrable	reduction	checked	Proposition 15.1	Manin.hom_brauer_integrable	volume-integrable,hom-brauer-norm,hom-brauer-data	All classes, extending or not, give integrable functions on translated windows
 hom-brauer-bounded	reduction	checked	Proposition 15.1	Manin.hom_brauer_bounded	volume-majorant,hom-brauer-norm,hom-brauer-data	One bound for all classes and all centers, as used for (15.1)
 hom-brauer-push	reduction	checked	Proposition 15.1	Manin.hom_brauer_push	hom-brauer-data	An extending term is the integral of the continuous class on X(𝔸), against the image of ν in X(𝔸) × W
@@ -3998,6 +3998,41 @@ hom-period-compare	reduction	checked	(4.7)	Manin.hom_period_comparison	hom-perio
 hom-period-example-inputs	lemma	checked	Corollary 14.6	Manin.hom_period_example_inputs	-	Construct the geometric inputs for a one-orbit real example
 hom-period-example-limit	lemma	checked	Corollary 14.6	Manin.hom_period_example_limit	-	Sequential convergence for the one-orbit example
 hom-period-example-mean	lemma	checked	Corollary 14.6	Manin.hom_period_example_mean	hom-period-mean,hom-period-example-inputs,hom-period-example-limit	Apply the integrated deviation limit to the one-orbit example
+hom-orbit-places	data	open	Lemma 13.3	Manin.HomPlaces	geometry	Points over algebraic closures, Galois actions and localization for G and U
+hom-orbit-integral-points	data	open	Lemma 13.3	Manin.HomIntegral	hom-orbit-places	Integral models and transitivity of integral points at almost all places
+hom-orbit-hasse	paper	open	Lemma 13.3	Manin.HomHasse	hom-orbit-places	Hasse principle for simply connected semisimple G
+hom-orbit-pairing	data	open	Lemma 13.3	Manin.HomPairing	hom-orbit-places	Local pairings with Pic(H) and exactness of localization
+hom-orbit-mass	paper	open	(13.7)	Manin.HomMass	hom-orbit-places	Mass formula for the stabilizer of each rational point
+hom-orbit-identification	paper	open	Lemma 13.3	-	hom-orbit-pairing,hom-brauer-data	Identify Br_U with Pic(H) and evaluations with products of local pairings
+hom-transporter-class	lemma	checked	Lemma 13.3	Manin.hom_class_eq	-	The transporter class does not depend on the geometric transporter
+hom-class-orbits	lemma	checked	Lemma 13.3	Manin.hom_class_iff	hom-transporter-class	Rational orbits are separated by the transporter class
+hom-class-base	lemma	checked	Lemma 13.3	Manin.hom_class_self	hom-transporter-class	The base point has trivial class
+hom-class-onto	lemma	checked	Lemma 13.3	Manin.hom_class_surjective	hom-transporter-class	Classes trivial in G come from rational points
+hom-class-localize	reduction	checked	Lemma 13.3	Manin.hom_localize_class	hom-transporter-class,hom-orbit-places	Transporter classes commute with localization
+hom-class-hasse	reduction	checked	Lemma 13.3	Manin.hom_class_global	hom-class-onto,hom-orbit-hasse	Locally realized classes come from rational points
+hom-near-kernel	reduction	checked	Lemma 13.3	Manin.hom_near_equiv	hom-class-orbits,hom-class-base,hom-class-localize,hom-class-hasse	Parametrize the rational orbits in an adelic orbit by ker¹
+hom-adelic-local	reduction	checked	Lemma 13.3	Manin.hom_adelic_iff	hom-orbit-integral-points	Adelic orbits are determined by local orbits
+hom-adelic-invariant	reduction	checked	Lemma 13.3	Manin.hom_adelic_congr	hom-adelic-local,hom-class-localize,hom-class-orbits	The adelic orbit depends on the rational orbit only
+hom-orbit-near-set	reduction	checked	Lemma 13.3	Manin.hom_orbit_near	hom-adelic-local,hom-adelic-invariant	Rational orbits whose adelic orbit contains a given point
+hom-adelic-class	reduction	checked	Lemma 13.3	Manin.hom_adelic_trivial	hom-orbit-integral-points,hom-class-base,hom-class-orbits	Local classes of an adelic point are trivial at almost all places
+hom-eval-char	reduction	checked	Lemma 13.3	Manin.hom_eval_character	hom-adelic-class,hom-orbit-pairing	The evaluations are characters
+hom-orbit-supp	reduction	checked	Lemma 13.3	Manin.hom_orbit_support	hom-adelic-class,hom-class-hasse,hom-class-localize,hom-adelic-local,hom-orbit-pairing	The orthogonal set is the union of rational adelic orbits
+hom-orbit-mult	reduction	checked	(13.7)	Manin.hom_orbit_multiplicity_eq	hom-near-kernel,hom-orbit-near-set,hom-orbit-mass,brauer-order	Multiplicity times weight is the order of the group
+hom-orbit-weight	reduction	checked	(13.7)	Manin.hom_orbit_weight_pos	hom-orbit-mass,brauer-order	The weights are positive
+hom-orbit-fourier	reduction	checked	Lemma 13.3	Manin.hom_orbit_fourier	hom-orbit-supp,hom-orbit-mult,hom-eval-char,brauer-sum,brauer-order	Weighted orbit sum equals the sum of evaluations with coefficient one
+hom-orbit-fourier-int	reduction	checked	Lemma 13.3	Manin.hom_orbit_fourier_integral	hom-orbit-fourier,hom-orbit-weight,hom-brauer-orbit-sum,hom-brauer-data	Integrated orbit formula with the supplied orbit identity discharged by the Fourier theorem
+hom-orbit-ex-galois	lemma	checked	Lemma 13.3	Manin.hom_example_galois	-	Example: the actions
+hom-orbit-ex-places	lemma	checked	Lemma 13.3	Manin.hom_example_places	hom-orbit-ex-galois	Example: two places
+hom-orbit-ex-stab	lemma	checked	Lemma 13.3	Manin.hom_example_stabilizer	-	Example: stabilizers are rational
+hom-orbit-ex-inj	lemma	checked	Lemma 13.3	Manin.hom_example_value_injective	hom-orbit-ex-stab	Example: classes are determined by one value
+hom-orbit-ex-cases	lemma	checked	Lemma 13.3	Manin.hom_example_value_cases	-	Example: two possible values
+hom-orbit-ex-sign	lemma	checked	Lemma 13.3	Manin.hom_example_sign_add	-	Example: the sign is additive
+hom-orbit-ex-hasse	lemma	checked	Lemma 13.3	Manin.hom_example_hasse	-	Example: the Hasse principle
+hom-orbit-ex-integral	lemma	checked	Lemma 13.3	Manin.hom_example_integral	hom-orbit-ex-places	Example: integral points
+hom-orbit-ex-pairing	lemma	checked	Lemma 13.3	Manin.hom_example_pairing	hom-orbit-ex-places,hom-orbit-ex-inj,hom-orbit-ex-cases,hom-orbit-ex-sign	Example: exact pairing
+hom-orbit-ex-mass	lemma	checked	(13.7)	Manin.hom_example_mass	hom-orbit-ex-places,hom-orbit-ex-inj	Example: each weight is two
+hom-orbit-ex-sum	lemma	checked	Lemma 13.3	Manin.hom_example_sum	hom-orbit-supp,hom-eval-char,hom-orbit-ex-places,hom-orbit-ex-hasse,hom-orbit-ex-integral,hom-orbit-ex-pairing,brauer-sum	Example: values of the sum of evaluations
+hom-orbit-ex-fourier	lemma	checked	Lemma 13.3	Manin.hom_example_fourier	hom-orbit-fourier,hom-orbit-ex-sum,hom-orbit-ex-mass	Example: the orbit formula
 unitary-actual-cusp-support	lemma	checked	§19	Manin.unitary_actual_cusp_support	prime-below,prime-span	Common integral modulus has the prescribed rational prime support at every label
 unitary-actual-cusp-mem	lemma	checked	§19	Manin.unitary_actual_cusp_mem	unitary-mem-ray-box,unitary-interval-subset	Exact labelled ideal box and squarefree membership at the fixed modulus
 unitary-actual-cusp-count	reduction	checked	§19	Manin.unitary_actual_cusp_count	unitary-scalar-pos,unitary-ray-residue,unitary-vary-classes,unitary-scalar	Squarefree labelled count with explicit omitted local factors and repeated fields
