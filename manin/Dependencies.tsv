@@ -1864,3 +1864,6 @@ unitary-contact-replacement	reduction	checked	§35	Manin.unitary_contact_replace
 unitary-contact-integral-lower	lemma	checked	§35	Manin.unitary_contact_integral_lower	reference-log	Positive lower bound for every finite grouped integral-mass product
 unitary-contact-complement-bound	lemma	checked	§35	Manin.unitary_contact_complement_bound	place-delete	Uniform remaining translated-ball mass after joint integral-block insertion
 unitary-contact-box-of-splitting	reduction	checked	§35	Manin.unitary_contact_box_of_splitting	unitary-contact-integral-lower,unitary-contact-complement-bound	Derive the common finite replacement box from measured joint splitting and conditional tests
+unitary-contact-tail-tendsto	lemma	checked	§35	Manin.unitary_contact_tail_tendsto	unitary-contact-power-summable	The summable rational-prime replacement tail tends to zero with the cutoff
+unitary-contact-replacement-of-exhaustion	reduction	checked	§35	Manin.unitary_contact_replacement_of_exhaustion	unitary-contact-replacement	Pass uniform finite replacement bounds through two explicit evaluation limits
+unitary-contact-replacement-uniform	reduction	checked	§35	Manin.unitary_contact_replacement_uniform	unitary-contact-tail-tendsto	Choose one replacement cutoff uniformly in all external test parameters

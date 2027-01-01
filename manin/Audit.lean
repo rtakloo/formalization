@@ -2081,3 +2081,9 @@ run_cmd do
 #print axioms Manin.unitary_contact_complement_bound
 #check Manin.unitary_contact_box_of_splitting
 #print axioms Manin.unitary_contact_box_of_splitting
+#check Manin.unitary_contact_tail_tendsto
+#print axioms Manin.unitary_contact_tail_tendsto
+#check Manin.unitary_contact_replacement_of_exhaustion
+#print axioms Manin.unitary_contact_replacement_of_exhaustion
+#check Manin.unitary_contact_replacement_uniform
+#print axioms Manin.unitary_contact_replacement_uniform
