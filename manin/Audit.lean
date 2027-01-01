@@ -2035,3 +2035,5 @@ run_cmd do
 #print axioms Manin.unitary_actual_cusp_small_insertion
 #check Manin.unitary_actual_cusp_large_insertion
 #print axioms Manin.unitary_actual_cusp_large_insertion
+#check Manin.unitary_actual_cusp_combine
+#print axioms Manin.unitary_actual_cusp_combine
