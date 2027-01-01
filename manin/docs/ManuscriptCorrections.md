@@ -92,6 +92,13 @@ These entries do **not** assert that the mathematical conclusions are false. The
 - **Proposed manuscript action:** Say that the integral reference subset contributes an exact unit zero atom by (7.3), while any additional zero-fiber mass is absorbed into the local error term.
 - **Formalization:** The A75 `UnitaryTorusPresentation` distinguishes the exact reference mass from the full zero fiber. Its geometric local law remains an input to be realized.
 
+### MC-14 · Clarify deletion of zero-weight outcomes in the §30 sample
+
+- **Location:** v1 §30, p. 116, immediately before the finite weighted partition argument for Lemma 30.1.
+- **Evidence and status:** Optional editorial clarification from the [§30 applicability audit](IpadEntropySourceAudit.md). Earlier sample weights are nonnegative and may vanish, while this paragraph uses strictly positive weights. The positive-support reduction preserves total mass, observed fiber frequencies and the strict event; the Lean transport is recorded in `entropy-refinement-nonneg`. This is not a reported error in (30.4) or Proposition 30.2.
+- **Proposed manuscript action:** Say that zero-weight outcomes are removed from each raw slot, including its identical auxiliary copies, before applying the finite partition lemma. Keep all positive-weight collisions and their original weights; no renormalization is needed.
+- **Formalization:** The finite positive-support transport is checked. The record comparison and application to the full arithmetic sample remain open.
+
 ## Open mathematical questions
 
 ### MC-11 · State the fixed-system root-product argument

@@ -3923,6 +3923,14 @@ entropy-aux-swap-original	lemma	checked	§30	Manin.entropy_auxiliary_swap_origin
 entropy-aux-swap-copy	lemma	checked	§30	Manin.entropy_auxiliary_swap_copy	-	Auxiliary-tail exchange sends the selected copy to the original tail
 entropy-aux-swap-weight	lemma	checked	§30	Manin.entropy_auxiliary_swap_weight	-	Identically distributed independent tails give pointwise product-weight symmetry
 entropy-aux-swap-prefix	lemma	checked	§30	Manin.entropy_auxiliary_swap_prefix	-	The exchange fixes every auxiliary copy before the selected stage
+entropy-positive-support-sum	lemma	checked	Lemma 30.1	Manin.entropy_positive_support_sum	-	Removing zero-weight finite outcomes preserves total mass
+entropy-relative-positive-support	lemma	checked	Lemma 30.1	Manin.entropy_relative_positive_support	-	Occupied fiber relative frequencies are unchanged on positive support
+entropy-excess-positive-support	lemma	checked	Lemma 30.1	Manin.entropy_excess_positive_support	entropy-relative-positive-support	Excess functional is unchanged after deleting zero-weight outcomes
+entropy-event-positive-support	lemma	checked	Lemma 30.1	Manin.entropy_event_positive_support	entropy-relative-positive-support	Strict likelihood-ratio event keeps its original weighted mass
+entropy-positive-support-mass-one	lemma	checked	Lemma 30.1	Manin.entropy_positive_support_mass_one	entropy-positive-support-sum	Positive support retains probability mass one
+entropy-positive-support-equiv-weight	lemma	checked	§30	Manin.entropy_positive_support_equiv_weight	-	Weight-preserving symmetry restricts to positive support
+entropy-refinement-positive-support	lemma	checked	Lemma 30.1	Manin.entropy_refinement_positive_support	entropy-refinement,entropy-positive-support-mass-one	Apply the exact finite refinement lemma on the positive support
+entropy-refinement-nonneg	paper	checked	Lemma 30.1	Manin.entropy_refinement_nonneg	entropy-refinement-positive-support,entropy-event-positive-support,entropy-excess-positive-support	Original finite nonnegative sample satisfies the strict event and factor-four grid bound, including zero-weight points
 hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
 hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data	Prove orbit identity (13.6) with stabilizer Tamagawa weights and the actual adelic orbit partition
 hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound	Derive the fixed-bump period replacement and mean comparison used in (15.1), including absolute integrability
