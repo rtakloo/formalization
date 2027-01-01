@@ -6,8 +6,8 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 
 | Item | Inventory topic | Open paper-level row(s) | Checked same-source rows |
 |---|---|---|---|
-| Theorem 1 | Anticanonical point count with Peyre’s constant in (S), (H) and (G) | [`theorem1`](../Dependencies.tsv#L231) (line 231; Theorem 1) | 1 shared source-tagged reduction (`common`; conditional) |
-| Theorem 2 | Translated height boxes and joint distribution on the normalized slice | [`theorem2`](../Dependencies.tsv#L230) (line 230; Theorem 2) | 1 shared source-tagged reduction (`common`; conditional) |
+| Theorem 1 | Anticanonical point count with Peyre’s constant in (S), (H) and (G) | Open [`theorem1`](../Dependencies.tsv#L231), derived from the still-open case-specific Theorem 2 applications | 1 shared source-tagged reduction (`common`; conditional) |
+| Theorem 2 | Translated height boxes and joint distribution on the normalized slice | Open [`theorem2`](../Dependencies.tsv#L230), with separate [`S`](../Dependencies.tsv#L3603), [`H`](../Dependencies.tsv#L3606) and [`G`](../Dependencies.tsv#L3610) applications | 1 shared source-tagged reduction (`common`; conditional) |
 | Proposition 1.1 | Picard exact sequence, Galois invariants and linearizations | No dedicated application row | 0 |
 | Lemma 1.2 | Bigness of −K and lower bounds on boundary coefficients | [`big`](../Dependencies.tsv#L3) (line 3; Lemma 1.2) | 0 |
 | Lemma 1.3 | Lower bounds for effective heights and support in a translated dual cone | [`height-lower`](../Dependencies.tsv#L14) (line 14; Lemma 1.3) | 1 (e.g. `metric-lower`) |
@@ -63,19 +63,19 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 | Lemma 20.1 | Local character values at retained contacts and detection of principal characters | No dedicated application row | 0 |
 | Definition 21.1 | Admissible box data and squarefree norm condition | No dedicated application row | 0 |
 | Definition 21.2 | Depth of a frame in the cusp | No dedicated application row | 0 |
-| Theorem 21.3 | Counting in (G) conditional on sublinear cusp depth | No dedicated application row; related open [`cusp-general`](../Dependencies.tsv#L234) (line 234; (21.2)) | 0 |
+| Theorem 21.3 | Counting in (G) conditional on sublinear cusp depth | Open [`frame-criterion-application`](../Dependencies.tsv#L3609); its separate general-case premise is [`cusp-general`](../Dependencies.tsv#L234) | 0 |
 | Corollary 21.4 | Anisotropic case without V₀ and the simplex formula for α | No dedicated application row | 0 |
-| Lemma 22.1 | Frame minima versus successive minima of the boundary lattice | No dedicated application row | 0 |
-| Theorem 23.1 | Averaged large-gap estimate over one prime | No dedicated application row | 0 |
-| Lemma 23.2 | Plane height bounds and the contribution of fixed planes | No dedicated application row | 0 |
-| Lemma 24.1 | One-position and two-position measure comparisons | No dedicated application row | 0 |
-| Lemma 24.2 | Product measure bounds on low-dimensional subvarieties | No dedicated application row | 0 |
-| Lemma 25.1 | Lower norm bound on tangent vectors across a large gap | No dedicated application row | 0 |
-| Proposition 25.2 | Comparison of tangent lattice data and heights on a resolution | No dedicated application row | 0 |
-| Lemma 26.1 | Simultaneous resolution for the tangent comparison | No dedicated application row | 0 |
-| Lemma 26.2 | Dimension bound under the height inequality | No dedicated application row | 0 |
-| Proposition 26.3 | Common low-dimensional support for product measures | No dedicated application row | 0 |
-| Proposition 27.1 | Power saving for large cusp depth on admissible boxes | No dedicated application row | 0 |
+| Lemma 22.1 | Frame minima versus successive minima of the boundary lattice | Open [`cusp-frame-lattice`](../Dependencies.tsv#L3590) | 0 |
+| Theorem 23.1 | Averaged large-gap estimate over one prime | Open [`cusp-avg`](../Dependencies.tsv#L3599) | 0 |
+| Lemma 23.2 | Plane height bounds and the contribution of fixed planes | Open [`cusp-fixed-planes`](../Dependencies.tsv#L3591) | 0 |
+| Lemma 24.1 | One-position and two-position measure comparisons | Open [`cusp-two-position`](../Dependencies.tsv#L3592) | 0 |
+| Lemma 24.2 | Product measure bounds on low-dimensional subvarieties | Open [`cusp-progression`](../Dependencies.tsv#L3593) | 0 |
+| Lemma 25.1 | Lower norm bound on tangent vectors across a large gap | Open [`cusp-tangent-gap`](../Dependencies.tsv#L3594) | 0 |
+| Proposition 25.2 | Comparison of tangent lattice data and heights on a resolution | Open [`cusp-tangent-compare`](../Dependencies.tsv#L3595) | 0 |
+| Lemma 26.1 | Simultaneous resolution for the tangent comparison | Open [`cusp-sim-resolution`](../Dependencies.tsv#L3596) | 0 |
+| Lemma 26.2 | Dimension bound under the height inequality | Open [`cusp-dim-bound`](../Dependencies.tsv#L3597) | 0 |
+| Proposition 26.3 | Common low-dimensional support for product measures | Open [`cusp-lowdim`](../Dependencies.tsv#L3598) | 0 |
+| Proposition 27.1 | Power saving for large cusp depth on admissible boxes | Open [`cusp-initial`](../Dependencies.tsv#L3602) | 0 |
 | Definition 28.1 | Regular blocks of primes and bounded frames | No dedicated application row | 0 |
 | Theorem 28.2 | Escape of full frames from families of proper subvarieties | No dedicated application row | 0 |
 | Corollary 28.3 | Averaged block escape estimate | No dedicated application row | 0 |
@@ -113,7 +113,7 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 ## Coverage notes
 
 - The rows for Lemmas 1.2, 1.3, 2.1, 3.2, 3.3, 3.4, 4.2, 5.1, 6.2, 6.3, 8.1–8.4, 9.1 and 9.2 address named inputs or applications. Their source tags match the numbered item, but their descriptions do not by themselves assert every clause of the manuscript statement. Proposition 3.1 has three distinct open rows, including the ramified vanishing clause; Proposition 6.1 has four open application rows.
-- `generators` is tagged “§1, Thm 18.1” and supplies finite effective generators and positivity. It does not cover all of Theorem 18.1. `cusp-general` concerns equation (21.2), a premise for Theorem 21.3, and is shown as related rather than a dedicated theorem application. `v0` specializes an external theorem using Lemma A.1 and (18.1); it is not a dedicated proof of Lemma A.1.
+- `generators` is tagged “§1, Thm 18.1” and supplies finite effective generators and positivity. It does not cover all of Theorem 18.1. `frame-criterion-application` tracks the conditional Theorem 21.3; `cusp-general` tracks its separate (21.2) premise through §§22–27. `v0` specializes an external theorem using Lemma A.1 and (18.1); it is not a dedicated proof of Lemma A.1.
 - Section-level open rows such as `nil-main`, `nil-translates`, `rel-averaging`, and `rel-solvable` are not silently assigned to a numbered item. They must be compared with exact manuscript statements and elaborated Lean types before claiming coverage.
 - Theorem 2’s moving-direction conclusion is stated for (S) and (H); the fixed compact-interior conclusion covers the stated cases. The general (G) route invokes V₀, while the compact quotient and the PGL₂ blowup have separate routes.
 

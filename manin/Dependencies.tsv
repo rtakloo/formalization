@@ -227,11 +227,11 @@ shifted-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_shift
 shifted-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_shiftedComparison	metric-moving,family-box,family-limit	Stronger comparison for the original metric gives the moving limit
 adelic-comparison	reduction	checked	Proposition 4.3	Manin.commonLimits_of_adelicComparison	shifted-comparison,mean,adelic-beta,adelic-clopen	Common conclusions from the explicit adelic comparison
 adelic-moving	reduction	checked	Proposition 4.3	Manin.movingFormula4_of_adelicComparison	shifted-moving,mean	Moving directions from the explicit stronger comparison
-theorem2	paper	open	Theorem 2	-	geometry,period-common,adelic-comparison,adelic-moving,moving-four,translated	Realize both direction ranges and the second limit in the required cases
-theorem1	paper	open	Theorem 1	-	geometry,common,adelic-comparison,period-common	Realize hypotheses in H and G and supply the separate S argument
+theorem2	paper	open	Theorem 2	-	theorem2-S,theorem2-H,theorem2-G	Realize the common compact-interior and angular limits in every case, and the moving-direction limit only in S and H
+theorem1	paper	open	Theorem 1	-	theorem2,equivalent,positive,geometry	Take phi=psi=1 in the angular limit and verify positivity and normalization of the leading coefficient in each case
 vojta	literature	reference	[56] Theorem A	-	-	External result documented in docs/Sources.md
 v0	paper	open	Lemma A.1 and (18.1)	-	vojta	Specialize Theorem A with all normalization checks
-cusp-general	paper	open	(21.2)	-	v0	General G route via Lemma 26.2 and §§23–27
+cusp-general	paper	open	(21.2)	-	cusp-initial	General G route from Proposition 27.1; its transitive dependencies include V0 through Lemma 26.2
 group-height	data	open	§§2–4	Manin.GroupHeight	ratios,pairing,geometry	Realize the group height and orbit with the same Haar density as the volume problem
 levels	data	open	Proposition 4.3	-	geometry	Realize the small compact subgroups at finite places and the common support neighborhood
 period-left	lemma	checked	(4.3)	Manin.periodize_mul_left	-	Invariance under the rational subgroup
@@ -3587,3 +3587,24 @@ hom-period-model	data	open	Proposition 13.1	-	hom-period-eq,hom-lperiod-eq,hom-h
 hom-unfold-data	data	open	Proposition 13.1	-	hom-right-haar-data,hom-period-model,hom-apply-nonneg,hom-apply-integral	Realize the orbit and logarithm maps and section-coordinate identities a0(y)-l and h=κ(λz) in the manuscript
 hom-unfold-application	paper	open	Proposition 13.1	-	hom-unfold-data	Apply the conditional unfolding identities to the actual orbit and measure normalization in the manuscript
 hom-covers	paper	open	Remark 13.2	-	hom-unfold-application	Compare the measures on homogeneous spaces and on equivariant etale covers
+cusp-frame-lattice	paper	open	Lemma 22.1	-	geometry	Identify frame minima with successive minima of the boundary lattice in the G application
+cusp-fixed-planes	paper	open	Lemma 23.2	-	geometry	Prove plane-height bounds and control fixed-plane contributions in the G application
+cusp-two-position	paper	open	Lemma 24.1	-	geometry	Establish one-position and two-position measure comparisons for the actual frame family
+cusp-progression	paper	open	Lemma 24.2	-	cusp-two-position,cusp-fixed-planes	Control product measure on low-dimensional subvarieties
+cusp-tangent-gap	paper	open	Lemma 25.1	-	geometry	Establish the lower norm bound on tangent vectors across a large gap
+cusp-tangent-compare	paper	open	Proposition 25.2	-	cusp-tangent-gap	Prove the conditional tangent lattice and resolution-height comparison
+cusp-sim-resolution	paper	open	Lemma 26.1	-	geometry	Construct the simultaneous resolution that supplies the integrality premise in Lemma 26.2
+cusp-dim-bound	paper	open	Lemma 26.2	-	v0,cusp-sim-resolution,cusp-tangent-compare,cusp-fixed-planes,cusp-frame-lattice	Apply the height inequality with the simultaneous resolution and tangent comparison
+cusp-lowdim	paper	open	Proposition 26.3	-	cusp-dim-bound	Obtain a common low-dimensional support for the product measures
+cusp-avg	paper	open	Theorem 23.1	-	cusp-lowdim,cusp-progression	Prove the averaged large-gap estimate using the local frame setup
+cusp-minor-classes	paper	open	Theorem 18.1 Step 1	-	geometry	Identify effective nonzero boundary minor classes and the interior margin used in Proposition 27.1
+cusp-unitary-weight	paper	open	Lemma 19.1 application	-	unitary-scalar,unitary-div-weights,unitary-strip-relative,unitary-ratio-bound	Apply squarefree and prescribed-divisibility weights with their residual and O(1/p) costs to the actual admissible boxes
+cusp-initial	paper	open	Proposition 27.1	-	cusp-avg,cusp-fixed-planes,cusp-frame-lattice,cusp-minor-classes,cusp-unitary-weight	Prove power saving for large cusp depth on admissible boxes
+theorem2-S	paper	open	Theorem 2 case (S)	-	geometry,nil-main,nil-local-tests,toric-application,rel-solvable	Cover the unipotent, toric and mixed solvable applications, including the moving-direction range and actual measures
+h-period-equi	paper	open	Theorem 14.4	-	hom-unfold-application	Apply the stabilizer period equidistribution to the actual homogeneous quotient and test functions
+h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height	Realize the open-period comparison with the actual homogeneous orbit, heights, local factors and measures
+theorem2-H	paper	open	Theorem 2 case (H)	-	geometry,h-openperiod-application,adelic-comparison,adelic-moving	Apply Proposition 4.3 to Proposition 15.1, including the moving-direction range and angular limit
+frame-mixing-application	paper	open	§§28–35	-	geometry	Apply frame equidistribution and Hecke comparison to the actual rational points and quotient measures
+frame-cone-application	paper	open	Theorem 18.1	-	geometry,generators	Identify the full effective cone, its positive interior and the normalization used by the frame criterion
+frame-criterion-application	paper	open	Theorem 21.3	-	frame-mixing-application,frame-cone-application,volume-ramified,adelic-data	Prove the conditional frame-counting comparison and invoke Proposition 4.3; the cusp estimate is an explicit hypothesis of this theorem
+theorem2-G	paper	open	Theorem 2 case (G)	-	geometry,frame-criterion-application,cusp-general	Apply the conditional Theorem 21.3 after proving its cusp-depth premise for general G; the compact and rank-one routes are separate alternatives
