@@ -2087,3 +2087,9 @@ run_cmd do
 #print axioms Manin.unitary_contact_replacement_of_exhaustion
 #check Manin.unitary_contact_replacement_uniform
 #print axioms Manin.unitary_contact_replacement_uniform
+#check Manin.unitary_actual_mix_frames_uniform
+#print axioms Manin.unitary_actual_mix_frames_uniform
+#check Manin.unitary_actual_mix_cutoff
+#print axioms Manin.unitary_actual_mix_cutoff
+#check Manin.unitary_actual_mix_limit
+#print axioms Manin.unitary_actual_mix_limit
