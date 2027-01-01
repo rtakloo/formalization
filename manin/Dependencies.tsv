@@ -1861,3 +1861,6 @@ unitary-contact-product-bound	reduction	checked	§35	Manin.unitary_contact_produ
 unitary-contact-power-summable	lemma	checked	§35	Manin.unitary_contact_power_summable	-	Summability of the rational prime replacement exponent over natural indices
 unitary-contact-prime-tail	lemma	checked	§35	Manin.unitary_contact_prime_tail	unitary-contact-power-summable	Uniform finite product error bounded by the cutoff prime-power tail
 unitary-contact-replacement	reduction	checked	§35	Manin.unitary_contact_replacement	unitary-contact-product-bound,unitary-contact-prime-tail,unitary-contact-variation	Apply one-prime mass variation to every factor of the finite replacement
+unitary-contact-integral-lower	lemma	checked	§35	Manin.unitary_contact_integral_lower	reference-log	Positive lower bound for every finite grouped integral-mass product
+unitary-contact-complement-bound	lemma	checked	§35	Manin.unitary_contact_complement_bound	place-delete	Uniform remaining translated-ball mass after joint integral-block insertion
+unitary-contact-box-of-splitting	reduction	checked	§35	Manin.unitary_contact_box_of_splitting	unitary-contact-integral-lower,unitary-contact-complement-bound	Derive the common finite replacement box from measured joint splitting and conditional tests

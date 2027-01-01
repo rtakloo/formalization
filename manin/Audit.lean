@@ -2075,3 +2075,9 @@ run_cmd do
 #print axioms Manin.unitary_contact_prime_tail
 #check Manin.unitary_contact_replacement
 #print axioms Manin.unitary_contact_replacement
+#check Manin.unitary_contact_integral_lower
+#print axioms Manin.unitary_contact_integral_lower
+#check Manin.unitary_contact_complement_bound
+#print axioms Manin.unitary_contact_complement_bound
+#check Manin.unitary_contact_box_of_splitting
+#print axioms Manin.unitary_contact_box_of_splitting
