@@ -2123,3 +2123,15 @@ run_cmd do
 #print axioms Manin.unitary_contact_class_factor
 #check Manin.unitary_contact_class_box
 #print axioms Manin.unitary_contact_class_box
+#check Manin.unitary_residue_lift_eq
+#print axioms Manin.unitary_residue_lift_eq
+#check Manin.unitary_residue_descent
+#print axioms Manin.unitary_residue_descent
+#check Manin.unitary_residue_characters
+#print axioms Manin.unitary_residue_characters
+#check Manin.unitary_residue_artin
+#print axioms Manin.unitary_residue_artin
+#check Manin.unitary_residue_ray_unique
+#print axioms Manin.unitary_residue_ray_unique
+#check Manin.unitary_residue_ray_characters
+#print axioms Manin.unitary_residue_ray_characters

@@ -1885,3 +1885,9 @@ unitary-contact-class-eval	lemma	checked	§20	Manin.unitary_contact_class_eval	i
 unitary-contact-class-eq	lemma	checked	§20	Manin.unitary_contact_class_eq	unitary-contact-class-eval	Separate finite abelian characters to compare coarse classes with equal labels
 unitary-contact-class-factor	lemma	checked	§20	Manin.unitary_contact_class_factor	unitary-contact-class-eq,unitary-contact-class-eval	Factor the contact contribution through tuple labels with principal value one
 unitary-contact-class-box	reduction	checked	§§20,35	Manin.unitary_contact_class_box	unitary-contact-class-factor	Fix one coarse class across all actual boxes with the same tuple labels
+unitary-residue-lift-eq	lemma	checked	§20	Manin.unitary_residue_lift_eq	-	Show residues are independent of lifts modulo locally trivial classes
+unitary-residue-descent	lemma	checked	§20	Manin.unitary_residue_descent	-	Descend the residue map and identify its kernel with the selected subgroup
+unitary-residue-characters	reduction	checked	§20	Manin.unitary_residue_characters	unitary-residue-descent	Pull residue characters back through surjective quotient maps and detect their principal locus
+unitary-residue-artin	reduction	checked	§20	Manin.unitary_residue_artin	ideal-mult-comp,ideal-mult-prod,narrow-mult,narrow-uniformizer	Factor reciprocity through a fixed narrow modulus and identify ideal and Frobenius images
+unitary-residue-ray-unique	lemma	checked	§20	Manin.unitary_residue_ray_unique	narrow-onto	Identify a ray character from all prime-to-modulus ideal values
+unitary-residue-ray-characters	reduction	checked	§20	Manin.unitary_residue_ray_characters	unitary-residue-characters,unitary-residue-artin,unitary-residue-ray-unique	Construct and uniquely identify the fixed-modulus ray family, contact law and principal criterion
