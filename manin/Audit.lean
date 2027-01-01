@@ -2093,3 +2093,9 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_cutoff
 #check Manin.unitary_actual_mix_limit
 #print axioms Manin.unitary_actual_mix_limit
+#check Manin.unitary_mark_final_collision_fibre
+#print axioms Manin.unitary_mark_final_collision_fibre
+#check Manin.unitary_final_collision_decay
+#print axioms Manin.unitary_final_collision_decay
+#check Manin.unitary_mark_final_collision
+#print axioms Manin.unitary_mark_final_collision
