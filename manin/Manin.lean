@@ -937,3 +937,9 @@ import Manin.UnitaryActualTorusRows
 import Manin.UnitaryActualTorusProduct
 import Manin.EntropyRefinement
 import Manin.EntropyTelescoping
+import Manin.UnitaryActualTorusFourier
+import Manin.UnitaryActualTorusQuotientTest
+import Manin.UnitaryActualTorusBump
+import Manin.UnitaryActualTorusUnfold
+import Manin.UnitaryActualInactive
+import Manin.UnitaryMarkInitial

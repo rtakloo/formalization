@@ -2531,7 +2531,36 @@ run_cmd do
     `Manin.entropy_refinement_summable,
     `Manin.entropy_refinement,
     `Manin.entropy_excess_telescope,
-    `Manin.entropy_excess_increment]
+    `Manin.entropy_excess_increment,
+    `Manin.unitary_torus_fourier_orthogonality,
+    `Manin.unitary_torus_fourier_coeff,
+    `Manin.unitary_torus_fourier_haar,
+    `Manin.unitary_torus_fourier_scale,
+    `Manin.unitary_torus_fourier_measure,
+    `Manin.unitary_torus_fourier_brauer,
+    `Manin.unitary_torus_quotient_test,
+    `Manin.unitary_torus_quotient_measure,
+    `Manin.unitary_torus_counting_injective,
+    `Manin.unitary_torus_periodize,
+    `Manin.unitary_torus_selected_neighborhood,
+    `Manin.unitary_torus_bump,
+    `Manin.unitary_torus_unfold_ae,
+    `Manin.unitary_torus_unfold,
+    `Manin.unitary_torus_jacobian,
+    `Manin.unitary_torus_partial,
+    `Manin.unitary_actual_inactive_tuple,
+    `Manin.unitary_actual_inactive_rows,
+    `Manin.unitary_actual_inactive_indexing,
+    `Manin.unitary_actual_inactive_strict,
+    `Manin.unitary_actual_inactive_euler,
+    `Manin.unitary_actual_inactive_convolution,
+    `Manin.unitary_actual_inactive_phase,
+    `Manin.unitary_mark_initial_threshold,
+    `Manin.unitary_mark_initial_comparison,
+    `Manin.unitary_mark_grid_limits_bracketed,
+    `Manin.unitary_mark_round_limits_bracketed,
+    `Manin.unitary_mark_deletion_limits_bracketed,
+    `Manin.unitary_mark_handoff_bracketed]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -5451,3 +5480,61 @@ run_cmd do
 #check Manin.entropy_excess_increment
 #print axioms Manin.entropy_excess_telescope
 #print axioms Manin.entropy_excess_increment
+#check Manin.unitary_torus_fourier_orthogonality
+#print axioms Manin.unitary_torus_fourier_orthogonality
+#check Manin.unitary_torus_fourier_coeff
+#print axioms Manin.unitary_torus_fourier_coeff
+#check Manin.unitary_torus_fourier_haar
+#print axioms Manin.unitary_torus_fourier_haar
+#check Manin.unitary_torus_fourier_scale
+#print axioms Manin.unitary_torus_fourier_scale
+#check Manin.unitary_torus_fourier_measure
+#print axioms Manin.unitary_torus_fourier_measure
+#check Manin.unitary_torus_fourier_brauer
+#print axioms Manin.unitary_torus_fourier_brauer
+#check Manin.unitary_torus_quotient_test
+#print axioms Manin.unitary_torus_quotient_test
+#check Manin.unitary_torus_quotient_measure
+#print axioms Manin.unitary_torus_quotient_measure
+#check Manin.unitary_torus_counting_injective
+#print axioms Manin.unitary_torus_counting_injective
+#check Manin.unitary_torus_periodize
+#print axioms Manin.unitary_torus_periodize
+#check Manin.unitary_torus_selected_neighborhood
+#print axioms Manin.unitary_torus_selected_neighborhood
+#check Manin.unitary_torus_bump
+#print axioms Manin.unitary_torus_bump
+#check Manin.unitary_torus_unfold_ae
+#print axioms Manin.unitary_torus_unfold_ae
+#check Manin.unitary_torus_unfold
+#print axioms Manin.unitary_torus_unfold
+#check Manin.unitary_torus_jacobian
+#print axioms Manin.unitary_torus_jacobian
+#check Manin.unitary_torus_partial
+#print axioms Manin.unitary_torus_partial
+#check Manin.unitary_actual_inactive_tuple
+#print axioms Manin.unitary_actual_inactive_tuple
+#check Manin.unitary_actual_inactive_rows
+#print axioms Manin.unitary_actual_inactive_rows
+#check Manin.unitary_actual_inactive_indexing
+#print axioms Manin.unitary_actual_inactive_indexing
+#check Manin.unitary_actual_inactive_strict
+#print axioms Manin.unitary_actual_inactive_strict
+#check Manin.unitary_actual_inactive_euler
+#print axioms Manin.unitary_actual_inactive_euler
+#check Manin.unitary_actual_inactive_convolution
+#print axioms Manin.unitary_actual_inactive_convolution
+#check Manin.unitary_actual_inactive_phase
+#print axioms Manin.unitary_actual_inactive_phase
+#check Manin.unitary_mark_initial_threshold
+#print axioms Manin.unitary_mark_initial_threshold
+#check Manin.unitary_mark_initial_comparison
+#print axioms Manin.unitary_mark_initial_comparison
+#check Manin.unitary_mark_grid_limits_bracketed
+#print axioms Manin.unitary_mark_grid_limits_bracketed
+#check Manin.unitary_mark_round_limits_bracketed
+#print axioms Manin.unitary_mark_round_limits_bracketed
+#check Manin.unitary_mark_deletion_limits_bracketed
+#print axioms Manin.unitary_mark_deletion_limits_bracketed
+#check Manin.unitary_mark_handoff_bracketed
+#print axioms Manin.unitary_mark_handoff_bracketed

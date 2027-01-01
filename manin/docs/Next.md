@@ -22,6 +22,8 @@ The [V₀ source audit](IpadV0SourceAudit.md) and a separate primary-source rech
 
 The [homogeneous-space source audit](HomogeneousAudit.md), prepared on Claude Code's separate branch at `f054d55`, inventories the still-open §§13–15 applications. An independent primary-source reviewer confirmed its main Kaletha convention concern and the missing §14–15 dependency bridges. The report's numerical examples and every internal manuscript step were not independently rechecked. `hom-right-haar-data`, Lemma 13.3, Corollary 14.6 and the Br_U-to-Br_X application remain open; the audit is not a Lean proof.
 
+The arithmetic branch's A76–A77 and provisional A79–A80 modules have been ported into the bootstrap checkout for verification. A76 treats the Jacobian identity, character separation and geometric quotient chart as inputs. A77 takes the smoothed limit and translated-box bound as inputs; the actual orbit, height and Brauer identifications remain open. A79 adds inactive singleton atoms to the finite Euler row. A80 preserves the initial marked grid brackets, while the complementary marked-measure estimate after deletion remains open. Do not identify these conditional reductions with the final paper applications.
+
 ## Coordination between Macs
 
 At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md). Read the arithmetic branch tip and its progress file, compare the latest unintegrated commits, and replenish the queue as needed. Keep the published queue and the arithmetic branch's completion records separate. The queue is available on GitHub. Confirm worker activation from a run or a published receipt before reporting that the second Mac is polling.
