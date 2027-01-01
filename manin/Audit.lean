@@ -2923,7 +2923,13 @@ run_cmd do
     `Manin.hom_index_torsion_card,
     `Manin.hom_index_torsion_basis,
     `Manin.hom_index_torsion_example,
-    `Manin.hom_index_torsion_measure]
+    `Manin.hom_index_torsion_measure,
+    `Manin.unitary_residue_lift_eq,
+    `Manin.unitary_residue_descent,
+    `Manin.unitary_residue_characters,
+    `Manin.unitary_residue_artin,
+    `Manin.unitary_residue_ray_unique,
+    `Manin.unitary_residue_ray_characters]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

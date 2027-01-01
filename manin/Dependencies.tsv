@@ -4291,3 +4291,9 @@ hom-ci-test-torsion-card	lemma	checked	(1.2) model	Manin.hom_index_torsion_card	
 hom-ci-test-torsion-basis	lemma	checked	(1.2) model	Manin.hom_index_torsion_basis	hom-ci-test-torsion-sequence	The empty family is a basis modulo torsion in the test
 hom-ci-test-two	lemma	checked	(1.2) model	Manin.hom_index_torsion_example	hom-ci-index,hom-ci-test-torsion-basis,hom-ci-test-torsion-card	The torsion model has index two
 hom-ci-test-torsion-measure	lemma	checked	(1.5) model	Manin.hom_index_torsion_measure	hom-ci-test-two,hom-ci-chart,hom-ci-independent,hom-ci-test-torsion-sequence,hom-ci-test-torsion-basis	The torsion model measure is half of Lebesgue measure
+unitary-residue-lift-eq	lemma	checked	§20	Manin.unitary_residue_lift_eq	-	Show residues are independent of lifts modulo locally trivial classes
+unitary-residue-descent	lemma	checked	§20	Manin.unitary_residue_descent	-	Descend the residue map and identify its kernel with the selected subgroup
+unitary-residue-characters	reduction	checked	§20	Manin.unitary_residue_characters	unitary-residue-descent	Pull residue characters back through surjective quotient maps and detect their principal locus
+unitary-residue-artin	reduction	checked	§20	Manin.unitary_residue_artin	ideal-mult-comp,ideal-mult-prod,narrow-mult,narrow-uniformizer	Factor reciprocity through a fixed narrow modulus and identify ideal and Frobenius images
+unitary-residue-ray-unique	lemma	checked	§20	Manin.unitary_residue_ray_unique	narrow-onto	Identify a ray character from all prime-to-modulus ideal values
+unitary-residue-ray-characters	reduction	checked	§20	Manin.unitary_residue_ray_characters	unitary-residue-characters,unitary-residue-artin,unitary-residue-ray-unique	Construct and uniquely identify the fixed-modulus ray family, contact law and principal criterion
