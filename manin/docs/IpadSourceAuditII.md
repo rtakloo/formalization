@@ -1,0 +1,76 @@
+# Source audit II · Geometry, local counts and unipotent translations
+
+This companion to [IpadSourceAudit.md](IpadSourceAudit.md) checks five entries in [ManuscriptCorrections.md](ManuscriptCorrections.md) at commit `6d8483d` against [arXiv:2612.37749v1](https://arxiv.org/pdf/2612.37749v1). Bracketed references follow v1. A confirmed recommendation concerns the exposition or citation. None of these checks establishes a false conclusion in v1.
+
+| Entry | Verdict | Suggested change |
+|---|---|---|
+| MC-02 | Narrow | Supply the split-field and partial-flag bridge. Retain the existing adjunction induction. |
+| MC-03 | Confirmed | Explain the action lift and construct the common model. Separate exceptional divisors from the full boundary. |
+| MC-04 | Narrow | Cite [48] precisely for uniformity by degree, or add bounded equations for the explicit estimate in [32]. |
+| MC-05 | Confirmed for the texts inspected | Supplement [70] with a reference covering every closed algebraic subgroup in characteristic zero. |
+| MC-10 | Confirmed scope ambiguity | State the boundary-coordinate version for unipotent translations used in Corollary 6.4. |
+
+**Separate readings.** I read the relevant v1 passages and checked the source passages below. Three additional reviewers worked on disjoint inputs. One read Brion for MC-02 and separately reviewed Shalika–Tschinkel and Milne for MC-05. One read Bierstone–Milman for MC-03 and separately checked the internal height argument for MC-10. The third read Ghorpade–Lachaud and the Lang–Weil journal scan for MC-04. All five comparisons thus received another reading. We shared source files. This is a source and application review, with no Lean build or formal verification.
+
+## MC-02 · [Corollary 12.1, pp. 59–61](https://arxiv.org/pdf/2612.37749v1#page=59)
+
+**Source and conventions.** [16] cites Brion's [2005 chapter, pp. 33–85](https://doi.org/10.1007/3-7643-7342-3_2). I checked [math/0410240v1, 9 October 2004](https://arxiv.org/pdf/math/0410240v1). The typeset chapter was inaccessible. Pages 1–2 work over the complex numbers with the general linear group and invite generalization. For a reduced word, Prop. 2.2.1(iii–iv), p. 24 gives the projective-line tower and proper map inducing an isomorphism over the cell. Prop. 2.2.6, p. 26 gives smooth irreducible divisors meeting transversely at their unique common point, the open complement and a Picard basis. Prop. 2.2.7(i), p. 27 gives the log-canonical identity on the full-flag model. The partial-flag cell isomorphism for minimal representatives appears separately on p. 8.
+
+**Extra step.** V1 uses a split semisimple group over a number field, right actions and a minimal representative $w$ in $W_P\backslash W_G$. Inversion and reversal of the word give Brion's convention with $w^{-1}$. Here is a short justification over $F$.
+
+* Forgetting the first factor in v1's quotient gives the associated bundle with fiber $B\backslash P_i\simeq\mathbf P^1_F$ by split rank-one Bruhat theory. The identity coset gives a section. In local trivializations the old boundary pulls back from the shorter tower and the section adds one relative parameter. This proves strict normal crossings along each stratum. The section has fiber degree one, so the projective bundle formula adds its class to the pulled-back Picard basis.
+* On the open product of the nonidentity cells, the reduced word lists the distinct inversion root groups in multiplication order. Their split affine coordinates identify this product with the full-flag cell. Minimality gives $w^{-1}\Phi_P^+\subset\Phi^+$ for the positive Levi roots. Consequently $B\cap\dot w^{-1}P\dot w=B\cap\dot w^{-1}B\dot w$ by the root descriptions. Projection identifies the two right $B$-orbits over $F$. Omitting a letter produces only cells of length below $\ell(w)$ by Bruhat multiplication, so no boundary point maps to the specified partial-flag cell.
+* Use v1's right fiber convention and the simply connected cover for weights. Brion's $\rho=(n-1,\ldots,0)$ (Def. 1.4.4) and v1's half-sum both pair to one with each simple coroot. The degree convention is also visible in Prop. 1.4.3. The identity $\omega_Z(\sum D_j)=\pi_B^*L_{-\rho}$ uses the map to the **full** flag variety. No descent of $\rho$ to $P$ is required. The weight for the partial flag must define a character of the relevant parabolic on the cover.
+
+V1 already gives the quotient, the tower and the induction on pp. 60–61. The log-canonical bundle tensored with the pullback of $L_\rho$ has fiber degree $-2+1+1=0$. Restriction to the section and adjunction reduce it to the shorter word. Combined with v1's own transverse root-string order this gives $\kappa_j=1+\langle\rho,\beta_j^\vee\rangle$ with the prefix roots of (12.1). These coefficient calculations are manuscript arguments. Asking for the induction again would overstate the omission.
+
+## MC-03 · [Corollary 12.2, p. 61](https://arxiv.org/pdf/2612.37749v1#page=61)
+
+**Source.** [6], Bierstone–Milman, [Publ. RIMS 44 (2008), 609–639, journal PDF, pp. 610–611](https://ems.press/content/serial-article-files/41043#page=3), Thm. 1.1(1)–(3), treats reduced separated finite-type varieties in characteristic zero. Blowups with smooth centers give a smooth variety with normal-crossings exceptional divisor, an isomorphism over the regular locus and functoriality for smooth morphisms and field extensions. Equivariance is an application of (3).
+
+**Extra step.** Write $X=X_w$ and $U=X_w^\circ$. V1 identifies $U$ with the smooth group $N=R_u(P_0)\cap\dot w^{-1}R_u(P^-)\dot w$ acting on the right. Its action preserves the closure. Both projection and action from $X\times N$ to $X$ are smooth since $(x,n)\mapsto(xn,n)$ is an isomorphism. Smooth functoriality identifies the resolution of the product with $\widetilde X\times N$ via projection and lifts the action via the other map. The smooth open $U$ is unchanged by (2). Unit and associativity follow by agreement over the dense cell and separatedness. This avoids requiring smoothness of the unit inclusion.
+
+Over a splitting field, restrict the Bott–Samelson action to the same $N$ and take the reduced closure of the diagonal cell in the fiber product of the two models over $X$. Resolve that closure by the same construction. The projections from the resulting smooth projective model are equivariant, birational and isomorphisms over $U$.
+
+**Boundary control.** For either projection $f:Z\to V$ between smooth models and $L_Z=f^*L_V$,
+$$
+K_Z+tL_Z=f^*(K_V+tL_V)+K_{Z/V}.
+$$
+The Jacobian divisor is effective, strictly positive at exceptional primes and zero on strict transforms. In the geometric boundary basis for a unipotent compactification, an effective threshold representative pulls back effectively. Conversely its strict-transform coefficients recover the downstairs coefficients. Thus the same threshold works in both directions and exactly the critical strict transforms have zero coefficient there. This comparison is additional to [6]. Over $F$ count Galois orbits as in v1. Theorem 10.1 (p. 53) assumes a smooth projective right equivariant compactification of a positive-dimensional unipotent group and a metrized big bundle. It imposes no full-boundary SNC requirement. V1 p. 1 imposes that condition in (S) only when both torus and radical are nontrivial.
+
+## MC-04 · [Lemma 3.2, Steps 3–4, pp. 23–24](https://arxiv.org/pdf/2612.37749v1#page=23)
+
+**Two different uniform statements.** Put $r=\dim X-1$, let $q$ be the residue field size and let $Y\subset\mathbf P^N$ be a geometrically integral projective component closure of degree $d$ and dimension $r$ over that field.
+
+* [48], Lang–Weil, [Amer. J. Math. 76 (1954), 819–827, journal scan](https://archive.org/download/sim_american-journal-of-mathematics_1954_76/sim_american-journal-of-mathematics_1954_76.pdf#page=823), Thm. 1, p. 819, bounds the absolute difference from $q^r$ by $(d-1)(d-2)q^{r-1/2}+A(N,d,r)q^{r-1}$. Lemma 1, p. 820 gives an upper bound $A_1(N,d,t)q^t$ for a positive rational cycle of dimension $t$ and degree $d$. Group deleted components by dimension into Frobenius-stable cycles, bounding the sum of degrees in each dimension. This handles reducible and mixed-dimensional deletions.
+* [32], Ghorpade–Lachaud, [corrected arXiv:0808.2169v1](https://arxiv.org/pdf/0808.2169v1#page=35), dated 6 August 2008 and posted 15 August, explicitly cited by v1. The [published corrigenda, Mosc. Math. J. 9 (2009), p. 431](https://www.math.iitb.ac.in/~srg/preprints/SupplementInMMJ.pdf) identify this revision as incorporating the corrections. I checked the revision and corrigenda. I did not inspect the original 2002 printing. In §1 varieties are geometrically integral. Thm. 11.1, p. 35 uses $\pi_r=1+q+\cdots+q^r$ as center, the same leading error and $C_+(Y)q^{r-1}$ as remainder. The constant depends only on the geometric variety. Its explicit bound is $9\cdot2^m(m\delta+3)^{N+1}$ for a scheme-theoretic presentation by $m$ nonzero homogeneous forms of maximum degree $\delta$ over the field (§5, p. 17). Equation (6), p. 3 also recalls degree-based uniformity.
+
+**Extra step for twists.** For the fixed finite cover data, spread the closures, opens and deletions over a common splitting extension. Enlarge the excluded set so the geometric components remain integral of the stated dimensions and the opens remain dense. V1's Segre construction makes translation linear and descent keeps the ambient dimension fixed. After geometric base change each twist is linearly isomorphic to the original configuration. Hence component degrees and the degree bounds by dimension for the deletions are uniform. Apply [48] separately to the closures and the deleted cycles. The change of center costs $O(q^{r-1})$ for $r\ge1$. A geometrically integral zero-dimensional closure is a rational point with no proper nonempty deletion.
+
+If retaining [32]'s explicit bound, spread finite homogeneous defining systems for the finitely many component closures as well. After shrinking the base these cut out the fibers scheme-theoretically with bounded degrees. Linear changes preserve the bound over the algebraic closure. To descend, take bases of the descended homogeneous ideal pieces in degrees $i\le\delta$. Each has dimension at most $\binom{N+i}{i}$ and generation as an ideal sheaf can be checked after field extension. This bounds the number of equations without assuming that individual chosen equations descend.
+
+For a permitted Frobenius value $c$, twisting by $-c$ makes all $|C/C_0|$ components rational since the action on their labels is translation modulo the geometric image $C_0$. Count their disjoint opens and divide by the $|C|$ rational lifts per matching base point. This yields $q^r/|C_0|+O(q^{r-1/2})$ uniformly. The phase is nontrivial on $C_0$, so its sum over the coset is zero and the main terms cancel. Multiplication by the residue-class volume $q^{-\dim X}$ gives the required $O(q^{-3/2})$ scale. The finite cover and ambient data stay fixed as the prime and twist vary.
+
+**Recommendation.** Cite [48, Thm. 1 and Lemma 1] in Step 4 and specify degrees by dimension. Bounded presentations give a second justification. Their omission alone does not invalidate the uniform estimate.
+
+## MC-05 · [§5, p. 33](https://arxiv.org/pdf/2612.37749v1#page=33)
+
+**Source.** [70] cites Shalika–Tschinkel, [Comm. Pure Appl. Math. 69 (2016), 693–733](https://doi.org/10.1002/cpa.21572). I checked [arXiv:1501.02399v1](https://arxiv.org/pdf/1501.02399v1#page=10) and the NYU author copies [gen9](https://math.nyu.edu/~tschinke/papers/yuri/14gennil/gen9.pdf) and [gen10](https://math.nyu.edu/~tschinke/papers/yuri/14gennil/gen10.pdf). The Wiley typeset text was inaccessible. In §2.11 (gen9 p. 10, arXiv and gen10 pp. 10–11), exp and log are inverse polynomial maps for strictly upper triangular and upper unitriangular matrices. For a “(connected)” unipotent linear group embedded over $F$, the logarithmic image is identified with its Lie algebra. The passage does not explicitly give both directions for arbitrary closed subgroups.
+
+**Extra step and precise replacement.** Add Milne, [Algebraic Groups, corrected 5 October 2021, marked as published by CUP 2022](https://www.jmilne.org/math/Books/iAG2022.pdf#page=300), Cor. 14.7 and §14d, especially pp. 289–291. For any closed algebraic $F$-subgroup $H$ of $N$, Cor. 14.7 gives unipotence. In characteristic zero the naturality diagram before Prop. 14.32 and that proposition identify $H$ as a scheme with its Lie space inside the exponential coordinates of $N$. In particular it is geometrically connected. Conversely an $F$-Lie subalgebra is a closed linear subspace stable under the finite Baker–Campbell–Hausdorff product and negation by Prop. 14.36 and Thm. 14.37. Its exponential is therefore a closed algebraic subgroup with the prescribed Lie algebra. This also justifies forming $N_k=\exp(\mathfrak n_k)$ in §5. The claim concerns algebraic subgroups, with no assertion about topologically closed subgroups of local points.
+
+## MC-10 · [Lemma 4.1, pp. 27–28](https://arxiv.org/pdf/2612.37749v1#page=27) and [Corollary 6.4, pp. 38–39](https://arxiv.org/pdf/2612.37749v1#page=39)
+
+**Source and scope.** This is an internal citation. The paragraph introducing transported heights selects (H) and (G). Equation (4.2) controls the difference of transported heights uniformly in the rational point and adelic translate as the right multiplier approaches one, with bounded difference on compact sets. Corollary 6.4 invokes it twice in (S) with trivial torus. V1 already supplies the boundary linearizations fixing canonical sections (Prop. 1.1, Step 4 and following discussion), continuous metrics induced by models outside a finite exceptional set (§1, pp. 17–19), and the good-place model setup (§3, p. 22).
+
+**Suggested insertion.** For the unipotent case take $y\in N(\mathbb A)$ and right multiplier $h\in N(\mathbb A)$. For each boundary bundle set
+$$
+R_{j,v}(x,h_v)=\frac{\|e\cdot h_v\|_v}{\|e\|_v},\qquad 0\ne e\in\mathcal O(D_j)_x.
+$$
+The ratio is frame-independent, positive and continuous on $X(F_v)\times N(F_v)$, including above the boundary where the canonical section vanishes. On the open group, invariance of that section gives
+$$
+u_j(yh)-u_j(y)=-\sum_v\log R_{j,v}(y_v,h_v).
+$$
+Spread the action, bundles and linearizations compatibly with the model metrics outside one finite set. Properness extends $x$ to an integral point and each integral multiplier acts by an isomorphism of the fiber lattices, so the ratio is one there. A compact set of multipliers lies in the integral subgroups outside a common finite set. At the remaining places compactness of $X(F_v)$ gives a uniform bound and uniform convergence of the logarithms to zero as $h\to1$. The same follows for $\log H=\sum_j\kappa_j u_j$ by (1.7).
+
+The compact bound enlarges the box and bounds the multiplicative change of $H^{-1}$. Small translations then give equicontinuity for continuous tests using the enlarged-box bound. The indicator itself need not be continuous. Compare v1 pp. 44 and 50, where the boundary argument is invoked directly. This addition leaves the rest of the (H)/(G) comparison and the separate character relations of §7 unchanged.
