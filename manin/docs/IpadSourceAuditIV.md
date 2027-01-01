@@ -1,0 +1,72 @@
+# iPad source audit IV · Torus boxes to rational unfolding
+
+[Issue 2](https://github.com/rtakloo/formalization/issues/2) · [v1 PDF](https://arxiv.org/pdf/2612.37749v1) · [ArithmeticProgress A75–A77][progress]
+
+**Verdict.** The signs and scalar factors agree under the identifications below. The pinned statements support three conditional reductions. They leave open the construction of compatible adelic data and the final specialization to (8.3). No assumption of the rational sum estimate itself surfaced. Two easier-to-miss inputs are the ideal means inside a window and the full Jacobian identity inside the coordinate input.
+
+I read the six modules and progress entries at arithmetic commit `62a6846995337da89ed1150113d44e167e342fae`, still the arithmetic tip at comparison. Names below are in `Manin`. This is source inspection only. I did no Lean build, elaboration or axiom check. A separate reader compared the pinned declarations with the PDF independently, including the conjugation bars, measure factors, change of variables, final specialization, window and lattice premises. We agreed on those findings.
+
+## Coordinate and measure dictionary
+
+Use v1 §7, pp. 39–41. Lean's boundary index I corresponds to manuscript J, K i to the branch field Fⱼ, and the log coordinates indexed by Lean J to a basis of invariant characters. In Unfold, G is T(F), A is T(𝔸), N is N(𝔸), Y is the open group and Z is X(𝔸). Identify W with the real Picard dual.
+
+* In (7.1) take j = (pr,V_D). Coordinate measure pushes to i_T dt dℓ, with dt giving Pic(X)∨ covolume one and i_T = [Pic(X) : Λ_D]. The limit requires every component of j⁻¹(t,0) to tend to +∞. Escape in norm alone is insufficient.
+* In (7.2), V_D u = ℓ_T(a), pairing with m by −log |aᵐ|, and H = exp(κ·u). The section uses exp(−t/[F:ℚ]) at infinity. The quotient by rational counting measure has d[a] = dc dℓ.
+* In (7.3), dν = H⁻¹ d×a dn and dνᵥ = λᵥ(M_T)dω_H,ᵥ. Keep local factors at infinity equal to one. The residue enters the limit, with no additional residue in dν.
+
+## A75 · [Rows][rows] and [Product][product]
+
+**Local expansion — Lemma 8.3, pp. 43–44, using §3, pp. 22–25.** `UnitaryTorusLocalLaw` (Rows 25) already bounds the error on every measurable set, separately for the ordinary and twisted laws in `UnitaryTorusPresentation` (Product 135). The prediction is a unit atom at zero plus a term at +(log qᵥ)eⱼ for each prime above v of equal absolute norm, weighted by the direct phase divided by qᵥ. `unitary_torus_local_estimate` (38) converts set bounds δ to a variation bound 4δ by partitioning real and imaginary signs. Variation control conversely bounds each set. Thus the geometric content of the O(qᵥ^(−3/2)) estimate is already supplied. Record Frobenius branch counting, Lang–Weil uniformity and the codimension-two error as realization obligations. On p. 43 replace “mass at zero is one” by “the reference set G(𝔬ᵥ) has mass one by (7.3), and any remaining zero-fiber contribution is included in the error.” Only the reference subset has the exact normalization in the presentation.
+
+**Ideal rows — (8.1) and Lemmas 8.1, 8.3, pp. 41–43.** `unitary_torus_trivial_rows`, `unitary_torus_rows` and `unitary_torus_rows_window` (73, 120, 156) separate ordinary counts from twisted means. Supply descent on the rational diagonal, the archimedean image in the chosen section, triviality on the integral subgroup and the contact representative divided by qⱼ of a uniformizer lying in that subgroup. The valuation convention in `NarrowUniformizer` uses multiplicative ofAdd(−1) for order +1. This gives χⱼ(𝔮), without inversion. The selected case means every pullback is trivial and gives residues with omitted Euler factors removed. Otherwise at least one mean vanishes. Record the cocharacter and unit comparisons as geometry.
+
+**Scope of the mean.** [Windows][windows] 30, `UnitaryTorusWindow`, contains `UnitaryWindowResult` ([UnitaryFamily][family] 15), both direct and conjugate normalized ideal means. `unitary_torus_window_row` uses the direct one. Taking a window in Rows 120 or Product 151 therefore already takes the analytic conclusion at this stage. Separately, `unitary_torus_idele_window` and Rows 156 supply windows for a fixed twist under descent, archimedean compatibility, local compactness and the Voight, general Tate and Kato inputs below. Starting from prescribed places S, choose R,T and exponents with S ⊆ R ⊆ T, then allow every U containing T. Record this separate route and choose U before enumerating its complement. No simultaneous conductor cutoff over all twists follows.
+
+**Products — Lemmas 3.3 and 8.3, pp. 24–25, 43–44.** `unitaryTorusPhase` (34) evaluates on the class divided by the section of its logarithm. `UnitaryTorusPresentation` requires the actual restricted-product pushforward, reference mass one with zero increment and trivial phase, exceptional finite factors, and pointwise height-vector and twisted-test factorizations. For selected twists it also requires extension agreement everywhere on the open orbit and `UnitaryTorusPeyre` (40). The latter supplies the measure, test and raw local factors and Artin/residue identities. By (2.2), pp. 19–20, and (7.3), λᵥ(P_X) = ∏ⱼ ζ_Fⱼ,ᵥ(1)/λᵥ(M_T) and ρ_P_X = ∏ⱼ ρ_Fⱼ/ρ_M_T. Thus `unitary_torus_peyre_factors` (61) converts the product to ρ_M_T ∫φeχ dω_H. Record this as cancellation conditional on those identities.
+
+`unitary_torus_product` (180) derives the translated box bound and product limit. `unitary_torus_box` (228) uses separating compact coordinates, presentations for all coordinate products and a measurable bounded selected extension to pass to continuous φ. For fixed twist and compactly supported continuous ψ the bound is C‖φ‖ for all translates, with zero limit off E. Retain that quantifier order. Use the ordinary box bound and unit modulus when a common majorant is needed.
+
+## A76 · [Fourier][fourier] and [QuotientTest][quotient]
+
+**Conjugation and mass — Lemma 7.1, p. 41, Proposition 8.4, p. 44.** `unitaryTorusFourierTest` and `unitaryTorusFourierCoeff` (21, 26) use positive θ and ∫Φχ⁻¹ d[a]. Both overbars on p. 44 are visible in the rendered PDF and disappear in text extraction. Preserve them. `unitary_torus_fourier_orthogonality`, `unitary_torus_fourier_coeff` and `unitary_torus_fourier_haar` (34, 69, 102) give the diagonal coefficient mass(dc) ∫ψ_T dℓ under the chart hypotheses. Do not normalize dc to probability.
+
+`unitary_torus_fourier_scale` (126) takes the mass relation. `unitary_torus_fourier_measure` (144) derives i_T ρ_M_T = s_T mass(dc) using two counting disintegrations on the same chart, compactness, canonical measure transport, index identification and Ono's formula. Identify the two finite types with H¹(F,M_T) and Ш¹(F,T), respectively. Check that the base measure includes |disc F|^(−dim T/2) exactly once and that Tamagawa on the kernel is dc/ρ_M_T. Keep those identifications and the [published normalization][loyy] as inputs.
+
+**Jacobian and density — (7.1–2), p. 40 and Proposition 8.4, p. 44.** `unitary_torus_quotient_test` (373) needs the counting chart, scalar, Jacobian, logarithm compatibility, compact kernel and character separation, finite E, extension control, presentations for every twist and the lifted limit condition. `torusSlab_box_test` and `torusSlab_limit` use ψ(pr w)ψ_T(V_D w), compact by j, then character approximation on a fixed compact log slab with the ordinary bound controlling errors. This yields the smoothed limit for arbitrary compactly supported continuous Φ.
+
+Narrow A76's “with the A69 Jacobian index.” `unitary_torus_quotient_measure` (509, especially 544–545) **takes** hjac, the pushforward by j equal to Λ.index times dt × volume. [Lattice][lattice] 163–201, `UnitaryTorusCoordinateInput` and `unitary_torus_covolume`, already assume the general split-map pushforward and specialize it using a section and cardinal identity. Supply that result independently, reindex the sum coordinates, package the same map as j, identify dt and reconcile Nat.card H with Λ.index. Record A76 as using the A68 normalization with a supplied A69-shaped change of variables.
+
+**Finite factors — Lemma 8.2, pp. 42–43.** `unitary_torus_fourier_brauer` (183) assumes B ≃ ker r, a surjection p from that kernel to E, evaluation compatibility and multiplicativity, and the locus identification. It proves (#ker p)∑χ eχ = (#B)1_BM. Supply the boundary pullback kernel via purity and the lattice sequence, the [evaluation theorem][lough] restricted to that kernel, and extension to X(𝔸). Identify #ker p = s_T and #B = β(X), hence β = s_T #E. Record the finite identity separately from these geometric claims.
+
+## A77 · [Bump][bump] and [Unfold][unfold]
+
+**Bump — Proposition 8.4, pp. 44–45.** `unitary_torus_counting_injective`, `unitary_torus_periodize`, `unitary_torus_selected_neighborhood` and `unitary_torus_bump` (32, 40, 121, 149) use the counting chart, closed discrete countable diagonal, locally compact Hausdorff group, positive measure finite on compacts and finite selected group. Finite order gives a common kernel neighborhood. The periodized integral-one bump has coefficient one for each selected character. `unitary_torus_unfold_ae` and `unitary_torus_unfold` (191, 225) use the chart and integrability, with inversion reindexing to γk. Retain counting measure and the integrability checks when instantiating them.
+
+**Motion — (7.2–3), p. 40 and pp. 44–45.** `UnitaryTorusOrbit` (24) supplies a measurable pair chart, positive density w, action compatibility and conjugation transport. For n′ = knk⁻¹ the differential is dn′ = δ(k) dn, so the pushforward of dn is δ(k)⁻¹ dn. Right motion in pair coordinates uses inverse conjugation. `unitary_torus_jacobian` (52) gives convergence of the modulus to one. Supply the determinant/Haar formula separately. [Motion][motion] 18, `LocalMetricRatios`, requires finite sums of log positive continuous ratios on compact translation sets for (u,−log w). Verify via the linearizations and good-place invariance. In `torusMotion` and `torusPerturbation` (202, 227), exp(−Δ(−log w)) = w(moved)/w. Keep this sign.
+
+**Endpoint — (8.3), p. 44.** `unitary_torus_partial` (590–611) takes hbox on the open measure, plus hlimit for every Φ, exactly the smoothed input in shape. Its filter is abstract. The approach condition enters when supplying hlimit. Positivity and enlargement in `torusBox_bound` and `torusUniform` (447, 509) yield fiber integrability, summability of the integrals and a uniform rational bound. The resulting limit is s_T ∑χ (∫φeχ dω) ∫ψ dt. This is substantive removal of smoothing. Record A77 as conditional on the smoothed limit.
+
+To mark Proposition 8.4 applied, connect Product 180 and QuotientTest 509 with the same ν, j, quotient measure, section, boundary map, extensions and translations. Prove w(γ,n) = H(γn)⁻¹ on the rational slices. An ambient almost-everywhere equality alone need not restrict to them. Match the test with pr(u(γn))−t, since rational γ does not make γn rational for adelic n. Then integrate Fourier 183 against φ with the finite sum, measurability and integrability justified. No such combined application was located at the pin. Keep Corollary 8.5 (p. 45, N trivial) and §9 separate.
+
+## Editions and limits
+
+* [LOYY, Algebra & Number Theory 18 (2024)][loyy], pp. 590–591, Definitions 2.2 and 2.4 and Theorem 2.5, for number-field tori, compact norm-one quotient and Ono's mass ratio. I used this published statement of Ono, without checking the original paper.
+* [Loughran, JEMS 20 (2018)][lough], pp. 2566–2568, Lemma 4.1, (4.5), Theorem 4.5 and Corollary 4.6. For the torus use normalized algebraic classes, finite-order automorphic characters and localization duality. The rational quasi-trivial source has trivial evaluation kernel. Restriction to the boundary kernel still needs the v1 argument.
+* [Voight, Quaternion Algebras, v1.0.7u, 5 August 2026][voight], pp. 421–422, (26.2.2) and Theorem 26.2.3 for ideal counts and residues. [Poonen, MIT 18.786, Spring 2015][tate], p. 34, Theorem 5.16(a,b) for elementary tensors and unitary characters, with norm twists excluded by positive-diagonal triviality for a nontrivial pullback. [Kato, arXiv:1406.0427v1][kato], p. 5, Theorem 3.1 with d = m = l = 1 for nonnegative coefficients, absolute convergence on Re s > 1 and meromorphic continuation to a neighborhood of Re s ≥ 1 with only a simple pole at 1 of positive residue. Apply to 1 + Re(cχ) for c = 0,1,i with the same deleted residue. These are comparison sources for the analytic inputs. I did not verify original Tate or Lang print editions, every imported analytic premise, or a Lean realization of the literature.
+
+[rows]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusRows.lean#L25
+[product]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusProduct.lean#L34
+[fourier]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusFourier.lean#L21
+[quotient]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusQuotientTest.lean#L373
+[bump]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusBump.lean#L32
+[unfold]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusUnfold.lean#L24
+[windows]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusWindows.lean#L30
+[lattice]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryActualTorusLattice.lean#L163
+[progress]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/docs/ArithmeticProgress.md#L634
+[family]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/UnitaryFamily.lean#L15
+[motion]: https://github.com/rtakloo/formalization/blob/62a6846995337da89ed1150113d44e167e342fae/manin/Manin/Motion.lean#L18
+[loyy]: https://msp.org/ant/2024/18-3/ant-v18-n3-p05-p.pdf
+[lough]: https://ems.press/content/serial-article-files/32325
+[voight]: https://jvoight.github.io/quat-book.pdf
+[tate]: https://math.mit.edu/~poonen/786/notes.pdf
+[kato]: https://arxiv.org/pdf/1406.0427
