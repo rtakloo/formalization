@@ -2714,7 +2714,32 @@ run_cmd do
     `Manin.unitary_actual_mix_cover,
     `Manin.unitary_actual_mix_mass,
     `Manin.entropy_auxiliary_weight_sum,
-    `Manin.entropy_auxiliary_stage_mass]
+    `Manin.entropy_auxiliary_stage_mass,
+    `Manin.hom_complex_limit,
+    `Manin.hom_complex_deviation_norm,
+    `Manin.hom_complex_deviation_ofReal,
+    `Manin.hom_complex_deviation_ge,
+    `Manin.hom_complex_deviation_le,
+    `Manin.hom_complex_deviation_iff,
+    `Manin.hom_complex_mean,
+    `Manin.hom_complex_mean_parts,
+    `Manin.hom_complex_split,
+    `Manin.hom_complex_replace,
+    `Manin.hom_complex_sum_ofReal,
+    `Manin.hom_complex_sum_bounded,
+    `Manin.hom_complex_sum_replace,
+    `Manin.hom_model_period,
+    `Manin.hom_model_period_real,
+    `Manin.hom_model_bound,
+    `Manin.hom_model_integrable,
+    `Manin.hom_model_parts,
+    `Manin.hom_model_measurable,
+    `Manin.hom_model_limits,
+    `Manin.hom_model_mean,
+    `Manin.hom_model_sum_replace,
+    `Manin.hom_model_example_period,
+    `Manin.hom_model_example_limit,
+    `Manin.hom_model_example_mean]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

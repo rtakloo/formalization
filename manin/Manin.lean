@@ -950,6 +950,7 @@ import Manin.EntropyAuxiliaryNormalization
 import Manin.HomBrauerBridge
 import Manin.HomOrbitFourier
 import Manin.HomPeriodApplication
+import Manin.HomPeriodComplex
 import Manin.UnitaryActualCuspWeights
 import Manin.UnitaryActualVolume
 import Manin.UnitaryActualCuspPartial

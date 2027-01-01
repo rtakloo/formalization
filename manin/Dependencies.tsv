@@ -3583,7 +3583,7 @@ hom-apply-nonneg	lemma	checked	Proposition 13.1	Manin.hom_apply_nonneg	hom-chara
 hom-apply-integral	lemma	checked	Proposition 13.1	Manin.hom_apply_integral	hom-character-shift,hom-unfold-integral,hom-density-shift	Use the original logarithm section for integrable complex tests
 hom-measure-normalization	data	open	Proposition 13.1	-	-	Identify the local additive Haar conventions, discriminant factor, character-lattice Lebesgue measure and Tamagawa mass exactly once
 hom-right-haar-data	data	open	Proposition 13.1	-	hom-measure-normalization,hom-density-cancel,hom-density-shift	Prove the actual right-Haar disintegration with the quotient probability, outside Tamagawa mass, horizontal determinant and height identity instead of assuming hd
-hom-period-model	data	open	Proposition 13.1	-	hom-period-eq,hom-lperiod-eq,hom-has-lift,hom-period-coset,hom-period-bounded,hom-orbit-fiber	Identify the abstract left quotient and inner integral with the rational stabilizer period and prove measurable section compatibility
+hom-period-model	data	open	Proposition 13.1	Manin.HomPeriodModel	hom-period-eq,hom-lperiod-eq,hom-has-lift,hom-period-coset,hom-period-bounded,hom-orbit-fiber	Identify the abstract left quotient and inner integral with the rational stabilizer period and prove measurable section compatibility
 hom-unfold-data	data	open	Proposition 13.1	-	hom-right-haar-data,hom-period-model,hom-apply-nonneg,hom-apply-integral	Realize the orbit and logarithm maps and section-coordinate identities a0(y)-l and h=κ(λz) in the manuscript
 hom-unfold-application	paper	open	Proposition 13.1	-	hom-unfold-data	Apply the conditional unfolding identities to the actual orbit and measure normalization in the manuscript
 hom-covers	paper	open	Remark 13.2	-	hom-unfold-application	Compare the measures on homogeneous spaces and on equivariant etale covers
@@ -3936,7 +3936,7 @@ entropy-trace-determined-by-base-reductions	lemma	checked	Proposition 30.2	Manin
 entropy-auxiliary-copy-record-trace	reduction	checked	Proposition 30.2	Manin.entropy_auxiliary_copy_record_trace	entropy-recorded-trace-eq-actual,entropy-aux-swap-earlier,entropy-aux-swap-original	After fixed auxiliary-tail exchange, copied local reductions reconstruct the swapped tail trace
 hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
 hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data,hom-orbit-fourier,hom-orbit-identification	Instantiate conditional Fourier identity (13.6) with actual Brauer evaluations, stabilizer Tamagawa weights and the adelic orbit partition
-hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound,hom-period-bump	Instantiate the conditional fixed-bump period replacement with actual quotient periods, measures and test functions
+hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound,hom-period-bump,hom-complex-model-mean,hom-complex-model-sum	Instantiate the conditional fixed-bump period replacement with actual quotient periods, measures and test functions
 hom-index-one	data	open	Proposition 15.1	-	adelic-data	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
 hom-brauer-sum-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_sum_split	-	A sum over Br_U is the sum over Br_X plus the sum over the other classes, with coefficient one on each class
 hom-brauer-card	lemma	checked	Proposition 15.1	Manin.hom_brauer_card	-	The two group orders differ by the index of Br_X in Br_U
@@ -4071,3 +4071,30 @@ unitary-actual-mix-cover	reduction	checked	§35	Manin.unitary_actual_mix_cover	u
 unitary-actual-mix-mass	reduction	checked	§35	Manin.unitary_actual_mix_mass	unitary-boxes-bound,unitary-volume-pos,unitary-mem-ray-box	Uniform reciprocal mass bound over all supported dyadic parents
 entropy-auxiliary-weight-sum	lemma	checked	§30	Manin.entropy_auxiliary_weight_sum	-	Normalized finite product auxiliary sample has total mass one for positive stage count
 entropy-auxiliary-stage-mass	lemma	checked	§30	Manin.entropy_auxiliary_stage_mass	-	Every fixed stage has the uniform mass one over T
+hom-real-equidistribution	paper	open	Theorem 14.4	Manin.HomRealEquidistribution	h-period-equi,hom-period-model	Theorem 14.4 for every real compactly supported test function
+hom-measurable-lift	data	open	Proposition 13.1	Manin.HomMeasurableLift	hom-period-model	Measurable lifts of the orbit and character coordinates
+hom-complex-limit	lemma	checked	Corollary 14.6	Manin.hom_complex_limit	-	Limit of the absolute deviation from the limits of both parts
+hom-complex-deviation-norm	lemma	checked	Corollary 14.6	Manin.hom_complex_deviation_norm	-	The complex deviation as a real deviation from zero
+hom-complex-deviation-real	lemma	checked	Corollary 14.6	Manin.hom_complex_deviation_ofReal	-	The complex deviation of real periods
+hom-complex-deviation-ge	lemma	checked	Corollary 14.6	Manin.hom_complex_deviation_ge	-	Bound the deviations of both parts by the complex deviation
+hom-complex-deviation-le	lemma	checked	Corollary 14.6	Manin.hom_complex_deviation_le	-	Bound the complex deviation by the sum of both parts
+hom-complex-deviation-iff	lemma	checked	Corollary 14.6	Manin.hom_complex_deviation_iff	hom-complex-deviation-ge,hom-complex-deviation-le	The complex limit is equivalent to both real limits
+hom-complex-mean	reduction	checked	Corollary 14.6	Manin.hom_complex_mean	hom-complex-limit,hom-complex-deviation-norm,hom-period-mean,hom-period-inputs,volume-bound,hom-period-multiplicity	Integrated deviation of complex periods tends to zero
+hom-complex-mean-parts	reduction	checked	Corollary 14.6	Manin.hom_complex_mean_parts	hom-complex-deviation-iff,hom-period-mean,hom-period-inputs,volume-bound,hom-period-multiplicity	The complex deviation limit from two real applications
+hom-complex-split	lemma	checked	(15.1)	Manin.hom_complex_split	hom-orbit-box-bound,hom-box-integrable,volume-bound,hom-period-multiplicity	Split a tested orbit sum into real and imaginary periods
+hom-complex-replace	reduction	checked	Corollary 14.6	Manin.hom_complex_replace	hom-complex-split,hom-period-replace-box,hom-period-inputs,volume-bound,hom-period-multiplicity	Exchange the complex period limit with the orbit sum and both integrals
+hom-complex-sum-real	lemma	checked	(15.1)	Manin.hom_complex_sum_ofReal	adelic-data	The unfolded sum for real periods
+hom-complex-sum-bounded	reduction	checked	(15.1)	Manin.hom_complex_sum_bounded	hom-period-inputs,hom-period-multiplicity,hom-orbit-box-bound,hom-box-integrable,hom-test-box,hom-test-measurable,hom-brauer-data,hom-brauer-orbits,adelic-data	Absolute convergence and uniform bound for complex periods
+hom-complex-sum-replace	reduction	checked	Proposition 15.1	Manin.hom_complex_sum_replace	hom-complex-replace,hom-period-inputs,hom-period-multiplicity,hom-class-pairing,hom-test-box,hom-test-measurable,hom-period-one,hom-brauer-data,hom-brauer-orbits,adelic-data,deep	Replace complex periods by their mean in the unfolded sum
+hom-model-period	reduction	checked	(13.3)	Manin.hom_model_period	hom-fiber-iff,hom-period-translate,hom-period-model	The quotient period is the integral at every lift
+hom-model-period-real	reduction	checked	(13.3)	Manin.hom_model_period_real	hom-model-period,hom-period-model	Agreement with the real period
+hom-model-bound	reduction	checked	(13.3)	Manin.hom_model_bound	hom-model-period,hom-period-model	Bound the periods by the test function
+hom-model-integrable	reduction	checked	(13.3)	Manin.hom_model_integrable	hom-period-model	Integrability of bounded tests on each coset
+hom-model-parts	reduction	checked	(13.3)	Manin.hom_model_parts	hom-model-period,hom-model-integrable,hom-period-model	Real and imaginary parts of the quotient period
+hom-model-measurable	reduction	checked	(13.3)	Manin.hom_model_measurable	hom-model-period,hom-measurable-lift,hom-period-model	Joint measurability of the periods from measurable lifts
+hom-model-limits	reduction	checked	Theorem 14.4	Manin.hom_model_limits	hom-model-parts,hom-real-equidistribution,hom-period-model	Limits and means of both parts of a complex test function
+hom-complex-model-mean	reduction	checked	Corollary 14.6	Manin.hom_model_mean	hom-complex-mean,hom-model-limits,hom-model-bound,hom-real-equidistribution,hom-period-inputs,volume-bound,hom-period-multiplicity,hom-period-model	Corollary 14.6 for complex test functions from Theorem 14.4 for real ones
+hom-complex-model-sum	reduction	checked	Proposition 15.1	Manin.hom_model_sum_replace	hom-complex-sum-replace,hom-model-limits,hom-model-bound,hom-model-measurable,hom-measurable-lift,hom-real-equidistribution,hom-period-inputs,hom-brauer-data,hom-brauer-orbits,hom-period-model,adelic-data	Replace the periods of a complex test function by its mean
+hom-model-example-period	lemma	checked	Corollary 14.6	Manin.hom_model_example_period	hom-model-period	Period of the one-orbit example
+hom-model-example-limit	lemma	checked	Corollary 14.6	Manin.hom_model_example_limit	hom-model-period	Equidistribution at infinity in the example
+hom-model-example-mean	lemma	checked	Corollary 14.6	Manin.hom_model_example_mean	hom-complex-model-mean,hom-model-example-period,hom-model-example-limit	Apply the complex corollary to the example
