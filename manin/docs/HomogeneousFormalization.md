@@ -101,6 +101,22 @@ Premises of [HomogeneousAudit.md](HomogeneousAudit.md): P1 is reduced to (13.5) 
 
 Proposed import lines: `Manin.HomHaar` followed by Domain, Exist, Forced, Formula, Kernel, Modulus, Orbit, Period, Sign, Unfold, Unique. `hom-right-haar-data` stays `open` and may list `disintegration`, `formula_nonneg`, `formula_integral` and `kernel_exists_unique` as partial inputs.
 
-## In progress
+## Part C. One combined theorem (checked and independently reviewed)
 
-HomHaarCombined (one theorem with the supplied parts filled in) is written and under review. It is not part of this checkpoint.
+`Manin/HomHaarCombined.lean` states (13.4) with everything that Part B supplies already filled in: the coordinates of the orbit, the normalized kernel measure `homHaarKernel`, its left Γ-invariance, and τ ≠ 0.
+
+| Theorem (prefix `hom_haar_`) | Statement |
+|---|---|
+| `kernel_spec`, `kernel_eq` | `homHaarKernel` is the one right-invariant kernel measure, finite on compact sets, compatible with da and d_r h |
+| `combined_nonneg`, `combined_integral` | (13.4) for nonnegative and for absolutely integrable complex tests |
+| `combined_real`, `combined_complex` | The same with the repository's `homPeriod`, which takes real tests; complex tests use real and imaginary parts |
+| `combined_domain` | A fundamental domain F of Γ in G exists, given D |
+| `model` | An instance with every hypothesis proved: H = ℝ², L the first coordinate, Γ = ℤ, infinite orbit, τ = 1 |
+
+The setting is: G Polish; H Polish and locally compact; Y standard Borel; A locally compact, second countable and Hausdorff. The reviewer judges this suitable for adelic points, but no adelic instance is proved.
+
+The hypotheses that remain are those of Part B. Equation (13.5) is still assumed, and left Γ-invariance of dg is assumed in place of left invariance of the kernel measure.
+
+Review: the same reviewer as Parts A and B; Lean check exit 0 with no warnings; 13 axiom prints with only `propext`, `Classical.choice`, `Quot.sound`. Notes: `model` is abelian, so it does not test the modulus, the order k t(r), the side of the quotient, or an exponent that varies along H. The reviewer's ax+b model tests these for `formula_nonneg` and `formula_integral`, but not for the combined theorems. `homHaarKernel` takes the section t as an argument; that it does not depend on t follows from `section` and uniqueness but is not stated as a lemma.
+
+Proposed import line: `Manin.HomHaarCombined`.
