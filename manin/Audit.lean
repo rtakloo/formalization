@@ -2107,3 +2107,7 @@ run_cmd do
 #print axioms Manin.unitary_mark_final_norm
 #check Manin.unitary_mark_final_box_collision
 #print axioms Manin.unitary_mark_final_box_collision
+#check Manin.unitary_actual_mix_margins
+#print axioms Manin.unitary_actual_mix_margins
+#check Manin.unitary_actual_mix_cover_margins
+#print axioms Manin.unitary_actual_mix_cover_margins

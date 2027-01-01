@@ -1877,3 +1877,5 @@ unitary-mark-final-support-collision	reduction	checked	§§32,34	Manin.unitary_m
 unitary-final-support-collision-norm	lemma	checked	§34	Manin.unitary_final_support_collision_norm	-	Specialize excluded-support collision to the residual norm product
 unitary-mark-final-norm	lemma	checked	§34	Manin.unitary_mark_final_norm	unitary-mem-ray-box,unitary-interval-subset	Bound residual background norm on every frozen final-cell box from the prior margin
 unitary-mark-final-box-collision	reduction	checked	§34	Manin.unitary_mark_final_box_collision	unitary-mark-final-norm,unitary-mark-final-collision	Apply collision decay on the exact final-box witness used for marked comparison
+unitary-actual-mix-margins	lemma	checked	§35	Manin.unitary_actual_mix_margins	-	Choose one positive admissibility margin for every bounded-offset parent and frozen mesh-left scale
+unitary-actual-mix-cover-margins	reduction	checked	§35	Manin.unitary_actual_mix_cover_margins	unitary-actual-mix-cover,unitary-actual-mix-margins	Apply the actual dyadic cover to obtain common margins before target and mesh
