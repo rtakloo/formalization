@@ -25,7 +25,8 @@ theorem hom_local_trace_dual_span :
   rw [← h]
   rfl
 
-/-- The fractional norm of the trace dual of the ring of integers is the inverse discriminant. -/
+/-- The fractional norm of the trace dual of the ring of integers is the inverse absolute
+discriminant. -/
 theorem hom_local_trace_dual_norm :
     FractionalIdeal.absNorm (FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K)) *
       |(discr K : ℚ)| = 1 := by
