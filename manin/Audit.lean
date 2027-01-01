@@ -2204,7 +2204,40 @@ run_cmd do
     `Manin.big_pack_open_windows,
     `Manin.big_pack_apply,
     `Manin.big_section_finite,
-    `Manin.big_counting]
+    `Manin.big_counting,
+    `Manin.schubert_affine_open,
+    `Manin.schubert_affine_inter,
+    `Manin.schubert_height_image,
+    `Manin.schubert_count,
+    `Manin.schubert_weyl,
+    `Manin.schubert_cell_injective,
+    `Manin.schubert_cell_range,
+    `Manin.schubert_word_telescope,
+    `Manin.schubert_transition,
+    `Manin.schubert_product_invariant,
+    `Manin.schubert_word_map,
+    `Manin.schubert_boundary_mk,
+    `Manin.schubert_coset_right_one,
+    `Manin.schubert_coset_right_mul,
+    `Manin.schubert_last_product,
+    `Manin.schubert_word_right_one,
+    `Manin.schubert_word_right_mul,
+    `Manin.schubert_word_equivariant,
+    `Manin.schubert_boundary_right,
+    `Manin.schubert_pairing,
+    `Manin.schubert_word_reverse,
+    `Manin.schubert_beta_root,
+    `Manin.schubert_beta_coroot,
+    `Manin.schubert_inverse_pairing,
+    `Manin.schubert_prefix_pairing,
+    `Manin.schubert_reflection_step,
+    `Manin.schubert_weight_zero,
+    `Manin.schubert_string,
+    `Manin.schubert_transverse,
+    `Manin.schubert_order,
+    `Manin.schubert_coefficients,
+    `Manin.schubert_gamma,
+    `Manin.schubert_anderson]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4547,3 +4580,36 @@ run_cmd do
 #check Manin.big_pack_apply
 #check Manin.big_section_finite
 #check Manin.big_counting
+#check Manin.schubert_affine_open
+#check Manin.schubert_affine_inter
+#check Manin.schubert_height_image
+#check Manin.schubert_count
+#check Manin.schubert_weyl
+#check Manin.schubert_cell_injective
+#check Manin.schubert_cell_range
+#check Manin.schubert_word_telescope
+#check Manin.schubert_transition
+#check Manin.schubert_product_invariant
+#check Manin.schubert_word_map
+#check Manin.schubert_boundary_mk
+#check Manin.schubert_coset_right_one
+#check Manin.schubert_coset_right_mul
+#check Manin.schubert_last_product
+#check Manin.schubert_word_right_one
+#check Manin.schubert_word_right_mul
+#check Manin.schubert_word_equivariant
+#check Manin.schubert_boundary_right
+#check Manin.schubert_pairing
+#check Manin.schubert_word_reverse
+#check Manin.schubert_beta_root
+#check Manin.schubert_beta_coroot
+#check Manin.schubert_inverse_pairing
+#check Manin.schubert_prefix_pairing
+#check Manin.schubert_reflection_step
+#check Manin.schubert_weight_zero
+#check Manin.schubert_string
+#check Manin.schubert_transverse
+#check Manin.schubert_order
+#check Manin.schubert_coefficients
+#check Manin.schubert_gamma
+#check Manin.schubert_anderson

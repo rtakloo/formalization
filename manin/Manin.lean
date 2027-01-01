@@ -886,3 +886,10 @@ import Manin.BigDeleteApply
 import Manin.BigPackApply
 import Manin.BigSectionFinite
 import Manin.BigCounting
+import Manin.SchubertOpen
+import Manin.SchubertCell
+import Manin.SchubertWord
+import Manin.SchubertRoot
+import Manin.SchubertString
+import Manin.SchubertOrder
+import Manin.SchubertAnderson

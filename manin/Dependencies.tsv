@@ -3509,3 +3509,40 @@ big-pack-open-windows	lemma	checked	Theorem 10.1	Manin.big_pack_open_windows	-	I
 big-pack-apply	reduction	checked	Theorem 10.1	Manin.big_pack_apply	big-coefficient-volume,big-residue-pos,big-place-zeta-pos,big-arithmetic-volume,big-pack-open,big-finite-balls-of-packing,big-pack-open-windows,big-pack-coset-finite,big-delete-apply	Use the ambient packing to construct both finite windows and the needed distortion estimate
 big-section-finite	lemma	checked	Theorem 10.1	Manin.big_section_finite	-	Pull a compact set back through the adelic section to the discrete rational subgroup
 big-counting	reduction	checked	Theorem 10.1	Manin.big_counting	big-section-finite,big-pack-apply,big-arithmetic-rational,big-split-of-sharp-places,big-arithmetic-mass	Derive the counting asymptotic and positive summable fiber coefficients from arithmetic data and split charts
+schubert-affine-open	lemma	checked	Corollary 12.1	Manin.schubert_affine_open	-	Produce a rational point in a principal affine open over an infinite field
+schubert-affine-inter	lemma	checked	Corollary 12.1	Manin.schubert_affine_inter	schubert-affine-open	Meet two principal opens simultaneously
+schubert-height-image	lemma	checked	Corollary 12.1	Manin.schubert_height_image	-	Transport each height window along the orbit parametrization
+schubert-count	lemma	checked	Corollary 12.1	Manin.schubert_count	schubert-height-image	Preserve finiteness and the asymptotic with the same constant
+schubert-weyl	lemma	checked	Corollary 12.1	Manin.schubert_weyl	-	Collapse the double Weyl orbit to the left orbit under the conjugation condition
+schubert-cell-injective	lemma	checked	Corollary 12.1	Manin.schubert_cell_injective	big-projection-eq	Trivial stabilizer gives injectivity of the orbit parametrization
+schubert-cell-range	lemma	checked	Corollary 12.1	Manin.schubert_cell_range	big-projection-eq	Identify the cell from the parabolic factorization
+schubert-word-telescope	lemma	checked	Corollary 12.1	Manin.schubert_word_telescope	-	Cancel the internal factors in a change of word
+schubert-transition	lemma	checked	Corollary 12.1	Manin.schubert_transition	-	Construct an allowed change of representatives
+schubert-product-invariant	lemma	checked	Corollary 12.1	Manin.schubert_product_invariant	schubert-word-telescope,big-projection-mul	Check the ordered product modulo the left parabolic
+schubert-word-map	lemma	checked	Corollary 12.1	Manin.schubert_word_map	schubert-product-invariant	Evaluate the descended product on a representative
+schubert-boundary-mk	lemma	checked	Corollary 12.1	Manin.schubert_boundary_mk	-	Read boundary membership on representatives
+schubert-coset-right-one	lemma	checked	Corollary 12.1	Manin.schubert_coset_right_one	-	Right multiplication by the identity on the coset space
+schubert-coset-right-mul	lemma	checked	Corollary 12.1	Manin.schubert_coset_right_mul	-	Compose right translations on the coset space in order
+schubert-last-product	lemma	checked	Corollary 12.1	Manin.schubert_last_product	-	Compute the product after right multiplication of the final letter
+schubert-word-right-one	lemma	checked	Corollary 12.1	Manin.schubert_word_right_one	-	Right multiplication by the identity on the word quotient
+schubert-word-right-mul	lemma	checked	Corollary 12.1	Manin.schubert_word_right_mul	-	Compose right translations on words in order
+schubert-word-equivariant	lemma	checked	Corollary 12.1	Manin.schubert_word_equivariant	schubert-last-product,schubert-product-invariant	Intertwine the last factor action with right translation of the product
+schubert-boundary-right	lemma	checked	Corollary 12.1	Manin.schubert_boundary_right	-	Preserve each boundary set under the Borel action
+schubert-pairing	lemma	checked	Corollary 12.1	Manin.schubert_pairing	-	Move the inverse Weyl action from the weight to the coroot
+schubert-word-reverse	lemma	checked	Corollary 12.1	Manin.schubert_word_reverse	-	Reverse a reflection product to obtain the inverse
+schubert-beta-root	lemma	checked	Corollary 12.1	Manin.schubert_beta_root	-	Describe the transformed root of the chosen letter
+schubert-beta-coroot	lemma	checked	Corollary 12.1	Manin.schubert_beta_coroot	-	Transport the coroot with the contravariant map
+schubert-inverse-pairing	lemma	checked	Corollary 12.1	Manin.schubert_inverse_pairing	schubert-pairing	Pair the inverse prefix with the current simple coroot
+schubert-prefix-pairing	lemma	checked	Corollary 12.1	Manin.schubert_prefix_pairing	schubert-word-reverse,schubert-inverse-pairing	Compute the coefficient from the reversed prefix
+schubert-reflection-step	lemma	checked	Corollary 12.1	Manin.schubert_reflection_step	schubert-inverse-pairing	Compute the difference of successive weights
+schubert-weight-zero	lemma	checked	Corollary 12.1	Manin.schubert_weight_zero	-	A covector vanishes on vectors of different weight
+schubert-string	lemma	checked	Corollary 12.1	Manin.schubert_string	schubert-weight-zero	Compute the lowest nonzero exponent of the extremal coordinate
+schubert-transverse	lemma	checked	Corollary 12.1	Manin.schubert_transverse	-	Keep this order under a change of frame by units at zero
+schubert-order	lemma	checked	Corollary 12.1	Manin.schubert_order	schubert-string,schubert-transverse,schubert-prefix-pairing	Recover the boundary order from the root curve data
+schubert-coefficients	lemma	checked	Corollary 12.1	Manin.schubert_coefficients	schubert-order	Combine the transverse calculation with the log canonical formula
+schubert-gamma	lemma	checked	Corollary 12.1	Manin.schubert_gamma	-	Identify the reversed suffix root with the forward prefix root
+schubert-anderson	lemma	checked	Corollary 12.1	Manin.schubert_anderson	schubert-gamma	Compute the coefficients from the reversed Bott–Samelson model
+schubert-anderson-input	literature	reference	Anderson Lemma 4.2 and Appendix A	-	-	Bott–Samelson coefficients over an algebraically closed field with the reversed word and the character minus lambda
+schubert-geometry	data	open	Corollary 12.1	-	schubert-word-equivariant,schubert-boundary-right,schubert-cell-injective,schubert-cell-range	Construct the Bott–Samelson resolution and its action, identify its open cell, boundary divisors and Picard basis over the ground field
+schubert-coefficient-model	data	open	Corollary 12.1	-	schubert-geometry,schubert-anderson-input,schubert-anderson,schubert-coefficients,schubert-prefix-pairing	Realize the actual root strings or cited coefficient formulas, pullback of the metrized line bundle and log canonical coefficients on the geometric resolution
+schubert-split-application	paper	open	Corollary 12.1	-	schubert-geometry,schubert-coefficient-model,schubert-count,schubert-affine-open,big-theorem,big-arithmetic-model	Apply Theorem 10.1 on the actual split cell and identify the height, rational points and asymptotic constants
