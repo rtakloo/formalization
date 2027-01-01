@@ -1945,3 +1945,19 @@ run_cmd do
 #print axioms Manin.unitary_torus_quotient_test
 #check Manin.unitary_torus_quotient_measure
 #print axioms Manin.unitary_torus_quotient_measure
+#check Manin.unitary_torus_counting_injective
+#print axioms Manin.unitary_torus_counting_injective
+#check Manin.unitary_torus_periodize
+#print axioms Manin.unitary_torus_periodize
+#check Manin.unitary_torus_selected_neighborhood
+#print axioms Manin.unitary_torus_selected_neighborhood
+#check Manin.unitary_torus_bump
+#print axioms Manin.unitary_torus_bump
+#check Manin.unitary_torus_unfold_ae
+#print axioms Manin.unitary_torus_unfold_ae
+#check Manin.unitary_torus_unfold
+#print axioms Manin.unitary_torus_unfold
+#check Manin.unitary_torus_jacobian
+#print axioms Manin.unitary_torus_jacobian
+#check Manin.unitary_torus_partial
+#print axioms Manin.unitary_torus_partial

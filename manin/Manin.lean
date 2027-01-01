@@ -210,3 +210,5 @@ import Manin.UnitaryActualTorusRows
 import Manin.UnitaryActualTorusProduct
 import Manin.UnitaryActualTorusFourier
 import Manin.UnitaryActualTorusQuotientTest
+import Manin.UnitaryActualTorusBump
+import Manin.UnitaryActualTorusUnfold

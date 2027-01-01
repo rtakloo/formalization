@@ -643,6 +643,12 @@ Read remote bootstrap `3d35cbf720c9e8357c397b879adb71ed3bbb3617` under RUN and a
 
 Independent verification reran direct Lean checks, both module targets, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source, dependency, elaborated-type, axiom and Git whitespace reviews. The audit matched 1696 public theorem names in 1797 entries, checked 2852 direct references and audited 3750 distinct declarations in 3759 module entries, with 103 inventory entries. All eight new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
 
+## A77 · done · partial torus sum unfolding
+
+Read remote bootstrap `4e5da2b055cd271662abd5b4be1e45ff8866ef47` under RUN and arithmetic parent `516c475f11584d01ffb2d52d621dbd21563441cf`. `UnitaryActualTorusBump` proves a normalized periodized identity bump with coefficient one on the finite A72 selected group and exact rational unfolding under an independent counting chart. `UnitaryActualTorusUnfold` derives determinant modulus convergence, positive fixed-box domination, fiber integrability, absolute rational-point summability, uniform height/test perturbation and the partial-sum limit from A76's smoothed quotient conclusion. The geometric semidirect-product orbit, determinant/Haar identification, local metric ratios, Brauer image and actual height comparison remain explicit inputs. Independent mathematical source review found no circular premise.
+
+Independent verification reran direct Lean checks, both module targets, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source, dependency, elaborated-type, axiom and Git whitespace reviews. The audit matched 1704 public theorem names in 1805 entries, checked 2869 direct references and audited 3814 distinct declarations in 3823 module entries, with 103 inventory entries. All eight new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
 ## Queue replenishment proposals · for bootstrap coordinator
 
 - §3, v1 lines 1470–1560; prerequisites A62, A65, A66. Insert the inactive `I \ I′` zero atoms into the actual full finite row using the checked `validRow_missing` construction, preserving the active ideal series and its exact Euler convolution. Require the geometric local atom and phase identification as separate inputs; do not infer a volume limit. This is disjoint from A70–A77.
