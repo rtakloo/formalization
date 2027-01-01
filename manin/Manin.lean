@@ -948,6 +948,7 @@ import Manin.EntropyPositiveSupport
 import Manin.EntropyRecordDeterminacy
 import Manin.EntropyAuxiliaryNormalization
 import Manin.EntropyStageSlice
+import Manin.EntropyStageIndependence
 import Manin.HomBrauerBridge
 import Manin.HomOrbitFourier
 import Manin.HomPeriodApplication
@@ -965,3 +966,7 @@ import Manin.UnitaryActualMixMesh
 import Manin.UnitaryActualMixCover
 import Manin.UnitaryActualMixFrames
 import Manin.UnitaryContactVariation
+import Manin.UnitaryContactExpansion
+import Manin.HomPeriodComplexHeight
+import Manin.ReferenceFiniteLower
+import Manin.UnitaryContactBoxBridge

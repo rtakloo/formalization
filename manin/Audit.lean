@@ -2743,7 +2743,25 @@ run_cmd do
     `Manin.unitary_actual_mix_frames,
     `Manin.unitary_contact_variation,
     `Manin.entropy_auxiliary_stage_slice,
-    `Manin.entropy_auxiliary_original_slice]
+    `Manin.entropy_auxiliary_original_slice,
+    `Manin.unitary_contact_expansion,
+    `Manin.unitary_contact_term_bound,
+    `Manin.unitary_contact_product_bound,
+    `Manin.unitary_contact_power_summable,
+    `Manin.unitary_contact_prime_tail,
+    `Manin.unitary_contact_replacement,
+    `Manin.hom_height_sum_ofReal,
+    `Manin.hom_height_orbit_ofReal,
+    `Manin.hom_height_sum_one,
+    `Manin.hom_height_sum_split,
+    `Manin.hom_height_sum_abs,
+    `Manin.hom_height_orbit_split,
+    `Manin.hom_height_sum_replace,
+    `Manin.hom_model_height_replace,
+    `Manin.entropy_auxiliary_later_independent,
+    `Manin.entropy_auxiliary_later_forget,
+    `Manin.reference_finite_product_lower,
+    `Manin.unitary_contact_box_of_partition]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
