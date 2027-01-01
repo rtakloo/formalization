@@ -1915,3 +1915,6 @@ unitary-coarse-fourier-pullback	lemma	checked	§35	Manin.unitary_coarse_fourier_
 unitary-coarse-fourier-vanish	lemma	checked	§35	Manin.unitary_coarse_fourier_vanish	unitary-coarse-fourier-integrable	Kill a coefficient detected by a measure-preserving kernel translation
 unitary-coarse-fourier-new	lemma	checked	§35	Manin.unitary_coarse_fourier_new	unitary-coarse-fourier-descend,unitary-coarse-fourier-vanish	Show every non-pullback character coefficient vanishes under kernel invariance
 unitary-coarse-fourier-refinement	reduction	checked	§35	Manin.unitary_coarse_fourier_refinement	unitary-coarse-fourier-new,unitary-coarse-fourier-pullback	Identify fine and coarse full Fourier expansions under a surjective level refinement
+unitary-lattice-h1-killed	lemma	checked	§§1,2,7,8	Manin.unitary_lattice_h1_killed	-	Show finite-group first cohomology is annihilated by the group order
+unitary-lattice-h1-finite	lemma	checked	§§2,7,8	Manin.unitary_lattice_h1_finite	unitary-lattice-h1-killed	Deduce finiteness of first cohomology for a finitely generated integral lattice
+unitary-permutation-h1	lemma	checked	§§1,7	Manin.unitary_permutation_h1	unitary-lattice-h1-killed	Show first cohomology vanishes for an integral permutation lattice

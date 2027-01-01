@@ -2183,3 +2183,9 @@ run_cmd do
 #print axioms Manin.unitary_coarse_fourier_new
 #check Manin.unitary_coarse_fourier_refinement
 #print axioms Manin.unitary_coarse_fourier_refinement
+#check Manin.unitary_lattice_h1_killed
+#print axioms Manin.unitary_lattice_h1_killed
+#check Manin.unitary_lattice_h1_finite
+#print axioms Manin.unitary_lattice_h1_finite
+#check Manin.unitary_permutation_h1
+#print axioms Manin.unitary_permutation_h1
