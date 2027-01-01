@@ -989,6 +989,7 @@ import Manin.HomCharacterIndex
 import Manin.HomStabilizerCharacterMeasure
 import Manin.HomRationalOrbitBridge
 import Manin.HomOrbitHeightCompatibility
+import Manin.HomRightHaarDisintegration
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryContactParam

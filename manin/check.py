@@ -29,7 +29,7 @@ def validate():
             if row["status"] not in states[kind]:
                 raise ValueError(f"invalid status for {key}")
             name = row["lean"]
-            if name != "-" and not re.fullmatch(r"Manin\.[A-Za-z0-9_'.]+", name):
+            if name != "-" and not re.fullmatch(r"Manin\.[\w'.]+", name):
                 raise ValueError(f"invalid Lean name for {key}")
             if row["status"] == "checked":
                 if name == "-" or name in checked:
@@ -58,6 +58,27 @@ def validate():
             r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", code, re.M))
         for n in re.findall(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", code, re.M):
             names.update({f"Manin.{n}.ext", f"Manin.{n}.ext_iff"})
+    # Anonymous typeclass instances in the explicit Haar model acquire compiler names.
+    # Keep their checked proof names here so plan validation agrees with the kernel audit.
+    names.update({
+        "Manin.instT2SpaceHomRhdSol",
+        "Manin.instLocallyCompactSpaceHomRhdSol",
+        "Manin.instSecondCountableTopologyHomRhdSol",
+        "Manin.instIsTopologicalGroupHomRhdSol",
+        "Manin.instIsMulLeftInvariantHomRhdSolHomRhdSolHaar",
+        "Manin.instBorelSpaceHomRhdSol",
+        "Manin.instSigmaFiniteRealHomRhdSolBase",
+        "Manin.instSigmaFiniteSubtypeHomRhdSolMemSubgroupHomRhdSolStabKerMultiplicativeRealHomRhdSolLogHomRhdKerHaar",
+        "Manin.instCountableSubtypeHomRhdSolMemSubgroupHomRhdSolGamma",
+        "Manin.instIsMulRightInvariantHomRhdSolHomRhdSolHaar",
+        "Manin.instMeasurableMul₂SubtypeHomRhdSolMemSubgroupHomRhdSolStab",
+        "Manin.instIsMulRightInvariantSubtypeHomRhdSolMemSubgroupHomRhdSolStabKerMultiplicativeRealHomRhdSolLogHomRhdKerHaar",
+        "Manin.instIsOpenPosMeasureHomRhdSolHomRhdSolHaar",
+        "Manin.instIsHaarMeasureHomRhdSolHomRhdSolHaar",
+        "Manin.instMeasurableInvSubtypeHomRhdSolMemSubgroupHomRhdSolStab",
+        "Manin.instIsFiniteMeasureOnCompactsHomRhdSolHomRhdSolHaar",
+        "Manin.instSigmaFiniteHomRhdSolHomRhdSolHaar",
+    })
     todo = ["Manin"]
     while todo:
         code = sources[ROOT / (todo.pop().replace(".", "/") + ".lean")]

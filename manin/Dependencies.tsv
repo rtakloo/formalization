@@ -3584,7 +3584,7 @@ hom-unfold-integral	lemma	checked	Proposition 13.1	Manin.hom_unfold_integral	-	D
 hom-apply-nonneg	lemma	checked	Proposition 13.1	Manin.hom_apply_nonneg	hom-character-shift,hom-unfold-nonneg,hom-density-shift	Use the original logarithm section for nonnegative tests
 hom-apply-integral	lemma	checked	Proposition 13.1	Manin.hom_apply_integral	hom-character-shift,hom-unfold-integral,hom-density-shift	Use the original logarithm section for integrable complex tests
 hom-measure-normalization	data	open	Proposition 13.1	-	-	Identify the local additive Haar conventions, discriminant factor, character-lattice Lebesgue measure and Tamagawa mass exactly once
-hom-right-haar-data	data	open	Proposition 13.1	-	hom-measure-normalization,hom-density-cancel,hom-density-shift	Prove the actual right-Haar disintegration with the quotient probability, outside Tamagawa mass, horizontal determinant and height identity instead of assuming hd
+hom-right-haar-data	data	open	Proposition 13.1	-	hom-measure-normalization,hom-density-cancel,hom-density-shift,hom-rhd-data,hom-rhd-haar	Prove the actual right-Haar disintegration with the quotient probability, outside Tamagawa mass, horizontal determinant and height identity instead of assuming hd
 hom-period-model	data	open	Proposition 13.1	Manin.HomPeriodModel	hom-period-eq,hom-lperiod-eq,hom-has-lift,hom-period-coset,hom-period-bounded,hom-orbit-fiber	Identify the abstract left quotient and inner integral with the rational stabilizer period and prove measurable section compatibility
 hom-unfold-data	data	open	Proposition 13.1	-	hom-right-haar-data,hom-period-model,hom-apply-nonneg,hom-apply-integral	Realize the orbit and logarithm maps and section-coordinate identities a0(y)-l and h=κ(λz) in the manuscript
 hom-unfold-application	paper	open	Proposition 13.1	-	hom-unfold-data,hom-rational-orbits,hom-height-match,hom-unfolding-data,hom-su-hu	Apply the conditional unfolding identities to the actual rational orbit, section data and measure normalization in the manuscript
@@ -4486,3 +4486,96 @@ hom-rob-adelic-orbits	paper	open	Lemma 13.3	-	hom-rob-descent,hom-rob-local,hom-
 hom-linearized-bundles	data	open	Proposition 1.1	Manin.HomOhcBundle	geometry	Construct the actual linearized basis bundles, invariant boundary sections, adelic metrics and Picard coordinates
 hom-adelic-points	data	open	§1, §13	Manin.HomOhcAdelic	geometry	Construct componentwise adelic points and actions with diagonal rational embeddings
 hom-ohc-places	data	checked	§1	Manin.homOhcNumberField	hom-ohc-completion-field	Normalized absolute values on all number-field completions with the product formula
+hom-rhd-map-density	lemma	checked	(13.5)	Manin.hom_rhd_map_density	-	Right-Haar disintegration bridge: hom_rhd_map_density
+hom-rhd-finite-set	lemma	checked	(13.5)	Manin.hom_rhd_finite_set	-	Right-Haar disintegration bridge: hom_rhd_finite_set
+hom-rhd-prod-smul	lemma	checked	(13.5)	Manin.hom_rhd_prod_smul	-	Right-Haar disintegration bridge: hom_rhd_prod_smul
+hom-rhd-right-unique	lemma	checked	(13.5)	Manin.hom_rhd_right_unique	-	Right-Haar disintegration bridge: hom_rhd_right_unique
+hom-rhd-quotient-mass	lemma	checked	(13.5)	Manin.hom_rhd_quotient_mass	hom-rhd-right-unique	Right-Haar disintegration bridge: hom_rhd_quotient_mass
+hom-rhd-mass-unique	lemma	checked	(13.5)	Manin.hom_rhd_mass_unique	hom-rhd-finite-set	Right-Haar disintegration bridge: hom_rhd_mass_unique
+hom-rhd-kernel-mem	lemma	checked	(13.5)	Manin.hom_rhd_kernel_mem	-	Right-Haar disintegration bridge: hom_rhd_kernel_mem
+hom-rhd-stabilizer-right	lemma	checked	(13.5)	Manin.hom_rhd_stabilizer_right	-	Right-Haar disintegration bridge: hom_rhd_stabilizer_right
+hom-rhd-measure-lintegral	lemma	checked	(13.5)	Manin.hom_rhd_measure_lintegral	-	Right-Haar disintegration bridge: hom_rhd_measure_lintegral
+hom-rhd-right-invariant	reduction	checked	(13.5)	Manin.hom_rhd_right_invariant	hom-rhd-map-density	Prove right invariance of the weighted orbit measure under the supplied metric-measure law
+hom-rhd-metric-range	lemma	checked	(13.5)	Manin.hom_rhd_metric_range	hom-rhd-map-density	Right-Haar disintegration bridge: hom_rhd_metric_range
+hom-rhd-coord-apply	lemma	checked	(13.5)	Manin.hom_rhd_coord_apply	-	Right-Haar disintegration bridge: hom_rhd_coord_apply
+hom-rhd-coord-map	lemma	checked	(13.5)	Manin.hom_rhd_coord_map	-	Right-Haar disintegration bridge: hom_rhd_coord_map
+hom-rhd-measure-sigma	lemma	checked	(13.5)	Manin.hom_rhd_measure_sigma	hom-rhd-coord-map	Right-Haar disintegration bridge: hom_rhd_measure_sigma
+hom-rhd-density	reduction	checked	(13.5)	Manin.hom_rhd_density	hom-rhd-measure-sigma,hom-rhd-right-invariant,hom-rhd-right-unique,hom-rhd-stabilizer-right	Derive the density identity from right invariance and one supplied normalization set
+hom-rhd-constant	lemma	checked	(13.5)	Manin.hom_rhd_constant	hom-rhd-finite-set,hom-rhd-measure-sigma,hom-rhd-right-invariant,hom-rhd-right-unique,hom-rhd-stabilizer-right	Right-Haar disintegration bridge: hom_rhd_constant
+hom-rhd-domain-preimage	lemma	checked	(13.5)	Manin.hom_rhd_domain_preimage	hom-rhd-coord-apply	Right-Haar disintegration bridge: hom_rhd_domain_preimage
+hom-rhd-domain-measurable	lemma	checked	(13.5)	Manin.hom_rhd_domain_measurable	hom-rhd-domain-preimage	Right-Haar disintegration bridge: hom_rhd_domain_measurable
+hom-rhd-domain	lemma	checked	(13.5)	Manin.hom_rhd_domain	hom-rhd-coord-apply,hom-rhd-domain-measurable,hom-rhd-domain-preimage	Right-Haar disintegration bridge: hom_rhd_domain
+hom-rhd-restrict	lemma	checked	(13.5)	Manin.hom_rhd_restrict	hom-rhd-coord-apply,hom-rhd-coord-map,hom-rhd-domain-measurable,hom-rhd-domain-preimage,hom-rhd-prod-smul	Right-Haar disintegration bridge: hom_rhd_restrict
+hom-rhd-subgroup-mul	lemma	checked	(13.5)	Manin.hom_rhd_subgroup_mul	-	Right-Haar disintegration bridge: hom_rhd_subgroup_mul
+hom-rhd-subgroup-inv	lemma	checked	(13.5)	Manin.hom_rhd_subgroup_inv	-	Right-Haar disintegration bridge: hom_rhd_subgroup_inv
+hom-rhd-metric-shift	lemma	checked	(13.5)	Manin.hom_rhd_metric_shift	-	Right-Haar disintegration bridge: hom_rhd_metric_shift
+hom-rhd-shift	lemma	checked	(13.5)	Manin.hom_rhd_shift	hom-period-model	Right-Haar disintegration bridge: hom_rhd_shift
+hom-rhd-kernel-ne	lemma	checked	(13.5)	Manin.hom_rhd_kernel_ne	hom-period-model	Right-Haar disintegration bridge: hom_rhd_kernel_ne
+hom-rhd-haar	reduction	checked	(13.5)	Manin.hom_rhd_haar	hom-period-model,hom-rhd-density,hom-rhd-domain,hom-rhd-kernel-ne,hom-rhd-metric-range,hom-rhd-metric-shift,hom-rhd-quotient-mass,hom-rhd-restrict,hom-rhd-subgroup-inv,hom-rhd-subgroup-mul,hom-su-comap-sigma	Derive the unfolding Haar field from supplied geometric sections, metric-measure Jacobian and normalization data
+hom-rhd-mass-pos	lemma	checked	(13.5)	Manin.hom_rhd_mass_pos	hom-period-model,hom-rhd-haar	Right-Haar disintegration bridge: hom_rhd_mass_pos
+hom-rhd-sol-ext	lemma	checked	(13.5)	Manin.hom_rhd_sol_ext	-	Right-Haar disintegration bridge: hom_rhd_sol_ext
+hom-rhd-y-pt	lemma	checked	(13.5)	Manin.hom_rhd_y_pt	-	Right-Haar disintegration bridge: hom_rhd_y_pt
+hom-rhd-r-pt	lemma	checked	(13.5)	Manin.hom_rhd_r_pt	-	Right-Haar disintegration bridge: hom_rhd_r_pt
+hom-rhd-b-pt	lemma	checked	(13.5)	Manin.hom_rhd_b_pt	-	Right-Haar disintegration bridge: hom_rhd_b_pt
+hom-rhd-y-mul	lemma	checked	(13.5)	Manin.hom_rhd_y_mul	-	Right-Haar disintegration bridge: hom_rhd_y_mul
+hom-rhd-r-mul	lemma	checked	(13.5)	Manin.hom_rhd_r_mul	-	Right-Haar disintegration bridge: hom_rhd_r_mul
+hom-rhd-b-mul	lemma	checked	(13.5)	Manin.hom_rhd_b_mul	-	Right-Haar disintegration bridge: hom_rhd_b_mul
+hom-rhd-y-one	lemma	checked	(13.5)	Manin.hom_rhd_y_one	-	Right-Haar disintegration bridge: hom_rhd_y_one
+hom-rhd-r-one	lemma	checked	(13.5)	Manin.hom_rhd_r_one	-	Right-Haar disintegration bridge: hom_rhd_r_one
+hom-rhd-b-one	lemma	checked	(13.5)	Manin.hom_rhd_b_one	-	Right-Haar disintegration bridge: hom_rhd_b_one
+hom-rhd-y-inv	lemma	checked	(13.5)	Manin.hom_rhd_y_inv	-	Right-Haar disintegration bridge: hom_rhd_y_inv
+hom-rhd-r-inv	lemma	checked	(13.5)	Manin.hom_rhd_r_inv	-	Right-Haar disintegration bridge: hom_rhd_r_inv
+hom-rhd-b-inv	lemma	checked	(13.5)	Manin.hom_rhd_b_inv	-	Right-Haar disintegration bridge: hom_rhd_b_inv
+hom-rhd-y-continuous	lemma	checked	(13.5)	Manin.hom_rhd_y_continuous	-	Right-Haar disintegration bridge: hom_rhd_y_continuous
+hom-rhd-r-continuous	lemma	checked	(13.5)	Manin.hom_rhd_r_continuous	-	Right-Haar disintegration bridge: hom_rhd_r_continuous
+hom-rhd-b-continuous	lemma	checked	(13.5)	Manin.hom_rhd_b_continuous	-	Right-Haar disintegration bridge: hom_rhd_b_continuous
+hom-rhd-pt-continuous	lemma	checked	(13.5)	Manin.hom_rhd_pt_continuous	-	Right-Haar disintegration bridge: hom_rhd_pt_continuous
+hom-rhd-sol-noncomm	lemma	checked	(13.5)	Manin.hom_rhd_sol_noncomm	-	Right-Haar disintegration bridge: hom_rhd_sol_noncomm
+hom-rhd-sol-lintegral	lemma	checked	(13.5)	Manin.hom_rhd_sol_lintegral	-	Right-Haar disintegration bridge: hom_rhd_sol_lintegral
+hom-rhd-sol-lintegral-swap	lemma	checked	(13.5)	Manin.hom_rhd_sol_lintegral_swap	hom-rhd-pt-continuous,hom-rhd-sol-lintegral,hom-rhd-generated-06	Right-Haar disintegration bridge: hom_rhd_sol_lintegral_swap
+hom-rhd-scale	lemma	checked	(13.5)	Manin.hom_rhd_scale	-	Right-Haar disintegration bridge: hom_rhd_scale
+hom-rhd-sol-box	lemma	checked	(13.5)	Manin.hom_rhd_sol_box	-	Right-Haar disintegration bridge: hom_rhd_sol_box
+hom-rhd-sol-box-measurable	lemma	checked	(13.5)	Manin.hom_rhd_sol_box_measurable	hom-rhd-b-continuous,hom-rhd-r-continuous,hom-rhd-y-continuous,hom-rhd-generated-06	Right-Haar disintegration bridge: hom_rhd_sol_box_measurable
+hom-rhd-stab-y	lemma	checked	(13.5)	Manin.hom_rhd_stab_y	-	Right-Haar disintegration bridge: hom_rhd_stab_y
+hom-rhd-stab-measurable	lemma	checked	(13.5)	Manin.hom_rhd_stab_measurable	hom-rhd-pt-continuous,hom-rhd-generated-06	Right-Haar disintegration bridge: hom_rhd_stab_measurable
+hom-rhd-ker-r	lemma	checked	(13.5)	Manin.hom_rhd_ker_r	-	Right-Haar disintegration bridge: hom_rhd_ker_r
+hom-rhd-ker-apply	lemma	checked	(13.5)	Manin.hom_rhd_ker_apply	-	Right-Haar disintegration bridge: hom_rhd_ker_apply
+hom-rhd-stab-lintegral	lemma	checked	(13.5)	Manin.hom_rhd_stab_lintegral	hom-rhd-sol-ext,hom-rhd-stab-measurable,hom-rhd-generated-08,hom-rhd-generated-11	Right-Haar disintegration bridge: hom_rhd_stab_lintegral
+hom-rhd-stab-modulus	lemma	checked	(13.5)	Manin.hom_rhd_stab_modulus	hom-rhd-scale,hom-rhd-sol-ext,hom-rhd-stab-lintegral,hom-rhd-stab-measurable,hom-rhd-generated-11	Right-Haar disintegration bridge: hom_rhd_stab_modulus
+hom-rhd-stab-not-left	lemma	checked	(13.5)	Manin.hom_rhd_stab_not_left	hom-rhd-finite-set,hom-rhd-r-continuous,hom-rhd-stab-lintegral,hom-rhd-stab-measurable,hom-rhd-stab-modulus,hom-rhd-generated-06,hom-rhd-generated-08,hom-rhd-generated-11,hom-rhd-generated-15	Right-Haar disintegration bridge: hom_rhd_stab_not_left
+hom-rhd-class-eq	lemma	checked	(13.5)	Manin.hom_rhd_class_eq	hom-rhd-ker-r,hom-rhd-stab-y	Right-Haar disintegration bridge: hom_rhd_class_eq
+hom-rhd-circle-mem	lemma	checked	(13.5)	Manin.hom_rhd_circle_mem	-	Right-Haar disintegration bridge: hom_rhd_circle_mem
+hom-rhd-sol-exp	lemma	checked	(13.5)	Manin.hom_rhd_sol_exp	-	Right-Haar disintegration bridge: hom_rhd_sol_exp
+hom-rhd-sol-range	lemma	checked	(13.5)	Manin.hom_rhd_sol_range	-	Right-Haar disintegration bridge: hom_rhd_sol_range
+hom-rhd-sol-metric	lemma	checked	(13.5)	Manin.hom_rhd_sol_metric	hom-rhd-scale,hom-rhd-sol-exp,hom-rhd-sol-range	Right-Haar disintegration bridge: hom_rhd_sol_metric
+hom-rhd-exp-measurable	lemma	checked	(13.5)	Manin.hom_rhd_exp_measurable	hom-rhd-r-continuous,hom-rhd-sol-exp,hom-rhd-y-continuous,hom-rhd-generated-06	Right-Haar disintegration bridge: hom_rhd_exp_measurable
+hom-rhd-sol-fiber	lemma	checked	(13.5)	Manin.hom_rhd_sol_fiber	hom-rhd-exp-measurable,hom-rhd-pt-continuous,hom-rhd-scale,hom-rhd-sol-exp,hom-rhd-sol-ext,hom-rhd-stab-lintegral,hom-rhd-generated-04,hom-rhd-generated-06	Right-Haar disintegration bridge: hom_rhd_sol_fiber
+hom-rhd-sol-density	lemma	checked	(13.5)	Manin.hom_rhd_sol_density	hom-rhd-exp-measurable,hom-rhd-measure-lintegral,hom-rhd-pt-continuous,hom-rhd-sol-fiber,hom-rhd-sol-lintegral,hom-rhd-sol-range,hom-rhd-generated-03,hom-rhd-generated-04,hom-rhd-generated-06,hom-rhd-generated-07,hom-rhd-generated-08	Right-Haar disintegration bridge: hom_rhd_sol_density
+hom-rhd-model-mass	lemma	checked	(13.5)	Manin.hom_rhd_model_mass	hom-rhd-circle-mem	Right-Haar disintegration bridge: hom_rhd_model_mass
+hom-rhd-model-domain	lemma	checked	(13.5)	Manin.hom_rhd_model_domain	hom-rhd-b-pt,hom-rhd-circle-mem,hom-rhd-r-pt,hom-rhd-sol-ext	Right-Haar disintegration bridge: hom_rhd_model_domain
+hom-rhd-model-mass-forced	lemma	checked	(13.5)	Manin.hom_rhd_model_mass_forced	hom-rhd-mass-unique,hom-rhd-model-domain,hom-rhd-sol-box,hom-rhd-generated-17	Right-Haar disintegration bridge: hom_rhd_model_mass_forced
+hom-rhd-metric	data	open	§13 Step 2	Manin.HomRhdMetric	hom-linearized-bundles,hom-adelic-points	Derive the metric-measure Jacobian law for each actual adelic homogeneous orbit
+hom-rhd-normalized	data	open	§13 Step 3	Manin.HomRhdNormalized	hom-measure-normalization	Match the group and orbit measures on one finite positive set with exact local and convergence-factor constants
+hom-rhd-data	data	open	(13.5)	Manin.HomRhdData	hom-period-model,hom-adelic-points,hom-rhd-metric,hom-rhd-normalized	Construct actual orbit sections, kernel quotient measure and normalized metric measure for every rational orbit
+hom-rhd-model-exponent	lemma	checked	(13.5)	Manin.hom_rhd_model_exponent	hom-rhd-model-domain,hom-rhd-sol-box,hom-rhd-sol-box-measurable,hom-rhd-sol-exp	Right-Haar disintegration bridge: hom_rhd_model_exponent
+hom-rhd-model-sign	lemma	checked	(13.5)	Manin.hom_rhd_model_sign	hom-rhd-model-exponent	Right-Haar disintegration bridge: hom_rhd_model_sign
+hom-rhd-model-sign-full	lemma	checked	(13.5)	Manin.hom_rhd_model_sign_full	hom-rhd-model-exponent,hom-rhd-sol-exp	Right-Haar disintegration bridge: hom_rhd_model_sign_full
+hom-rhd-model-order	lemma	checked	(13.5)	Manin.hom_rhd_model_order	hom-rhd-circle-mem,hom-rhd-model-domain,hom-rhd-sol-box,hom-rhd-sol-box-measurable,hom-rhd-generated-03,hom-rhd-generated-04,hom-rhd-generated-06	Right-Haar disintegration bridge: hom_rhd_model_order
+hom-rhd-model-unfold	lemma	checked	(13.5)	Manin.hom_rhd_model_unfold	hom-rhd-r-continuous,hom-rhd-y-continuous,hom-su-orbit,hom-rhd-generated-03,hom-rhd-generated-04,hom-rhd-generated-06,hom-rhd-generated-07	Right-Haar disintegration bridge: hom_rhd_model_unfold
+hom-rhd-generated-01	lemma	checked	§13 model	Manin.instT2SpaceHomRhdSol	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-02	lemma	checked	§13 model	Manin.instLocallyCompactSpaceHomRhdSol	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-03	lemma	checked	§13 model	Manin.instSecondCountableTopologyHomRhdSol	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-04	lemma	checked	§13 model	Manin.instIsTopologicalGroupHomRhdSol	hom-rhd-b-continuous,hom-rhd-pt-continuous,hom-rhd-r-continuous,hom-rhd-y-continuous	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-05	lemma	checked	§13 model	Manin.instIsMulLeftInvariantHomRhdSolHomRhdSolHaar	hom-rhd-generated-04,hom-rhd-generated-06,hom-rhd-sol-lintegral-swap	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-06	lemma	checked	§13 model	Manin.instBorelSpaceHomRhdSol	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-07	lemma	checked	§13 model	Manin.instSigmaFiniteRealHomRhdSolBase	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-08	lemma	checked	§13 model	Manin.instSigmaFiniteSubtypeHomRhdSolMemSubgroupHomRhdSolStabKerMultiplicativeRealHomRhdSolLogHomRhdKerHaar	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-09	lemma	checked	§13 model	Manin.instCountableSubtypeHomRhdSolMemSubgroupHomRhdSolGamma	hom-rhd-sol-ext	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-10	lemma	checked	§13 model	Manin.instIsMulRightInvariantHomRhdSolHomRhdSolHaar	hom-rhd-generated-04,hom-rhd-generated-06,hom-rhd-pt-continuous,hom-rhd-scale,hom-rhd-sol-lintegral-swap	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-11	lemma	checked	§13 model	Manin.instMeasurableMul₂SubtypeHomRhdSolMemSubgroupHomRhdSolStab	hom-rhd-generated-03,hom-rhd-generated-04,hom-rhd-generated-06,hom-rhd-subgroup-mul	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-12	lemma	checked	§13 model	Manin.instIsMulRightInvariantSubtypeHomRhdSolMemSubgroupHomRhdSolStabKerMultiplicativeRealHomRhdSolLogHomRhdKerHaar	hom-rhd-generated-11,hom-rhd-ker-r,hom-rhd-subgroup-mul	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-13	lemma	checked	§13 model	Manin.instIsOpenPosMeasureHomRhdSolHomRhdSolHaar	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-14	lemma	checked	§13 model	Manin.instIsHaarMeasureHomRhdSolHomRhdSolHaar	hom-rhd-generated-05,hom-rhd-generated-13,hom-rhd-generated-16	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-15	lemma	checked	§13 model	Manin.instMeasurableInvSubtypeHomRhdSolMemSubgroupHomRhdSolStab	hom-rhd-generated-04,hom-rhd-generated-06,hom-rhd-subgroup-inv	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-16	lemma	checked	§13 model	Manin.instIsFiniteMeasureOnCompactsHomRhdSolHomRhdSolHaar	-	Generated instance theorem for the explicit real-group Haar model
+hom-rhd-generated-17	lemma	checked	§13 model	Manin.instSigmaFiniteHomRhdSolHomRhdSolHaar	-	Generated instance theorem for the explicit real-group Haar model
