@@ -1749,3 +1749,51 @@ run_cmd do
 #print axioms Manin.unitary_actual_narrow_label
 #check Manin.unitary_actual_narrow
 #print axioms Manin.unitary_actual_narrow
+#check Manin.unitary_actual_exponent_support
+#print axioms Manin.unitary_actual_exponent_support
+#check Manin.unitary_actual_euler_factors
+#print axioms Manin.unitary_actual_euler_factors
+#check Manin.unitary_actual_euler_strict
+#print axioms Manin.unitary_actual_euler_strict
+#check Manin.unitary_actual_euler
+#print axioms Manin.unitary_actual_euler
+#check Manin.unitary_actual_euler_convolution
+#print axioms Manin.unitary_actual_euler_convolution
+#check Manin.unitary_actual_idele
+#print axioms Manin.unitary_actual_idele
+#check Manin.unitary_actual_idele_support
+#print axioms Manin.unitary_actual_idele_support
+#check Manin.unitary_actual_idele_phase
+#print axioms Manin.unitary_actual_idele_phase
+#check Manin.unitary_actual_idele_windows
+#print axioms Manin.unitary_actual_idele_windows
+#check Manin.unitary_actual_idele_family
+#print axioms Manin.unitary_actual_idele_family
+#check Manin.unitary_torus_log_eval
+#print axioms Manin.unitary_torus_log_eval
+#check Manin.unitary_torus_norm_one
+#print axioms Manin.unitary_torus_norm_one
+#check Manin.unitary_torus_principal
+#print axioms Manin.unitary_torus_principal
+#check Manin.unitary_torus_class_log_mk
+#print axioms Manin.unitary_torus_class_log_mk
+#check Manin.unitary_torus_class_eval
+#print axioms Manin.unitary_torus_class_eval
+#check Manin.unitary_torus_kernel_compact
+#print axioms Manin.unitary_torus_kernel_compact
+#check Manin.unitary_torus_arch_pair
+#print axioms Manin.unitary_torus_arch_pair
+#check Manin.unitary_torus_log_surjective
+#print axioms Manin.unitary_torus_log_surjective
+#check Manin.unitary_torus_order_scale
+#print axioms Manin.unitary_torus_order_scale
+#check Manin.unitary_torus_form_mass
+#print axioms Manin.unitary_torus_form_mass
+#check Manin.unitary_torus_reference_mass
+#print axioms Manin.unitary_torus_reference_mass
+#check Manin.unitary_torus_trace_error
+#print axioms Manin.unitary_torus_trace_error
+#check Manin.unitary_torus_rational_groups
+#print axioms Manin.unitary_torus_rational_groups
+#check Manin.unitary_torus_rational_error
+#print axioms Manin.unitary_torus_rational_error

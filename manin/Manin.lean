@@ -195,3 +195,7 @@ import Manin.UnitaryActualResidue
 import Manin.UnitaryActualPrimeIndex
 import Manin.UnitaryMarkHandoff
 import Manin.UnitaryActualNarrow
+import Manin.UnitaryActualEuler
+import Manin.UnitaryActualIdele
+import Manin.UnitaryActualTorusQuotient
+import Manin.UnitaryActualTorusMass
