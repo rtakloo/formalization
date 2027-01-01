@@ -978,3 +978,5 @@ import Manin.EntropyAttainedFiber
 import Manin.UnitaryActualMixLimit
 import Manin.EntropyAuxiliaryFlattening
 import Manin.UnitaryMixReindex
+import Manin.UnitaryMarkFinalCollision
+import Manin.UnitaryMixCosetUnfold

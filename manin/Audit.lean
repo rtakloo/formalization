@@ -2821,7 +2821,13 @@ run_cmd do
     `Manin.complex_transported_one,
     `Manin.complex_translated_limit,
     `Manin.hom_height_translated_limit,
-    `Manin.hom_height_translated]
+    `Manin.hom_height_translated,
+    `Manin.unitary_mark_final_collision_fibre,
+    `Manin.unitary_final_collision_decay,
+    `Manin.unitary_mark_final_collision,
+    `Manin.unitary_mix_fiber_sum,
+    `Manin.unitary_mix_fiber_coeff_support,
+    `Manin.unitary_mix_points_to_parents]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
