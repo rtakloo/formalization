@@ -2237,7 +2237,19 @@ run_cmd do
     `Manin.schubert_order,
     `Manin.schubert_coefficients,
     `Manin.schubert_gamma,
-    `Manin.schubert_anderson]
+    `Manin.schubert_anderson,
+    `Manin.schubert_refine_at,
+    `Manin.schubert_refine,
+    `Manin.schubert_refine_matrix,
+    `Manin.schubert_critical_equiv_val,
+    `Manin.schubert_common_critical,
+    `Manin.schubert_coefficient,
+    `Manin.schubert_bigA,
+    `Manin.schubert_critical_iff,
+    `Manin.schubert_bigB,
+    `Manin.schubert_descent,
+    `Manin.schubert_cell_count,
+    `Manin.schubert_relative_count]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4613,3 +4625,15 @@ run_cmd do
 #check Manin.schubert_coefficients
 #check Manin.schubert_gamma
 #check Manin.schubert_anderson
+#check Manin.schubert_refine_at
+#check Manin.schubert_refine
+#check Manin.schubert_refine_matrix
+#check Manin.schubert_critical_equiv_val
+#check Manin.schubert_common_critical
+#check Manin.schubert_coefficient
+#check Manin.schubert_bigA
+#check Manin.schubert_critical_iff
+#check Manin.schubert_bigB
+#check Manin.schubert_descent
+#check Manin.schubert_cell_count
+#check Manin.schubert_relative_count

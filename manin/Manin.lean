@@ -893,3 +893,6 @@ import Manin.SchubertRoot
 import Manin.SchubertString
 import Manin.SchubertOrder
 import Manin.SchubertAnderson
+import Manin.SchubertRefine
+import Manin.SchubertDescent
+import Manin.SchubertRelative
