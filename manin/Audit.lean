@@ -2147,3 +2147,19 @@ run_cmd do
 #print axioms Manin.unitary_selected_integral
 #check Manin.unitary_selected_limit
 #print axioms Manin.unitary_selected_limit
+#check Manin.unitary_contact_support
+#print axioms Manin.unitary_contact_support
+#check Manin.unitary_contact_parameter
+#print axioms Manin.unitary_contact_parameter
+#check Manin.unitary_contact_prescribed
+#print axioms Manin.unitary_contact_prescribed
+#check Manin.unitary_contact_retained_mass
+#print axioms Manin.unitary_contact_retained_mass
+#check Manin.unitary_contact_box_reindex
+#print axioms Manin.unitary_contact_box_reindex
+#check Manin.unitary_contact_log_norm
+#print axioms Manin.unitary_contact_log_norm
+#check Manin.unitary_contact_whole_box
+#print axioms Manin.unitary_contact_whole_box
+#check Manin.unitary_contact_box_exhaustion
+#print axioms Manin.unitary_contact_box_exhaustion
