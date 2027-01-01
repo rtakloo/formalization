@@ -1889,3 +1889,29 @@ run_cmd do
 #print axioms Manin.unitary_boundary_arch_section
 #check Manin.unitary_boundary_arch_trivial
 #print axioms Manin.unitary_boundary_arch_trivial
+#check Manin.unitary_torus_idele_descent
+#print axioms Manin.unitary_torus_idele_descent
+#check Manin.unitary_torus_idele_selected_iff
+#print axioms Manin.unitary_torus_idele_selected_iff
+#check Manin.unitary_torus_idele_family
+#print axioms Manin.unitary_torus_idele_family
+#check Manin.unitary_torus_idele_support
+#print axioms Manin.unitary_torus_idele_support
+#check Manin.unitary_torus_selected_idele_family
+#print axioms Manin.unitary_torus_selected_idele_family
+#check Manin.unitary_torus_idele_contact
+#print axioms Manin.unitary_torus_idele_contact
+#check Manin.unitary_torus_idele_geometric
+#print axioms Manin.unitary_torus_idele_geometric
+#check Manin.unitary_torus_idele_prime_data
+#print axioms Manin.unitary_torus_idele_prime_data
+#check Manin.unitary_torus_window_row
+#print axioms Manin.unitary_torus_window_row
+#check Manin.unitary_torus_first_contact
+#print axioms Manin.unitary_torus_first_contact
+#check Manin.unitary_torus_idele_windows
+#print axioms Manin.unitary_torus_idele_windows
+#check Manin.unitary_torus_idele_window
+#print axioms Manin.unitary_torus_idele_window
+#check Manin.unitary_torus_selected_windows
+#print axioms Manin.unitary_torus_selected_windows

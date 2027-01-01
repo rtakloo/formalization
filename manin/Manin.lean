@@ -204,3 +204,5 @@ import Manin.UnitaryActualTorusMeasure
 import Manin.UnitaryActualTorusDuality
 import Manin.UnitaryActualTorusFinite
 import Manin.UnitaryActualBoundaryNorm
+import Manin.UnitaryActualTorusCharacters
+import Manin.UnitaryActualTorusWindows

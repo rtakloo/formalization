@@ -625,6 +625,12 @@ Independent verification reran direct Lean and module checks, the full `lake bui
 
 Independent verification reran direct Lean and module checks, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1668 public theorem names, checked 2761 direct references and audited 3653 distinct declarations in 3662 module entries. All 15 new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
 
+## A74 · done · torus idèle characters and windows
+
+Read remote bootstrap `60250623f1447339e27022612673fca0c45652cf` under RUN and arithmetic parent `cbea916369b88d987e2dd6f42b535d1c814e45ea`. `UnitaryActualTorusCharacters` pulls arbitrary norm-one quotient characters back to every labelled boundary field, applies A70 to the positive diagonal, preserves the exact equal-norm degree-one prime index and isolates the geometric contact ratio and local kernel inputs. `UnitaryActualTorusWindows` applies the simultaneous literature limit to finite families while preserving each supplied conductor modulus and local depth profile. The A72 selected family has unit ideal weights and deleted-residue limits; arbitrary characters outside it have a nontrivial coordinate and the cancellation branch. The full ideal series retains higher-degree primes, while first contact selects degree one. The geometric torus maps, local contact comparison, reference measure/error and analytic literature inputs remain explicit. Independent mathematical and source review found no circular premise.
+
+Independent verification reran direct Lean checks, both module targets, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source/dependency scans, elaborated-type review and Git whitespace checks. The audit matched 1681 public theorem names, checked 2801 direct references and audited 3686 distinct declarations in 3695 module entries. All 13 new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice.
+
 ## Queue replenishment proposals · for bootstrap coordinator
 
 - §3, v1 lines 1470–1560; prerequisites A62, A65, A66. Insert the inactive `I \ I′` zero atoms into the actual full finite row using the checked `validRow_missing` construction, preserving the active ideal series and its exact Euler convolution. Require the geometric local atom and phase identification as separate inputs; do not infer a volume limit. This is disjoint from A70–A77.
