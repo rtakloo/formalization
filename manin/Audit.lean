@@ -2099,3 +2099,7 @@ run_cmd do
 #print axioms Manin.unitary_final_collision_decay
 #check Manin.unitary_mark_final_collision
 #print axioms Manin.unitary_mark_final_collision
+#check Manin.unitary_mark_final_support_collision
+#print axioms Manin.unitary_mark_final_support_collision
+#check Manin.unitary_final_support_collision_norm
+#print axioms Manin.unitary_final_support_collision_norm
