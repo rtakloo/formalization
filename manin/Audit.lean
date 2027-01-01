@@ -2037,3 +2037,5 @@ run_cmd do
 #print axioms Manin.unitary_actual_cusp_large_insertion
 #check Manin.unitary_actual_cusp_combine
 #print axioms Manin.unitary_actual_cusp_combine
+#check Manin.unitary_actual_volume_peyre
+#print axioms Manin.unitary_actual_volume_peyre
