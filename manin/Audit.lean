@@ -2111,3 +2111,15 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_margins
 #check Manin.unitary_actual_mix_cover_margins
 #print axioms Manin.unitary_actual_mix_cover_margins
+#check Manin.unitary_cyclic_restriction
+#print axioms Manin.unitary_cyclic_restriction
+#check Manin.unitary_cyclic_restrictions
+#print axioms Manin.unitary_cyclic_restrictions
+#check Manin.unitary_contact_class_eval
+#print axioms Manin.unitary_contact_class_eval
+#check Manin.unitary_contact_class_eq
+#print axioms Manin.unitary_contact_class_eq
+#check Manin.unitary_contact_class_factor
+#print axioms Manin.unitary_contact_class_factor
+#check Manin.unitary_contact_class_box
+#print axioms Manin.unitary_contact_class_box

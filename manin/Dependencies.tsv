@@ -415,7 +415,7 @@ kernel-bound	lemma	checked	Lemma 3.3	Manin.partitionVariationLE_limit	partition-
 kernel-error	lemma	checked	Lemma 3.3	Manin.partitionVariationLE_error	partition-bound,set-limit,kernel-distance	Quantitative total variation bound on the error of a truncation
 regular-tv	reduction	checked	Lemma 3.3	Manin.regularizedLimit_of_summable	regular-preserve,kernel-preserve,kernel-measure,kernel-product,kernel-limit	Convergence of operators, masses and complex measures with a common enumeration
 regular-contacts	reduction	checked	Lemma 3.3	Manin.regularizedLimit_of_first_contacts	regular-tv,kernel-comp,kernel-theta,regular-summable	Apply the product limit to regularized first contact operators
-atom-action	lemma	checked	Lemma 3.3	Manin.atomShift_apply	-	Evaluate a single weighted translation
+atom-action	lemma	checked	Lemma 3.3	Manin.atomShift_apply	box-action	Evaluate a single weighted translation
 atom-kernel	lemma	checked	Lemma 3.3	Manin.hasKernel_atomShift	kernel-shift	Realize the translation by a weighted Dirac mass
 atom-norm	lemma	checked	Lemma 3.3	Manin.norm_atomShift_le	box-operator-norm	Norm bound for a single weighted translation
 atom-mass	lemma	checked	Lemma 3.3	Manin.atomShift_mass	atom-action	Mass of a weighted translation
@@ -1879,3 +1879,9 @@ unitary-mark-final-norm	lemma	checked	§34	Manin.unitary_mark_final_norm	unitary
 unitary-mark-final-box-collision	reduction	checked	§34	Manin.unitary_mark_final_box_collision	unitary-mark-final-norm,unitary-mark-final-collision	Apply collision decay on the exact final-box witness used for marked comparison
 unitary-actual-mix-margins	lemma	checked	§35	Manin.unitary_actual_mix_margins	-	Choose one positive admissibility margin for every bounded-offset parent and frozen mesh-left scale
 unitary-actual-mix-cover-margins	reduction	checked	§35	Manin.unitary_actual_mix_cover_margins	unitary-actual-mix-cover,unitary-actual-mix-margins	Apply the actual dyadic cover to obtain common margins before target and mesh
+unitary-cyclic-restriction	lemma	checked	§20	Manin.unitary_cyclic_restriction	-	Transport a local cocycle coboundary witness to the cyclic subgroup of a conjugate
+unitary-cyclic-restrictions	reduction	checked	§20	Manin.unitary_cyclic_restrictions	unitary-cyclic-restriction	Derive coboundaries on all cyclic subgroups from local witnesses and Frobenius coverage
+unitary-contact-class-eval	lemma	checked	§20	Manin.unitary_contact_class_eval	ideal-mult-comp,ideal-mult-prod,narrow-mult	Evaluate a coarse contact class character through the tuple of narrow classes
+unitary-contact-class-eq	lemma	checked	§20	Manin.unitary_contact_class_eq	unitary-contact-class-eval	Separate finite abelian characters to compare coarse classes with equal labels
+unitary-contact-class-factor	lemma	checked	§20	Manin.unitary_contact_class_factor	unitary-contact-class-eq,unitary-contact-class-eval	Factor the contact contribution through tuple labels with principal value one
+unitary-contact-class-box	reduction	checked	§§20,35	Manin.unitary_contact_class_box	unitary-contact-class-factor	Fix one coarse class across all actual boxes with the same tuple labels

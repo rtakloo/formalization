@@ -235,3 +235,5 @@ import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMarkFinalSupport
 import Manin.UnitaryMarkFinalNorm
 import Manin.UnitaryActualMixMargins
+import Manin.UnitaryCyclicRestriction
+import Manin.UnitaryActualContactClass
