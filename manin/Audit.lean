@@ -2739,7 +2739,11 @@ run_cmd do
     `Manin.hom_model_sum_replace,
     `Manin.hom_model_example_period,
     `Manin.hom_model_example_limit,
-    `Manin.hom_model_example_mean]
+    `Manin.hom_model_example_mean,
+    `Manin.unitary_actual_mix_frames,
+    `Manin.unitary_contact_variation,
+    `Manin.entropy_auxiliary_stage_slice,
+    `Manin.entropy_auxiliary_original_slice]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

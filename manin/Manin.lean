@@ -947,6 +947,7 @@ import Manin.EntropyAuxiliarySample
 import Manin.EntropyPositiveSupport
 import Manin.EntropyRecordDeterminacy
 import Manin.EntropyAuxiliaryNormalization
+import Manin.EntropyStageSlice
 import Manin.HomBrauerBridge
 import Manin.HomOrbitFourier
 import Manin.HomPeriodApplication
@@ -962,3 +963,5 @@ import Manin.UnitaryActualVolumePeyre
 import Manin.UnitaryActualPlaceErrors
 import Manin.UnitaryActualMixMesh
 import Manin.UnitaryActualMixCover
+import Manin.UnitaryActualMixFrames
+import Manin.UnitaryContactVariation

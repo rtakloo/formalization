@@ -106,6 +106,20 @@ These entries do **not** assert that the mathematical conclusions are false. The
 - **Proposed manuscript action:** Cite Proposition 2.9, (2.4), and Theorem 3.1 at the corresponding phase and exactness steps. Keep the support and mass arguments separate, and specify the trace-self-dual measure convention when applying the reductive mass source.
 - **Formalization:** `hom-brauer-orbits` remains open. `HomOrbitFourier` proves only the conditional finite orbit identity; the actual Brauer classes, local torsor sequence, integral models and Tamagawa mass are not identified in Lean.
 
+### MC-16 · Explain the connected nonreductive stabilizer mass in (13.7)
+
+- **Location:** v1 Lemma 13.3, (13.7), p. 68, with the stabilizer and measure conventions on pp. 19 and 64–68.
+- **Evidence and status:** The [iPad stabilizer-mass source audit](IpadStabilizerMassSourceAudit.md) checked that Rosengarten explicitly states the number-field extension of the reductive Tamagawa formula to connected linear groups through their split unipotent radicals. It also traces the localization-kernel comparison through Borovoi–Daw–Ren Proposition 3.1 and the Picard comparison through Colliot-Thélène–Xu Proposition 2.2. The product-domain measure comparison is an explicit deduction from the cited conventions, not a theorem quoted verbatim from those sources. The audit supports the numerical formula and finds no discriminant or orbit-coefficient correction.
+- **Proposed manuscript action:** After (13.7), cite the connected-linear number-field extension, the localization and Picard comparisons, and state that the integral character lattices and log-kernel measures agree under the unipotent quotient. Explain that the split-unipotent fibers have mass one and that the trace-self-dual convention on p. 19 incorporates the discriminant once.
+- **Formalization:** Yes; `hom-orbit-mass` remains open. `HomOrbitFourier` assumes the numerical endpoint and does not identify the actual stabilizer, Tamagawa volume, kernel or Picard group.
+
+### MC-17 · Clarify the unnormalized local contact replacement
+
+- **Location:** v1 §20, (20.1)–(20.3), pp. 94–95, and the §35 product replacement, pp. 130–131.
+- **Evidence and status:** The [iPad contact-variation audit](IpadContactVariationAudit.md) checked the local exponents and A93's mass-variation algebra against v1. The reference integral mass is (k_p=1+O(p^{-2})); replacing type masses by (k_p/p) and discarding the omitted block changes the unnormalized total mass. The comparison uses the same conditional law on each retained tag, including the integral tag. The audit finds no wrong leading coefficient or exponent.
+- **Proposed manuscript action:** State explicitly that the local replacement is of unnormalized masses with the retained conditional laws fixed. Distinguish the exact integral mass from the unit reference coefficient, and explain how the omitted mass and conditional coset distributions are accounted for when the finite replacement is passed to the restricted product.
+- **Formalization:** A93 proves a conditional finite local variation bound, while A94 on the arithmetic branch proves a conditional finite-prime replacement bound. The actual local measures, box estimate and product limit remain open.
+
 ## Open mathematical questions
 
 ### MC-11 · State the fixed-system root-product argument
