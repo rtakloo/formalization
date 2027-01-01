@@ -2700,7 +2700,21 @@ run_cmd do
     `Manin.unitary_actual_cusp_insertion,
     `Manin.unitary_actual_cusp_small_euler,
     `Manin.unitary_actual_cusp_small_insertion,
-    `Manin.unitary_actual_cusp_large_insertion]
+    `Manin.unitary_actual_cusp_large_insertion,
+    `Manin.unitary_actual_cusp_combine,
+    `Manin.unitary_actual_cusp_fiber_average,
+    `Manin.unitary_actual_volume_peyre,
+    `Manin.unitary_actual_place_errors,
+    `Manin.unitary_actual_mix_cell,
+    `Manin.unitary_actual_mix_mesh,
+    `Manin.unitary_actual_mix_mesh_decay,
+    `Manin.unitary_actual_mix_dyadic,
+    `Manin.unitary_actual_mix_parent_mem,
+    `Manin.unitary_actual_mix_disjoint,
+    `Manin.unitary_actual_mix_cover,
+    `Manin.unitary_actual_mix_mass,
+    `Manin.entropy_auxiliary_weight_sum,
+    `Manin.entropy_auxiliary_stage_mass]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

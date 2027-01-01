@@ -99,6 +99,13 @@ These entries do **not** assert that the mathematical conclusions are false. The
 - **Proposed manuscript action:** Say that zero-weight outcomes are removed from each raw slot, including its identical auxiliary copies, before applying the finite partition lemma. Keep all positive-weight collisions and their original weights; no renormalization is needed.
 - **Formalization:** The finite positive-support transport is checked. The record comparison and application to the full arithmetic sample remain open.
 
+### MC-15 · Specify the local Brauer evaluation and full exactness sources for Lemma 13.3
+
+- **Location:** v1 Lemma 13.3, equations (13.6)–(13.7), pp. 67–68.
+- **Evidence and status:** The [iPad orbit source audit](IpadHomOrbitSourceAudit.md) and a separate primary-source reviewer checked the published Colliot-Thélène–Xu article. Proposition 2.9 and diagram (2.4), p. 317, identify individual local Brauer evaluations with connecting maps of transporter torsor fibers. Theorem 3.1, p. 319, states the full exactness for all finitely supported local H¹ families required by the conditional Lean pairing. Theorems 3.2(ii) and 3.3 address adelic support and rational orbit lifting. No sign or coefficient error in (13.6) was found. The stabilizer mass formula (13.7) still requires the separate nonreductive reduction and measure comparison described in the audit.
+- **Proposed manuscript action:** Cite Proposition 2.9, (2.4), and Theorem 3.1 at the corresponding phase and exactness steps. Keep the support and mass arguments separate, and specify the trace-self-dual measure convention when applying the reductive mass source.
+- **Formalization:** `hom-brauer-orbits` remains open. `HomOrbitFourier` proves only the conditional finite orbit identity; the actual Brauer classes, local torsor sequence, integral models and Tamagawa mass are not identified in Lean.
+
 ## Open mathematical questions
 
 ### MC-11 · State the fixed-system root-product argument

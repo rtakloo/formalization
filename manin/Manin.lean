@@ -946,6 +946,7 @@ import Manin.UnitaryMarkInitial
 import Manin.EntropyAuxiliarySample
 import Manin.EntropyPositiveSupport
 import Manin.EntropyRecordDeterminacy
+import Manin.EntropyAuxiliaryNormalization
 import Manin.HomBrauerBridge
 import Manin.HomOrbitFourier
 import Manin.HomPeriodApplication
@@ -954,3 +955,9 @@ import Manin.UnitaryActualVolume
 import Manin.UnitaryActualCuspPartial
 import Manin.UnitaryActualCuspSmall
 import Manin.UnitaryActualCuspLarge
+import Manin.UnitaryActualCuspCombine
+import Manin.UnitaryActualCuspFiber
+import Manin.UnitaryActualVolumePeyre
+import Manin.UnitaryActualPlaceErrors
+import Manin.UnitaryActualMixMesh
+import Manin.UnitaryActualMixCover
