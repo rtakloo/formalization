@@ -2935,7 +2935,9 @@ run_cmd do
     `Manin.unitary_selected_locus,
     `Manin.unitary_selected_orthogonality,
     `Manin.unitary_selected_integral,
-    `Manin.unitary_selected_limit]
+    `Manin.unitary_selected_limit,
+    `Manin.big_picard_measure,
+    `Manin.big_picard_slice]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

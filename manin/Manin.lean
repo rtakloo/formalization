@@ -791,6 +791,7 @@ import Manin.BigApplication
 import Manin.BigOrthant
 import Manin.BigSimplex
 import Manin.BigSimplexIndex
+import Manin.BigPicardSlice
 import Manin.BigEuler
 import Manin.BigConstant
 import Manin.BigSlabs

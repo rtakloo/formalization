@@ -4305,3 +4305,5 @@ unitary-selected-locus	lemma	checked	§20	Manin.unitary_selected_locus	-	Identif
 unitary-selected-orthogonality	reduction	checked	§20	Manin.unitary_selected_orthogonality	brauer-sum,unitary-selected-locus,unitary-selected-order	Evaluate selected-character orthogonality on the supplied Brauer locus
 unitary-selected-integral	reduction	checked	§35	Manin.unitary_selected_integral	brauer-integral,unitary-selected-locus,unitary-selected-order	Cancel the localization factor against the Tamagawa denominator in the weighted integral
 unitary-selected-limit	reduction	checked	§35	Manin.unitary_selected_limit	unitary-selected-integral	Combine the selected integral with vanishing unselected Fourier modes
+big-picard-measure	lemma	checked	Corollary 21.4	Manin.big_picard_measure	tor-index-positive,tor-index-trans,tor-index-measure	Derive the inverse lattice-index coordinate measure from an injective map of based integral lattices
+big-picard-slice	reduction	checked	Corollary 21.4	Manin.big_picard_slice	big-picard-measure,big-simplex-index,tor-index-positive	Compute the indexed slice mass from an identified Picard lattice measure and cone chart
