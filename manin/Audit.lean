@@ -1915,3 +1915,17 @@ run_cmd do
 #print axioms Manin.unitary_torus_idele_window
 #check Manin.unitary_torus_selected_windows
 #print axioms Manin.unitary_torus_selected_windows
+#check Manin.unitary_torus_local_estimate
+#print axioms Manin.unitary_torus_local_estimate
+#check Manin.unitary_torus_trivial_rows
+#print axioms Manin.unitary_torus_trivial_rows
+#check Manin.unitary_torus_rows
+#print axioms Manin.unitary_torus_rows
+#check Manin.unitary_torus_rows_window
+#print axioms Manin.unitary_torus_rows_window
+#check Manin.unitary_torus_peyre_factors
+#print axioms Manin.unitary_torus_peyre_factors
+#check Manin.unitary_torus_product
+#print axioms Manin.unitary_torus_product
+#check Manin.unitary_torus_box
+#print axioms Manin.unitary_torus_box
