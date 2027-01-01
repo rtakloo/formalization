@@ -2047,3 +2047,5 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_mesh
 #check Manin.unitary_actual_mix_mesh_decay
 #print axioms Manin.unitary_actual_mix_mesh_decay
+#check Manin.unitary_actual_cusp_fiber_average
+#print axioms Manin.unitary_actual_cusp_fiber_average
