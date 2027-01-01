@@ -2059,3 +2059,5 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_cover
 #check Manin.unitary_actual_mix_mass
 #print axioms Manin.unitary_actual_mix_mass
+#check Manin.unitary_actual_mix_frames
+#print axioms Manin.unitary_actual_mix_frames
