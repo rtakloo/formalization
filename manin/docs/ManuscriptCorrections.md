@@ -6,7 +6,7 @@ This register concerns [arXiv:2612.37749v1](https://arxiv.org/pdf/2612.37749v1).
 
 ### MC-01 · Exclude a zero-dimensional open orbit from Theorem 1
 
-- **Location:** v1 TeX lines 241–256 (cases), 269–290 (Picard rank and slice), 313–331 (count and Theorem 1); [Theorem 1](https://arxiv.org/pdf/2612.37749v1#page=8).
+- **Location:** v1 TeX lines 241–256 (cases), 269–290 (Picard rank and slice), 313–331 (count and Theorem 1); [Theorem 1](https://arxiv.org/pdf/2612.37749v1#page=2).
 - **Evidence and status:** Independently checked, also A-6/F-5 in the semantic audit. In case (H), take a nontrivial simply connected semisimple group and (H=G). The stated hypotheses admit (U=H\backslash G=\operatorname{Spec}F), with (H) connected reductive and ([H,H]=G) spherical on a point. Then (X) is a point, (b=\operatorname{rk}\operatorname{Pic}(X)=0), the slice (\kappa(t)=1) is empty, while (N(B)=1) for sufficiently large (B). The right side of the claimed asymptotic has zero leading coefficient. The trivial group gives analogous edge cases in (S) and, if the trivial group is admitted as semisimple, (G).
 - **Proposed manuscript action:** Add “\(\dim U>0\)” to the common hypotheses before Theorem 1 and carry it into Theorem 2. Equivalently, require positive Picard rank here; the dimension formulation states the intended scope directly.
 - **Formalization:** Yes. The open `geometry` row already requires rank at least one, so the manuscript should state the restriction used by the formalization.
@@ -50,11 +50,11 @@ These entries do **not** assert that the mathematical conclusions are false. The
 - **Proposed manuscript action:** In §13, say explicitly that the local quotient calculation uses the §2 trace-self-dual measures and hence inserts the global discriminant factor only once. Give the conversion from any unit-volume local convention before invoking Tamagawa masses; keep the character-lattice Lebesgue normalization and the right Haar choice visible.
 - **Formalization:** Yes; `hom-measure-normalization` and `hom-right-haar-data` are open. The formalization must establish the actual quotient disintegration rather than assume it.
 
-### MC-07 · Separate the general (G) dependence on \((V_0)\) at the theorem statement
+### MC-07 · Correct the external theorem locators and cross-reference the general (G) dependence
 
-- **Location:** v1 TeX lines 313–331 (disclosure and Theorem 1), 398–445 (Theorem 2), 6337–6368 (use in Lemma 26.2), 7989–8000 (case (G) conclusion); [Theorem 1](https://arxiv.org/pdf/2612.37749v1#page=8).
+- **Location:** v1 TeX lines 313–331 (disclosure and Theorem 1), 398–445 (Theorem 2), 6337–6368 (use in Lemma 26.2), 7989–8000 (case (G) conclusion); [Theorem 1](https://arxiv.org/pdf/2612.37749v1#page=2).
 - **Evidence and status:** The [iPad V₀ source audit](IpadV0SourceAudit.md) and a separate primary-source recheck compared the pinned [Theorem A signature](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/TruncatedVojta.lean#L282-L293), [solution body](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65), and v1 Appendix A. The empty-divisor, degree-one rational-point specialization matches at statement level, subject to the geometric, height and metric identifications detailed in the report; that application is not proved in this Lean project. [Sutherland's report](https://math.mit.edu/~drew/vojta/) reports passing checks for the pinned external revision; this project did not rerun them or audit the transitive proof dependencies. V1 uses \((V_0)\ in Lemma 26.2 and general (G), while (S), (H), compact (G), and Example 36.1 have separate routes.
-- **Proposed manuscript action:** Repeat the conditional status in or immediately after Theorems 1–2. In Appendix A, correct the external challenge signature locator from lines 252–262 to **282–292** and the counting-model locator from 161–183 to **182–204** (field and discriminant: 163–175). State the rational-point specialization and its metric identifications explicitly near Lemma A.1.
+- **Proposed manuscript action:** Retain the existing pre-Theorem-1 disclosure of the conditional general (G) route; optionally cross-reference it near Theorem 2. In Appendix A, correct the external challenge signature locator from lines 252–262 to **282–292** and the counting-model locator from 161–183 to **182–204** (field and discriminant: 163–175). State the rational-point specialization and its metric identifications explicitly near Lemma A.1.
 - **Formalization:** Yes; `v0` is open. The case-specific dependency graph must not make (S) or (H) depend on it.
 
 ### MC-08 · Distinguish the two constant claims in Theorem 42.1
