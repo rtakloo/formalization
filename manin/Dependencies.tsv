@@ -1586,3 +1586,21 @@ unitary-mark-grid-margins	lemma	checked	§33	Manin.unitary_mark_grid_margins	uni
 unitary-mark-grid-limits	reduction	checked	§33	Manin.unitary_mark_grid_limits	unitary-fixed-grid,unitary-mark-moments-uniform,unitary-mark-grid-margins,unitary-mark-pair-mass	A47 grid yields reciprocal sums, margins and moment bounds uniformly in classes
 unitary-mark-moments-limit	reduction	checked	§19	Manin.unitary_mark_moments_limit	unitary-mark-moments-uniform,unitary-mark-forget-error	Growing-mark moments and total variation under divided-scale and reciprocal hypotheses
 unitary-mark-fixed-moments	reduction	checked	§19	Manin.unitary_mark_fixed_moments	unitary-mark-moments-limit,unitary-mark-fixed-limit	Discharge the fixed-window density input after arbitrary prior divisions under exact scale hypotheses
+unitary-mark-mesh-exists	lemma	checked	§19	Manin.unitary_mark_mesh_exists	-	Fixed half-open relative mesh exists for every positive width
+unitary-mark-cell-bounds	lemma	checked	§19	Manin.unitary_mark_cell_bounds	-	Actual prime lies between cell left endpoint and one plus mesh times it
+unitary-mark-mesh-slots	lemma	checked	§19	Manin.unitary_mark_mesh_slots	unitary-mesh-block,unitary-mem-window,unitary-mesh-subset	Assign every marked prime a fixed relative cell inside its A47 slot
+unitary-mark-mesh-reinsert	lemma	checked	§19	Manin.unitary_mark_mesh_reinsert	unitary-mark-prior-test	Mesh replacement retains actual ideals and collision-zero test
+unitary-mark-mesh-scale-eq	lemma	checked	§19	Manin.unitary_mark_mesh_scale_eq	-	Selections in the same cells have identical background scales
+unitary-mark-mesh-scale	lemma	checked	§19	Manin.unitary_mark_mesh_scale	unitary-mark-scale,unitary-mark-cell-bounds	Cell left endpoints change each divided scale by at most one plus mesh to the fixed mark count
+unitary-mark-mesh-strip	lemma	checked	§19	Manin.unitary_mark_mesh_strip	unitary-strip-relative,unitary-boxes-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-volume-pos	Uniform squarefree symmetric-difference mass for nearby endpoint scales
+unitary-mark-mesh-uniform	reduction	checked	§19	Manin.unitary_mark_mesh_uniform	unitary-mark-mesh-scale,unitary-mark-mesh-strip	Uniform fixed-mark cell replacement error for bounded prime-dependent tests
+unitary-mark-mesh-law	reduction	checked	§19	Manin.unitary_mark_mesh_law	unitary-mark-mesh-uniform,unitary-mark-probability-nonneg,unitary-mark-probability-sum	Probability-weighted fixed mesh law with exact prime reinsertion
+unitary-mark-mesh-marked	reduction	checked	§19	Manin.unitary_mark_mesh_marked	unitary-mark-mesh-law,unitary-mark-fixed-uniform	Marked measure compared with mesh law uniformly in prime-dependent tests
+unitary-mark-mesh-limit	reduction	checked	§19	Manin.unitary_mark_mesh_limit	unitary-mark-mesh-law,unitary-mark-fixed-moments	Unmarked fixed-window mesh limit with prior divisions
+unitary-hit-weight-sum	lemma	checked	§19	Manin.unitary_hit_weight_sum	unitary-mark-choices-card,unitary-mark-m-pos	Inverse hit weights sum to one on half-hit event
+unitary-hit-forget	lemma	checked	§19	Manin.unitary_hit_forget	unitary-hit-weight-sum	Sum unused marks exactly before upper bounding used marks
+unitary-hit-test-times	lemma	checked	§19	Manin.unitary_hit_test_times	unitary-times-inj	Residual test agrees after actual reinsertion
+unitary-hit-marked-bound	lemma	checked	§19	Manin.unitary_hit_marked_bound	unitary-hit-forget,unitary-mark-m-pos	Half-hit event gives positive marked-measure domination independent of unused windows
+unitary-used-empty	lemma	checked	§19	Manin.unitary_used_empty	unitary-mem-mark-primes	No used windows gives the original average
+unitary-hit-ratio-bound	reduction	checked	§19	Manin.unitary_hit_ratio_bound	unitary-boxes-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-div-volume	Uniform divided-count upper bound over classes and divisors
+unitary-hit-domination	reduction	checked	§19	Manin.unitary_hit_domination	unitary-hit-marked-bound,unitary-marked-reinsert,unitary-hit-ratio-bound,unitary-mark-divisor-norm,unitary-mark-probability	First Lemma 19.2(2) domination with fixed used count and arbitrary unused count

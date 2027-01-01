@@ -1547,3 +1547,39 @@ run_cmd do
 #print axioms Manin.unitary_mark_moments_limit
 #check Manin.unitary_mark_fixed_moments
 #print axioms Manin.unitary_mark_fixed_moments
+#check Manin.unitary_mark_mesh_exists
+#print axioms Manin.unitary_mark_mesh_exists
+#check Manin.unitary_mark_cell_bounds
+#print axioms Manin.unitary_mark_cell_bounds
+#check Manin.unitary_mark_mesh_slots
+#print axioms Manin.unitary_mark_mesh_slots
+#check Manin.unitary_mark_mesh_reinsert
+#print axioms Manin.unitary_mark_mesh_reinsert
+#check Manin.unitary_mark_mesh_scale_eq
+#print axioms Manin.unitary_mark_mesh_scale_eq
+#check Manin.unitary_mark_mesh_scale
+#print axioms Manin.unitary_mark_mesh_scale
+#check Manin.unitary_mark_mesh_strip
+#print axioms Manin.unitary_mark_mesh_strip
+#check Manin.unitary_mark_mesh_uniform
+#print axioms Manin.unitary_mark_mesh_uniform
+#check Manin.unitary_mark_mesh_law
+#print axioms Manin.unitary_mark_mesh_law
+#check Manin.unitary_mark_mesh_marked
+#print axioms Manin.unitary_mark_mesh_marked
+#check Manin.unitary_mark_mesh_limit
+#print axioms Manin.unitary_mark_mesh_limit
+#check Manin.unitary_hit_weight_sum
+#print axioms Manin.unitary_hit_weight_sum
+#check Manin.unitary_hit_forget
+#print axioms Manin.unitary_hit_forget
+#check Manin.unitary_hit_test_times
+#print axioms Manin.unitary_hit_test_times
+#check Manin.unitary_hit_marked_bound
+#print axioms Manin.unitary_hit_marked_bound
+#check Manin.unitary_used_empty
+#print axioms Manin.unitary_used_empty
+#check Manin.unitary_hit_ratio_bound
+#print axioms Manin.unitary_hit_ratio_bound
+#check Manin.unitary_hit_domination
+#print axioms Manin.unitary_hit_domination
