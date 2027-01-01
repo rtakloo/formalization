@@ -986,6 +986,7 @@ import Manin.UnitaryActualMixMargins
 import Manin.UnitaryCyclicRestriction
 import Manin.UnitaryActualContactClass
 import Manin.HomCharacterIndex
+import Manin.HomStabilizerCharacterMeasure
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryContactParam

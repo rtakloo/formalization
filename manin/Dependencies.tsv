@@ -4251,7 +4251,7 @@ unitary-contact-class-box	reduction	checked	§§20,35	Manin.unitary_contact_clas
 hom-picard-sequence	data	open	Proposition 1.1	Manin.HomPicardSequence	geometry	Construct the exact sequences of Galois modules and Pic of G zero
 hom-lattice-measure	data	open	(1.5)	Manin.HomLatticeMeasure	geometry	Identify dt with the lattice measure of the dual Picard lattice
 hom-picard-coordinates	data	open	§1	Manin.HomPicardCoordinates	adelic-data,hom-picard-sequence	Identify the coordinates and measures of the adelic data
-hom-character-measure	data	open	§13	-	hom-picard-coordinates,hom-period-model	Identify the character lattices of all stabilizers and the dual measure da with the lift coordinates
+hom-character-measure	data	open	§13	-	hom-picard-coordinates,hom-period-model,hom-right-space,hom-regular-functions,hom-class-equivariant,hom-lift-bundles,hom-adelic-frames,hom-sc-transport,hom-scm-stabilizer-character-measure,hom-scm-stabilizer-adelic-measure,hom-sc-unfolding	Identify the actual rational stabilizer characters and dual measure da with the lift coordinates and adelic disintegration
 hom-ci-character-torsion	lemma	checked	Proposition 1.1	Manin.hom_character_torsion	-	A connected group has no nontrivial finite-order character under closed-fiber hypotheses
 hom-ci-connected	lemma	checked	Proposition 1.1	Manin.hom_characters_torsionFree	hom-ci-character-torsion	No torsion in the characters of a connected group
 hom-ci-perfect	lemma	checked	Proposition 1.1	Manin.hom_characters_perfect	-	No characters on a perfect group
@@ -4323,5 +4323,58 @@ unitary-coarse-fourier-pullback	lemma	checked	§35	Manin.unitary_coarse_fourier_
 unitary-coarse-fourier-vanish	lemma	checked	§35	Manin.unitary_coarse_fourier_vanish	unitary-coarse-fourier-integrable	Kill a coefficient detected by a measure-preserving kernel translation
 unitary-coarse-fourier-new	lemma	checked	§35	Manin.unitary_coarse_fourier_new	unitary-coarse-fourier-descend,unitary-coarse-fourier-vanish	Show every non-pullback character coefficient vanishes under kernel invariance
 unitary-coarse-fourier-refinement	reduction	checked	§35	Manin.unitary_coarse_fourier_refinement	unitary-coarse-fourier-new,unitary-coarse-fourier-pullback	Identify fine and coarse full Fourier expansions under a surjective level refinement
+hom-scm-char-ext	lemma	checked	§13	Manin.hom_char_ext	-	Stabilizer-character measure bridge: hom_char_ext
+hom-scm-char-torsion-free	lemma	checked	§13	Manin.hom_char_torsionFree	hom-scm-char-ext,hom-ci-character-torsion	Stabilizer-character measure bridge: hom_char_torsionFree
+hom-scm-move-back	lemma	checked	§13	Manin.hom_move_back	-	Stabilizer-character measure bridge: hom_move_back
+hom-scm-transport-apply	lemma	checked	§13	Manin.hom_transport_apply	-	Stabilizer-character measure bridge: hom_transport_apply
+hom-scm-character-inner	lemma	checked	§13	Manin.hom_character_inner	-	Stabilizer-character measure bridge: hom_character_inner
+hom-scm-transport-canonical	lemma	checked	§13	Manin.hom_transport_canonical	hom-scm-char-ext,hom-scm-move-back,hom-scm-character-inner	Stabilizer-character measure bridge: hom_transport_canonical
+hom-scm-transport-galois	lemma	checked	§13	Manin.hom_transport_galois	hom-scm-transport-apply,hom-scm-move-back,hom-scm-character-inner	Show character transport respects the supplied Galois action for rational endpoints
+hom-scm-transport-back	lemma	checked	§13	Manin.hom_transport_back	hom-scm-move-back,hom-scm-transport-canonical,hom-scm-char-ext	Stabilizer-character measure bridge: hom_transport_back
+hom-scm-fiber-character-exists	lemma	checked	§13	Manin.hom_fiber_character_exists	-	Stabilizer-character measure bridge: hom_fiber_character_exists
+hom-scm-fiber-character-unique	lemma	checked	§13	Manin.hom_fiber_character_unique	-	Stabilizer-character measure bridge: hom_fiber_character_unique
+hom-scm-fiber-transport	lemma	checked	§13	Manin.hom_fiber_transport	hom-scm-move-back,hom-scm-transport-apply	Stabilizer-character measure bridge: hom_fiber_transport
+hom-scm-dual-eval-measurable	lemma	checked	§13	Manin.hom_dual_eval_measurable	hom-scm-hom-dual-measurable	Stabilizer-character measure bridge: hom_dual_eval_measurable
+hom-scm-dual-measure-exists	lemma	checked	§13	Manin.hom_dual_measure_exists	hom-scm-hom-dual-measurable	Stabilizer-character measure bridge: hom_dual_measure_exists
+hom-scm-index-det	lemma	checked	§13	Manin.hom_index_det	-	Stabilizer-character measure bridge: hom_index_det
+hom-scm-dual-family	lemma	checked	§13	Manin.hom_dual_family	hom-scm-hom-dual-measurable,hom-scm-index-det,hom-scm-dual-eval-measurable	Compute inverse-index density of the dual measure in an independent family of characters
+hom-scm-dual-basis	lemma	checked	§13	Manin.hom_dual_basis	hom-scm-hom-dual-measurable,hom-scm-dual-family	Stabilizer-character measure bridge: hom_dual_basis
+hom-scm-dual-measure-unique	lemma	checked	§13	Manin.hom_dual_measure_unique	hom-scm-hom-dual-measurable,hom-scm-dual-basis	Stabilizer-character measure bridge: hom_dual_measure_unique
+hom-scm-dual-disintegration	lemma	checked	§13	Manin.hom_dual_disintegration	hom-scm-hom-dual-measurable,hom-scm-dual-basis	Stabilizer-character measure bridge: hom_dual_disintegration
+hom-scm-frames-shift	lemma	checked	§13	Manin.hom_frames_shift	-	Stabilizer-character measure bridge: hom_frames_shift
+hom-scm-adelic-index-infinite	reduction	checked	§13	Manin.hom_adelic_index_infinite	hom-picard-sequence,adelic-data,hom-picard-coordinates,hom-lattice-measure,hom-ci-family-closure,hom-ci-torsion-index,hom-ci-torsion,hom-ci-split,hom-ci-independent,hom-ci-index-unique	Derive the index-one coordinate identity without assuming a finite Galois group
+hom-scm-basis-of-torsion	lemma	checked	§13	Manin.hom_basis_of_torsion	-	Stabilizer-character measure bridge: hom_basis_of_torsion
+hom-scm-conjugate-exists	lemma	checked	§13	Manin.hom_conjugate_exists	-	Stabilizer-character measure bridge: hom_conjugate_exists
+hom-scm-lift-characters	lemma	checked	§13	Manin.hom_lift_characters	hom-picard-sequence,hom-ci-character-bijective,hom-scm-conjugate-exists,hom-scm-basis-of-torsion,hom-ci-torsion	Identify the supplied lift family as a basis of rational base-stabilizer characters
+hom-scm-stabilizer-basis	reduction	checked	§13	Manin.hom_stabilizer_basis	hom-picard-sequence,hom-scm-lift-characters,hom-scm-fiber-character-unique,hom-scm-fiber-transport,hom-sc-transport	Transport the supplied lift-character basis to each rational stabilizer
+hom-scm-stabilizer-character-measure	reduction	checked	§13	Manin.hom_stabilizer_character_measure	hom-period-model,hom-picard-sequence,hom-scm-hom-dual-measurable,hom-scm-stabilizer-basis,hom-scm-frames-shift,hom-scm-dual-basis	Identify supplied rational fiber characters, logarithm and dual measure in the lift basis
+hom-scm-stabilizer-adelic-measure	reduction	checked	§13	Manin.hom_stabilizer_adelic_measure	hom-picard-sequence,adelic-data,hom-picard-coordinates,hom-lattice-measure,hom-scm-hom-dual-measurable,hom-scm-stabilizer-basis,hom-scm-dual-basis,hom-scm-adelic-index-infinite	Compare the already supplied adelic coordinate measure with each dual stabilizer measure
+hom-scm-measure-family-det	lemma	checked	§13	Manin.hom_measure_family_det	-	Stabilizer-character measure bridge: hom_measure_family_det
+hom-scm-measure-family-independent	lemma	checked	§13	Manin.hom_measure_family_independent	-	Stabilizer-character measure bridge: hom_measure_family_independent
+hom-scm-measure-lattice-example	lemma	checked	§13	Manin.hom_measure_lattice_example	hom-scm-hom-dual-measurable,hom-scm-index-det,hom-scm-measure-family-independent,hom-scm-measure-family-det,hom-scm-dual-family	Stabilizer-character measure bridge: hom_measure_lattice_example
+hom-scm-swap-mul-x	lemma	checked	§13	Manin.hom_swap_mul_x	-	Stabilizer-character measure bridge: hom_swap_mul_x
+hom-scm-swap-mul-s	lemma	checked	§13	Manin.hom_swap_mul_s	-	Stabilizer-character measure bridge: hom_swap_mul_s
+hom-scm-swap-space	lemma	checked	§13	Manin.hom_swap_space	-	Stabilizer-character measure bridge: hom_swap_space
+hom-scm-swap-regular	lemma	checked	§13	Manin.hom_swap_regular	hom-scm-swap-mul-s,hom-scm-swap-mul-x	Stabilizer-character measure bridge: hom_swap_regular
+hom-scm-swap-stab	lemma	checked	§13	Manin.hom_swap_stab	hom-scm-swap-space	Stabilizer-character measure bridge: hom_swap_stab
+hom-scm-swap-char-apply	lemma	checked	§13	Manin.hom_swap_char_apply	hom-scm-swap-space,hom-scm-swap-regular	Stabilizer-character measure bridge: hom_swap_char_apply
+hom-scm-swap-char-bijective	lemma	checked	§13	Manin.hom_swap_char_bijective	hom-scm-swap-regular,hom-scm-swap-space,hom-scm-swap-stab,hom-scm-char-ext,hom-scm-swap-char-apply	Stabilizer-character measure bridge: hom_swap_char_bijective
+hom-scm-swap-degree-char	lemma	checked	§13	Manin.hom_swap_degree_char	hom-scm-swap-regular,hom-scm-swap-space,hom-scm-swap-char-bijective	Stabilizer-character measure bridge: hom_swap_degree_char
+hom-scm-swap-sequence	lemma	checked	§13	Manin.hom_swap_sequence	hom-picard-sequence,hom-scm-swap-regular,hom-scm-swap-space	Stabilizer-character measure bridge: hom_swap_sequence
+hom-scm-swap-torsion	lemma	checked	§13	Manin.hom_swap_torsion	hom-scm-swap-regular,hom-scm-swap-space,hom-ci-test-int-torsion	Stabilizer-character measure bridge: hom_swap_torsion
+hom-scm-swap-basis	lemma	checked	§13	Manin.hom_swap_basis	hom-scm-swap-regular,hom-scm-swap-space,hom-scm-swap-sequence,hom-ci-torsion,hom-scm-swap-torsion	Stabilizer-character measure bridge: hom_swap_basis
+hom-scm-swap-bundle	lemma	checked	§13	Manin.hom_swap_bundle	-	Stabilizer-character measure bridge: hom_swap_bundle
+hom-scm-swap-fiber	lemma	checked	§13	Manin.hom_swap_fiber	hom-scm-swap-space,hom-scm-swap-regular,hom-scm-swap-stab	Stabilizer-character measure bridge: hom_swap_fiber
+hom-scm-measure-model-example	lemma	checked	§13	Manin.hom_measure_model_example	hom-scm-swap-regular,hom-scm-swap-space,hom-scm-hom-dual-measurable,hom-scm-stabilizer-character-measure,hom-scm-swap-sequence,hom-scm-swap-torsion,hom-scm-char-ext,hom-scm-swap-basis,hom-scm-swap-bundle,hom-scm-swap-degree-char,hom-scm-swap-fiber	Check the sign-changing two-point model under explicit non-geometric hypotheses
+hom-scm-hom-dual-measurable	data	checked	§13	Manin.homDualMeasurable	-	Measurable-space structure on real-valued homomorphisms from a character lattice
+hom-scm-swap-group-ext	lemma	checked	§13	Manin.HomSwapGroup.ext	-	Generated extensionality theorem for the finite swap-group test model
+hom-scm-swap-group-ext-iff	lemma	checked	§13	Manin.HomSwapGroup.ext_iff	hom-scm-swap-group-ext	Generated extensionality equivalence for the finite swap-group test model
+hom-right-space	data	open	§13	Manin.HomRightSpace	geometry	Construct the manuscript homogeneous space with its geometric group and Galois actions
+hom-regular-functions	data	open	Proposition 1.1	Manin.HomRegularFunctions	geometry	Realize regular functions and character extension for the actual stabilizers
+hom-class-equivariant	data	open	Proposition 1.1	-	hom-picard-sequence	Prove Galois equivariance of the character-to-Picard map for the manuscript varieties
+hom-lift-bundles	data	open	Proposition 1.1	Manin.HomLineBundle	hom-right-space,hom-picard-sequence	Construct the linearized lifts and their actual stabilizer fiber characters
+hom-adelic-frames	data	open	(13.2)	Manin.HomAdelicFrames	hom-period-model,hom-lift-bundles	Identify the height frames and adelic stabilizer action for the actual data
+hom-sc-transport	data	checked	§13	Manin.homTransportRational	hom-scm-transport-back,hom-scm-transport-galois,hom-scm-transport-canonical	Transport rational character lattices under the supplied homogeneous and Galois actions
+hom-sc-unfolding	data	checked	(13.5)	Manin.homUnfoldingOfDual	hom-scm-dual-disintegration,hom-su-comap-sigma,hom-period-model	Transport an assumed weighted Haar disintegration to common dual-basis coordinates
 big-picard-measure	lemma	checked	Corollary 21.4	Manin.big_picard_measure	tor-index-positive,tor-index-trans,tor-index-measure	Derive the inverse lattice-index coordinate measure from an injective map of based integral lattices
 big-picard-slice	reduction	checked	Corollary 21.4	Manin.big_picard_slice	big-picard-measure,big-simplex-index,tor-index-positive	Compute the indexed slice mass from an identified Picard lattice measure and cone chart
