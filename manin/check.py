@@ -54,6 +54,8 @@ def validate():
         names.update("Manin." + n for n in re.findall(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", code, re.M))
         definitions.update("Manin." + n for n in re.findall(
             r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", code, re.M))
+        names.update("Manin." + n for n in re.findall(
+            r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", code, re.M))
     todo = ["Manin"]
     while todo:
         code = sources[ROOT / (todo.pop().replace(".", "/") + ".lean")]

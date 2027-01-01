@@ -3585,7 +3585,7 @@ hom-measure-normalization	data	open	Proposition 13.1	-	-	Identify the local addi
 hom-right-haar-data	data	open	Proposition 13.1	-	hom-measure-normalization,hom-density-cancel,hom-density-shift	Prove the actual right-Haar disintegration with the quotient probability, outside Tamagawa mass, horizontal determinant and height identity instead of assuming hd
 hom-period-model	data	open	Proposition 13.1	Manin.HomPeriodModel	hom-period-eq,hom-lperiod-eq,hom-has-lift,hom-period-coset,hom-period-bounded,hom-orbit-fiber	Identify the abstract left quotient and inner integral with the rational stabilizer period and prove measurable section compatibility
 hom-unfold-data	data	open	Proposition 13.1	-	hom-right-haar-data,hom-period-model,hom-apply-nonneg,hom-apply-integral	Realize the orbit and logarithm maps and section-coordinate identities a0(y)-l and h=κ(λz) in the manuscript
-hom-unfold-application	paper	open	Proposition 13.1	-	hom-unfold-data	Apply the conditional unfolding identities to the actual orbit and measure normalization in the manuscript
+hom-unfold-application	paper	open	Proposition 13.1	-	hom-unfold-data,hom-rational-orbits,hom-height-match,hom-unfolding-data,hom-su-hu	Apply the conditional unfolding identities to the actual rational orbit, section data and measure normalization in the manuscript
 hom-covers	paper	open	Remark 13.2	-	hom-unfold-application	Compare the measures on homogeneous spaces and on equivariant etale covers
 cusp-frame-lattice	paper	open	Lemma 22.1	-	geometry	Identify frame minima with successive minima of the boundary lattice in the G application
 cusp-fixed-planes	paper	open	Lemma 23.2	-	geometry	Prove plane-height bounds and control fixed-plane contributions in the G application
@@ -4196,3 +4196,43 @@ entropy-law-integers	lemma	checked	§30	Manin.entropy_law_integers	entropy-tail-
 entropy-law-product	lemma	checked	§30	Manin.entropy_law_product	entropy-tail-product,entropy-law-integers	Preserve all copied-list factors and the separate later-integer factor
 entropy-law-sum	lemma	checked	§30	Manin.entropy_law_sum	entropy-law-product	Reindex a finite weighted observable over the full auxiliary-law coordinates
 entropy-law-sample-application	data	open	§30	-	entropy-law-sum,entropy-auxiliary-stage-mass	Prove the equivalence and real weight identity for the named EntropyAuxiliarySample at u=1/T, then instantiate the actual record law; the finite transport alone does not identify the manuscript's replay
+hom-rational-orbits	data	open	§13	Manin.HomRationalOrbits	-	Instantiate the rational orbits and their stabilizers
+hom-height-match	data	open	(13.1)	Manin.HomHeightMatch	geometry	Heights of rational points as transported orbit coordinates
+hom-unfolding-data	data	open	(13.5)	Manin.HomUnfoldingData	hom-right-haar-data,hom-period-model	Sections, fundamental domains and right Haar disintegration for each orbit
+hom-su-rep-point	lemma	checked	§13	Manin.hom_rep_point	-	Chosen rational-orbit representative maps to the point
+hom-su-point-shift	lemma	checked	§13	Manin.hom_point_shift	-	Rational stabilizer shifts preserve the represented point
+hom-su-countable-stabilizer	lemma	checked	§13	Manin.hom_countable_stabilizer	-	A rational stabilizer subgroup is countable
+hom-su-invariant	lemma	checked	(13.8)	Manin.hom_local_invariant	hom-rational-orbits,hom-su-point-shift	The unfolded test is invariant under the rational stabilizer
+hom-su-lintegral	lemma	checked	(13.8)	Manin.hom_unfold_lintegral	hom-su-invariant,hom-su-rep-point,hom-su-point-shift,hom-su-countable-stabilizer	Unfold over all orbits for nonnegative functions
+hom-su-periodize-real	lemma	checked	§4 p.28	Manin.hom_periodize_toReal	-	Move a nonnegative real bump through periodization
+hom-su-periodize	lemma	checked	§4 p.28	Manin.hom_periodize_measurable	hom-su-periodize-real	The periodized bump is measurable
+hom-su-comap-sigma	lemma	checked	(13.8)	Manin.hom_comap_sigmaFinite	-	Sigma-finiteness of a counting pullback
+hom-su-counting-countable	lemma	checked	§4 p.28	Manin.hom_counting_countable	-	Countability of rational points from the counting data
+hom-su-complex	lemma	checked	(13.8)	Manin.hom_unfold_complex	hom-su-lintegral,hom-su-periodize,hom-su-periodize-real,hom-su-comap-sigma	Unfold over all orbits for absolutely integrable functions
+hom-su-orbit	reduction	checked	Proposition 13.1	Manin.hom_unfold_orbit	hom-apply-integral,hom-model-period,hom-unfolding-data,hom-period-model,hom-su-comap-sigma	Cancel the density and keep one stabilizer mass on each orbit
+hom-su-window	lemma	checked	§4 p.28	Manin.hom_window_majorant	-	Majorant from a finite window and a compactly carried measure
+hom-su-majorant	lemma	checked	§4 p.28	Manin.hom_bump_majorant	hom-su-window,transport-window,transport-cont,hom-su-counting-countable	Absolute integrability of the transported sum over a bump
+hom-su-sigma	lemma	checked	(3.1)	Manin.hom_volume_sigmaFinite	-	The box bound makes the orbit measure sigma-finite
+hom-su-identity	reduction	checked	(15.1)	Manin.hom_smoothed_unfolding	hom-su-complex,hom-su-orbit,hom-height-match	Unfolded identity from a finite total absolute integral
+hom-su-hu	reduction	checked	(15.1)	Manin.hom_smoothed_identity	hom-su-identity,hom-su-majorant,hom-su-sigma,family,adelic-data	The unfolding hypothesis of the period comparison for every bump
+hom-su-compare	reduction	checked	(4.7)	Manin.hom_unfolded_comparison	hom-su-hu,hom-period-compare,hom-period-inputs,hom-bump-mean,hom-brauer-data,hom-brauer-orbits,hom-index-one,volume-ramified,h-period-equi	Conditional comparison in case H without the unfolded identity as hypothesis
+hom-su-model-borel	lemma	checked	(15.1) model	Manin.homModelBorelSpace	-	The coordinate model has its Borel structure
+hom-su-model-measurable-mul	lemma	checked	(15.1) model	Manin.homModelMeasurableMul	-	Multiplication in the coordinate model is measurable
+hom-su-model-haar-invariant	lemma	checked	(15.1) model	Manin.homModelHaarInvariant	-	The model Haar measure is left invariant
+hom-su-model-rational-countable	lemma	checked	(15.1) model	Manin.homModelRationalCountable	hom-su-model-coord-injective	The model rational stabilizer is countable
+hom-su-model-base-sigma	lemma	checked	(15.1) model	Manin.homModelBaseSigmaFinite	-	The model base measure is sigma-finite
+hom-su-model-coord-mul	lemma	checked	(15.1) model	Manin.hom_model_coord_mul	-	Coordinate formula for multiplication in the unfolding model
+hom-su-model-coord-inv	lemma	checked	(15.1) model	Manin.hom_model_coord_inv	-	Coordinate formula for inversion in the unfolding model
+hom-su-model-coord-one	lemma	checked	(15.1) model	Manin.hom_model_coord_one	-	Identity coordinate in the unfolding model
+hom-su-model-coord-point	lemma	checked	(15.1) model	Manin.hom_model_coord_point	-	Model point coordinate is recovered exactly
+hom-su-model-coord-injective	lemma	checked	(15.1) model	Manin.hom_model_coord_injective	-	Coordinate map is injective in the unfolding model
+hom-su-model-coord-measurable	lemma	checked	(15.1) model	Manin.hom_model_coord_measurable	-	Coordinate map is measurable in the unfolding model
+hom-su-model-coord-continuous	lemma	checked	(15.1) model	Manin.hom_model_coord_continuous	-	Coordinate map is continuous in the unfolding model
+hom-su-model-orbit-cast	lemma	checked	(15.1) model	Manin.hom_model_orbit_cast	-	Integer model orbit coordinate matches the rational representative
+hom-su-model-orbits	lemma	checked	(15.1) model	Manin.hom_model_orbits	hom-su-model-coord-point,hom-su-model-orbit-cast,hom-su-model-coord-mul,hom-su-model-coord-inv	Rational model points decompose into the stated orbits
+hom-su-model-sec-preserving	lemma	checked	(15.1) model	Manin.hom_model_sec_preserving	-	Model quotient section preserves the chosen coordinates
+hom-su-model-act-range	lemma	checked	(15.1) model	Manin.hom_model_act_range	-	Model orbit action has full range
+hom-su-model-domain	lemma	checked	(15.1) model	Manin.hom_model_domain	hom-su-model-coord-measurable,hom-su-model-coord-mul,hom-su-model-coord-point,hom-su-model-coord-injective	The selected model domain is fundamental
+hom-su-model-map	lemma	checked	(15.1) model	Manin.hom_model_map	hom-su-model-act-range,hom-su-comap-sigma,hom-su-model-sec-preserving,hom-su-model-base-sigma	The model quotient coordinate map has the required measure identity
+hom-su-model-haar	lemma	checked	(15.1) model	Manin.hom_model_haar	-	The model Haar density has the claimed mass factor
+hom-su-model	lemma	checked	(15.1)	Manin.hom_model_unfolding	hom-su-identity,hom-su-window,hom-su-periodize,hom-model-period,hom-su-model-orbits,hom-su-model-domain,hom-su-model-map,hom-su-model-haar,hom-su-model-coord-continuous,hom-su-model-borel,hom-su-model-measurable-mul,hom-su-model-haar-invariant,hom-su-model-rational-countable,hom-su-model-base-sigma	The identity in a model with infinite rational stabilizer

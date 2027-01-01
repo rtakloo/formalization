@@ -2835,7 +2835,44 @@ run_cmd do
     `Manin.entropy_tail_sum,
     `Manin.entropy_law_integers,
     `Manin.entropy_law_product,
-    `Manin.entropy_law_sum]
+    `Manin.entropy_law_sum,
+    `Manin.hom_rep_point,
+    `Manin.hom_point_shift,
+    `Manin.hom_countable_stabilizer,
+    `Manin.hom_local_invariant,
+    `Manin.hom_unfold_lintegral,
+    `Manin.hom_periodize_toReal,
+    `Manin.hom_periodize_measurable,
+    `Manin.hom_unfold_complex,
+    `Manin.hom_comap_sigmaFinite,
+    `Manin.hom_unfold_orbit,
+    `Manin.hom_counting_countable,
+    `Manin.hom_window_majorant,
+    `Manin.hom_bump_majorant,
+    `Manin.hom_volume_sigmaFinite,
+    `Manin.hom_smoothed_unfolding,
+    `Manin.hom_smoothed_identity,
+    `Manin.hom_unfolded_comparison,
+    `Manin.homModelBorelSpace,
+    `Manin.homModelMeasurableMul,
+    `Manin.homModelHaarInvariant,
+    `Manin.homModelRationalCountable,
+    `Manin.homModelBaseSigmaFinite,
+    `Manin.hom_model_coord_mul,
+    `Manin.hom_model_coord_inv,
+    `Manin.hom_model_coord_one,
+    `Manin.hom_model_coord_point,
+    `Manin.hom_model_coord_injective,
+    `Manin.hom_model_coord_measurable,
+    `Manin.hom_model_coord_continuous,
+    `Manin.hom_model_orbit_cast,
+    `Manin.hom_model_orbits,
+    `Manin.hom_model_sec_preserving,
+    `Manin.hom_model_act_range,
+    `Manin.hom_model_domain,
+    `Manin.hom_model_map,
+    `Manin.hom_model_haar,
+    `Manin.hom_model_unfolding]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -2895,6 +2932,7 @@ run_cmd do
     if cols[2]! == "checked" then ids := ids.insert cols[4]! cols[0]!
   let mut sources := 0
   let mut links := 0
+  let mut missing : Array MessageData := #[]
   for m in env.header.moduleNames, md in env.header.moduleData do
     if !(`Manin).isPrefixOf m then continue
     for ci in md.constants do
@@ -2923,7 +2961,11 @@ run_cmd do
         counted := counted.insert dst
         links := links + 1
         unless seen.contains dst do
-          throwError "Outside dependency plan: {name} ({src}) uses {dep} ({dst})"
+          missing := missing.push m!"Outside dependency plan: {name} ({src}) uses {dep} ({dst})"
+  for msg in missing do
+    logError msg
+  unless missing.isEmpty do
+    throwError "Found {missing.size} references outside the dependency plan"
   unless sources == ids.size && sources > 0 do
     throwError "Found {sources} declaration sources for {ids.size} registered proofs and data"
   logInfo m!"Checked {links} direct references among {sources} registered declarations against the dependency plan"
