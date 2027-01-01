@@ -2041,3 +2041,9 @@ run_cmd do
 #print axioms Manin.unitary_actual_volume_peyre
 #check Manin.unitary_actual_place_errors
 #print axioms Manin.unitary_actual_place_errors
+#check Manin.unitary_actual_mix_cell
+#print axioms Manin.unitary_actual_mix_cell
+#check Manin.unitary_actual_mix_mesh
+#print axioms Manin.unitary_actual_mix_mesh
+#check Manin.unitary_actual_mix_mesh_decay
+#print axioms Manin.unitary_actual_mix_mesh_decay
