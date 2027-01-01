@@ -1848,3 +1848,8 @@ unitary-actual-mix-cell	lemma	checked	§35	Manin.unitary_actual_mix_cell	ideal-n
 unitary-actual-mix-mesh	reduction	checked	§35	Manin.unitary_actual_mix_mesh	unitary-actual-mix-cell,unitary-mem-ray-box	Frozen reciprocal-weight and test error summed over one squarefree ray-class parent box
 unitary-actual-mix-mesh-decay	lemma	checked	§35	Manin.unitary_actual_mix_mesh_decay	-	Frozen-test error coefficient tends to zero with mesh and modulus errors
 unitary-actual-cusp-fiber-average	reduction	checked	§27	Manin.unitary_actual_cusp_fiber_average	unitary-actual-cusp-insertion,unitary-actual-cusp-small-insertion,unitary-actual-cusp-large-insertion,unitary-atom-same,norm-mult,ideal-norm,ideal-membership	Average both conditional cusp insertion bounds over a normalized residual contact-coset law
+unitary-actual-mix-dyadic	lemma	checked	§35	Manin.unitary_actual_mix_dyadic	-	Dyadic floor identifies the unique half-open parent interval of a positive norm
+unitary-actual-mix-parent-mem	lemma	checked	§35	Manin.unitary_actual_mix_parent_mem	unitary-actual-mix-dyadic,unitary-mem-ray-box,ideal-norm	Membership in the actual squarefree dyadic ray-class parent box
+unitary-actual-mix-disjoint	lemma	checked	§35	Manin.unitary_actual_mix_disjoint	unitary-actual-mix-parent-mem	Distinct half-open dyadic parents are disjoint
+unitary-actual-mix-cover	reduction	checked	§35	Manin.unitary_actual_mix_cover	unitary-actual-mix-parent-mem	Uniform finite offset cover for supported actual squarefree tuples
+unitary-actual-mix-mass	reduction	checked	§35	Manin.unitary_actual_mix_mass	unitary-boxes-bound,unitary-volume-pos,unitary-mem-ray-box	Uniform reciprocal mass bound over all supported dyadic parents

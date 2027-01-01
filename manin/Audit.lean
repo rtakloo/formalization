@@ -2049,3 +2049,13 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_mesh_decay
 #check Manin.unitary_actual_cusp_fiber_average
 #print axioms Manin.unitary_actual_cusp_fiber_average
+#check Manin.unitary_actual_mix_dyadic
+#print axioms Manin.unitary_actual_mix_dyadic
+#check Manin.unitary_actual_mix_parent_mem
+#print axioms Manin.unitary_actual_mix_parent_mem
+#check Manin.unitary_actual_mix_disjoint
+#print axioms Manin.unitary_actual_mix_disjoint
+#check Manin.unitary_actual_mix_cover
+#print axioms Manin.unitary_actual_mix_cover
+#check Manin.unitary_actual_mix_mass
+#print axioms Manin.unitary_actual_mix_mass
