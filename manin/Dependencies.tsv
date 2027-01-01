@@ -1855,3 +1855,9 @@ unitary-actual-mix-cover	reduction	checked	§35	Manin.unitary_actual_mix_cover	u
 unitary-actual-mix-mass	reduction	checked	§35	Manin.unitary_actual_mix_mass	unitary-boxes-bound,unitary-volume-pos,unitary-mem-ray-box	Uniform reciprocal mass bound over all supported dyadic parents
 unitary-actual-mix-frames	reduction	checked	§35	Manin.unitary_actual_mix_frames	unitary-actual-mix-mass,unitary-actual-mix-mesh,unitary-actual-mix-cell,unitary-volume-pos	Bound the centered frame sum over all actual mesh cells without a cell-count loss
 unitary-contact-variation	lemma	checked	§§20,35	Manin.unitary_contact_variation	branch-square,branch-root	Full one-prime contact-mass variation is O of p to the negative three-halves
+unitary-contact-expansion	lemma	checked	§35	Manin.unitary_contact_expansion	-	Expand finite local replacement by nonempty changed subsets using original complement masses
+unitary-contact-term-bound	lemma	checked	§35	Manin.unitary_contact_term_bound	-	Bound one changed-subset term by the common complementary-box mass and local variations
+unitary-contact-product-bound	reduction	checked	§35	Manin.unitary_contact_product_bound	unitary-contact-expansion,unitary-contact-term-bound	Uniform finite product difference bound under an original-complement box input
+unitary-contact-power-summable	lemma	checked	§35	Manin.unitary_contact_power_summable	-	Summability of the rational prime replacement exponent over natural indices
+unitary-contact-prime-tail	lemma	checked	§35	Manin.unitary_contact_prime_tail	unitary-contact-power-summable	Uniform finite product error bounded by the cutoff prime-power tail
+unitary-contact-replacement	reduction	checked	§35	Manin.unitary_contact_replacement	unitary-contact-product-bound,unitary-contact-prime-tail,unitary-contact-variation	Apply one-prime mass variation to every factor of the finite replacement

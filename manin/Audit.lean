@@ -2063,3 +2063,15 @@ run_cmd do
 #print axioms Manin.unitary_actual_mix_frames
 #check Manin.unitary_contact_variation
 #print axioms Manin.unitary_contact_variation
+#check Manin.unitary_contact_expansion
+#print axioms Manin.unitary_contact_expansion
+#check Manin.unitary_contact_term_bound
+#print axioms Manin.unitary_contact_term_bound
+#check Manin.unitary_contact_product_bound
+#print axioms Manin.unitary_contact_product_bound
+#check Manin.unitary_contact_power_summable
+#print axioms Manin.unitary_contact_power_summable
+#check Manin.unitary_contact_prime_tail
+#print axioms Manin.unitary_contact_prime_tail
+#check Manin.unitary_contact_replacement
+#print axioms Manin.unitary_contact_replacement
