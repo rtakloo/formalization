@@ -7,6 +7,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 - **Source.** The TeX, PDF and source archive match the hashes pinned in `docs/InventoryNotes.md`.
 - **Lean.** Branch `manin/2612-37749-bootstrap`. Results 10.1, 12.1 and 12.2 were read at commit `b5ca04e`. Other sections may have been read at the preceding commit `6025062`; the new commit adds only Schubert files and their register rows.
 - **No builds.** To keep memory free on this machine we ran no Lake build and no `#print axioms`. Statements about proofs rest on reading the source and on the token search in the mechanical checks below.
+- **Other branches.** At the end of the audit the bootstrap branch was still at `b5ca04e`. Work on the arithmetic branch is not covered; see "Work on other branches" below.
 - **Edits.** Only this file was changed. Changes to Lean or register files are proposals.
 
 **Who checked what.** The lead auditor and all mathematical readers are separate sessions of Claude Opus 5.6. The mechanical comparison was done by Claude Sonnet 5.6. Each section names its readers. "Single reader" means that one agent made the finding and nobody else confirmed it. "Lead checked" means that the lead reread the cited statement afterwards, knowing the finding. Only the second reading of 10.1, 12.1 and 12.2 was made without sight of the lead's conclusions. All readers are the same model family, so their errors may be correlated.
@@ -18,7 +19,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 3. **Constants are often determined only as products.** In Theorem 10.1 the local factors are not tied to the paper's integrals (10.1-c). In Theorems 1 and 2 the hypotheses fix αβτ but not α, β and τ separately (A-4). The order β is not linked to H¹(F, Pic X̄) in the toric chain (D-2). The constant is lost in Corollary 12.2 (12.2-a).
 4. **Proved steps are not always joined.** Lemma 5.1 is not used by the chain for Corollary 6.4 (C-1). The two halves of Lemma 9.1 are not composed (E-1). Lemmas 8.2 and 8.3 are not connected to Proposition 8.4, nor that to Corollary 8.5 (D-3, D-4). The fiber comparison for Theorem 10.1 is computed and discarded (10.1-d).
 5. **The register understates what is open.** The closures of `theorem1` and `theorem2` omit the open rows for case (S), everything in §§13–17 for case (H), and (V₀) for case (G) (A-1, F-1, G-1). Example 9.3 has no open row although its application is open (D-5). Two open rows stand for Proposition 11.2, and each omits inputs (E-8).
-6. **Case (G) in general depends on (V₀)**, whose source is an external formal proof with no refereed version that we could find (G-3). Cases (S) and (H) do not depend on it.
+6. **Case (G) in general depends on (V₀)**, whose source is an external formal proof with no refereed version that we could find (G-3). The paper applies it only in Lemma 26.2. It is a strong input: it implies that rational points on a variety of general type are not Zariski dense (H-3). Cases (S) and (H) do not depend on it.
 7. **Manuscript.** Theorem 1 fails for a zero-dimensional U, which the definitions of (S), (H) and (G) allow (A-6, F-5). The other points are citations that do not state the result in the generality used: Brion for Corollary 12.1 (12.1-e), equivariance of the resolution for Corollary 12.2 (12.2-d), closed unipotent subgroups in §5 (C-7), uniformity in Ghorpade–Lachaud (B-8), and Peyre's constant in Theorem 42.1 (J-5). We believe that each is repairable by a better reference or a short argument. One further step is stated without proof or reference and was left as a question: the use of the highest root in the strongly orthogonal system of Lemma 31.2 (I-7).
 
 ### Proposed register changes
@@ -26,7 +27,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 | Change | Finding |
 |---|---|
 | Split `theorem1` and `theorem2` by case; connect (S) to `nil-main`, `toric-application`, `rel-solvable`; (G) to a row for Theorem 21.3 and its three alternative inputs; (H) to new rows for §§13–15 | A-1, F-1, G-1 |
-| Require all of §§22–27, not only `v0`, in `cusp-general`; add Eff(X)^∨ = Λ_ad in two rows | G-2, G-6 |
+| Require all of §§22–27, not only `v0`, in `cusp-general`; add Eff(X)^∨ = Λ_ad in two rows | G-2, G-6, H-1 |
 | Add rows for Proposition 1.1 and for finiteness by Northcott; complete `big` | A-5, A-8, A-9 |
 | List `big-counting` directly in `big-theorem`; merge the two rows for Proposition 11.2 with the union of their inputs | 10.1-g, E-8 |
 | Connect the nil rows to `unipotent-contraction`, `avg-all`, `shell-application`, or record that they use another route | C-4 |
@@ -35,10 +36,12 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 | Complete `rel-model`, `rel-tubes`, `rel-averaging` | E-4, E-6 |
 | Make `schubert-cells-application` require `schubert-split-application` | J-1 |
 | Record the residue hypothesis for the §19 rows and tag them by lemma | G-7, G-8 |
-| Add paper rows for §§28–35 with Theorem 21.3 as their output, and connect the unused §32–§34 rows to them | I-1, I-2, I-12 |
+| Add paper rows for §§28–35 with Theorem 21.3 as their output, and connect the unused §32–§34 rows to them | H-2, I-1, I-2, I-12 |
 | Regenerate `InventoryCoverage.md` | M-1, J-2 |
 
-## Coverage so far
+## Coverage
+
+All 103 rows of `Inventory.tsv` are covered. None of the results in §§23–35 has a Lean statement.
 
 | Results | Readers | State |
 |---|---|---|
@@ -51,8 +54,17 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 | §§13–17 | F, lead checked | complete |
 | §§36–42 | J, lead checked | complete |
 | Theorem (V₀), Lemma A.1, §§18–22 | G, lead checked | complete |
-| §§23–28 | H | in progress |
+| §§23–28 | H, lead checked | complete |
 | §§29–35 | I, lead checked | complete |
+
+"Lead checked" refers to the findings named at the start of each section, not to every line of it.
+
+## Work on other branches
+
+The audited base is `b5ca04e`. The lead compared the register of the arithmetic branch and read the two audit documents of the source-audit branch. No Lean file on either branch was audited.
+
+- **`manin/2612-37749-arithmetic` at `fa1ee38`.** It left the bootstrap branch at `ab268d2`, and adds 260 register rows, mainly for §§3, 7, 8, 19, 33 and 34. Its rows for §19 and its progress notes describe the marked measure, its moments, reinsertion and domination, which the section on Lemma 19.2 lists as missing. Its rows for §§7–8 bear on D-1 and D-2, and those for §3 on B-1, B-2, B-4 and B-9. These findings, and G-7, G-8 and I-2, should be checked again after a merge. On that branch the closures of `theorem1` and `theorem2` still contain neither `v0` nor `cusp-general`, and nothing requires `cusp-general`.
+- **`manin/2612-37749-source-audit` at `d6b151c`.** It contains a separate inventory audit, which also finds 103 results, and a literature audit that was not used here. That audit discusses sources for §§13–15 and §41, including Anderson's formulas for the coefficients in Corollary 12.1. They are relevant to 12.1-e and F-1. We did not check its conclusions.
 
 ## Bruhat cells: Theorem 10.1 and Corollaries 12.1–12.2
 
@@ -1431,6 +1443,187 @@ Checked and found consistent:
 - The consequence used at 6478: −log λ_i ≤ (d−1)max g_r/[F:ℚ] + O(1) follows from both parts with that sign.
 
 Not checked: [Cassels] at the source.
+
+## §§23–28: Theorem 23.1, Lemma 23.2, Lemmas 24.1–24.2, Lemma 25.1, Proposition 25.2, Lemmas 26.1–26.2, Propositions 26.3 and 27.1, Definition 28.1, Theorem 28.2, Corollary 28.3
+
+**Readers.** Auditor H (Opus). Lead checked H-1 and H-2 against the register, checked in the TeX that (V₀) is applied only in Lemma 26.2, and followed the implication in H-3, the exponents in the proof of Lemma 26.2 and the deduction of Theorem 23.1 from Proposition 26.3. The other proof checks below are single reader. H-1 extends G-2.
+
+**Lead note on H-3.** The implication is correct. In the form needed: if K_X is big, some positive multiple of K_X is the sum of an ample and an effective divisor, so h_K ≥ c·h_L − O(1) off a proper closed set for some c > 0, and (V₀) with ε < c bounds h_L there. This measures the strength of the input. It is not evidence against it. The lead corrected the sign of E in the text of H-3 below.
+
+Sources read: TeX 5094–5135 ((V0)), 5178–5230 (minor orders, (18.2) slopes, Thm 18.1 Step 1), 5460–5530 (§19), 5662–5700 (§20), 5799–6010 (§§21–22), 6010–6770 in full, 6930–6962 and 7430–7470 (where §28 is used), 7990–8000 (where §§23–27 are used), Appendix A (10125–10235).
+Lean/register search: every `Manin/*.lean` (1115 files) and `docs/*.md`, grepped for labels, key words (Vojta, successive minima, Grassmannian, Plücker, Minkowski, Lang–Weil, Walsh, Bezout, resolution, depth, gap, regular) and §23–28 numbers, plus `Dependencies.tsv` and `Inventory.tsv`.
+
+**Lean coverage for every result below: none.** No declaration formalizes or states any of Thm 23.1 through Cor 28.3. The one related register row is `cusp-general` (Dependencies.tsv:234, status open, lean `-`, requires `v0`). `docs/InventoryCoverage.md:69–81` records "No dedicated application row" for all 13 results, which is accurate. So nothing below separates "Lean proves" from "Lean assumes". The findings are register findings and manuscript checks, followed by proof obligations for a future formalization.
+
+
+### Theorem 23.1: averaged large-gap estimate (6027–6044)
+Status: Lean coverage none.
+Proof in the paper: Lemma 24.2 applied to the closed set of Prop 26.3, then (23.6) (sheet weights) and domination. Depends on (V0) only through Lemma 26.2.
+
+Quantifier order as the proof supports it: ∀ c, γ, local system (F̃, 𝒴, 𝖠) ∃ ε_*, C, X₀ ∀ x_* ≥ X₀ ∀ M₀ with 𝔦₀ ≤ x_*^c ∀ wt_𝔭 ≤ c_dom·smooth: LHS ≤ C c_dom x_*^{-ε_*}.
+- The closed set of Prop 26.3 is built from all backgrounds at once: the Zariski closure covers all M₀ and all x_* ≥ X₀. So X₀ and C are uniform in M₀. ✓
+- The proof gives ε_* < θ/(4k). Here k depends on c through 𝖼₀ = d_F(d²c + (1+m_𝒴)N₀), so ε_* depends on (c, γ). That is consistent with "for fixed c, γ".
+
+Findings: no defect found in the deduction. Checked in detail:
+- Mass bookkeeping. m₀ ≍ x_*^{-1}·(1/M_*)·Σ_𝔭 smooth(retained), because the per-prime total weight in (23.6) is ≍ p^{-1}. Then LHS ≤ c_dom·M_*·m₀·log x_*. With m₀^k ≪ N_θ^{-1/4}√log x_* ≍ x_*^{-θ/4}√log x_*, this gives LHS ≪ x_*^{-θ/(4k)+o(1)}. ✓
+- Discarded charts cost (log x_*/x_*)·π(2x_*)·O(1/x_*) = O(x_*^{-1}). ✓
+
+### Lemma 23.2: plane heights and fixed planes (6050–6061)
+Status: none.
+Checked:
+- Retained planes have h(W) ≤ d_F r(c + 𝗆 + 1) log x_* + O(1), because M ⊃ 𝔦₀p^𝗆 𝒪^d. ✓
+- Second claim, reconstructed:
+  - Take the basis with an identity r×r minor. Once denominators are excluded it is integral and saturated, because the identity minor forces saturation.
+  - A minor f(s,y) = Σ_{j≥m} c_j(y)s^j with s = p·unit has ord_p f = m exactly when c_m(y) is a unit. So σ_𝔭 = σ once one minimizing minor has a unit leading coefficient.
+  - c_m lies in a fixed finite span, with coefficients that are polynomials in Plücker ratios of height O(log H).
+  - Exclude the denominators and the numerator of one coefficient, together with a fixed evaluation minor. Then c̄_m ≢ 0 on 𝒴_{F_p}. Bounded degree and Lang–Weil give O(1/p).
+  - No defect. The proof needs two point-count facts: #Z(F_p) ≪ p^{m−1} for bounded degree, and #𝒴(F_p) ≫ p^m uniformly at good p. The second requires geometric irreducibility of the reduction. Both are standard, and the paper's citation of [LW] and [GL, Thm 11.1] covers them. The register has `gl-projective` (Dependencies.tsv:825) for GL Thm 11.1.
+
+### Lemma 24.1: one and two positions (6129–6137)
+Status: none.
+Checked:
+- |t−t'| < N_θ < x_* ≤ p forces distinct primes.
+- CRT over a box of side x_*^{N₀}, with N₀ = 2a₊+4 and joint modulus ≤ (2x_*)^{2a₊}, gives relative error O(x_*^{-4}). ✓
+- The mass of ν_{Ξ,t} is ≤ (N₀+1)[F̃:ℚ]/M_* < 1: there are at most N₀+1 primes ≥ x_* dividing s_t ≤ 2x_*^{N₀}, and at most e_𝒴 rational sheets, each of weight 1/e_𝒴. ✓
+- Within one position the same p can occur twice. The lemma is not claimed there, and Lemma 24.2 treats equal positions trivially. ✓
+
+### Lemma 24.2: product measures on subvarieties of dimension ≤ 2k−1 (6149–6160)
+Status: none.
+Checked:
+- (24.3): equal positions ≤ 1/N_θ. Distinct positions that are congruent mod q: ≤ N_θ²/q pairs. Equal planes: ≤ sup ν({W})·m₀ ≪ x_*^{-1} by (24.1). Distinct planes: O_{c,θ}(1) bad q among ≫ Q₀/log Q₀, since q ≥ x_*^{θ/2} and the cross-minor norms are x_*^{O(1)}. ✓
+- (24.2) from (24.3): √(2Q₀)·(Av‖μ‖₂²)^{1/2}. The terms are N_θ^{1/4−1/2} = N_θ^{-1/4} and Q₀^{-1/2}√log x_* = N_θ^{-1/4}√log x_*, plus a negligible x_*^{-1/2} term. ✓
+- Using the average over q is legitimate because ρ^{⊗k}(𝒲) ≤ μ_q^{⊗k}(𝒲_{F_q}) holds for every q.
+- Induction: the locus Z of fibres of dimension ≥ 2 satisfies dim Z ≤ dim 𝒲 − 2 ≤ 2(k−1)−1. Fibres of dimension ≤ 1 have μ(𝒲_y) ≤ (#𝒲_y(F_q))^{1/2}‖μ‖₂ ≪ √q‖μ‖₂. ✓
+- The lower bound follows from the power-mean inequality and the ≍ in Lemma 24.1. ✓
+
+No defect found.
+
+### Lemma 25.1: tangent norm across a gap (6206–6210)
+Status: none.
+Checked the rounding argument:
+- The lift u' ∉ W satisfies |u'| ≤ C‖φ(v_a)‖_quot + O(dμ_r).
+- Then |u'| ≥ μ_{r+1}, since otherwise v₁,…,v_r,u' would be r+1 independent vectors shorter than μ_{r+1}.
+- So ‖φ‖ ≥ ‖φ(v_a)‖/|v_a| ≫ μ_{r+1}/μ_r ≥ x_*^{γ/d_F}.
+
+The factor d_F in g_r = d_F log(μ_{r+1}/μ_r) matches the exponent γ/d_F. ✓
+
+### Proposition 25.2: tangent comparison on a resolution (6232–6254)
+Status: none.
+Checked signs and normalizations against (25.1), log covol(𝒱_x) = h_{det 𝒱^∨}(x) + O(1):
+- On P¹ at x = [1:a], the generator of Hom(L∩ℤ², ℤ²/(L∩ℤ²)) has operator norm ≍ H^{-2}. So log covol T_x = −2h(x), which is h_{𝒪(−2)} = h_{K_{P¹}}, matching T_{P¹} = 𝒪(2) and the term −2Σh(e_j). ✓
+- The kernel part is covol ≥ λ₁^n/C_n (Minkowski I), with n = d_F(dim−l). That gives (dim−l)γ log x_* − O(1). ✓
+- The quotient part: de_J is injective with bounded norm and bounded denominators N, so covol(Q) ≥ ‖de_J‖^{-n}N^{-n}covol(⊕T lines). ✓
+- l ≤ a and h ≥ 0 give the stated (dim−a) form.
+- Constants are uniform because there are finitely many coordinate choices J.
+
+No defect found.
+
+### Lemma 26.1: simultaneous resolution (6305–6312)
+Status: none.
+Checked:
+- det C_i = s^{𝗆 n_V}·N_{V/U}(u(s,y)) at s = α+t_i ≠ 0. Also u(α+t_i, y) ≡ u(0, y) is a unit on every sheet when ord_p(α+t_i) = 1. So contributing tuples lie in 𝒫°. ✓
+- C_i is not invertible over ℤ_p, since p | det C_i. Integrality at the mark still holds, because the resolved graph makes C_i^{-1}(W_i⊗F^{n_V}) a morphism on W̃, and it spreads out over ℤ[1/N] with p ≥ x_* ≫ N. ✓
+- The first block of the ℤ_p × R splitting transports H_{ℤ_p^d}(𝖠^{-1}W) to H_{M_v}(W). ✓
+- Passing from A₀𝒪^d to M₀ costs a bounded denominator, by (25.2). ✓
+- Citation [Wło, Thms 1.0.2–1.0.3]: **not checked.** The PDF came back as binary and no text extractor is available here. The application only needs a projective resolution that is an isomorphism over a dense open of the graph closure. Any Hironaka-type theorem gives that.
+
+### Lemma 26.2: the dimension bound; (V0) enters here (6337–6347)
+Status: none. This is the only place (V0) is used. TeX 5114–5117 says the same, and the use at 7997 agrees.
+Checked:
+- Noetherian stabilization of the tail closures.
+- Density of the tail in each component off the others. W_α irreducible and not inside ∪_{β≠α}W_β forces W_α ⊂ closure(tail ∩ W_α∖others).
+- Geometric integrality from density of F-points. ✓
+- Exponents:
+  - dim W ≥ 2k and a = k₀+k give dim − a ≥ k − k₀.
+  - (26.1) gives h_K ≥ [(k−k₀)γ − 2𝖼₀ − 2d_F kθ] log x_* − O(1) > 2 log x_* − O(1).
+  - The upper bound is ε(𝖼_{W̃} log x_* + O(1)) + O(1) < log x_* + O(1) when ε < 1/(1+𝖼_{W̃}).
+  - Order of choices: W (so W̃), then 𝖼_{W̃}, then ε, then E_V. ✓ Not circular.
+- The parameter constraints can be met. With θ < γ/(8d_F), any k > 4(2 + 2𝖼₀ + k₀γ)/(3γ) works. The stated hypothesis k > k₀ is implied by the third inequality.
+- (26.1) cost check: A₀ entries have house ≤ μ_d(M₀) ≤ 𝔦₀ ≤ x_*^c, and α, z ≤ x_*^{N₀}, t_i ≤ x_*^θ. Each relative height h([1:a]) ≤ d_F log⁺ house(a). This matches 𝖼₀ + d_F kθ. ✓
+- The hypotheses of (V0) (smooth, projective, geometrically integral, L very ample, metrics fixed) hold for W̃. ✓
+
+- **[H-3] (V0) has Bombieri–Lang strength; the (G) route through `cusp-general` rests entirely on it** (note (major for any claim that the general case is unconditional); citation gap; VERIFIED (logical implication); source content NOT checked)
+  - Paper: 5114–5135 ((V0)), 10129–10235 (Lemma A.1), 6364–6367 (the application).
+  - Lean: none. Rows `v0` (Dependencies.tsv:233, open) and `vojta` (232, literature).
+  - Issue: Let X be of general type, so K_X is big and K_X is numerically cL + E with c > 0 and E effective. Then (V0) with ε < c gives c·h_L ≤ ε·h_L + O(1) off Bs ∪ E_V. So h_L is bounded off a proper closed set, and by Northcott X(F) is not Zariski dense. (V0) therefore implies the Bombieri–Lang conjecture for rational points. The only sources cited for it are [OA] (a Lean development), [Su] (a verification report) and [AAC]. None is peer-reviewed. Appendix A itself notes that the challenge file's proof is a placeholder and the implementation is in a separate module.
+  - Obligation: keep `cusp-general` conditional on `v0` in every status statement. The rank-one blowup (Prop 36.2) and the anisotropic case (Cor 21.4) do not depend on it. Inside this section the statement actually needed is weaker: (V0) for the finitely many resolutions W̃ that Lemma 26.2 produces.
+
+### Proposition 26.3 (6370–6375)
+Status: none. The projection 𝒫 → S^k is proper because 𝒫 is projective, so the image is closed with dim ≤ 2k−1. ✓ No defect.
+
+### Proposition 27.1: power saving for the cusp depth (6404–6415)
+Status: none.
+Checked:
+- (27.2): log covol(W∩M) = h(W) + Σσ_𝔭(W) log p + O(1), using (25.1) for the tautological bundle (sign as in 25.2) and the index Π p^{σ_𝔭}. The bound rA ≤ (r/d) log 𝔦 − (r(d−r)/d) g_r follows from rA + (d−r)C = log 𝔦 + O(1) and C − A ≥ g_r. ✓
+- (27.3) follows using Σ_p σ_{j(p)} log p = l_W + (r/d) log 𝔦 + O(1). ✓
+- The margin l_W ≥ ζ log B holds. The linear form is Σ_j pole_j(w)x_j, since r𝗆_j/d = rc_j. It is nonzero because its class is nonzero (Thm 18.1 Step 1), so admissibility (Def 21.1) applies. ✓
+- Deletion thresholds. Deficient primes have product ≥ B^{ζ/𝗆_max − o(1)} ≥ B^{4δ}. In case 2, P < B^{2δ} and 2δ𝗆_max < ε/d_F give μ_r(M') < μ_{r+1}(M'), so W_r(M) = W_r(M') is fixed by the residual data. ✓
+- Case 1 applies Thm 23.1 with M₀ = M' and c = O(1/δ). The gap coefficient γ is εζ/2 because p ≤ 2B^{1/ζ}. ✓
+- Case 2 product: Σ_{p|E} p^{-1/2} ≪ √(log B) gives B^{o(1)}. ✓
+- The final step from (22.1) gives −log λ_i ≤ (d−1) max g_r/d_F + O(1). ✓
+- Bad contact primes (bounded in number) contribute O(1) to (27.3) with either sign, and this is absorbed. ✓
+
+Inherited quantifiers: ∀ε ∃δ₀, C, B₀, uniform over admissible scales. C and B₀ are ineffective through Thm 23.1. No defect found.
+Not checked: the domination of ω_{j,𝔭}, restricted to a chart, by the smooth measure. This rests on (20.1) and the §22 chart identification, and is hypothesis c_dom of Thm 23.1. I take it from §§20/22 as stated.
+
+### Definition 28.1, Theorem 28.2, Corollary 28.3 (6565–6740)
+Status: none. **These results are not on the `cusp-general` path.** They feed Theorem 21.3 via §31 (7430–7470). So they are needed even on the (V0)-free routes (Cor 21.4, Prop 36.2).
+Checked in Thm 28.2:
+- h_p: |h_p|_ι ≤ R², with denominators N₁p^{𝖼₁}. That gives a list of size R̂_k^{O(1)}, and the O(1) does not depend on 𝖼_sep.
+- Bézout on distinct translates, with recursion cost R̂_k^{O(1) − 3𝖼_sep/4} ≤ R_⋆^{-1}.
+- The place ℓ is fixed, because the state representatives c_𝔰 come from the finite set 𝒮_fin (5721–5735). So there are boundedly many classes.
+- The first congruence kernel is torsion-free for odd unramified ℓ. (1+ℓ^aA)^ℓ has order a+1: the extra terms have order ≥ min(2a+1, 3a, ℓa) ≥ a+2 for a ≥ 1 and ℓ ≥ 3, including ℓ = 3.
+- If Lie(closure Γ) is an ideal, Ad(Γ) is trivial on the complementary ideal, so span Ad(Γ) ⊉ Ad(G).
+- Nested spans: n²+1 subspaces of End 𝔤 that all contain the identity must include two equal consecutive ones. A_k is an algebra, and a subspace containing the identity that is stable under T ↦ Ad(g^{-1})T contains Ad(G).
+- Pole test. The clause "p ≪ (R R̂_k)^{O(1)}" uses only the archimedean size and the integrality of u·h_p^{-1} away from v. The p-power denominators of h_p sit only at v, where the vector lies in 𝔭_v. So the bound is correct, though that step is compressed in the text.
+- Cost R_⋆^{-1+o(1)} ≤ R_⋆^{-3/4}. Summing over components gives R₁^{o(1)−3/4} ≤ R₁^{-1/2}.
+
+Checked in Cor 28.3:
+- log #choices ≍ C(l+n,n)·Q/log B ≍ Q^{n+1}/log(B)^{2n+1}.
+- log #evaluation lists ≪ (Q/log Q)·log(B)^{-2n-4}·Q^n·log Q.
+- Value bound O(Q/log B), using l log R ≤ l log B.
+- Hits: ≥ log(B)^{-3/4}Q/log Q primes, so log-norm ≫ Q/log(B)^{3/4}.
+- The family has total degree O(l)·R₁^{o(1)} = R₁^{o(1)}.
+- In the §31 use, the density hypothesis log(B)^{-2n-4} follows from q^{-δ} and Q ≥ exp(log(B)^α). ✓
+
+No defect found. Citation [Walsh, §3, Lemma 3.3, (3.8)]: **not checked** at the source. The argument as written is a self-contained pigeonhole (Siegel-type) argument and does not need the cited statement.
+
+
+### Register findings (proposals only; no files edited)
+
+- **[H-1] `cusp-general` lists only `v0` as required; the §§23–27 route has many unregistered prerequisites** (major; register)
+  - Paper: 6010–6485. Path: Thm 23.1 ← {Lem 23.2, Lem 24.1, Lem 24.2, Prop 26.3 ← Lem 26.2 ← {Prop 25.2 ← Lem 25.1, Lem 26.1, (V0)}}. Prop 27.1 ← {Thm 23.1, Lem 23.2, Lem 22.1, Thm 18.1 Step 1, Lem 19.1, (20.1)/§22 chart domination}.
+  - Lean: Dependencies.tsv:234 `cusp-general`, requires `v0`. `docs/Sources.md:43–45` gives the chain as "(V0) → Lemma 26.2 → Proposition 26.3 → Theorem 23.1 → Proposition 27.1 → (21.2)" and omits 23.2, 24.1, 24.2, 25.1, 25.2 and 26.1.
+  - Issue: the register makes (21.2) look one step away from (V0). In fact the path contains 10 unformalized internal results and 4 internal dependencies from earlier sections (Lem 22.1, Thm 18.1 Step 1, Lem 19.1, the §20/§22 domination). It also uses several literature inputs: resolution [Wło]; Lang–Weil/[GL Thm 11.1] (existing row `gl-projective`); the covolume–height identity (25.1) [Pey]; Minkowski I and II [Cassels]; Chebotarev/PNT for split primes in [Q₀, 2Q₀]; Bézout.
+  - Proposed rows (ids illustrative), each `paper/open`: `avg-one-prime` (Thm 23.1), `fixed-plane` (23.2), `progression-two` (24.1), `progression-escape` (24.2), `tangent-gap` (25.1), `tangent-compare` (25.2, requires a literature row `covol-height`), `sim-resolution` (26.1, requires a literature row `wlodarczyk`), `dim-bound` (26.2, requires v0, tangent-compare, sim-resolution, fixed-plane), `lowdim` (26.3), `initial-depth` (27.1). Then change `cusp-general` to require `initial-depth`.
+
+- **[H-2] §28 (Def 28.1, Thm 28.2, Cor 28.3) and Theorem 21.3 itself have no register row** (minor; register)
+  - Paper: 6565–6740, used at 7465. Theorem 21.3 is at 5875–5889.
+  - Lean: no rows. InventoryCoverage.md:66 and 79–81.
+  - Issue: the (V0)-free routes that `docs/Sources.md:49–53` describes still pass through Theorem 21.3 and hence through §§28–31. The register currently has no way to record that dependency.
+  - Proposal: add `frame-escape` (Thm 28.2) and `block-escape` (Cor 28.3, requires frame-escape and a literature row `walsh` if kept), required by a new `frame-criterion` row for Thm 21.3. The `cusp-general`, `cusp-compact` (Cor 21.4) and `rankone` (Prop 36.2) rows would then feed its premise (21.2).
+
+### Proof obligations and riskiest steps (for a future formalization)
+1. **Riskiest: Lemma 26.1 + Prop 25.2.** There must be a projective resolution W̃ of each component such that, for every contributing tuple in the isomorphism locus, the tangent lattice at x̃ maps with uniformly bounded denominator m_* into H_{M_i}(W_i) at every finite place. At the marked place this rests on good reduction of the fixed models at p ≥ x_* and the integral splitting 𝒪(V)_z⊗ℤ_p ≅ ℤ_p × R. It also needs (25.1) for T_{W̃} with a uniform O(1). Suggested Lean statement: given a morphism of smooth projective O_F[1/N]-models, the differential maps x^*T into (1/m)·x^*T' at every finite place, for all x ∈ W̃(F).
+2. (V0) on W̃: the content of row `v0`. See H-3.
+3. Lemma 24.2: uniform point counts for fibres of dimension ≤ 1 of a fixed 𝒲 over F_q for all large q, and the fibre-dimension stratification.
+4. Lemma 23.2: uniform #𝒴(F_p) ≍ p^{m_𝒴} and #Z(F_p) ≪ p^{m_𝒴−1} for bounded degree, with the explicit prime exclusion E(W) ≤ H^{O(1)}.
+5. Prop 27.1: the purely arithmetic parts ((27.2), (27.3), the deletion combinatorics, the Euler-product bound) are elementary. They could be formalized now as conditional statements with Thm 23.1 and Lem 23.2 as premises.
+- A caution for any such conditional Lean theorem: a premise of the form "∀ admissible boxes, wt(max g_r ≥ ε log B) ≪ B^{-δ₀}" would restate Prop 27.1. The legitimate premise is Thm 23.1, with its quantifier order as given above, or Prop 26.3's dimension bound.
+
+### Checked and found consistent
+- Every exponent chain in 23.1, 24.2, 26.2 and 27.1 (computations above).
+- Signs in (25.1) and (26.1): the P¹ example and the tautological bundle on Gr.
+- The d_F normalizations of g_r, of the heights relative to F, and of Minkowski in real dimension d_F·rank.
+- Quantifier order and uniformity in M₀, x_*, the prime and admissible scales.
+- No step in §§23–28 uses a later numbered result. 23.1 cites 26.3 forward in the text, but the logic runs 23.2, 25.x, 26.1, (V0) → 26.2 → 26.3 → 23.1, with no cycle. §28 uses only §§18–20 and (23.2)-style arguments.
+- The domination of Thm 23.1 by (23.6) sheet weights, and Lang–Weil lower bounds at good p.
+
+### Not checked
+- [Wło] Thms 1.0.2–1.0.3 and [Walsh] §3 at the source (PDF unreadable in this environment).
+- [OA], [Su] and [AAC], the sources for (V0). That belongs to row `v0`.
+- The §20/§22 identification of normalized contact measures with the smooth chart measure (hypothesis c_dom). Also Lemma 22.1 and Thm 18.1 Step 1 beyond the facts used here.
+- That regularity (Def 28.1) holds on the relevant set in §31, where it is supplied by Lemma `reduction` at 7438.
 
 ## §§29–35: Proposition 29.1, Lemma 30.1, Proposition 30.2, Corollary 30.3, Lemmas 31.1–31.2, Proposition 32.1, Corollary 32.2, Remark 32.3, Theorem 33.1, Lemma 33.2, Propositions 34.1 and 35.1, Remark 35.2
 
