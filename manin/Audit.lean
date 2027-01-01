@@ -1797,3 +1797,65 @@ run_cmd do
 #print axioms Manin.unitary_torus_rational_groups
 #check Manin.unitary_torus_rational_error
 #print axioms Manin.unitary_torus_rational_error
+#check Manin.unitary_torus_restrict_invariant
+#print axioms Manin.unitary_torus_restrict_invariant
+#check Manin.unitary_torus_valuation_fixed
+#print axioms Manin.unitary_torus_valuation_fixed
+#check Manin.unitary_torus_valuation_orbit
+#print axioms Manin.unitary_torus_valuation_orbit
+#check Manin.unitary_torus_boundary_eval
+#print axioms Manin.unitary_torus_boundary_eval
+#check Manin.unitary_torus_boundary_transpose
+#print axioms Manin.unitary_torus_boundary_transpose
+#check Manin.unitary_torus_real_boundary_eval
+#print axioms Manin.unitary_torus_real_boundary_eval
+#check Manin.unitary_torus_integral_section
+#print axioms Manin.unitary_torus_integral_section
+#check Manin.unitary_torus_boundary_surjective
+#print axioms Manin.unitary_torus_boundary_surjective
+#check Manin.unitary_torus_boundary_kernel
+#print axioms Manin.unitary_torus_boundary_kernel
+#check Manin.unitary_torus_covolume
+#print axioms Manin.unitary_torus_covolume
+#check Manin.unitary_torus_multiplicative_haar
+#print axioms Manin.unitary_torus_multiplicative_haar
+#check Manin.unitary_torus_discriminant
+#print axioms Manin.unitary_torus_discriminant
+#check Manin.unitary_torus_counting_scale
+#print axioms Manin.unitary_torus_counting_scale
+#check Manin.unitary_torus_norm_log
+#print axioms Manin.unitary_torus_norm_log
+#check Manin.unitary_torus_norm_logs
+#print axioms Manin.unitary_torus_norm_logs
+#check Manin.unitary_torus_zero_rank
+#print axioms Manin.unitary_torus_zero_rank
+#check Manin.unitary_torus_disintegration
+#print axioms Manin.unitary_torus_disintegration
+#check Manin.unitary_torus_measure_index
+#print axioms Manin.unitary_torus_measure_index
+#check Manin.unitary_torus_ono_mass
+#print axioms Manin.unitary_torus_ono_mass
+#check Manin.unitary_torus_measure_section
+#print axioms Manin.unitary_torus_measure_section
+#check Manin.unitary_torus_measure
+#print axioms Manin.unitary_torus_measure
+#check Manin.unitary_boundary_character_diagonal
+#print axioms Manin.unitary_boundary_character_diagonal
+#check Manin.unitary_boundary_class_power
+#print axioms Manin.unitary_boundary_class_power
+#check Manin.unitary_torus_pullback_zero
+#print axioms Manin.unitary_torus_pullback_zero
+#check Manin.unitary_boundary_pullback_zero
+#print axioms Manin.unitary_boundary_pullback_zero
+#check Manin.unitary_boundary_pullback_exponent
+#print axioms Manin.unitary_boundary_pullback_exponent
+#check Manin.unitary_torus_extend_restrict
+#print axioms Manin.unitary_torus_extend_restrict
+#check Manin.unitary_torus_finite_section
+#print axioms Manin.unitary_torus_finite_section
+#check Manin.unitary_torus_extend_unique
+#print axioms Manin.unitary_torus_extend_unique
+#check Manin.unitary_boundary_lift_iff
+#print axioms Manin.unitary_boundary_lift_iff
+#check Manin.unitary_boundary_lift
+#print axioms Manin.unitary_boundary_lift

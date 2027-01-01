@@ -199,3 +199,6 @@ import Manin.UnitaryActualEuler
 import Manin.UnitaryActualIdele
 import Manin.UnitaryActualTorusQuotient
 import Manin.UnitaryActualTorusMass
+import Manin.UnitaryActualTorusLattice
+import Manin.UnitaryActualTorusMeasure
+import Manin.UnitaryActualTorusDuality

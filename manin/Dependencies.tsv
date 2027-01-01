@@ -1714,3 +1714,39 @@ unitary-torus-reference-mass	lemma	checked	§8	Manin.unitary_torus_reference_mas
 unitary-torus-trace-error	lemma	checked	§8	Manin.unitary_torus_trace_error	unitary-torus-order-scale,place-norm	Uniform quadratic Frobenius trace remainder including rank zero
 unitary-torus-rational-groups	lemma	checked	§8	Manin.unitary_torus_rational_groups	place-square	Group good-place errors by rational prime
 unitary-torus-rational-error	reduction	checked	§8	Manin.unitary_torus_rational_error	place-norm,prime-fiber,prime-lower,prime-below	Summable rational-prime quadratic error using fiber degree bound
+unitary-torus-coordinate-input	data	open	§7 (torjac)	Manin.UnitaryTorusCoordinateInput	-	Bootstrap coordinate Jacobian supplied under independent geometric Picard data
+unitary-torus-restrict-invariant	lemma	checked	§7	Manin.unitary_torus_restrict_invariant	-	Invariant character dual restricts through the arithmetic fixed lattice
+unitary-torus-valuation-fixed	lemma	checked	§7	Manin.unitary_torus_valuation_fixed	-	Geometric valuation is fixed on invariant boundary data
+unitary-torus-valuation-orbit	lemma	checked	§7	Manin.unitary_torus_valuation_orbit	unitary-torus-restrict-invariant	Orbit-independent restriction to rational characters
+unitary-torus-boundary-eval	lemma	checked	§7	Manin.unitary_torus_boundary_eval	-	Integral divisor pairing evaluates on invariant characters
+unitary-torus-boundary-transpose	lemma	checked	§7	Manin.unitary_torus_boundary_transpose	unitary-torus-boundary-eval	Boundary map is transpose of the supplied divisor pairing
+unitary-torus-real-boundary-eval	lemma	checked	§7	Manin.unitary_torus_real_boundary_eval	-	Real boundary coordinates agree with character evaluation
+unitary-torus-integral-section	lemma	checked	§7	Manin.unitary_torus_integral_section	-	Surjective integral divisor map has an integral section
+unitary-torus-boundary-surjective	lemma	checked	§7	Manin.unitary_torus_boundary_surjective	unitary-torus-integral-section,unitary-torus-boundary-transpose	Reconstruct surjectivity of boundary map from integral splitting
+unitary-torus-boundary-kernel	lemma	checked	§7	Manin.unitary_torus_boundary_kernel	-	Integral section identifies the boundary kernel
+unitary-torus-covolume	reduction	checked	§7	Manin.unitary_torus_covolume	unitary-torus-integral-section,unitary-torus-coordinate-input	Conditional torus covolume and Jacobian under Picard and H1 comparison inputs
+unitary-torus-counting	data	open	§7	Manin.UnitaryTorusCounting	-	Geometric counting chart and quotient measure supplied independently
+unitary-torus-canonical	literature	reference	LOYY §2A Definitions 2.2 and 2.4	Manin.UnitaryTorusCanonical	-	Canonical norm-one disintegration on a chosen section
+unitary-torus-ono	literature	reference	LOYY §2B Theorem 2.5 and Remark 2.6	Manin.UnitaryTorusOno	-	Ono norm-one mass with finite H1 and localization-kernel orders
+unitary-torus-multiplicative-haar	lemma	checked	§7	Manin.unitary_torus_multiplicative_haar	-	Local multiplicative Haar scaling
+unitary-torus-discriminant	lemma	checked	§7	Manin.unitary_torus_discriminant	-	One global discriminant normalization factor
+unitary-torus-counting-scale	lemma	checked	§7	Manin.unitary_torus_counting_scale	unitary-torus-counting	Counting chart scales the principal quotient measure
+unitary-torus-norm-log	lemma	checked	§7	Manin.unitary_torus_norm_log	-	Positive norm product becomes Lebesgue under logarithm
+unitary-torus-norm-logs	lemma	checked	§7	Manin.unitary_torus_norm_logs	unitary-torus-norm-log	Coordinatewise logarithmic measure transport
+unitary-torus-zero-rank	lemma	checked	§7	Manin.unitary_torus_zero_rank	-	Empty logarithmic basis has unit mass
+unitary-torus-disintegration	lemma	checked	§7	Manin.unitary_torus_disintegration	unitary-torus-norm-logs,unitary-torus-canonical	Canonical section disintegration uses the same norm-one measure
+unitary-torus-measure-index	lemma	checked	§7	Manin.unitary_torus_measure_index	-	Picard quotient equivalence gives the finite index
+unitary-torus-ono-mass	lemma	checked	§7	Manin.unitary_torus_ono_mass	unitary-torus-ono	Finite norm-one quotient mass with Ono's normalization
+unitary-torus-measure-section	lemma	checked	§7	Manin.unitary_torus_measure_section	unitary-torus-class-log-mk,unitary-torus-arch-pair	Archimedean section agrees with the class logarithm
+unitary-torus-measure	reduction	checked	§7	Manin.unitary_torus_measure	unitary-torus-counting-scale,unitary-torus-measure-index,unitary-torus-ono-mass,unitary-torus-kernel-compact,unitary-torus-disintegration	Conditional LOYY/Ono quotient mass with rank and finite-index conventions
+unitary-torus-loughran	literature	reference	Loughran JEMS 20 (2018) Theorem 4.5 Corollary 4.6	Manin.UnitaryTorusLoughran	-	Finite-order lifting and injectivity on quasi-trivial factors under supplied functoriality
+unitary-boundary-character-diagonal	lemma	checked	§8	Manin.unitary_boundary_character_diagonal	-	Boundary character on the full quotient is principal-trivial
+unitary-boundary-class-power	lemma	checked	§8	Manin.unitary_boundary_class_power	-	Reverse-map power gives finite boundary character exponent
+unitary-torus-pullback-zero	lemma	checked	§8	Manin.unitary_torus_pullback_zero	-	Pullback triviality criterion on quotient characters
+unitary-boundary-pullback-zero	reduction	checked	§8	Manin.unitary_boundary_pullback_zero	unitary-torus-pullback-zero,unitary-boundary-character-diagonal	Boundary pullback vanishes exactly when each coordinate character is principal
+unitary-boundary-pullback-exponent	lemma	checked	§8	Manin.unitary_boundary_pullback_exponent	unitary-boundary-class-power,unitary-torus-pullback-zero	Selected pullback has the exact finite exponent
+unitary-torus-extend-restrict	lemma	checked	§8	Manin.unitary_torus_extend_restrict	-	Section extends a norm-one character to the full quotient
+unitary-torus-finite-section	lemma	checked	§8	Manin.unitary_torus_finite_section	-	Finite-order full character restricts through the section
+unitary-torus-extend-unique	lemma	checked	§8	Manin.unitary_torus_extend_unique	unitary-torus-finite-section	Finite-order extension is unique under the log section
+unitary-boundary-lift-iff	reduction	checked	§8	Manin.unitary_boundary_lift_iff	unitary-boundary-pullback-zero,unitary-torus-loughran	Selected finite-order lift criterion with explicit Loughran inputs
+unitary-boundary-lift	reduction	checked	§8	Manin.unitary_boundary_lift	unitary-boundary-pullback-zero,unitary-boundary-pullback-exponent,unitary-boundary-lift-iff,unitary-torus-loughran	Construct selected boundary character lift on the adelic quotient
