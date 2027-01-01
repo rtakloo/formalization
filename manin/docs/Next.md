@@ -11,7 +11,7 @@
 Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.tsv](../Dependencies.tsv) for individual deductions. The register is an acyclic work plan. Lemmas listed as checked can still have ordinary hypotheses. Keep an actual application with the discharged premise removed, and inspect its type.
 
 The slow Mac's [independent inventory audit](InventoryIndependentAudit.md) checked all 103 v1 entries. Its [literature applicability audit](LiteratureApplicabilityAudit.md) records primary-source hypotheses and open normalization and geometry comparisons; these reports are audit findings, not discharged paper applications.
-Its [geometry applicability audit for §§16–30](GeometryApplicabilityAudit.md) identifies exact open geometric and arithmetic applications. It is a pinned historical snapshot; consult the newer dependency register before treating an absent row as still absent.
+Its [geometry applicability audit for §§16–42 and Appendix A](GeometryApplicabilityAudit.md) identifies exact open geometric and arithmetic applications. It is a pinned historical snapshot; consult the newer dependency register before treating an absent row as still absent.
 Claude's [semantic audit](IndependentSemanticAudit.md) separately compares manuscript statements with Lean theorem types at its pinned bootstrap commit. Treat its branch-specific findings as review leads and recheck them against newer arithmetic and bootstrap work before changing a proof-status claim.
 Keep proposed paper changes and unresolved citation questions in the [manuscript corrections register](ManuscriptCorrections.md); the final report should include a consolidated, source-checked revision document.
 
