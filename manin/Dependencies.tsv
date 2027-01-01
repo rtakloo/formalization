@@ -3602,7 +3602,7 @@ cusp-unitary-weight	paper	open	Lemma 19.1 application	-	unitary-scalar,unitary-d
 cusp-initial	paper	open	Proposition 27.1	-	cusp-avg,cusp-fixed-planes,cusp-frame-lattice,cusp-minor-classes,cusp-unitary-weight	Prove power saving for large cusp depth on admissible boxes
 theorem2-S	paper	open	Theorem 2 case (S)	-	geometry,nil-main,nil-local-tests,toric-application,rel-solvable	Cover the unipotent, toric and mixed solvable applications, including the moving-direction range and actual measures
 h-period-equi	paper	open	Theorem 14.4	-	hom-unfold-application	Apply the stabilizer period equidistribution to the actual homogeneous quotient and test functions
-h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height	Realize the open-period comparison with the actual homogeneous orbit, heights, local factors and measures
+h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height,hom-brauer-bump-error	Realize the open-period comparison with the actual homogeneous orbit, heights, local factors and measures
 theorem2-H	paper	open	Theorem 2 case (H)	-	geometry,h-openperiod-application,adelic-comparison,adelic-moving	Apply Proposition 4.3 to Proposition 15.1, including the moving-direction range and angular limit
 frame-mixing-application	paper	open	§§28–35	-	geometry	Apply frame equidistribution and Hecke comparison to the actual rational points and quotient measures
 frame-cone-application	paper	open	Theorem 18.1	-	geometry,generators	Identify the full effective cone, its positive interior and the normalization used by the frame criterion
@@ -3923,3 +3923,43 @@ entropy-aux-swap-original	lemma	checked	§30	Manin.entropy_auxiliary_swap_origin
 entropy-aux-swap-copy	lemma	checked	§30	Manin.entropy_auxiliary_swap_copy	-	Auxiliary-tail exchange sends the selected copy to the original tail
 entropy-aux-swap-weight	lemma	checked	§30	Manin.entropy_auxiliary_swap_weight	-	Identically distributed independent tails give pointwise product-weight symmetry
 entropy-aux-swap-prefix	lemma	checked	§30	Manin.entropy_auxiliary_swap_prefix	-	The exchange fixes every auxiliary copy before the selected stage
+hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
+hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data	Prove orbit identity (13.6) with stabilizer Tamagawa weights and the actual adelic orbit partition
+hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound	Derive the fixed-bump period replacement and mean comparison used in (15.1), including absolute integrability
+hom-index-one	data	open	Proposition 15.1	-	adelic-data	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
+hom-brauer-sum-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_sum_split	-	A sum over Br_U is the sum over Br_X plus the sum over the other classes, with coefficient one on each class
+hom-brauer-card	lemma	checked	Proposition 15.1	Manin.hom_brauer_card	-	The two group orders differ by the index of Br_X in Br_U
+hom-brauer-norm-sub-le	lemma	checked	Proposition 15.1	Manin.hom_brauer_norm_sub_le	hom-brauer-sum-split	Error version, without a limit
+hom-brauer-is-little-o	lemma	checked	Proposition 15.1	Manin.hom_brauer_isLittleO	hom-brauer-sum-split	If each nonextending term is negligible against the scale, so is the difference of the sums
+hom-brauer-limit-iff	lemma	checked	Proposition 15.1	Manin.hom_brauer_limit_iff	hom-brauer-is-little-o	Conditional reduction on any filter: the normalized Br_U sum and the normalized Br_X sum have the same limits
+hom-brauer-norm	lemma	checked	Proposition 15.1	Manin.hom_brauer_norm	hom-brauer-data	Evaluations of a finite group have absolute value one
+hom-brauer-eval-sum	lemma	checked	Proposition 15.1	Manin.hom_brauer_eval_sum	brauer-sum,hom-brauer-data	Orthogonality for Br_U on U(𝔸)
+hom-brauer-average	lemma	checked	Proposition 15.1	Manin.hom_brauer_average	hom-brauer-eval-sum,hom-brauer-data	The normalized Br_U sum is the indicator of the Brauer set of U
+hom-brauer-set-subset	lemma	checked	Proposition 15.1	Manin.hom_brauer_set_subset	hom-brauer-data	Orthogonality to Br_U implies orthogonality to Br_X
+hom-brauer-eval-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_eval_split	hom-brauer-sum-split,brauer-sum,hom-brauer-data	The Br_U sum is #Br_X on the preimage of the Brauer set of X, plus the other classes
+hom-brauer-measurable-set	lemma	checked	Proposition 15.1	Manin.hom_brauer_measurableSet	hom-brauer-data	The Brauer set of U is measurable
+hom-brauer-orbit-sum	reduction	checked	Lemma 13.3	Manin.hom_brauer_orbit_sum	hom-brauer-eval-sum,hom-brauer-norm,hom-brauer-measurable-set,hom-brauer-data,hom-brauer-orbits	Integrate the orbit identity of Lemma 13.3, supplied as `horb`, against an integrable function
+hom-brauer-integrable	reduction	checked	Proposition 15.1	Manin.hom_brauer_integrable	volume-integrable,hom-brauer-norm,hom-brauer-data	All classes, extending or not, give integrable functions on translated windows
+hom-brauer-bounded	reduction	checked	Proposition 15.1	Manin.hom_brauer_bounded	volume-majorant,hom-brauer-norm,hom-brauer-data	One bound for all classes and all centers, as used for (15.1)
+hom-brauer-push	reduction	checked	Proposition 15.1	Manin.hom_brauer_push	hom-brauer-data	An extending term is the integral of the continuous class on X(𝔸), against the image of ν in X(𝔸) × W
+hom-brauer-extending-sum	reduction	checked	Proposition 15.1	Manin.hom_brauer_extending_sum	brauer-box,hom-brauer-data	The extending classes together give #Br_X times the integral over the Brauer condition of X
+hom-brauer-window-split	reduction	checked	Proposition 15.1	Manin.hom_brauer_window_split	hom-brauer-sum-split,hom-brauer-extending-sum,hom-brauer-data	Exact splitting of the integrated Br_U sum
+hom-brauer-window-error	reduction	checked	Proposition 15.1	Manin.hom_brauer_window_error	hom-brauer-window-split,hom-brauer-data	Error version for the integrals, at each center and without a limit
+hom-brauer-window-reduction	reduction	checked	Proposition 15.1	Manin.hom_brauer_window_reduction	hom-brauer-window-split,hom-brauer-data,volume-ramified	With the ramified half of Proposition 3.1, the Br_U sum reduces to the Br_X main term
+hom-brauer-window-limit	reduction	checked	Proposition 15.1	Manin.hom_brauer_window_limit	brauer-clopen,volume-restrict,hom-brauer-window-reduction,hom-brauer-data,volume-ramified,volume-zero	With both halves of Proposition 3.1, the Br_U sum has the limit given by Br_X alone
+hom-brauer-comparison-mean	reduction	checked	Proposition 15.1	Manin.hom_brauer_comparisonMean	hom-brauer-extending-sum,marginal-cont,marginal-compact,hom-brauer-data,adelic-data	The Br_X part is the comparison mean times the lattice index
+hom-brauer-adelic-split	reduction	checked	Proposition 15.1	Manin.hom_brauer_adelic_split	hom-brauer-sum-split,hom-brauer-comparison-mean,hom-brauer-data,adelic-data	The Br_U sum differs from the comparison mean exactly by the nonextending classes
+hom-brauer-adelic-reduction	reduction	checked	Proposition 15.1	Manin.hom_brauer_adelic_reduction	hom-brauer-adelic-split,marginal-cont,marginal-compact,boundary-escape,hom-brauer-data,volume-ramified,adelic-data	The reduction as ⟨L,t⟩ tends to infinity for every nonzero effective L
+hom-brauer-orbit-terms	reduction	checked	Lemma 13.3	Manin.hom_brauer_orbit_terms	volume-integrable,marginal-cont,marginal-compact,hom-brauer-orbit-sum,hom-brauer-data,hom-brauer-orbits,adelic-data	Lemma 13.3, supplied as `horb`, turns the orbit sum into the Br_U sum with coefficient one
+hom-brauer-bump-error	reduction	checked	Proposition 15.1	Manin.hom_brauer_bumpError	hom-brauer-adelic-reduction,hom-brauer-orbit-terms,hom-brauer-data,hom-brauer-orbits,volume-ramified,hom-period-replace,hom-index-one,family,adelic-data	Conditional transfer of (4.7) from the orbit bump error hp; hp still contains the open analytic comparison
+hom-brauer-example-bridge	lemma	checked	§15 model	Manin.hom_brauer_example_bridge	-	All conditions on the two families hold in the example
+hom-brauer-example-strict	lemma	checked	§15 model	Manin.hom_brauer_example_strict	-	The nontrivial class is outside the range of restriction
+hom-brauer-example-escape	lemma	checked	§15 model	Manin.hom_brauer_example_escape	-	Far out on either line one approaches the added point
+hom-brauer-example-discontinuous	lemma	checked	§15 model	Manin.hom_brauer_example_discontinuous	hom-brauer-example-escape	The nontrivial evaluation is not the restriction of any continuous function on the compactification
+hom-brauer-example-box	lemma	checked	§15 model	Manin.hom_brauer_example_box	-	The windows have uniformly bounded mass
+hom-brauer-example-integral	lemma	checked	§15 model	Manin.hom_brauer_example_integral	-	Integrals in the example are averages over the two lines
+hom-brauer-example-line	lemma	checked	§15 model	Manin.hom_brauer_example_line	hom-brauer-example-escape	On each line a continuous test tends to its value at the added point
+hom-brauer-example-window	lemma	checked	§15 model	Manin.hom_brauer_example_window	hom-brauer-example-bridge,hom-brauer-example-integral	The window of a class is the average over the lines with the sign on the second
+hom-brauer-example-untwisted	lemma	checked	§15 model	Manin.hom_brauer_example_untwisted	hom-brauer-example-line,hom-brauer-example-window	The first half of Proposition 3.1 in the example, with limit measure at the added point
+hom-brauer-example-ramified	lemma	checked	§15 model	Manin.hom_brauer_example_ramified	hom-brauer-example-line,hom-brauer-example-window	The second half of Proposition 3.1 in the example
+hom-brauer-example-limit	lemma	checked	§15 model	Manin.hom_brauer_example_limit	hom-brauer-window-limit,hom-brauer-example-bridge,hom-brauer-example-box,hom-brauer-example-ramified,hom-brauer-example-untwisted	The hypotheses of `hom_brauer_window_limit` hold together in the example

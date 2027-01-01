@@ -2566,7 +2566,43 @@ run_cmd do
     `Manin.entropy_auxiliary_swap_original,
     `Manin.entropy_auxiliary_swap_copy,
     `Manin.entropy_auxiliary_swap_weight,
-    `Manin.entropy_auxiliary_swap_prefix]
+    `Manin.entropy_auxiliary_swap_prefix,
+    `Manin.hom_brauer_sum_split,
+    `Manin.hom_brauer_card,
+    `Manin.hom_brauer_norm_sub_le,
+    `Manin.hom_brauer_isLittleO,
+    `Manin.hom_brauer_limit_iff,
+    `Manin.hom_brauer_norm,
+    `Manin.hom_brauer_eval_sum,
+    `Manin.hom_brauer_average,
+    `Manin.hom_brauer_set_subset,
+    `Manin.hom_brauer_eval_split,
+    `Manin.hom_brauer_measurableSet,
+    `Manin.hom_brauer_orbit_sum,
+    `Manin.hom_brauer_integrable,
+    `Manin.hom_brauer_bounded,
+    `Manin.hom_brauer_push,
+    `Manin.hom_brauer_extending_sum,
+    `Manin.hom_brauer_window_split,
+    `Manin.hom_brauer_window_error,
+    `Manin.hom_brauer_window_reduction,
+    `Manin.hom_brauer_window_limit,
+    `Manin.hom_brauer_comparisonMean,
+    `Manin.hom_brauer_adelic_split,
+    `Manin.hom_brauer_adelic_reduction,
+    `Manin.hom_brauer_orbit_terms,
+    `Manin.hom_brauer_bumpError,
+    `Manin.hom_brauer_example_bridge,
+    `Manin.hom_brauer_example_strict,
+    `Manin.hom_brauer_example_escape,
+    `Manin.hom_brauer_example_discontinuous,
+    `Manin.hom_brauer_example_box,
+    `Manin.hom_brauer_example_integral,
+    `Manin.hom_brauer_example_line,
+    `Manin.hom_brauer_example_window,
+    `Manin.hom_brauer_example_untwisted,
+    `Manin.hom_brauer_example_ramified,
+    `Manin.hom_brauer_example_limit]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -5556,3 +5592,75 @@ run_cmd do
 #print axioms Manin.entropy_auxiliary_swap_weight
 #check Manin.entropy_auxiliary_swap_prefix
 #print axioms Manin.entropy_auxiliary_swap_prefix
+#check Manin.hom_brauer_sum_split
+#print axioms Manin.hom_brauer_sum_split
+#check Manin.hom_brauer_card
+#print axioms Manin.hom_brauer_card
+#check Manin.hom_brauer_norm_sub_le
+#print axioms Manin.hom_brauer_norm_sub_le
+#check Manin.hom_brauer_isLittleO
+#print axioms Manin.hom_brauer_isLittleO
+#check Manin.hom_brauer_limit_iff
+#print axioms Manin.hom_brauer_limit_iff
+#check Manin.hom_brauer_norm
+#print axioms Manin.hom_brauer_norm
+#check Manin.hom_brauer_eval_sum
+#print axioms Manin.hom_brauer_eval_sum
+#check Manin.hom_brauer_average
+#print axioms Manin.hom_brauer_average
+#check Manin.hom_brauer_set_subset
+#print axioms Manin.hom_brauer_set_subset
+#check Manin.hom_brauer_eval_split
+#print axioms Manin.hom_brauer_eval_split
+#check Manin.hom_brauer_measurableSet
+#print axioms Manin.hom_brauer_measurableSet
+#check Manin.hom_brauer_orbit_sum
+#print axioms Manin.hom_brauer_orbit_sum
+#check Manin.hom_brauer_integrable
+#print axioms Manin.hom_brauer_integrable
+#check Manin.hom_brauer_bounded
+#print axioms Manin.hom_brauer_bounded
+#check Manin.hom_brauer_push
+#print axioms Manin.hom_brauer_push
+#check Manin.hom_brauer_extending_sum
+#print axioms Manin.hom_brauer_extending_sum
+#check Manin.hom_brauer_window_split
+#print axioms Manin.hom_brauer_window_split
+#check Manin.hom_brauer_window_error
+#print axioms Manin.hom_brauer_window_error
+#check Manin.hom_brauer_window_reduction
+#print axioms Manin.hom_brauer_window_reduction
+#check Manin.hom_brauer_window_limit
+#print axioms Manin.hom_brauer_window_limit
+#check Manin.hom_brauer_comparisonMean
+#print axioms Manin.hom_brauer_comparisonMean
+#check Manin.hom_brauer_adelic_split
+#print axioms Manin.hom_brauer_adelic_split
+#check Manin.hom_brauer_adelic_reduction
+#print axioms Manin.hom_brauer_adelic_reduction
+#check Manin.hom_brauer_orbit_terms
+#print axioms Manin.hom_brauer_orbit_terms
+#check Manin.hom_brauer_bumpError
+#print axioms Manin.hom_brauer_bumpError
+#check Manin.hom_brauer_example_bridge
+#print axioms Manin.hom_brauer_example_bridge
+#check Manin.hom_brauer_example_strict
+#print axioms Manin.hom_brauer_example_strict
+#check Manin.hom_brauer_example_escape
+#print axioms Manin.hom_brauer_example_escape
+#check Manin.hom_brauer_example_discontinuous
+#print axioms Manin.hom_brauer_example_discontinuous
+#check Manin.hom_brauer_example_box
+#print axioms Manin.hom_brauer_example_box
+#check Manin.hom_brauer_example_integral
+#print axioms Manin.hom_brauer_example_integral
+#check Manin.hom_brauer_example_line
+#print axioms Manin.hom_brauer_example_line
+#check Manin.hom_brauer_example_window
+#print axioms Manin.hom_brauer_example_window
+#check Manin.hom_brauer_example_untwisted
+#print axioms Manin.hom_brauer_example_untwisted
+#check Manin.hom_brauer_example_ramified
+#print axioms Manin.hom_brauer_example_ramified
+#check Manin.hom_brauer_example_limit
+#print axioms Manin.hom_brauer_example_limit
