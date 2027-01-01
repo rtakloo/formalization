@@ -13,12 +13,19 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 
 ## Coverage so far
 
-| Results | Section | Readers | State |
-|---|---|---|---|
-| Theorem 10.1, Corollaries 12.1–12.2 | Bruhat cells | lead and K, separately | complete |
-| Theorems 1–2, §§1, 2, 4 | Introduction and §§1, 2, 4 | A, lead checked | complete |
-| §§5–6 | §§5–6 | C, lead checked | complete |
-| §3 and Lemma 8.1; §§7–8 and Examples 9.3–9.4; Lemma 9.1, Proposition 9.2, §11; §§13–42 | — | B, D–J | in progress, not yet in this report |
+| Results | Readers | State |
+|---|---|---|
+| Theorem 10.1, Corollaries 12.1–12.2 | lead and K, separately | complete |
+| Theorems 1–2, Proposition 1.1, Lemmas 1.2–1.3, Remark 1.4, Lemma 2.1, §4 | A, lead checked | complete |
+| §3, Lemma 8.1 | B, lead checked | complete |
+| §§5–6 | C, lead checked | complete |
+| Lemma 7.1, Lemmas 8.2–8.3, Proposition 8.4, Corollary 8.5, Examples 9.3–9.4 | D, lead checked | complete |
+| Lemma 9.1, Proposition 9.2, Propositions 11.1–11.2 | E, lead checked | complete |
+| §§13–17 | F, lead checked | complete |
+| §§36–42 | J, lead checked | complete |
+| Theorem (V₀), Lemma A.1, §§18–22 | G | not yet in this report |
+| §§23–28 | H | in progress |
+| §§29–35 | I | in progress |
 
 ## Bruhat cells: Theorem 10.1 and Corollaries 12.1–12.2
 
@@ -282,6 +289,152 @@ Status: headline conditional. `commonLimits_of_adelicComparison`, `movingFormula
 - Manuscript proof of (4.8), the tail bound and the closure argument checked by hand; no gap found.
 Not checked: (H)-specific formula `eqn:smoothed` and everything in Part IV.
 
+## §3 and Lemma 8.1: Proposition 3.1, Lemmas 3.2–3.3, Corollary 3.4, Lemma 8.1
+
+**Readers.** Auditor B (Opus). Lead checked B-1 to B-3, B-5 (including the equivalence argument, by hand), B-6 and the definition behind B-9 against the Lean types and recomputed the closures. B-4, B-7, B-8, B-10, B-11 and the source comparisons are single reader. The composition proposed in B-11 has not been compiled.
+
+LIT = cited literature, REAL = geometric or arithmetic realization.
+
+
+
+### Proposition 3.1 — uniform box masses and translated adelic limits
+Status: headline conditional theorem `adelicVolume_of_productModels` (AdelicVolume.lean:25). Zero-class forms: `volumeInputs_of_productModels`, `volume_of_peyre_models`. Rows volume-bound, volume-zero, volume-ramified, global-product open.
+
+Proves: from a `ProductModel` for every f in `coordinateProducts p`, the bound (3.1) on all translated balls and the limit for all f in C(Z,ℂ), ψ in C_c(ℝ^I,ℂ), with value ∫f·e dω·∫ψ for α in B and 0 otherwise. Density and transport are proved, and no translated limit is assumed.
+
+Assumes:
+- REAL: `PlaceData` at good places; the measure identity νY = c•(restrictedMeasure × pi ν).map p; the height and phase formulas; `ProductFactors` (Artin/Peyre identities, c = ρ_{P_U}); the kernel description B = ker d; separation of points by p.
+- LIT, inside the model: `FieldCountInput`, `TwistInput`. LIT, separate: `SimplePoleTauberian` for α not in B.
+
+- **[B-1] Analytic number theory sits inside the "geometric" hypothesis `ProductModel`, and its register row does not record it** (major; missing identification / register)
+  - Paper: TeX 1505-1518, 1574-1589.
+  - Lean: ProductModel.lean:47-48; FieldCounts.lean:18 `FieldCountInput`; IdealTwist.lean:23 `TwistInput`. Row global-product.
+  - Issue: `ProductModel` requires `∀ j, FieldCountInput (primeModulus (F j) S) (ρ j)`, a power-saving ideal count in degree ≥ 2, and `∀ j, TwistInput (t j)`. For a twisted tag the latter contains `IdealContinuations`: holomorphic continuation of the ideal series of χ and its conjugate, and of the deleted zeta series minus its pole, to a neighbourhood of Re s ≥ 1. The row global-product ("Construct the restricted-product presentation", type data) has 214 dependencies. They include none of grs, grs-zeta, ray-descent, ray-input, tate-zeta, unitary-general-tate, unitary-voight, ordinary-zeta or hecke-analytic. So the listed requirements do not suffice to close it. The docstring ("No translated limit is part of the model") is true but does not say this.
+  - Correction: move the two conjuncts out of `ProductModel` into named theorem hypotheses, or add fields-bound's count inputs and the chosen character route to `requires` of global-product.
+
+- **[B-2] The ramified case uses Tate continuation and a Tauberian theorem for finite-order characters, although a finite-order route is already proved** (major; hypothesis too strong / not wired)
+  - Paper: TeX 1337-1342 (χ_j has finite order), 1515-1517 (finite order follows from GRS).
+  - Lean: AdelicVolume.lean:25 (`hta : α ∉ B → SimplePoleTauberian`); ProductModel.lean:60, 85. Unused alternative: FiniteVolume.lean:34 `finite_volume_of_fields_zero`, FiniteCount.lean:47 `finite_volume_of_narrow_zero`, FiniteTwist.lean:33 `FiniteTwistInput`. Rows volume-ramified, volume-models, fchar-vanish, fchar-specialize.
+  - Issue: every χ_j in Proposition 3.1 has finite order. The finite-order theorems give the same zero limit, including omitted coordinates, from GRS and Milne V.4.6 with no L-function continuation and no Tauberian input. Their only register consumer is twisted-volume, and no Lean declaration on the Proposition 3.1 path uses them. `FiniteTwistInput` yields `ValidRow`, not `TwistInput`, so it cannot be fed to the present `ProductModel`. The Tauberian premise is demanded even when the only reason for vanishing is an omitted coordinate (SectionThree.md says this; the unused alternative is not mentioned there).
+  - Obligation: replace `∀ j, TwistInput (t j)` by `∀ j, FiniteTwistInput S (t j)` (or by `∀ j, TwistBounds (t j) ∧ ValidRow (placeNorm V) (twistRow hcov (t j)) (twistMean (ρ j) (t j))`), drop `hta`, and prove the α ∉ B branch with `finite_volume_of_fields_zero` followed by `tendsto_volume_transport`.
+
+- **[B-3] Register path for the box bound is too large** (minor; register)
+  - Lean: FieldLimit.lean:36 `volumeBoxBound_of_fields`. Rows volume-bound, volume-zero.
+  - Issue: the bound uses only the untwisted estimate and the ordinary count. Yet volume-bound requires twisted-volume, and so tate-zeta, unitary-kato, unitary-general-tate and hecke-analytic (path volume-bound → twisted-volume → hecke-analytic-row → hecke-means → ideal-analytic-input → tate-zeta). volume-zero has the same extra dependence. The real prerequisite is fields-bound, whose only literature is grs, grs-zeta.
+  - Correction: drop twisted-volume from volume-bound and volume-zero; keep fields-bound, fields-limit. This matters for planning: §4 needs only these two rows.
+
+- **[B-4] The residue classes, their characters and the tags are not connected** (major; missing identification)
+  - Paper: TeX 1334-1343, 1581-1584.
+  - Lean: ProductModel.lean:48 (`t j = .trivial ↔ d α j = 0`). Rows purity-criterion, local-fibers, ray-input.
+  - Issue: A, G_j and d are arbitrary abelian groups and an arbitrary homomorphism. Nothing in Lean says that A is Br_U, that d is the residue map, that `.omitted` means a geometrically nontrivial residue, or that a `.twisted` weight is the character of ∂_jα. The theorem is still sound, because the twisted local estimate ties the weight to the phase. But purity is then a hypothesis of the form B = ker d.
+  - Obligations: (i) ker(Br_U → ⊕_j H¹(F_j(D_j),ℚ/ℤ)) = Br_X, modulo constants; (ii) H¹(F_j,ℚ/ℤ) → H¹(F_j(D_j),ℚ/ℤ) is injective with image the geometrically trivial classes; (iii) the idèle class character attached to ∂_jα takes at a uniformizer of a good degree-one prime the value of exp(2πi inv_v α) at a first contact. Item (iii) fixes the sign and is the riskiest.
+
+Checked and found consistent:
+- The scalar: c = ρ_{P_U} enters once, pX = c∏ρ_j, and l_X = l_U∏ζ gives the normalizations `eqn:peyre` and `eqn:nu`. Archimedean boundary factors are 1 (`boundaryZeta_arch`), as in TeX 1458-1460.
+- `atTop` on ℝ^I is the limit "all t_j → +∞", and the empty index set is allowed. Sign convention ψ(u − t) is the paper's.
+- Each product test may use its own S, with νY, uY, χ and ω fixed first.
+- The hypotheses are satisfiable in form for 𝔾_a ⊂ ℙ¹ (local data computed by hand).
+- Manuscript proof: no error found.
+
+Not checked: the numbered text of Colliot-Thélène–Skorobogatov (see B-7).
+
+### Lemma 3.2 — good-place mass and first contacts
+Status: partial conditional, `pairedEstimates_of_goodReduction` (PairedReduction.lean:35). Row first-contacts open.
+
+Proves: reference mass 1+O(q⁻²), and both contact expansions with variation error O(q⁻³ᐟ²). Assumes (all REAL, resting on Lang, Lang–Weil/GL and CTS): `OrderFormulas`, `ExceptionalCover`, `ReductionFibers`, and the cell identities.
+
+- **[B-5] `OrderFormulas` is equivalent to the conclusion (3.2)** (major; restated conclusion)
+  - Paper: TeX 1347-1350, 1364-1381.
+  - Lean: LocalModels.lean:12 `DeterminantOrders`, :29 `OrderFormulas`. Row local-orders.
+  - Issue: the normalized orders G, H and the matrices A, B are existential real data, with no link to #𝒢(k_v), #ℋ(k_v), X*(G) or X*(H). Suppose L_v = det(1 − C_v/q_v) ≠ 0, C_v has finite range and mass_v = 1+O(q⁻²). Take B to be 0×0, H = 1, A = −C and G = mass/L. Then tr C = tr B − tr A, mass = (G/H)·L, and G − det(1 − A/q) = O(q⁻²), since det(1+C/q)det(1−C/q) = 1+O(q⁻²). So `DeterminantOrders` holds. (A numerical instance behaves as claimed: the scaled error tends to 9.) Hence, once L has its Artin form, the premise says no more than the first conclusion. The Lean content is the determinant algebra, not Step 1.
+  - Obligation: for v ∉ S prove ν_v(𝒰(𝒪_v)) = λ_v(P_U)⁻¹ · (#𝒢(k_v)/q^{dim G})/(#ℋ(k_v)/q^{dim H}) by Lang's theorem; prove #𝒢'(k_v)/q^{dim} = det(1 − q⁻¹Fr | X*(G')) + O(q⁻²) for connected linear G' with a uniform constant; prove tr(Fr|P_U) = tr(Fr|X*(H)) − tr(Fr|X*(G)). State the hypothesis with these objects, not with existential G, H.
+
+- **[B-6] `ExceptionalCover` likewise carries little beyond its conclusion** (minor; restated conclusion)
+  - Paper: TeX 1383-1395. Lean: LocalModels.lean:63, :73. Row local-cover.
+  - Issue: no geometry is recorded. For atomless local measures and n ≥ 1, a residual set of mass O(q⁻²) has such a cover: take the first family empty, and cut the set into at most B·q^{n−1} pieces of mass at most A/q^{n+1}. So the premise is then equivalent to mass(R_v) = O(q⁻²). By contrast, `ReductionFibers` has real structure (equal normal parts, exact fiber mass L/qⁿ, point counts for each Frobenius value).
+  - Obligation: index the two families by the points of 𝒵(k_v), codim 𝒵 ≥ 2, and of the smooth boundary, using GL Proposition 12.1 for #𝒵(k_v) ≤ deg·π_{n−2}.
+
+- **[B-7] The purity citation cannot be followed from the repository** (minor; citation gap; VERIFIED (link), QUESTION (numbering))
+  - Paper: TeX 1408, 1582 cite Chapter 3 of the 2021 Springer edition.
+  - Lean: rows cts-kernel, cts-local, cts-pullback; docs/LocalSources.md:7-11, docs/DetectionSources.md.
+  - Issue: the rows cite Theorems 3.7.2, 3.7.4 and Corollary 3.6.3 of a 31 October 2019 draft. The linked address redirects to www.ma.imperial.ac.uk/~anskor/brauer.pdf, which returned 404 on 31 December 2026. The notes say page numbers were not compared with the printed edition. I could not read either version.
+  - Correction: give the numbers of the 2021 edition, with the hypotheses (ℓ invertible, regular scheme) re-read there.
+
+- **[B-8] Uniformity in Ghorpade–Lachaud needs more than degrees** (note; manuscript)
+  - Paper: TeX 1424-1437 bounds only degrees of the component closures and deleted loci, then cites Theorem 11.1 "with a common constant".
+  - Issue: in the source the constant is (d−1)(d−2)q^{n−1/2} + C₊(X̄)q^{n−1}, and C₊ is bounded through the type (m,N,d), that is, the number and degrees of equations. The repair is short. C₊ depends only on X̄, twisting does not change X̄ up to a linear change of coordinates, and the spread-out family has bounded type.
+  - Correction: add that sentence; in Lean require a uniform C₊, as LocalSources.md already notes.
+
+Checked and found consistent:
+- The trace cancellation tr C = tr B − tr A and the phases in Step 4: k = m·#H lifts, m = #(C/C₀), N_h = q^{n−1}/#C₀ (`ResidueCount`).
+- Only degree-one primes carry first contacts; higher-degree cells are empty. The atom is at log(q)e_j.
+- PGL₂ ⊂ ℙ³: reference mass is exactly 1 − q⁻²; boundary (q+1)² points, first-contact mass minus 1/q is O(q⁻²). ℙ¹ with 𝔾_a: minus q⁻² exactly.
+- The same fibers give the twisted and untwisted estimates. The torus alternative `TorusOrders` belongs to Lemma 8.3, not to this lemma.
+
+Not checked: spreading-out and the equality of geometric monodromy before and after reduction, beyond reading the text.
+
+### Lemma 3.3 — twisted volumes in boxes
+Status: headline conditional theorems, one per case. Rows ideal-regular, twisted-volume open.
+
+Proves, on the constructed restricted product and for every ε > 0:
+- box bound: `volumeBoxBound_of_fields`;
+- main term: `twisted_volume_of_fields` (FieldLimit.lean:46);
+- vanishing: `twisted_volume_of_fields_zero`, `finite_volume_of_narrow_zero`, `literature_volume_zero`;
+- identity (3.5) on bounded Borel sets: `borelExpansion_of_fields`.
+
+Assumes: the two `LocalEstimate`s (these are hypotheses in the paper as well), and GRS, or Voight + Poonen + Kato, with Milne V.4.6 for finite order.
+
+- **[B-9] The literature-only vanishing theorem does not cover I' ≠ I** (minor; coverage)
+  - Paper: TeX 1483-1490 ("if I' ≠ I or some χ_j ≠ 1").
+  - Lean: LiteratureVolume.lean `literature_volume_zero`; CommonRows.lean:15 `characterTwist`. Row literature-volume-zero.
+  - Issue: `characterTwist` returns only `.trivial` or `.twisted`, never `.omitted`, and the theorem assumes `∃ j, η j ≠ 1`. So omitted coordinates are covered only by the `TwistInput` theorem or the finite-order theorem. A mixture of omitted coordinates and infinite-order characters is not available from the three named literature inputs. The later applications I checked (TeX 2334, 2651, 3427) do not use that mixture, so this affects the claim "Lemma 3.3", not the main line.
+  - Obligation: one theorem with index data (I' as a decidable subset, η_j for j in I'), `.omitted` off I', and hypothesis `(∃ j ∉ I') ∨ ∃ j ∈ I', η j ≠ 1`.
+
+Checked and found consistent:
+- GRS Theorem 1, read in arXiv:2208.06602v2: main term α_K φ(q)/|H_q| · x/Nq, x ≥ 1, error exponent 1 − 1/n plus a constant; §2 assumes K ≠ ℚ; classes include all real places; φ(q) = Nq∏(1 − 1/N𝔭). `GRSEstimate`, `grsTotient`, `NarrowLocal` and the degree ≥ 2 guard match. Degree one is proved separately.
+- ρ_{j,S} = ρ_{F_j}∏_{v∈S}ζ_{F_j,v}(1)⁻¹ agrees with α φ(q)/Nq when the support of q is the primes over S. Conductor exponents may be larger without changing it.
+- Milne V.4.6(a),(b), read in the source: `MilneModulus` and `RayAligned` match, with R_{>0} at real places, no condition at complex places and a uniformizer mapping to its prime.
+- The final constant: masses of θ_v times ρ_{j,S} give the displayed product.
+- The forward reference to Lemma 8.1 is not circular; its proof uses only literature.
+
+Not checked: the Lean proofs themselves.
+
+### Corollary 3.4 — one local restriction
+Status: partial conditional: `uniform_place_boxes` (good places), `exceptional_place_bound` (fixed v), `uniform_nonintegral_mass`, `uniform_deletion_tail_of_inv_sq`. Row place-errors open.
+
+Proves: (3.6) with one constant for all good v, t and Ω, and a v-dependent constant otherwise; O(q⁻¹) for nonintegral points; uniform summable tails at rate q⁻². Assumes: (3.1), and for each v a measurable equivalence X ≃ Y_v × Z_v carrying ν to μ_v × η_v with additive height.
+
+- **[B-10] The place splitting does not follow from `ProductModel`, and is classified as geometry** (minor; missing identification / register)
+  - Paper: TeX 1605-1613.
+  - Lean: PlaceFamily.lean `uniform_place_bound`; RestrictedMeasure.lean. Row place-split (requires only geometry).
+  - Issue: `ProductModel` gives νY as a pushforward under a merely measurable p, so no equivalence X ≃ᵐ Y_v × Z_v can be extracted from it. For the constructed `restrictedMeasure` the splitting is pure measure theory. I found no Lean statement of it.
+  - Obligation: for each n give a measurable equivalence restrictedSpace R ≃ᵐ X n × restrictedSpace (R without n) carrying `restrictedMeasure` to μ n × (restricted measure of the remaining places), with ∑' u additive. Put ρ_{P_U} on the second factor. Then require the map p in the application to be a measurable equivalence.
+
+Checked and found consistent: the center shift t − u_v(y_v); u_v = 0 on the inserted set; a uniform lower bound for reference masses; the measure ν_v, not ω_v; the codimension-two rate q⁻². Manuscript proof: no error found.
+
+### Lemma 8.1 — cancellation for Hecke characters
+Status: headline conditional theorem `unitary_lemma_8_1` (UnitaryGlobal.lean:113), and a cofinal version from literature alone, `literature_windows`. Row hecke-analytic open.
+
+Proves: for a continuous unitary χ ≠ 1 on idèles, trivial on K^× and on the positive diagonal and unramified outside q, the sum over ideals prime to q of norm ≤ X is o(X), for χ and its conjugate. LIT inputs: `UnitaryGeneralTate` (Poonen 5.16), `UnitaryVoight`, `UnitaryKato`.
+
+- **[B-11] All pieces of Lemma 8.1 for arbitrary S are present but not assembled** (minor; not wired / register; LIKELY (composition not compiled))
+  - Paper: TeX 2517-2525 (any finite S containing the ramified places).
+  - Lean: UnitaryGlobal.lean:113; `literature_windows` gives only `∃ T ⊇ S, ∀ U ⊇ T`. Rows hecke-analytic, ideal-analytic-input, unitary-tate-input open; unitary-lemma-apply has no consumer.
+  - Issue: `unitary_lemma_8_1` still takes `UnitaryLocalData`, `UnitaryMellin`, `UnitaryContinuation`, `UnitaryFactorization`. Each is proved elsewhere or follows from the literature inputs. The open row instead runs through the generic tate-zeta row.
+  - Correction: add, for arbitrary q and `h : UnitaryCharacter q χ`, with hv : UnitaryVoight K, ht : UnitaryGeneralTate K, hk : UnitaryKato,
+    `unitary_lemma_8_1 h (unitary_voight_apply hv) ⟨valuation_integer_compact, unitary_matches_exists⟩ unitary_mellin_all (unitary_schwartz_continuation (unitary_specialize_tate valuation_integer_compact ht)) (unitary_factorization_of_full_zeta valuation_integer_compact (unitary_voight_apply hv)) (unitary_kato_apply hk)`.
+    Then point hecke-analytic at it. It would be conditional on the three inputs only.
+
+Checked and found consistent:
+- Poonen, Tate's thesis, Theorem 5.16(a),(b), read in the source: convergence for exponent > 1; holomorphic except at |·|⁰ and |·|¹. `UnitaryGeneralTate` asks no more, for elementary tensors and some Haar measure. Tate's Main Theorem 4.4.1 (1950 scan) says the same.
+- Kato Theorem 3.1 with d = m = ℓ = 1, read in arXiv:1406.0427: matches `UnitaryKato`. The paper cites Lang instead; Lean's substitution is legitimate.
+- The norm has exponent 1 at real and 2 at complex places; a uniformizer has norm 1/q; exp t on the diagonal has norm exp([K:ℚ]t). So neither exceptional quasi-character meets the line.
+- Characters trivial on finite idèles: such a χ is trivial on K^×, which is dense in K_∞^× by weak approximation, so χ = 1. The hypothesis χ ≠ 1 therefore excludes constant ideal weights.
+- The complex Gaussian integral 2∫|z|^m e^{−2π|z|²}|z|^{2(s−1)} = πΓ_ℂ(s+m/2) was recomputed.
+- Manuscript proof: 1 + Re(cχ) ≥ 0 for c = 0, 1, i, and the common residue are correct. No error found.
+
+Not checked: Voight §26.2, Theorem 26.2.3 (the PDF exceeded the fetch limit or was not reachable). `UnitaryVoight` claims continuation of (s−1)ζ_K(s) to Re s > 0 with positive value at 1. That is a true classical fact, but I did not confirm the cited number. Lang Ch. XV §3 was not read.
+
 ## §§5–6: Lemma 5.1, Proposition 6.1, Lemmas 6.2–6.3, Corollary 6.4
 
 **Readers.** Auditor C (Opus). Lead checked C-1, C-3, C-4, C-5, C-6 and C-8 against the Lean types, the register and the TeX. C-2, C-7 and the sample computations are single reader.
@@ -413,6 +566,683 @@ Not checked: the ray-class and `PlaceData` inputs of `NilPresentation` (Section 
   - Correction: add a sentence that its proof (norm ratios on X(F_v) × N(F_v), equal to one on X(F_v) × N(𝔬_v) at almost all v) applies for h_k(x) = u(xk).
 
 Citation checked: Stacks Tag 031T is Lemma 10.157.6, for a Noetherian normal domain; part (2) is the height-one intersection, as used. Stacks Lemma 33.9.3 was not checked.
+
+## §§7–9, tori and worked examples: Lemma 7.1, Lemmas 8.2–8.3, Proposition 8.4, Corollary 8.5, Examples 9.3–9.4
+
+**Readers.** Auditor D (Opus). Lead checked D-2, D-3, D-4, D-5, D-7 and D-8 against the Lean types, the uses of each theorem and the register closures. D-1, D-6 and the recomputations are single reader.
+
+
+### Lemma 7.1 — measure of the norm-one torus quotient
+Status: partial conditional (`Manin.torus_norm_mass`, `Manin.torus_kernel_compact`); no single theorem with the statement of the lemma.
+Proves: given measures μ, ν on the quotient, both multiples of one μ₀ (factors |d_F|^{-d/2} and |d_F|^{-d/2}ρ⁻¹), a section disintegration of μ, the norm-coordinate disintegration of ν against ∏dtᵢ/tᵢ, and τ = i_T/s_T, then dc is finite, positive and has mass ρ·i_T/s_T. Compactness passes from T(A)¹/T(F) to ker ℓ on [T].
+Assumes: Ono's formula `hOno` and source compactness `hk` (literature); the adelic quotient, log map, both disintegrations and the cohomological meaning of iT, sT (realization; rows tor-quotient, tor-measures).
+
+- **[D-1] No composite statement or application row for Lemma 7.1** (minor; register)
+  - Paper: TeX 2478–2486
+  - Lean: TorusMass.lean:53 `torus_norm_mass`, TorusCompact.lean:12 `torus_kernel_compact`; rows tor-quotient, tor-measures (kind data), tor-mass, tor-compact
+  - Issue: compactness and mass are in separate theorems on unrelated abstract types. The two open rows are data rows; closing them would leave no row that asserts the lemma. InventoryCoverage.md:28 says "No dedicated application row".
+  - Obligation: add a paper row "for T/F, with [T]=T(F)\T(A) and ℓ_T as in TeX 2435, ker ℓ_T is compact and dc(ker ℓ_T)=ρ_M·#H¹(F,M)/#Ш¹(F,T)", requiring tor-mass, tor-compact, tor-measures, tor-ono, tor-loyy.
+
+Checked and found consistent:
+- Normalisation. LOYY Def. 2.2 divides ∏ω_v·∏L_v(1)ω_v by |d|^{dim/2}·ρ_T; this is exactly `hm`/`ht`, so dc = ρ·(canonical). No factor is counted twice. `torusNormMeasure` is dt/t on (0,∞) and −log carries it to Lebesgue measure.
+- Independent source: Loughran (4.9) gives vol(T(A)¹/T(F)) = L*(X*(T),1)·|Pic T|/|Ш(T)|, with Pic T ≅ H¹(F,X*(T)) by his Lemma 4.1. It agrees with the lemma, and could be cited as a second source.
+- Numerical test of the constant for norm-one tori of Q(√D), D = −4, −3, −7, −8, −11: real volume × local densities / #T(Z) equals 2·L(1,χ_D) to 15 digits (e.g. π/2 for D=−4). Predicted i_T/s_T = 2/1. This assumes one class for each torus (checked by hand for D=−4; for the others the agreement of the two sides is the evidence).
+- Section: λ(exp(−t/[F:Q])) at all infinite places gives ℓ_T = t⟨m,λ⟩, with the local degree 2 at complex places included. Sign consistent with ℓ_T = −log|a^m|.
+- (torjac): (pr,V_D)_* du = i_T dt dℓ. Pic(X)^∨ ⊂ Λ_D^∨ has index i_T and dt gives Pic(X)^∨ covolume one, so the factor is i_T, not 1/i_T. Lean `hj` has the same direction.
+- Citation: in the published LOYY, Def. 2.4, Theorem 2.5 (Ono), eq. (2-1)–(2-3) and the compactness sentence are as the manuscript cites. In the arXiv version the same items are Def. 2.3 and Theorem 2.4 (one Remark fewer).
+
+Not checked: Ono's 1963 original.
+
+### Lemma 8.2 — characters and Brauer classes
+Status: partial conditional (`Manin.torus_evaluation_criterion`, `Manin.torus_brauer_criterion`); application row tor-application open.
+Proves: from an abstract diagram B→C→D with evaluation maps, a quasi-section q(v a)=aⁿ, a log map with section, #B = #ker r, injective evaluation on D, and lifting of torsion characters: a surjection B→𝓔 with kernel of order s_T, and s_T·Σ_χ e_χ = β·1_{BM}.
+Assumes: Loughran 4.1, 4.5, 4.6, (4.5) (literature); dense image, local constancy, factorization through a, the exact boundary sequence and #B=#ker r (realization: tor-quasi, tor-comparison, tor-orders, tor-orbit-data).
+
+- **[D-2] β is only #Br_X in Lean; the identification with #H¹(F,Pic X̄) is not in the dependency chain** (minor; register / missing identification)
+  - Paper: TeX 2545–2561 (`β(X)` in eqn:torbrauer), definition of β in the Introduction, Lemma 2.1
+  - Lean: TorusCriterion.lean:37 and TorusAssemble.lean:29 take `hβ : Fintype.card B = β`; rows tor-application, tex-partial, toric-application
+  - Issue: β is a free natural number equal by hypothesis to the order of B. The row that states the needed equality, `brauer-id`, is not in the closure of tor-application, tex-partial or toric-application. tor-orders mentions cohomological kernel orders, but not Br_X ≅ H¹(F,P_X).
+  - Correction: add `brauer-id` to the requirements of tor-orders or tor-application.
+
+Checked and found consistent:
+- Loughran Lemma 4.1, (4.5), Theorem 4.5, Corollary 4.6 read: number field, T any torus (4.6: T rational). Theorem 4.5 is 0→B(T)→Br_e T→(T(A)/T(F))^~→0 with ^~ = Hom(·,Q/Z), which matches `hlift` and `hsT`. (4.5) is Ш(T) ≅ B(T)^~.
+- `torusSelected` = characters χ of ker ℓ whose extension by 1 on the section is trivial on q(R); `torusBoundary_mem_ker_iff` equates this with all χ_j=1. This is 𝓔.
+- Direction: q:R→T from M⊂Z^J; n from the reverse lattice map. The multiplicity is s_T on the character side (not 1/s_T), as s_T·#𝓔 = β requires.
+- The proof's order count (kernel has order β since H¹ of the permutation lattice vanishes) is correct.
+- No hypothesis restates the conclusion.
+
+Not checked: purity citations (Poonen, CTS).
+
+### Lemma 8.3 — character integrals on boxes
+Status: partial conditional (`torus_ordinary_limit`, `torus_unselected_limit`, `torus_box_limit`, `torus_box_bound`); rows tex-local, tex-row, tex-box open.
+Proves: the limit ρ_M∫f dω∫ψ when a `ProductModel` with trivial boundary tags exists for every product test; limit 0 when one tag is nontrivial; both combined as a sum over selected characters; the uniform bound from a volume box bound.
+Assumes: for every product test, a restricted-product model with local estimates and phases (internal result of the paper, TeX 2628–2663, not proved); Tauberian/Tate/zeta inputs (literature); the Artin factor identities.
+
+No new defect found.
+
+Checked and found consistent:
+- Coefficient: ρ_{P_X} = ∏ρ_{F_j}/ρ_M and λ_v(P_X)=∏ζ_{F_j,v}(1)/λ_v(M) give (∏ρ_{F_j})∏λ_v(M)dω_{H,v}/∏ζ = ρ_M dω_H. `torus_product_factors` uses the same quotients, and `torus_peyre_scale` puts ρ_M on the Peyre measure once.
+- Order formula λ_v(M)⁻¹ = #T(k_v)/q^d tested on the biquadratic torus with Frobenius of order 2: (q−1)(q+1)² on both sides.
+- Phase: first contact has val(a)=v_{D'}, same as q_j of a uniformizer at the degree-one prime 𝔮. No inverse is missing.
+- `hz` is quantified over all characters of H outside 𝓔, including those of infinite order; S may depend on χ. Order of quantifiers agrees with the proof.
+
+Riskiest open step: tex-local (the O(q^{-3/2}) total variation expansion with phase χ_j(𝔮), for the actual X).
+
+### Proposition 8.4 — partial sum over the torus
+Status: headline conditional theorem `Manin.torus_partial_of_boxes` (TorusAssemble.lean:29); rows tex-duality, tex-quotient, tps-haar, tps-metric, tex-partial open.
+Proves: absolute summability, a bound uniform in t, and the limit β∫_{BM}φ dω∫ψ dt, from Lemma 8.3 in the two forms `h0`, `hz`, the box bound `hb`, the mass `hm` (Lemma 7.1), the Jacobian `hj` (§7), the evaluation diagram (Lemma 8.2), the quotient map data, Haar scaling and local metric ratios.
+Assumes: all of those. `h0` and `hz` are Lemma 8.3, not the conclusion; the passage to the partial sum (Fourier approximation, bump, unfolding, removal of the average) is proved.
+
+- **[D-3] The output of the Lemma 8.2 and 8.3 theorems is not wired into the headline theorem** (minor; missing identification)
+  - Paper: TeX 2683–2743
+  - Lean: TorusAssemble.lean:29 (`hp`, `hcard`, `heval`, `hσ`, `h0`, `hz`) against TorusCriterion.lean:26 and TorusLimits.lean:23, 47; row tps-assemble
+  - Issue: `torus_partial_of_boxes` takes the surjection p:B→E, its kernel order and the evaluation identity as hypotheses, although `torus_evaluation_criterion` constructs them. It is used nowhere in the repository. Likewise nothing derives `hz` for E=`torusSelected` from `torus_unselected_limit`, which needs d(χ)=(χ_j)_j and `torusBoundary_mem_ker_iff`. The steps look routine, but an index or character mismatch would be invisible now.
+  - Obligation: state and prove the composite with H=ker ℓ, E=`torusSelected q ℓ σ hσ`, replacing hp, hcard, heval, hσ, h0, hz by the hypotheses of the two criteria.
+
+Checked and found consistent:
+- i_T·ρ_M = s_T·∫dc; `hm` and `hj` produce it.
+- Orientation: `torusPoint c k (a,n) = (ak, c_k n)` with c_k n = k⁻¹nk, and γkn = γ(knk⁻¹)k. `hmap` is j(k)(c_k)_*dn = dn with j(k)=|det Ad(k)|⁻¹, equivalent to dn' = |det Ad(k)|dn in the paper. Γ acts on the left.
+- `hν`: density exp(−κ(u)) = H⁻¹ against d^×a·dn.
+- `hl`: D⁻¹(t,0)=t ∈ ker V_D, so "all t_j→+∞" is atTop on R^J.
+- `LocalMetricRatios` is satisfiable for continuous adelic metrics and uses a finite set of places depending on the compact set only.
+- End-to-end hand check on G_m ⊂ P¹ over Q, H=max², i_T=s_T=β=ρ=1: ν has density (1/ζ(2))·4 du₀du_∞ = ω_H(P¹(A)) du, and Σ_{H(γ)=e^{2t}} H⁻¹ has density 24/π² dt from #{H≤B} ~ (12/π²)B. Both equal 24/π². Hypotheses are satisfiable in this case.
+
+### Corollary 8.5 — toric varieties
+Status: conditional reductions `Manin.relative_torus`, `Manin.toric_limits`; rows toric-data, toric-application open.
+Proves: from the partial sum with N=1 (Dirac mass), the translated limit and box bound; from these and cone data, the common conclusions of Theorems 1 and 2.
+Assumes: the partial sum; multiheight, height, slice measure and Brauer identifications; generators of the effective cone; reciprocity.
+
+- **[D-4] `relative_torus` and `toric_limits` are parallel, and no theorem goes from `torus_partial_of_boxes` to the common limits** (minor; missing identification)
+  - Paper: TeX 2745–2759
+  - Lean: ToricApplication.lean:20, ToricLimits.lean:21; rows toric-application-bounds, toric-limits
+  - Issue: `torus_partial_of_boxes` ends with a general filter l and `torusOriginal`; `toric_limits` starts from `deepFilter C` and the `CountingData` weight. The needed links `toric_identity` and `torus_direction_eq_deepFilter` exist but are not composed. The comparison also needs `hcoord`: D⁻¹(t,0)_j = t([D_j]).
+  - Obligation: a composite theorem with N=Unit, l=deepFilter(Eff X), a_j=[D_j].
+
+Checked and found consistent: pr(u(γ))=h(γ) and H=exp(Σκ_ju_j) at rational γ; no normal crossings assumption needed; generators of Eff(X) are the D_j; β enters once.
+
+### Example 9.3 — biquadratic norm torus
+Status: conditional theorems `Manin.biquad_conclusion`, `Manin.biquad_alpha_of_sequence`; no open row.
+Proves unconditionally: the local sign images (full at 3 for √2,√3; never full for √13,√17 at any finite or real place); H¹ and H² of the explicit lattice model (orders 4 and 2), vanishing of H² on proper subgroups; kernel orders 1 and 2 in the cochain model; the projective Jacobian −w⁻⁵ and toric logarithmic Jacobian; simplex volume.
+Assumes: an abstract `BiquadSequence` S→P (never constructed for a compactification), the identifications w, hr, he of Brauer classes with cochains, hβ, duality `pair`, density and evaluation data, and for α the cone, lattice and anticanonical coordinates.
+
+- **[D-5] Example 9.3 has no open row, so the register reads as if it were finished** (major; register)
+  - Paper: TeX 3071–3132
+  - Lean: BiquadConclusion.lean:38, BiquadSequence.lean:11; all 220 `biquad-*` rows have status checked, and the closure of `biquad-conclusion` contains no open row. InventoryCoverage.md:36 records "No dedicated application row".
+  - Issue: every arithmetic and geometric identification is a theorem hypothesis, not a register obligation. Example 9.4 and Corollary 8.5 have an application row; 9.3 does not. A queue built from open rows will skip it.
+  - Correction: add an open paper row `biquad-application`: for Y a smooth projective toric compactification of R¹_{F'/F}G_m and X=Y×P⁴, construct `BiquadSequence`; prove P_X torsion-free and split by F'; identify Br_e(T) with the continuous cochain classes compatibly with localization; supply duality and the evaluation diagram; prove that the right action extends, that the boundary has strict normal crossings, and the canonical class below. It should require tor-application.
+- **[D-6] The weight 5 in −K_X is inserted by the height chart and not connected to the pole computation** (minor; missing identification)
+  - Paper: TeX 3088–3093
+  - Lean: BiquadAlpha.lean:26, BiquadSliceChart.lean (`biquadSliceChart`, `biquad_slice_anticanonical`), BiquadInfinity.lean, BiquadToric.lean
+  - Issue: `biquad_alpha_of_sequence` computes the slice for ΣA_j+5Δ because the chart is so defined; o(0) is an arbitrary orbit, with no hypothesis that it is the hyperplane. `biquad_infinity_valuation` and `biquad_toric_parameter` have no dependents. That −K_X=ΣD_j+5H_∞ appears in no theorem or open row.
+  - Obligation: div(σ_T∧dn₁∧…∧dn₄) = −ΣD_j−5H_∞ on Y×P⁴, as a clause of the row in D-5.
+
+Checked and found consistent (recomputed independently):
+- Smith normal forms of the cochain complexes: H¹(V₄,M)=(Z/2)², H²(V₄,M)=Z/2; for each order-two subgroup H¹=Z/2, H²=0. So i_T=4 and H¹(F,P_X)=Z/2.
+- Decomposition groups: (2,3) has order 4 at p=2 and 3; (13,17) has order ≤2 at every prime tested up to 29, and by the argument elsewhere (17≡1 mod 8, 17≡2² mod 13, 13≡8² mod 17, product of two nonsquare units is a square). Table: (s_T,#𝓔)=(1,2), (2,1), product 2. Paper and Lean agree.
+- α = (1/4)(1/5)/(b−1)! = 1/(20(b−1)!). Lean has 1/(20 n!) with b=n+1. Simplex volumes confirmed by simulation for n=1,2,3.
+- Pole order five at infinity on P⁴; simple poles at toric divisors; the right action (ab, b⁻¹n+n₀) is correct and extends.
+- M_F=0, so the boundary classes are independent; no ray is Γ-fixed.
+
+No defect found in the manuscript.
+
+### Example 9.4 — Borel subgroup of quasi-split SU(3)
+Status: coordinate-model theorems only; row unitary-example-application open.
+Proves: matrix and bracket identities, exponential coordinates, adjoint weights, classification of polynomial homomorphisms as tr(cx), the lattice model and its H¹ (order 1), the slice volume 1/20, pole order one and level bounds in a model chart.
+Assumes: that the bundle, boundary, Picard lattice, canonical class and normal fiber of the actual X are these models.
+
+- **[D-7] The open row omits the constants and the canonical class** (minor; register)
+  - Paper: TeX 3192–3206
+  - Lean: UnitaryExampleSlice.lean:89 `unitary_example_alpha`, UnitaryExampleCocycle.lean `unitary_example_beta`, UnitaryExampleLattice.lean:155 `unitary_example_class`; row unitary-example-application
+  - Issue: the row requires only unitary-example-initial and unitary-example-fraction. The closure (33 rows) contains none of the alpha, beta, class, exactness or projective-action rows, and none of these has any dependent. The row description does not mention −K_X, the effective cone or α.
+  - Correction: add unitary-example-alpha, -beta, -class, -exact, -projective-open to its requirements, and add to the description "−K_X=5A+4Δ, Eff(X)=R₊A+R₊Δ, α=1/20, β=1".
+- **[D-8] `unitary_example_class` is arithmetic on pairs of integers** (minor; missing identification)
+  - Paper: TeX 3192–3200
+  - Lean: UnitaryExampleLattice.lean:155: rank of ℤ×ℤ is 2 and (2,0)+(3,0)+(0,4)=(5,4)
+  - Issue: the doc comment and register description attribute the three terms to the base, the determinant and the projective bundle formula. None of these occurs in the statement. The chart in the α theorem has 5x+4y built in.
+  - Obligation: for E=O⊕(L⊗n) of rank 4 on Y, −K_{P(E)} = −π*K_Y + 3A + 4Δ with Δ the divisor r=0. Alternatively compute the poles of da∧dξ: (1+3, 1) along D₀, D_∞ and 4 along Δ.
+
+Checked and found consistent (recomputed):
+- −K_X by both routes above: 4D₀+D_∞+4Δ ~ 5A+4Δ. α=(1/5)(1/4)=1/20. Lean: slice [1/5,1/4] in the unimodular chart (x+y,5x+4y), same value.
+- β=1 (permutation lattice), b=2, i_T=1.
+- Torus matrix has determinant 1; weights z²/z̄, z̄²/z, zz̄; bracket entry y x̄−x ȳ is skew; BCH term ½[ξ',ξ₀] with the correct order for right multiplication by b·exp ξ₀.
+- Level bound q²/(q³−1) ≤ 2/q.
+
+No defect found in the manuscript.
+
+### Not checked (all results)
+- Lemma 8.1 and Lemma 3.3 inputs behind `literature_volume_zero`; definitions in `CommonLimits` beyond their use here.
+- Tactic proofs; only statements and definitions were read.
+- Existence of smooth projective Galois-equivariant toric compactifications (used in Example 9.3) at the source.
+
+## §§9 and 11: Lemma 9.1, Proposition 9.2, the conclusion of case (S), Propositions 11.1–11.2
+
+**Readers.** Auditor E (Opus). Lead checked E-1, E-4, E-5, E-6, E-8 and E-9 against the Lean types, the uses of each theorem and the register closures. E-8 extends the lead's 10.1-g, and E-7 is the analogue for Proposition 11.1 of 10.1-c. E-2, E-3 and the numerical tests are single reader.
+
+
+Overall: no result here is proved in Lean for an actual compactification. All seven assigned paper rows are open. I found no error in the constants, signs, map directions or log exponents, and no error in the manuscript proofs. The findings concern missing composition and incorrect register dependencies.
+
+### Lemma 9.1 — A pole at fixed torus coordinate
+
+Status: partial conditional. There is no Lean declaration stating the lemma. Row `rel-leading-form` is open with an empty Lean field.
+
+Proves (abstract algebra):
+- `relative_survive_local`: in a local ring with unique factorization, one branch keeps a pole of the chosen summand for every scalar correction.
+- `relative_character_pole`: on one fixed component, given the leading-form data of each weight, it selects corrections c_i, an order d > 0 and a tangent functional D. The corrected sum has order exactly d (`(ι x)^(d-1) * g ∉ range ι`), Q ≠ 0, and D of the leading form at b equals Q(b).
+- `relativeFiberEquiv`: the bijection U ≃ {π = 1} × T, on points only.
+- `relative_field_kernel`, `relative_open_detect`: in characteristic zero a nonconstant regular function is detected by a point derivation.
+
+Assumes:
+- Geometric realization: the normal bundle, its function field, the action, weights, homogeneity, faithfulness of evaluation, a smooth affine open of the identity fiber, the SNC form of a^{-λ} at the centre of the curve, and properness.
+- Internal and open: descent to a finite extension (`rel-descent`).
+- None of the hypotheses restates the conclusion.
+
+Findings:
+
+- **[E-1] The two halves of Lemma 9.1 are never composed, and the target statement is not declared** (major; missing identification)
+  - Paper: TeX 2785–2793; proof Step 1 against Steps 2–3.
+  - Lean: `RelativeLocalize.lean:75`, `relative_survive_local`; `RelativeCharacter.lean:14`, `relative_character_pole`. Rows `rel-local-survive`, `rel-character`, `rel-descent`, `rel-leading-form`. Neither theorem is used by any other Lean file.
+  - Issue: both theorems have a function called `m`, but they are different objects.
+    - In `relative_survive_local`, `m i a` is indexed by the boundary **branches** i through one point, for one fixed weight. Its ring `R` is the local ring at the centre of the curve (dimension dim X at a closed point).
+    - In `relative_character_pole`, `m i c` is indexed by the **weights** i at one fixed component. Its ring `R` is the local ring at the generic point of that component. The premise `hp : ∃ j, ∀ c, 0 < m j c` is the output of the first theorem.
+    - The identification of these two pole functions and of the two rings is recorded only in prose (`docs/LeadSources.md`).
+  - Obligation: define ord_{D'}(h) for h in F̄(X), and set m_λ(D',c) = max(0, −ord_{D'}(f_λ − c a^{−λ})). Prove:
+    1. if the centre of the curve lies on branches D'_i with parameters x_i, then `relativeRegularAt e (x i) u` is equivalent to ord_{D'_i}(u) ≥ 0 (`relative_regular_iff_range` supplies the localization step and is unused);
+    2. hence there are D' and λ_0 with m_{λ_0}(D',c) > 0 for all c;
+    3. a single theorem whose conclusion is the displayed statement of Lemma 9.1, with `relative_character_pole` applied at that D'.
+
+- **[E-2] Smoothness and integrality of the identity fiber are used later, but Lean has only a bijection of sets** (major; missing identification)
+  - Paper: TeX 2843–2850 (V_1 × T ≅ V^×, so V_1 is smooth and geometrically integral of dimension dim N). Used at 2893–2931 (Lang–Weil) and 2992–2998 (codimension bounds).
+  - Lean: `RelativeFiber.lean:16`, `relativeFiberEquiv`; rows `rel-geometry`, `rel-model`.
+  - Issue: a bijection on K-points does not give smoothness, geometric integrality, the dimension, or the count p^{dim N}(1+O(p^{−1/2})) assumed in `RelativeFamily` and `RelativeCells`. The fiber need not be affine.
+  - Obligation: construct π_T as a morphism V^× → T with π_T(u·b) = π_T(u)b. Prove that (z,b) ↦ z·b is an isomorphism of F̄-schemes and deduce the three properties from those of V^×. Then spread out this isomorphism together with z_0, ξ_0 and Q_f.
+
+- **[E-3] Imprecise source pointers** (note; citation)
+  - Lean/docs: `docs/LeadSources.md`.
+  - Issue: Stacks 00NN is the whole section "Regular local rings". The fact used (quotients by part of a regular system of parameters are regular, hence domains) is Lemma 10.106.3, **Tag 00NQ**. Tag 0BXZ concerns rational maps from a normal curve to a proper variety, 0BI9 is the definition of an SNC divisor, and 0AG0 states that a regular local ring is a UFD. These three are applicable as used.
+  - Correction: cite 00NQ in place of 00NN.
+
+Checked and found consistent:
+- Weight signs. (an)b = (ab)(b^{−1}nb) gives right weight −λ for f_λ, the same as a^{−λ}. This matches `hwt`, `hj` and `relativeFiberEquiv`.
+- Scaling. `half` multiplies a term of pole order m by 2^m, and `hscale` has the signed order p − n in the correct direction.
+- The logarithmic-form argument in Step 1, including the case where the corrected summand is regular.
+- Test on B = G_m ⋉ G_a with λ of weight 1, in the surface with fiber coordinate z = an over a = 0: f = z/a, in(f) = z/w and π_T = w. There is no correction, and the differential along w = const is nonzero.
+- Test where **P_f ≠ 0 is forced**: weight 2, coordinate z = a²n, blow up the fixed point (a,z) = (0,c) with c ≠ 0. On the exceptional curve a = x and z − c = xy, so f = c/a² + y/a. The order-2 leading form is the constant c times in(a^{−2}). After subtracting P_f = c a^{−2} the order is 1, with leading form y/w, nonconstant on the fiber. The anticanonical multiplicity is κ = 2. This agrees with the lemma and with `relative_correction`.
+
+Not checked: Milne, Theorem 12.12(d) (the PDF was obtained but its text could not be extracted); Stacks 00FV and 01ZM.
+
+### Proposition 9.2 — Conditions (2)–(4) at fixed torus coordinate
+
+Status: partial conditional. Row `rel-tubes` is open. The nearest Lean theorems are `relative_split_divergence`, `relative_two_estimates`, `relative_square` and `relative_restricted_slice`.
+
+Proves: from a partition into residue cells of equal mass with stated point-count bounds, the lower bound μ_v(Ω_v) ≥ 1/(8p), divergence over split primes, the coset bound ≤ C/p, and a contraction factor `relativeRate N` < 1 uniform in the slice. It also proves that fixed-slice Haar laws follow from a joint law on T × N (`relative_fixed_haar`).
+
+Assumes:
+- Geometric or arithmetic realization: cells, cell mass 1/p^{r+d+1}, total mass ≤ 2, |V_1(F_p)| ≥ (3/4)p^r, level and critical counts ≤ B p^{r−1} per chart, integrality of p^m(f − c), and the joint Haar law.
+- None of these is a restatement of (2)–(4). The contraction and the divergence are derived.
+
+Findings:
+
+- **[E-4] The proof rows omit inputs: the integral measure at good places, and the product law already proved** (minor; register)
+  - Paper: TeX 2913–2931, 2965–2981, `eqn:solmeas`.
+  - Lean: rows `rel-model`, `rel-tubes`; `RelativeProject.lean:50`, `relative_fixed_product`.
+  - Issue: the dependency closure of `rel-tubes` contains neither `first-contacts` nor `local-cover`. Cell mass p^{−dim X−1} and total mass 1+O(p^{−1/2}) require the metric measure to be the integral-model measure at good places. Also, `rel-product` (`relative_fixed_product`) gives exactly the law requested in the third block of `RelativeCells`, but no row requires it.
+  - Correction: add `rel-product` and the row identifying ω_{H,v} with the model measure to `rel-model`. State there the identity p^{−κ_j} db dn_v = p^{−1} dw dy.
+
+Checked and found consistent:
+- Mass: |V_1(F_p)|(p^d + O(p^{d−1}))·p^{−dim X−1} = p^{−1} + O(p^{−3/2}), since dim X = dim N + d. Lean uses `1/q^(r+d+1)` with r = dim N.
+- Lean proves only the lower bound 1/(8p), which suffices for (2). The stated asymptotic is not proved.
+- Slice measure dn_v = p^{κ_j−1}dy'. In the example above dn = p dy with κ = 2.
+- Order m > 1: p^{1−m}Z_p is not in the kernel of ϑ_v, so noncritical balls contribute 0. Order m = 1: the arc bound C(δ/π + 2/p) ≤ 1/2 with δ = π/(4C) is correct. Lean replaces it by a second-moment argument, with a valid uniform gap 1/(8N²).
+- Quantifiers: the number of charts J, the bound B and hence N are fixed before p and before the slice. The constant c = P_f(a) may vary with the slice. This matches "uniformly in ȷ".
+- K_iV_i = V_i and n_v^{−1}Ω̃ = n_{il}^{−1}V_i, with left stabilizers and right translations as in Proposition 6.1.
+- The slices concern T(F_v) × N(F_v) with a fixed. The factor b varies only between slices.
+
+Not checked: the proof of Proposition 6.1 and of the central-layer lemma (another auditor's range).
+
+### Argument 9 — Conclusion of case (S)
+
+Status: conditional reductions. `relative_criterion` gives the box bound and the translated limit, and `relative_end` / `relative_end_shift` give the counting conclusions. Rows `rel-averaging`, `rel-solvable` are open.
+
+Proves: from Proposition 8.4 for all continuous tests (`ht`), phase families for every clopen rectangle and nontrivial central character (`hdata`), and mixed chart data, `relative_criterion` derives `BoxMass` and `TranslatedAlong`.
+
+Assumes: Proposition 8.4 (internal), Proposition 9.2 through `RelativeFamily` (internal), the quotient [N] and its fundamental domain, central actions, heights, clopen Brauer set with ω = b·∏m_v (realization). The limit in `ht` has Φ = 1. The two-test limit is derived, not assumed.
+
+Findings:
+
+- **[E-5] There is no end-to-end theorem for the mixed case** (minor; missing identification)
+  - Paper: TeX 3005–3070.
+  - Lean: `RelativeCriterion.lean:43`, `relative_criterion`; `RelativeEnd.lean:16,37,44`, `relative_deep`, `relative_end`, `relative_end_shift`. None is used elsewhere.
+  - Issue: `relative_criterion` concludes along an arbitrary filter `l`, `relative_deep` needs `comap (fun t => b.symm (t,0)) atTop`, and `relative_end` needs `deepFilter C`. The three are compatible, but no theorem fixes `l` and combines them.
+  - Obligation: state one theorem with `l := comap (fun t => b.symm (t,0)) atTop`, whose conclusion is `CommonLimits ∧ MovingFormula4`. It should list all remaining geometric premises, and a separate statement should split case (S) into T = 1, N = 1 and mixed.
+
+- **[E-6] Row `rel-averaging` omits premises of the theorem it applies** (minor; register)
+  - Lean: `RelativeLimit.lean:36`, `relative_limit` (premises `hlev`, `hact`, `htrans`, `hR`, `hL`, `hcl`, `hmem`).
+  - Issue: the closure of `rel-averaging` contains none of `avg-span`, `nil-quotient`, `brauer`. These rows supply the central layers and level subgroups, the quotient probability, and the clopen Brauer set. They enter only at `rel-solvable`, so `rel-averaging` could be marked done without them.
+  - Correction: add `avg-span, nil-quotient, brauer` to `rel-averaging`.
+
+Checked and found consistent:
+- Product law e(a,n)e(b,m) = e(ab, (b^{−1}nb)m). Counting measure on T(F) times Haar measure on N(A) is left invariant. The lattice is T(F)N(F), and the quotient is N(F)\N(A).
+- The unfolding x = γδ with γ ∈ T(F), δ ∈ N(F), and evaluation at k = 1.
+- Rectangles: the constant β(X)ω_H(C)∫ψ sums to β(X)ω_H(X(A)^Br)∫ψ. Lean keeps the mass through `relative_rectangle_scale`.
+- `relative_brauer` uses only that the class of γ in [T] is trivial.
+- β appears once, in `hβ` and `ht`.
+
+Not checked: Proposition 8.4, Lemma 8.3, and Section 4.
+
+### Proposition 11.1 — Volumes on the group and the fibers
+
+Status: conditional theorem `big_volume_law` (used through `big_arithmetic_volume`). Row `big-fibervolume-application` is open.
+
+Proves: ball volumes are finite, c > 0, volume ~ c·B^a (log B)^{b−1}, and normalized height balls converge weakly on every finite set of places to the product of the normalized tilted local measures. The constant is `bigConstant` with I_v = `(μ v).real univ`.
+
+Assumes:
+- Literature: ζ-pole and ray-class estimates for [F_j : Q] ≥ 2.
+- Realization: `BigPlacePresentation` (raw Haar product and height sum), `BigPlaceEstimate` (the analogue of `eqn:criticalmeasure`), `BigExceptionalLaw` at every place, and `BigIntegralBase`.
+- Internal results of the paper: the estimate `eqn:criticalmeasure` (TeX 3371), finiteness of I_{y,v} at each bad place, and the bad-base bound `eqn:badbase` (TeX 3392). These are proved in the manuscript in Section 10 and are still open in Lean.
+- No premise is equivalent to the asymptotic.
+
+Findings:
+
+- **[E-7] The Lean constant is an abstract one until the local measures are identified** (minor; measure, missing identification)
+  - Paper: TeX 3408–3422 (`eqn:fiberconstant`), 3323–3345, and 3303–3308 for the measures.
+  - Lean: `BigVolumeLaw.lean:26`, `big_volume_law` (arbitrary left-invariant `dx`, with `dy` the pushforward of their product); rows `big-raw-presentation`, `big-coefficient-identification`.
+  - Issue: the theorem holds for any local normalizations whose product is `dy`. It therefore does not test that `dm` is the Tamagawa measure, including the discriminant factors at infinity or wherever they are placed. `big_arithmetic_rational` does force covolume one, through `π = (dg.restrict S).map x` with π a probability.
+  - Obligation: with self-dual local measures, prove that the product measure transported by the coordinates of M has vol(M(F)\M(A)) = 1. Prove that the same `dg` occurs in 11.1 and 11.2, and that I_{y,v} is the integral with H_{L,v}(mσ_Y(y))^{−a}.
+
+Checked and found consistent (constant):
+- `bigConstant` = ∏_j(ρ_j/ℓ_j) / (a·(b−1)!) · ∏_v(I_v/∏_j ζ_{j,v}), identical to `eqn:fiberconstant`. The factor 1/a comes from ∫_{z≤0} e^{az}dz, the simplex mass is 1/((b−1)!∏λ_j) including b = 1, and the exponent is b − 1 (`bigScale`).
+- `bigPlaceZeta` is 1 at infinite places, as in TeX 1458–1460. At finite places it is the product over **all** primes of F_j above v, including bad places. ρ_j is the full residue.
+- `bigHeightProjection` is u^I with the noncritical part divided equally, and Σ_{j∈I}λ_ju_j^I = log H.
+- The Lean premise κ_j > 0 for all j is satisfied, since the paper has κ_j ≥ 1 (TeX 983).
+- Hand and numeric tests over Q with max-norm heights:
+
+| Case | Predicted constant | Computed |
+|---|---|---|
+| P^1, O(1): a = 2, b = 1 | 2/ζ(2) = 1.215854 | 1.215855 |
+| P^1×P^1, O(1,1): a = 2, b = 2 | 8/ζ(2)² = 2.956603 | 2.956612 (slope in log B) |
+| P^1×P^1, O(2,1): a = 2, b = 1, sum over fibers | 4.185586 | 4.185587 |
+
+- P^1, O(λ): c = 2/ζ(2) for every λ, as required by rescaling, since (1/λ)/a = 1/2.
+- R_{E/Q}P^1 (one component, F_1 = E): `eqn:fiberconstant` agrees with Schanuel's constant for P^1 over E, including the residue, the archimedean integrals 4 and 4π, and |d_E|^{−1/2}. Schanuel's formula was quoted from memory, not from the source.
+
+Not checked: Lemma 3.3 (`lemm:ideals`) and its Lean closure; the proof of `eqn:slice` (TeX 1849); the GRS estimate at its source.
+
+### Proposition 11.2 — Rational points on a fiber
+
+Status: conditional theorem `big_arithmetic_rational` (from `big_rational_of_blocks`), with split tubes from `big_split_of_sharp_places`. Two open paper rows: `big-fiberrational-application` and `big-fixed-application`.
+
+Proves: #(kept γ with H(γ) ≤ B)/vol(H ≤ B) → 1, given `BigPlaceData`, `NilSplitTubes` for each nontrivial central character, the quotient data, metric ratios, and a closed null set containing the images of the deleted points at one place.
+
+Assumes: realization data as above, and the first-contact charts `BigSharpPlaces` (internal and geometric). The volume asymptotic and the equidistribution in [M] are derived. No rational-point asymptotic is assumed.
+
+Findings:
+
+- **[E-8] Two open rows represent the same proposition, and each omits different essential inputs** (major; register)
+  - Paper: TeX 3475–3540.
+  - Lean: rows `big-fixed-application`, `big-fiberrational-application`, `big-split-chart-model`; `BigArithmeticRational.lean:40`, `big_arithmetic_rational` (`Dependencies.tsv:3412,3446,3447`).
+  - Issue: dependency closures computed from `Dependencies.tsv`:
+
+| Input row | in `big-fixed-application` | in `big-fiberrational-application` |
+|---|---|---|
+| `big-geometric-model` | no | yes |
+| `big-local-model` | no | yes |
+| `big-raw-presentation` | no | yes |
+| `nil-quotient` | yes | no |
+| `avg-span` | yes | no |
+
+    - `big_arithmetic_rational` takes `f : BigPlaceData …`, which consists of the raw presentation, local estimates and local laws on the fiber. So `big-fixed-application` needs the three rows it omits.
+    - It also takes `hact`, `hlev`, `hfib`, `hd`, `hπ`, which are the content of `avg-span` and `nil-quotient`. So `big-fiberrational-application` needs those, although its description asks for "quotient normalization".
+    - `big-split-chart-model` does not reach `big-geometric-model` or `geometry`, although it is to construct "the actual critical character and its pole".
+    - `big-projection-model` uses one row and `big-fiber-inputs` the other. Either row could be closed while its inputs remain open. `big-theorem` does reach all five inputs through its other requirements.
+  - Correction: merge the two rows, with the union of their requirements, and point both consumers to it. Add `big-geometric-model` and `big-local-model` to `big-split-chart-model`.
+
+- **[E-9] Source tag** (note; register)
+  - Row `big-arithmetic-rational` is tagged "Theorem 10.1". Its Lean header and content are Proposition 11.2.
+  - Correction: change the source to Proposition 11.2.
+
+Checked and found consistent:
+- Sides: Y = M\N, g = mσ(y), and the factor gσ(Mg)^{−1} ∈ M in `bigFactor`. The height is right N(o_v)-invariant, and translation by σ(y)^{−1}σ(y') leaves m fixed. No normality of M is used.
+- Tube mass N(p−1)/p^{d+1} with d = dim N and N ~ p^{d−1}: this uses the **ambient** dimension on the fiber, as it should, since the slice over an integral y has the mass of the whole tube. It equals p^{−1}+O(p^{−3/2}).
+- `big_tube_sharp` is the manuscript's transfer from f^♯ on the tube to f on the slice.
+- The pole order m and the splitting field may depend on the character and are chosen before the place.
+- Shell data: residues a·w^{−m}, at most m preimages, and the shift w ↦ w + p^{m−1} leaves f_0 unchanged modulo p^m.
+- Deletion needs a null closed set at only one place, as in the text.
+- No circularity: 11.1 enters 11.2 through `big_volume_law`, and neither uses Theorem 10.1. Rows tagged "Theorem 10.1" in the closure are local tools.
+
+Open obligations, riskiest first:
+1. Construct, at all large split p, the critical component D' on which f^♯ has a pole, with the integral extension of the quotient map to its open stratum and the residue-ball partition (`BigSharpChart`).
+2. Prove the product formula and local estimate on each rational fiber, with y nonintegral at finitely many places (`BigPlaceData`).
+3. For a proper Zariski closed Z ⊂ M, prove that the v-adic closure of Z(F_v) in the fiber closure is null for the image of H_v^{−a}dm, including its boundary points.
+4. Identify the quotient, covolume one, and the action m ↦ mk as translation by σ(y)^{−1}kσ(y) on X.
+
+Not checked: the Lean proofs of Proposition 6.1, used through `big_ball_mean`; Rosenlicht's theorem and [CLTvec, Theorem 7.4], which belong to Section 10.
+
+## §§13–17: Proposition 13.1, Remark 13.2, Lemma 13.3, Lemmas 14.1–14.3, Theorem 14.4, Remark 14.5, Corollary 14.6, Proposition 15.1, Theorem 16.1, Proposition 17.1, Corollary 17.2
+
+**Readers.** Auditor F (Opus). Lead checked F-1, F-2, F-3 (the type and the limit argument) and F-5 against the Lean files, the register and the TeX. F-4, the citation comparisons and the sphericity computations are single reader. F-5 overlaps A-6 and was found separately.
+
+
+### Overall Lean coverage (applies to all 13 results)
+
+**None of the 13 results has a Lean statement or a register row.** Searched: `Dependencies.tsv` source column for §13–§17 and for 13.x–17.x (0 hits); keywords unfold, spherical, Gorodnik, Borovoi, Kottwitz, Tamagawa, stabilizer, nondivergence, Ratner; `Manin/Period*`, `Orbit*`, `From*`, `Group*`, `Unfold*`, `*Unfold`. `hilbert/` and `nonvanishing/` are not imported (every `import` in `Manin.lean` and `Manin/*.lean` is Mathlib or Manin). `docs/InventoryCoverage.md:43-55` says the same.
+
+Names that could mislead:
+- `Period.lean`, `PeriodBound.lean`: left periodization over a discrete subgroup, and case (G) of Lemma 4.2. Not the periods (13.3).
+- `OrbitCondition/Equality/Mass`: §6 group-to-compactification measures. Not rational orbits.
+- `integral_period_window`, `torus_unfold`, `relative_unfold`: unfolding for a discrete group acting on the group itself. No stabilizer, no integration over Ω_z or R^s.
+- `FromGroup.commonLimits_of_periodComparison`: case (G) only. Its `CountingData Γ A _` indexes points by a subgroup Γ.
+
+What does exist is the landing interface for Prop. 15.1: `commonLimits_of_adelicComparison` (`FromAdelic.lean:31`) and `movingFormula4_of_adelicComparison` (`FromAdelic.lean:48`), both conditional on a `SmoothingFamily` (`BumpFamily.lean:18`), `AdelicData` (`AdelicData.lean:21`) and `BumpError`/`CompactBumpError`.
+
+---
+
+### Proposition 13.1 — unfolding into adelic periods
+Status: no Lean. No manuscript defect found.
+Proves: nothing. Assumes: nothing.
+
+Obligations:
+1. Disintegration of dg over z·G(A) for a smooth orbit map with connected stabilizer (local sections; Lang plus smooth lifting at almost all v).
+2. **Riskiest:** density identity (13.5), dg = e^{h_z(g)} dν(y) d_r h, with d_r h *right* Haar, including the factor ρ_{P_U}∏λ_v(P_U)^{-1}.
+3. Fibres of Log_z carry translates of Haar measure on G_z(A)^1 with mass τ(G_z), for da dual to X*_F(G_z); finiteness of [G_z]^1, also for nonreductive G_z.
+4. a = a_z(σ) − Log_z(h) has absolute Jacobian 1.
+
+Checked and found consistent:
+- Sign of (13.2): e·(hg) = χ(h)(e·g), and the height is −Σlog.
+- Density: dω_H = ‖e_z·g‖_H times the density transported to z, so the factor is ‖e_z·g‖_H^{-1} = e^{h_z}.
+- Convergence factors: dividing ρ^{-1}∏λ_v(X*(G_z)) out of dg gives exactly (2.3) for ν. The discriminant powers match through the self-dual dx_v.
+- SL_2 example: u ↦ a²u; du d^×a is right Haar and scales by |c|² on the left; e^{h_z} scales by |c|^{-2}.
+- Averaging identity (13.8), including G(F) = ⊔ γ^{-1}G_z(F).
+
+Not checked: [Kal, Thm B.0.3], [Kot88] at source.
+
+### Remark 13.2 — étale covers
+Status: no Lean. No defect found.
+Obligation: restate 13.1 for W geometrically homogeneous, with a stabilizer only defined at points z ∈ W(F), and with the metric pulled back from −K_Y. A Lean version of 13.1 fixed to `H\G` with a rational base point will not apply to the twists W_ξ of §16. State 13.1 from the start for a transitive action over F̄ and a chosen z.
+
+### Lemma 13.3 — Brauer sum over rational orbits
+Status: no Lean. No manuscript defect found. Citations checked at source.
+
+Findings:
+- **[F-3] `BrauerEvaluations` cannot carry the sum over Br_U** (major (for planning); missing identification; VERIFIED (types))
+  - Paper: TeX 4081–4089, (13.6), used at 4640–4650.
+  - Lean: `BrauerVolumes.lean:16` (`ev : B → A → ℂ`, `continuous : ∀ c, Continuous (ev c)` on A = X(𝔸)); `AdelicData.lean:21` has one group B with `D.beta = card B`, i.e. B = Br_X. Rows `brauer-eval`, `adelic-data`.
+  - Issue: (13.6) sums over the larger finite group Br_U. Evaluations of classes outside Br_X live on U(𝔸) and do not extend continuously to X(𝔸): if e_b did, testing Prop. 3.1 with φ = the conjugate of e_b would give the positive limit ω_H(X(𝔸))∫ψ instead of 0. By [CTX, Rem. 2.11] Br_U can contain transcendental classes, so Br_1 or H¹(F,Pic) is not a substitute.
+  - Obligation: add a finite group B_U, evaluations `evU : B_U → Y → ℂ` that are measurable on Y = U(𝔸), an injection B → B_U compatible with ξ : Y → A, and prove Σ_{z} τ(G_z) 1_{Ω_z}(y) = Σ_{b∈B_U} evU b y.
+
+Other obligations: (a) Br_U ≅ Pic(H) [CTX 2.10(ii)]; (b) support [CTX 3.2(ii), 3.3] with Ш¹(F,G)=0 (Kneser–Harder–Chernousov); (c) **riskiest:** mass formula τ(G_z)·#ker¹(F,G_z) = #Pic(H) for inner forms and for nonreductive connected groups; (d) ker¹(F,G_z) ↔ rational orbits in Ω_z.
+
+Checked and found consistent:
+- [CTX] (arXiv:0712.1957): 2.10(ii) gives Pic H ≅ Br X/Br k for G semisimple simply connected and H connected, the full Brauer group. 3.2(ii) gives equality of kernels. 3.3 assumes Ш¹(k,G)=0 and gives an adelic {g_v} ∈ G(𝔸). H need not be reductive.
+- CTX uses G/H and left action. The paper's g∗h = h^{-1}g is the correct translation.
+- The multiplicity m_Ω τ(G_z) = #Pic(H) is constant on an adelic orbit, including when τ(G_z) and ker¹ vary between orbits. For tori it reduces to Ono's #H¹(X*)/#Ш¹; for SO_n it gives 2.
+
+Not checked: [Sansuc], [Kot], [Kal, B.0.4–B.0.5], [Cher] at source.
+
+### Lemma 14.1 — fixed lines
+Status: no Lean. No defect found.
+Obligations: dim V^L ≤ 1 from an open Borel orbit (pure algebra, a good first target); saturation of a line in V⊗O_X is a line bundle with zero locus of codimension ≥ 2; effectivity and nontriviality; norm descent from F' to F.
+Riskiest: the saturated equivariant sub-line-bundle on X_{F'}.
+Checked: independence of f(v_i·g) because translates of f span V^∨; B_V ⊂ X∖U; if L_V were trivial the map to P(V) would be constant.
+
+### Lemma 14.2 — comparison of m_V with heights
+Status: no Lean. No defect found.
+Obligations: (14.2) with the sign and 1/[F':F] normalization below; then uniform smallness of {|c_V|>R} in every box.
+Riskiest: the order of choices. First choose a finite set of places from the summable O(q_v^{-2}) tail; only then choose compact subsets of U(F_v), since the constant in (3.6) for v∈S depends on v.
+Checked: log‖v_z·g‖ = log‖ι_V(y)‖ + log‖ε_z·g‖_{L^{-1}}, so m_V = +⟨L_V,λ_z⟩ + c_V. ∏_{w|v}‖·‖_w is the local norm of a norm frame, so no extra local degree appears.
+
+### Lemma 14.3 — nondivergence at fixed level
+Status: no Lean. No manuscript defect found.
+
+- **[F-4] State the literature input with one-place paths only** (minor; citation gap (for the register))
+  - Paper: TeX 4276–4345. Source: [GO, §7.3 and Thm 7.2], arXiv:0803.1996v3.
+  - Issue: GO's class P_d consists of polynomial maps K_v → G(K_v) for the single place v. GO's own deduction of Thm 7.1 then applies it to t ↦ g u(t) with g ∈ G_S, which is not in that class unless the other components are trivial. The manuscript's strong-approximation step (γ_0, C_∞, threshold δ/c_∞) supplies this, so the manuscript is fine.
+  - Correction: a future `literature` row must quote 7.2 for paths trivial outside v_*, and prove the extension to constant components separately. Do not record Lemma 14.3 itself as [GO 7.2].
+
+Checked: λ = γξ and Δ_i(λ^{-1}u) match w_P·(ξ^{-1}γ^{-1}p) with the same right action; GO allows every T>0; GO assumes G is K-isotropic and the paper treats the anisotropic case as compact; left multiplication by γ_0 keeps the degree; p = γ_0^{-1}p_0c gives C = C_0C_∞ and replaces γ by γ_0^{-1}γ.
+
+### Theorem 14.4 — equidistribution of periods
+Status: no Lean. No manuscript defect found.
+
+Obligations, in order:
+1. Step 1 (rational obstruction vectors project to F'-multiples of v_{z_i}).
+2. Generic-conjugate lemma (countably many rational lines; algebraic condition on h).
+3. Tightness from 14.3 (Northcott; polynomial bounded on arbitrarily large balls is constant; Fatou).
+4. **Riskiest:** [GO, Thm 1.7(2)] as a literature input. It rests on measure classification for unipotent flows on S-arithmetic quotients, which nothing in `Manin/` provides.
+5. M proper ⇒ not normal ⇒ contradiction with Step 1.
+6. Passage from L̃_i-periods to [G_z]^1-periods.
+
+Checked and found consistent:
+- [GO 1.7] hypotheses at source: connected semisimple K-subgroups with a common strongly isotropic place, g_i ∈ G(K)π(G̃(𝔸)) (automatic here). Part (2) assumes only a weak limit in P(X). **The anisotropic-centralizer hypothesis is in (1) and in the last bullet of (2), not in the parts used.** M_0 ⊃ M(K)π(M̃(𝔸)), so M = G gives Haar.
+- M and δ_i do not depend on the level; M_0 and g do. The paper says this correctly.
+- The threshold and the outside-S bound in Step 2 do not depend on (i,h); only the radius does. This is the order the argument needs.
+- |Nχ(h)|_𝔸 = 1 on G_z(𝔸)^1, so m_V(z,hg) = m_V(z,g).
+- No circularity: 14.4 does not use 14.6, §15 or Theorem 1.
+
+Not checked: the internal proof of [GO 1.7(2)] and of [GO 7.2].
+
+### Remark 14.5
+Status: no Lean. Correct: for a maximal torus in SL_2, L is trivial and not spherical. No obligation beyond that example.
+
+### Corollary 14.6 — means on boxes
+Status: no Lean. No defect found.
+Obligation: fix ε, then v_*, then the cutoff for c_V, then pass to sequences (z_i,y_i,a_i,t_i). v_* must not change along the sequence.
+Riskiest: y_{v_*} ∈ U(o_{v_*}) ⇒ y_{v_*} ∈ o·G(F_{v_*}) ⇒ G_z ≅ H over F_{v_*}, for *every* z with y ∈ Ω_z.
+Checked: multiplicity ≤ #Br_U; the discarded mass is O(q_{v_*}^{-1}) uniformly in t; the error is O(ε‖Ψ‖_∞).
+
+### Proposition 15.1 — comparison in (H)
+Status: no Lean proof. Its two conclusions appear only as the unproved hypotheses `SmoothedBound` (row `smooth`, Lemma 4.2) and `BumpError` (row `error`, (4.7)). No manuscript defect found.
+
+- **[F-1] The register graph has no path from Theorems 1–2 to the (H) argument** (major; register)
+  - Paper: TeX 4600–4654. Lean: none. Rows `theorem1`, `theorem2`, `smooth`, `error`, `family`, `volume-ramified`.
+  - Issue: rows `smooth` and `error` have empty `requires`. The transitive closures of `theorem1` (1103 rows) and `theorem2` (1107 rows) contain no row for §13, §14 or §15. They also omit `volume-ramified`, which no row requires, although Prop. 15.1 uses exactly this vanishing for Br_U∖Br_X (TeX 4643–4645).
+  - Consequence: the graph shows `smooth` and `error` as open, but nothing in it says that in (H) they need unfolding, the orbit sum, equidistribution and ramified vanishing.
+  - Correction: add open rows for 13.1, 13.3, 14.1–14.4, 14.6, 15.1 (and 16.1, 17.1, 17.2 as separate targets), literature rows for CTX 2.10/3.2/3.3, GO 1.7(2), GO 7.2, and the Tamagawa mass formula. Split `smooth` and `error` into (G) and (H). Make the (H) halves require `orbit-sum`, `unfold-orbit`, `mean-periods`, `volume-ramified`.
+
+- **[F-2] No `SmoothingFamily` can be built for (H) from existing code** (major (for planning); missing identification)
+  - Lean: `groupFamily` (`GroupFamily.lean:36`) is the only term of type `SmoothingFamily`. It takes P = Γ ≤ K, h k x = u(x·k), ξ : K → A.
+  - Issue: for (H), P = U(F) is usually an infinite union of G(F)-orbits with infinite stabilizers, and h k x is the transported height 𝐡_k(x), not a function on one group coset. `GroupAverageIdentity`, `PeriodComparison` and `commonLimits_of_periodComparison` do not apply.
+  - Obligation: define the (H) family with h k x = 𝐡_k(x), orbit k x = x·k; prove `LocalMetricRatios`, the smoothed identity (15.1) and `SmoothedBound`; then prove `BumpError F (deepFilter C) id (comparisonMean H)` with index = 1. That single statement feeds both existing theorems. The compact version follows from `tendsto_deepFilter_of_compact`.
+
+Checked: `deepFilter C` (`TranslationRanges.lean:15`) is the paper's range ⟨L,t⟩→∞ for all nonzero L ∈ Eff(X). `comparisonMean` = β/index·∫ matches (4.4). i_U = 1 in (H), since X*_F(H) is torsion-free and X*(G)=0. Ψ̄=1. Each D_j is a nonzero effective class, so t_j→∞.
+
+### Theorem 16.1 — upper bounds on spherical orbits
+Status: no Lean. No manuscript defect found.
+
+Obligations. Connected case: (16.1) from 13.1, 13.3 and (3.1); then the exponential integral over {t ∈ Eff^∨, ⟨M,t⟩ ≤ R}, which is elementary and independent of the geometry (good early Lean target). Disconnected case: commutativity of π_0(H_V); twists W_ξ; the count (16.5); (16.6)–(16.7); character coordinates (16.8); local estimates; Mertens.
+Riskiest: uniformity in ξ of the global constant ρ_{X_ξ}, i.e. (16.7), together with the local estimates at ramified places.
+
+Checked and found consistent:
+- a_Y as a maximum on the slice; b_Y = dim F_Y agrees with [LST, Def. 4.11]. At most b_Y rays of a simplex have ⟨−K_Y,r_i⟩ = a_Y, so the log exponent is b_Y − 1.
+- π_0 commutative: single open B-orbit in W; B_u∩H_V is connected; the quotient embeds in a torus.
+- Twist count: H¹(I_v,A)=Hom(I_v,A) factors through procyclic tame inertia, giving c_1 = #π_0(H_V).
+- [CLZ, Thm 1.1] (arXiv:2510.02309v2, page image read): |κ(χ)| ≪ (log D_K)^{χ̃(1)−⟨χ,1⟩}, unconditional, χ̃ induced to Q, D_K for K itself. So the exponent [F:Q]χ(1)−⟨χ,1⟩ and the separate case |d|=1 are right.
+- Final exponent: rank ≤ m_0, plus m_1 = [F:Q]m_0, plus ⌈[F:Q]c_2⌉. (The factor [F:Q] in the Mertens bound is not sharp but is valid.)
+- No circularity: 16.1 uses 13.1–13.3 and §3, not Theorem 1.
+
+Not checked: [Wlo] functoriality for smooth morphisms at source.
+
+### Proposition 17.1 — exceptional set
+Status: no Lean. No manuscript defect found.
+
+Obligations: define a, b, F-thin maps and Z_0–Z_3; B_+(−K_X) and its invariance; Z_L∩U(F)=∅; the boundary sum; input Theorem 1 for (H).
+Riskiest: [LST, Thm 5.7] as a literature input. It depends on the MMP and boundedness.
+
+Checked and found consistent with [LST] (arXiv:1805.10580v3):
+- Def. 5.1 and Thm 5.7 (X geometrically uniruled, geometrically integral, smooth projective; L big and nef; characteristic 0).
+- For adjoint rigid pairs LST state Z_0 = B_+(L) and Z_3 = ∅. LST's extra condition in Z_2, that f(Y) meets π^{-1}(W°), is automatic because W is a point.
+- LST set a = b = ∞ for nef non-big f^*L. The paper instead puts such images in B_+, and that inclusion is correct, so the union is the same.
+- Hilbert property: [Bo, Prop. 1.1] covers connected linear groups over Hilbertian fields. G_z connected makes F(U) algebraically closed in F(G), so covers stay integral of the same degree.
+- V→V̄→X is not dominant, hence thin. d_Y ≤ dim Y < n puts V(F) in Z_1 whenever (a_Y,b_Y) ≥ (1,𝖻).
+
+### Corollary 17.2 — saturation criterion
+Status: no Lean. No defect found.
+Obligation: M_V = M_U ∩ C^⊥ (literature), then saturated ⇒ image of B∩H_V in the torus is connected ⇒ H_V connected. The last two steps are short algebra.
+Checked: [GH, Prop. 3.1] (arXiv:1312.2940v2) states M_0 = M ∩ C^⊥, attributed to [Kno91, Thm 6.3]. SO_3\SL_3 has non-saturated weights, so the hypothesis is a real restriction.
+
+---
+
+### Cross-cutting manuscript finding
+
+- **[F-5] The case H = G is formally allowed in (H) and makes Theorem 1 false** (minor; manuscript)
+  - Paper: TeX 241–256 (case (H)) and Theorem 1, TeX 324–331.
+  - Lean: `CountingData.b_pos` (`Specialization.lean:22`) excludes it; row `geometry` says "rank at least one".
+  - Issue: H = G is connected reductive and [G,G] = G is spherical in G. Then X is a point, 𝖻 = 0, Σ_X = ∅ and α(X) = 0, but N(B) = 1 for large B.
+  - Correction: add "dim U > 0" (equivalently H ≠ G) to case (H). Sections 16–17 already say "positive dimension" for orbits. The same remark applies to the trivial group in (S) and (G).
+
+### Sphericity table (TeX 3815–3874)
+Checked with exact linear algebra mod 1000003 at a random g, testing 𝔟 + Ad(g^{-1})𝔩 = 𝔤:
+- SL_n/SO_n (n=2..6) and SL_4/Sp_4, SL_6/Sp_6: open.
+- SL_p×SL_q and S(GL_p×GL_q) for p<q, p≤3, q≤4: open.
+- SL_2×SL_2 ⊂ SL_4: rank 14/15. SL_3×SL_3 ⊂ SL_6: rank 34/35. So p=q fails by exactly one, as stated. (A rank deficit at one random g is strong evidence, and the paper's determinant argument proves it.)
+- Stabilizer dimension p+(q−p)(q−p+1)/2−1 and orbit dimension 2pq: confirmed for all p≤q with p≤3, q≤4.
+- n≥3 in the SO_n row is needed: SO_2 is a torus with trivial derived group.
+- [BrP, Prop. 2.3] is the criterion for [H,H] spherical in the *journal* numbering. In the current arXiv version (1109.6777) it is Prop. 2.2, and 2.3 is a different statement. The paper cites the journal, so no change is needed; a register row should name the version.
+
+### Citations read at source
+GO 1.1, 1.7, 4.6, 6.5, 7.1–7.4, A.1.2 (arXiv v3); CTX 2.10, 3.1–3.3; LST 2.1, 4.1, 4.10–4.11, 4.26, 5.1, 5.7; CLZ 1.1; Bo 1.1; GH 3.1; BrP 2.3 (journal). The paper's description of [GO, Thm 1.1] is accurate for the asymptotic form, which GO state for G simply connected. [GO, A.1.2] does give the stated equivalence, for connected H. GO and CTX were read in arXiv versions; agreement with the published numbering was not checked.
+
+Not read: Kottwitz, Sansuc, Kaletha, Chernousov, Włodarczyk, Knop, Perrin, KKV, Zhang, Wieser, ELMW.
+
+## §§36–42: Example 36.1, Proposition 36.2, Corollary 37.1, Examples 37.2–37.4, Lemma 38.1, Corollaries 38.2, 39.1, Remark 39.2, Corollaries 40.1, 41.1, Theorem 42.1, Propositions 42.2–42.3
+
+**Readers.** Auditor J (Opus). Lead checked J-1, J-2 and J-3 against the register closures, the coverage table and the Lean types. J-4 (absence of definitions) and the recomputed constants are single reader.
+
+**Lead note on J-5 and J-6.** A separate reading of the introduction of alg-geom/9709010v1 confirms that it has only paragraphs 1.1–1.4, and that the authors say the coefficient can be related to arithmetic invariants but that they "decided not to pursue this". The same sentence refers to detailed expositions of the arguments in three other papers, so the gap is one of citation and not a doubt about the result. Theorem 5.6 itself was read by J only.
+
+Line numbers are those of `Manin-tori.tex` and of commit b5ca04e. "Recomputed" means redone by hand or by script, not read off the manuscript. Sources opened: Strauch–Tschinkel MRL 1997 (pp. 273–280), Strauch–Tschinkel alg-geom/9709010v1, Takloo-Bighash–Tanimoto arXiv:1505.02317, Lehmann–Sengupta–Tanimoto arXiv:1805.10580, Colliot-Thélène–Xu arXiv:0712.1957, Zhang arXiv:2408.02325 (only the parts quoted here).
+
+**Overall.** No Lean declaration states or specialises any of the fifteen results. Searches of `Manin/*.lean`, `Dependencies.tsv` and `docs/` by number, TeX label and keyword found two open register rows with no Lean field, both for Corollary 41.1, and nothing for the other fourteen. I found no mathematical error in the manuscript's invariants, constants or exceptional-set arguments in this range. The findings are about the register, citation support, and missing reusable Lean lemmas.
+
+### Findings common to several results
+
+- **[J-1] Corollary 41.1's register dependencies omit the roots that define its exponents** (major; register / missing identification)
+  - Paper: 9374–9410; (a_ς', b_ς') are defined through the Bott–Samelson resolution and computed by eqn:roots (3641–3645). The proof sums coro:schubert (Corollary 12.1).
+  - Lean: none. Rows `schubert-cells-geometry` and `schubert-cells-application` (Dependencies.tsv 3564–3565).
+  - Issue: the rows depend on `schubert-relative-geometry` and `schubert-relative-application` (Corollary 12.2). In the recursive closure of `schubert-cells-application`, `schubert-split-application`, `schubert-coefficient-model`, `schubert-coefficients` and `schubert-word-equivariant` are all absent. Closing every prerequisite would therefore give a pair (a,b) from an unspecified functorial resolution, with no link to λ_j=⟨λ,β_j^∨⟩, κ_j=1+⟨ρ,β_j^∨⟩. The rows also inherit `nil-main` and `peyre-factors`, which the relative row needs only for its anticanonical Peyre clause; 41.1 makes no such claim.
+  - Correction: make `schubert-cells-application` require `schubert-split-application` (hence `schubert-coefficient-model`) for every ς'≤ς with ℓ(ς')>0, and drop the relative rows. Otherwise add a row proving that for split G and P₀=B the invariants of Corollary 12.2 equal the Bott–Samelson ones.
+
+- **[J-2] InventoryCoverage is stale for Corollary 41.1** (minor; register)
+  - Lean: `docs/InventoryCoverage.md:107` says "No dedicated application row"; rows 3564–3565 exist. `docs/Big.md:150` correctly calls them open.
+  - Correction: link both rows, keep status open and the checked count 0.
+
+- **[J-3] No Lean lemma gives eqn:alphasimp with a general index and general weights, and none covers the non-simplicial cone of 39.1** (minor; missing identification)
+  - Paper: eqn:alphaint, eqn:alphasimp (8060–8083); used in 36.1, 37.2–37.4, 38.2, 39.1 (unitary), 40.1 and the unnumbered examples. 39.1 (split) uses a cone with four rays in dimension three (9058–9076).
+  - Lean: `big_simplex`, `big_simplex_of_generators` (BigSimplex.lean:64, 79) assume `dt.map e = volume`, that is, index 1. `biquad_alpha_index` (BiquadSlice.lean:18) allows index i but only the fixed height Σx_j+5y of Example 9.3.
+  - Issue: neither gives 1/(i (b−1)! ∏c_k). Index 1 suffices for every simplicial α here if generators of Eff that form a Picard basis are used (as the paper does). The index is needed for vol(Δ)=1/4 in 36.1 and for Corollary 21.4.
+  - Obligation: (a) if `dt.map e = (1/i)•volume` and t∈C^∨ ⇔ ∀k, 0≤t(L_k), then the slice at −K=Σc_kL_k has mass 1/(i (b−1)! ∏c_k); this follows from `big_simplex` by scaling the measure. (b) For C^∨={t₁,t₂≥0, 0≤a≤t₁+2t₂} and κ=m t₁+(2m−3)t₂, m≥5, the slice mass is (4m−3)/(2m²(2m−3)²). For (b), split into the simplicial cones on (1,0,0),(1,0,1),(0,1,0) and (1,0,1),(0,1,0),(0,1,2), in coordinates (t₁,t₂,a).
+
+- **[J-4] The exceptional set Z_LST and the invariants a, b, d have no Lean definition** (major (scope); missing identification)
+  - Paper: 37.1(3), 38.1, 38.2, 39.1, 42.3, through Section 17 (4979–5091).
+  - Lean: none. There is no thin map, B₊, Iitaka dimension, or effective cone of a variety.
+  - Obligation: before any of these five can be stated, define F-thin maps, B₊(L)(F), a(Y,L), b(F,Y,L), d(Y,L) and face contraction as in LST Definitions 2.1, 4.10, 4.22, 4.26 and 5.1. The paper's specialisation is faithful to LST Definition 5.1 as I read it: for L=−K_X the canonical model is a point, so the sets V and π⁻¹(W°) impose nothing and Z₀=B₊.
+
+- **[J-5] The Peyre-constant sentence in Theorem 42.1 is announced, not proved, in the two cited papers** (minor; citation gap (manuscript))
+  - Paper: 9549–9550, citing StrT Theorems 1.4–1.5 and StrTor Theorem 5.6.
+  - Issue: StrT Theorem 1.5 states Θ(−K_Y)=α(Y)τ(K_Y), but p. 275 says the paper gives "an outline of the argument" and defers proofs to StrTor. StrTor Theorem 5.6 proves only a(L), b(L) and c(L)>0. Its introduction says the coefficient can be related to the arithmetic invariants "but we decided not to pursue this", referring to other papers. StrT's formula is Θ/(a(b−1)!), so its α is (b−1)! times the manuscript's α(X).
+  - Correction: cite StrT Theorem 1.5 alone for the constant, state the α normalisation, and supply or cite the residue computation. In Lean, register 42.1 as literature with two separate clauses (asymptotic with c>0; identification of c). Do not use the second as proved.
+
+- **[J-6] "StrTor, Section 1.7" does not exist in the arXiv version** (note; citation (manuscript); QUESTION)
+  - Paper: 9600. The introduction of alg-geom/9709010v1 has only 1.1–1.4. I could not open the published Selecta version, so the number may be right there. Please check it.
+
+### Example 36.1 — one-sided blowup of P³ for PGL₂
+Status: no Lean. Proves: nothing. Assumes: n/a.
+Findings: J-3.
+Obligations: Pic(X)=Zh⊕ZD₂; D₁=2h−D₂; −K=2D₁+D₂; Eff=⟨D₂,h−D₂⟩ (directly, or through Theorem 18.1 and Corollary 18.4 with W=F(0,1)ᵗ); slice mass 1/12. Riskiest: Eff(X) from the parabolic class. A direct proof with the two nef classes h and h−D₂ is shorter than formalising the cone theorem.
+Checked and found consistent:
+- D₁, −K, index 2, vol Δ=1/4, α=1/(1!·4·3)=1/12. TBT §7.1 has α=1/12, with blown-up line c=d=0 (rows interchanged) and the right action.
+- adj(A)(0,1)ᵗ=(−b,a)ᵗ, e₁=0, e₂=1, C_Q=D₁−D₂=2(h−D₂); the matrix of Ad(g⁻¹)w and its orders (pole 1 on D₁, zero 1 on D₂).
+
+### Proposition 36.2 — cusp bound and constant 1/ζ(3)
+Status: no Lean and no register row (docs/Sources.md:52 mentions it in prose).
+Findings: none specific.
+Obligations: (1) label weights: D₁ gives each of the p lines [1:t] weight 1/p, D₂ only [0:1]; (2) wt(m≤u√A)≪u²Σ_{e|a₁}e⁻¹; (3) first minimum of the adjoint lattice ≫m²/A; (4) Theorem 21.3; (5) the constant. Riskiest: (4), since (V₀) is avoided only if the whole chain behind Theorem 21.3 is available without it. Items (1)–(3) are elementary and a good first target.
+Checked and found consistent:
+- The sum over e, including a₂=1 and the P³ variant. Vertical vectors are excluded since a₁>u√(a₁a₂) when a₁/a₂≫B^ζ. The step D≤2log(1/u)+O(1) is right.
+- Local mass (1−p⁻²)(1−p⁻³), real mass 2π², τ=12/ζ(3), N∼B log B/ζ(3). TBT Theorem 1.2 states the same leading term for the same height.
+- Independent derivation: counting in the P²-fibres over P¹ and summing 1/n² over primitive (a,b) up to n⁴≤B gives (π²/6)/(ζ(2)ζ(3))=1/ζ(3).
+
+### Corollary 37.1 — block embedding SL_{n−1}\SL_n
+Status: no Lean.
+Findings: J-4 for (3).
+Obligations: (1) SL_n(R)-orbits on U(k) over a DVR are classified by (a,c); (2) distinct boundary divisors have distinct pairs; (3) Borel-stable divisors generate Eff; (4) κ_i=1+(n−1)(r_i+s_i); (5) Theorems 1 and 2 in case (H). Riskiest: (5), then (2), which needs formal arcs and separatedness. Item (1) is pure linear algebra and can be formalised now.
+Checked and found consistent:
+- Right action; x_n and y_1 have weights b_nn⁻¹ and b_11; open orbit A^{2n−3}×G_m²; the weight lattice is saturated for n≥3, so Corollary 17.2 applies.
+- Hypotheses of (H): G simply connected, H=L=SL_{n−1} connected, semisimple and spherical. In (H) no normal crossings are assumed in Theorem 1.
+- Colour classes Σr_iD_i, Σs_iD_i (signs checked from div x_n, div y_1).
+- Orbit volume eqn:orbitvol: derived by hand, and brute force for n=3, m∈{0,1} gives 7/8 and 21/32 (mod 4), 26/27 and 208/243 (mod 3), as predicted.
+- κ: quadric (1,1) gives 2n−1, incidence (1,0),(0,1) give (n,n), as adjunction requires.
+
+### Example 37.2 — quadric yx=t² in P⁶
+Status: no Lean. No defect found. Checked: pair (1,1), −K=5D, D generates Pic, α=1/5.
+
+### Example 37.3 — incidence variety
+Status: no Lean. No defect found.
+Checked and found consistent:
+- −K=O(3,3), α=1/9, local mass (1−p⁻⁴)(1−p⁻³), plane distance 1/r and residue factor 1/r, real mass 2π³, constant 2π³/(9ζ(3)ζ(4))=20/(πζ(3)).
+- Independent derivation: counting primitive orthogonal pairs in Z⁴ by lattice-point asymptotics gives the same constant, and the uniform law of 3log H₂([x:1])/log B.
+- Zhang Theorem 8.1 does treat (n,1)-splittings with length and covolume, on the closure in P^{n+1}×P^{n+1}; n=2 is this Y.
+
+### Example 37.4 — two blowups of the quadric
+Status: no Lean. Findings: J-3 (index 1 suffices).
+Checked and found consistent: pairs (1,1),(0,1),(−1,1); −K=5D₁+3D₂+D₃ by the formula and by blowup discrepancies (centres of codimension 3); Eff^∨ cut by t₁≥t₃; L−D₂−2D₃ base-point free, so −K nef; α=1/180, full simplex 1/30, ratio 1/6.
+
+### Lemma 38.1 — moving-curve criterion for Z₁
+Status: no Lean. Findings: J-4.
+Obligations: Eff(Y) closed; a family of curves with dominant evaluation pairs ≥0 with Eff(Y); (K_Y+aM)·C<0 for a≤1; hence a_Y>1 and d_Y≤dim Y<dim X. Riskiest: the definitions, not the argument.
+Checked: M is big and nef since f is birational onto V̄ and −K_X is ample. f has no rational section over X because its image is proper. LST's Z₁ condition is d(Y)<d(X) and (a,b)_X≤(a,b)_Y, as used.
+
+### Corollary 38.2 — symmetric ternary forms
+Status: no Lean. Findings: J-4.
+Obligations: smoothness of Bl(det M=t³) along the Veronese surface; −K=4D₁+3D₂; Eff=⟨D₁,D₂⟩; D₁,D₂⊂Z₁; Z∩U(F)=∅ (Proposition 17.1); Theorem 1 in (H). Riskiest: Theorem 1 with infinitely many G(F)-orbits.
+Checked and found consistent:
+- Chart equation a'c'−b'²=t; discrepancy 3−2=1, so −K=4L−D₂; α=1/12, b=2.
+- #X(F_p) for p=3,5,7,11 is 520, 4836, 22800, 194712 = 1+2p+3p²+3p³+2p⁴+p⁵ (palindromic, Picard rank 2).
+- D₁·C=−1 on the plane fibres; degree −2 on conics in D₂ (the vertex blowup is crepant, and the conics avoid it); rational vertices lift.
+- The forms ⟨−a,−c,ac⟩ have determinant 1 and are anisotropic at v, so the orbits are infinite in number.
+- Hypothesis (H): SO(M₀) is connected semisimple and spherical. Its weight lattice (2ω₁,2ω₂) is not saturated, and the proof correctly avoids Corollary 17.2. The transcendental class in Br(U) (Pic SO₃=Z/2) is not in Br(X), so it contributes zero in Proposition 3.1.
+
+### Corollary 39.1 — complementary planes
+Status: no Lean. Findings: J-3(b), J-4.
+Obligations: as for 38.2, with P_U=X*(H) of rank one in the split case. Riskiest: the character coordinate a and its normalisation (i_U=1) in Theorem 1.
+Checked and found consistent:
+- D₁=L−2D₂, −K=mD₁+(2m−3)D₂, D₁ restricts to (−1,−1) on P^{m−3}×P^{m−3}, D₂ to O(−1) on P³; dim D₁=4m−9.
+- Stabiliser dimension in the Borel gives orbit dimension 4(m−2), plus one on L\G because m>4.
+- Eff generators and the bound c≤2min(a₁,a₂). α split=(4m−3)/(2m²(2m−3)²), confirmed for m=5,…,8 by exact triangulation. α unitary=1/(m(2m−3)). Log exponents 2 and 1.
+
+### Remark 39.2 — sign lattice
+Status: no Lean. No defect found. CTX Proposition 2.10(ii) gives Br X/Br k≅Pic H for connected H in simply connected G. This yields Br(U_F̄)=Pic(G_m×SL₂×SL_{m−2})=0, and over F directly Pic H=H¹(F,Z_sign)=Z/2. The class is ramified since H¹(F,P_X)=0.
+
+### Corollary 40.1 — 4B/ζ(3) on P²
+Status: no Lean. No defect found.
+Obligation: an unconditional elementary target that needs no paper theorem. The number of [a:x:z]∈P²(Q) with az≠0 and max(|a|,|x|,|z|)³≤B on primitive representatives is ∼4B/ζ(3). It is the cheapest complete result in Part VI and a useful test of the (S) instance of `theorem1`.
+Checked: direct count (2B^{1/3})³/(2ζ(3)); real mass 12; α=1/3. Hypothesis (S): the boundary is two lines with normal crossings.
+Also recomputed in Section 40: κ_i=n−i+1, κ_n=1, α=2/(n(n+1)); P¹×P¹ gives 9/π² (also by direct count); Heisenberg α=1/8, real mass 2π², constant 3/(2ζ(3)) (also by direct count); the P²×Fl example (orbit coordinates, div a₁, div a₂, κ_i=1, κ₆=2, v₆=(1,0), and the polar parts of x).
+
+### Corollary 41.1 — maximal Schubert cells
+Status: two open rows, no Lean. Findings: J-1, J-2.
+Obligations: (1) Bruhat decomposition of X_ς(F); (2) heights on a cell equal the pulled-back heights; (3) a finite sum of B^{a}log(B)^{b−1} asymptotics is governed by the lexicographic maximum, with constants added; (4) Corollary 12.1. Item (3) is pure analysis with no Lean yet and can be done now. Riskiest: (4), that is, Theorem 10.1.
+Checked by script: s₂s₁ gives κ=λ=(2,3); s₁ gives (2,1); s₂ gives (1,1). For 4231, λ=(2,3,5,2,3), κ=(2,3,4,2,3), b=4. Exactly eight of the 19 positive-dimensional cells have pair (2,1), and they are the eight listed. The non-Q-Gorenstein cone computation is right.
+
+### Theorem 42.1 — Strauch–Tschinkel
+Status: no Lean. Findings: J-5, J-6.
+Match with the source: StrTor §1.2 and Theorem 5.6 take G split, semisimple, simply connected, P an F-parabolic, T split, X smooth projective toric, η arbitrary, L in the interior of Eff(Y) (equivalently big). They give one specific metrization, a pole of order b(L) at a(L), no other pole in Re(s)>a(L)−δ, and c(L)>0. The manuscript's statement agrees. Its b(Y,L) equals their codimension of the minimal face because the cone is polyhedral. "There is a metrization" must not be strengthened to "every".
+
+### Proposition 42.2 — extra logarithm
+Status: no Lean. No defect found.
+Obligations: (1) −K_Y and ampleness; (2) injectivity of (a_i,b_i,z,z')↦T̃ on a box; (3) ≫Π⁷ parameters with H≪Π⁷; (4) the polynomial-zero bound on grids; (5) ≫k³ (respectively ≫k⁵) disjoint boxes. None uses a main theorem, so the lower bound can be proved unconditionally. Riskiest: (2) with (4), i.e. dominance and recovery.
+Checked: −K=6L+L₁+L₂ and 6L+2(h₁+h₂)+L₁+L₂, ranks 3 and 5; parameter count Π⁵·Π² and Π⁶·Π²·R₁²R₂²/Π; height exponents; the ranges for p_i,q_i,u_i, with q₂≥0.52k and u₂≥0.31k; box parameters 3 and 5, giving log^{b_Y}. Both orders of x₁−x₂ versus y₁−y₂ occur, so eqn:chambers fails.
+
+### Proposition 42.3 — ordered covers
+Status: no Lean. Findings: J-4.
+Obligations: rk Pic(Ỹ°)=b_Y+1; boundary of Ỹ°=supp D_f; moving curves give a=1 and the face dimension; h⁰(mD_f)=1; conclusion for Z₂. Riskiest: that the boundary and ramification divisors coincide (simple vanishing of the discriminant and the codimension-three claims).
+Checked: dim Y=dim Ỹ=20 for the first bundle; ranks 4 and 6; rank drop and rulings both have codimension 3; the dual of the lift bundle has negative degrees, so Γ(Ỹ°,O)=Q; LST's Z₂ condition is met with d equal and (1,b_Y+1)>(1,b_Y).
+
+Checked and found consistent (whole range): every corollary above meets the hypotheses of the case of Theorem 1 that it invokes, namely smoothness, the (S) mixed-case normal crossings, the (H) connectedness and sphericity of L, and the (G) cusp input via Proposition 36.2.
+
+Not checked:
+- The proofs of Theorems 1, 2, 10.1, 18.1, 21.3 and Proposition 17.1, which these examples use.
+- StrThesis, the published Selecta version of StrTor, Delcroix Example 3.5, Ruzzi, Chen–Fu–Li, Batyrev–Tschinkel (cubic bundles), Le Rudulier, Browning–Heath-Brown, Tanimoto–Tschinkel §§1, 4, Brion Propositions 2.2.6–7.
+- No numerical count of rational points of bounded height was run. The constants in 36.2, 37.3, 40.1 and the two unnumbered rank-two examples were instead derived a second way by elementary lattice-point arguments. Those in 37.4, 38.2 and 39.1 rest on α only, with τ left symbolic as in the paper.
 
 ## Mechanical checks
 
