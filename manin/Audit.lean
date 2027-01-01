@@ -2249,7 +2249,25 @@ run_cmd do
     `Manin.schubert_bigB,
     `Manin.schubert_descent,
     `Manin.schubert_cell_count,
-    `Manin.schubert_relative_count]
+    `Manin.schubert_relative_count,
+    `Manin.hom_orbit_fiber,
+    `Manin.hom_fiber_iff,
+    `Manin.hom_has_lift,
+    `Manin.hom_period_descends,
+    `Manin.hom_period_coset,
+    `Manin.hom_period_translate,
+    `Manin.hom_period_eq,
+    `Manin.hom_lperiod_eq,
+    `Manin.hom_period_integrable_iff,
+    `Manin.hom_period_bounded,
+    `Manin.hom_character_shift,
+    `Manin.hom_character_map,
+    `Manin.hom_density_cancel,
+    `Manin.hom_density_shift,
+    `Manin.hom_unfold_nonneg,
+    `Manin.hom_unfold_integral,
+    `Manin.hom_apply_nonneg,
+    `Manin.hom_apply_integral]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -4637,3 +4655,21 @@ run_cmd do
 #check Manin.schubert_descent
 #check Manin.schubert_cell_count
 #check Manin.schubert_relative_count
+#check Manin.hom_orbit_fiber
+#check Manin.hom_fiber_iff
+#check Manin.hom_has_lift
+#check Manin.hom_period_descends
+#check Manin.hom_period_coset
+#check Manin.hom_period_translate
+#check Manin.hom_period_eq
+#check Manin.hom_lperiod_eq
+#check Manin.hom_period_integrable_iff
+#check Manin.hom_period_bounded
+#check Manin.hom_character_shift
+#check Manin.hom_character_map
+#check Manin.hom_density_cancel
+#check Manin.hom_density_shift
+#check Manin.hom_unfold_nonneg
+#check Manin.hom_unfold_integral
+#check Manin.hom_apply_nonneg
+#check Manin.hom_apply_integral

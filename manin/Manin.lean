@@ -896,3 +896,10 @@ import Manin.SchubertAnderson
 import Manin.SchubertRefine
 import Manin.SchubertDescent
 import Manin.SchubertRelative
+import Manin.HomPeriod
+import Manin.HomBounded
+import Manin.HomShift
+import Manin.HomDensity
+import Manin.HomUnfold
+import Manin.HomIntegral
+import Manin.HomApply

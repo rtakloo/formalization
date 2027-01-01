@@ -40,7 +40,7 @@ The “checked same-source” column counts checked `lemma` and `reduction` rows
 | Proposition 11.2 | Rational fiber count and removal of proper closed subsets | [`big-fiberrational-application`](../Dependencies.tsv#L3412) (line 3412; Proposition 11.2) | 41 (e.g. `big-ball-phase-of-tubes`, `big-rational-of-blocks`; conditional) |
 | Corollary 12.1 | Schubert cell counts and boundary coefficients on a Bott–Samelson resolution | No dedicated application row | 0 |
 | Corollary 12.2 | Counting on relative cells for big line bundles | No dedicated application row | 0 |
-| Proposition 13.1 | Unfolding rational orbits into adelic periods | No dedicated application row | 0 |
+| Proposition 13.1 | Unfolding rational orbits into adelic periods | `hom-unfold-application` open; conditional period reductions checked | 18 |
 | Remark 13.2 | Homogeneous spaces and equivariant étale covers in the measure calculation | No dedicated application row | 0 |
 | Lemma 13.3 | Brauer sum for rational orbits with connected stabilizer | No dedicated application row | 0 |
 | Lemma 14.1 | Invariant lines and associated nonzero effective classes | No dedicated application row | 0 |

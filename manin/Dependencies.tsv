@@ -3563,3 +3563,27 @@ schubert-relative-geometry	data	open	Corollary 12.2	-	schubert-resolution,schube
 schubert-relative-application	paper	open	Corollary 12.2	-	schubert-relative-geometry,schubert-cell-count,schubert-relative-count,big-theorem,big-arithmetic-model,peyre-factors,nil-main	Apply Theorem 10.1 to the actual relative cell and identify its height, exponents, constants and anticanonical Peyre factor
 schubert-cells-geometry	data	open	Corollary 41.1	-	schubert-relative-geometry	Realize the finite Bruhat stratification, compare cell heights and prove the nonmaximizing and zero-dimensional contributions are negligible or bounded
 schubert-cells-application	paper	open	Corollary 41.1	-	schubert-cells-geometry,schubert-relative-application	Sum the maximizing cell asymptotics with the correct lexicographic exponent and leading constant
+hom-orbit-fiber	lemma	checked	Proposition 13.1	Manin.hom_orbit_fiber	-	Compute the orbit fiber from the stabilizer
+hom-fiber-iff	lemma	checked	Proposition 13.1	Manin.hom_fiber_iff	-	A fixed character coordinate cuts the stabilizer fiber down to a kernel coset
+hom-has-lift	lemma	checked	Proposition 13.1	Manin.hom_has_lift	-	Obtain a lift from surjectivity of the orbit and logarithm maps
+hom-period-descends	lemma	checked	Proposition 13.1	Manin.hom_period_descends	-	Use rational invariance to descend to the left quotient
+hom-period-coset	lemma	checked	Proposition 13.1	Manin.hom_period_coset	hom-period-descends	Apply invariance to the actual coset relation
+hom-period-translate	lemma	checked	Proposition 13.1	Manin.hom_period_translate	-	Compare choices of quotient sections by a right translation
+hom-period-eq	lemma	checked	Proposition 13.1	Manin.hom_period_eq	hom-fiber-iff,hom-period-translate	Real periods are independent of both choices
+hom-lperiod-eq	lemma	checked	Proposition 13.1	Manin.hom_lperiod_eq	hom-fiber-iff,hom-period-translate	Nonnegative periods are independent of both choices
+hom-period-integrable-iff	lemma	checked	Proposition 13.1	Manin.hom_period_integrable_iff	hom-fiber-iff,hom-period-translate	Integrability of the period is independent of both choices
+hom-period-bounded	lemma	checked	Proposition 13.1	Manin.hom_period_bounded	-	Integrate each bounded measurable test and control the period uniformly
+hom-character-shift	lemma	checked	Proposition 13.1	Manin.hom_character_shift	-	Reflect and translate the logarithm coordinate without changing the product law
+hom-character-map	lemma	checked	Proposition 13.1	Manin.hom_character_map	hom-character-shift	Identify the two pushforwards of the full kernel presentation
+hom-density-cancel	lemma	checked	Proposition 13.1	Manin.hom_density_cancel	-	Cancel the exponential of the positive log height by the negative exponent
+hom-density-shift	lemma	checked	Proposition 13.1	Manin.hom_density_shift	hom-character-map,hom-density-cancel	Recover the shifted unweighted presentation from right Haar disintegration
+hom-unfold-nonneg	lemma	checked	Proposition 13.1	Manin.hom_unfold_nonneg	-	Unfold a nonnegative measurable test against a probability period
+hom-unfold-integral	lemma	checked	Proposition 13.1	Manin.hom_unfold_integral	-	Derive the complex formula under weighted absolute integrability
+hom-apply-nonneg	lemma	checked	Proposition 13.1	Manin.hom_apply_nonneg	hom-character-shift,hom-unfold-nonneg,hom-density-shift	Use the original logarithm section for nonnegative tests
+hom-apply-integral	lemma	checked	Proposition 13.1	Manin.hom_apply_integral	hom-character-shift,hom-unfold-integral,hom-density-shift	Use the original logarithm section for integrable complex tests
+hom-measure-normalization	data	open	Proposition 13.1	-	-	Identify the local additive Haar conventions, discriminant factor, character-lattice Lebesgue measure and Tamagawa mass exactly once
+hom-right-haar-data	data	open	Proposition 13.1	-	hom-measure-normalization,hom-density-cancel,hom-density-shift	Prove the actual right-Haar disintegration with the quotient probability, outside Tamagawa mass, horizontal determinant and height identity instead of assuming hd
+hom-period-model	data	open	Proposition 13.1	-	hom-period-eq,hom-lperiod-eq,hom-has-lift,hom-period-coset,hom-period-bounded,hom-orbit-fiber	Identify the abstract left quotient and inner integral with the rational stabilizer period and prove measurable section compatibility
+hom-unfold-data	data	open	Proposition 13.1	-	hom-right-haar-data,hom-period-model,hom-apply-nonneg,hom-apply-integral	Realize the orbit and logarithm maps and section-coordinate identities a0(y)-l and h=κ(λz) in the manuscript
+hom-unfold-application	paper	open	Proposition 13.1	-	hom-unfold-data	Apply the conditional unfolding identities to the actual orbit and measure normalization in the manuscript
+hom-covers	paper	open	Remark 13.2	-	hom-unfold-application	Compare the measures on homogeneous spaces and on equivariant etale covers

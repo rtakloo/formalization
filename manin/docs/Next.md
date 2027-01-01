@@ -10,11 +10,19 @@
 
 Use [the numbered inventory](Inventory.md) for paper coverage and [Dependencies.tsv](../Dependencies.tsv) for individual deductions. The register is an acyclic work plan. Lemmas listed as checked can still have ordinary hypotheses. Keep an actual application with the discharged premise removed, and inspect its type.
 
+The slow Mac's [independent inventory audit](InventoryIndependentAudit.md) checked all 103 v1 entries. Its [literature applicability audit](LiteratureApplicabilityAudit.md) records primary-source hypotheses and open normalization and geometry comparisons; these reports are audit findings, not discharged paper applications.
+Claude's [semantic audit](IndependentSemanticAudit.md) separately compares manuscript statements with Lean theorem types at its pinned bootstrap commit. Treat its branch-specific findings as review leads and recheck them against newer arithmetic and bootstrap work before changing a proof-status claim.
+Keep proposed paper changes and unresolved citation questions in the [manuscript corrections register](ManuscriptCorrections.md); the final report should include a consolidated, source-checked revision document.
+
 ## Coordination between Macs
 
 At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md). Read the arithmetic branch tip and its progress file, compare the latest unintegrated commits, and replenish the queue as needed. Keep the published queue and the arithmetic branch's completion records separate. The queue is available on GitHub. Confirm worker activation from a run or a published receipt before reporting that the second Mac is polling.
 
-## Sections 10 and 11
+## Section 13
+
+See [the orbit and period calculations](Orbits.md) for measure conventions and open geometric inputs.
+
+## Sections 10 through 12
 
 See [the big line bundle argument](Big.md) for conditional deductions and the remaining applications.
 
