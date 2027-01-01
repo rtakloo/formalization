@@ -117,6 +117,22 @@ The setting is: G Polish; H Polish and locally compact; Y standard Borel; A loca
 
 The hypotheses that remain are those of Part B. Equation (13.5) is still assumed, and left Γ-invariance of dg is assumed in place of left invariance of the kernel measure.
 
-Review: the same reviewer as Parts A and B; Lean check exit 0 with no warnings; 13 axiom prints with only `propext`, `Classical.choice`, `Quot.sound`. Notes: `model` is abelian, so it does not test the modulus, the order k t(r), the side of the quotient, or an exponent that varies along H. The reviewer's ax+b model tests these for `formula_nonneg` and `formula_integral`, but not for the combined theorems. `homHaarKernel` takes the section t as an argument; that it does not depend on t follows from `section` and uniqueness but is not stated as a lemma.
+Review: the same reviewer as Parts A and B; Lean check exit 0 with no warnings; 13 axiom prints with only `propext`, `Classical.choice`, `Quot.sound`. Notes: `model` is abelian, so it does not test the modulus, the order k t(r), the side of the quotient, or an exponent that varies along H. The reviewer's ax+b model tests these for `formula_nonneg` and `formula_integral`, but not for the combined theorems; `HomHaarAffine` (Part D) does so for `combined_nonneg`. `homHaarKernel` takes the section t as an argument; that it does not depend on t follows from `section` and uniqueness but is not stated as a lemma.
 
 Proposed import line: `Manin.HomHaarCombined`.
+
+## Part D. A nonunimodular example (checked and independently reviewed)
+
+`Manin/HomHaarAffine.lean` applies `hom_haar_combined_nonneg` to the stabilizer H of maps x ↦ e^r x + b, with L = r, Γ the integer translations, D = [0,1), d_r h = dr db and G = H × ℝ². The measure dg is the image of d_r h under inversion, times area, so its definition does not mention the exponent h.
+
+| Theorem (prefix `hom_haar_`) | Statement |
+|---|---|
+| `aff_right` (an instance), `aff_not_left` | dr db is right invariant and not left invariant |
+| `aff_density` | (13.5) holds with h = −L |
+| `aff_modulus` | The pushforward of d_r h under left translation by x is e^(−L(x)) d_r h |
+| `aff_opposite` | (13.5) is false for the same measures with h = +L |
+| `affine_model` | Every hypothesis of `combined_nonneg` holds, τ = 1, and (13.4) follows |
+
+Review: the same reviewer, who compared it with an independent ax+b model; Lean check exit 0 with no warnings; 10 axiom prints with only `propext`, `Classical.choice`, `Quot.sound`. Two docstrings were reworded after the review, and the file was rechecked. Not tested: a unimodular G, a noncommutative kernel (so Γ\ker L against ker L/Γ), an exponent that varies on the orbit, τ ≠ 1, and complex tests. The example is real, not adelic.
+
+Proposed import line: `Manin.HomHaarAffine`.
