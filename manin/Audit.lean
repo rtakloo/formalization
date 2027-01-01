@@ -2029,3 +2029,7 @@ run_cmd do
 #print axioms Manin.unitary_actual_cusp_partial
 #check Manin.unitary_actual_cusp_insertion
 #print axioms Manin.unitary_actual_cusp_insertion
+#check Manin.unitary_actual_cusp_small_euler
+#print axioms Manin.unitary_actual_cusp_small_euler
+#check Manin.unitary_actual_cusp_small_insertion
+#print axioms Manin.unitary_actual_cusp_small_insertion
