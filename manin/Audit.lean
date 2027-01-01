@@ -2025,3 +2025,7 @@ run_cmd do
 #print axioms Manin.unitary_actual_volume
 #check Manin.unitary_actual_volume_at_conductor
 #print axioms Manin.unitary_actual_volume_at_conductor
+#check Manin.unitary_actual_cusp_partial
+#print axioms Manin.unitary_actual_cusp_partial
+#check Manin.unitary_actual_cusp_insertion
+#print axioms Manin.unitary_actual_cusp_insertion
