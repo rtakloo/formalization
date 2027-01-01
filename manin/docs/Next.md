@@ -36,7 +36,7 @@ See [the orbit and period calculations](Orbits.md) for measure conventions and o
 
 ## Section 30
 
-[Lemma 30.1](../Manin/EntropyRefinement.lean) is checked for finite probability weights and arbitrary record refinements, with the manuscript's strict sampled event and an explicit universal constant four. [The generic telescope](../Manin/EntropyTelescoping.lean) supplies the finite averaged-increment step of Proposition 30.2 for excess shifted by its initial value; the endpoint bound is false for raw excess. The auxiliary-list relabeling, independence of record copies, and application of the grid sum to the actual residue weights remain open in `entropy-record-application`.
+[Lemma 30.1](../Manin/EntropyRefinement.lean) is checked for finite probability weights and arbitrary record refinements, with the manuscript's strict sampled event and an explicit universal constant four. [The generic telescope](../Manin/EntropyTelescoping.lean) supplies the finite averaged-increment step of Proposition 30.2 for excess shifted by its initial value; the endpoint bound is false for raw excess. [The auxiliary sample](../Manin/EntropyAuxiliarySample.lean) constructs identical later-tail copies and proves the fixed-stage swap preserves their product weight and earlier copies. Normalization of the full sample law, insertion-rule record determinacy, conditional independence of later stage integers, and the grid-sum application to actual residue weights remain open in `entropy-record-application`.
 
 ## Sections 10 through 12
 

@@ -2560,7 +2560,13 @@ run_cmd do
     `Manin.unitary_mark_grid_limits_bracketed,
     `Manin.unitary_mark_round_limits_bracketed,
     `Manin.unitary_mark_deletion_limits_bracketed,
-    `Manin.unitary_mark_handoff_bracketed]
+    `Manin.unitary_mark_handoff_bracketed,
+    `Manin.entropy_auxiliary_swap_earlier,
+    `Manin.entropy_auxiliary_swap_stage,
+    `Manin.entropy_auxiliary_swap_original,
+    `Manin.entropy_auxiliary_swap_copy,
+    `Manin.entropy_auxiliary_swap_weight,
+    `Manin.entropy_auxiliary_swap_prefix]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
@@ -5538,3 +5544,15 @@ run_cmd do
 #print axioms Manin.unitary_mark_deletion_limits_bracketed
 #check Manin.unitary_mark_handoff_bracketed
 #print axioms Manin.unitary_mark_handoff_bracketed
+#check Manin.entropy_auxiliary_swap_earlier
+#print axioms Manin.entropy_auxiliary_swap_earlier
+#check Manin.entropy_auxiliary_swap_stage
+#print axioms Manin.entropy_auxiliary_swap_stage
+#check Manin.entropy_auxiliary_swap_original
+#print axioms Manin.entropy_auxiliary_swap_original
+#check Manin.entropy_auxiliary_swap_copy
+#print axioms Manin.entropy_auxiliary_swap_copy
+#check Manin.entropy_auxiliary_swap_weight
+#print axioms Manin.entropy_auxiliary_swap_weight
+#check Manin.entropy_auxiliary_swap_prefix
+#print axioms Manin.entropy_auxiliary_swap_prefix
