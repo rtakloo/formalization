@@ -977,6 +977,7 @@ import Manin.HomComparisonLimitComplex
 import Manin.EntropyAttainedFiber
 import Manin.UnitaryActualMixLimit
 import Manin.EntropyAuxiliaryFlattening
+import Manin.EntropyAuxiliaryLawTransport
 import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold

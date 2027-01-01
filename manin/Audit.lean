@@ -2829,7 +2829,13 @@ run_cmd do
     `Manin.unitary_mix_fiber_coeff_support,
     `Manin.unitary_mix_points_to_parents,
     `Manin.unitary_mark_final_support_collision,
-    `Manin.unitary_final_support_collision_norm]
+    `Manin.unitary_final_support_collision_norm,
+    `Manin.entropy_tail_read,
+    `Manin.entropy_tail_product,
+    `Manin.entropy_tail_sum,
+    `Manin.entropy_law_integers,
+    `Manin.entropy_law_product,
+    `Manin.entropy_law_sum]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
