@@ -1737,3 +1737,15 @@ run_cmd do
 #print axioms Manin.unitary_actual_prime_data
 #check Manin.unitary_actual_first_contact
 #print axioms Manin.unitary_actual_first_contact
+#check Manin.unitary_mark_divisions
+#print axioms Manin.unitary_mark_divisions
+#check Manin.unitary_mark_deletion_law
+#print axioms Manin.unitary_mark_deletion_law
+#check Manin.unitary_mark_final_handoff
+#print axioms Manin.unitary_mark_final_handoff
+#check Manin.unitary_mark_handoff
+#print axioms Manin.unitary_mark_handoff
+#check Manin.unitary_actual_narrow_label
+#print axioms Manin.unitary_actual_narrow_label
+#check Manin.unitary_actual_narrow
+#print axioms Manin.unitary_actual_narrow
