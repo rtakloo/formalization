@@ -2206,6 +2206,8 @@ run_cmd do
     `Manin.big_section_finite,
     `Manin.big_counting,
     `Manin.schubert_affine_open,
+    `Manin.schubert_principal_chart,
+    `Manin.schubert_open_scalar_point,
     `Manin.schubert_affine_inter,
     `Manin.schubert_height_image,
     `Manin.schubert_count,
@@ -4611,6 +4613,8 @@ run_cmd do
 #check Manin.big_section_finite
 #check Manin.big_counting
 #check Manin.schubert_affine_open
+#check Manin.schubert_principal_chart
+#check Manin.schubert_open_scalar_point
 #check Manin.schubert_affine_inter
 #check Manin.schubert_height_image
 #check Manin.schubert_count

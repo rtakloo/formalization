@@ -896,6 +896,7 @@ import Manin.SchubertAnderson
 import Manin.SchubertRefine
 import Manin.SchubertDescent
 import Manin.SchubertRelative
+import Manin.SchubertAffineChart
 import Manin.HomPeriod
 import Manin.HomBounded
 import Manin.HomShift
