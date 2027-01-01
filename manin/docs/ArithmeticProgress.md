@@ -559,6 +559,16 @@ Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and a
 
 Independent Lean verification reran direct checks of all five modules, the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1584 public theorem names, checked 2599 direct references and audited 3408 distinct declarations in 3417 module entries. All 47 new individual axiom reports and the global declaration scan used only Quot.sound, propext and Classical.choice. Four generated `lcProof` helpers were removed by making the dependent definitions noncomputable; two missing `ideal-norm` dependency edges were added before the final successful audit.
 
-## A61 · in progress · actual omitted support
+## A61 · done · actual omitted support
 
-`UnitaryActualSupport` is drafted for the active field labels and finite omitted places of the base field in v1 §3. The positive-exponent auxiliary moduli include all primes over each omitted place; the draft proves their exact support and a value-preserving `PrimeToIdeal` equivalence with the canonical modulus. Independent source review confirmed the conditional arithmetic statement and noted that the manuscript's chosen labels, fields and omitted places still need explicit identification at application time. The draft has not yet received a Lean check and remains outside the import closure.
+Read remote bootstrap `e16dc1f0138cd5a39dfe9fa0e2ca2b5e680d5eca` under RUN and arithmetic parent `b5d3aece05616c142d03e67207498203cd0b14f1`. `UnitaryActualSupport` handles the active field labels and finite omitted places of the base field in v1 §3. Positive-exponent auxiliary moduli include every prime above each omitted place. `unitary_actual_support` proves their exact support, `unitary_actual_primeToIdeal` proves the nonzero ideal criterion, and `unitaryActualEquiv` preserves the underlying ideal when comparing with the canonical modulus. The manuscript's chosen labels, fields and omitted places still require geometric identification. Independent source review found no circular premise. Direct Lean and module build passed after making the equivalence's support inclusions explicit.
+
+## A63 · done · actual residue descent
+
+`UnitaryActualResidue` connects the supplied first-contact phase and reciprocity quotient to the checked finite-order ray character, including the trivial branch, uniformizer sign and a finite label family. The geometric lifts, Frobenius, quotient identification, narrow class comparison and `NarrowMilne` remain explicit inputs. Independent source review found no circular premise. Direct Lean and module build passed.
+
+## A64 · done · actual prime indexing
+
+`UnitaryActualPrimeIndex` indexes each labeled prime over a finite place of the manuscript's base field `F`, including repeated field labels and higher residue degrees. `unitary_actual_prime_data` records exact contraction, norm powers and Euler weight, and `unitary_actual_first_contact` isolates the equal-norm first-order term before geometric local mass input. In the manuscript application the full label set is `I`; the twisted term restricts to active `I′`, with inactive labels contributing zero. Independent source review found no circular premise. Direct Lean and module build passed.
+
+Independent verification reran the full `lake build`, `python3 check.py --plan`, full `python3 check.py`, source and dependency scans, and Git whitespace checks. The final audit matched 1592 public theorem names, checked 2619 direct references and audited 3436 distinct declarations in 3445 module entries. All eight new individual theorem reports and the global declaration scan used only Quot.sound, propext and Classical.choice.

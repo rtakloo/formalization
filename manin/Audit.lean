@@ -1721,3 +1721,19 @@ run_cmd do
 #print axioms Manin.unitary_mark_final_partition
 #check Manin.unitary_mark_final_compare
 #print axioms Manin.unitary_mark_final_compare
+#check Manin.unitary_actual_support
+#print axioms Manin.unitary_actual_support
+#check Manin.unitary_actual_primeToIdeal
+#print axioms Manin.unitary_actual_primeToIdeal
+#check Manin.unitary_actual_residue
+#print axioms Manin.unitary_actual_residue
+#check Manin.unitary_actual_residue_family
+#print axioms Manin.unitary_actual_residue_family
+#check Manin.unitary_actual_residue_coset
+#print axioms Manin.unitary_actual_residue_coset
+#check Manin.unitary_actual_prime_count
+#print axioms Manin.unitary_actual_prime_count
+#check Manin.unitary_actual_prime_data
+#print axioms Manin.unitary_actual_prime_data
+#check Manin.unitary_actual_first_contact
+#print axioms Manin.unitary_actual_first_contact
