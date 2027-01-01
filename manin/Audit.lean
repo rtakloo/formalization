@@ -2039,3 +2039,5 @@ run_cmd do
 #print axioms Manin.unitary_actual_cusp_combine
 #check Manin.unitary_actual_volume_peyre
 #print axioms Manin.unitary_actual_volume_peyre
+#check Manin.unitary_actual_place_errors
+#print axioms Manin.unitary_actual_place_errors
