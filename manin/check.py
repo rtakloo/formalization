@@ -56,7 +56,7 @@ def validate():
             r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", code, re.M))
         names.update("Manin." + n for n in re.findall(
             r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", code, re.M))
-        for n in re.findall(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\s+where", code, re.M):
+        for n in re.findall(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", code, re.M):
             names.update({f"Manin.{n}.ext", f"Manin.{n}.ext_iff"})
     todo = ["Manin"]
     while todo:

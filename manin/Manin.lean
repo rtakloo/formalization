@@ -987,6 +987,8 @@ import Manin.UnitaryCyclicRestriction
 import Manin.UnitaryActualContactClass
 import Manin.HomCharacterIndex
 import Manin.HomStabilizerCharacterMeasure
+import Manin.HomRationalOrbitBridge
+import Manin.HomOrbitHeightCompatibility
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryContactParam

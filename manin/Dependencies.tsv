@@ -4198,8 +4198,8 @@ entropy-law-integers	lemma	checked	§30	Manin.entropy_law_integers	entropy-tail-
 entropy-law-product	lemma	checked	§30	Manin.entropy_law_product	entropy-tail-product,entropy-law-integers	Preserve all copied-list factors and the separate later-integer factor
 entropy-law-sum	lemma	checked	§30	Manin.entropy_law_sum	entropy-law-product	Reindex a finite weighted observable over the full auxiliary-law coordinates
 entropy-law-sample-application	data	open	§30	-	entropy-law-sum,entropy-auxiliary-stage-mass	Prove the equivalence and real weight identity for the named EntropyAuxiliarySample at u=1/T, then instantiate the actual record law; the finite transport alone does not identify the manuscript's replay
-hom-rational-orbits	data	open	§13	Manin.HomRationalOrbits	-	Instantiate the rational orbits and their stabilizers
-hom-height-match	data	open	(13.1)	Manin.HomHeightMatch	geometry	Heights of rational points as transported orbit coordinates
+hom-rational-orbits	data	open	§13	Manin.HomRationalOrbits	hom-rob-points,hom-rob-rational-orbits	Instantiate the rational orbit and stabilizer indexing for the manuscript's number-field spaces
+hom-height-match	data	open	(13.1)	Manin.HomHeightMatch	geometry,hom-linearized-bundles,hom-adelic-points,hom-ohc-height-match	Identify the manuscript's actual height coordinates with transported rational-orbit heights
 hom-unfolding-data	data	open	(13.5)	Manin.HomUnfoldingData	hom-right-haar-data,hom-period-model	Sections, fundamental domains and right Haar disintegration for each orbit
 hom-su-rep-point	lemma	checked	§13	Manin.hom_rep_point	-	Chosen rational-orbit representative maps to the point
 hom-su-point-shift	lemma	checked	§13	Manin.hom_point_shift	-	Rational stabilizer shifts preserve the represented point
@@ -4378,3 +4378,111 @@ hom-sc-transport	data	checked	§13	Manin.homTransportRational	hom-scm-transport-
 hom-sc-unfolding	data	checked	(13.5)	Manin.homUnfoldingOfDual	hom-scm-dual-disintegration,hom-su-comap-sigma,hom-period-model	Transport an assumed weighted Haar disintegration to common dual-basis coordinates
 big-picard-measure	lemma	checked	Corollary 21.4	Manin.big_picard_measure	tor-index-positive,tor-index-trans,tor-index-measure	Derive the inverse lattice-index coordinate measure from an injective map of based integral lattices
 big-picard-slice	reduction	checked	Corollary 21.4	Manin.big_picard_slice	big-picard-measure,big-simplex-index,tor-index-positive	Compute the indexed slice mass from an identified Picard lattice measure and cone chart
+hom-rob-full-mem	lemma	checked	§13	Manin.hom_rob_full_mem	-	Rational orbit and stabilizer bridge: hom_rob_full_mem
+hom-rob-stab-mem	lemma	checked	§13	Manin.hom_rob_stab_mem	-	Rational orbit and stabilizer bridge: hom_rob_stab_mem
+hom-rob-stab-le	lemma	checked	§13	Manin.hom_rob_stab_le	hom-rob-stab-mem	Rational orbit and stabilizer bridge: hom_rob_stab_le
+hom-rob-stab-adelic	lemma	checked	§13	Manin.hom_rob_stab_adelic	hom-rob-full-mem,hom-rob-stab-mem	Rational orbit and stabilizer bridge: hom_rob_stab_adelic
+hom-rob-act-eq	lemma	checked	§13	Manin.hom_rob_act_eq	hom-rob-stab-mem	Rational orbit and stabilizer bridge: hom_rob_act_eq
+hom-rob-stab-conj	lemma	checked	§13	Manin.hom_rob_stab_conj	hom-rob-act-eq,hom-rob-stab-le,hom-rob-stab-mem	Rational orbit and stabilizer bridge: hom_rob_stab_conj
+hom-rob-coset-rel	lemma	checked	§13	Manin.hom_rob_coset_rel	-	Rational orbit and stabilizer bridge: hom_rob_coset_rel
+hom-rob-orbit-equiv	lemma	checked	§13	Manin.hom_rob_orbit_equiv	-	Rational orbit and stabilizer bridge: hom_rob_orbit_equiv
+hom-rob-reps-iff	lemma	checked	§13	Manin.hom_rob_reps_iff	hom-rob-act-eq,hom-rob-stab-le	Rational orbit and stabilizer bridge: hom_rob_reps_iff
+hom-rob-rational-orbits	lemma	checked	§13	Manin.hom_rob_rational_orbits	hom-rob-reps-iff	Construct orbit-representative and stabilizer-coset indexing for any right group action
+hom-rob-sum	lemma	checked	(13.8)	Manin.hom_rob_sum	-	Reindex a nonnegative sum over points by right orbits and stabilizer cosets
+hom-rob-sum-complex	lemma	checked	(13.8)	Manin.hom_rob_sum_complex	-	Reindex an absolutely convergent complex sum by right orbits and stabilizer cosets
+hom-rob-sum-group	lemma	checked	§13	Manin.hom_rob_sum_group	hom-su-point-shift	Rational orbit and stabilizer bridge: hom_rob_sum_group
+hom-rob-not-summable	lemma	checked	§13	Manin.hom_rob_not_summable	hom-su-point-shift	Rational orbit and stabilizer bridge: hom_rob_not_summable
+hom-rob-countable-iff	lemma	checked	§13	Manin.hom_rob_countable_iff	-	Rational orbit and stabilizer bridge: hom_rob_countable_iff
+hom-rob-points-countable	lemma	checked	§13	Manin.hom_rob_points_countable	-	Rational orbit and stabilizer bridge: hom_rob_points_countable
+hom-rob-stab-stable	lemma	checked	§13	Manin.hom_rob_stab_stable	hom-rob-full-mem	Rational orbit and stabilizer bridge: hom_rob_stab_stable
+hom-rob-move	lemma	checked	§13	Manin.hom_rob_move	-	Rational orbit and stabilizer bridge: hom_rob_move
+hom-rob-mem-stab	lemma	checked	§13	Manin.hom_rob_mem_stab	-	Rational orbit and stabilizer bridge: hom_rob_mem_stab
+hom-rob-smul-move	lemma	checked	§13	Manin.hom_rob_smul_move	-	Rational orbit and stabilizer bridge: hom_rob_smul_move
+hom-rob-class-eq	lemma	checked	§13	Manin.hom_rob_class_eq	hom-rob-full-mem,hom-rob-mem-stab,hom-rob-move	Rational orbit and stabilizer bridge: hom_rob_class_eq
+hom-rob-class-range	lemma	checked	§13	Manin.hom_rob_class_range	hom-rob-mem-stab,hom-rob-move,hom-rob-smul-move	Rational orbit and stabilizer bridge: hom_rob_class_range
+hom-rob-class-base	lemma	checked	§13	Manin.hom_rob_class_base	hom-rob-move	Rational orbit and stabilizer bridge: hom_rob_class_base
+hom-rob-class-bij	reduction	checked	§13	Manin.hom_rob_class_bij	hom-rob-class-eq,hom-rob-class-range	Identify rational orbits with a cohomology kernel under supplied Galois descent data
+hom-rob-rep-class	lemma	checked	§13	Manin.hom_rob_rep_class	hom-rob-class-range	Rational orbit and stabilizer bridge: hom_rob_rep_class
+hom-rob-galois-orbits	lemma	checked	§13	Manin.hom_rob_galois_orbits	hom-rob-class-eq,hom-rob-class-range,hom-rob-rep-class,hom-rob-reps-iff	Rational orbit and stabilizer bridge: hom_rob_galois_orbits
+hom-rob-adelic-fiber	reduction	checked	Lemma 13.3	Manin.hom_rob_adelic_fiber	hom-rob-class-bij,hom-rob-class-range	Identify rational orbits in one adelic orbit under explicit localization and Hasse premises
+hom-rob-range-smul	lemma	checked	§13	Manin.hom_rob_range_smul	-	Rational orbit and stabilizer bridge: hom_rob_range_smul
+hom-rob-embedded-orbits	lemma	checked	§13	Manin.hom_rob_embedded_orbits	hom-rob-galois-orbits	Rational orbit and stabilizer bridge: hom_rob_embedded_orbits
+hom-rob-form-smul	lemma	checked	§13	Manin.hom_rob_form_smul	-	Rational orbit and stabilizer bridge: hom_rob_form_smul
+hom-rob-sl-val	lemma	checked	§13	Manin.hom_rob_sl_val	-	Rational orbit and stabilizer bridge: hom_rob_sl_val
+hom-rob-sl-injective	lemma	checked	§13	Manin.hom_rob_sl_injective	-	Rational orbit and stabilizer bridge: hom_rob_sl_injective
+hom-rob-real-equi	lemma	checked	§13	Manin.hom_rob_real_equi	hom-rob-form-smul,hom-rob-range-smul,hom-rob-sl-injective,hom-rob-sl-val	Rational orbit and stabilizer bridge: hom_rob_real_equi
+hom-rob-form-primes	lemma	checked	§13	Manin.hom_rob_form_primes	hom-rob-form-smul	Rational orbit and stabilizer bridge: hom_rob_form_primes
+hom-rob-forms-infinite	lemma	checked	§13	Manin.hom_rob_forms_infinite	hom-rob-form-primes,hom-rob-range-smul,hom-rob-real-equi,hom-rob-sl-injective	Rational orbit and stabilizer bridge: hom_rob_forms_infinite
+hom-rob-forms-stab	lemma	checked	§13	Manin.hom_rob_forms_stab	hom-rob-form-smul,hom-rob-range-smul,hom-rob-sl-injective,hom-rob-stab-mem	Rational orbit and stabilizer bridge: hom_rob_forms_stab
+hom-rob-forms-example	lemma	checked	§13	Manin.hom_rob_forms_example	hom-rob-forms-infinite,hom-rob-forms-stab,hom-rob-not-summable,hom-rob-rational-orbits,hom-rob-real-equi,hom-rob-stab-conj	Rational orbit and stabilizer bridge: hom_rob_forms_example
+hom-rob-squares-example	lemma	checked	§13	Manin.hom_rob_squares_example	hom-rob-class-base,hom-rob-class-bij,hom-rob-class-eq	Rational orbit and stabilizer bridge: hom_rob_squares_example
+hom-rob-units-injective	lemma	checked	§13	Manin.hom_rob_units_injective	-	Rational orbit and stabilizer bridge: hom_rob_units_injective
+hom-rob-squares-orbits	lemma	checked	§13	Manin.hom_rob_squares_orbits	hom-rob-embedded-orbits,hom-rob-units-injective	Rational orbit and stabilizer bridge: hom_rob_squares_orbits
+hom-ohc-abs-pos	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_abs_pos	-	Orbit-height compatibility bridge: hom_ohc_abs_pos
+hom-ohc-log-finite	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_log_finite	-	Orbit-height compatibility bridge: hom_ohc_log_finite
+hom-ohc-product-log	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_product_log	hom-ohc-abs-pos	Orbit-height compatibility bridge: hom_ohc_product_log
+hom-ohc-sum-smul	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_sum_smul	hom-ohc-abs-pos,hom-ohc-log-finite	Orbit-height compatibility bridge: hom_ohc_sum_smul
+hom-ohc-log-smul	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_log_smul	hom-ohc-product-log,hom-ohc-sum-smul	Orbit-height compatibility bridge: hom_ohc_log_smul
+hom-ohc-log-fiber	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_log_fiber	hom-ohc-log-smul	Orbit-height compatibility bridge: hom_ohc_log_fiber
+hom-ohc-log-act	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_log_act	-	Orbit-height compatibility bridge: hom_ohc_log_act
+hom-ohc-height-eq	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_height_eq	hom-ohc-log-fiber	Orbit-height compatibility bridge: hom_ohc_height_eq
+hom-ohc-height-orbit	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_height_orbit	hom-ohc-height-eq,hom-ohc-log-act	Orbit-height compatibility bridge: hom_ohc_height_orbit
+hom-ohc-height-transport	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_height_transport	hom-ohc-height-eq,hom-ohc-height-orbit	Orbit-height compatibility bridge: hom_ohc_height_transport
+hom-ohc-shift	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_shift	hom-ohc-sum-smul	Orbit-height compatibility bridge: hom_ohc_shift
+hom-ohc-semi	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_semi	hom-ohc-sum-smul	Orbit-height compatibility bridge: hom_ohc_semi
+hom-ohc-boundary	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_boundary	hom-ohc-semi	Orbit-height compatibility bridge: hom_ohc_boundary
+hom-ohc-diag	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_diag	-	Orbit-height compatibility bridge: hom_ohc_diag
+hom-ohc-split-symm	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_split_symm	-	Orbit-height compatibility bridge: hom_ohc_split_symm
+hom-ohc-height-match	reduction	checked	(13.1)–(13.2)	Manin.hom_ohc_height_match	hom-ohc-boundary,hom-ohc-diag,hom-ohc-height-orbit,hom-ohc-split-symm	Derive transported orbit-height compatibility from supplied bundles, sections and local metrics
+hom-ohc-abs-inl	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_abs_inl	hom-ohc-completion-field	Orbit-height compatibility bridge: hom_ohc_abs_inl
+hom-ohc-abs-inr	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_abs_inr	hom-ohc-completion-field	Orbit-height compatibility bridge: hom_ohc_abs_inr
+hom-ohc-finite-inr	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_finite_inr	hom-ohc-completion-field	Orbit-height compatibility bridge: hom_ohc_finite_inr
+hom-ohc-abs-two	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_abs_two	hom-ohc-abs-inl,hom-ohc-completion-field,hom-ohc-places	Orbit-height compatibility bridge: hom_ohc_abs_two
+hom-ohc-quadric-act	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_act	hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_quadric_act
+hom-ohc-vec-cancel	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_vec_cancel	-	Orbit-height compatibility bridge: hom_ohc_vec_cancel
+hom-ohc-line-frame	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_line_frame	-	Orbit-height compatibility bridge: hom_ohc_line_frame
+hom-ohc-line-line	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_line_line	hom-ohc-line-ext,hom-ohc-line-scalar	Orbit-height compatibility bridge: hom_ohc_line_line
+hom-ohc-quadric-map	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_map	hom-ohc-quadric-act,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_quadric_map
+hom-ohc-le-max	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_le_max	-	Orbit-height compatibility bridge: hom_ohc_le_max
+hom-ohc-entry-le	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_entry_le	hom-ohc-le-max	Orbit-height compatibility bridge: hom_ohc_entry_le
+hom-ohc-max-pos	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_max_pos	hom-ohc-le-max	Orbit-height compatibility bridge: hom_ohc_max_pos
+hom-ohc-max-smul	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_max_smul	-	Orbit-height compatibility bridge: hom_ohc_max_smul
+hom-ohc-mat-max-pos	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_matMax_pos	hom-ohc-entry-le	Orbit-height compatibility bridge: hom_ohc_matMax_pos
+hom-ohc-abs-neg	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_abs_neg	-	Orbit-height compatibility bridge: hom_ohc_abs_neg
+hom-ohc-max-mul-le	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_max_mul_le	hom-ohc-le-max	Orbit-height compatibility bridge: hom_ohc_max_mul_le
+hom-ohc-integral-mul	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_integral_mul	hom-ohc-le-max,hom-ohc-max-mul-le	Orbit-height compatibility bridge: hom_ohc_integral_mul
+hom-ohc-integral-inv	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_integral_inv	hom-ohc-abs-neg	Orbit-height compatibility bridge: hom_ohc_integral_inv
+hom-ohc-max-act	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_max_act	hom-ohc-integral-inv,hom-ohc-max-mul-le,hom-ohc-vec-cancel	Orbit-height compatibility bridge: hom_ohc_max_act
+hom-ohc-mat-max-one	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_matMax_one	hom-ohc-entry-le	Orbit-height compatibility bridge: hom_ohc_matMax_one
+hom-ohc-integral-rational	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_integral_rational	-	Orbit-height compatibility bridge: hom_ohc_integral_rational
+hom-ohc-integral-act	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_integral_act	hom-ohc-integral-inv,hom-ohc-integral-mul,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_integral_act
+hom-ohc-rational-injective	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_rational_injective	-	Orbit-height compatibility bridge: hom_ohc_rational_injective
+hom-ohc-mat-max-almost	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_matMax_almost	hom-ohc-integral-act,hom-ohc-integral-rational,hom-ohc-mat-max-one,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_matMax_almost
+hom-ohc-max-almost	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_max_almost	hom-ohc-integral-rational,hom-ohc-le-max,hom-ohc-max-act	Orbit-height compatibility bridge: hom_ohc_max_almost
+hom-ohc-quadric-boundary-finite	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_boundary_finite	hom-ohc-log-finite,hom-ohc-mat-max-one	Orbit-height compatibility bridge: hom_ohc_quadric_boundary_finite
+hom-ohc-quadric-match	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_match	hom-ohc-adelic-action,hom-ohc-height-match,hom-ohc-quadric-action,hom-ohc-rational-injective	Prove the height identity in a constructed matrix and metric model with supplied coordinates
+hom-ohc-base-act	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_base_act	hom-ohc-quadric-act,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_base_act
+hom-ohc-base-map	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_base_map	-	Orbit-height compatibility bridge: hom_ohc_base_map
+hom-ohc-base-norm	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_base_norm	hom-ohc-abs-neg,hom-ohc-base-act,hom-ohc-le-max,hom-ohc-max-smul,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_base_norm
+hom-ohc-quadric-rows	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_rows	hom-ohc-adelic-action,hom-ohc-base-map,hom-ohc-base-norm,hom-ohc-log-finite,hom-ohc-max-almost,hom-ohc-max-pos,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_quadric_rows
+hom-ohc-quadric-torus	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_torus	hom-ohc-adelic-action,hom-ohc-base-act,hom-ohc-base-map,hom-ohc-line-action,hom-ohc-line-scalar,hom-ohc-quadric-action,hom-ohc-shift	Orbit-height compatibility bridge: hom_ohc_quadric_torus
+hom-ohc-quadric-values	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_values	hom-ohc-abs-two,hom-ohc-adelic-action,hom-ohc-completion-field,hom-ohc-integral-rational,hom-ohc-log-finite,hom-ohc-quadric-action,hom-ohc-quadric-rows,hom-ohc-places	Orbit-height compatibility bridge: hom_ohc_quadric_values
+hom-ohc-completion-field	data	checked	(13.1)–(13.2)	Manin.homOhcCompletionField	-	Orbit-height compatibility bridge: homOhcCompletionField
+hom-ohc-quadric-action	data	checked	(13.1)–(13.2)	Manin.homOhcQuadricAction	-	Orbit-height compatibility bridge: homOhcQuadricAction
+hom-ohc-diagonal-scalar	data	checked	(13.1)–(13.2)	Manin.homOhcDiagonalScalar	-	Orbit-height compatibility bridge: homOhcDiagonalScalar
+hom-ohc-diagonal-action	data	checked	(13.1)–(13.2)	Manin.homOhcDiagonalAction	hom-ohc-quadric-action	Orbit-height compatibility bridge: homOhcDiagonalAction
+hom-ohc-line-scalar	data	checked	(13.1)–(13.2)	Manin.homOhcLineScalar	-	Orbit-height compatibility bridge: homOhcLineScalar
+hom-ohc-line-action	data	checked	(13.1)–(13.2)	Manin.homOhcLineAction	hom-ohc-quadric-action	Orbit-height compatibility bridge: homOhcLineAction
+hom-ohc-adelic-action	data	checked	(13.1)–(13.2)	Manin.homOhcAdelicAction	hom-ohc-quadric-action	Orbit-height compatibility bridge: homOhcAdelicAction
+hom-ohc-diagonal-ext	lemma	checked	(13.1)–(13.2)	Manin.HomOhcDiagonal.ext	-	Orbit-height compatibility bridge: HomOhcDiagonal.ext
+hom-ohc-diagonal-ext-iff	lemma	checked	(13.1)–(13.2)	Manin.HomOhcDiagonal.ext_iff	hom-ohc-diagonal-ext	Orbit-height compatibility bridge: HomOhcDiagonal.ext_iff
+hom-ohc-line-ext	lemma	checked	(13.1)–(13.2)	Manin.HomOhcLine.ext	-	Orbit-height compatibility bridge: HomOhcLine.ext
+hom-ohc-line-ext-iff	lemma	checked	(13.1)–(13.2)	Manin.HomOhcLine.ext_iff	hom-ohc-line-ext	Orbit-height compatibility bridge: HomOhcLine.ext_iff
+hom-rob-points	data	open	§13	-	geometry	Construct the manuscript's U(F), G(F), G(A) and equivariant inclusions over each number field
+hom-rob-descent	data	open	§13	Manin.HomRobDescent	hom-rob-points	Realize the Galois-fixed points and geometric transitivity of the manuscript's rational orbits
+hom-rob-local	paper	open	Lemma 13.3	-	hom-rob-descent	Prove that an adelic orbit of rational points is detected by the prescribed local cohomology classes
+hom-rob-hasse	paper	open	Lemma 13.3	-	hom-rob-descent	Supply the precise local-global Hasse principle and its compatibility with the manuscript's stabilizers
+hom-rob-adelic-orbits	paper	open	Lemma 13.3	-	hom-rob-descent,hom-rob-local,hom-rob-hasse,hom-rob-adelic-fiber	Apply the conditional cohomology-kernel description to actual adelic rational orbits
+hom-linearized-bundles	data	open	Proposition 1.1	Manin.HomOhcBundle	geometry	Construct the actual linearized basis bundles, invariant boundary sections, adelic metrics and Picard coordinates
+hom-adelic-points	data	open	§1, §13	Manin.HomOhcAdelic	geometry	Construct componentwise adelic points and actions with diagonal rational embeddings
+hom-ohc-places	data	checked	§1	Manin.homOhcNumberField	hom-ohc-completion-field	Normalized absolute values on all number-field completions with the product formula
