@@ -2793,7 +2793,19 @@ run_cmd do
     `Manin.entropy_attained_projection_eq,
     `Manin.entropy_attained_fiber_factorization,
     `Manin.entropy_attained_fiber_excess_mono,
-    `Manin.entropy_attained_positive_support_excess_mono]
+    `Manin.entropy_attained_positive_support_excess_mono,
+    `Manin.unitary_actual_mix_frames_uniform,
+    `Manin.unitary_actual_mix_cutoff,
+    `Manin.unitary_actual_mix_limit,
+    `Manin.entropy_target_bounds,
+    `Manin.entropy_pack_flatten,
+    `Manin.entropy_flatten_pack,
+    `Manin.entropy_leaf_once,
+    `Manin.entropy_leaf_count,
+    `Manin.entropy_flatten_factors,
+    `Manin.entropy_flatten_weight,
+    `Manin.unitary_mix_parent_sum,
+    `Manin.unitary_mix_reindex_of_window]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

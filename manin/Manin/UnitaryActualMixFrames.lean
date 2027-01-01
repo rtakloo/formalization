@@ -56,27 +56,30 @@ noncomputable def unitaryMixFrameCell (c : UnitaryLabels q) (t : ι → ℝ)
 
 /-- The frame input is the centered average on each cell with nonzero
 frozen height test, multiplied by its cardinality. Empty cells contribute
-zero. The constant is independent of the number of mesh cells. -/
-theorem unitary_actual_mix_frames
+zero. The same constant works for every mesh. -/
+theorem unitary_actual_mix_frames_uniform
     (h : ∀ i, 2 ≤ Module.finrank ℚ (K i) → NarrowGRS (q i)) :
-    ∃ A : ℝ, 0 < A ∧ ∀ (N : ℕ) (c : UnitaryLabels q) (t u : ι → ℝ)
-      (ψ : (ι → ℝ) → ℂ) (g : UnitaryTuple q → ℂ) {P G ω ε : ℝ},
-      0 ≤ δ → 0 ≤ C → 0 ≤ P → 0 ≤ G → 0 ≤ ω → 0 ≤ ε →
-      (∀ x, ‖ψ x‖ ≤ P) →
-      (∀ x y, ‖x - y‖ ≤ δ → ‖ψ x - ψ y‖ ≤ ω) →
-      (∀ J, ‖g J‖ ≤ G) →
-      (∀ d ∈ unitaryMixOffsets ι N, ∀ j : ι → κ,
-        ψ (u - t + fun i ↦ Real.log (unitaryMixScale t d i * mesh.left (j i))) ≠ 0 →
-        ‖∑ J ∈ unitaryMixFrameCell q mesh c t d j, g J‖ ≤
-          ε * ((unitaryMixFrameCell q mesh c t d j).card : ℝ)) →
-      ‖∑ d ∈ unitaryMixOffsets ι N, ∑ J ∈ unitaryMixParent q c t d,
-        ((C / (unitaryTupleNorm q J : ℝ) : ℝ) : ℂ) *
-          ψ (u - t + fun i ↦ Real.log (idealNorm (J i))) * g J‖ ≤
-        ((((1 + δ) ^ Fintype.card ι - 1) * P + ω) * G +
-          (1 + δ) ^ Fintype.card ι * P * ε) *
-          (((unitaryMixOffsets ι N).card : ℝ) * (A * C)) := by
+    ∃ A : ℝ, 0 < A ∧
+      ∀ {κ : Type} [Fintype κ] {δ C : ℝ} (mesh : UnitaryMarkMesh κ δ)
+        (N : ℕ) (c : UnitaryLabels q) (t u : ι → ℝ)
+        (ψ : (ι → ℝ) → ℂ) (g : UnitaryTuple q → ℂ) {P G ω ε : ℝ},
+        0 ≤ δ → 0 ≤ C → 0 ≤ P → 0 ≤ G → 0 ≤ ω → 0 ≤ ε →
+        (∀ x, ‖ψ x‖ ≤ P) →
+        (∀ x y, ‖x - y‖ ≤ δ → ‖ψ x - ψ y‖ ≤ ω) →
+        (∀ J, ‖g J‖ ≤ G) →
+        (∀ d ∈ unitaryMixOffsets ι N, ∀ j : ι → κ,
+          ψ (u - t + fun i ↦ Real.log (unitaryMixScale t d i * mesh.left (j i))) ≠ 0 →
+          ‖∑ J ∈ unitaryMixFrameCell q mesh c t d j, g J‖ ≤
+            ε * ((unitaryMixFrameCell q mesh c t d j).card : ℝ)) →
+        ‖∑ d ∈ unitaryMixOffsets ι N, ∑ J ∈ unitaryMixParent q c t d,
+          ((C / (unitaryTupleNorm q J : ℝ) : ℝ) : ℂ) *
+            ψ (u - t + fun i ↦ Real.log (idealNorm (J i))) * g J‖ ≤
+          ((((1 + δ) ^ Fintype.card ι - 1) * P + ω) * G +
+            (1 + δ) ^ Fintype.card ι * P * ε) *
+            (((unitaryMixOffsets ι N).card : ℝ) * (A * C)) := by
   obtain ⟨A, hA, hmass⟩ := unitary_actual_mix_mass q h
   refine ⟨A, hA, ?_⟩
+  intro κ _ δ C mesh
   intro N c t u ψ g P G ω ε hδ hC hP hG hω hε hψ hmod hg hframe
   let R := (1 + δ) ^ Fintype.card ι
   have hR : 1 ≤ R := one_le_pow₀ (le_add_of_nonneg_right hδ)
@@ -135,5 +138,29 @@ theorem unitary_actual_mix_frames
         _ = _ := by rw [add_mul, mul_assoc R P ε, mul_comm R (P * ε), mul_assoc (P * ε) R]
     _ ≤ _ := mul_le_mul_of_nonneg_left (hmass N c t C hC)
       (add_nonneg hE (mul_nonneg (mul_nonneg (zero_le_one.trans hR) hP) hε))
+
+/-- The frame input is the centered average on each cell with nonzero
+frozen height test, multiplied by its cardinality. Empty cells contribute
+zero. The constant is independent of the number of mesh cells. -/
+theorem unitary_actual_mix_frames
+    (h : ∀ i, 2 ≤ Module.finrank ℚ (K i) → NarrowGRS (q i)) :
+    ∃ A : ℝ, 0 < A ∧ ∀ (N : ℕ) (c : UnitaryLabels q) (t u : ι → ℝ)
+      (ψ : (ι → ℝ) → ℂ) (g : UnitaryTuple q → ℂ) {P G ω ε : ℝ},
+      0 ≤ δ → 0 ≤ C → 0 ≤ P → 0 ≤ G → 0 ≤ ω → 0 ≤ ε →
+      (∀ x, ‖ψ x‖ ≤ P) →
+      (∀ x y, ‖x - y‖ ≤ δ → ‖ψ x - ψ y‖ ≤ ω) →
+      (∀ J, ‖g J‖ ≤ G) →
+      (∀ d ∈ unitaryMixOffsets ι N, ∀ j : ι → κ,
+        ψ (u - t + fun i ↦ Real.log (unitaryMixScale t d i * mesh.left (j i))) ≠ 0 →
+        ‖∑ J ∈ unitaryMixFrameCell q mesh c t d j, g J‖ ≤
+          ε * ((unitaryMixFrameCell q mesh c t d j).card : ℝ)) →
+      ‖∑ d ∈ unitaryMixOffsets ι N, ∑ J ∈ unitaryMixParent q c t d,
+        ((C / (unitaryTupleNorm q J : ℝ) : ℝ) : ℂ) *
+          ψ (u - t + fun i ↦ Real.log (idealNorm (J i))) * g J‖ ≤
+        ((((1 + δ) ^ Fintype.card ι - 1) * P + ω) * G +
+          (1 + δ) ^ Fintype.card ι * P * ε) *
+          (((unitaryMixOffsets ι N).card : ℝ) * (A * C)) := by
+  obtain ⟨A, hA, hbound⟩ := unitary_actual_mix_frames_uniform q h
+  exact ⟨A, hA, hbound (C := C) mesh⟩
 
 end Manin

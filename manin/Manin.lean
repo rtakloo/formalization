@@ -974,3 +974,6 @@ import Manin.UnitaryContactBox
 import Manin.UnitaryContactExhaustion
 import Manin.HomComparisonComplexHeight
 import Manin.EntropyAttainedFiber
+import Manin.UnitaryActualMixLimit
+import Manin.EntropyAuxiliaryFlattening
+import Manin.UnitaryMixReindex
