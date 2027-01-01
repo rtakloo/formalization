@@ -1604,3 +1604,25 @@ unitary-hit-marked-bound	lemma	checked	§19	Manin.unitary_hit_marked_bound	unita
 unitary-used-empty	lemma	checked	§19	Manin.unitary_used_empty	unitary-mem-mark-primes	No used windows gives the original average
 unitary-hit-ratio-bound	reduction	checked	§19	Manin.unitary_hit_ratio_bound	unitary-boxes-bound,unitary-scalar-pos,unitary-scalar-lower,unitary-div-volume	Uniform divided-count upper bound over classes and divisors
 unitary-hit-domination	reduction	checked	§19	Manin.unitary_hit_domination	unitary-hit-marked-bound,unitary-marked-reinsert,unitary-hit-ratio-bound,unitary-mark-divisor-norm,unitary-mark-probability	First Lemma 19.2(2) domination with fixed used count and arbitrary unused count
+unitary-mark-endpoint-bounds	lemma	checked	§19	Manin.unitary_mark_endpoint_bounds	-	Canonical dyadic endpoint brackets each selected prime
+unitary-mark-endpoint-eq	lemma	checked	§19	Manin.unitary_mark_endpoint_eq	-	Canonical endpoint equals any matching dyadic power
+unitary-mark-mesh-endpoint	lemma	checked	§19	Manin.unitary_mark_mesh_endpoint	unitary-mesh-block,unitary-mark-endpoint-eq,unitary-mem-window	Canonical endpoint matches the full fixed-grid block
+unitary-block-mass-eq	lemma	checked	§19	Manin.unitary_block_mass_eq	unitary-mark-endpoint-bounds,unitary-mark-endpoint-eq	Block mass is reciprocal sum on the half-open dyadic intersection
+unitary-mem-block-choices	lemma	checked	§19	Manin.unitary_mem_block_choices	-	Conditional marks select exactly the prescribed dyadic blocks
+unitary-mark-block-mem	lemma	checked	§19	Manin.unitary_mark_block_mem	-	Every selected list determines an eligible block vector
+unitary-block-pos	lemma	checked	§19	Manin.unitary_block_pos	unitary-mark-endpoint-bounds	Selected dyadic endpoints and block masses are positive
+unitary-block-contact	lemma	checked	§19	Manin.unitary_block_contact	unitary-block-mass-eq,unitary-mark-endpoint-bounds	Conditional prime weights equal the eligible contact weights before restriction
+unitary-block-probability-sum	lemma	checked	§19	Manin.unitary_block_probability_sum	unitary-block-pos	Conditional prime probabilities sum to one on each block vector
+unitary-block-probability	lemma	checked	§19	Manin.unitary_block_probability	unitary-block-pos,unitary-mark-m-pos	Block share times conditional probability equals full mark probability
+unitary-block-sum	lemma	checked	§19	Manin.unitary_block_sum	unitary-mark-block-mem,unitary-mem-block-choices	Regroup full-window sums by block vectors
+unitary-block-share-sum	lemma	checked	§19	Manin.unitary_block_share_sum	unitary-mark-probability-sum,unitary-block-sum,unitary-block-probability-sum,unitary-block-probability	Dyadic block shares sum to one
+unitary-enlarged-average-eq	lemma	checked	§19	Manin.unitary_enlarged_average_eq	unitary-block-sum,unitary-block-probability	Outer dyadic measure with conditional prime law equals the expanded sum
+unitary-enlarged-average-one	lemma	checked	§19	Manin.unitary_enlarged_average_one	unitary-block-probability-sum	Conditional law has mass one before collision restriction
+unitary-enlarged-measure-nonneg	lemma	checked	§19	Manin.unitary_enlarged_measure_nonneg	unitary-block-pos,unitary-mark-m-pos,unitary-volume-pos	Outer enlarged measure is positive
+unitary-enlarged-measure-bound	reduction	checked	§19	Manin.unitary_enlarged_measure_bound	unitary-enlarged-card,unitary-block-share-sum,unitary-block-pos,unitary-volume-pos	Dyadic outer measure has uniform finite mass independent of windows
+unitary-enlarged-test-collision	lemma	checked	§19	Manin.unitary_enlarged_test_collision	-	Residual collisions get zero test value
+unitary-enlarged-test-bound	lemma	checked	§19	Manin.unitary_enlarged_test_bound	unitary-mark-scale,unitary-enlarged-subset,unitary-hit-test-times,unitary-mark-endpoint-bounds	Exact divided test bounded by enlarged residual test for nonnegative data
+unitary-hit-enlarged-domination	reduction	checked	§19	Manin.unitary_hit_enlarged_domination	unitary-hit-marked-bound,unitary-marked-reinsert,unitary-enlarged-average-eq,unitary-enlarged-test-bound,unitary-scalar-lower,unitary-mark-probability-nonneg	Second Lemma 19.2(2) domination with collision-zero conditional prime law
+unitary-enlarged-local-one	lemma	checked	§19	Manin.unitary_enlarged_local_one	-	Supplied product local probability laws have mass one
+unitary-enlarged-local-average-eq	lemma	checked	§19	Manin.unitary_enlarged_local_average_eq	-	Swap finite prime sum and supplied local product integration
+unitary-hit-enlarged-local	reduction	checked	§19	Manin.unitary_hit_enlarged_local	unitary-hit-enlarged-domination,unitary-enlarged-local-average-eq	Second domination with independent supplied local probability factors

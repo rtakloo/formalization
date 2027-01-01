@@ -1583,3 +1583,47 @@ run_cmd do
 #print axioms Manin.unitary_hit_ratio_bound
 #check Manin.unitary_hit_domination
 #print axioms Manin.unitary_hit_domination
+#check Manin.unitary_mark_endpoint_bounds
+#print axioms Manin.unitary_mark_endpoint_bounds
+#check Manin.unitary_mark_endpoint_eq
+#print axioms Manin.unitary_mark_endpoint_eq
+#check Manin.unitary_mark_mesh_endpoint
+#print axioms Manin.unitary_mark_mesh_endpoint
+#check Manin.unitary_block_mass_eq
+#print axioms Manin.unitary_block_mass_eq
+#check Manin.unitary_mem_block_choices
+#print axioms Manin.unitary_mem_block_choices
+#check Manin.unitary_mark_block_mem
+#print axioms Manin.unitary_mark_block_mem
+#check Manin.unitary_block_pos
+#print axioms Manin.unitary_block_pos
+#check Manin.unitary_block_contact
+#print axioms Manin.unitary_block_contact
+#check Manin.unitary_block_probability_sum
+#print axioms Manin.unitary_block_probability_sum
+#check Manin.unitary_block_probability
+#print axioms Manin.unitary_block_probability
+#check Manin.unitary_block_sum
+#print axioms Manin.unitary_block_sum
+#check Manin.unitary_block_share_sum
+#print axioms Manin.unitary_block_share_sum
+#check Manin.unitary_enlarged_average_eq
+#print axioms Manin.unitary_enlarged_average_eq
+#check Manin.unitary_enlarged_average_one
+#print axioms Manin.unitary_enlarged_average_one
+#check Manin.unitary_enlarged_measure_nonneg
+#print axioms Manin.unitary_enlarged_measure_nonneg
+#check Manin.unitary_enlarged_measure_bound
+#print axioms Manin.unitary_enlarged_measure_bound
+#check Manin.unitary_enlarged_test_collision
+#print axioms Manin.unitary_enlarged_test_collision
+#check Manin.unitary_enlarged_test_bound
+#print axioms Manin.unitary_enlarged_test_bound
+#check Manin.unitary_hit_enlarged_domination
+#print axioms Manin.unitary_hit_enlarged_domination
+#check Manin.unitary_enlarged_local_one
+#print axioms Manin.unitary_enlarged_local_one
+#check Manin.unitary_enlarged_local_average_eq
+#print axioms Manin.unitary_enlarged_local_average_eq
+#check Manin.unitary_hit_enlarged_local
+#print axioms Manin.unitary_hit_enlarged_local
