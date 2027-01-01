@@ -1905,3 +1905,13 @@ unitary-contact-box-reindex	reduction	checked	§35	Manin.unitary_contact_box_rei
 unitary-contact-log-norm	lemma	checked	§35	Manin.unitary_contact_log_norm	ideal-norm,unitary-atom-same,unitary-atom-ne	Identify each coordinate log norm with its selected labeled prime contributions
 unitary-contact-whole-box	reduction	checked	§35	Manin.unitary_contact_whole_box	unitary-contact-support,unitary-contact-box-reindex,unitary-contact-log-norm	Partition the squarefree box by prime supports and reindex the full finite sum
 unitary-contact-box-exhaustion	reduction	checked	§35	Manin.unitary_contact_box_exhaustion	unitary-contact-box-reindex	Pass the exact fixed-support sum through a supplied integral-mass exhaustion
+unitary-coarse-fourier-indicator	lemma	checked	§20	Manin.unitary_coarse_fourier_indicator	-	Full finite dual sum selects one coarse class
+unitary-coarse-fourier-mass	lemma	checked	§20	Manin.unitary_coarse_fourier_mass	-	Derive uniform class mass from probability and translation-invariant pushforward
+unitary-coarse-fourier-integrable	lemma	checked	§20	Manin.unitary_coarse_fourier_integrable	-	Twist an integrable test by a bounded finite character
+unitary-coarse-fourier-integral	lemma	checked	§20	Manin.unitary_coarse_fourier_integral	unitary-coarse-fourier-integrable,unitary-coarse-fourier-indicator	Expand a fiber integral into the full dual Fourier sum
+unitary-coarse-fourier-mean	reduction	checked	§20	Manin.unitary_coarse_fourier_mean	avg-conditional,unitary-coarse-fourier-integral	Identify the normalized fiber mean under uniform class mass
+unitary-coarse-fourier-descend	lemma	checked	§35	Manin.unitary_coarse_fourier_descend	-	Descend a character trivial on the kernel of a finite quotient
+unitary-coarse-fourier-pullback	lemma	checked	§35	Manin.unitary_coarse_fourier_pullback	-	Match a pulled-back character coefficient by composition of class maps
+unitary-coarse-fourier-vanish	lemma	checked	§35	Manin.unitary_coarse_fourier_vanish	unitary-coarse-fourier-integrable	Kill a coefficient detected by a measure-preserving kernel translation
+unitary-coarse-fourier-new	lemma	checked	§35	Manin.unitary_coarse_fourier_new	unitary-coarse-fourier-descend,unitary-coarse-fourier-vanish	Show every non-pullback character coefficient vanishes under kernel invariance
+unitary-coarse-fourier-refinement	reduction	checked	§35	Manin.unitary_coarse_fourier_refinement	unitary-coarse-fourier-new,unitary-coarse-fourier-pullback	Identify fine and coarse full Fourier expansions under a surjective level refinement

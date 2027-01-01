@@ -2163,3 +2163,23 @@ run_cmd do
 #print axioms Manin.unitary_contact_whole_box
 #check Manin.unitary_contact_box_exhaustion
 #print axioms Manin.unitary_contact_box_exhaustion
+#check Manin.unitary_coarse_fourier_indicator
+#print axioms Manin.unitary_coarse_fourier_indicator
+#check Manin.unitary_coarse_fourier_mass
+#print axioms Manin.unitary_coarse_fourier_mass
+#check Manin.unitary_coarse_fourier_integrable
+#print axioms Manin.unitary_coarse_fourier_integrable
+#check Manin.unitary_coarse_fourier_integral
+#print axioms Manin.unitary_coarse_fourier_integral
+#check Manin.unitary_coarse_fourier_mean
+#print axioms Manin.unitary_coarse_fourier_mean
+#check Manin.unitary_coarse_fourier_descend
+#print axioms Manin.unitary_coarse_fourier_descend
+#check Manin.unitary_coarse_fourier_pullback
+#print axioms Manin.unitary_coarse_fourier_pullback
+#check Manin.unitary_coarse_fourier_vanish
+#print axioms Manin.unitary_coarse_fourier_vanish
+#check Manin.unitary_coarse_fourier_new
+#print axioms Manin.unitary_coarse_fourier_new
+#check Manin.unitary_coarse_fourier_refinement
+#print axioms Manin.unitary_coarse_fourier_refinement
