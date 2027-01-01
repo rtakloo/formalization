@@ -19,7 +19,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 4. **Proved steps are not always joined.** Lemma 5.1 is not used by the chain for Corollary 6.4 (C-1). The two halves of Lemma 9.1 are not composed (E-1). Lemmas 8.2 and 8.3 are not connected to Proposition 8.4, nor that to Corollary 8.5 (D-3, D-4). The fiber comparison for Theorem 10.1 is computed and discarded (10.1-d).
 5. **The register understates what is open.** The closures of `theorem1` and `theorem2` omit the open rows for case (S), everything in §§13–17 for case (H), and (V₀) for case (G) (A-1, F-1, G-1). Example 9.3 has no open row although its application is open (D-5). Two open rows stand for Proposition 11.2, and each omits inputs (E-8).
 6. **Case (G) in general depends on (V₀)**, whose source is an external formal proof with no refereed version that we could find (G-3). Cases (S) and (H) do not depend on it.
-7. **Manuscript.** Theorem 1 fails for a zero-dimensional U, which the definitions of (S), (H) and (G) allow (A-6, F-5). The other points are citations that do not state the result in the generality used: Brion for Corollary 12.1 (12.1-e), equivariance of the resolution for Corollary 12.2 (12.2-d), closed unipotent subgroups in §5 (C-7), uniformity in Ghorpade–Lachaud (B-8), and Peyre's constant in Theorem 42.1 (J-5). We believe that each is repairable by a better reference or a short argument.
+7. **Manuscript.** Theorem 1 fails for a zero-dimensional U, which the definitions of (S), (H) and (G) allow (A-6, F-5). The other points are citations that do not state the result in the generality used: Brion for Corollary 12.1 (12.1-e), equivariance of the resolution for Corollary 12.2 (12.2-d), closed unipotent subgroups in §5 (C-7), uniformity in Ghorpade–Lachaud (B-8), and Peyre's constant in Theorem 42.1 (J-5). We believe that each is repairable by a better reference or a short argument. One further step is stated without proof or reference and was left as a question: the use of the highest root in the strongly orthogonal system of Lemma 31.2 (I-7).
 
 ### Proposed register changes
 
@@ -35,6 +35,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 | Complete `rel-model`, `rel-tubes`, `rel-averaging` | E-4, E-6 |
 | Make `schubert-cells-application` require `schubert-split-application` | J-1 |
 | Record the residue hypothesis for the §19 rows and tag them by lemma | G-7, G-8 |
+| Add paper rows for §§28–35 with Theorem 21.3 as their output, and connect the unused §32–§34 rows to them | I-1, I-2, I-12 |
 | Regenerate `InventoryCoverage.md` | M-1, J-2 |
 
 ## Coverage so far
@@ -51,7 +52,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 | §§36–42 | J, lead checked | complete |
 | Theorem (V₀), Lemma A.1, §§18–22 | G, lead checked | complete |
 | §§23–28 | H | in progress |
-| §§29–35 | I | in progress |
+| §§29–35 | I, lead checked | complete |
 
 ## Bruhat cells: Theorem 10.1 and Corollaries 12.1–12.2
 
@@ -960,7 +961,6 @@ Names that could mislead:
 
 What does exist is the landing interface for Prop. 15.1: `commonLimits_of_adelicComparison` (`FromAdelic.lean:31`) and `movingFormula4_of_adelicComparison` (`FromAdelic.lean:48`), both conditional on a `SmoothingFamily` (`BumpFamily.lean:18`), `AdelicData` (`AdelicData.lean:21`) and `BumpError`/`CompactBumpError`.
 
----
 
 ### Proposition 13.1 — unfolding into adelic periods
 Status: no Lean. No manuscript defect found.
@@ -1105,7 +1105,6 @@ Status: no Lean. No defect found.
 Obligation: M_V = M_U ∩ C^⊥ (literature), then saturated ⇒ image of B∩H_V in the torus is connected ⇒ H_V connected. The last two steps are short algebra.
 Checked: [GH, Prop. 3.1] (arXiv:1312.2940v2) states M_0 = M ∩ C^⊥, attributed to [Kno91, Thm 6.3]. SO_3\SL_3 has non-saturated weights, so the hypothesis is a real restriction.
 
----
 
 ### Cross-cutting manuscript finding
 
@@ -1141,7 +1140,6 @@ How external sources were read:
 - [56]/[75]: pages fetched from `github.com/openai/math` at `d8a83e95f278` (challenge file, `Vojta/Main.lean`, CONTENTS.md entry 383, `lean/docs/383.md`) and from `math.mit.edu/~drew/vojta`. The fetch tool returns a digest, not the raw file. The signature and definitions below were cross-checked over several separate queries, but not read byte for byte.
 - [V] (Vojta, CIME notes): text extracted from the author's PDF. Conjectures 22.5, 24.1, 24.3 and Remark 26.8 were read directly.
 
----
 
 ### Theorem (V0) — canonical height inequality on rational points
 Status: Lean coverage none. Rows `v0` (paper, open) and `vojta` (literature) have no Lean declaration. No Lean file mentions the inequality.
@@ -1213,7 +1211,6 @@ Not checked:
 - The external proof itself, its manuscript PDF, and [AAC] beyond its report page (its `Statement` is a conjunction of two definitions I did not read).
 - Raw bytes of the challenge file, hence the line numbers 161–183 and 252–262 quoted in the paper.
 
----
 
 ### Lemma A.1 — from bounded degree to relative heights
 Status: Lean coverage none. Related row `v0` (open); no row of its own.
@@ -1242,7 +1239,6 @@ Checked and found consistent: the statement transcribed at 10150–10169 agrees 
 
 Not checked: nothing further.
 
----
 
 ### Theorem 18.1 — the effective cone in (G)
 Status: Lean coverage none. Row `generators` (paper, open, tag "§1, Thm 18.1") is narrower.
@@ -1272,7 +1268,6 @@ Checked and found consistent:
 
 Not checked: [Kempf], [RRflag] at the source; Prop. 1.1, used for boundary representatives.
 
----
 
 ### Corollary 18.2 — two-sided compactifications
 Status: Lean coverage none; no row.
@@ -1284,7 +1279,6 @@ Checked and found consistent: (w·a)·g = w·(ag), so left translation is the ri
 
 Not checked: nothing further.
 
----
 
 ### Remark 18.3 — computing the cone
 Status: Lean coverage none; no row. Not used in any proof I read.
@@ -1293,7 +1287,6 @@ No defect found. Averaging over Galois maps Eff(X over F̄) onto Eff(X) rational
 
 Checked and found consistent: the averaging statement above. Not checked: effectivity of the kernel computation.
 
----
 
 ### Corollary 18.4 — standard matrices for PGL_m
 Status: Lean coverage none; no row.
@@ -1310,7 +1303,6 @@ Checked and found consistent:
 
 Not checked: nothing further.
 
----
 
 ### Lemma 19.1 — squarefree products of ideal norms
 Status: headline conditional theorem `Manin.unitary_scalar` (UnitaryScalar.lean:30), with positivity in `unitary_scalar_pos` (:23).
@@ -1341,7 +1333,6 @@ Checked and found consistent:
 
 Not checked: [GRS, Theorem 1] at the source (belongs to Lemma 3.3).
 
----
 
 ### Lemma 19.2 — marked prime windows
 Status: partial. Ingredients only; no theorem states part (1) or part (2).
@@ -1368,7 +1359,6 @@ Checked and found consistent:
 
 Not checked: [TZ, (1.2)] and the reciprocity reference at the source.
 
----
 
 ### Lemma 20.1 — characters at retained contacts
 Status: Lean coverage none; no row with this tag (searched source tags §20, Lemma 20.1, (20.*)).
@@ -1385,7 +1375,6 @@ Checked and found consistent: 2 and 3; also #𝒜_X = β(X)/s_G.
 
 Not checked: [LTT, Theorem 2.9 and (2.12)] and [Sansuc] at the source.
 
----
 
 ### Definitions 21.1 and 21.2 — admissible boxes and depth
 Status: Lean coverage none. A search of `Manin/*.lean` for admissible boxes, successive minima, parabolics and cusp depth finds no related definition. (`Manin.admissible` in SliceAdmissible.lean is a different notion.)
@@ -1400,7 +1389,6 @@ Checked and found consistent:
 
 Not checked: nothing further.
 
----
 
 ### Theorem 21.3 — counting from sublinear depth
 Status: Lean coverage none. Related row `cusp-general` is its hypothesis, not its proof. `period-comparison` is its intended output in (G) but is not linked to it (G-1).
@@ -1415,7 +1403,6 @@ Checked and found consistent: no use of (V0) in the proof; the bound on sup_t of
 
 Not checked: the proofs in §§28–34, outside my assignment.
 
----
 
 ### Corollary 21.4 — anisotropic factors
 Status: Lean coverage none; no row.
@@ -1429,7 +1416,6 @@ Checked and found consistent: the formula for α with dt = i_G⁻¹∏dt_j. For 
 
 Not checked: nothing further.
 
----
 
 ### Lemma 22.1 — frame minima and the boundary lattice
 Status: Lean coverage none; no row.
@@ -1445,6 +1431,168 @@ Checked and found consistent:
 - The consequence used at 6478: −log λ_i ≤ (d−1)max g_r/[F:ℚ] + O(1) follows from both parts with that sign.
 
 Not checked: [Cassels] at the source.
+
+## §§29–35: Proposition 29.1, Lemma 30.1, Proposition 30.2, Corollary 30.3, Lemmas 31.1–31.2, Proposition 32.1, Corollary 32.2, Remark 32.3, Theorem 33.1, Lemma 33.2, Propositions 34.1 and 35.1, Remark 35.2
+
+**Readers.** Auditor I (Opus). Lead checked I-1, I-2 and I-10 against the register, the Lean types and the TeX. I-1 overlaps A-3 and G-1. I-7, I-12, the source comparisons and the numerical tests are single reader.
+
+**Lead correction to I-2.** The nine rows named there are the main ones. By the lead's count, 26 of the 82 rows tagged §32–§34 occur in no `requires` field.
+
+Sources read: TeX 4979–5915, 6389–8023, plus 900–935, 1690–1760, 1835–1900 for normalisations. Lean: all 20 `Unitary*.lean` files carrying §32–§34 tags (statements), `GroupFamily.lean`, `GroupHeight.lean`. Hand check of every displayed exponent, and three small numerical tests (described where used). No Lean or Lake was run.
+
+**Overall coverage.** None of the 14 numbered statements has a Lean statement, and none has an open register row. What exists is 82 checked rows tagged §32 (5), §33 (69), §34 (8): parameter arithmetic, prime windows, dyadic weights and round sums. They formalise hypotheses and numerical errors around Prop. 32.1, Lemma 33.2, Thm 33.1 and Prop. 34.1, not those results.
+
+### Cross-cutting findings
+
+- **[I-1] Theorems 1 and 2 do not depend, in the register, on the semisimple input they need** (major; register / restated conclusion)
+  - Paper: Thm 21.3 (TeX 5875–5889) is proved by Thm 33.1 → Prop. 34.1 → Prop. 35.1 and "Conclusion" (7950–7991); its hypothesis (21.2) comes from Prop. 27.1 via Thm (V_0) (7993–8000).
+  - Lean: `GroupFamily.lean:61`, `Manin.PeriodComparison`; rows `period-comparison`, `cusp-general`, `v0`, `theorem1`, `theorem2`.
+  - Issue: `PeriodComparison` asserts ∫ periodize Γ f · φ(ξ) · ψ(u − t_i) dν − mean φ ψ (t_i) → 0. This is the paper's S_{t,ϱ} = S_t^ad + o(1) (TeX 7970–7976), i.e. the whole output of §§18–35 in case (G), taken as a hypothesis. The open row `period-comparison` lists only `levels, group-height, adelic-data` as requirements. The dependency closures contain neither `v0` nor `cusp-general`, and nothing consumes `cusp-general`. Closing every row in the recorded closure would therefore leave no trace of Vojta's inequality, the Hecke estimate or the cusp bootstrap.
+  - Correction: make `period-comparison` require a new row `frame-criterion` (Thm 21.3), and add paper rows for 28.2, 28.3, 29.1, 30.1–30.3, 31.1, 31.2, 32.1, 33.1, 34.1, 35.1 in the order given under "Dependency order" below. Wire `cusp-general` (and a separate compact case, Cor. 21.4, which does not need `v0`) into `frame-criterion`.
+
+- **[I-2] The checked §32–§34 rows stop before the theorems and have no consumer** (minor; register)
+  - Lean/register: `unitary-marked-rounds`, `unitary-final-mesh`, `unitary-list-cost`, `unitary-frame-scale`, `unitary-round-error`, `unitary-endpoint-round`, `unitary-endpoint-vanish`, `unitary-slot-margins`, `unitary-full-contact` occur in no `requires` field.
+  - Issue: `docs/InventoryCoverage.md` lines 82–95 give "No dedicated application row | 0" for all 14 items. This is right by its source-tag rule, but it hides both the 82 related rows and the missing open applications.
+  - Correction: when the rows of [I-1] are added, list these rows as requirements of `cusp-bootstrap` (33.1), `hecke-comparison` (32.1) and `frames` (34.1).
+
+**Dependency order / circularity.** I extracted every `\ref` in lines 6487–8023. The only forward references are two to §34, as the place where a parameter choice is used; they are not logical inputs. Order: 28.2, 28.3 → (29.1, 30.1 → 30.2, 30.3, 31.1 → 31.2) → 32.1 → 33.2 → 33.1 → 34.1 → 35.1 → conclusion of 21.3. §§28–34 cite Thm 21.3 only as motivation or to say what has been proved. **No circular dependency found.**
+
+### Proposition 29.1 — Convolution at a fixed prime power
+Status: Lean coverage none (searched Bourgain, Gamburd, Gowers, flatten, quasirandom, representation multiplicity).
+Proves: nothing. Assumes: nothing (not stated).
+
+- **[I-3] Proof obligations** (note; decomposition)
+  - Paper: TeX 6773–6917. Lean: none; register: none.
+  - Obligations: (a) a complex irrep of G_b nontrivial on G_b^+ has dimension ≥ (q−1)/2; (b) ‖(1−P)(φ1*φ2*φ3)‖_∞ ≤ (2|G|/(q−1))^{1/2} ∏‖φ_i‖_2; (c) lifting: Σ symmetric, 1 ∈ Σ, |red Σ| ≥ q^{n−1/6} ⇒ G_b^+ ⊂ Σ^{l_b} with l_b independent of q; (d) ℓ²-flattening as literature; (e) pairing and the final triple product.
+  - Riskiest: (c). It needs integral split models, simplicity of the reduced Lie algebras for large q, and the q-th power computation in G(Z/q²). (b) is self-contained and could be done now.
+  - Statement caveat: the l_b, N_b, "q sufficiently large" quantifiers must be N_b first, then q, then arbitrary probability measures μ_i. N_b must not depend on the μ_i, since §33 fixes β_*, γ from N_b.
+
+Checked and found consistent:
+- Exponents. In (c) the error is q^{n/2−1/2−3(n−1/6)/2} = q^{−n−1/4}. In (e), (q^{1/12}|G|^{−1/2})³(2|G|/(q−1))^{1/2} ≍ q^{−1/4}/|G|. kδ > nb/2 suffices, as |G_b| ≍ q^{nb}.
+- Flattening contradiction: |Σ^l| ≤ 16K^{cl}q^{−1/6}|G|, with K^{cl} = q^{2δcl} < q^{1/12}.
+- α^∨(t) scales the root parameter by t²; unit-square orbits on nontrivial characters of Z/q^b have size ≥ (q−1)/2.
+- Σ_t Ad(x_α(t))ξ = 0 for degrees < q−1; (m−1)-fold differences leave m! t Ψ_m; commutators of layers 1, k land in layer k+1.
+- Breuillard arXiv:1407.3158 Lemma 3.8 and Def. 4.2 read: K ≥ 2, ν any probability measure, conclusion ν*ν^{−1}(x) ≥ 1/(K^R|A|) on A and |A| ≤ K^R/‖ν‖². The paper's use matches (υ is symmetric, K = q^{2δ} > 2).
+- Gowers arXiv:0710.3877, Lemma 3.2 and the start of its proof, read: the multiplicity argument matches. Gowers assumes no small nontrivial representations at all; the paper correctly restricts to ker(P).
+
+### Lemma 30.1 — Refinement of partitions
+Status: Lean coverage none.
+
+No defect found. Checked: the count of u_k in [re^{−t}, re^{−t/2}] is ≥ t/(2h) − 1 ≥ t/(4h) because h ≤ t/4; r ≤ 1 puts the interval in (0,1]; 1 − e^{−t/2} ≫ h. Numerical test (1500 random partitions, 0.2 ≤ t ≤ 5): the largest t·wt/Σ_k(E'−E) was 0.29.
+- **[I-4] Obligation** (note; decomposition: for a finite positive-weight Ω, partitions P' ≤ P and t > 0, prove t·wt(p' > e^t p) ≤ C Σ_{k≥0}(E_{u_k}(P') − E_{u_k}(P)) with absolute C. Include summability: terms are ≤ min(1, m u_k). Elementary; a good first target. TeX 7026–7056; Lean none.)
+
+### Proposition 30.2 — Residue weights under refinement
+Status: Lean coverage of the statement none. Related: the multiplicities (1+T)^{b'−b−1} appear in `UnitaryCost.lean:23` and `UnitaryLists.lean:86`, as a number only.
+
+No defect found. Checked:
+- n_{b,b'} = (1+T)^{b'−b−1} (recursion computed for T ≤ 4, gaps ≤ 5).
+- Relabelling: conditional on r_b = a, F_b is P_a. P_{a+1} and the later integers determine F_b^+, because K_b carries the state, list a+1 carries H_b modulo each later modulus and each later auxiliary modulus, and h_{b+1},… are integral there.
+- Telescoping gives min(1,mu)/T, and the sum over k is ≪ log(2m)/h. The constant depends on nblocks, as stated.
+- **[I-5] Obligation (riskiest step: the relabelling)** (note; decomposition)
+  - Paper TeX 7061–7101; Lean none.
+  - State it abstractly: finite independent blocks with laws w_b, a deterministic insertion rule satisfying (30.1), T independent copies of each list, r_b uniform on {0..T−1}. Prove E_u(F_b^+) − E_u(F_b) ≤ T^{−1}Σ_a(E_u(P_{a+1}) − E_u(P_a)). No group theory is needed beyond "h_b depends on (W_b, state, H_{b−1} mod n_b)".
+
+### Corollary 30.3 — Domination
+Status: Lean coverage none. No defect found. Checked the chain rule in reverse order, μ_b = ν_b off Ω_b when m_b° ≥ q^{−δ'}, normalised ν_b satisfies (29.1) since δ+δ' < 1/12, and |Ω_b| ≤ q^{n−δ}. Obligation: a short corollary of the record model in [I-5].
+
+### Lemma 31.1 — Representatives and cusp volume
+Status: Lean coverage none.
+- **[I-6] Obligations** (note; decomposition)
+  - Paper TeX 7155–7216; Lean none.
+  - (a) N_i = π(G̃_i(A)) is normal and acts transitively on the i-th fibre [H_i]; (b) Borel's fundamental set as literature; (c) λ_i ≫ e^{−cΣ_i} and λ_i ≪ e^{−Σ_i}; (d) the Haar density on K·M·A·U. Riskiest: (b)+(d), with the adelic-to-real identification (20.2) and inversion z ↔ z^{−1}.
+
+Checked and found consistent: in frame coordinates g = k m a u d, the density is ∏α(a)^{m_α} (small when α(a) is small), so the sign after inversion is right; full support of the highest relative root gives θ(a) ≪ e^{−Σ}; {λ<r} forces Σ ≥ c^{−1}log(1/r) − O(1). Orr arXiv:1609.01315 §2.B and Theorem 2.2 read: for any Siegel triple, G(R) = Γ·C·S with C ⊂ G(Q) finite, for reductive Q-groups. This is what is used.
+
+### Lemma 31.2 — Hecke estimate at a split prime
+Status: Lean coverage none.
+- **[I-7] The highest root is asserted, not shown, to be usable in GMO's system S_v** (minor; citation gap; QUESTION)
+  - Paper: TeX 7314–7316, "The highest root pairs positively … and can be used in the strongly orthogonal system."
+  - Issue: GMO §3.1 fixes S_v as a maximal strongly orthogonal system "in the sense of [40]" (Oh). The bound ξ_w ≪ q^{−1/4} needs η_v(λ) = ∏_{α∈S_v}|α| ≥ q for every nonzero dominant λ, so S_v must contain, or dominate, the highest root. I did not read Oh's construction. I expect this to be harmless.
+  - Obligation: cite the relevant statement in Oh, or prove that for a nonzero dominant cocharacter of a split simple simply connected group the GMO product is ≥ q.
+- **[I-8] Pin the edition of GMO in any register row** (note; citation)
+  - The citations (Theorems 3.22, 3.27, Def. 3.20) match the published Ann. Sci. ÉNS text, which I read. In arXiv v5 the same items are Theorems 3.20, 3.25 and Def. 3.18. The bibliography states "numbering as in arXiv" for other items but is silent here.
+- **[I-9] Obligations** (note; decomposition)
+  - Paper TeX 7245–7358; Lean none.
+  - (a) G_b^+ is transitive on K_v a K_v/K_v; (b) ‖T_{q,a}φ‖² = ∫_{U_v}⟨R(Int(a_v^{−1})u)φ_c, φ_c⟩du; (c) the integral part has mass ≤ 1/q; (d) GMO Thm 3.27 as a literature premise **over k_i, for absolutely almost simple simply connected H_i, at one fixed level W_f, with its constant independent of g, hence of q**; (e) the slice argument and Sobolev summation; (f) pointwise evaluation with multiplicity R^c; (g) the smoothed cusp indicator.
+  - Riskiest: (d)+(e). A Lean premise should state GMO's theorem itself. A premise stating (31.2)–(31.4) directly would restate the lemma.
+
+Checked and found consistent:
+- q^{−1/4} → q^{−1/8} (rank-one square root, GMO Def. 3.20) → q^{−1/16} after the square root of the norm.
+- GMO hypotheses: connected absolutely almost simple over the number field, any compact open W_f, smooth vectors in L²_00, anisotropic forms included. C_{v,ε} = 1 for almost all v gives uniformity in q. All are met. L²_00 is the complement of constants for simply connected groups.
+- Ramification: q is completely split and prime to all fixed supports, so a_v moves an active factor of positive k_{i,w}-rank, and g_{c,v} = 1.
+- Sobolev count: GMO's exponent (r+1)/2 with dim⟨Kx⟩ ≤ dim(ν)² gives dim^{4r_0}. Σ dim²≪D^{m/2} then needs 2a' > r_0 m, which 1+⌈r_0(m+1)⌉ satisfies.
+- Direction of maps: frames z ↦ Γz^{−1}; insertion gives g·h_∞; derivatives act as g ↦ exp(−tA)g; left factors u g are right translations on the quotient; T_q commutes with derivatives.
+
+### Proposition 32.1 — Comparison with a Hecke correspondence
+Status: no Lean statement. Hypothesis-side arithmetic only.
+Proves (Lean): prime-marginal part of (LC), `UnitaryContactWeight.lean:53` `UnitaryContactBounds`, `unitary_full_contact`, `unitary_split_contact`; cost condition (32.1), `UnitaryLists.lean:86` `unitary_list_cost`; exp(L^γ) ≤ Q and log L ≤ 2d = o(log Q), `UnitaryScalePower.lean`; R = R_1^{o(1)}, `UnitaryFrameScale.lean:16`.
+Assumes: `UnitaryChebotarev` (literature, via Thorner–Zaman).
+
+- **[I-10] (LC) is only half represented** (minor; missing identification)
+  - Paper: TeX 7391–7394, wt(ω,q,c_q) = wt(ω)ξ_*(q)ξ_q(c_q).
+  - Lean: the above give ξ_*(q) and the bound ≤ 2/|T|. Nothing represents the cosets c_q, their law ξ_q, or independence of (q, c_q) from ω. Remark 32.3 shows that independence, not uniform marginals, is what matters. `docs/ArithmeticProgress.md` and the header of `UnitaryMesh.lean` say this openly.
+  - Obligation: define the joint law on (ω, q, c_q) as the actual product measure and prove the marginal is `unitaryContactWeight`. Restrict to F afterwards, without renormalising.
+- **[I-11] Obligations** (note; decomposition)
+  - Paper TeX 7412–7545; Lean none.
+  - (a) discard (32.4): wt(F∩G^c) ≪ L^{−1/2}+Q^{−δ'} from Cor. 28.3, where the sets Ω_{q,a} are fixed before averaging over W_b; (b) one representative frame g' per (q, F_N), with ‖g'g^{−1}−1‖ ≪ R^{−3}; (c) (32.5); (d) the two choices of t. Riskiest: (a), for its quantifier order.
+
+Checked and found consistent: R^N·R^{−2N−4}·R^{N+1} = R^{−3}; the inverse (Y_0 x_1⋯x_N)^{−1}c_q and the left G_b^+-action; ξ_q on several double cosets yields a convex combination T_q; the pointwise error q^{−1/4}/|G_b| sums to O(q^{−1/4})T_qφ^+; t = c_4D/(2N) gives e^{−c_4D/2}; t = (log 2Q/T)^{1/3} gives error exactly t. No lower bound on wt(F) is used.
+
+### Corollary 32.2
+Status: Lean coverage none. No defect found: 0 < t−1+e^{−t} ≤ t·min(t,1) for t > 0, so the bound is weaker than the one proved. P_{i_0}φ constant is not needed here, only e_φ = o(1).
+
+### Remark 32.3 — Uniform marginals do not suffice
+Status: Lean coverage none. No defect found; recomputed.
+- By hand: wt(m ≤ u√n) ≪ u²Σ1/g; p_a ≪ (n/q+√n+q)/n ≪ 1/q (needs q² ≪ n, true since block primes lie above Q); Σv_a = 1; ϑp_a+(1−ϑΣp)v_a = 1/(q+1); v ↦ det(w,v)w/(nq) is nonzero, traceless, preserves M' and has norm ≍ |w|²/(nq) ≪ 1/q; u = L^{−1/4} gives depth ≤ ½log L+O(1) < log L = d_max, where L = log B.
+- Numerically, for two block primes and q = (53,59;11) and (101,103;29), both enumerated in full, and (211,223;101), sampled 20000 times: weight of primitive shortest vectors 0.962, 0.969, 0.988; max_a q·p_a = 0.89, 0.95, 1.12; every line total equals 1/(q+1) to 1e−12; over sampled biased tuples max q·λ_1 = 0.97, 1.04, 1.05. Mean depth with independent uniform lines stayed near 1.1–1.2.
+- Value for the formalisation: it is a ready regression test for [I-10]. Any Lean form of 32.1 whose hypotheses follow from marginals alone is false.
+
+### Lemma 33.2 — Joint depth bound
+Status: numerical part only.
+Proves: `UnitaryEndpoint.lean:32` `unitary_endpoint_round`: (1+log(2Q)/T)/(d'/2) ≤ 2(L^{−β}+e^{−3γs}); `unitary_scale_decay`: Q^{−δ} ≤ εL^{−1/2}. Assumes: no frame weight appears anywhere.
+No defect found in paper or Lean. Obligation: instantiate (32.2) at D = d'/2 once 32.1 is stated. Side conditions 1 ≤ D ≤ d_max hold, as L^{β} ≤ d' ≤ 2d(s).
+
+### Theorem 33.1 — Improving the cusp bound
+Status: no Lean statement; window geometry, grid and sums proved conditionally on `UnitaryChebotarev`.
+Proves: windows with gaps 20(N+1)γ below 1/10 (`UnitaryBlocks.lean:46`), one family disjoint across all rounds (`UnitaryFixed.lean:109` `unitary_marked_rounds`), exact grid s_m = s_f with m ≤ log log L/log(1+γ) (`UnitaryGrid.lean:33`), deletion tail o(d_{k+1}), total round error → 0, half margin after two divisions per slot (`UnitaryMargins.lean:71`).
+Assumes: `UnitaryChebotarev`.
+
+- **[I-12] The induction itself is not formalised; state it without hiding the result** (major; decomposition)
+  - Paper TeX 7735–7818; Lean: none for E_k, D(x), (33.2), or the residual measure υ.
+  - Obligations: (a) the Lipschitz bound |D(z∖Π)−D(z)| ≤ cΣlog p; (b) the definition of E_k (depth ≤ d_k after deleting any subset of Π_k∪…∪Π_{k+h−1}) and the inclusion E_k∖E_{k+1} ⊂ ⋃_{i_0,S}{x_out test}, using (a) and `unitary_deletion_small`; (c) Lemma 19.2(2) for the marked measure with growing lists, with υ independent of the test; (d) the initial bound wt(E_0^c) = o(1) from (21.2), by a diagonal choice and the divided boxes; (e) the sum over rounds. Riskiest: (c)+(d).
+  - Warning: a premise of the form "wt(E_k∖E_{k+1}) ≤ …" is the inductive step and would restate the theorem. The admissible inputs are (21.2) for **every** fixed box datum and margin, and 32.1. Using (21.2) only for the given box is insufficient, because division changes the scales and halves the margin.
+
+Checked and found consistent:
+- Table: d e^{2γs−6γs} = d e^{−4γs}; at s_f the exponent is β−4γ(1−β) = −2γ+8γ², as β = 2γ. Lean `unitary_endpoint_final` agrees.
+- Cost: (1+T^N)e^{−20(N+1)γs} → 0 since 6N < 20(N+1). The top window endpoint was computed for N = 1, 3, 10, 100 and is below 0.01 in each case.
+- Index reversal in Lean (block 0 = last prime, block N = manuscript block 1) is used consistently. T = ⌈e^{6γs}⌉ and the later-block range `Ioc b N` match (30.2).
+- `unitaryListU` sums over the slots of all factors, not only i_0. It overestimates U_b, which is harmless for an upper bound.
+- Downward use of the hypothesis: round k uses only E_k, s_0 comes from (21.2), and no later section is used. The last round is s_m = s_f, so Lemma 33.2's condition (1+γ)s ≤ s_f holds for k < m.
+
+### Proposition 34.1 — Equidistribution of frames
+Status: no Lean statement. `UnitaryFrameScale.lean:51` `unitary_final_mesh` gives prime weights on mesh cells at s_f (assumes `UnitaryChebotarev`).
+No defect found. Checked: d_max = 2L^β = o(log Q); depth > L^β excluded for each of the boundedly many partial restorations; φ and ‖φ‖−φ give two-sided bounds; ψ−∫ψ = ΣP_1⋯P_{i−1}(1−P_i)ψ telescopes, each term is killed by P_i as the P_i commute, and derivatives stay bounded.
+- **[I-13] Obligations** (note; decomposition: TeX 7825–7881; Lean none for the frame test. (a) the limsup inequality with order B → ∞ first, then mesh → 0; (b) the telescoping identity and the symmetric trick; (c) passing from C_c^∞ to bounded continuous tests using m_c(M_c) = 1. (b) and (c) are soft and can be proved now. Riskiest: (a), through 32.1 and Lemma 19.2(1).)
+
+### Proposition 35.1 — Decay of the mean-zero part, and the conclusion for (G)
+Status: no Lean statement. Its consequence is assumed as `PeriodComparison`; see [I-1].
+No defect found. Checked: local errors O(p^{−3/2}) are summable and the cutoff is removed after B → ∞; the test on frames is Φ(G(F)(z^{−1}g_∞, c_s)) with mean Av_K(Φ) on c[g_∞]; compact subsets of the interior give a common ζ; (β/s_G)/τ(G) = β/i_G with τ(G) = i_G/s_G, matching (4.4).
+- **[I-14] Obligations** (note; decomposition: TeX 7898–7976; Lean `GroupFamily.lean:61` (assumed), row `period-comparison`. Replace the single open premise by: (a) Prop. 35.1 uniformly for t/log B in compacts of the interior; (b) Fourier coefficients of Ψ_ϱ equal 1/τ(G) on A_X when ϱ is supported in the common kernel; (c) the vanishing terms for χ ∉ A_X from Prop. 3.1; (d) orthogonality (20.4). Riskiest: (a), which is where 34.1 enters.)
+
+### Remark 35.2 — Adelic volumes
+Status: Lean coverage none. No defect found.
+Checked: dt = i_G^{−1}∏dt_j gives du_0 = i_G du, hence the factor i_G with dt/dκ. Example PGL_2 ⊂ P³ (i_G = 2, κ = 2 in the coordinate of D): i_G∫_Δ dt/dκ = 2·¼ = ½ = ∫_{κu≤log B}e^{κu}du/B. Cor. 21.4 then gives α = 1/(2·2) = 1/4, the value for P³. The log exponent b−1 is right because r = b and s = 0 in (G).
+
+### Checked and found consistent (global)
+- All displayed constants and exponents of §§29–35; the parameter order b → N_b → β_*, γ → δ, δ' → s; the absence of circularity.
+- Breuillard, Gowers, Orr and GMO (published and arXiv) at the cited places.
+- Tao arXiv:1509.05422: Section 3 is "The entropy decrement argument", so the §30 attribution points to the right section. It is only an analogy; no result is imported.
+
+### Not checked
+- Rapinchuk [Ra, Thm 2.3]: the survey could not be retrieved (HTTP 403). The use, strong approximation away from a split place, is the standard form.
+- Oh's construction of S_v (see [I-7]); Murty's Chebotarev estimate; Bourgain–Gamburd directly.
+- Proofs of Thm 28.2, Cor. 28.3, Lemma 19.2, Props 3.1, 4.3 and 27.1. I read their statements (and the §27–28 proofs in passing) and used them as inputs.
+- Truth of `UnitaryChebotarev` as transcribed from Thorner–Zaman; Lean proofs of the 82 rows (only their statements were read).
 
 ## §§36–42: Example 36.1, Proposition 36.2, Corollary 37.1, Examples 37.2–37.4, Lemma 38.1, Corollaries 38.2, 39.1, Remark 39.2, Corollaries 40.1, 41.1, Theorem 42.1, Propositions 42.2–42.3
 
