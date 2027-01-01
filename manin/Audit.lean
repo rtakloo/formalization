@@ -2937,7 +2937,25 @@ run_cmd do
     `Manin.unitary_selected_integral,
     `Manin.unitary_selected_limit,
     `Manin.big_picard_measure,
-    `Manin.big_picard_slice]
+    `Manin.big_picard_slice,
+    `Manin.unitary_contact_support,
+    `Manin.unitary_contact_parameter,
+    `Manin.unitary_contact_prescribed,
+    `Manin.unitary_contact_retained_mass,
+    `Manin.unitary_contact_box_reindex,
+    `Manin.unitary_contact_log_norm,
+    `Manin.unitary_contact_whole_box,
+    `Manin.unitary_contact_box_exhaustion,
+    `Manin.unitary_coarse_fourier_indicator,
+    `Manin.unitary_coarse_fourier_mass,
+    `Manin.unitary_coarse_fourier_integrable,
+    `Manin.unitary_coarse_fourier_integral,
+    `Manin.unitary_coarse_fourier_mean,
+    `Manin.unitary_coarse_fourier_descend,
+    `Manin.unitary_coarse_fourier_pullback,
+    `Manin.unitary_coarse_fourier_vanish,
+    `Manin.unitary_coarse_fourier_new,
+    `Manin.unitary_coarse_fourier_refinement]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

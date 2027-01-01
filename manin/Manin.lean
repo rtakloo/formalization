@@ -988,6 +988,8 @@ import Manin.UnitaryActualContactClass
 import Manin.HomCharacterIndex
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
+import Manin.UnitaryContactParam
+import Manin.UnitaryCoarseFourier
 import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold
