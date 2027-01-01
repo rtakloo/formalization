@@ -1987,3 +1987,25 @@ run_cmd do
 #print axioms Manin.unitary_mark_deletion_limits_bracketed
 #check Manin.unitary_mark_handoff_bracketed
 #print axioms Manin.unitary_mark_handoff_bracketed
+#check Manin.unitary_actual_cusp_support
+#print axioms Manin.unitary_actual_cusp_support
+#check Manin.unitary_actual_cusp_mem
+#print axioms Manin.unitary_actual_cusp_mem
+#check Manin.unitary_actual_cusp_count
+#print axioms Manin.unitary_actual_cusp_count
+#check Manin.unitary_actual_cusp_prime
+#print axioms Manin.unitary_actual_cusp_prime
+#check Manin.unitary_actual_cusp_log
+#print axioms Manin.unitary_actual_cusp_log
+#check Manin.unitary_actual_cusp_strip
+#print axioms Manin.unitary_actual_cusp_strip
+#check Manin.unitary_actual_cusp_division
+#print axioms Manin.unitary_actual_cusp_division
+#check Manin.unitary_actual_cusp_loss
+#print axioms Manin.unitary_actual_cusp_loss
+#check Manin.unitary_actual_cusp_prescription
+#print axioms Manin.unitary_actual_cusp_prescription
+#check Manin.unitary_actual_cusp_enlarged
+#print axioms Manin.unitary_actual_cusp_enlarged
+#check Manin.unitary_actual_cusp_deletion
+#print axioms Manin.unitary_actual_cusp_deletion
