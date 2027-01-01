@@ -11,6 +11,32 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 
 **Who checked what.** The lead auditor and all mathematical readers are separate sessions of Claude Opus 5.6. The mechanical comparison was done by Claude Sonnet 5.6. Each section names its readers. "Single reader" means that one agent made the finding and nobody else confirmed it. "Lead checked" means that the lead reread the cited statement afterwards, knowing the finding. Only the second reading of 10.1, 12.1 and 12.2 was made without sight of the lead's conclusions. All readers are the same model family, so their errors may be correlated.
 
+## Main findings
+
+1. **No manuscript theorem is complete in Lean.** Every headline theorem is conditional. Its hypotheses contain the geometric and arithmetic identification of the objects in the paper. The register marks the corresponding paper rows as open, except as noted in 5.
+2. **No circular argument was found**, and no error in a constant, sign, exponent, direction or measure was found in the statements compared. Several checked theorems do take a main analytic conclusion as a hypothesis and transport it: `schubert_count`, `schubert_cell_count`, `schubert_relative_count` (12.1-a, 12.2-a, 12.2-b), and the first limit of Theorem 2 in `commonLimits_of_compact` and `relative_end` (A-2). They should not be cited as evidence for that conclusion.
+3. **Constants are often determined only as products.** In Theorem 10.1 the local factors are not tied to the paper's integrals (10.1-c). In Theorems 1 and 2 the hypotheses fix αβτ but not α, β and τ separately (A-4). The order β is not linked to H¹(F, Pic X̄) in the toric chain (D-2). The constant is lost in Corollary 12.2 (12.2-a).
+4. **Proved steps are not always joined.** Lemma 5.1 is not used by the chain for Corollary 6.4 (C-1). The two halves of Lemma 9.1 are not composed (E-1). Lemmas 8.2 and 8.3 are not connected to Proposition 8.4, nor that to Corollary 8.5 (D-3, D-4). The fiber comparison for Theorem 10.1 is computed and discarded (10.1-d).
+5. **The register understates what is open.** The closures of `theorem1` and `theorem2` omit the open rows for case (S), everything in §§13–17 for case (H), and (V₀) for case (G) (A-1, F-1, G-1). Example 9.3 has no open row although its application is open (D-5). Two open rows stand for Proposition 11.2, and each omits inputs (E-8).
+6. **Case (G) in general depends on (V₀)**, whose source is an external formal proof with no refereed version that we could find (G-3). Cases (S) and (H) do not depend on it.
+7. **Manuscript.** Theorem 1 fails for a zero-dimensional U, which the definitions of (S), (H) and (G) allow (A-6, F-5). The other points are citations that do not state the result in the generality used: Brion for Corollary 12.1 (12.1-e), equivariance of the resolution for Corollary 12.2 (12.2-d), closed unipotent subgroups in §5 (C-7), uniformity in Ghorpade–Lachaud (B-8), and Peyre's constant in Theorem 42.1 (J-5). We believe that each is repairable by a better reference or a short argument.
+
+### Proposed register changes
+
+| Change | Finding |
+|---|---|
+| Split `theorem1` and `theorem2` by case; connect (S) to `nil-main`, `toric-application`, `rel-solvable`; (G) to a row for Theorem 21.3 and its three alternative inputs; (H) to new rows for §§13–15 | A-1, F-1, G-1 |
+| Require all of §§22–27, not only `v0`, in `cusp-general`; add Eff(X)^∨ = Λ_ad in two rows | G-2, G-6 |
+| Add rows for Proposition 1.1 and for finiteness by Northcott; complete `big` | A-5, A-8, A-9 |
+| List `big-counting` directly in `big-theorem`; merge the two rows for Proposition 11.2 with the union of their inputs | 10.1-g, E-8 |
+| Connect the nil rows to `unipotent-contraction`, `avg-all`, `shell-application`, or record that they use another route | C-4 |
+| Move the analytic inputs out of `ProductModel`, or add them to `global-product`; drop `twisted-volume` from `volume-bound` and `volume-zero` | B-1, B-3 |
+| Add `brauer-id` to the toric rows; add application rows for Lemma 7.1 and Example 9.3; complete `unitary-example-application` | D-1, D-2, D-5, D-7 |
+| Complete `rel-model`, `rel-tubes`, `rel-averaging` | E-4, E-6 |
+| Make `schubert-cells-application` require `schubert-split-application` | J-1 |
+| Record the residue hypothesis for the §19 rows and tag them by lemma | G-7, G-8 |
+| Regenerate `InventoryCoverage.md` | M-1, J-2 |
+
 ## Coverage so far
 
 | Results | Readers | State |
@@ -23,7 +49,7 @@ This report compares the numbered results of arXiv:2612.37749v1 with their Lean 
 | Lemma 9.1, Proposition 9.2, Propositions 11.1–11.2 | E, lead checked | complete |
 | §§13–17 | F, lead checked | complete |
 | §§36–42 | J, lead checked | complete |
-| Theorem (V₀), Lemma A.1, §§18–22 | G | not yet in this report |
+| Theorem (V₀), Lemma A.1, §§18–22 | G, lead checked | complete |
 | §§23–28 | H | in progress |
 | §§29–35 | I | in progress |
 
@@ -1102,6 +1128,323 @@ Checked with exact linear algebra mod 1000003 at a random g, testing 𝔟 + Ad(g
 GO 1.1, 1.7, 4.6, 6.5, 7.1–7.4, A.1.2 (arXiv v3); CTX 2.10, 3.1–3.3; LST 2.1, 4.1, 4.10–4.11, 4.26, 5.1, 5.7; CLZ 1.1; Bo 1.1; GH 3.1; BrP 2.3 (journal). The paper's description of [GO, Thm 1.1] is accurate for the asymptotic form, which GO state for G simply connected. [GO, A.1.2] does give the stated equivalence, for connected H. GO and CTX were read in arXiv versions; agreement with the published numbering was not checked.
 
 Not read: Kottwitz, Sansuc, Kaletha, Chernousov, Włodarczyk, Knop, Perrin, KKV, Zhang, Wieser, ELMW.
+
+## Theorem (V₀), Lemma A.1 and §§18–22: Theorem 18.1, Corollary 18.2, Remark 18.3, Corollary 18.4, Lemmas 19.1–19.2, Lemma 20.1, Definitions 21.1–21.2, Theorem 21.3, Corollary 21.4, Lemma 22.1
+
+**Readers.** Auditor G (Opus). Lead checked G-1, G-2, G-6, G-7 and G-8 against the register, the Lean types and the TeX, and checked the description of the manuscript and of `docs/Sources.md` in G-3. The comparison with the external formal statement, the description of its repository and the numerical test are single reader. They rest on fetched digests of those pages and not on the raw files.
+
+**Lead note on G-3.** The paper does disclose the dependence: the introduction says that case (G) uses (V₀) and that (S) and (H) do not, and the bibliography describes [56] as a Lean formalization. The finding is that neither the abstract nor Theorem 1 carries the condition, and that `docs/Sources.md` does not repeat the caveat about statement fidelity. Of all external inputs seen in this audit, this is the one on which most depends.
+
+Scope: TeX 5093–5984 and 10129–10241. The use of (V0) in §26 and §27 (TeX 6280–6485, 7886–8000) was read only to trace dependence and applicability. Register and Lean read at the audit worktree. No build was run.
+
+How external sources were read:
+- [56]/[75]: pages fetched from `github.com/openai/math` at `d8a83e95f278` (challenge file, `Vojta/Main.lean`, CONTENTS.md entry 383, `lean/docs/383.md`) and from `math.mit.edu/~drew/vojta`. The fetch tool returns a digest, not the raw file. The signature and definitions below were cross-checked over several separate queries, but not read byte for byte.
+- [V] (Vojta, CIME notes): text extracted from the author's PDF. Conjectures 22.5, 24.1, 24.3 and Remark 26.8 were read directly.
+
+---
+
+### Theorem (V0) — canonical height inequality on rational points
+Status: Lean coverage none. Rows `v0` (paper, open) and `vojta` (literature) have no Lean declaration. No Lean file mentions the inequality.
+
+Proves: nothing. Assumes: nothing yet, because no consumer exists (see G-1).
+
+#### The external input
+| Item | In the source | As used by the paper | Match |
+|---|---|---|---|
+| Declaration | `OAI.NumberTheory.Vojta.truncated_height_inequality`, described as Theorem A in `Main.lean` | TeX 10132–10143 | yes |
+| Ground field | any number field K | F | yes |
+| Variety | X smooth, proper, integral over K | smooth projective geometrically integral | yes, source is more general |
+| Divisor | ideal sheaf with étale-local normal crossings; empty product of parameters allowed | D = ∅ (unit ideal) | yes |
+| Line bundle | big: n^d ≤ C·h⁰(Lⁿ) for infinitely many n, d = dim X | very ample | yes, by the Hilbert polynomial |
+| Degree | r ≥ 1 fixed, [F(x):K] ≤ r, minimal field of definition | r = 1, F(x) = F | yes |
+| Exceptional set | ∃ proper closed Z ⊇ supp D, chosen before the two heights | E_V before the metrics | yes |
+| Constant | after Z and the heights, before the point and its field | O(1) may depend on metrics | yes |
+| Inequality | h_{K+D} ≤ log&#124;disc&#124;/[F′:ℚ] + N + ε h_A + C, each coefficient 1 or ε | h_K ≤ ε h_L + O(1) | yes: N = 0 for D = ∅, discriminant constant for F′ = F |
+| Height | (1/[F:ℚ])(Σ_w ord_w(e) log Nw − Σ_v mult(v) log‖e‖_v) | same formula, TeX 10209–10217 | yes, sign and complex multiplicity agree |
+
+Sign check by hand: for O(1) on Pⁿ with e dual to x₀ the formula gives Σ log max|x_i|, the usual positive height.
+
+Publication status: a Lean proof in a repository of machine-generated manuscripts which its own README calls raw research data. I found no refereed publication of it, in a limited search. Unconditional as a formal theorem: [75] reports only `propext`, `Classical.choice`, `Quot.sound` and agreement of several kernels. [75] also says explicitly that whether the formal statements say what the papers claim is not settled by its checks.
+
+[V, Conjecture 22.5(b)] is correctly cited. It is over k-rational points, with heights relative to k, for X smooth projective, D normal crossings and A ample, and Z depends only on X, D, A, ε. Taking D = 0 gives (V0). The bounded-degree versions are Conjectures 24.1(b) and 24.3(b).
+
+#### Dependence and circularity
+Chain read in the TeX: [56] Thm A → Lemma A.1 → (V0) → Lemma 26.2 (6338–6368) → Prop. 26.3 → Thm 23.1 (6380) → Prop. 27.1 (6404) → (21.2) → hypothesis of Thm 21.3 → Theorems 1 and 2 in (G) (7993–8000).
+
+- Results that depend on (V0): Lemma 26.2, Prop. 26.3, Thm 23.1, Prop. 27.1, and Theorems 1 and 2 in (G) when the quotient is not compact and the variety is not the one of Example 36.1.
+- Results that do not: Theorem 18.1 and its corollaries, §§19–20, Lemma 22.1, Theorem 21.3 itself (it takes (21.2) as hypothesis), Corollary 21.4, Prop. 36.2, all of (S) and (H).
+- Circularity: none found. (V0) is an external input. Its formal source reportedly depends only on the three standard axioms, so it assumes nothing from this paper. §§28–35 use only (21.2); a search of the cross-references there finds none to Lemma 26.2, Prop. 26.3, Thm 23.1 or Prop. 27.1 outside the final proof at 7993. §28 cites the argument of Lemma 23.2 (`lemm:atom`), which does not use (V0). The remark at 7983 that counting recovers the dual cone is a converse and is not used.
+
+Applicability in Lemma 26.2, checked: the component is geometrically integral because its rational points are dense. The resolution is smooth projective and fixed before x_*. The very ample bundle and its constant are fixed before ε. Lower bound 2 log x_* − O(1) against upper bound log x_* + O(1) contradicts density off E_V. So (V0) is used with the right quantifiers.
+
+Findings:
+
+- **[G-1] Theorems 1 and 2 do not depend on (V0) in the register** (major; register, circularity/dependence)
+  - Paper: TeX 313–316 and 7993–8000.
+  - Lean: none. Rows `theorem1` (Dependencies.tsv line 231), `theorem2` (230), `cusp-general` (234), `v0` (233), `vojta` (232), `period-comparison` (270).
+  - Issue: no row has `cusp-general` in its `requires` field, and only `cusp-general` requires `v0`. The transitive closures of `theorem1` (1103 rows), `theorem2` (1107) and `period-comparison` (895) contain none of `v0`, `vojta`, `cusp-general`. In (G), `Manin.PeriodComparison` (GroupFamily.lean:60), as used in `commonLimits_of_periodComparison` (FromGroup.lean:38) for compact sets in the interior of the dual cone, is the comparison (4.7) in hypothesis (2) of Prop. 4.3. The paper gets that from Theorem 21.3, whose hypothesis is (21.2). So a dependency query today reports the general (G) case as free of the height inequality. AGENTS.md line 16 asks for exactly this separation by case.
+  - Correction: split `theorem1` and `theorem2` by case. Add a row for Theorem 21.3 with `PeriodComparison` in (G) as its output. Add three alternative inputs to it: `cusp-general` (needs `v0`), `cusp-compact` (Cor. 21.4, no `v0`), `cusp-example` (Prop. 36.2, no `v0`).
+
+- **[G-2] The row `cusp-general` lists (V0) as its only input** (major; register, missing identification)
+  - Paper: TeX 5986–6485.
+  - Lean: none. Row `cusp-general`.
+  - Issue: Prop. 27.1 also uses Lemma 19.1 (weights of residual boxes, TeX 6445), Step 1 of Thm 18.1 (nonzero minor classes, 6393), Lemma 22.1 (minima against index, end of the proof) and Lemma 23.2. Through Theorem 23.1 it uses Lemmas 24.1–24.2, Lemma 25.1, Prop. 25.2, and the simultaneous resolution (Lemma 26.1, [Wlo]), plus Lang–Weil and [GL] bounds. Recording only `v0` makes proving (V0) look like the whole remaining task.
+  - Correction: one open row per numbered result of §§22–27, with `cusp-general` requiring all of them. Lemma 26.1 (integrality of the differentials on a resolution) feeding Prop. 25.2 looks like the riskiest of these.
+
+- **[G-3] The general semisimple case rests on an unrefereed formal source whose statement fidelity its verifier does not certify** (major; citation gap)
+  - Paper: abstract (TeX 226–230), Theorem 1 (324–331), 313–316, 5115–5119, 10129–10148.
+  - Lean: `vojta`; docs/Sources.md.
+  - Issue: the abstract and Theorem 1 state (G) without qualification. The introduction does disclose the use of (V0), but not that the source is a machine-generated formal proof. docs/Sources.md reports the kernel replay but omits the caveat in [75] that statement fidelity is a separate question. The reading in the table above supplies that comparison for this one theorem, at digest level. The external proof targets Lean 4.34.1, this project uses 4.19.0, so it cannot be imported now.
+  - Correction: in docs/Sources.md add the caveat and the comparison table. In the project keep (V0) as a visible hypothesis of the general (G) theorem, never as an axiom and never in (S), (H), Cor. 21.4 or Prop. 36.2. Suggested manuscript edit: say in Theorem 1 or directly after it that (G) in general depends on [56, Theorem A].
+
+- **[G-4] No Lean statement of (V0) exists, so its form is not fixed** (minor; missing identification)
+  - Paper: TeX 5122–5135.
+  - Lean: none. Row `v0`.
+  - Obligation: define the proposition with this quantifier order, for each number field F:
+    for all X smooth projective geometrically integral over F, L very ample, ε > 0, there is a closed E ≠ X such that for all adelic metrics on K_X and L there is C with h_K(x) ≤ ε·h_L(x) + C for all x ∈ X(F) outside E. Heights are logarithmic and relative to F (that is, [F:ℚ] times absolute).
+    Lemma 26.2 uses one fixed pair of metrics, so the weaker order "metrics, then E" would also suffice there. If that weaker form is adopted, the docs should say so. The needed objects (canonical bundle of a scheme, adelic metrics, heights) are not defined in the project for general X. This is the riskiest step.
+
+Checked and found consistent:
+- Every row of the table; the sign, the normalization and the discriminant term.
+- Trivial cases: P¹ (h_K = −2h), elliptic curves (h_K = O(1)), and dim X = 0 (E empty).
+- The dependency path in docs/Sources.md lines 42–55 agrees with the TeX.
+
+Not checked:
+- The external proof itself, its manuscript PDF, and [AAC] beyond its report page (its `Statement` is a conjunction of two definitions I did not read).
+- Raw bytes of the challenge file, hence the line numbers 161–183 and 252–262 quoted in the paper.
+
+---
+
+### Lemma A.1 — from bounded degree to relative heights
+Status: Lean coverage none. Related row `v0` (open); no row of its own.
+
+Proves: nothing. Assumes: nothing.
+
+Findings:
+
+- **[G-5] Lemma A.1 needs its own decomposition** (minor; register)
+  - Paper: TeX 10171–10241.
+  - Lean: none; `v0`.
+  - Obligations, in order:
+    1. The unit ideal has normal crossings, and its `count` is zero (the closure of the empty set is empty).
+    2. Existence of a log canonical bundle for D = ∅. The source picks it with `Classical.epsilon`, falling back to the unit bundle if no witness exists. So one must prove that Ω¹ is locally free of constant rank, that (O_X, 1) represents the divisor, and that the Weil predicate is invariant under isomorphism. TeX 10182–10185 gives the geometry but does not mention the choice.
+    3. Very ample implies big in the source's sense.
+    4. A proper model over all of O_F exists for each of K_X and L (closure in a product of projective spaces; O(1,−1) for a difference). A counting model exists.
+    5. The chosen heights satisfy the Weil predicate with one constant for all points and all fields of definition. The paper gets constant zero by taking e with stalk coordinate one. This is the step to do most carefully.
+    6. For x ∈ X(F) the minimal field is F itself (in the source, the bottom intermediate field of an algebraic closure, so a transport is needed).
+    7. Multiplication by [F:ℚ] turns ε h_L^abs into ε h_L and the discriminant term into log|d_F|.
+    8. Changing an adelic metric on X(F) costs O(1) and leaves E unchanged.
+  - Correction: split `v0` into rows for 1–8, or at least separate the metric comparison (5, 8) from the geometry (1–4, 6).
+
+No defect found in the manuscript proof.
+
+Checked and found consistent: the statement transcribed at 10150–10169 agrees with the source on every point in the table above; passing to a larger field is compatible with the degree normalization; ε is not rescaled by [F:ℚ].
+
+Not checked: nothing further.
+
+---
+
+### Theorem 18.1 — the effective cone in (G)
+Status: Lean coverage none. Row `generators` (paper, open, tag "§1, Thm 18.1") is narrower.
+
+Proves: nothing. The Lean consumers take consequences as hypotheses: `hgen` (cone in the closure of finitely many nonnegative combinations) and `hp` (a functional nonnegative on the generators) in `commonLimits_of_periodComparison`, FromGroup.lean:38.
+
+Findings:
+
+- **[G-6] The row `generators` does not contain the part of Theorem 18.1 that links admissible boxes to the dual cone** (major; missing identification)
+  - Paper: TeX 5217–5232, Definition 21.1 (5802–5826), 6393–6401, and 7950–7991.
+  - Lean: `PeriodComparison` is required on compact subsets of `interior (dualRegion C)`; rows `generators`, `period-comparison`.
+  - Issue: Definition 21.1 and (21.2) are stated with the forms in (18.4), that is, on Λ_ad. The Lean comparison is stated on the interior of the dual of the effective cone. Two different inclusions are needed:
+    (a) Eff(X)^∨ ⊆ Λ_ad (Step 1, easy: each C(w) is effective) turns an interior direction into positive margins for every form.
+    (b) Λ_ad ⊆ Eff(X)^∨ (Steps 2–4, hard: Kempf, Ramanan–Ramanathan) gives finite generation and the support bound.
+    `generators` records only finiteness and positivity.
+  - Obligation: add two rows, (a) as an input to `cusp-general`/Theorem 21.3, and (b) as the input to `generators` in (G). For (a) the statement is: for every factor i and every proper nonzero F-subspace W of Lie(G_i), Σ_j(σ_j(W) − r·e_j/d_i) D_j is effective and nonzero.
+
+Decomposition of (b), riskiest first: existence of an optimal cocharacter defined over F (Kempf); semistability of the lowest component under M; the character ξ is a positive combination of the δ_{Q′}; the valuation comparison with y = pk.
+
+No defect found in the manuscript proof.
+
+Checked and found consistent:
+- pole_j(w) = σ_j(W) − r c_j from A_j = s^{c_j}Ad(g) and the Smith form.
+- Direction of actions: (v·g)·h = v·(gh) for evaluation at 1; right invariance of the boundary is what Step 1 needs.
+- Sign in Steps 2–4: for p = λ(t), both ξ and every δ_{Q′} with Q′ ⊇ P_λ have positive order, and (18.6) follows with the stated sign.
+- P³ with PGL₂: c = 1, σ(W) from the standard matrix is 1, coefficient 2·1 − 1 = 1 ≥ 0. Example 36.1 gives coefficient −1 for the distinguished line, agreeing with TeX 8236.
+
+Not checked: [Kempf], [RRflag] at the source; Prop. 1.1, used for boundary representatives.
+
+---
+
+### Corollary 18.2 — two-sided compactifications
+Status: Lean coverage none; no row.
+Proves: nothing. Assumes: nothing.
+
+No defect found. The obligation is: if positive order of w·g at D held, it would hold for the span of all w·a, and the determinant of that representation would vanish on D while being the trivial character. This needs left invariance of each geometric boundary component (G connected).
+
+Checked and found consistent: (w·a)·g = w·(ag), so left translation is the right symmetry; semisimplicity gives determinant one.
+
+Not checked: nothing further.
+
+---
+
+### Remark 18.3 — computing the cone
+Status: Lean coverage none; no row. Not used in any proof I read.
+
+No defect found. Averaging over Galois maps Eff(X over F̄) onto Eff(X) rationally, which is what the last sentence needs.
+
+Checked and found consistent: the averaging statement above. Not checked: effectivity of the kernel computation.
+
+---
+
+### Corollary 18.4 — standard matrices for PGL_m
+Status: Lean coverage none; no row.
+Proves: nothing. Assumes: nothing.
+
+No defect found. This is elementary linear algebra over a discrete valuation ring and would be a cheap test of the definitions of σ_j.
+
+Obligation: for A primitive over a DVR with k = ord det A, and W an r-plane, the order of det(W)^m ⊗ det(F^m)^{−r} under g⁻¹ is −mσ^st + rk.
+
+Checked and found consistent:
+- det on Hom(F^m/W, W) is det(h_W)^m det(h)^{−r}; the right action inverts it, as printed.
+- m = 2: σ^st = k − e, so 2σ^st − k = k − 2e, as in the proof.
+- At most one F-line per boundary component can have a negative coefficient, since the reduction must have rank one.
+
+Not checked: nothing further.
+
+---
+
+### Lemma 19.1 — squarefree products of ideal norms
+Status: headline conditional theorem `Manin.unitary_scalar` (UnitaryScalar.lean:30), with positivity in `unitary_scalar_pos` (:23).
+
+Proves: for a finite family of number fields K_i, nonzero ideals q_i whose prime support is exactly the primes over S, any interval convention inside [1,2] and every tuple of narrow classes, the number of tuples with squarefree product of norms, divided by ∏X_i, tends to ∏ρ(q_i)(b_i − a_i) · ∏_{p∉S}(1 + n_p/p)∏_i ζ_{K_i,p}(1)⁻¹ as all X_i → ∞ independently. Uniformity over classes: `unitary_vary_classes`.
+
+Assumes: `NarrowGRS (q_i)` in degree ≥ 2 (literature). For positivity only: 0 < `fullZetaResidue (K_i)` in degree ≥ 2 (literature). Degree one is proved.
+
+Comparison with the paper: same statement. ρ_j(𝔫) in (19.1) equals `unitaryRayDensity` by `unitary_ray_residue`. n_p counts labels separately in both. The paper's single modulus 𝔫 becomes one ideal per field, which is more general.
+
+Findings:
+
+- **[G-7] Positivity of the zeta residue is an unregistered assumption in the §19 theorems** (minor; register)
+  - Paper: TeX 5496–5497 ("positive number").
+  - Lean: hypothesis `hp` in UnitaryScalar.lean:15, also UnitaryTupleBound.lean:32 (as `h`), UnitaryDivRatio.lean:12, UnitaryDivWeights.lean:13, UnitaryResidual.lean:13, UnitaryStrips.lean:14, UnitaryRayCount.lean:115. Rows `unitary-scalar-pos`, `unitary-ray-density`.
+  - Issue: the closures of `unitary-scalar-pos` and `unitary-ray-density` contain no open or literature row, so they look unconditional. The rows do depend on positivity of the residue. The repository already derives it from a registered input: `big_residue_pos` (BigArithmeticLaw.lean) from `OrdinaryZetaPole`.
+  - Correction: add `ordinary-zeta` to those rows, and supply `hp` by `big_residue_pos` at the point of use.
+
+- **[G-8] The crosswalk reports no Lean work on Lemmas 19.1 and 19.2** (minor; register)
+  - Lean: docs/InventoryCoverage.md lines 61–62 (count 0); row `unitary-scalar` (Dependencies.tsv line 2781) has source "§19" though its description says Lemma 19.1.
+  - Issue: the crosswalk matches the source field only. Nothing outside §19 requires `unitary-scalar`, and no application row names Lemma 19.1, so its use in Prop. 27.1, Theorem 33.1 and Prop. 35.1 is not recorded either. The prefix `unitary-` on these rows is unrelated to unitary groups.
+  - Correction: set the source of `unitary-scalar`, `unitary-scalar-pos` and `unitary-vary-classes` to "Lemma 19.1", and those of the prescription, ratio, strip and enlarged-box rows to "(19.3)" or "Lemma 19.2". Make `cusp-general` and the future Theorem 21.3 row require them.
+
+Checked and found consistent:
+- Constant, by a small computation: fields ℚ and ℚ(i), S = {2}, class 1 mod 4 in ℚ, N = 4000, intervals [1,2]. Count 870332, prediction 872579.5, ratio 0.997.
+- Error exponent 1 − 1/([F:ℚ] n_j) in (19.1) is 1 − 1/[F_j:ℚ].
+- The divisibility weight (19.3) is `unitary_div_weights`; the bound O(1 + ν log B) is `unitary_log_weight`. Both match the text.
+
+Not checked: [GRS, Theorem 1] at the source (belongs to Lemma 3.3).
+
+---
+
+### Lemma 19.2 — marked prime windows
+Status: partial. Ingredients only; no theorem states part (1) or part (2).
+
+Proves (all under `NarrowGRS`, most with `hp`):
+- ratio of normalizations after division: `unitary_ratio`, `unitary_ratio_prior`;
+- endpoint strips, mass Cδ + o(1): `unitary_strip_relative`;
+- mass of enlarged divided boxes: `unitary_enlarged_bound`, `unitary_enlarged_unused`;
+- window counts and reciprocal sums under `UnitaryChebotarev`: `unitary_split_window_ratio`, `unitary_split_window_mass`;
+- primes with trivial class under `UnitaryArtin`: `unitary_marking_primes`.
+
+Still missing: the marked measure, its density ϑ, both moments, the forgetting and reinsertion identities, the two domination bounds and the growing-list version. docs/ArithmeticQueue.md items A50–A56 describe these; no progress entry for them exists on this branch.
+
+Findings: none beyond G-8.
+
+Riskiest obligation: the second moment of ϑ for a growing list, uniformly, including the extra term from a repeated divisor in one window, and prior divisions.
+
+No defect found in the manuscript proof.
+
+Checked and found consistent:
+- E(ϑ) = 1 + o(1) and E(ϑ²) ≤ (1+o(1))∏(1 + 1/m(W)).
+- On 𝒰 each retained mark costs at most 2/m(W), so the constant is 2^h.
+- The measure υ: inserting 1 ≤ 2x_W/p_W produces exactly the displayed factor x_W m(I_W)/m(W), and its total mass is bounded because Σ_I m(I) = m(W).
+
+Not checked: [TZ, (1.2)] and the reciprocity reference at the source.
+
+---
+
+### Lemma 20.1 — characters at retained contacts
+Status: Lean coverage none; no row with this tag (searched source tags §20, Lemma 20.1, (20.*)).
+Proves: nothing. Assumes: nothing.
+
+No defect found.
+
+Obligations:
+1. At a retained contact, χ_v(g_v) = χ_j(𝔭). This needs Step 3 of Lemma 3.2 and one fixed sign convention relating the residue, the uniformizer and reciprocity. The sign is the riskiest part.
+2. Two lifts differ by a class in Ш¹, which lies in Br_e(X), so residues agree.
+3. All χ_j are principal exactly when the lift lies in Br_e(X), by (18.2).
+
+Checked and found consistent: 2 and 3; also #𝒜_X = β(X)/s_G.
+
+Not checked: [LTT, Theorem 2.9 and (2.12)] and [Sansuc] at the source.
+
+---
+
+### Definitions 21.1 and 21.2 — admissible boxes and depth
+Status: Lean coverage none. A search of `Manin/*.lean` for admissible boxes, successive minima, parabolics and cusp depth finds no related definition. (`Manin.admissible` in SliceAdmissible.lean is a different notion.)
+
+No defect found.
+
+Obligations: definitions must keep ζ, classes, intervals, exceptional cosets and level fixed while scales vary, and (21.2) must be uniform in admissible scales. λ_i must be shown Γ_s-stable. Only finitely many distinct forms occur, which needs 0 ≤ σ_j(W) ≤ e_j.
+
+Checked and found consistent:
+- The frame identity: (1, g_fin) is represented by z = Y₀, and z → zγ is the correct ambiguity for Ad(g) acting on Λ_{i,s}.
+- Depth is positive when a short vector exists.
+
+Not checked: nothing further.
+
+---
+
+### Theorem 21.3 — counting from sublinear depth
+Status: Lean coverage none. Related row `cusp-general` is its hypothesis, not its proof. `period-comparison` is its intended output in (G) but is not linked to it (G-1).
+
+Proves: nothing. Assumes: nothing.
+
+Findings: covered by G-1 and G-6.
+
+Obligation: from (21.2), prove `Manin.PeriodComparison` for compact sets in the interior of the dual cone with mean `comparisonMean`. This is §§28–35 entire. A natural split: Theorem 33.1, then the box equidistribution of Prop. 34.1, then Prop. 35.1.
+
+Checked and found consistent: no use of (V0) in the proof; the bound on sup_t of the smoothed sums, hypothesis (1) of Prop. 4.3, comes from volume estimates and boundedness, not from (21.2).
+
+Not checked: the proofs in §§28–34, outside my assignment.
+
+---
+
+### Corollary 21.4 — anisotropic factors
+Status: Lean coverage none; no row.
+Proves: nothing. Assumes: nothing.
+
+No defect found. Independent of (V0): compactness bounds λ_i below, so depth is bounded and (21.2) is trivial.
+
+Obligations: compactness of [G] for F-anisotropic factors (Borel–Harish-Chandra, Mostow–Tamagawa) as a literature row; positivity and continuity of λ_i on the quotient; the simplex volume.
+
+Checked and found consistent: the formula for α with dt = i_G⁻¹∏dt_j. For a quaternion form of PGL₂ in P³: b = 1, i_G = 2, κ = 2, so α = 1/4, the value for P³. The analogous computation reproduces 1/12 for Example 36.1 with effective generators of weight 4 and 3.
+
+Not checked: nothing further.
+
+---
+
+### Lemma 22.1 — frame minima and the boundary lattice
+Status: Lean coverage none; no row.
+Proves: nothing. Assumes: nothing.
+
+No defect found.
+
+Obligations: the lattice for λ_i(x) is F^d ∩ Ad(g_fin)∏O_w^d; an integer of house ≪ 𝓘^{1/(d[F:ℚ])} multiplies it into M; Minkowski's second theorem over F. A text search of a Mathlib v4.19.0 checkout for successive minima finds nothing, so the second theorem needs its own proof or a literature row ([Cassels, VIII.4.3, Theorem V]).
+
+Checked and found consistent:
+- Index 𝓘 = ∏p^{d c_j}, so the multiplying ideal has norm 𝓘^{1/d}.
+- Product of minima ≍ 𝓘^{1/[F:ℚ]}.
+- The consequence used at 6478: −log λ_i ≤ (d−1)max g_r/[F:ℚ] + O(1) follows from both parts with that sign.
+
+Not checked: [Cassels] at the source.
 
 ## §§36–42: Example 36.1, Proposition 36.2, Corollary 37.1, Examples 37.2–37.4, Lemma 38.1, Corollaries 38.2, 39.1, Remark 39.2, Corollaries 40.1, 41.1, Theorem 42.1, Propositions 42.2–42.3
 
