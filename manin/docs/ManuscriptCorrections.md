@@ -122,6 +122,14 @@ These entries do **not** assert that the mathematical conclusions are false. The
 
 ## Open mathematical questions
 
+### MC-18 · State the normalized bump mean in Proposition 15.1
+
+- **Location:** v1 §15, p. 76, in the passage from the period sum (15.1) to the comparison mean (4.4).
+- **Evidence and status:** The [iPad homogeneous-application audit](IpadHomApplicationAudit.md) distinguishes the integral of the periodized bump over the quotient from a pointwise period identity. For a normalized nonnegative compactly supported bump, unfolding gives mean one; this and the index-one calculation are separate inputs to the conditional complex-test comparison. The audit found no numerical error in v1. This is an explanatory recommendation.
+- **Proposed manuscript action:** State explicitly that the normalized quantity is the **mean** of the periodized bump, obtained by unfolding its total integral. Keep the proof of the actual unfolding identity (15.1), the real period limit and the index-one identification separate.
+- **Formalization:** `hom-bump-mean`, `hom-unfold-application`, and `hom-index-one` remain open. The complex-test reduction assumes these application inputs.
+
+
 ### MC-11 · State the fixed-system root-product argument
 
 - **Location:** v1 TeX lines 7312–7320, [Lemma 31.2](https://arxiv.org/pdf/2612.37749v1#page=120).

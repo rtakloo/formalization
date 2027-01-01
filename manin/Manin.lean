@@ -970,3 +970,7 @@ import Manin.UnitaryContactExpansion
 import Manin.HomPeriodComplexHeight
 import Manin.ReferenceFiniteLower
 import Manin.UnitaryContactBoxBridge
+import Manin.UnitaryContactBox
+import Manin.UnitaryContactExhaustion
+import Manin.HomComparisonComplexHeight
+import Manin.EntropyAttainedFiber
