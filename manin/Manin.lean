@@ -945,6 +945,7 @@ import Manin.UnitaryActualInactive
 import Manin.UnitaryMarkInitial
 import Manin.EntropyAuxiliarySample
 import Manin.EntropyPositiveSupport
+import Manin.EntropyRecordDeterminacy
 import Manin.HomBrauerBridge
 import Manin.UnitaryActualCuspWeights
 import Manin.UnitaryActualVolume
