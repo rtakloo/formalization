@@ -2872,7 +2872,17 @@ run_cmd do
     `Manin.hom_model_domain,
     `Manin.hom_model_map,
     `Manin.hom_model_haar,
-    `Manin.hom_model_unfolding]
+    `Manin.hom_model_unfolding,
+    `Manin.unitary_mark_final_norm,
+    `Manin.unitary_mark_final_box_collision,
+    `Manin.unitary_actual_mix_margins,
+    `Manin.unitary_actual_mix_cover_margins,
+    `Manin.unitary_cyclic_restriction,
+    `Manin.unitary_cyclic_restrictions,
+    `Manin.unitary_contact_class_eval,
+    `Manin.unitary_contact_class_eq,
+    `Manin.unitary_contact_class_factor,
+    `Manin.unitary_contact_class_box]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
