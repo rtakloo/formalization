@@ -208,3 +208,5 @@ import Manin.UnitaryActualTorusCharacters
 import Manin.UnitaryActualTorusWindows
 import Manin.UnitaryActualTorusRows
 import Manin.UnitaryActualTorusProduct
+import Manin.UnitaryActualTorusFourier
+import Manin.UnitaryActualTorusQuotientTest

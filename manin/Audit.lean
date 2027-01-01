@@ -1929,3 +1929,19 @@ run_cmd do
 #print axioms Manin.unitary_torus_product
 #check Manin.unitary_torus_box
 #print axioms Manin.unitary_torus_box
+#check Manin.unitary_torus_fourier_orthogonality
+#print axioms Manin.unitary_torus_fourier_orthogonality
+#check Manin.unitary_torus_fourier_coeff
+#print axioms Manin.unitary_torus_fourier_coeff
+#check Manin.unitary_torus_fourier_haar
+#print axioms Manin.unitary_torus_fourier_haar
+#check Manin.unitary_torus_fourier_scale
+#print axioms Manin.unitary_torus_fourier_scale
+#check Manin.unitary_torus_fourier_measure
+#print axioms Manin.unitary_torus_fourier_measure
+#check Manin.unitary_torus_fourier_brauer
+#print axioms Manin.unitary_torus_fourier_brauer
+#check Manin.unitary_torus_quotient_test
+#print axioms Manin.unitary_torus_quotient_test
+#check Manin.unitary_torus_quotient_measure
+#print axioms Manin.unitary_torus_quotient_measure
