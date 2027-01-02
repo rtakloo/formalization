@@ -2939,3 +2939,132 @@ run_cmd do
 #print axioms Manin.unitary_bg_contradiction
 #check Manin.unitary_dyadic_pair_of_bg
 #print axioms Manin.unitary_dyadic_pair_of_bg
+#check Manin.unitary_square_image_half
+#print axioms Manin.unitary_square_image_half
+#check Manin.unitary_finite_field_square_image_half
+#print axioms Manin.unitary_finite_field_square_image_half
+#check Manin.unitary_nontrivial_add_character_scaling_injective
+#print axioms Manin.unitary_nontrivial_add_character_scaling_injective
+#check Manin.unitary_finite_field_character_orbit_half
+#print axioms Manin.unitary_finite_field_character_orbit_half
+#check Manin.unitary_root_weights_card_le_dimension
+#print axioms Manin.unitary_root_weights_card_le_dimension
+#check Manin.unitary_root_orbit_dimension_bound
+#print axioms Manin.unitary_root_orbit_dimension_bound
+#check Manin.unitary_square_scaling_orbit_card
+#print axioms Manin.unitary_square_scaling_orbit_card
+#check Manin.unitary_irrep_dimension_of_root_detection
+#print axioms Manin.unitary_irrep_dimension_of_root_detection
+#check Manin.unitary_finite_field_root_dimension
+#print axioms Manin.unitary_finite_field_root_dimension
+#check Manin.unitary_two_root_weights_independent
+#print axioms Manin.unitary_two_root_weights_independent
+#check Manin.unitary_joint_eigenvectors_linearIndependent
+#print axioms Manin.unitary_joint_eigenvectors_linearIndependent
+#check Manin.unitary_mul_character_scaling_injective
+#print axioms Manin.unitary_mul_character_scaling_injective
+#check Manin.unitary_mul_character_square_orbit_half
+#print axioms Manin.unitary_mul_character_square_orbit_half
+#check Manin.unitary_mul_character_root_dimension
+#print axioms Manin.unitary_mul_character_root_dimension
+#check Manin.unitary_root_trivial_on_normal_closure
+#print axioms Manin.unitary_root_trivial_on_normal_closure
+#check Manin.unitary_root_detected_of_nontrivial_normal_action
+#print axioms Manin.unitary_root_detected_of_nontrivial_normal_action
+#check Manin.unitary_nontrivial_weight_of_eigenbasis
+#print axioms Manin.unitary_nontrivial_weight_of_eigenbasis
+#check Manin.unitary_eigenbasis_weight_character_law
+#print axioms Manin.unitary_eigenbasis_weight_character_law
+#check Manin.unitary_nontrivial_character_of_eigenbasis
+#print axioms Manin.unitary_nontrivial_character_of_eigenbasis
+#check Manin.unitary_projection_left_convolution
+#print axioms Manin.unitary_projection_left_convolution
+#check Manin.unitary_projection_right_invariant
+#print axioms Manin.unitary_projection_right_invariant
+#check Manin.unitary_projection_idempotent
+#print axioms Manin.unitary_projection_idempotent
+#check Manin.unitary_projection_complement_kernel
+#print axioms Manin.unitary_projection_complement_kernel
+#check Manin.unitary_projection_inner_identity
+#print axioms Manin.unitary_projection_inner_identity
+#check Manin.unitary_projection_complement_l2_le
+#print axioms Manin.unitary_projection_complement_l2_le
+#check Manin.unitary_projection_right_translate
+#print axioms Manin.unitary_projection_right_translate
+#check Manin.unitary_projection_kernel_right_stable
+#print axioms Manin.unitary_projection_kernel_right_stable
+#check Manin.unitary_convolution_right_form
+#print axioms Manin.unitary_convolution_right_form
+#check Manin.unitary_projection_right_convolution
+#print axioms Manin.unitary_projection_right_convolution
+#check Manin.unitary_convolution_pointwise_cs
+#print axioms Manin.unitary_convolution_pointwise_cs
+#check Manin.unitary_left_convolution_matrix_entry
+#print axioms Manin.unitary_left_convolution_matrix_entry
+#check Manin.unitary_left_convolution_hs_square
+#print axioms Manin.unitary_left_convolution_hs_square
+#check Manin.unitary_left_convolution_linear_hs_square
+#print axioms Manin.unitary_left_convolution_linear_hs_square
+#check Manin.unitary_hs_multiplicity_operator_bound
+#print axioms Manin.unitary_hs_multiplicity_operator_bound
+#check Manin.unitary_triple_of_spectral_l2
+#print axioms Manin.unitary_triple_of_spectral_l2
+#check Manin.unitary_spectral_l2_of_hs_multiplicity
+#print axioms Manin.unitary_spectral_l2_of_hs_multiplicity
+#check Manin.unitary_triple_of_hs_multiplicity
+#print axioms Manin.unitary_triple_of_hs_multiplicity
+#check Manin.unitary_dyadic_triple_of_multiplicity
+#print axioms Manin.unitary_dyadic_triple_of_multiplicity
+#check Manin.unitary_commuting_eigenspace_stable
+#print axioms Manin.unitary_commuting_eigenspace_stable
+#check Manin.unitary_commuting_eigenspace_finrank_lower
+#print axioms Manin.unitary_commuting_eigenspace_finrank_lower
+#check Manin.unitary_diagonal_eigen_square_le_trace
+#print axioms Manin.unitary_diagonal_eigen_square_le_trace
+#check Manin.unitary_diagonal_hs_operator_square
+#print axioms Manin.unitary_diagonal_hs_operator_square
+#check Manin.unitary_selfadjoint_eigenbasis_hs_operator_square
+#print axioms Manin.unitary_selfadjoint_eigenbasis_hs_operator_square
+#check Manin.unitary_left_convolution_adjoint_sum
+#print axioms Manin.unitary_left_convolution_adjoint_sum
+#check Manin.unitary_left_convolution_gram_symmetric
+#print axioms Manin.unitary_left_convolution_gram_symmetric
+#check Manin.unitary_left_convolution_gram_nonneg
+#print axioms Manin.unitary_left_convolution_gram_nonneg
+#check Manin.unitary_left_convolution_gram_trace
+#print axioms Manin.unitary_left_convolution_gram_trace
+#check Manin.unitary_gram_linear_pointmass_trace
+#print axioms Manin.unitary_gram_linear_pointmass_trace
+#check Manin.unitary_trace_eq_basis_diagonal
+#print axioms Manin.unitary_trace_eq_basis_diagonal
+#check Manin.unitary_trace_eq_eigenvalue_sum
+#print axioms Manin.unitary_trace_eq_eigenvalue_sum
+#check Manin.unitary_gram_linear_trace
+#print axioms Manin.unitary_gram_linear_trace
+#check Manin.unitary_gram_eigenbasis_trace
+#print axioms Manin.unitary_gram_eigenbasis_trace
+#check Manin.unitary_positive_eigen_le_trace
+#print axioms Manin.unitary_positive_eigen_le_trace
+#check Manin.unitary_positive_diagonal_trace_operator_square
+#print axioms Manin.unitary_positive_diagonal_trace_operator_square
+#check Manin.unitary_positive_diagonal_trace_operator_square_on
+#print axioms Manin.unitary_positive_diagonal_trace_operator_square_on
+#check Manin.unitary_left_convolution_square_of_gram_eigenbasis
+#print axioms Manin.unitary_left_convolution_square_of_gram_eigenbasis
+#check Manin.unitary_euclidean_orthonormal_parseval
+#print axioms Manin.unitary_euclidean_orthonormal_parseval
+#check Manin.unitary_euclidean_orthonormal_eigen_quadratic
+#print axioms Manin.unitary_euclidean_orthonormal_eigen_quadratic
+#check Manin.unitary_euclidean_orthonormal_eigen_bound_on
+#print axioms Manin.unitary_euclidean_orthonormal_eigen_bound_on
+#check Manin.unitary_gram_euclidean_quadratic
+#print axioms Manin.unitary_gram_euclidean_quadratic
+#check Manin.unitary_gram_euclidean_trace
+#print axioms Manin.unitary_gram_euclidean_trace
+#check Manin.unitary_gram_euclidean_eigen_nonneg
+#print axioms Manin.unitary_gram_euclidean_eigen_nonneg
+#check Manin.unitary_left_convolution_square_of_orthonormal_gram
+#print axioms Manin.unitary_left_convolution_square_of_orthonormal_gram
+#check Manin.unitaryLeftConvolutionLinear
+#check Manin.unitaryGramLinear
+#check Manin.unitaryGramEuclidean

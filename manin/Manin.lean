@@ -295,6 +295,11 @@ import Manin.UnitaryDyadicBracketWidth
 import Manin.UnitaryDyadicLayerPropagation
 import Manin.UnitaryDyadicFlattenSymmetrize
 import Manin.UnitaryDyadicFlattenContradiction
+import Manin.UnitaryDyadicRootOrbitDimension
+import Manin.UnitaryDyadicRootWeightIndependence
+import Manin.UnitaryDyadicRootDetection
+import Manin.UnitaryGowersTriple
+import Manin.UnitarySpectralMultiplicity
 import Manin.UnitaryWholePole
 import Manin.UnitaryWholeTranslate
 import Manin.UnitaryHeckeTypes
