@@ -2297,3 +2297,39 @@ run_cmd do
 #print axioms Manin.unitary_mark_initial_union
 #check Manin.unitary_mark_initial_complement
 #print axioms Manin.unitary_mark_initial_complement
+#check Manin.UnitaryPlaceWeights
+#print axioms Manin.UnitaryPlaceWeights
+#check Manin.unitaryRestrictSample
+#print axioms Manin.unitaryRestrictSample
+#check Manin.unitaryActiveContacts
+#print axioms Manin.unitaryActiveContacts
+#check Manin.unitaryContactDepthLaw
+#print axioms Manin.unitaryContactDepthLaw
+#check Manin.unitaryDeletionDepth
+#print axioms Manin.unitaryDeletionDepth
+#check Manin.unitaryContactJointLaw
+#print axioms Manin.unitaryContactJointLaw
+#check Manin.unitary_restrict_sample_sum
+#print axioms Manin.unitary_restrict_sample_sum
+#check Manin.unitary_active_contacts
+#print axioms Manin.unitary_active_contacts
+#check Manin.unitary_mark_deleted_contacts
+#print axioms Manin.unitary_mark_deleted_contacts
+#check Manin.unitary_mark_contact_tail
+#print axioms Manin.unitary_mark_contact_tail
+#check Manin.unitary_mark_contact_marginals
+#print axioms Manin.unitary_mark_contact_marginals
+#check Manin.unitary_mark_contact_complement
+#print axioms Manin.unitary_mark_contact_complement
+#check Manin.unitaryMarkGood
+#print axioms Manin.unitaryMarkGood
+#check Manin.unitaryMarkActiveSlots
+#print axioms Manin.unitaryMarkActiveSlots
+#check Manin.unitary_mark_good_initial
+#print axioms Manin.unitary_mark_good_initial
+#check Manin.unitary_mark_good_final
+#print axioms Manin.unitary_mark_good_final
+#check Manin.unitary_mark_restoration_cost
+#print axioms Manin.unitary_mark_restoration_cost
+#check Manin.unitary_mark_transition_witness
+#print axioms Manin.unitary_mark_transition_witness

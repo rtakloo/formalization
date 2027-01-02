@@ -254,3 +254,5 @@ import Manin.UnitaryContinuousH2Boundary
 import Manin.UnitaryResidueDetection
 import Manin.UnitaryActualCuspSelect
 import Manin.UnitaryMarkDiagonal
+import Manin.UnitaryMarkMarginals
+import Manin.UnitaryMarkTransition
