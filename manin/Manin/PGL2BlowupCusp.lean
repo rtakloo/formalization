@@ -1633,6 +1633,38 @@ theorem pgl2_cusp_padic_valuation_one_line_count (p : ℕ) [Fact p.Prime] :
   rw [pgl2_cusp_padic_valuation_one_line_image,
     Set.ncard_coe_Finset, pgl2_cusp_all_chart_line_count]
 
+/-- A left `GL₂(ℤ_p)` unit sends every displayed reduced line to another
+displayed reduced line through its residue linear map. Realize the input
+line by an exact-`p` matrix, then remove the new determinant unit on the
+right. The theorem constructs the finite line endomap, not a Haar law. -/
+theorem pgl2_cusp_padic_left_unit_preserves_lines (p : ℕ) [Fact p.Prime]
+    (l : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hl : IsUnit l)
+    (L : Submodule (ZMod p) (Fin 2 → ZMod p))
+    (hL : L ∈ pgl2CuspAllChartLines p) :
+    L.map (Matrix.toLin' (l.map PadicInt.toZMod)) ∈
+      pgl2CuspAllChartLines p := by
+  have hs : L ∈ {M : Submodule (ZMod p) (Fin 2 → ZMod p) |
+      ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+        g.det = (p : ℤ_[p]) ∧
+          M = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} := by
+    rw [pgl2_cusp_padic_exact_prime_line_image]
+    exact hL
+  obtain ⟨g, hg, hrange⟩ := hs
+  have hu : IsUnit l.det := (Matrix.isUnit_iff_isUnit_det l).mp hl
+  have hdet : (l * g).det = (p : ℤ_[p]) * (hu.unit : ℤ_[p]) := by
+    rw [Matrix.det_mul, hg, hu.unit_spec]
+    ring
+  obtain ⟨k, hk, hkdet⟩ :=
+    pgl2_cusp_det_unit_factor_normalize (p : ℤ_[p]) hu.unit (l * g) hdet
+  have hm := pgl2_cusp_padic_reduced_range_in_chart_lines p ((l * g) * k) hkdet
+  have hr := pgl2_cusp_padic_reduced_column_range_right p (l * g) k hk
+  have hmg : LinearMap.range (Matrix.toLin' ((l * g).map PadicInt.toZMod)) ∈
+      pgl2CuspAllChartLines p := by
+    rw [← hr]
+    exact hm
+  rw [hrange, ← pgl2_cusp_padic_reduced_column_range_left]
+  exact hmg
+
 /-- An invariant, normalized weight on the actual finite family of p-adic
 matrix line labels is uniform. Left transitivity proves equal weights; the
 `p+1` count fixes their value. Identifying `weight` with a quotient Haar
