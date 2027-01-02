@@ -633,6 +633,65 @@ theorem pgl2_cusp_reduce_det_prime (p : ℕ) [Fact p.Prime]
     have hdivNat : p ∣ 1 := by exact_mod_cast hdiv
     exact (Fact.out : p.Prime).ne_one (Nat.dvd_one.mp hdivNat)
 
+/-- A nonzero singular two-by-two matrix over the prime residue field has
+one-dimensional column image. -/
+theorem pgl2_cusp_singular_range_finrank (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) (ZMod p))
+    (hdet : g.det = 0) (hg : g ≠ 0) :
+    Module.finrank (ZMod p) (LinearMap.range (Matrix.toLin' g)) = 1 := by
+  let f := Matrix.toLin' g
+  have hfdet : LinearMap.det f = 0 := by
+    exact (LinearMap.det_toLin' g).trans hdet
+  have hrlt : LinearMap.range f < ⊤ :=
+    LinearMap.range_lt_top_of_det_eq_zero hfdet
+  have hlt : Module.finrank (ZMod p) (LinearMap.range f) < 2 := by
+    simpa [Module.finrank_fin_fun] using Submodule.finrank_lt hrlt.ne
+  have hrne : LinearMap.range f ≠ ⊥ := by
+    intro hzero
+    have hfzero : f = 0 := LinearMap.range_eq_bot.mp hzero
+    apply hg
+    apply Matrix.toLin'.injective
+    simpa [f] using hfzero
+  have hpos : 0 < Module.finrank (ZMod p) (LinearMap.range f) := by
+    by_contra hn
+    have hzero : Module.finrank (ZMod p) (LinearMap.range f) = 0 := by omega
+    exact hrne (Submodule.finrank_eq_zero.mp hzero)
+  change Module.finrank (ZMod p) (LinearMap.range f) = 1
+  omega
+
+/-- Determinant exactly `p` gives a one-dimensional reduced column image
+for an arbitrary integral matrix, before identifying its particular line. -/
+theorem pgl2_cusp_reduce_prime_range_finrank (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ)) :
+    Module.finrank (ZMod p)
+      (LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p g))) = 1 := by
+  obtain ⟨hd, hn⟩ := pgl2_cusp_reduce_det_prime p g hdet
+  exact pgl2_cusp_singular_range_finrank p _ hd hn
+
+/-- Every integral two-by-two matrix of determinant exactly `p` reduces to
+one of the explicit projective residue lines. This does not identify the
+full integral lattice or the local PGL₂ right coset. -/
+theorem pgl2_cusp_reduce_prime_range_in_chart_lines (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ)) :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p g)) ∈
+      pgl2CuspAllChartLines p := by
+  let L := LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p g))
+  have hrank : Module.finrank (ZMod p) L = 1 :=
+    pgl2_cusp_reduce_prime_range_finrank p g hdet
+  have hne : L ≠ ⊥ := by
+    intro he
+    rw [he] at hrank
+    simp at hrank
+  obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  have hle : ((ZMod p) ∙ v) ≤ L :=
+    (Submodule.span_singleton_le_iff_mem v L).mpr hv
+  have heq : ((ZMod p) ∙ v) = L :=
+    Submodule.eq_of_le_of_finrank_eq hle
+      ((finrank_span_singleton hv0).trans hrank.symm)
+  change L ∈ pgl2CuspAllChartLines p
+  rw [← heq]
+  exact pgl2_cusp_nonzero_span_in_chart_lines p v hv0
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
