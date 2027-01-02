@@ -2771,3 +2771,17 @@ run_cmd do
 #print axioms Manin.unitary_hecke_root_index_lifts
 #check Manin.unitary_hecke_evaluation_of_haar
 #print axioms Manin.unitary_hecke_evaluation_of_haar
+#check Manin.unitary_hecke_haar_twist
+#print axioms Manin.unitary_hecke_haar_twist
+#check Manin.unitary_hecke_haar_push
+#print axioms Manin.unitary_hecke_haar_push
+#check Manin.unitary_whole_wedge_coord_ne_zero
+#print axioms Manin.unitary_whole_wedge_coord_ne_zero
+#check Manin.unitary_whole_wedge_house
+#print axioms Manin.unitary_whole_wedge_house
+#check Manin.unitary_whole_coordinate_norm
+#print axioms Manin.unitary_whole_coordinate_norm
+#check Manin.unitary_whole_wedge_cleared_house
+#print axioms Manin.unitary_whole_wedge_cleared_house
+#check Manin.unitary_whole_wedge_pole_strict
+#print axioms Manin.unitary_whole_wedge_pole_strict

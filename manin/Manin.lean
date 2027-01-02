@@ -297,3 +297,5 @@ import Manin.UnitaryWholeWedgeTransport
 import Manin.UnitaryWholeBlockStep
 import Manin.UnitaryHouseMatrixBox
 import Manin.UnitaryHeckeHaarApplication
+import Manin.UnitaryHeckeHaarPush
+import Manin.UnitaryWholeWedgeHouse

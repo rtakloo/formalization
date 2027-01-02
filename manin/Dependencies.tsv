@@ -2133,3 +2133,10 @@ unitary-hecke-double-average	lemma	checked	§31	Manin.unitary_hecke_double_avera
 unitary-hecke-haar-lift	lemma	checked	§31	Manin.unitary_hecke_haar_lift	unitary-hecke-double-average	Lift the conjugated compact average to the covering action
 unitary-hecke-root-index-lifts	lemma	checked	§31	Manin.unitary_hecke_root_index_lifts	unitary-hecke-haar-exceptional-mass	Separate root translates through explicit integral-lift data
 unitary-hecke-evaluation-of-haar	reduction	checked	§31	Manin.unitary_hecke_evaluation_of_haar	unitary-hecke-haar-lift,unitary-hecke-root-index-lifts,unitary-hecke-centered-orbit,unitary-hecke-evaluation	Apply the fixed-factor Haar centered orbit binder to pointwise evaluation
+unitary-hecke-haar-twist	lemma	checked	§31	Manin.unitary_hecke_haar_twist	-	Continuous compact covering-group automorphisms preserve normalized Haar
+unitary-hecke-haar-push	reduction	checked	§31	Manin.unitary_hecke_haar_push	-	Push product Haar through a surjective split level map using left invariance and uniqueness
+unitary-whole-wedge-coord-ne-zero	lemma	checked	§28	Manin.unitary_whole_wedge_coord_ne_zero	-	Find a nonzero ordered exterior coordinate of an independent generator wedge
+unitary-whole-wedge-house	lemma	checked	§28	Manin.unitary_whole_wedge_house	-	Lift ordered wedge minors to integers with a factorial house bound
+unitary-whole-coordinate-norm	lemma	checked	§28	Manin.unitary_whole_coordinate_norm	-	Bound the nonzero integer norm of an integral coordinate by its house to the field degree
+unitary-whole-wedge-cleared-house	reduction	checked	§28	Manin.unitary_whole_wedge_cleared_house	unitary-whole-wedge-ne-zero,unitary-whole-wedge-coord-ne-zero,unitary-whole-wedge-house,unitary-whole-coordinate-norm	Clear a frame operator denominator and bound the transformed wedge and its nonzero integer norm
+unitary-whole-wedge-pole-strict	reduction	checked	§28	Manin.unitary_whole_wedge_pole_strict	unitary-whole-wedge-cleared-house,unitary-whole-pole-strict	Derive strict pole improvement from local ideal membership and norm separation of the cleared transformed wedge
