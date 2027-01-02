@@ -397,6 +397,87 @@ theorem pgl2_cusp_reduced_line_right_iff (p : ℕ) (t u : ℤ) :
       simpa only [Int.cast_sub] using hz
     exact (sub_eq_zero.mp hz').symm
 
+/-- The second explicit determinant-`p` chart gives the vertical line
+after reduction. -/
+def pgl2CuspVerticalChart (p : ℕ) : Matrix (Fin 2) (Fin 2) ℤ :=
+  !![(p : ℤ), 0; 0, 1]
+
+theorem pgl2_cusp_vertical_chart_basis (p : ℕ) :
+    pgl2CuspVerticalChart p = pgl2CuspBasis 1 p 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspVerticalChart, pgl2CuspBasis]
+
+/-- The vertical integral chart has precisely the column condition `p∣x`. -/
+theorem pgl2_cusp_vertical_chart_lattice (p : ℕ) (x y : ℤ) :
+    (fun i : Fin 2 => if i = 0 then x else y) ∈
+      LinearMap.range (Matrix.toLin' (pgl2CuspVerticalChart p)) ↔
+        (p : ℤ) ∣ x := by
+  rw [pgl2_cusp_vertical_chart_basis]
+  change (fun i : Fin 2 => if i = 0 then x else y) ∈
+    LinearMap.range (pgl2CuspBasisMap 1 p 0) ↔ (p : ℤ) ∣ x
+  rw [← pgl2_cusp_basis_range]
+  simp [pgl2CuspColumnLattice]
+
+def pgl2CuspReducedVerticalChart (p : ℕ) :
+    Matrix (Fin 2) (Fin 2) (ZMod p) :=
+  fun i j => (pgl2CuspVerticalChart p i j : ZMod p)
+
+theorem pgl2_cusp_reduced_vertical_matrix (p : ℕ) :
+    pgl2CuspReducedVerticalChart p = !![0, 0; 0, 1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspReducedVerticalChart, pgl2CuspVerticalChart]
+
+theorem pgl2_cusp_reduced_vertical_mem (p : ℕ) (v : Fin 2 → ZMod p) :
+    v ∈ LinearMap.range (Matrix.toLin' (pgl2CuspReducedVerticalChart p)) ↔
+      v 0 = 0 := by
+  rw [pgl2_cusp_reduced_vertical_matrix]
+  constructor
+  · rintro ⟨w, rfl⟩
+    simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  · intro hv
+    refine ⟨![0, v 1], ?_⟩
+    funext i
+    fin_cases i <;>
+      simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_two, hv]
+
+/-- At a prime residue modulus, no nonvertical chart line is vertical. -/
+theorem pgl2_cusp_reduced_chart_ne_vertical (p : ℕ) [Fact p.Prime] (t : ℤ) :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) ≠
+      LinearMap.range (Matrix.toLin' (pgl2CuspReducedVerticalChart p)) := by
+  intro h
+  have ht : (![1, (t : ZMod p)] : Fin 2 → ZMod p) ∈
+      LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) :=
+    (pgl2_cusp_reduced_chart_mem p t _).mpr (by simp)
+  have hv : (![1, (t : ZMod p)] : Fin 2 → ZMod p) ∈
+      LinearMap.range (Matrix.toLin' (pgl2CuspReducedVerticalChart p)) := by
+    rw [← h]
+    exact ht
+  have hz := (pgl2_cusp_reduced_vertical_mem p _).mp hv
+  simp at hz
+
+/-- The vertical integral chart cannot be obtained from a nonvertical one
+by a right integral unit matrix at a prime determinant. -/
+theorem pgl2_cusp_chart_ne_vertical_right (p : ℕ) [Fact p.Prime] (t : ℤ) :
+    ¬ ∃ k : Matrix (Fin 2) (Fin 2) ℤ, IsUnit k ∧
+      pgl2CuspBasis p 1 t * k = pgl2CuspVerticalChart p := by
+  rintro ⟨k, hk, hmul⟩
+  letI : Invertible k := hk.nonempty_invertible.some
+  have hr := pgl2_cusp_column_range_right (pgl2CuspBasis p 1 t) k
+  rw [hmul] at hr
+  have hchart : (fun i : Fin 2 => if i = 0 then (1 : ℤ) else t) ∈
+      LinearMap.range (pgl2CuspBasisMap p 1 t) :=
+    (pgl2_cusp_basis_range p 1 t 1 t).mp (by simp [pgl2CuspColumnLattice])
+  have hvertical : (fun i : Fin 2 => if i = 0 then (1 : ℤ) else t) ∈
+      LinearMap.range (Matrix.toLin' (pgl2CuspVerticalChart p)) := by
+    rw [hr]
+    exact hchart
+  have hdiv : (p : ℤ) ∣ 1 := (pgl2_cusp_vertical_chart_lattice p 1 t).mp hvertical
+  have hdivNat : p ∣ 1 := by exact_mod_cast hdiv
+  exact (Fact.out : p.Prime).ne_one (Nat.dvd_one.mp hdivNat)
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
