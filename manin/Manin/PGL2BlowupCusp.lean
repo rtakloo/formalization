@@ -882,6 +882,38 @@ theorem pgl2_cusp_vertical_to_chart (p : ℕ) (t : ℤ) :
     _ = pgl2CuspBasis p 1 t := by
       simpa using pgl2_cusp_chart_left_shear p 0 t
 
+theorem pgl2_cusp_vertical_chart_det (p : ℕ) :
+    (pgl2CuspVerticalChart p).det = (p : ℤ) := by
+  simp [pgl2CuspVerticalChart, Matrix.det_fin_two]
+
+theorem pgl2_cusp_affine_chart_det (p : ℕ) (t : ℤ) :
+    (pgl2CuspBasis p 1 t).det = (p : ℤ) := by
+  simpa using pgl2_cusp_basis_det p 1 t
+
+/-- Every exact determinant-`p` integral matrix has one of the displayed
+vertical or affine chart representatives after a right integral unit. -/
+theorem pgl2_cusp_det_prime_right_chart (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ)) :
+    ∃ k : Matrix (Fin 2) (Fin 2) ℤ,
+      IsUnit k ∧
+        (g * k = pgl2CuspVerticalChart p ∨
+          ∃ t : ℤ, g * k = pgl2CuspBasis p 1 t) := by
+  classical
+  have hline := pgl2_cusp_reduce_prime_range_in_chart_lines p g hdet
+  unfold pgl2CuspAllChartLines at hline
+  rcases Finset.mem_insert.mp hline with hv | ha
+  · have hright := (pgl2_cusp_det_prime_right_iff_reduced_range p g
+      (pgl2CuspVerticalChart p) hdet
+      (pgl2_cusp_vertical_chart_det p)).mpr hv
+    obtain ⟨k, hk, heq⟩ := hright
+    exact ⟨k, hk, Or.inl heq⟩
+  · obtain ⟨s, _, hs⟩ := Finset.mem_image.mp ha
+    have hright := (pgl2_cusp_det_prime_right_iff_reduced_range p g
+      (pgl2CuspBasis p 1 (s.val : ℤ)) hdet
+      (pgl2_cusp_affine_chart_det p (s.val : ℤ))).mpr hs.symm
+    obtain ⟨k, hk, heq⟩ := hright
+    exact ⟨k, hk, Or.inr ⟨(s.val : ℤ), heq⟩⟩
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
