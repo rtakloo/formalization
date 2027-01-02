@@ -1030,6 +1030,7 @@ import Manin.PGL2BlowupSlice
 import Manin.PGL2BlowupCusp
 import Manin.StiefelLocalBoundary
 import Manin.EntropyPrimeWindowLaw
+import Manin.EntropyActualBlockLaw
 import Manin.UnitaryMarkMarginals
 import Manin.UnitaryMarkTransition
 import Manin.UnitaryMarkBoost
@@ -1042,4 +1043,5 @@ import Manin.UnitaryFrobeniusCoverage
 import Manin.UnitaryExcludedSupportRealization
 import Manin.UnitaryTerminalScaleData
 import Manin.HomQuadricPicardGeometry
+import Manin.HomQuadricCanonicalCover
 import Manin.HomPeriodCoverInvariant
