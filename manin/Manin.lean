@@ -265,3 +265,8 @@ import Manin.UnitaryMarkSmoothRealization
 import Manin.UnitaryFrobeniusCoverage
 import Manin.UnitaryExcludedSupportRealization
 import Manin.UnitaryTerminalScaleData
+import Manin.UnitaryListEntropy
+import Manin.UnitaryResidueCutoff
+import Manin.UnitaryContactConvolution
+import Manin.UnitaryResidueDomination
+import Manin.UnitaryEntropyCardinality

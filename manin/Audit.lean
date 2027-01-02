@@ -2509,3 +2509,65 @@ run_cmd do
 #print axioms Manin.UnitaryTerminalScaleData
 #check Manin.unitary_terminal_scale_data
 #print axioms Manin.unitary_terminal_scale_data
+#check Manin.UnitaryListCopy
+#print axioms Manin.UnitaryListCopy
+#check Manin.unitaryListModulus
+#print axioms Manin.unitaryListModulus
+#check Manin.unitaryListDelta
+#print axioms Manin.unitaryListDelta
+#check Manin.UnitaryListAlphabet
+#print axioms Manin.UnitaryListAlphabet
+#check Manin.unitary_list_last
+#print axioms Manin.unitary_list_last
+#check Manin.unitary_list_product
+#print axioms Manin.unitary_list_product
+#check Manin.unitary_list_alphabet
+#print axioms Manin.unitary_list_alphabet
+#check Manin.unitary_list_entropy
+#print axioms Manin.unitary_list_entropy
+#check Manin.unitaryResiduePush
+#print axioms Manin.unitaryResiduePush
+#check Manin.unitaryResidueOmega
+#print axioms Manin.unitaryResidueOmega
+#check Manin.unitaryResidueMass
+#print axioms Manin.unitaryResidueMass
+#check Manin.unitaryResidueNu
+#print axioms Manin.unitaryResidueNu
+#check Manin.UnitaryResidueCutoff
+#print axioms Manin.UnitaryResidueCutoff
+#check Manin.unitary_residue_cutoff
+#print axioms Manin.unitary_residue_cutoff
+#check Manin.unitary_residue_density
+#print axioms Manin.unitary_residue_density
+#check Manin.unitary_residue_last_density
+#print axioms Manin.unitary_residue_last_density
+#check Manin.unitaryContactProduct
+#print axioms Manin.unitaryContactProduct
+#check Manin.unitaryContactConvolution
+#print axioms Manin.unitaryContactConvolution
+#check Manin.unitaryContactProjection
+#print axioms Manin.unitaryContactProjection
+#check Manin.unitary_contact_coset_average
+#print axioms Manin.unitary_contact_coset_average
+#check Manin.unitary_contact_convolution_bound
+#print axioms Manin.unitary_contact_convolution_bound
+#check Manin.unitary_contact_record_bound
+#print axioms Manin.unitary_contact_record_bound
+#check Manin.unitaryResidueMu
+#print axioms Manin.unitaryResidueMu
+#check Manin.unitaryResidueSuffixWeight
+#print axioms Manin.unitaryResidueSuffixWeight
+#check Manin.unitaryResidueMuPlus
+#print axioms Manin.unitaryResidueMuPlus
+#check Manin.unitary_residue_reverse_chain
+#print axioms Manin.unitary_residue_reverse_chain
+#check Manin.unitary_residue_zero_fiber
+#print axioms Manin.unitary_residue_zero_fiber
+#check Manin.unitaryResidueGood
+#print axioms Manin.unitaryResidueGood
+#check Manin.unitary_residue_domination
+#print axioms Manin.unitary_residue_domination
+#check Manin.unitary_entropy_card
+#print axioms Manin.unitary_entropy_card
+#check Manin.unitary_entropy_log_card
+#print axioms Manin.unitary_entropy_log_card
