@@ -2094,8 +2094,8 @@ unitary-hecke-slice-bound	reduction	checked	§31	Manin.unitary_hecke_slice_bound
 unitary-hecke-slice-mixture	reduction	checked	§31	Manin.unitary_hecke_slice_mixture	unitary-hecke-slice-bound,unitary-hecke-compression-bound,unitary-hecke-exceptional-mass,unitary-hecke-mixture-norm	Combine finite slice mixing, separated exceptional cosets and per-coset square roots
 unitary-whole-adjoint-span-omission	lemma	checked	§28	Manin.unitary_whole_adjoint_span_omission	unitary-finite-lattice-action-eq-one	Separate a full adjoint operator from a subgroup span by preserved subspace or first-congruence triviality on a complementary line
 unitary-whole-stable-proper-span	reduction	checked	§28	Manin.unitary_whole_stable_proper_span	unitary-whole-stable-span,unitary-whole-adjoint-span-omission	Obtain a proper stable unital span and both insertion-ratio actions under explicit generator and closure inputs
-unitary-whole-block-step	data	open	§28	Manin.UnitaryWholeBlockStep	-	Supply one-step geometric pole and proper-component cover under the original conditional product law
-unitary-whole-block-irreducible	reduction	checked	§28	Manin.unitary_whole_block_irreducible	unitary-whole-block-step	Run strong dimension induction under fixed base, histories and original tail laws
+unitary-whole-block-step-input	data	open	§28	Manin.UnitaryWholeBlockStep	-	Supply one-step geometric pole and proper-component cover under the original conditional product law
+unitary-whole-block-irreducible	reduction	checked	§28	Manin.unitary_whole_block_irreducible	unitary-whole-block-step-input	Run strong dimension induction under fixed base, histories and original tail laws
 unitary-whole-block-of-steps	reduction	checked	§28	Manin.unitary_whole_block_of_steps	unitary-whole-block-irreducible,unitary-whole-block	Convert the dimension bound and quarter-power degree budget to the whole-block half-power saving
 unitary-hecke-chart-l2	lemma	checked	§31	Manin.unitary_hecke_chart_l2	-	Compare chart and global L2 norms under a measure multiplicity bound
 unitary-hecke-centered-l2	lemma	checked	§31	Manin.unitary_hecke_centered_l2	-	Bound a centered derivative L2 norm by twice its original supremum
@@ -2106,3 +2106,30 @@ unitary-hecke-bump-majorant	lemma	checked	§31	Manin.unitary_hecke_bump_majorant
 unitary-hecke-bump-mass	lemma	checked	§31	Manin.unitary_hecke_bump_mass	-	Use Fubini and measure preservation to identify bump mass with enlarged cusp volume
 unitary-hecke-enlarged-cusp	lemma	checked	§31	Manin.unitary_hecke_enlarged_cusp	-	Extend the small-radius cusp-volume estimate to all positive enlarged radii using total probability mass
 unitary-hecke-cusp-tail	reduction	checked	§31	Manin.unitary_hecke_cusp_tail	unitary-hecke-evaluation,unitary-hecke-constant-main-term,unitary-hecke-bump-majorant,unitary-hecke-bump-mass,unitary-hecke-enlarged-cusp	Derive the Hecke cusp-tail estimate from the smooth bump, constant projection and centered pointwise bound
+unitary-whole-pole-fiber-classes	lemma	checked	§28	Manin.unitary_whole_pole_fiber_classes	unitary-whole-pole-classes	Union fixed residual classes under one full conditional slot law
+unitary-whole-pole-fiber	reduction	checked	§28	Manin.unitary_whole_pole_fiber	unitary-whole-pole-fiber-classes,unitary-whole-pole-classes	Average the pole class bound over the original residual and removed-slot product law
+unitary-hecke-slice-limit	reduction	checked	§31	Manin.unitary_hecke_slice_limit	unitary-hecke-type-cauchy,unitary-hecke-type-sum	Pass a common finite spectral cutoff to a fixed-factor slice estimate under explicit convergence and energy inputs
+unitary-hecke-haar-exceptional-mass	lemma	checked	§31	Manin.unitary_hecke_haar_exceptional_mass	-	Bound compact Haar mass of an exceptional set from separated root translates
+unitary-hecke-haar-orbit	reduction	checked	§31	Manin.unitary_hecke_haar_orbit	unitary-hecke-orbit-norm,unitary-hecke-haar-exceptional-mass	Combine fixed-factor Haar slice and root estimates for the centered orbit norm
+unitary-hecke-l2-mixture	lemma	checked	§31	Manin.unitary_hecke_l2_mixture	-	Use the triangle inequality for finite centered orbit mixtures
+unitary-hecke-centered-orbit	reduction	checked	§31	Manin.unitary_hecke_centered_orbit	unitary-hecke-slice-limit,unitary-hecke-haar-orbit,unitary-hecke-l2-mixture	Package the fixed-factor centered orbit binder for Hecke evaluation
+unitary-whole-wedge-ne-zero	lemma	checked	§28	Manin.unitary_whole_wedge_ne_zero	-	Show the exterior product of a linearly independent frame is nonzero
+unitary-whole-wedge-annihilator	lemma	checked	§28	Manin.unitary_whole_wedge_annihilator	unitary-whole-wedge-ne-zero	Identify the annihilator of a nonzero exterior frame with its span
+unitary-whole-wedge-line-eq-iff	lemma	checked	§28	Manin.unitary_whole_wedge_line_eq_iff	unitary-whole-wedge-annihilator	Equate preservation of an exterior line and its underlying span
+unitary-whole-wedge-stabilizer	reduction	checked	§28	Manin.unitary_whole_wedge_stabilizer	unitary-whole-wedge-line-eq-iff	Transport unit preservation between an adjoint span and its exterior line
+unitary-whole-wedge-right-mul	lemma	checked	§28	Manin.unitary_whole_wedge_right_mul	-	Track the inverse right adjoint action through a product
+unitary-whole-wedge-residual	lemma	checked	§28	Manin.unitary_whole_wedge_residual	unitary-whole-wedge-right-mul	Transport a common residual frame across equal exterior lines
+unitary-whole-stable-wedge-transport	reduction	checked	§28	Manin.unitary_whole_stable_wedge_transport	unitary-whole-stable-proper-span,unitary-whole-wedge-stabilizer,unitary-whole-wedge-residual	Construct the proper stable exterior line from a bounded generator chain
+unitary-whole-block-child	lemma	checked	§28	Manin.UnitaryWholeBlockSlot.Geometry.child	unitary-whole-translate-exception	Send unequal translates to a lower-dimensional child
+unitary-whole-block-pole-mass	lemma	checked	§28	Manin.UnitaryWholeBlockSlot.pole_mass	unitary-whole-pole-fiber	Bound the residual-class pole event under the original product law
+unitary-whole-block-class-or-child	lemma	checked	§28	Manin.UnitaryWholeBlockSlot.Geometry.class_or_child	unitary-whole-block-child,unitary-whole-wedge-residual,unitary-whole-translate-off-exception	Separate equal-class positive-pole witnesses from proper child translates
+unitary-whole-block-step	reduction	checked	§28	Manin.unitary_whole_block_step	unitary-whole-block-pole-mass,unitary-whole-block-class-or-child,unitary-whole-block-step-input	Construct the one-step whole-block interface from explicit slot geometry and pole inputs
+unitary-house-matrix-box	lemma	checked	§§28,31	Manin.unitary_house_matrix_box	-	Count integral matrices by number-field house coordinates
+unitary-house-cleared-list	lemma	checked	§28	Manin.unitary_house_cleared_list	unitary-house-matrix-box	Count faithfully represented rational group elements after clearing denominators
+unitary-house-insertion-list	reduction	checked	§28	Manin.unitary_house_insertion_list	unitary-house-cleared-list	Supply one finite insertion list with a uniform house bound
+unitary-house-chart-fiber	lemma	checked	§31	Manin.unitary_house_chart_fiber	-	Bound chart fibers through a faithful integral matrix box
+unitary-house-chart-multiplicity	reduction	checked	§31	Manin.unitary_house_chart_multiplicity	unitary-house-chart-fiber,unitary-house-cleared-list	Retain fixed chart multiplicity at the unit radius
+unitary-hecke-double-average	lemma	checked	§31	Manin.unitary_hecke_double_average	-	Identify downstairs Haar double average using conjugation-only lifting
+unitary-hecke-haar-lift	lemma	checked	§31	Manin.unitary_hecke_haar_lift	unitary-hecke-double-average	Lift the conjugated compact average to the covering action
+unitary-hecke-root-index-lifts	lemma	checked	§31	Manin.unitary_hecke_root_index_lifts	unitary-hecke-haar-exceptional-mass	Separate root translates through explicit integral-lift data
+unitary-hecke-evaluation-of-haar	reduction	checked	§31	Manin.unitary_hecke_evaluation_of_haar	unitary-hecke-haar-lift,unitary-hecke-root-index-lifts,unitary-hecke-centered-orbit,unitary-hecke-evaluation	Apply the fixed-factor Haar centered orbit binder to pointwise evaluation

@@ -291,3 +291,9 @@ import Manin.UnitaryHeckeSlices
 import Manin.UnitaryWholeSpanProper
 import Manin.UnitaryWholeBlockInduction
 import Manin.UnitaryHeckeEvaluation
+import Manin.UnitaryWholePoleFiber
+import Manin.UnitaryHeckeOrbitLimit
+import Manin.UnitaryWholeWedgeTransport
+import Manin.UnitaryWholeBlockStep
+import Manin.UnitaryHouseMatrixBox
+import Manin.UnitaryHeckeHaarApplication

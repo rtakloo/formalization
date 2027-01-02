@@ -50,7 +50,8 @@ def validate():
     for path, code in sources.items():
         if re.search(r"\b(sorry|admit|axiom|native_decide)\b", code):
             raise ValueError(f"review forbidden proof token in {path}")
-        names.update("Manin." + n for n in re.findall(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", code, re.M))
+        names.update(n.removeprefix("_root_.") if n.startswith("_root_.") else "Manin." + n
+                     for n in re.findall(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", code, re.M))
     todo = ["Manin"]
     while todo:
         code = sources[ROOT / (todo.pop().replace(".", "/") + ".lean")]

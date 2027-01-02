@@ -2717,3 +2717,57 @@ run_cmd do
 #print axioms Manin.unitary_hecke_enlarged_cusp
 #check Manin.unitary_hecke_cusp_tail
 #print axioms Manin.unitary_hecke_cusp_tail
+#check Manin.unitary_whole_pole_fiber_classes
+#print axioms Manin.unitary_whole_pole_fiber_classes
+#check Manin.unitary_whole_pole_fiber
+#print axioms Manin.unitary_whole_pole_fiber
+#check Manin.unitary_hecke_slice_limit
+#print axioms Manin.unitary_hecke_slice_limit
+#check Manin.unitary_hecke_haar_exceptional_mass
+#print axioms Manin.unitary_hecke_haar_exceptional_mass
+#check Manin.unitary_hecke_haar_orbit
+#print axioms Manin.unitary_hecke_haar_orbit
+#check Manin.unitary_hecke_l2_mixture
+#print axioms Manin.unitary_hecke_l2_mixture
+#check Manin.unitary_hecke_centered_orbit
+#print axioms Manin.unitary_hecke_centered_orbit
+#check Manin.unitary_whole_wedge_ne_zero
+#print axioms Manin.unitary_whole_wedge_ne_zero
+#check Manin.unitary_whole_wedge_annihilator
+#print axioms Manin.unitary_whole_wedge_annihilator
+#check Manin.unitary_whole_wedge_line_eq_iff
+#print axioms Manin.unitary_whole_wedge_line_eq_iff
+#check Manin.unitary_whole_wedge_stabilizer
+#print axioms Manin.unitary_whole_wedge_stabilizer
+#check Manin.unitary_whole_wedge_right_mul
+#print axioms Manin.unitary_whole_wedge_right_mul
+#check Manin.unitary_whole_wedge_residual
+#print axioms Manin.unitary_whole_wedge_residual
+#check Manin.unitary_whole_stable_wedge_transport
+#print axioms Manin.unitary_whole_stable_wedge_transport
+#check Manin.UnitaryWholeBlockSlot.Geometry.child
+#print axioms Manin.UnitaryWholeBlockSlot.Geometry.child
+#check Manin.UnitaryWholeBlockSlot.pole_mass
+#print axioms Manin.UnitaryWholeBlockSlot.pole_mass
+#check Manin.UnitaryWholeBlockSlot.Geometry.class_or_child
+#print axioms Manin.UnitaryWholeBlockSlot.Geometry.class_or_child
+#check Manin.unitary_whole_block_step
+#print axioms Manin.unitary_whole_block_step
+#check Manin.unitary_house_matrix_box
+#print axioms Manin.unitary_house_matrix_box
+#check Manin.unitary_house_cleared_list
+#print axioms Manin.unitary_house_cleared_list
+#check Manin.unitary_house_insertion_list
+#print axioms Manin.unitary_house_insertion_list
+#check Manin.unitary_house_chart_fiber
+#print axioms Manin.unitary_house_chart_fiber
+#check Manin.unitary_house_chart_multiplicity
+#print axioms Manin.unitary_house_chart_multiplicity
+#check Manin.unitary_hecke_double_average
+#print axioms Manin.unitary_hecke_double_average
+#check Manin.unitary_hecke_haar_lift
+#print axioms Manin.unitary_hecke_haar_lift
+#check Manin.unitary_hecke_root_index_lifts
+#print axioms Manin.unitary_hecke_root_index_lifts
+#check Manin.unitary_hecke_evaluation_of_haar
+#print axioms Manin.unitary_hecke_evaluation_of_haar
