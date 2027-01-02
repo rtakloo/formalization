@@ -2465,3 +2465,47 @@ run_cmd do
 #print axioms Manin.unitary_factor_comparison_round
 #check Manin.unitary_mark_terminal_strong
 #print axioms Manin.unitary_mark_terminal_strong
+#check Manin.UnitarySection32Smooth
+#print axioms Manin.UnitarySection32Smooth
+#check Manin.unitary_section32_approximation
+#print axioms Manin.unitary_section32_approximation
+#check Manin.unitary_mark_final_restricted_complement
+#print axioms Manin.unitary_mark_final_restricted_complement
+#check Manin.unitary_mark_final_smooth_realization
+#print axioms Manin.unitary_mark_final_smooth_realization
+#check Manin.UnitaryFrobeniusAt
+#print axioms Manin.UnitaryFrobeniusAt
+#check Manin.UnitaryClassChebotarev
+#print axioms Manin.UnitaryClassChebotarev
+#check Manin.UnitaryFrobeniusRealization
+#print axioms Manin.UnitaryFrobeniusRealization
+#check Manin.unitary_frobenius_coverage
+#print axioms Manin.unitary_frobenius_coverage
+#check Manin.unitary_frobenius_cyclic_restrictions
+#print axioms Manin.unitary_frobenius_cyclic_restrictions
+#check Manin.unitary_frobenius_local_coboundary_iff
+#print axioms Manin.unitary_frobenius_local_coboundary_iff
+#check Manin.unitary_continuous_frobenius_local_coboundary_iff
+#print axioms Manin.unitary_continuous_frobenius_local_coboundary_iff
+#check Manin.UnitaryExcludedFrame
+#print axioms Manin.UnitaryExcludedFrame
+#check Manin.UnitaryExcludedFrame.Bounds
+#print axioms Manin.UnitaryExcludedFrame.Bounds
+#check Manin.unitaryExcludedInteger
+#print axioms Manin.unitaryExcludedInteger
+#check Manin.unitary_excluded_support
+#print axioms Manin.unitary_excluded_support
+#check Manin.unitary_excluded_support_cover
+#print axioms Manin.unitary_excluded_support_cover
+#check Manin.unitary_excluded_support_realization
+#print axioms Manin.unitary_excluded_support_realization
+#check Manin.unitaryTerminalTime
+#print axioms Manin.unitaryTerminalTime
+#check Manin.unitaryTerminalCount
+#print axioms Manin.unitaryTerminalCount
+#check Manin.unitaryTerminalDelta
+#print axioms Manin.unitaryTerminalDelta
+#check Manin.UnitaryTerminalScaleData
+#print axioms Manin.UnitaryTerminalScaleData
+#check Manin.unitary_terminal_scale_data
+#print axioms Manin.unitary_terminal_scale_data

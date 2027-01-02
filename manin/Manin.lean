@@ -261,3 +261,7 @@ import Manin.UnitaryMarkFinalException
 import Manin.UnitaryMarkFinalCompare
 import Manin.UnitaryMarkBlockCollision
 import Manin.UnitaryMarkStrong
+import Manin.UnitaryMarkSmoothRealization
+import Manin.UnitaryFrobeniusCoverage
+import Manin.UnitaryExcludedSupportRealization
+import Manin.UnitaryTerminalScaleData
