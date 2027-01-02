@@ -4670,3 +4670,25 @@ deep-filter-eq-generators	lemma	checked	Theorem 14.4 application	Manin.deepFilte
 deep-filter-countably-generated	reduction	checked	Theorem 14.4 application	Manin.deepFilter_isCountablyGenerated	deep-filter-eq-generators	Prove countable generation of the deep escape filter under explicit finite nonzero cone generators
 hom-lmj-measurable-mul-instance	lemma	checked	§13 local metric law	Manin.instMeasurableMul₂SpecialLinearGroupFinOfNatNat_manin	hom-lmj-measurable-group,hom-lmj-entry	Entrywise measurability of multiplication on the SL2 local model
 hom-lmj-measurable-inv-instance	lemma	checked	§13 local metric law	Manin.instMeasurableInvSpecialLinearGroupFinOfNatNatOfMeasurableNeg_manin	hom-lmj-measurable-group,hom-lmj-entry	Entrywise measurability of inversion on the SL2 local model
+hom-qoh-transitive	lemma	checked	§13 quadric model	Manin.hom_qoh_transitive	hom-ohc-quadric-action,hom-ohc-base-act	The trace-one rank-one quadric is a single SL2 orbit over any field
+hom-qoh-stabilizer	lemma	checked	§13 quadric model	Manin.hom_qoh_stabilizer	hom-ohc-quadric-action,hom-ohc-base-act	Compute the base-point stabilizer inside SL2
+hom-qoh-torus-injective	lemma	checked	§13 quadric model	Manin.hom_qoh_torus_injective	-	Injectivity of the diagonal torus embedding
+hom-qoh-stabilizer-torus	lemma	checked	§13 quadric model	Manin.hom_qoh_stabilizer_torus	hom-qoh-stabilizer,hom-ohc-quadric-action	Identify the base-point stabilizer with the diagonal torus
+hom-qoh-diag-injective	lemma	checked	§13 quadric model	Manin.hom_qoh_diag_injective	-	Injectivity of the diagonal rational point map into the chosen adelic product
+hom-qoh-action	data	checked	§13 quadric model	Manin.homQohAction	hom-ohc-quadric-action	Right rational-group action on the quadric, induced from the matrix action
+hom-qoh-act	lemma	checked	§13 quadric model	Manin.hom_qoh_act	hom-qoh-action,hom-ohc-quadric-action	Identify the rational action with the matrix action
+hom-qoh-equivariant	lemma	checked	§13 quadric model	Manin.hom_qoh_equivariant	hom-qoh-action,hom-ohc-quadric-action,hom-ohc-adelic-action,hom-ohc-diag	Equivariance of the diagonal point map
+hom-qoh-orbit	lemma	checked	§13 quadric model	Manin.hom_qoh_orbit	hom-qoh-transitive,hom-qoh-act,hom-ohc-quadric-action	Identify the one rational orbit
+hom-qoh-stab	lemma	checked	§13 quadric model	Manin.hom_qoh_stab	hom-qoh-stabilizer-torus,hom-qoh-act,hom-rob-stab-mem,hom-ohc-quadric-action	Identify the rational stabilizer subgroup with T(F)
+hom-qoh-stab-adelic	lemma	checked	§13 quadric model	Manin.hom_qoh_stab_adelic	hom-qoh-stab,hom-qoh-diag-injective,hom-qoh-equivariant,hom-ohc-adelic-action,hom-rob-stab-adelic	Compare rational and adelic stabilizers under the diagonal map
+hom-qoh-full	lemma	checked	§13 quadric model	Manin.hom_qoh_full	hom-qoh-stabilizer,hom-ohc-adelic-action,hom-rob-full-mem,hom-ohc-quadric-action,hom-ohc-base-map	Characterize the adelic torus intersection on rational group elements
+hom-qoh-orbits	lemma	checked	§13 quadric model	Manin.hom_qoh_orbits	hom-qoh-orbit,hom-qoh-stab,hom-rob-reps-iff	Construct HomRationalOrbits with one orbit and stabilizer T(F)
+hom-qoh-points	lemma	checked	§13 quadric model	Manin.hom_qoh_points	hom-qoh-orbits	Reindex rational quadric points by stabilizer cosets
+hom-qoh-match	lemma	checked	(13.1)–(13.2) quadric model	Manin.hom_qoh_match	hom-ohc-quadric-match,hom-qoh-action	Construct HomHeightMatch on the same rational and adelic quadric point maps
+hom-qoh-package	reduction	checked	§13 quadric model	Manin.hom_qoh_package	hom-qoh-orbits,hom-qoh-match	Package rational orbit and height interfaces and the associated nonnegative summand identity
+hom-qoh-summand	lemma	checked	§13 quadric model	Manin.hom_qoh_summand	hom-qoh-match,hom-qoh-points	Match orbit-height coordinates of a rational translate
+hom-qoh-coord-invariant	lemma	checked	§13 quadric model	Manin.hom_qoh_coord_invariant	hom-qoh-summand,hom-qoh-stab,hom-rob-stab-mem	Show the coordinate summand is independent of a stabilizer representative
+hom-qoh-weight	lemma	checked	§13 quadric model	Manin.hom_qoh_weight	hom-qoh-match,hom-qoh-points	Identify one smoothed weight under the common orbit-height data
+hom-qoh-weight-sum	lemma	checked	(15.1) quadric model	Manin.hom_qoh_weight_sum	hom-qoh-weight	Reindex the complex smoothed sum over stabilizer cosets without asserting convergence
+hom-qoh-point-act	lemma	checked	§13 quadric model	Manin.hom_qoh_point_act	hom-ohc-quadric-action,hom-ohc-base-act	Compute a nontrivial rational point obtained from an explicit matrix
+hom-qoh-point-test	lemma	checked	§13 quadric model	Manin.hom_qoh_point_test	hom-qoh-summand,hom-qoh-point-act,hom-ohc-completion-field,hom-ohc-places,hom-ohc-abs-two,hom-ohc-integral-rational,hom-ohc-quadric-rows	Check a non-base rational point and its distinct height coordinate

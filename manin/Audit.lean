@@ -3272,7 +3272,29 @@ run_cmd do
     `Manin.deepFilter_eq_generators,
     `Manin.deepFilter_isCountablyGenerated,
     `Manin.instMeasurableMul₂SpecialLinearGroupFinOfNatNat_manin,
-    `Manin.instMeasurableInvSpecialLinearGroupFinOfNatNatOfMeasurableNeg_manin]
+    `Manin.instMeasurableInvSpecialLinearGroupFinOfNatNatOfMeasurableNeg_manin,
+    `Manin.hom_qoh_transitive,
+    `Manin.hom_qoh_stabilizer,
+    `Manin.hom_qoh_torus_injective,
+    `Manin.hom_qoh_stabilizer_torus,
+    `Manin.hom_qoh_diag_injective,
+    `Manin.homQohAction,
+    `Manin.hom_qoh_act,
+    `Manin.hom_qoh_equivariant,
+    `Manin.hom_qoh_orbit,
+    `Manin.hom_qoh_stab,
+    `Manin.hom_qoh_stab_adelic,
+    `Manin.hom_qoh_full,
+    `Manin.hom_qoh_orbits,
+    `Manin.hom_qoh_points,
+    `Manin.hom_qoh_match,
+    `Manin.hom_qoh_package,
+    `Manin.hom_qoh_summand,
+    `Manin.hom_qoh_coord_invariant,
+    `Manin.hom_qoh_weight,
+    `Manin.hom_qoh_weight_sum,
+    `Manin.hom_qoh_point_act,
+    `Manin.hom_qoh_point_test]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=

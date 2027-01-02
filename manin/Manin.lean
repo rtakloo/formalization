@@ -991,6 +991,7 @@ import Manin.HomRationalOrbitBridge
 import Manin.HomOrbitHeightCompatibility
 import Manin.HomRightHaarDisintegration
 import Manin.HomLocalMetricJacobian
+import Manin.HomQuadricOrbitHeightInstance
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryContactParam
