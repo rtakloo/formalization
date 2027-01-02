@@ -123,6 +123,209 @@ theorem pgl2_cusp_affine_line_singleton (p : ℕ) (t : Fin p) :
     (∑ _s ∈ ({t} : Finset (Fin p)), (1 / (p : ℝ))) = 1 / p := by
   simp
 
+/-- Integer coefficient pairs for nonzero horizontal and arbitrary vertical short vectors. -/
+def pgl2CuspQuotientPairs (q r : ℕ) : Finset (ℤ × ℤ) :=
+  ((Finset.Icc (-(q : ℤ)) q).erase 0).product (Finset.Icc (-(r : ℤ)) r)
+
+theorem pgl2_cusp_quotient_pairs_card (q r : ℕ) :
+    (pgl2CuspQuotientPairs q r).card = (2 * q) * (2 * r + 1) := by
+  have hq : (Finset.Icc (-(q : ℤ)) q).card = 2 * q + 1 := by
+    rw [Int.card_Icc]
+    omega
+  have hr : (Finset.Icc (-(r : ℤ)) r).card = 2 * r + 1 := by
+    rw [Int.card_Icc]
+    omega
+  have hz : (0 : ℤ) ∈ Finset.Icc (-(q : ℤ)) q := by simp
+  simp [pgl2CuspQuotientPairs, Finset.card_product, Finset.card_erase_of_mem hz, hq, hr]
+
+theorem pgl2_cusp_quotient_pairs_bound (q r : ℕ) (R e a₂ : ℝ)
+    (he : 0 < e) (ha₂ : 0 < a₂) (hR : 0 ≤ R)
+    (hq : (q : ℝ) * (e * a₂) ≤ R)
+    (hr : (r : ℝ) * e ≤ R) (hr1 : 1 ≤ (r : ℝ)) :
+    ((pgl2CuspQuotientPairs q r).card : ℝ) ≤ 6 * R ^ 2 / (e ^ 2 * a₂) := by
+  have hprod : (q : ℝ) * (e * a₂) * ((r : ℝ) * e) ≤ R * R :=
+    mul_le_mul hq hr (by positivity) hR
+  have hprod' : (q : ℝ) * r * (e ^ 2 * a₂) ≤ R ^ 2 := by
+    nlinarith [hprod]
+  have hc : 2 * (q : ℝ) * (2 * r + 1) ≤ 6 * q * r := by
+    nlinarith [mul_nonneg (show 0 ≤ (q : ℝ) by positivity) (sub_nonneg.mpr hr1)]
+  rw [pgl2_cusp_quotient_pairs_card]
+  rw [le_div_iff₀ (mul_pos (sq_pos_of_pos he) ha₂)]
+  push_cast
+  nlinarith [mul_le_mul_of_nonneg_right hc (le_of_lt (mul_pos (sq_pos_of_pos he) ha₂))]
+
+theorem pgl2_cusp_quotient_pairs_bound_nat (R e a₂ : ℕ)
+    (he : 0 < e) (ha₂ : 0 < a₂) (hR : e * a₂ ≤ R) :
+    ((pgl2CuspQuotientPairs (R / (e * a₂)) (R / e)).card : ℝ) ≤
+      6 * (R : ℝ) ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+  have he' : (0 : ℝ) < e := by exact_mod_cast he
+  have ha₂' : (0 : ℝ) < a₂ := by exact_mod_cast ha₂
+  have hq : (((R / (e * a₂) : ℕ) : ℝ) * ((e : ℝ) * a₂)) ≤ R := by
+    exact_mod_cast Nat.div_mul_le_self R (e * a₂)
+  have hr : (((R / e : ℕ) : ℝ) * e) ≤ R := by
+    exact_mod_cast Nat.div_mul_le_self R e
+  have hemul : e ≤ e * a₂ := by
+    simpa using Nat.mul_le_mul_left e (Nat.succ_le_iff.mpr ha₂)
+  have heR : e ≤ R := hemul.trans hR
+  have hr1 : 1 ≤ ((R / e : ℕ) : ℝ) := by
+    exact_mod_cast (Nat.le_div_iff_mul_le he).2 (by simpa using heR)
+  exact pgl2_cusp_quotient_pairs_bound _ _ R e a₂ he' ha₂' (by positivity) hq hr hr1
+
+/-- Integer pairs in the square of radius `R`, with nonzero first coordinate and the two divisibility conditions required for one divisor class. -/
+def pgl2CuspDivisiblePairs (R e a₂ : ℕ) : Finset (ℤ × ℤ) :=
+  ((Finset.Icc (-(R : ℤ)) R).product (Finset.Icc (-(R : ℤ)) R)).filter
+    (fun v => v.1 ≠ 0 ∧ ((e * a₂ : ℕ) : ℤ) ∣ v.1 ∧ (e : ℤ) ∣ v.2)
+
+/-- Count the actual integer pairs satisfying those divisibilities. The step from a geometric contact class to these divisibilities remains separate. -/
+theorem pgl2_cusp_divisible_pairs_bound (R e a₂ : ℕ)
+    (he : 0 < e) (ha₂ : 0 < a₂) (hR : e * a₂ ≤ R) :
+    ((pgl2CuspDivisiblePairs R e a₂).card : ℝ) ≤
+      6 * (R : ℝ) ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+  let m : ℤ := e * a₂
+  let f : ℤ × ℤ → ℤ × ℤ := fun v => (v.1 / m, v.2 / e)
+  have hcard : (pgl2CuspDivisiblePairs R e a₂).card ≤
+      (pgl2CuspQuotientPairs (R / (e * a₂)) (R / e)).card := by
+    apply Finset.card_le_card_of_injOn f
+    · intro v hv
+      have hv' : ((-(R : ℤ) ≤ v.1 ∧ v.1 ≤ R) ∧
+          -(R : ℤ) ≤ v.2 ∧ v.2 ≤ R) ∧
+          v.1 ≠ 0 ∧ ((e * a₂ : ℕ) : ℤ) ∣ v.1 ∧ (e : ℤ) ∣ v.2 := by
+        simpa [pgl2CuspDivisiblePairs] using hv
+      obtain ⟨⟨⟨hxlo, hxhi⟩, hylo, hyhi⟩, hxne, hmx, hey⟩ := hv'
+      have hx_eq : v.1 = (v.1 / m) * m := (Int.ediv_mul_cancel hmx).symm
+      have hy_eq : v.2 = (v.2 / (e : ℤ)) * e := (Int.ediv_mul_cancel hey).symm
+      have hxabs : (v.1 / m).natAbs ≤ R / (e * a₂) := by
+        have h : (v.1 / m).natAbs * (e * a₂) ≤ R := by
+          have habs : v.1.natAbs ≤ R := by omega
+          rw [hx_eq, Int.natAbs_mul] at habs
+          simpa [m] using habs
+        exact (Nat.le_div_iff_mul_le (Nat.mul_pos he ha₂)).2 h
+      have hyabs : (v.2 / (e : ℤ)).natAbs ≤ R / e := by
+        have h : (v.2 / (e : ℤ)).natAbs * e ≤ R := by
+          have habs : v.2.natAbs ≤ R := by omega
+          rw [hy_eq, Int.natAbs_mul] at habs
+          simpa using habs
+        exact (Nat.le_div_iff_mul_le he).2 h
+      have hxne' : v.1 / m ≠ 0 := by
+        intro h; apply hxne; rw [hx_eq, h]; simp
+      have hxl : -((R / (e * a₂) : ℕ) : ℤ) ≤ v.1 / m := by
+        have hz : (((v.1 / m).natAbs : ℤ) ≤ R / (e * a₂)) := by exact_mod_cast hxabs
+        have hneg := Int.le_natAbs (a := -(v.1 / m))
+        simp only [Int.natAbs_neg] at hneg
+        omega
+      have hxu : v.1 / m ≤ ((R / (e * a₂) : ℕ) : ℤ) := by
+        have hz : (((v.1 / m).natAbs : ℤ) ≤ R / (e * a₂)) := by exact_mod_cast hxabs
+        exact (Int.le_natAbs).trans hz
+      have hyl : -((R / e : ℕ) : ℤ) ≤ v.2 / e := by
+        have hz : (((v.2 / e).natAbs : ℤ) ≤ R / e) := by exact_mod_cast hyabs
+        have hneg := Int.le_natAbs (a := -(v.2 / e))
+        simp only [Int.natAbs_neg] at hneg
+        omega
+      have hyu : v.2 / e ≤ ((R / e : ℕ) : ℤ) := by
+        have hz : (((v.2 / e).natAbs : ℤ) ≤ R / e) := by exact_mod_cast hyabs
+        exact (Int.le_natAbs).trans hz
+      change f v ∈ ((Finset.Icc (-(R / (e * a₂) : ℕ) : ℤ) (R / (e * a₂) : ℕ)).erase 0).product
+        (Finset.Icc (-(R / e : ℕ) : ℤ) (R / e : ℕ))
+      apply Finset.mem_product.mpr
+      constructor
+      · exact Finset.mem_erase.mpr ⟨hxne', Finset.mem_Icc.mpr ⟨hxl, hxu⟩⟩
+      · exact Finset.mem_Icc.mpr ⟨hyl, hyu⟩
+    · intro v hv w hw h
+      have hv' : v.1 ≠ 0 ∧ ((e * a₂ : ℕ) : ℤ) ∣ v.1 ∧ (e : ℤ) ∣ v.2 := by
+        simpa [pgl2CuspDivisiblePairs] using (Finset.mem_filter.mp hv).2
+      have hw' : w.1 ≠ 0 ∧ ((e * a₂ : ℕ) : ℤ) ∣ w.1 ∧ (e : ℤ) ∣ w.2 := by
+        simpa [pgl2CuspDivisiblePairs] using (Finset.mem_filter.mp hw).2
+      have hxv : v.1 = (v.1 / m) * m := (Int.ediv_mul_cancel hv'.2.1).symm
+      have hxw : w.1 = (w.1 / m) * m := (Int.ediv_mul_cancel hw'.2.1).symm
+      have hyv : v.2 = (v.2 / (e : ℤ)) * e := (Int.ediv_mul_cancel hv'.2.2).symm
+      have hyw : w.2 = (w.2 / (e : ℤ)) * e := (Int.ediv_mul_cancel hw'.2.2).symm
+      cases v with
+      | mk vx vy =>
+        cases w with
+        | mk wx wy =>
+          change (vx / m, vy / (e : ℤ)) = (wx / m, wy / (e : ℤ)) at h
+          simp only [Prod.mk.injEq] at h
+          simp only [Prod.mk.injEq]
+          constructor
+          · simpa [h.1] using hxv.trans (by rw [h.1]; exact hxw.symm)
+          · simpa [h.2] using hyv.trans (by rw [h.2]; exact hyw.symm)
+  exact (Nat.cast_le.mpr hcard).trans (pgl2_cusp_quotient_pairs_bound_nat R e a₂ he ha₂ hR)
+
+/-- Below the first positive horizontal multiple, the divisible-vector set is empty. -/
+theorem pgl2_cusp_divisible_pairs_empty (R e a₂ : ℕ) (hR : R < e * a₂) :
+    pgl2CuspDivisiblePairs R e a₂ = ∅ := by
+  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  intro v hv
+  have hv' : ((-(R : ℤ) ≤ v.1 ∧ v.1 ≤ R) ∧
+      -(R : ℤ) ≤ v.2 ∧ v.2 ≤ R) ∧
+      v.1 ≠ 0 ∧ ((e * a₂ : ℕ) : ℤ) ∣ v.1 ∧ (e : ℤ) ∣ v.2 := by
+    simpa [pgl2CuspDivisiblePairs] using hv
+  have hsize : v.1.natAbs ≤ R := by omega
+  have hdiv : e * a₂ ∣ v.1.natAbs := by
+    exact_mod_cast (Int.natAbs_dvd_natAbs.mpr hv'.2.2.1)
+  have hpos : 0 < v.1.natAbs := Int.natAbs_pos.mpr hv'.2.1
+  exact (not_le_of_gt hR) ((Nat.le_of_dvd hpos hdiv).trans hsize)
+
+/-- The integer-pair bound, including radii below the first multiple. -/
+theorem pgl2_cusp_divisible_pairs_bound_all (R e a₂ : ℕ)
+    (he : 0 < e) (ha₂ : 0 < a₂) :
+    ((pgl2CuspDivisiblePairs R e a₂).card : ℝ) ≤
+      6 * (R : ℝ) ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+  by_cases hR : e * a₂ ≤ R
+  · exact pgl2_cusp_divisible_pairs_bound R e a₂ he ha₂ hR
+  · rw [pgl2_cusp_divisible_pairs_empty R e a₂ (Nat.lt_of_not_ge hR)]
+    simp
+    positivity
+
+/-- For coprime squarefree norms, the divisor-class condition `e ∣ x` combines with the
+vertical-line condition `a₂ ∣ x` to give the exact horizontal modulus `e*a₂`. -/
+theorem pgl2_cusp_product_dvd {a₁ a₂ e : ℕ} {x : ℤ}
+    (hcop : a₁.Coprime a₂) (he : e ∣ a₁)
+    (hex : (e : ℤ) ∣ x) (ha₂x : (a₂ : ℤ) ∣ x) :
+    ((e * a₂ : ℕ) : ℤ) ∣ x := by
+  simpa only [Nat.cast_mul] using
+    (Nat.Coprime.cast (Nat.Coprime.coprime_dvd_left he hcop)).mul_dvd hex ha₂x
+
+/-- Short nonvertical columns of one divisor class in the explicit lattice model. -/
+noncomputable def pgl2CuspDivisorCandidates (a₁ a₂ R e : ℕ) (t : ℤ) : Finset (ℤ × ℤ) := by
+  classical
+  exact ((Finset.Icc (-(R : ℤ)) R).product (Finset.Icc (-(R : ℤ)) R)).filter
+    (fun v => v.1 ≠ 0 ∧ Nat.gcd (Nat.gcd v.1.natAbs v.2.natAbs) a₁ = e ∧
+      pgl2CuspColumnLattice a₁ a₂ t v)
+
+/-- The manuscript's `O(R²/(e² a₂))` candidate count, for the explicit column lattice
+and an enclosing square. The disk is contained in this square. This does not
+prove the weight of a contact class or identify the lattice with adelic cosets. -/
+theorem pgl2_cusp_model_candidate_count (a₁ a₂ R e : ℕ) (t : ℤ)
+    (hcop : a₁.Coprime a₂) (he : 0 < e) (ha₂ : 0 < a₂) :
+    ((pgl2CuspDivisorCandidates a₁ a₂ R e t).card : ℝ) ≤
+      6 * (R : ℝ) ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+  classical
+  have hsubset : pgl2CuspDivisorCandidates a₁ a₂ R e t ⊆
+      pgl2CuspDivisiblePairs R e a₂ := by
+    intro v hv
+    have hv' : v ∈ (Finset.Icc (-(R : ℤ)) R).product (Finset.Icc (-(R : ℤ)) R) ∧
+        v.1 ≠ 0 ∧ Nat.gcd (Nat.gcd v.1.natAbs v.2.natAbs) a₁ = e ∧
+        pgl2CuspColumnLattice a₁ a₂ t v := by
+      simpa [pgl2CuspDivisorCandidates] using hv
+    obtain ⟨hbox, hxne, heq, hlattice⟩ := hv'
+    have heg : e ∣ Nat.gcd v.1.natAbs v.2.natAbs := by
+      rw [← heq]
+      exact Nat.gcd_dvd_left _ _
+    have hea₁ : e ∣ a₁ := by
+      rw [← heq]
+      exact Nat.gcd_dvd_right _ _
+    have hex : (e : ℤ) ∣ v.1 :=
+      Int.natAbs_dvd_natAbs.mp (heg.trans (Nat.gcd_dvd_left _ _))
+    have hey : (e : ℤ) ∣ v.2 :=
+      Int.natAbs_dvd_natAbs.mp (heg.trans (Nat.gcd_dvd_right _ _))
+    have hax : ((e * a₂ : ℕ) : ℤ) ∣ v.1 :=
+      pgl2_cusp_product_dvd hcop hea₁ hex hlattice.1
+    apply Finset.mem_filter.mpr
+    exact ⟨hbox, hxne, hax, hey⟩
+  exact (Nat.cast_le.mpr (Finset.card_le_card hsubset)).trans
+    (pgl2_cusp_divisible_pairs_bound_all R e a₂ he ha₂)
+
 /-- The divisor-class union bound is the uniform quantitative core of the
 short-vector argument. `count e` and `contact e` are the candidate count and
 unshrunk probability for vectors with `gcd(x,y,a₁)=e`. The hypotheses are
