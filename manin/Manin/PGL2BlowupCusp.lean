@@ -1537,6 +1537,33 @@ theorem pgl2_cusp_padic_exact_prime_line_count (p : ℕ) [Fact p.Prime] :
   rw [pgl2_cusp_padic_exact_prime_line_image,
     Set.ncard_coe_Finset, pgl2_cusp_all_chart_line_count]
 
+/-- The left `GL₂(ℤ_p)` action reaches every reduced line realized by an
+exact-determinant-`p` matrix from the vertical chart. The left-translated
+matrix may have determinant `p` times a unit. The double-orbit theorem supplies
+the left factor, and the right factor leaves the reduced column range fixed.
+This is the finite transitivity input for equal line masses, before a
+quotient Haar measure has been constructed. -/
+theorem pgl2_cusp_padic_left_reaches_chart_line (p : ℕ) [Fact p.Prime]
+    (L : Submodule (ZMod p) (Fin 2 → ZMod p))
+    (hL : L ∈ pgl2CuspAllChartLines p) :
+    ∃ l : Matrix (Fin 2) (Fin 2) ℤ_[p], IsUnit l ∧
+      L = LinearMap.range (Matrix.toLin'
+        ((l * pgl2CuspPadicVerticalChart p).map PadicInt.toZMod)) := by
+  have hs : L ∈ {M : Submodule (ZMod p) (Fin 2 → ZMod p) |
+      ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+        g.det = (p : ℤ_[p]) ∧
+          M = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} := by
+    rw [pgl2_cusp_padic_exact_prime_line_image]
+    exact hL
+  obtain ⟨g, hdet, hrange⟩ := hs
+  obtain ⟨l, r, hl, hr, hrep⟩ :=
+    pgl2_cusp_padic_det_prime_double_orbit p g hdet
+  refine ⟨l, hl, ?_⟩
+  have hright := pgl2_cusp_padic_reduced_column_range_right p
+    (l * pgl2CuspPadicVerticalChart p) r hr
+  rw [hrep] at hright
+  exact hrange.trans hright
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
