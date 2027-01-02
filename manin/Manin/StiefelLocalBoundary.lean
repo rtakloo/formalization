@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -37,8 +38,7 @@ theorem stiefel_open_action (x y : Fin n → k)
   exact hxy
 
 /-- On the diagonal torus the two color equations have the end-coordinate
-characters. Extending this to all upper-triangular matrices and proving the
-weight lattice saturated are still required for the geometric application. -/
+characters. -/
 theorem stiefel_diagonal_end_weights {m : ℕ} (x y d e : Fin (m + 1) → k)
     (hde : ∀ i, d i * e i = 1) :
     (Matrix.mulVec (Matrix.diagonal e) x) (Fin.last m) =
@@ -59,6 +59,73 @@ theorem stiefel_diagonal_end_weights {m : ℕ} (x y d e : Fin (m + 1) → k)
       · simp [hij]
     exact stiefel_pairing_action x y (Matrix.diagonal d)
       (Matrix.diagonal e) hmat
+
+/-- The first row coordinate transforms by the first diagonal entry for any
+upper-triangular matrix, including its unipotent part. -/
+theorem stiefel_upper_row_first {m : ℕ}
+    (y : Fin (m + 3) → k) (g : Matrix (Fin (m + 3)) (Fin (m + 3)) k)
+    (hg : g.BlockTriangular id) :
+    (Matrix.vecMul y g) 0 = y 0 * g 0 0 := by
+  classical
+  simp only [Matrix.vecMul, dotProduct]
+  rw [Finset.sum_eq_single 0]
+  · intro i _ hne
+    have hi : (0 : Fin (m + 3)) < i := Fin.pos_iff_ne_zero.mpr hne
+    have hz : g i 0 = 0 := hg hi
+    simp [hz]
+  · simp
+
+/-- The last column coordinate transforms by the last diagonal entry for any
+upper-triangular matrix. -/
+theorem stiefel_upper_column_last {m : ℕ}
+    (x : Fin (m + 3) → k) (h : Matrix (Fin (m + 3)) (Fin (m + 3)) k)
+    (hh : h.BlockTriangular id) :
+    (Matrix.mulVec h x) (Fin.last (m + 2)) =
+      h (Fin.last (m + 2)) (Fin.last (m + 2)) * x (Fin.last (m + 2)) := by
+  classical
+  simp only [Matrix.mulVec, dotProduct]
+  rw [Finset.sum_eq_single (Fin.last (m + 2))]
+  · intro i _ hne
+    have hi : i < Fin.last (m + 2) := Fin.lt_last_iff_ne_last.mpr hne
+    have hz : h (Fin.last (m + 2)) i = 0 := hh hi
+    simp [hz]
+  · simp
+
+/-- An invertible upper-triangular matrix preserves the Stiefel pairing and
+scales the two end coordinates by the stated diagonal entries. This remains a
+matrix-model statement, without identifying the manuscript's Borel action. -/
+theorem stiefel_upper_action_end_weights {m : ℕ}
+    (x y : Fin (m + 3) → k)
+    (g : Matrix (Fin (m + 3)) (Fin (m + 3)) k) [Invertible g]
+    (hg : g.BlockTriangular id) :
+    (Matrix.mulVec g⁻¹ x) (Fin.last (m + 2)) =
+        g⁻¹ (Fin.last (m + 2)) (Fin.last (m + 2)) * x (Fin.last (m + 2)) ∧
+      (Matrix.vecMul y g) 0 = y 0 * g 0 0 ∧
+      stiefelPairing (Matrix.mulVec g⁻¹ x) (Matrix.vecMul y g) =
+        stiefelPairing x y := by
+  exact ⟨stiefel_upper_column_last x g⁻¹
+      (Matrix.blockTriangular_inv_of_blockTriangular hg),
+    stiefel_upper_row_first y g hg,
+    stiefel_pairing_action x y g g⁻¹ (Matrix.mul_inv_of_invertible g)⟩
+
+/-- Over a field, the last diagonal entry of the inverse has the expected
+inverse character. -/
+theorem stiefel_upper_inverse_last {m : ℕ} {F : Type*} [Field F]
+    (g : Matrix (Fin (m + 3)) (Fin (m + 3)) F) [Invertible g]
+    (hg : g.BlockTriangular id) :
+    g⁻¹ (Fin.last (m + 2)) (Fin.last (m + 2)) =
+      (g (Fin.last (m + 2)) (Fin.last (m + 2)))⁻¹ := by
+  let j : Fin (m + 3) := Fin.last (m + 2)
+  have h := congrArg (fun M : Matrix (Fin (m + 3)) (Fin (m + 3)) F => M j j)
+    (Matrix.mul_inv_of_invertible g)
+  simp only [Matrix.mul_apply, Matrix.one_apply_eq] at h
+  rw [Finset.sum_eq_single j] at h
+  · exact (inv_eq_of_mul_eq_one_right h).symm
+  · intro i _ hne
+    have hi : i < j := Fin.lt_last_iff_ne_last.mpr hne
+    have hz : g j i = 0 := hg hi
+    simp [hz]
+  · simp
 
 end MatrixModel
 

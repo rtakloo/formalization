@@ -1069,3 +1069,8 @@ import Manin.HomQhnResidueFromVoight
 import Manin.HomQuadricCanonicalSheaf
 import Manin.LayerTateAnnihilator
 import Manin.HomQuadricBrauerOrbit
+import Manin.HomQuadricPicardComparison
+import Manin.HomQuadricSchemeMetric
+import Manin.LayerConductorApplication
+import Manin.LayerDifferentCompletion
+import Manin.LayerUnitriangularInstance
