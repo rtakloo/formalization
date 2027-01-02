@@ -1477,6 +1477,23 @@ theorem pgl2_cusp_padic_double_orbit_iff_det_valuation_one
   rw [pgl2_cusp_padic_double_orbit_iff_det_unit,
     pgl2_cusp_padic_det_valuation_one_iff_unit_factor p g hzero]
 
+/-- Reduced column lines classify right `GL₂(ℤ_p)` equivalence throughout
+the nonzero determinant-valuation-one matrix stratum, without supplying
+unit factors separately. This is before the `PGL₂(ℚ_p)` scalar quotient. -/
+theorem pgl2_cusp_padic_valuation_one_right_iff_reduced_range
+    (p : ℕ) [Fact p.Prime]
+    (g h : Matrix (Fin 2) (Fin 2) ℤ_[p])
+    (hg0 : g.det ≠ 0) (hh0 : h.det ≠ 0)
+    (hg : g.det.valuation = 1) (hh : h.det.valuation = 1) :
+    (∃ k : Matrix (Fin 2) (Fin 2) ℤ_[p], IsUnit k ∧ g * k = h) ↔
+      LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) =
+        LinearMap.range (Matrix.toLin' (h.map PadicInt.toZMod)) := by
+  obtain ⟨u, hu⟩ :=
+    (pgl2_cusp_padic_det_valuation_one_iff_unit_factor p g hg0).mp hg
+  obtain ⟨v, hv⟩ :=
+    (pgl2_cusp_padic_det_valuation_one_iff_unit_factor p h hh0).mp hh
+  exact pgl2_cusp_padic_det_unit_right_iff_reduced_range p g h u v hu hv
+
 /-- The reduced lines realized by actual exact determinant-`p` p-adic
 matrices are precisely the displayed `p+1` chart lines. Together with the
 right-coset iff, these lines label all right `GL₂(ℤ_p)` cosets in that
