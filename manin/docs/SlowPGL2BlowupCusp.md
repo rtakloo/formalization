@@ -14,7 +14,10 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   integer absolute value below any radius `R<a₁`. The new
   `pgl2_cusp_no_short_vertical_real` proves the same exclusion directly for
   the manuscript's real radius and `|(y:ℝ)|≤R`; the argument includes
-  `a₂=1`; it does not substitute the separate `ℙ³` line law.
+  `a₂=1`. `pgl2_cusp_radius_below_a₁` shows `u√(a₁a₂)<a₁` for positive
+  `a₁`, `a₂<a₁` and `u≤1`. The admissible-box comparison that eventually
+  supplies `a₂<a₁` remains open. These results do not substitute the
+  separate `ℙ³` line law.
 * The uniform `p`-line model has total mass one and one selected line has
   mass `1/p`. This is a finite probability calculation, not a proof that
   geometric contact cosets have that distribution.
@@ -54,7 +57,7 @@ The source contains no `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe` p
 
 ## Exact outstanding proof obligations
 
-1. **Box and norm data.** For every fixed admissible datum of Definition 21.1 (margin `ζ>0`, interval shapes, ray classes, exceptional places, level and fixed cosets), and every sufficiently large `B`, produce the actual pairs of coprime squarefree norms `a₁,a₂` in the prescribed intervals. Prove `a₁/a₂ ≥ c B^ζ` and `a₁a₂ ≤ C B^{2/ζ}` with fixed positive `c,C`, uniformly over the box. Derive `u√(a₁a₂)<a₁` for all `0<u≤1` once `B` is large.
+1. **Box and norm data.** For every fixed admissible datum of Definition 21.1 (margin `ζ>0`, interval shapes, ray classes, exceptional places, level and fixed cosets), and every sufficiently large `B`, produce the actual pairs of coprime squarefree norms `a₁,a₂` in the prescribed intervals. Prove `a₁/a₂ ≥ c B^ζ` and `a₁a₂ ≤ C B^{2/ζ}` with fixed positive `c,C`, uniformly over the box. Derive `a₂<a₁` for large `B`; the checked radius lemma then gives `u√(a₁a₂)<a₁` for all `0<u≤1`.
 2. **Contact cosets.** At each moving `p∣a₁`, identify the normalized label-1 coset law with the `p` nonvertical lines `[1:t]`, each of mass `1/p`. At each `p∣a₂`, identify label 2 with the vertical line `[0:1]` of mass one. Prove independence over distinct primes and the exact CRT identification of the resulting column lattice with `pgl2CuspColumnLattice`. For any fixed-open restriction, prove one event-wide domination by `∏_{p∣a₁a₂}(1+C/p)`, with `∀η>0, ∃B₀, ∀B≥B₀` and all admissible pairs, this factor at most `B^η`. The local chart and normalized measure, rather than only the abstract `Fin p` calculation, must supply this law.
 3. **Short-vector event.** The explicit model now proves the nonvertical candidate count, divisibilities, absent-candidate case, and real-disk-to-integer-square bridge, including `y=0`. Identify the actual local coset lattice with this model and prove the event probability `e/a₁` using the normalized, independent local contact law. Combine these with vertical exclusion and the now-counted positive-divisor logarithmic union bound. Deduce `1+log a₁ = B^{o(1)}` **uniformly** from the admissible box bound on `a₁`. The whole short event must then have mass `O(u²B^{o(1)})`, uniformly in the allowed norms, including `a₂=1`.
 4. **Adjoint frame.** For every chosen column lattice of index `A`, construct a reduced integral basis with `∥L∥≪A/m`, `∥L⁻¹∥≪1/m`, and first minimum of `L sl₂(ℤ)L⁻¹` at least `c m²/A`. Identify it with the actual `Ad(Y₀)Λ_s` in (21.1) at moving primes. At fixed places prove bounded-denominator comparison in both directions, uniform in `a₁,a₂` and all line choices. This yields the explicit `D≤2log(1/u)+C` premise used by the Lean tail transfer.
@@ -76,4 +79,8 @@ Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL
 
 ## Real-radius vertical exclusion checkpoint
 
-`pgl2_cusp_no_short_vertical_real` removes the integer-radius restriction from the model's vertical exclusion. It assumes only `R<a₁`, a nonzero vertical coordinate, its real absolute-value bound and membership in the explicit column lattice. The model still needs identification with the actual contact-coset lattice, and the box inequality `u√(a₁a₂)<a₁` is an external geometric/box input. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1` and a temporary `.olean` passed without diagnostics. The axiom, forbidden-token, diff and independent review results for this checkpoint are recorded with its publication.
+`pgl2_cusp_no_short_vertical_real` removes the integer-radius restriction from the model's vertical exclusion. It assumes only `R<a₁`, a nonzero vertical coordinate, its real absolute-value bound and membership in the explicit column lattice. The model still needs identification with the actual contact-coset lattice, and the admissible-box proof of eventual `a₂<a₁` remains external. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1` and a temporary `.olean` passed without diagnostics. The axiom, forbidden-token, diff and independent review results for this checkpoint are recorded with its publication.
+
+## Radius comparison checkpoint
+
+`pgl2_cusp_radius_below_a₁` proves the elementary square-root inequality under `0<a₁`, `a₂<a₁` and `u≤1`, including `a₂=1`. The remaining box input is precisely the uniform eventual strict norm ordering. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1` and temporary output passed without diagnostics. Axiom, token, diff and independent review results are recorded with publication.
