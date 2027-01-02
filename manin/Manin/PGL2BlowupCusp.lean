@@ -264,6 +264,23 @@ theorem pgl2_cusp_padic_reduced_column_range_right (p : ℕ) [Fact p.Prime]
       LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) :=
   pgl2_cusp_reduced_column_range_right PadicInt.toZMod g k hk
 
+/-- Multiplication of an integral matrix by a p-adic unit scalar preserves
+its reduced column range. This is a scalar well-definedness input for a
+future PGL₂ quotient map; it does not identify arbitrary field scalars or
+construct that quotient. -/
+theorem pgl2_cusp_padic_unit_scalar_reduced_range (p : ℕ) [Fact p.Prime]
+    (u : ℤ_[p]) (hu : IsUnit u)
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) :
+    LinearMap.range (Matrix.toLin' ((u • g).map PadicInt.toZMod)) =
+      LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) := by
+  have hk : IsUnit (u • (1 : Matrix (Fin 2) (Fin 2) ℤ_[p])) := by
+    simpa [Matrix.scalar, Matrix.smul_one_eq_diagonal] using
+      hu.map (Matrix.scalar (Fin 2))
+  have hmul : g * (u • (1 : Matrix (Fin 2) (Fin 2) ℤ_[p])) = u • g := by
+    rw [Matrix.mul_smul, mul_one]
+  rw [← hmul]
+  exact pgl2_cusp_padic_reduced_column_range_right p g (u • 1) hk
+
 /-- Residue reduction intertwines left matrix multiplication with the
 linear image of the reduced column module. This supplies the exact map
 needed to compare left compact translation with the finite line action. -/
