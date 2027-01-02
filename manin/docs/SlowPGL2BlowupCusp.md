@@ -23,9 +23,13 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   `pgl2CuspAffineMatches x y` proves that a residue vector with `x≠0`
   lies on at most one affine line `[1:t]`, so its uniform slope mass is
   at most `1/q` for a field of size `q`; a vector with `x=0,y≠0` lies
-  on none. These are finite-field probability calculations, not a proof
-  that geometric contact cosets have that distribution or that the
-  local events multiply over primes.
+  on none. The exact trichotomy is now checked: for `x≠0`, the unique
+  slope is `y/x` and the mass is exactly `1/q`; the zero vector has
+  mass one. `pgl2_cusp_contact_product_bound` combines per-prime
+  `w_i≤1/q_i` with `a₁=e∏q_i` to get `contact≤e/a₁`, but explicitly
+  assumes `contact≤∏w_i`. These are finite-field and product-law
+  reductions, not a proof that geometric contact cosets have the
+  uniform distribution or that their events multiply over primes.
 * `pgl2_cusp_model_candidate_count` bounds the number of **actual integer
   columns in the explicit model** with `x≠0`, `gcd(x,y,a₁)=e`, and both
   coordinates in `[-R,R]` by `6R²/(e²a₂)`. The proof combines `e∣x,y`
@@ -92,4 +96,8 @@ Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL
 
 ## Finite-field line incidence checkpoint
 
-The three new finite-field results formalize the local calculation after replacing a geometric label-1 contact coset by a uniformly selected slope: at most one slope when the horizontal coordinate is nonzero, no slope for a nonzero vertical residue, and a mass bound `1/|k|`. They do not identify the actual local Haar law or assemble the primewise events into the bound `e/a₁`. Direct serial Lean on the owned module with `LEAN_NUM_THREADS=1` and temporary output passed without diagnostics. Axiom, token, diff and independent review results are recorded with publication.
+The three results in this earlier checkpoint formalized the local calculation after replacing a geometric label-1 contact coset by a uniformly selected slope: at most one slope when the horizontal coordinate is nonzero, no slope for a nonzero vertical residue, and a mass bound `1/|k|`. They did not identify the actual local Haar law or assemble the primewise events into the bound `e/a₁`; the later conditional product reduction is recorded below. Direct serial Lean on the owned module with `LEAN_NUM_THREADS=1` and temporary output passed without diagnostics. Axiom, token, diff and independent review results are recorded with publication.
+
+## Exact local mass and conditional contact product checkpoint
+
+The new singleton theorem records the exact slope `t=y/x` when `x≠0`, hence exact model mass `1/|k|`. The zero vector lies on every affine line and has mass one; `x=0,y≠0` still has mass zero. For a finite index set, `pgl2_cusp_contact_product_bound` turns nonnegative local weights `w_i≤1/q_i`, the factorization `a₁=e∏q_i`, and the explicit **product-law premise** `contact≤∏w_i` into `contact≤e/a₁`. The empty index set gives `a₁=e` and `contact≤1`. The type does not require `q_i` to be distinct primes or identify the index set with the surviving prime support; those identifications and actual local uniformity, CRT and Haar independence remain open. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, the unchanged-import overlay, and a temporary `.olean` passed with no diagnostics. The first attempt without the overlay failed at import resolution before checking the source; rerunning with the pinned import overlay passed. Import-based `#print axioms` on all four new declarations found only `propext`, `Classical.choice`, and `Quot.sound`. A forbidden-token scan and `git diff --check` passed. Two independent read-only reviewers checked the slope orientation, zero-residue and empty-product edges, and the explicit product-law premise; neither edited files nor ran Lean. No full Lake build or central `Audit.lean` ran for this worker-only module.
