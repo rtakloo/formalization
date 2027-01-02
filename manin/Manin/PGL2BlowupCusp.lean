@@ -775,6 +775,33 @@ theorem pgl2_cusp_reduce_prime_range_in_chart_lines (p : ℕ) [Fact p.Prime]
   rw [← heq]
   exact pgl2_cusp_nonzero_span_in_chart_lines p v hv0
 
+/-- Every exact determinant-`p` matrix over `ℤ_p` reduces to one of the
+displayed projective residue lines. Lifting to an actual right chart is
+proved separately below. -/
+theorem pgl2_cusp_padic_reduced_range_in_chart_lines
+    (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : g.det = (p : ℤ_[p])) :
+    LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) ∈
+      pgl2CuspAllChartLines p := by
+  let L := LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))
+  have hdetu : g.det = (p : ℤ_[p]) * ((1 : ℤ_[p]ˣ) : ℤ_[p]) := by
+    simpa using hdet
+  have hrank : Module.finrank (ZMod p) L = 1 :=
+    pgl2_cusp_padic_reduced_range_finrank p g 1 hdetu
+  have hne : L ≠ ⊥ := by
+    intro he
+    rw [he] at hrank
+    simp at hrank
+  obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  have hle : ((ZMod p) ∙ v) ≤ L :=
+    (Submodule.span_singleton_le_iff_mem v L).mpr hv
+  have heq : ((ZMod p) ∙ v) = L :=
+    Submodule.eq_of_le_of_finrank_eq hle
+      ((finrank_span_singleton hv0).trans hrank.symm)
+  change L ∈ pgl2CuspAllChartLines p
+  rw [← heq]
+  exact pgl2_cusp_nonzero_span_in_chart_lines p v hv0
+
 def pgl2CuspReduceVector (p : ℕ) (v : Fin 2 → ℤ) : Fin 2 → ZMod p :=
   fun i => (v i : ZMod p)
 
@@ -1186,6 +1213,70 @@ theorem pgl2_cusp_padic_det_prime_right_iff_reduced_range
     exact pgl2_cusp_column_range_converse g h
       (pgl2_cusp_padic_det_prime_injective p g hg)
       (pgl2_cusp_padic_det_prime_injective p h hh) hr
+
+/-- The vertical and affine integral charts, now written as actual
+`ℤ_p` matrices. -/
+noncomputable def pgl2CuspPadicVerticalChart (p : ℕ) [Fact p.Prime] :
+    Matrix (Fin 2) (Fin 2) ℤ_[p] :=
+  !![(p : ℤ_[p]), 0; 0, 1]
+
+noncomputable def pgl2CuspPadicAffineChart (p : ℕ) [Fact p.Prime] (t : ℤ) :
+    Matrix (Fin 2) (Fin 2) ℤ_[p] :=
+  !![1, 0; (t : ℤ_[p]), (p : ℤ_[p])]
+
+theorem pgl2_cusp_padic_vertical_chart_det (p : ℕ) [Fact p.Prime] :
+    (pgl2CuspPadicVerticalChart p).det = (p : ℤ_[p]) := by
+  simp [pgl2CuspPadicVerticalChart, Matrix.det_fin_two]
+
+theorem pgl2_cusp_padic_affine_chart_det (p : ℕ) [Fact p.Prime] (t : ℤ) :
+    (pgl2CuspPadicAffineChart p t).det = (p : ℤ_[p]) := by
+  simp [pgl2CuspPadicAffineChart, Matrix.det_fin_two]
+
+theorem pgl2_cusp_padic_vertical_chart_reduction (p : ℕ) [Fact p.Prime] :
+    (pgl2CuspPadicVerticalChart p).map PadicInt.toZMod =
+      pgl2CuspReducedVerticalChart p := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspPadicVerticalChart, pgl2CuspReducedVerticalChart,
+      pgl2CuspVerticalChart]
+
+theorem pgl2_cusp_padic_affine_chart_reduction (p : ℕ) [Fact p.Prime]
+    (t : ℤ) :
+    (pgl2CuspPadicAffineChart p t).map PadicInt.toZMod =
+      pgl2CuspReducedChart p t := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspPadicAffineChart, pgl2CuspReducedChart,
+      pgl2CuspBasis]
+
+/-- Every exact determinant-`p` p-adic matrix is right equivalent to one
+of the displayed actual `ℤ_p` charts. This is chart exhaustion for the
+normalized matrix stratum, before PGL₂ scalar classes and Haar measures. -/
+theorem pgl2_cusp_padic_det_prime_right_chart (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : g.det = (p : ℤ_[p])) :
+    ∃ k : Matrix (Fin 2) (Fin 2) ℤ_[p],
+      IsUnit k ∧
+        (g * k = pgl2CuspPadicVerticalChart p ∨
+          ∃ t : ℤ, g * k = pgl2CuspPadicAffineChart p t) := by
+  classical
+  have hline := pgl2_cusp_padic_reduced_range_in_chart_lines p g hdet
+  unfold pgl2CuspAllChartLines at hline
+  rcases Finset.mem_insert.mp hline with hv | ha
+  · have hright := (pgl2_cusp_padic_det_prime_right_iff_reduced_range p g
+      (pgl2CuspPadicVerticalChart p) hdet
+      (pgl2_cusp_padic_vertical_chart_det p)).mpr (by
+        rw [pgl2_cusp_padic_vertical_chart_reduction]
+        exact hv)
+    obtain ⟨k, hk, heq⟩ := hright
+    exact ⟨k, hk, Or.inl heq⟩
+  · obtain ⟨s, _, hs⟩ := Finset.mem_image.mp ha
+    have hright := (pgl2_cusp_padic_det_prime_right_iff_reduced_range p g
+      (pgl2CuspPadicAffineChart p (s.val : ℤ)) hdet
+      (pgl2_cusp_padic_affine_chart_det p (s.val : ℤ))).mpr (by
+        rw [pgl2_cusp_padic_affine_chart_reduction]
+        exact hs.symm)
+    obtain ⟨k, hk, heq⟩ := hright
+    exact ⟨k, hk, Or.inr ⟨(s.val : ℤ), heq⟩⟩
 
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
