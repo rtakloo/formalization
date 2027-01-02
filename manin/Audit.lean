@@ -3196,3 +3196,25 @@ run_cmd do
 #print axioms Manin.unitary_whole_wedge_norm_separation
 #check Manin.unitary_whole_inverse_insertion_norm
 #print axioms Manin.unitary_whole_inverse_insertion_norm
+#check Manin.unitary_contact_double_weights
+#print axioms Manin.unitary_contact_double_weights
+#check Manin.unitary_hecke_grouped_contact_mean
+#print axioms Manin.unitary_hecke_grouped_contact_mean
+#check Manin.unitary_hecke_grouped_record_mean
+#print axioms Manin.unitary_hecke_grouped_record_mean
+#check Manin.unitary_hecke_grouped_record_bound
+#print axioms Manin.unitary_hecke_grouped_record_bound
+#check Manin.unitary_hecke_grouped_admissible
+#print axioms Manin.unitary_hecke_grouped_admissible
+#check Manin.unitary_whole_prime_coset_law
+#print axioms Manin.unitary_whole_prime_coset_law
+#check Manin.unitary_whole_prime_coset_test
+#print axioms Manin.unitary_whole_prime_coset_test
+#check Manin.unitary_whole_layer_split
+#print axioms Manin.unitary_whole_layer_split
+#check Manin.unitary_whole_slot_factorization
+#print axioms Manin.unitary_whole_slot_factorization
+#check Manin.unitary_whole_product_slot_law
+#print axioms Manin.unitary_whole_product_slot_law
+#check Manin.unitary_whole_product_slot_geometry
+#print axioms Manin.unitary_whole_product_slot_geometry

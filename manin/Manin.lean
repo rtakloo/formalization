@@ -334,3 +334,5 @@ import Manin.UnitaryHeckeCuspApplication
 import Manin.UnitaryWholeBlockApplication
 import Manin.UnitaryHeckeLastContact
 import Manin.UnitaryWholeBlockUniform
+import Manin.UnitaryContactHeckeGrouping
+import Manin.UnitaryWholeBlockLabels
