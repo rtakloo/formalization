@@ -994,6 +994,9 @@ import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryContactParam
 import Manin.UnitaryCoarseFourier
+import Manin.UnitaryLatticeCohomology
+import Manin.UnitaryContinuousH1
+import Manin.UnitaryContinuousH1Quot
 import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold

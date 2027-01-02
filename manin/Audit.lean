@@ -3194,7 +3194,16 @@ run_cmd do
     `Manin.instIsHaarMeasureHomRhdSolHomRhdSolHaar,
     `Manin.instMeasurableInvSubtypeHomRhdSolMemSubgroupHomRhdSolStab,
     `Manin.instIsFiniteMeasureOnCompactsHomRhdSolHomRhdSolHaar,
-    `Manin.instSigmaFiniteHomRhdSolHomRhdSolHaar]
+    `Manin.instSigmaFiniteHomRhdSolHomRhdSolHaar,
+    `Manin.unitary_lattice_h1_killed,
+    `Manin.unitary_lattice_h1_finite,
+    `Manin.unitary_permutation_h1,
+    `Manin.unitary_continuous_cocycle_kernel,
+    `Manin.unitary_continuous_cocycle_descend,
+    `Manin.unitary_continuous_cocycle_pullback,
+    `Manin.unitary_continuous_cocycle_coboundary_iff,
+    `Manin.unitaryContinuousOnePullback_bijective,
+    `Manin.unitaryContinuousH1Equiv_pullback]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
