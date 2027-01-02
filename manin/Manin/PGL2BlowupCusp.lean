@@ -1100,6 +1100,93 @@ theorem pgl2_cusp_det_unit_factor_normalize {R : Type*} [CommRing R]
   rw [Matrix.det_mul, hdet, hkdet]
   simp [mul_assoc]
 
+/-- For exact determinant `p` over `ℤ_p`, the full column lattice is the
+inverse image of its reduced column range. This is the local-ring analogue
+of the earlier integral Cramer lift, before PGL₂ scalar normalization. -/
+theorem pgl2_cusp_padic_range_iff_reduced_range (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : g.det = (p : ℤ_[p]))
+    (v : Fin 2 → ℤ_[p]) :
+    v ∈ LinearMap.range (Matrix.toLin' g) ↔
+      (PadicInt.toZMod ∘ v) ∈
+        LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) := by
+  constructor
+  · rintro ⟨w, rfl⟩
+    refine ⟨PadicInt.toZMod ∘ w, ?_⟩
+    funext i
+    exact (RingHom.map_mulVec PadicInt.toZMod g w i).symm
+  · rintro ⟨wbar, hwbar⟩
+    classical
+    choose w hw using fun i : Fin 2 =>
+      ZMod.ringHom_surjective PadicInt.toZMod (wbar i)
+    have hred : (PadicInt.toZMod ∘ w) = wbar := by
+      funext i
+      exact hw i
+    have hdiff : ∀ i : Fin 2,
+        (p : ℤ_[p]) ∣ v i - (Matrix.mulVec g w) i := by
+      intro i
+      have hi := congrFun hwbar i
+      have hm := RingHom.map_mulVec PadicInt.toZMod g w i
+      have hzero : PadicInt.toZMod (v i - (Matrix.mulVec g w) i) = 0 := by
+        rw [map_sub, hm, hred]
+        exact sub_eq_zero.mpr (by simpa [Matrix.toLin'_apply, Function.comp_apply] using hi.symm)
+      have hker : v i - (Matrix.mulVec g w) i ∈
+          RingHom.ker PadicInt.toZMod := hzero
+      rw [PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p,
+        Ideal.mem_span_singleton] at hker
+      exact hker
+    let z : Fin 2 → ℤ_[p] := fun i => Classical.choose (hdiff i)
+    have hz : v = Matrix.mulVec g w + (p : ℤ_[p]) • z := by
+      funext i
+      have hi := Classical.choose_spec (hdiff i)
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      dsimp [z]
+      linear_combination hi
+    refine ⟨w + Matrix.cramer g z, ?_⟩
+    change Matrix.mulVec g (w + Matrix.cramer g z) = v
+    rw [Matrix.mulVec_add, Matrix.mulVec_cramer, hdet]
+    exact hz.symm
+
+/-- Exact determinant `p` makes the p-adic column map injective. -/
+theorem pgl2_cusp_padic_det_prime_injective (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : g.det = (p : ℤ_[p])) :
+    Function.Injective (Matrix.toLin' g) := by
+  intro x y h
+  have hp0 : (p : ℤ_[p]) ≠ 0 := PadicInt.irreducible_p.ne_zero
+  have hh := congrArg (Matrix.mulVec g.adjugate) h
+  change Matrix.mulVec g.adjugate (Matrix.mulVec g x) =
+    Matrix.mulVec g.adjugate (Matrix.mulVec g y) at hh
+  simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, hdet,
+    Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at hh
+  funext i
+  have hi := congrFun hh i
+  exact mul_left_cancel₀ hp0 (by simpa [Pi.smul_apply] using hi)
+
+/-- At exact determinant `p`, equal residue column lines are equivalent to
+a right `GL₂(ℤ_p)` change of basis. This remains a statement about matrix
+representatives, before passage to `PGL₂(ℚ_p)` scalar classes. -/
+theorem pgl2_cusp_padic_det_prime_right_iff_reduced_range
+    (p : ℕ) [Fact p.Prime]
+    (g h : Matrix (Fin 2) (Fin 2) ℤ_[p])
+    (hg : g.det = (p : ℤ_[p])) (hh : h.det = (p : ℤ_[p])) :
+    (∃ k : Matrix (Fin 2) (Fin 2) ℤ_[p], IsUnit k ∧ g * k = h) ↔
+      LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) =
+        LinearMap.range (Matrix.toLin' (h.map PadicInt.toZMod)) := by
+  constructor
+  · rintro ⟨k, hk, hmul⟩
+    have hr := pgl2_cusp_padic_reduced_column_range_right p g k hk
+    rw [hmul] at hr
+    exact hr.symm
+  · intro hred
+    have hr : LinearMap.range (Matrix.toLin' g) =
+        LinearMap.range (Matrix.toLin' h) := by
+      apply Submodule.ext
+      intro v
+      rw [pgl2_cusp_padic_range_iff_reduced_range p g hg v,
+        pgl2_cusp_padic_range_iff_reduced_range p h hh v, hred]
+    exact pgl2_cusp_column_range_converse g h
+      (pgl2_cusp_padic_det_prime_injective p g hg)
+      (pgl2_cusp_padic_det_prime_injective p h hh) hr
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
