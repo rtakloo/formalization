@@ -1708,6 +1708,37 @@ noncomputable def pgl2CuspPadicLinePerm (p : ℕ) [Fact p.Prime]
   apply Subtype.ext
   exact pgl2_cusp_padic_left_unit_line_injective p l hl (congrArg Subtype.val h)
 
+/-- The finite line permutation is explicitly the reduced left matrix map. -/
+theorem pgl2_cusp_padic_line_perm_apply (p : ℕ) [Fact p.Prime]
+    (l : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hl : IsUnit l)
+    (L : {L : Submodule (ZMod p) (Fin 2 → ZMod p) //
+      L ∈ pgl2CuspAllChartLines p}) :
+    (pgl2CuspPadicLinePerm p l hl L).1 =
+      L.1.map (Matrix.toLin' (l.map PadicInt.toZMod)) := rfl
+
+/-- The identity matrix induces the identity permutation of the line labels. -/
+theorem pgl2_cusp_padic_line_perm_one (p : ℕ) [Fact p.Prime] :
+    pgl2CuspPadicLinePerm p 1 (isUnit_one : IsUnit
+      (1 : Matrix (Fin 2) (Fin 2) ℤ_[p])) = Equiv.refl _ := by
+  apply Equiv.ext
+  intro L
+  apply Subtype.ext
+  rw [pgl2_cusp_padic_line_perm_apply]
+  simp
+
+/-- Multiplication of left matrix units composes the induced permutations
+in the same order as the left action on column vectors. -/
+theorem pgl2_cusp_padic_line_perm_mul (p : ℕ) [Fact p.Prime]
+    (l m : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hl : IsUnit l) (hm : IsUnit m) :
+    pgl2CuspPadicLinePerm p (l * m) (hl.mul hm) =
+      (pgl2CuspPadicLinePerm p m hm).trans (pgl2CuspPadicLinePerm p l hl) := by
+  apply Equiv.ext
+  intro L
+  apply Subtype.ext
+  rw [pgl2_cusp_padic_line_perm_apply, Equiv.trans_apply,
+    pgl2_cusp_padic_line_perm_apply, pgl2_cusp_padic_line_perm_apply]
+  rw [Matrix.map_mul, Matrix.toLin'_mul, Submodule.map_comp]
+
 /-- An invariant, normalized weight on the actual finite family of p-adic
 matrix line labels is uniform. Left transitivity proves equal weights; the
 `p+1` count fixes their value. Identifying `weight` with a quotient Haar
