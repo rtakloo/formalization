@@ -299,3 +299,5 @@ import Manin.UnitaryHouseMatrixBox
 import Manin.UnitaryHeckeHaarApplication
 import Manin.UnitaryHeckeHaarPush
 import Manin.UnitaryWholeWedgeHouse
+import Manin.UnitaryHeckeHaarUniform
+import Manin.UnitaryWholeWedgeLocal

@@ -2785,3 +2785,11 @@ run_cmd do
 #print axioms Manin.unitary_whole_wedge_cleared_house
 #check Manin.unitary_whole_wedge_pole_strict
 #print axioms Manin.unitary_whole_wedge_pole_strict
+#check Manin.unitary_hecke_uniform_constants
+#print axioms Manin.unitary_hecke_uniform_constants
+#check Manin.unitary_hecke_uniform_of_haar
+#print axioms Manin.unitary_hecke_uniform_of_haar
+#check Manin.unitary_whole_local_coordinate_mem
+#print axioms Manin.unitary_whole_local_coordinate_mem
+#check Manin.unitary_whole_wedge_local_integral
+#print axioms Manin.unitary_whole_wedge_local_integral
