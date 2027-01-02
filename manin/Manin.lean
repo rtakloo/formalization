@@ -252,3 +252,5 @@ import Manin.UnitaryLocalTriviality
 import Manin.UnitaryBoundaryConnecting
 import Manin.UnitaryContinuousH2Boundary
 import Manin.UnitaryResidueDetection
+import Manin.UnitaryActualCuspSelect
+import Manin.UnitaryMarkDiagonal

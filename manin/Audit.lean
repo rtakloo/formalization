@@ -2257,3 +2257,43 @@ run_cmd do
 #print axioms Manin.unitary_residue_localization_ker_le
 #check Manin.unitary_sha_le_compactification
 #print axioms Manin.unitary_sha_le_compactification
+#check Manin.unitary_cusp_select_primes
+#print axioms Manin.unitary_cusp_select_primes
+#check Manin.unitary_actual_cusp_select
+#print axioms Manin.unitary_actual_cusp_select
+#check Manin.UnitaryDepthLaw
+#print axioms Manin.UnitaryDepthLaw
+#check Manin.unitaryDepthTest
+#print axioms Manin.unitaryDepthTest
+#check Manin.UnitaryPreliminaryDepth
+#print axioms Manin.UnitaryPreliminaryDepth
+#check Manin.UnitaryInitialSliceError
+#print axioms Manin.UnitaryInitialSliceError
+#check Manin.UnitaryInitialJointLaw
+#print axioms Manin.UnitaryInitialJointLaw
+#check Manin.unitaryInitialBad
+#print axioms Manin.unitaryInitialBad
+#check Manin.unitaryInitialDepthHit
+#print axioms Manin.unitaryInitialDepthHit
+#check Manin.UnitaryInitialMarginals
+#print axioms Manin.UnitaryInitialMarginals
+#check Manin.unitary_mark_depth_diagonal
+#print axioms Manin.unitary_mark_depth_diagonal
+#check Manin.unitary_mark_depth_range
+#print axioms Manin.unitary_mark_depth_range
+#check Manin.unitary_mark_depth_antitone
+#print axioms Manin.unitary_mark_depth_antitone
+#check Manin.unitary_mark_preliminary_diagonal
+#print axioms Manin.unitary_mark_preliminary_diagonal
+#check Manin.unitary_mark_initial_depth_of_average
+#print axioms Manin.unitary_mark_initial_depth_of_average
+#check Manin.unitary_mark_initial_diagonal
+#print axioms Manin.unitary_mark_initial_diagonal
+#check Manin.unitary_mark_initial_slice_error
+#print axioms Manin.unitary_mark_initial_slice_error
+#check Manin.unitary_mark_handoff_diagonal
+#print axioms Manin.unitary_mark_handoff_diagonal
+#check Manin.unitary_mark_initial_union
+#print axioms Manin.unitary_mark_initial_union
+#check Manin.unitary_mark_initial_complement
+#print axioms Manin.unitary_mark_initial_complement
