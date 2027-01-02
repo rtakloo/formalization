@@ -478,6 +478,50 @@ theorem pgl2_cusp_chart_ne_vertical_right (p : ℕ) [Fact p.Prime] (t : ℤ) :
   have hdivNat : p ∣ 1 := by exact_mod_cast hdiv
   exact (Fact.out : p.Prime).ne_one (Nat.dvd_one.mp hdivNat)
 
+/-- The finite family of reduced nonvertical chart lines, indexed by their
+unique residue slope. This is only the displayed chart family. -/
+noncomputable def pgl2CuspAffineChartLines (p : ℕ) [Fact p.Prime] :
+    Finset (Submodule (ZMod p) (Fin 2 → ZMod p)) := by
+  classical
+  exact (Finset.univ : Finset (ZMod p)).image fun s =>
+    LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p (s.val : ℤ)))
+
+theorem pgl2_cusp_affine_chart_line_count (p : ℕ) [Fact p.Prime] :
+    (pgl2CuspAffineChartLines p).card = p := by
+  classical
+  unfold pgl2CuspAffineChartLines
+  rw [Finset.card_image_of_injective]
+  · exact ZMod.card p
+  · intro s t h
+    have hmod := (pgl2_cusp_reduced_chart_range_iff p (s.val : ℤ)
+      (t.val : ℤ)).mp h
+    simpa only [Int.cast_natCast, ZMod.natCast_zmod_val] using hmod
+
+theorem pgl2_cusp_vertical_not_affine_chart_lines (p : ℕ) [Fact p.Prime] :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReducedVerticalChart p)) ∉
+      pgl2CuspAffineChartLines p := by
+  classical
+  intro hv
+  obtain ⟨s, _, hs⟩ := Finset.mem_image.mp hv
+  exact pgl2_cusp_reduced_chart_ne_vertical p (s.val : ℤ) hs
+
+/-- The explicit affine and vertical reduced charts give `p+1` distinct
+column lines. Exhaustion of the actual local double coset is separate. -/
+noncomputable def pgl2CuspAllChartLines (p : ℕ) [Fact p.Prime] :
+    Finset (Submodule (ZMod p) (Fin 2 → ZMod p)) := by
+  classical
+  exact insert (LinearMap.range
+    (Matrix.toLin' (pgl2CuspReducedVerticalChart p)))
+    (pgl2CuspAffineChartLines p)
+
+theorem pgl2_cusp_all_chart_line_count (p : ℕ) [Fact p.Prime] :
+    (pgl2CuspAllChartLines p).card = p + 1 := by
+  classical
+  unfold pgl2CuspAllChartLines
+  rw [Finset.card_insert_of_not_mem
+    (pgl2_cusp_vertical_not_affine_chart_lines p),
+    pgl2_cusp_affine_chart_line_count]
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
