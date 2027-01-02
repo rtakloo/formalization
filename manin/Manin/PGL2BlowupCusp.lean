@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.NumberTheory.Harmonic.Bounds
+import Mathlib.Data.Nat.Squarefree
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -255,6 +256,27 @@ theorem pgl2_cusp_contact_product_bound {ι : Type*} (s : Finset ι)
     _ = (e : ℝ) / a₁ := by
       rw [ha']
       field_simp [ne_of_gt hqprod, ne_of_gt he']
+
+/-- For squarefree `a₁`, the surviving prime support has product `a₁/e`.
+The local weight bounds and product-law bound for the actual contact event
+remain inputs. -/
+theorem pgl2_cusp_contact_primefactor_bound (a₁ e : ℕ) (contact : ℝ)
+    (w : ℕ → ℝ) (hsq : Squarefree a₁) (he : 0 < e) (hed : e ∣ a₁)
+    (hw0 : ∀ p ∈ (a₁ / e).primeFactors, 0 ≤ w p)
+    (hw : ∀ p ∈ (a₁ / e).primeFactors, w p ≤ 1 / (p : ℝ))
+    (hcontact : contact ≤ ∏ p ∈ (a₁ / e).primeFactors, w p) :
+    contact ≤ (e : ℝ) / a₁ := by
+  apply pgl2_cusp_contact_product_bound (a₁ / e).primeFactors id w a₁ e contact
+  · intro p hp
+    exact Nat.pos_of_mem_primeFactors hp
+  · exact he
+  · simp only [id_eq]
+    rw [Nat.prod_primeFactors_of_squarefree
+      (hsq.squarefree_of_dvd (Nat.div_dvd_of_dvd hed))]
+    simpa only [mul_comm] using (Nat.div_mul_cancel hed).symm
+  · exact hw0
+  · exact hw
+  · exact hcontact
 
 /-- Integer coefficient pairs for nonzero horizontal and arbitrary vertical short vectors. -/
 def pgl2CuspQuotientPairs (q r : ℕ) : Finset (ℤ × ℤ) :=
