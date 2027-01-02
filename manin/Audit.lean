@@ -3162,3 +3162,11 @@ run_cmd do
 #print axioms Manin.unitary_whole_pole_local_model
 #check Manin.unitary_whole_pole_class_data
 #print axioms Manin.unitary_whole_pole_class_data
+#check Manin.unitary_hecke_bump_derivatives
+#print axioms Manin.unitary_hecke_bump_derivatives
+#check Manin.unitary_hecke_cusp_application
+#print axioms Manin.unitary_hecke_cusp_application
+#check Manin.unitary_whole_block_history_line
+#print axioms Manin.unitary_whole_block_history_line
+#check Manin.unitary_whole_block_application
+#print axioms Manin.unitary_whole_block_application

@@ -1072,6 +1072,24 @@ Both modules passed direct Lean and independent mathematical source review. Inde
 
 After linear rebase onto arithmetic `e72dfe4` (independent A200–A215), the combined tree passed direct Lean checks, full `lake build`, `python3 check.py --plan` and full `python3 check.py` without warnings or errors. The aggregate audit matched 2212 public theorem names in 2328 register entries, all 103 pinned inventory entries, 5706 distinct declarations in 5718 module entries and 3637 direct references. All 1503 individual axiom reports and the unchanged 69-declaration focused A173–A174 scan used only Quot.sound, propext and Classical.choice. Independent mathematical review confirmed both application modules were byte-identical through the rebase and all remote §29 additions were preserved.
 
+## Provisional A175 · done · §31 fixed-factor cusp estimate
+
+For v1 lines 7162–7168, 7176–7185, 7254–7269 and 7342–7358, `unitary_hecke_bump_derivatives` sums the uniform bounds through order `d_* + ℓ₀`. `unitary_hecke_cusp_application` applies A173 to the smooth majorant and uses A160's mass and projection identities and positivity to bound the strict cusp indicator. The error has the factor `R^([k:ℚ] · |τ|²) q^(-1/16)`.
+
+The estimate fixes the class and background and uses one active factor per mixture. The local groups and measures are fixed in each application. For varying primes, instantiate their data separately and use a common arithmetic chart bound. The chart realization must account for class-normalized counting and covolume constants. Bump smoothing and distortion, factor projection, reduction-theory volume, measure identities, the positive unit-preserving action, and the split, Haar, adjoint and spectral hypotheses remain open.
+
+The direct Lean check passed without warnings. Both theorem axiom reports listed only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Provisional A176 · done · §28 whole-block estimate
+
+For v1 lines 6511–6549, 6565–6633 and 6636–6693, `unitary_whole_block_history_line` uses A163 to select the stable wedge and A174 to build the residual class data. The larger position supplies the insertion ratios and the smaller one supplies integral generators. `unitary_whole_block_application` uses A164 and A159 to bound the original mass for a family fixed before the block draw. The degree budget is at most `R₁^(1/4)` and the saving is `R₁^(-1/2)`. The same nonempty trace condition applies to the initial components and every child.
+
+The geometric model still requires the closure obstruction, generator bounds, slot splitting and frame rules, translate covers, pole labels, local contact comparisons, scalar extension and descent, and uniform scale estimates. On rational points distinct geometric components may have identical traces. A stabilizer of the trace need not stabilize the geometric variety. The component identification and degree accounting remain open. An application using geometric points must also realize the adjoint action over the number field on the chosen group.
+
+The direct Lean check passed without warnings. Both theorem axiom reports listed only `propext`, `Classical.choice` and `Quot.sound`.
+
+The combined A175–A176 tree on arithmetic parent `a761e1b` passed direct module checks, full `lake build`, `python3 check.py --plan` (2332 entries, 2216 public names, all 103 pinned inventory entries) and full `python3 check.py` without warnings. The audit matched 5756 distinct declarations in 5768 module entries and 3649 direct references. All 1507 individual axiom reports and the focused 50-declaration scan (44 generated, zero private) used only `Quot.sound`, `propext` and `Classical.choice`. The 598-module import graph has 1233 local edges and is acyclic. Independent mathematical review checked the cusp normalization, derivative order, original whole-block law and nonempty child traces; the remaining manuscript application gaps are recorded above. The latest bootstrap queue read was `7eae0b1b7083b82db2f805c1741cf98164638e1d`, in RUN state and unchanged from the prior queue text.
+
 ## Provisional A200–A204 · done · finite dyadic support and Lie-layer algebra
 
 Read bootstrap `09b5b518cc43ee4de2fba0964bcdb78365634898` under RUN with unchanged ArithmeticQueue and arithmetic parent `514f13b1e83fb9755486c78b5f8e27836ef2ab2d`. The §29 obligations below are disjoint from the parent's completed §§31/28 A171/A172. They are numbered A200–A204 to keep the two workers' provisional assignments distinct.
