@@ -2333,3 +2333,117 @@ run_cmd do
 #print axioms Manin.unitary_mark_restoration_cost
 #check Manin.unitary_mark_transition_witness
 #print axioms Manin.unitary_mark_transition_witness
+#check Manin.unitaryFactorMaximum
+#print axioms Manin.unitaryFactorMaximum
+#check Manin.unitaryFactorDeleted
+#print axioms Manin.unitaryFactorDeleted
+#check Manin.unitaryFactorDeletion
+#print axioms Manin.unitaryFactorDeletion
+#check Manin.unitaryFactorTest
+#print axioms Manin.unitaryFactorTest
+#check Manin.unitaryFactorMass
+#print axioms Manin.unitaryFactorMass
+#check Manin.unitaryFactorSlots
+#print axioms Manin.unitaryFactorSlots
+#check Manin.unitaryFactorWitness
+#print axioms Manin.unitaryFactorWitness
+#check Manin.unitaryFactorHit
+#print axioms Manin.unitaryFactorHit
+#check Manin.UnitaryFactorComparison
+#print axioms Manin.UnitaryFactorComparison
+#check Manin.unitaryRoundBad
+#print axioms Manin.unitaryRoundBad
+#check Manin.unitaryFactorError
+#print axioms Manin.unitaryFactorError
+#check Manin.UnitaryContactLipschitz
+#print axioms Manin.UnitaryContactLipschitz
+#check Manin.unitaryBoostError
+#print axioms Manin.unitaryBoostError
+#check Manin.unitary_factor_deletion_max
+#print axioms Manin.unitary_factor_deletion_max
+#check Manin.unitary_factor_mass_nonneg
+#print axioms Manin.unitary_factor_mass_nonneg
+#check Manin.unitary_factor_hit_bound
+#print axioms Manin.unitary_factor_hit_bound
+#check Manin.unitary_factor_comparison
+#print axioms Manin.unitary_factor_comparison
+#check Manin.unitary_factor_transition_bound
+#print axioms Manin.unitary_factor_transition_bound
+#check Manin.unitary_factor_round_bound
+#print axioms Manin.unitary_factor_round_bound
+#check Manin.unitary_factor_round_final
+#print axioms Manin.unitary_factor_round_final
+#check Manin.unitary_mark_boost_bound
+#print axioms Manin.unitary_mark_boost_bound
+#check Manin.unitaryFinalOmitted
+#print axioms Manin.unitaryFinalOmitted
+#check Manin.unitaryFinalPartial
+#print axioms Manin.unitaryFinalPartial
+#check Manin.unitaryFinalPartialDepth
+#print axioms Manin.unitaryFinalPartialDepth
+#check Manin.unitaryFinalBadDepth
+#print axioms Manin.unitaryFinalBadDepth
+#check Manin.unitaryFinalException
+#print axioms Manin.unitaryFinalException
+#check Manin.UnitaryTerminalStrong
+#print axioms Manin.UnitaryTerminalStrong
+#check Manin.unitary_mark_final_omitted
+#print axioms Manin.unitary_mark_final_omitted
+#check Manin.unitary_mark_final_partial
+#print axioms Manin.unitary_mark_final_partial
+#check Manin.unitary_mark_final_exception_union
+#print axioms Manin.unitary_mark_final_exception_union
+#check Manin.unitary_mark_final_partial_exact
+#print axioms Manin.unitary_mark_final_partial_exact
+#check Manin.unitary_mark_final_partial_mesh
+#print axioms Manin.unitary_mark_final_partial_mesh
+#check Manin.unitary_mark_final_exception
+#print axioms Manin.unitary_mark_final_exception
+#check Manin.UnitaryFinalSample
+#print axioms Manin.UnitaryFinalSample
+#check Manin.UnitaryFinalOrdinary
+#print axioms Manin.UnitaryFinalOrdinary
+#check Manin.unitaryFinalSplit
+#print axioms Manin.unitaryFinalSplit
+#check Manin.unitaryFinalLocal
+#print axioms Manin.unitaryFinalLocal
+#check Manin.unitaryFinalOrdinaryWeight
+#print axioms Manin.unitaryFinalOrdinaryWeight
+#check Manin.unitaryFinalPlace
+#print axioms Manin.unitaryFinalPlace
+#check Manin.unitaryFinalSampleEquiv
+#print axioms Manin.unitaryFinalSampleEquiv
+#check Manin.UnitaryFinalBackground
+#print axioms Manin.UnitaryFinalBackground
+#check Manin.unitaryFinalBackgroundWeight
+#print axioms Manin.unitaryFinalBackgroundWeight
+#check Manin.unitaryFinalTest
+#print axioms Manin.unitaryFinalTest
+#check Manin.unitaryFinalRestricted
+#print axioms Manin.unitaryFinalRestricted
+#check Manin.UnitaryFinalPointwise
+#print axioms Manin.UnitaryFinalPointwise
+#check Manin.unitaryFinalRestrictedAverage
+#print axioms Manin.unitaryFinalRestrictedAverage
+#check Manin.UnitaryFinalSmooth
+#print axioms Manin.UnitaryFinalSmooth
+#check Manin.unitary_mark_final_lc
+#print axioms Manin.unitary_mark_final_lc
+#check Manin.unitary_mark_final_split
+#print axioms Manin.unitary_mark_final_split
+#check Manin.unitary_mark_final_sample
+#print axioms Manin.unitary_mark_final_sample
+#check Manin.unitary_mark_final_places
+#print axioms Manin.unitary_mark_final_places
+#check Manin.unitary_mark_final_restore
+#print axioms Manin.unitary_mark_final_restore
+#check Manin.unitary_mark_final_restore_bound
+#print axioms Manin.unitary_mark_final_restore_bound
+#check Manin.unitary_mark_final_restricted_cell
+#print axioms Manin.unitary_mark_final_restricted_cell
+#check Manin.unitary_mark_final_smooth_upper
+#print axioms Manin.unitary_mark_final_smooth_upper
+#check Manin.unitary_mark_final_smooth
+#print axioms Manin.unitary_mark_final_smooth
+#check Manin.unitary_mark_final_smooth_uniform
+#print axioms Manin.unitary_mark_final_smooth_uniform
