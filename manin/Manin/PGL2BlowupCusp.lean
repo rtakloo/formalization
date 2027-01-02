@@ -111,6 +111,21 @@ theorem pgl2_cusp_no_short_vertical {a₁ a₂ R : ℕ} {t y : ℤ}
   have hpos : 0 < y.natAbs := Int.natAbs_pos.mpr hy
   exact (not_le_of_gt hR) ((Nat.le_of_dvd hpos hdiv).trans hsize)
 
+/-- The vertical-vector exclusion uses a real radius, as in the manuscript's
+short-vector event. It also includes the endpoint `a₂ = 1`. -/
+theorem pgl2_cusp_no_short_vertical_real {a₁ a₂ : ℕ} {R : ℝ} {t y : ℤ}
+    (hR : R < (a₁ : ℝ)) (hy : y ≠ 0)
+    (hsize : |(y : ℝ)| ≤ R)
+    (hmem : pgl2CuspColumnLattice a₁ a₂ t (0, y)) : False := by
+  have hdiv : a₁ ∣ y.natAbs := by
+    exact_mod_cast (Int.natAbs_dvd_natAbs.mpr (pgl2_cusp_vertical a₁ a₂ t y hmem))
+  have hpos : 0 < y.natAbs := Int.natAbs_pos.mpr hy
+  have hle : a₁ ≤ y.natAbs := Nat.le_of_dvd hpos hdiv
+  have hle' : (a₁ : ℝ) ≤ y.natAbs := by exact_mod_cast hle
+  have hsize' : (y.natAbs : ℝ) ≤ R := by
+    simpa only [Int.cast_natAbs, Int.cast_abs] using hsize
+  linarith
+
 /-- The affine-line law is normalized when the contact law really is uniform
 on the `p` available nonvertical lines. The identification of these labels
 with geometric contact cosets is not part of this statement. -/
