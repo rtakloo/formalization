@@ -522,6 +522,73 @@ theorem pgl2_cusp_all_chart_line_count (p : ℕ) [Fact p.Prime] :
     (pgl2_cusp_vertical_not_affine_chart_lines p),
     pgl2_cusp_affine_chart_line_count]
 
+theorem pgl2_cusp_reduced_chart_range_span (p : ℕ) (t : ℤ) :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) =
+      (ZMod p) ∙ (![1, (t : ZMod p)] : Fin 2 → ZMod p) := by
+  apply Submodule.ext
+  intro v
+  rw [pgl2_cusp_reduced_chart_mem, Submodule.mem_span_singleton]
+  constructor
+  · intro hv
+    refine ⟨v 0, ?_⟩
+    funext i
+    fin_cases i <;> simp [Pi.smul_apply, hv, mul_comm]
+  · rintro ⟨a, ha⟩
+    rw [← ha]
+    simp [Pi.smul_apply, mul_comm]
+
+theorem pgl2_cusp_reduced_vertical_range_span (p : ℕ) :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReducedVerticalChart p)) =
+      (ZMod p) ∙ (![0, 1] : Fin 2 → ZMod p) := by
+  apply Submodule.ext
+  intro v
+  rw [pgl2_cusp_reduced_vertical_mem, Submodule.mem_span_singleton]
+  constructor
+  · intro hv
+    refine ⟨v 1, ?_⟩
+    funext i
+    fin_cases i <;> simp [Pi.smul_apply, hv]
+  · rintro ⟨a, ha⟩
+    rw [← ha]
+    simp [Pi.smul_apply]
+
+/-- Every nonzero residue vector spans one of the displayed chart lines.
+This is a projective-line exhaustion over the residue field, not a local
+double-coset exhaustion. -/
+theorem pgl2_cusp_nonzero_span_in_chart_lines (p : ℕ) [Fact p.Prime]
+    (v : Fin 2 → ZMod p) (hv : v ≠ 0) :
+    ((ZMod p) ∙ v) ∈ pgl2CuspAllChartLines p := by
+  classical
+  by_cases h0 : v 0 = 0
+  · have h1 : v 1 ≠ 0 := by
+      intro hz
+      apply hv
+      funext i
+      fin_cases i <;> simp [h0, hz]
+    have he : v = v 1 • (![0, 1] : Fin 2 → ZMod p) := by
+      funext i
+      fin_cases i <;> simp [Pi.smul_apply, h0]
+    rw [he, Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr h1),
+      ← pgl2_cusp_reduced_vertical_range_span p]
+    exact Finset.mem_insert_self _ _
+  · let s : ZMod p := v 1 / v 0
+    have he : v = v 0 • (![1, s] : Fin 2 → ZMod p) := by
+      funext i
+      fin_cases i
+      · simp [Pi.smul_apply]
+      · simp only [Pi.smul_apply, Matrix.cons_val_one, smul_eq_mul]
+        dsimp [s]
+        exact (mul_div_cancel₀ (v 1) h0).symm
+    have hs : LinearMap.range (Matrix.toLin'
+        (pgl2CuspReducedChart p (s.val : ℤ))) =
+        (ZMod p) ∙ (![1, s] : Fin 2 → ZMod p) := by
+      simpa only [Int.cast_natCast, ZMod.natCast_zmod_val] using
+        pgl2_cusp_reduced_chart_range_span p (s.val : ℤ)
+    rw [he, Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr h0), ← hs]
+    apply Finset.mem_insert_of_mem
+    unfold pgl2CuspAffineChartLines
+    exact Finset.mem_image.mpr ⟨s, Finset.mem_univ _, rfl⟩
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
