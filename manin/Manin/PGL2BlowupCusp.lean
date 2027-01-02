@@ -932,6 +932,7 @@ theorem pgl2_cusp_det_prime_integral_double_orbit (p : ℕ) [Fact p.Prime]
       1 * pgl2CuspVerticalChart p * k⁻¹ =
         (g * k) * k⁻¹ := by rw [hv]; simp
       _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+
   · obtain ⟨l, r, hl, hr, hvr⟩ := pgl2_cusp_vertical_to_chart p t
     refine ⟨l, r * k⁻¹, hl, hr.mul hki, ?_⟩
     calc
@@ -940,6 +941,62 @@ theorem pgl2_cusp_det_prime_integral_double_orbit (p : ℕ) [Fact p.Prime]
           simp only [mul_assoc]
       _ = (g * k) * k⁻¹ := by rw [hvr, ht]
       _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+
+/-- A determinant-sign correction used to pass from exact `−p` to exact `+p`. -/
+def pgl2CuspSign : Matrix (Fin 2) (Fin 2) ℤ :=
+  !![-1, 0; 0, 1]
+
+theorem pgl2_cusp_sign_square : pgl2CuspSign * pgl2CuspSign = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspSign, Matrix.mul_fin_two, Matrix.one_fin_two]
+
+theorem pgl2_cusp_sign_unit : IsUnit pgl2CuspSign := by
+  exact isUnit_iff_exists.mpr
+    ⟨pgl2CuspSign, pgl2_cusp_sign_square, pgl2_cusp_sign_square⟩
+
+theorem pgl2_cusp_sign_det : pgl2CuspSign.det = -1 := by
+  simp [pgl2CuspSign, Matrix.det_fin_two]
+
+/-- Every exact determinant-`−p` integral matrix also lies in the same
+unrestricted integral double orbit. The sign correction is a left unit. -/
+theorem pgl2_cusp_det_neg_prime_integral_double_orbit (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = -(p : ℤ)) :
+    ∃ l r : Matrix (Fin 2) (Fin 2) ℤ,
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspVerticalChart p * r = g := by
+  have hpos : (pgl2CuspSign * g).det = (p : ℤ) := by
+    rw [Matrix.det_mul, pgl2_cusp_sign_det, hdet]
+    ring
+  obtain ⟨l, r, hl, hr, heq⟩ :=
+    pgl2_cusp_det_prime_integral_double_orbit p (pgl2CuspSign * g) hpos
+  refine ⟨pgl2CuspSign * l, r, pgl2_cusp_sign_unit.mul hl, hr, ?_⟩
+  calc
+    (pgl2CuspSign * l) * pgl2CuspVerticalChart p * r =
+      pgl2CuspSign * (l * pgl2CuspVerticalChart p * r) := by
+        simp only [mul_assoc]
+    _ = pgl2CuspSign * (pgl2CuspSign * g) := by rw [heq]
+    _ = g := by rw [← mul_assoc, pgl2_cusp_sign_square, one_mul]
+
+/-- The unrestricted integral double orbit of `diag(p,1)` consists exactly
+of the two signed determinant-`p` strata. This is an integral statement,
+not the local `PGL₂(ℚ_p)` double-coset classification. -/
+theorem pgl2_cusp_integral_double_orbit_iff_det_signed (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) :
+    (∃ l r : Matrix (Fin 2) (Fin 2) ℤ,
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspVerticalChart p * r = g) ↔
+      g.det = (p : ℤ) ∨ g.det = -(p : ℤ) := by
+  constructor
+  · rintro ⟨l, r, hl, hr, heq⟩
+    have hd := congrArg Matrix.det heq
+    rw [Matrix.det_mul, Matrix.det_mul, pgl2_cusp_vertical_chart_det] at hd
+    rcases Int.isUnit_iff.mp ((Matrix.isUnit_iff_isUnit_det l).mp hl) with hld | hld <;>
+      rcases Int.isUnit_iff.mp ((Matrix.isUnit_iff_isUnit_det r).mp hr) with hrd | hrd <;>
+        simp [hld, hrd] at hd ⊢ <;> omega
+  · rintro (hpos | hneg)
+    · exact pgl2_cusp_det_prime_integral_double_orbit p g hpos
+    · exact pgl2_cusp_det_neg_prime_integral_double_orbit p g hneg
 
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
