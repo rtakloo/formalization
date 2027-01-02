@@ -1665,6 +1665,49 @@ theorem pgl2_cusp_padic_left_unit_preserves_lines (p : ℕ) [Fact p.Prime]
   rw [hrange, ← pgl2_cusp_padic_reduced_column_range_left]
   exact hmg
 
+/-- A left matrix unit induces an injective map on all residue-field
+submodules. This uses its inverse after reduction, before restricting to
+the finite family of cusp lines. -/
+theorem pgl2_cusp_padic_left_unit_line_injective (p : ℕ) [Fact p.Prime]
+    (l : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hl : IsUnit l) :
+    Function.Injective (fun L : Submodule (ZMod p) (Fin 2 → ZMod p) =>
+      L.map (Matrix.toLin' (l.map PadicInt.toZMod))) := by
+  letI : Invertible l := hl.nonempty_invertible.some
+  have hu : IsUnit (l.map PadicInt.toZMod) := by
+    apply isUnit_iff_exists.mpr
+    refine ⟨(l⁻¹).map PadicInt.toZMod, ?_, ?_⟩
+    · rw [← Matrix.map_mul, Matrix.mul_inv_of_invertible]
+      simp
+    · rw [← Matrix.map_mul, Matrix.inv_mul_of_invertible]
+      simp
+  letI : Invertible (l.map PadicInt.toZMod) := hu.nonempty_invertible.some
+  have hi : Function.Injective (Matrix.toLin' (l.map PadicInt.toZMod)) := by
+    intro x y hxy
+    have h := congrArg (Matrix.toLin' (l.map PadicInt.toZMod)⁻¹) hxy
+    simpa [← Matrix.toLin'_mul_apply, Matrix.inv_mul_of_invertible] using h
+  exact Submodule.map_injective_of_injective hi
+
+/-- A left `GL₂(ℤ_p)` unit permutes the actually realized finite family
+of `p+1` matrix line labels. The map is the reduced left action; no
+PGL₂ scalar quotient or Haar measure is constructed. -/
+noncomputable def pgl2CuspPadicLinePerm (p : ℕ) [Fact p.Prime]
+    (l : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hl : IsUnit l) :
+    {L : Submodule (ZMod p) (Fin 2 → ZMod p) //
+      L ∈ pgl2CuspAllChartLines p} ≃
+    {L : Submodule (ZMod p) (Fin 2 → ZMod p) //
+      L ∈ pgl2CuspAllChartLines p} := by
+  let f : {L : Submodule (ZMod p) (Fin 2 → ZMod p) //
+      L ∈ pgl2CuspAllChartLines p} →
+      {L : Submodule (ZMod p) (Fin 2 → ZMod p) //
+      L ∈ pgl2CuspAllChartLines p} :=
+    fun L => ⟨L.1.map (Matrix.toLin' (l.map PadicInt.toZMod)),
+      pgl2_cusp_padic_left_unit_preserves_lines p l hl L.1 L.2⟩
+  apply Equiv.ofBijective f
+  apply (Finite.injective_iff_bijective).mp
+  intro L M h
+  apply Subtype.ext
+  exact pgl2_cusp_padic_left_unit_line_injective p l hl (congrArg Subtype.val h)
+
 /-- An invariant, normalized weight on the actual finite family of p-adic
 matrix line labels is uniform. Left transitivity proves equal weights; the
 `p+1` count fixes their value. Identifying `weight` with a quotient Haar
