@@ -1214,6 +1214,51 @@ theorem pgl2_cusp_padic_det_prime_right_iff_reduced_range
       (pgl2_cusp_padic_det_prime_injective p g hg)
       (pgl2_cusp_padic_det_prime_injective p h hh) hr
 
+/-- In the full determinant-valuation-one matrix stratum, the reduced
+column line still classifies right `GL₂(ℤ_p)` cosets. Unit determinant
+factors are removed on the right before applying the exact-`p` result.
+This does not pass to scalar classes in `PGL₂(ℚ_p)` or identify Haar mass. -/
+theorem pgl2_cusp_padic_det_unit_right_iff_reduced_range
+    (p : ℕ) [Fact p.Prime]
+    (g h : Matrix (Fin 2) (Fin 2) ℤ_[p]) (u v : ℤ_[p]ˣ)
+    (hg : g.det = (p : ℤ_[p]) * (u : ℤ_[p]))
+    (hh : h.det = (p : ℤ_[p]) * (v : ℤ_[p])) :
+    (∃ k : Matrix (Fin 2) (Fin 2) ℤ_[p], IsUnit k ∧ g * k = h) ↔
+      LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) =
+        LinearMap.range (Matrix.toLin' (h.map PadicInt.toZMod)) := by
+  constructor
+  · rintro ⟨k, hk, hmul⟩
+    have hr := pgl2_cusp_padic_reduced_column_range_right p g k hk
+    rw [hmul] at hr
+    exact hr.symm
+  · intro hred
+    obtain ⟨kg, hkg, hdg⟩ :=
+      pgl2_cusp_det_unit_factor_normalize (p : ℤ_[p]) u g hg
+    obtain ⟨kh, hkh, hdh⟩ :=
+      pgl2_cusp_det_unit_factor_normalize (p : ℤ_[p]) v h hh
+    have hredg := pgl2_cusp_padic_reduced_column_range_right p g kg hkg
+    have hredh := pgl2_cusp_padic_reduced_column_range_right p h kh hkh
+    have hnorm : LinearMap.range
+        (Matrix.toLin' ((g * kg).map PadicInt.toZMod)) =
+        LinearMap.range (Matrix.toLin' ((h * kh).map PadicInt.toZMod)) := by
+      calc
+        _ = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) := hredg
+        _ = LinearMap.range (Matrix.toLin' (h.map PadicInt.toZMod)) := hred
+        _ = _ := hredh.symm
+    obtain ⟨k, hk, heq⟩ :=
+      (pgl2_cusp_padic_det_prime_right_iff_reduced_range p
+        (g * kg) (h * kh) hdg hdh).mpr hnorm
+    letI : Invertible kh := hkh.nonempty_invertible.some
+    have hki : IsUnit kh⁻¹ := by
+      apply isUnit_iff_exists.mpr
+      exact ⟨kh, Matrix.inv_mul_of_invertible kh,
+        Matrix.mul_inv_of_invertible kh⟩
+    refine ⟨kg * k * kh⁻¹, (hkg.mul hk).mul hki, ?_⟩
+    calc
+      g * (kg * k * kh⁻¹) = ((g * kg) * k) * kh⁻¹ := by simp only [mul_assoc]
+      _ = (h * kh) * kh⁻¹ := by rw [heq]
+      _ = h := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+
 /-- The vertical and affine integral charts, now written as actual
 `ℤ_p` matrices. -/
 noncomputable def pgl2CuspPadicVerticalChart (p : ℕ) [Fact p.Prime] :
