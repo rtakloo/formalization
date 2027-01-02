@@ -2805,3 +2805,79 @@ run_cmd do
 #print axioms Manin.unitary_whole_exceptional_integer
 #check Manin.unitary_whole_class_exceptional
 #print axioms Manin.unitary_whole_class_exceptional
+#check Manin.unitary_dyadic_support_rate
+#print axioms Manin.unitary_dyadic_support_rate
+#check Manin.unitary_uniform_subset_nonneg
+#print axioms Manin.unitary_uniform_subset_nonneg
+#check Manin.unitary_uniform_subset_mass
+#print axioms Manin.unitary_uniform_subset_mass
+#check Manin.unitary_uniform_subset_l2
+#print axioms Manin.unitary_uniform_subset_l2
+#check Manin.unitary_contact_projection_coset
+#print axioms Manin.unitary_contact_projection_coset
+#check Manin.unitary_uniform_triple_coset
+#print axioms Manin.unitary_uniform_triple_coset
+#check Manin.unitary_dyadic_triple_coset_support
+#print axioms Manin.unitary_dyadic_triple_coset_support
+#check Manin.unitary_dyadic_triple_coset_of_rate
+#print axioms Manin.unitary_dyadic_triple_coset_of_rate
+#check Manin.unitary_dyadic_largest_coset
+#print axioms Manin.unitary_dyadic_largest_coset
+#check Manin.unitary_dyadic_sixfold_lift
+#print axioms Manin.unitary_dyadic_sixfold_lift
+#check Manin.unitary_dyadic_coset_count
+#print axioms Manin.unitary_dyadic_coset_count
+#check Manin.unitary_dyadic_support_sixfold
+#print axioms Manin.unitary_dyadic_support_sixfold
+#check Manin.unitary_rising_basis_monic
+#print axioms Manin.unitary_rising_basis_monic
+#check Manin.unitary_power_to_rising_exists
+#print axioms Manin.unitary_power_to_rising_exists
+#check Manin.unitary_dyadic_rising_polynomial_difference
+#print axioms Manin.unitary_dyadic_rising_polynomial_difference
+#check Manin.unitary_dyadic_power_polynomial_difference
+#print axioms Manin.unitary_dyadic_power_polynomial_difference
+#check Manin.unitary_iter_diff_word
+#print axioms Manin.unitary_iter_diff_word
+#check Manin.unitary_difference_pair_word
+#print axioms Manin.unitary_difference_pair_word
+#check Manin.unitary_leading_scalar_word
+#print axioms Manin.unitary_leading_scalar_word
+#check Manin.unitary_iter_diff_eq_fwdDiff
+#print axioms Manin.unitary_iter_diff_eq_fwdDiff
+#check Manin.unitary_power_leading_word
+#print axioms Manin.unitary_power_leading_word
+#check Manin.unitary_finite_field_vector_polynomial_sum_zero
+#print axioms Manin.unitary_finite_field_vector_polynomial_sum_zero
+#check Manin.unitary_zmod_polynomial_orbit_sum_zero
+#print axioms Manin.unitary_zmod_polynomial_orbit_sum_zero
+#check Manin.unitary_root_lift_power
+#print axioms Manin.unitary_root_lift_power
+#check Manin.unitary_root_lift_pow_ne_one
+#print axioms Manin.unitary_root_lift_pow_ne_one
+#check Manin.unitary_root_lift_section_obstruction
+#print axioms Manin.unitary_root_lift_section_obstruction
+#check Manin.unitary_root_lift_prime_power_coefficient
+#print axioms Manin.unitary_root_lift_prime_power_coefficient
+#check Manin.unitary_root_lift_prime_section_obstruction
+#print axioms Manin.unitary_root_lift_prime_section_obstruction
+#check Manin.unitary_vector_polynomial_coeff_zero
+#print axioms Manin.unitary_vector_polynomial_coeff_zero
+#check Manin.unitary_vector_polynomial_coeff_mem
+#print axioms Manin.unitary_vector_polynomial_coeff_mem
+#check Manin.unitary_root_orbit_span
+#print axioms Manin.unitary_root_orbit_span
+#check Manin.unitary_bounded_mul_word_mul
+#print axioms Manin.unitary_bounded_mul_word_mul
+#check Manin.unitary_bounded_mul_word_conjugate
+#print axioms Manin.unitary_bounded_mul_word_conjugate
+#check Manin.unitary_orbit_conjugation_word
+#print axioms Manin.unitary_orbit_conjugation_word
+#check Manin.unitary_orbit_basis_finset
+#print axioms Manin.unitary_orbit_basis_finset
+#check Manin.unitary_orbit_sparse_expansion
+#print axioms Manin.unitary_orbit_sparse_expansion
+#check Manin.unitary_orbit_word_bound
+#print axioms Manin.unitary_orbit_word_bound
+#check Manin.unitary_orbit_lift_word_bound
+#print axioms Manin.unitary_orbit_lift_word_bound
