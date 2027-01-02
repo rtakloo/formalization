@@ -1090,3 +1090,6 @@ import Manin.HomQuadricSchemeMetric
 import Manin.LayerConductorApplication
 import Manin.LayerDifferentCompletion
 import Manin.LayerUnitriangularInstance
+import Manin.HomQuadricIntrinsicHeight
+import Manin.HomQuadricAffinePicard
+import Manin.LayerUTNContraction

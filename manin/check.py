@@ -87,6 +87,15 @@ def validate():
         file_names, file_definitions = declared_names(code)
         names.update(file_names)
         definitions.update(file_definitions)
+    # These named local instances inhabit Type-valued classes, so Lean records
+    # them as definitions. The syntax-only declaration reader otherwise groups
+    # them with Prop-valued instances such as layerUTNChar.
+    data_instances = {
+        "Manin.homQimAdd", "Manin.homQimAlg", "Manin.homQimAlgSub",
+        "Manin.homQimMonoid", "Manin.homQimMul", "Manin.homQimRing",
+    }
+    names.difference_update(data_instances)
+    definitions.update(data_instances)
     # Anonymous typeclass instances in the explicit Haar and local Jacobian models acquire compiler names.
     # Keep their checked proof names here so plan validation agrees with the kernel audit.
     names.update({

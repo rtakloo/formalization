@@ -5420,3 +5420,571 @@ run_cmd do
 #print axioms Manin.homQgpIntrinsicDegree
 #check Manin.layerUTNChar
 #print axioms Manin.layerUTNChar
+#check Manin.homQimAdd
+#print axioms Manin.homQimAdd
+#check Manin.homQimAlg
+#print axioms Manin.homQimAlg
+#check Manin.homQimAlgSub
+#print axioms Manin.homQimAlgSub
+#check Manin.homQimMonoid
+#print axioms Manin.homQimMonoid
+#check Manin.homQimMul
+#print axioms Manin.homQimMul
+#check Manin.homQimRing
+#print axioms Manin.homQimRing
+#check Manin.hom_qid_at
+#print axioms Manin.hom_qid_at
+#check Manin.hom_qid_bijective
+#print axioms Manin.hom_qid_bijective
+#check Manin.hom_qid_comp
+#print axioms Manin.hom_qid_comp
+#check Manin.hom_qid_encode_res
+#print axioms Manin.hom_qid_encode_res
+#check Manin.hom_qid_id
+#print axioms Manin.hom_qid_id
+#check Manin.hom_qid_local
+#print axioms Manin.hom_qid_local
+#check Manin.hom_qid_nat
+#print axioms Manin.hom_qid_nat
+#check Manin.hom_qid_number_field
+#print axioms Manin.hom_qid_number_field
+#check Manin.hom_qid_place
+#print axioms Manin.hom_qid_place
+#check Manin.hom_qid_section
+#print axioms Manin.hom_qid_section
+#check Manin.hom_qid_sigma
+#print axioms Manin.hom_qid_sigma
+#check Manin.hom_qid_signed
+#print axioms Manin.hom_qid_signed
+#check Manin.hom_qih_act
+#print axioms Manin.hom_qih_act
+#check Manin.hom_qih_act_comp
+#print axioms Manin.hom_qih_act_comp
+#check Manin.hom_qih_act_frame
+#print axioms Manin.hom_qih_act_frame
+#check Manin.hom_qih_act_one
+#print axioms Manin.hom_qih_act_one
+#check Manin.hom_qih_act_rows
+#print axioms Manin.hom_qih_act_rows
+#check Manin.hom_qih_action
+#print axioms Manin.hom_qih_action
+#check Manin.hom_qih_at
+#print axioms Manin.hom_qih_at
+#check Manin.hom_qih_baseChange
+#print axioms Manin.hom_qih_baseChange
+#check Manin.hom_qih_baseChange_independent
+#print axioms Manin.hom_qih_baseChange_independent
+#check Manin.hom_qih_base_change_chart
+#print axioms Manin.hom_qih_base_change_chart
+#check Manin.hom_qih_base_div
+#print axioms Manin.hom_qih_base_div
+#check Manin.hom_qih_base_generator
+#print axioms Manin.hom_qih_base_generator
+#check Manin.hom_qih_base_jac
+#print axioms Manin.hom_qih_base_jac
+#check Manin.hom_qih_base_lattice
+#print axioms Manin.hom_qih_base_lattice
+#check Manin.hom_qih_cartier_act
+#print axioms Manin.hom_qih_cartier_act
+#check Manin.hom_qih_change
+#print axioms Manin.hom_qih_change
+#check Manin.hom_qih_equivariant
+#print axioms Manin.hom_qih_equivariant
+#check Manin.hom_qih_eval_res
+#print axioms Manin.hom_qih_eval_res
+#check Manin.hom_qih_eval_spec
+#print axioms Manin.hom_qih_eval_spec
+#check Manin.hom_qih_every_place
+#print axioms Manin.hom_qih_every_place
+#check Manin.hom_qih_expand
+#print axioms Manin.hom_qih_expand
+#check Manin.hom_qih_extension_coord
+#print axioms Manin.hom_qih_extension_coord
+#check Manin.hom_qih_extension_eval
+#print axioms Manin.hom_qih_extension_eval
+#check Manin.hom_qih_extension_global
+#print axioms Manin.hom_qih_extension_global
+#check Manin.hom_qih_extension_independent
+#print axioms Manin.hom_qih_extension_independent
+#check Manin.hom_qih_extension_injective
+#print axioms Manin.hom_qih_extension_injective
+#check Manin.hom_qih_extension_on
+#print axioms Manin.hom_qih_extension_on
+#check Manin.hom_qih_extension_section
+#print axioms Manin.hom_qih_extension_section
+#check Manin.hom_qih_extension_self
+#print axioms Manin.hom_qih_extension_self
+#check Manin.hom_qih_frame
+#print axioms Manin.hom_qih_frame
+#check Manin.hom_qih_frame_same
+#print axioms Manin.hom_qih_frame_same
+#check Manin.hom_qih_generator
+#print axioms Manin.hom_qih_generator
+#check Manin.hom_qih_generator_value
+#print axioms Manin.hom_qih_generator_value
+#check Manin.hom_qih_global
+#print axioms Manin.hom_qih_global
+#check Manin.hom_qih_global_independent
+#print axioms Manin.hom_qih_global_independent
+#check Manin.hom_qih_global_section
+#print axioms Manin.hom_qih_global_section
+#check Manin.hom_qih_global_self
+#print axioms Manin.hom_qih_global_self
+#check Manin.hom_qih_height
+#print axioms Manin.hom_qih_height
+#check Manin.hom_qih_inf
+#print axioms Manin.hom_qih_inf
+#check Manin.hom_qih_integral
+#print axioms Manin.hom_qih_integral
+#check Manin.hom_qih_invariant
+#print axioms Manin.hom_qih_invariant
+#check Manin.hom_qih_isometry
+#print axioms Manin.hom_qih_isometry
+#check Manin.hom_qih_jac
+#print axioms Manin.hom_qih_jac
+#check Manin.hom_qih_jac_ne
+#print axioms Manin.hom_qih_jac_ne
+#check Manin.hom_qih_lattice
+#print axioms Manin.hom_qih_lattice
+#check Manin.hom_qih_lift
+#print axioms Manin.hom_qih_lift
+#check Manin.hom_qih_local
+#print axioms Manin.hom_qih_local
+#check Manin.hom_qih_local_norm
+#print axioms Manin.hom_qih_local_norm
+#check Manin.hom_qih_max_chart
+#print axioms Manin.hom_qih_max_chart
+#check Manin.hom_qih_max_norm
+#print axioms Manin.hom_qih_max_norm
+#check Manin.hom_qih_metric
+#print axioms Manin.hom_qih_metric
+#check Manin.hom_qih_model_point
+#print axioms Manin.hom_qih_model_point
+#check Manin.hom_qih_model_section
+#print axioms Manin.hom_qih_model_section
+#check Manin.hom_qih_move
+#print axioms Manin.hom_qih_move
+#check Manin.hom_qih_move_mul
+#print axioms Manin.hom_qih_move_mul
+#check Manin.hom_qih_move_one
+#print axioms Manin.hom_qih_move_one
+#check Manin.hom_qih_move_right
+#print axioms Manin.hom_qih_move_right
+#check Manin.hom_qih_norm
+#print axioms Manin.hom_qih_norm
+#check Manin.hom_qih_norm_at
+#print axioms Manin.hom_qih_norm_at
+#check Manin.hom_qih_norm_change
+#print axioms Manin.hom_qih_norm_change
+#check Manin.hom_qih_number_field
+#print axioms Manin.hom_qih_number_field
+#check Manin.hom_qih_on
+#print axioms Manin.hom_qih_on
+#check Manin.hom_qih_pair
+#print axioms Manin.hom_qih_pair
+#check Manin.hom_qih_place
+#print axioms Manin.hom_qih_place
+#check Manin.hom_qih_place_metric
+#print axioms Manin.hom_qih_place_metric
+#check Manin.hom_qih_product
+#print axioms Manin.hom_qih_product
+#check Manin.hom_qih_pull
+#print axioms Manin.hom_qih_pull
+#check Manin.hom_qih_pull_change
+#print axioms Manin.hom_qih_pull_change
+#check Manin.hom_qih_pull_generator
+#print axioms Manin.hom_qih_pull_generator
+#check Manin.hom_qih_pull_iso
+#print axioms Manin.hom_qih_pull_iso
+#check Manin.hom_qih_pull_res
+#print axioms Manin.hom_qih_pull_res
+#check Manin.hom_qih_rescale
+#print axioms Manin.hom_qih_rescale
+#check Manin.hom_qih_right
+#print axioms Manin.hom_qih_right
+#check Manin.hom_qih_scaled
+#print axioms Manin.hom_qih_scaled
+#check Manin.hom_qih_section_independent
+#print axioms Manin.hom_qih_section_independent
+#check Manin.hom_qih_section_local
+#print axioms Manin.hom_qih_section_local
+#check Manin.hom_qih_section_res
+#print axioms Manin.hom_qih_section_res
+#check Manin.hom_qih_section_value
+#print axioms Manin.hom_qih_section_value
+#check Manin.hom_qih_sigma_global
+#print axioms Manin.hom_qih_sigma_global
+#check Manin.hom_qih_tensor
+#print axioms Manin.hom_qih_tensor
+#check Manin.hom_qih_tensor_aux
+#print axioms Manin.hom_qih_tensor_aux
+#check Manin.hom_qih_translated
+#print axioms Manin.hom_qih_translated
+#check Manin.hom_qih_twist_map
+#print axioms Manin.hom_qih_twist_map
+#check Manin.hom_qih_uniform
+#print axioms Manin.hom_qih_uniform
+#check Manin.hom_qih_universal
+#print axioms Manin.hom_qih_universal
+#check Manin.hom_qih_up
+#print axioms Manin.hom_qih_up
+#check Manin.hom_qih_value
+#print axioms Manin.hom_qih_value
+#check Manin.hom_qih_ι
+#print axioms Manin.hom_qih_ι
+#check Manin.hom_qim_base_change
+#print axioms Manin.hom_qim_base_change
+#check Manin.hom_qim_base_den
+#print axioms Manin.hom_qim_base_den
+#check Manin.hom_qim_base_local
+#print axioms Manin.hom_qim_base_local
+#check Manin.hom_qim_chart_square
+#print axioms Manin.hom_qim_chart_square
+#check Manin.hom_qim_clear
+#print axioms Manin.hom_qim_clear
+#check Manin.hom_qim_comp
+#print axioms Manin.hom_qim_comp
+#check Manin.hom_qim_cover
+#print axioms Manin.hom_qim_cover
+#check Manin.hom_qim_cycle
+#print axioms Manin.hom_qim_cycle
+#check Manin.hom_qim_den
+#print axioms Manin.hom_qim_den
+#check Manin.hom_qim_eval_resLE
+#print axioms Manin.hom_qim_eval_resLE
+#check Manin.hom_qim_face
+#print axioms Manin.hom_qim_face
+#check Manin.hom_qim_finite
+#print axioms Manin.hom_qim_finite
+#check Manin.hom_qim_finite_type
+#print axioms Manin.hom_qim_finite_type
+#check Manin.hom_qim_generic
+#print axioms Manin.hom_qim_generic
+#check Manin.hom_qim_generic_chart
+#print axioms Manin.hom_qim_generic_chart
+#check Manin.hom_qim_generic_compat
+#print axioms Manin.hom_qim_generic_compat
+#check Manin.hom_qim_generic_exists
+#print axioms Manin.hom_qim_generic_exists
+#check Manin.hom_qim_generic_fst
+#print axioms Manin.hom_qim_generic_fst
+#check Manin.hom_qim_generic_intersection
+#print axioms Manin.hom_qim_generic_intersection
+#check Manin.hom_qim_generic_open
+#print axioms Manin.hom_qim_generic_open
+#check Manin.hom_qim_generic_over
+#print axioms Manin.hom_qim_generic_over
+#check Manin.hom_qim_generic_pair
+#print axioms Manin.hom_qim_generic_pair
+#check Manin.hom_qim_generic_snd
+#print axioms Manin.hom_qim_generic_snd
+#check Manin.hom_qim_generic_value
+#print axioms Manin.hom_qim_generic_value
+#check Manin.hom_qim_global_square
+#print axioms Manin.hom_qim_global_square
+#check Manin.hom_qim_glue_face
+#print axioms Manin.hom_qim_glue_face
+#check Manin.hom_qim_id
+#print axioms Manin.hom_qim_id
+#check Manin.hom_qim_in_over
+#print axioms Manin.hom_qim_in_over
+#check Manin.hom_qim_include
+#print axioms Manin.hom_qim_include
+#check Manin.hom_qim_induction
+#print axioms Manin.hom_qim_induction
+#check Manin.hom_qim_integral
+#print axioms Manin.hom_qim_integral
+#check Manin.hom_qim_jac
+#print axioms Manin.hom_qim_jac
+#check Manin.hom_qim_jac_val
+#print axioms Manin.hom_qim_jac_val
+#check Manin.hom_qim_jacobian
+#print axioms Manin.hom_qim_jacobian
+#check Manin.hom_qim_le
+#print axioms Manin.hom_qim_le
+#check Manin.hom_qim_lift
+#print axioms Manin.hom_qim_lift
+#check Manin.hom_qim_localization
+#print axioms Manin.hom_qim_localization
+#check Manin.hom_qim_of_clear
+#print axioms Manin.hom_qim_of_clear
+#check Manin.hom_qim_on_den
+#print axioms Manin.hom_qim_on_den
+#check Manin.hom_qim_open
+#print axioms Manin.hom_qim_open
+#check Manin.hom_qim_open_of_loc
+#print axioms Manin.hom_qim_open_of_loc
+#check Manin.hom_qim_pair_den
+#print axioms Manin.hom_qim_pair_den
+#check Manin.hom_qim_pair_eq
+#print axioms Manin.hom_qim_pair_eq
+#check Manin.hom_qim_pair_pullback
+#print axioms Manin.hom_qim_pair_pullback
+#check Manin.hom_qim_pair_range
+#print axioms Manin.hom_qim_pair_range
+#check Manin.hom_qim_pair_value
+#print axioms Manin.hom_qim_pair_value
+#check Manin.hom_qim_preimage
+#print axioms Manin.hom_qim_preimage
+#check Manin.hom_qim_proj_pair
+#print axioms Manin.hom_qim_proj_pair
+#check Manin.hom_qim_pull_range
+#print axioms Manin.hom_qim_pull_range
+#check Manin.hom_qim_pullback
+#print axioms Manin.hom_qim_pullback
+#check Manin.hom_qim_res_base
+#print axioms Manin.hom_qim_res_base
+#check Manin.hom_qim_rotate_le
+#print axioms Manin.hom_qim_rotate_le
+#check Manin.hom_qim_scalar
+#print axioms Manin.hom_qim_scalar
+#check Manin.hom_qim_self
+#print axioms Manin.hom_qim_self
+#check Manin.hom_qim_sign_map
+#print axioms Manin.hom_qim_sign_map
+#check Manin.hom_qim_specialize
+#print axioms Manin.hom_qim_specialize
+#check Manin.hom_qim_third
+#print axioms Manin.hom_qim_third
+#check Manin.hom_qim_transfer
+#print axioms Manin.hom_qim_transfer
+#check Manin.hom_qim_value_res
+#print axioms Manin.hom_qim_value_res
+#check Manin.hom_qip_cancel
+#print axioms Manin.hom_qip_cancel
+#check Manin.hom_qip_den
+#print axioms Manin.hom_qip_den
+#check Manin.hom_qip_emb
+#print axioms Manin.hom_qip_emb
+#check Manin.hom_qip_eval
+#print axioms Manin.hom_qip_eval
+#check Manin.hom_qip_exists
+#print axioms Manin.hom_qip_exists
+#check Manin.hom_qip_ext
+#print axioms Manin.hom_qip_ext
+#check Manin.hom_qip_fraction
+#print axioms Manin.hom_qip_fraction
+#check Manin.hom_qip_integral
+#print axioms Manin.hom_qip_integral
+#check Manin.hom_qip_lift
+#print axioms Manin.hom_qip_lift
+#check Manin.hom_qip_max
+#print axioms Manin.hom_qip_max
+#check Manin.hom_qip_max_iff
+#print axioms Manin.hom_qip_max_iff
+#check Manin.hom_qip_mem
+#print axioms Manin.hom_qip_mem
+#check Manin.hom_qip_mem_iff
+#print axioms Manin.hom_qip_mem_iff
+#check Manin.hom_qip_moves
+#print axioms Manin.hom_qip_moves
+#check Manin.hom_qip_moves_unique
+#print axioms Manin.hom_qip_moves_unique
+#check Manin.hom_qip_ratio
+#print axioms Manin.hom_qip_ratio
+#check Manin.hom_qip_rescale
+#print axioms Manin.hom_qip_rescale
+#check Manin.hom_qip_right
+#print axioms Manin.hom_qip_right
+#check Manin.hom_qip_right_exists
+#print axioms Manin.hom_qip_right_exists
+#check Manin.hom_qip_right_mul
+#print axioms Manin.hom_qip_right_mul
+#check Manin.hom_qip_right_one
+#print axioms Manin.hom_qip_right_one
+#check Manin.hom_qip_row
+#print axioms Manin.hom_qip_row
+#check Manin.hom_qip_scale
+#print axioms Manin.hom_qip_scale
+#check Manin.hom_qip_target
+#print axioms Manin.hom_qip_target
+#check Manin.hom_qip_u
+#print axioms Manin.hom_qip_u
+#check Manin.hom_qip_v
+#print axioms Manin.hom_qip_v
+#check Manin.hom_qiu_apply_inv
+#print axioms Manin.hom_qiu_apply_inv
+#check Manin.hom_qiu_inverse
+#print axioms Manin.hom_qiu_inverse
+#check Manin.hom_qiu_universal
+#print axioms Manin.hom_qiu_universal
+#check Manin.hom_qap_add
+#print axioms Manin.hom_qap_add
+#check Manin.hom_qap_affine
+#print axioms Manin.hom_qap_affine
+#check Manin.hom_qap_bij
+#print axioms Manin.hom_qap_bij
+#check Manin.hom_qap_bij_on
+#print axioms Manin.hom_qap_bij_on
+#check Manin.hom_qap_chart
+#print axioms Manin.hom_qap_chart
+#check Manin.hom_qap_chart_domain
+#print axioms Manin.hom_qap_chart_domain
+#check Manin.hom_qap_clear
+#print axioms Manin.hom_qap_clear
+#check Manin.hom_qap_clear_covec
+#print axioms Manin.hom_qap_clear_covec
+#check Manin.hom_qap_clear_vec
+#print axioms Manin.hom_qap_clear_vec
+#check Manin.hom_qap_cover
+#print axioms Manin.hom_qap_cover
+#check Manin.hom_qap_data
+#print axioms Manin.hom_qap_data
+#check Manin.hom_qap_eval
+#print axioms Manin.hom_qap_eval
+#check Manin.hom_qap_extend
+#print axioms Manin.hom_qap_extend
+#check Manin.hom_qap_extend_coeff
+#print axioms Manin.hom_qap_extend_coeff
+#check Manin.hom_qap_finite
+#print axioms Manin.hom_qap_finite
+#check Manin.hom_qap_glue
+#print axioms Manin.hom_qap_glue
+#check Manin.hom_qap_glue_ring
+#print axioms Manin.hom_qap_glue_ring
+#check Manin.hom_qap_inf
+#print axioms Manin.hom_qap_inf
+#check Manin.hom_qap_inj
+#print axioms Manin.hom_qap_inj
+#check Manin.hom_qap_local_inj
+#print axioms Manin.hom_qap_local_inj
+#check Manin.hom_qap_minj
+#print axioms Manin.hom_qap_minj
+#check Manin.hom_qap_move
+#print axioms Manin.hom_qap_move
+#check Manin.hom_qap_pair
+#print axioms Manin.hom_qap_pair
+#check Manin.hom_qap_partition
+#print axioms Manin.hom_qap_partition
+#check Manin.hom_qap_projective
+#print axioms Manin.hom_qap_projective
+#check Manin.hom_qap_rank
+#print axioms Manin.hom_qap_rank
+#check Manin.hom_qap_reconstruct
+#print axioms Manin.hom_qap_reconstruct
+#check Manin.hom_qap_restrict
+#print axioms Manin.hom_qap_restrict
+#check Manin.hom_qap_sections
+#print axioms Manin.hom_qap_sections
+#check Manin.hom_qap_smul
+#print axioms Manin.hom_qap_smul
+#check Manin.hom_qap_split
+#print axioms Manin.hom_qap_split
+#check Manin.hom_qap_sub
+#print axioms Manin.hom_qap_sub
+#check Manin.hom_qap_swap
+#print axioms Manin.hom_qap_swap
+#check Manin.hom_qap_tensor
+#print axioms Manin.hom_qap_tensor
+#check Manin.hom_qap_unit
+#print axioms Manin.hom_qap_unit
+#check Manin.hom_qar_loc
+#print axioms Manin.hom_qar_loc
+#check Manin.hom_qar_on
+#print axioms Manin.hom_qar_on
+#check Manin.hom_qar_regular
+#print axioms Manin.hom_qar_regular
+#check Manin.hom_qar_scalar
+#print axioms Manin.hom_qar_scalar
+#check Manin.hom_qat_basis
+#print axioms Manin.hom_qat_basis
+#check Manin.hom_qat_bundle
+#print axioms Manin.hom_qat_bundle
+#check Manin.hom_qat_class
+#print axioms Manin.hom_qat_class
+#check Manin.hom_qat_cover
+#print axioms Manin.hom_qat_cover
+#check Manin.hom_qat_degree
+#print axioms Manin.hom_qat_degree
+#check Manin.hom_qat_degrees
+#print axioms Manin.hom_qat_degrees
+#check Manin.hom_qat_eval
+#print axioms Manin.hom_qat_eval
+#check Manin.hom_qat_exists
+#print axioms Manin.hom_qat_exists
+#check Manin.hom_qat_ext
+#print axioms Manin.hom_qat_ext
+#check Manin.hom_qat_glue
+#print axioms Manin.hom_qat_glue
+#check Manin.hom_qat_inverse
+#print axioms Manin.hom_qat_inverse
+#check Manin.hom_qat_inverse_tensor
+#print axioms Manin.hom_qat_inverse_tensor
+#check Manin.hom_qat_line_rank
+#print axioms Manin.hom_qat_line_rank
+#check Manin.hom_qat_mul
+#print axioms Manin.hom_qat_mul
+#check Manin.hom_qat_one
+#print axioms Manin.hom_qat_one
+#check Manin.hom_qat_pair_res
+#print axioms Manin.hom_qat_pair_res
+#check Manin.hom_qat_rank_iso
+#print axioms Manin.hom_qat_rank_iso
+#check Manin.hom_qat_rank_one
+#print axioms Manin.hom_qat_rank_one
+#check Manin.hom_qat_tensor
+#print axioms Manin.hom_qat_tensor
+#check Manin.hom_qat_unique
+#print axioms Manin.hom_qat_unique
+#check Manin.hom_qat_universal
+#print axioms Manin.hom_qat_universal
+#check Manin.hom_qat_value
+#print axioms Manin.hom_qat_value
+#check Manin.hom_qat_zero
+#print axioms Manin.hom_qat_zero
+#check Manin.layerUTN_all_sizes
+#print axioms Manin.layerUTN_all_sizes
+#check Manin.layerUTN_apply
+#print axioms Manin.layerUTN_apply
+#check Manin.layerUTN_coeff_elementary
+#print axioms Manin.layerUTN_coeff_elementary
+#check Manin.layerUTN_cofinite
+#print axioms Manin.layerUTN_cofinite
+#check Manin.layerUTN_cofinite_entry
+#print axioms Manin.layerUTN_cofinite_entry
+#check Manin.layerUTN_direction
+#print axioms Manin.layerUTN_direction
+#check Manin.layerUTN_entry_add
+#print axioms Manin.layerUTN_entry_add
+#check Manin.layerUTN_entry_bracket
+#print axioms Manin.layerUTN_entry_bracket
+#check Manin.layerUTN_entry_contraction
+#print axioms Manin.layerUTN_entry_contraction
+#check Manin.layerUTN_entry_detects
+#print axioms Manin.layerUTN_entry_detects
+#check Manin.layerUTN_entry_function
+#print axioms Manin.layerUTN_entry_function
+#check Manin.layerUTN_entry_layer
+#print axioms Manin.layerUTN_entry_layer
+#check Manin.layerUTN_entry_line
+#print axioms Manin.layerUTN_entry_line
+#check Manin.layerUTN_entry_line_mem
+#print axioms Manin.layerUTN_entry_line_mem
+#check Manin.layerUTN_entry_nonzero
+#print axioms Manin.layerUTN_entry_nonzero
+#check Manin.layerUTN_entry_range
+#print axioms Manin.layerUTN_entry_range
+#check Manin.layerUTN_entry_witness
+#print axioms Manin.layerUTN_entry_witness
+#check Manin.layerUTN_entry_zero
+#print axioms Manin.layerUTN_entry_zero
+#check Manin.layerUTN_local_defect
+#print axioms Manin.layerUTN_local_defect
+#check Manin.layerUTN_local_entry
+#print axioms Manin.layerUTN_local_entry
+#check Manin.layerUTN_local_onto
+#print axioms Manin.layerUTN_local_onto
+#check Manin.layerUTN_log_defect
+#print axioms Manin.layerUTN_log_defect
+#check Manin.layerUTN_log_leading
+#print axioms Manin.layerUTN_log_leading
+#check Manin.layerUTN_log_onto
+#print axioms Manin.layerUTN_log_onto
+#check Manin.homQihMetric
+#print axioms Manin.homQihMetric
+#check Manin.homQimGlue
+#print axioms Manin.homQimGlue
+#check Manin.homQidSigma
+#print axioms Manin.homQidSigma
+#check Manin.homQatDegree
+#print axioms Manin.homQatDegree
