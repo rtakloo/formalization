@@ -32,7 +32,9 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   or normalize their Haar weights. The explicit vertical lift `diag(p,1)`
   has integral column condition `p∣x`, reduces to the line `[0:1]`, and is
   distinct from every nonvertical chart line and integral right coset
-  when `p` is prime.
+  when `p` is prime. The resulting displayed family has exactly `p`
+  affine reduced lines and one vertical reduced line, hence `p+1` in all;
+  completeness for the actual local double coset is still open.
 * A nonzero vertical vector in the model has `a₁ ∣ y`, hence cannot have
   integer absolute value below any radius `R<a₁`. The new
   `pgl2_cusp_no_short_vertical_real` proves the same exclusion directly for
@@ -189,3 +191,8 @@ For `pgl2CuspBasis a₁ 1 t = [[1,0],[t,a₁]]`, `pgl2_cusp_chart_slope_right` c
 ## Vertical chart separation checkpoint
 
 `pgl2CuspVerticalChart p=diag(p,1)` is the integral vertical lift, equal to `pgl2CuspBasis 1 p 0`; its full column lattice is exactly `p∣x`. Entrywise reduction gives `diag(0,1)` over `ZMod p`, with column module `x=0`. For prime `p`, `pgl2_cusp_reduced_chart_ne_vertical` proves this reduced line is distinct from every nonvertical `[1:t]` chart; `pgl2_cusp_chart_ne_vertical_right` separately proves the integral vertical lift is not a right `GL₂(ℤ)` translate of any such nonvertical lift. This establishes separation among the displayed charts only. Exhausting arbitrary `K_p diag(p,1) K_p` representatives, PGL₂ scalar normalization, left compact transitivity, contact labels and equal normalized Haar masses remain open. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned unchanged-import overlay and a temporary `.olean` passed without diagnostics. Import-based `#print axioms` on all six new theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. Two independent read-only reviews confirmed the integral and reduced orientations, prime disjointness and `p=0,1` scope; neither edited files nor ran Lean. The forbidden-token scan and `git diff --check` passed. No full Lake build or central `Audit.lean` ran for this worker-only module.
+
+
+## Finite displayed-chart line count checkpoint
+
+At a prime `p`, `pgl2CuspAffineChartLines p` is the set of reduced column modules from one explicit nonvertical integral chart representative for each `s:ZMod p`. `pgl2_cusp_affine_chart_line_count` proves that this family has exactly `p` distinct members. `pgl2_cusp_vertical_not_affine_chart_lines` excludes the displayed vertical module; `pgl2_cusp_all_chart_line_count` therefore gives `p+1` distinct **displayed chart** lines. This count alone is not an exhaustion theorem for the actual `K_p diag(p,1) K_p / K_p`, and it proves no left-compact transitivity, normalized Haar mass, blowup contact restriction or primewise independence. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned unchanged-import overlay and a temporary `.olean` passed without diagnostics. Import-based `#print axioms` on the three new theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. Two independent read-only reviews checked the canonical residue representatives, injectivity, `p=2` and the precise scope; neither edited files nor ran Lean. The forbidden-token scan and `git diff --check` passed. No full Lake build or central `Audit.lean` ran for this worker-only module.
