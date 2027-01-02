@@ -1003,6 +1003,7 @@ import Manin.HomLocalMetricJacobian
 import Manin.HomQuadricOrbitHeightInstance
 import Manin.HomQuadricFiberCharacters
 import Manin.HomRestrictedMetricJacobian
+import Manin.HomQuadricHaarNormalization
 import Manin.HomPeriodCoverAveraging
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
@@ -1044,4 +1045,5 @@ import Manin.UnitaryExcludedSupportRealization
 import Manin.UnitaryTerminalScaleData
 import Manin.HomQuadricPicardGeometry
 import Manin.HomQuadricCanonicalCover
+import Manin.HomQuadricCanonicalMetric
 import Manin.HomPeriodCoverInvariant
