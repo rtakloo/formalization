@@ -2607,3 +2607,31 @@ run_cmd do
 #print axioms Manin.unitary_norm_hit_zero
 #check Manin.unitary_norm_hit_section
 #print axioms Manin.unitary_norm_hit_section
+#check Manin.unitary_contact_cutoff_removal
+#print axioms Manin.unitary_contact_cutoff_removal
+#check Manin.unitary_block_sup_zero
+#print axioms Manin.unitary_block_sup_zero
+#check Manin.unitary_block_hit_bound
+#print axioms Manin.unitary_block_hit_bound
+#check Manin.unitary_block_prime_compare
+#print axioms Manin.unitary_block_prime_compare
+#check Manin.unitary_block_contact_escape
+#print axioms Manin.unitary_block_contact_escape
+#check Manin.unitary_block_escape
+#print axioms Manin.unitary_block_escape
+#check Manin.unitary_residue_small_mass
+#print axioms Manin.unitary_residue_small_mass
+#check Manin.unitary_joint_discard
+#print axioms Manin.unitary_joint_discard
+#check Manin.unitary_interpolation_monomials
+#print axioms Manin.unitary_interpolation_monomials
+#check Manin.unitary_interpolation_box
+#print axioms Manin.unitary_interpolation_box
+#check Manin.unitary_interpolation_lists
+#print axioms Manin.unitary_interpolation_lists
+#check Manin.unitary_interpolation_degree
+#print axioms Manin.unitary_interpolation_degree
+#check Manin.unitary_last_tail_comparison
+#print axioms Manin.unitary_last_tail_comparison
+#check Manin.unitary_last_smooth_comparison
+#print axioms Manin.unitary_last_smooth_comparison

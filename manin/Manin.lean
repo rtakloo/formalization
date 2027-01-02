@@ -273,3 +273,9 @@ import Manin.UnitaryEntropyCardinality
 import Manin.UnitaryDyadicConvolution
 import Manin.UnitaryAdmissibleContact
 import Manin.UnitaryNormHits
+import Manin.UnitaryContactCutoffRemoval
+import Manin.UnitaryBlockEscape
+import Manin.UnitaryJointDiscard
+import Manin.UnitaryInterpolationBudget
+import Manin.UnitaryLastTailComparison
+import Manin.UnitaryLastSmoothComparison
