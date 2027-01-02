@@ -194,6 +194,68 @@ theorem pgl2_cusp_affine_match_mass_le {k : Type*} [Field k] [Fintype k]
   have hq : (0 : ℝ) ≤ Fintype.card k := by positivity
   exact div_le_div_of_nonneg_right hcard hq
 
+/-- For a nonzero horizontal residue the unique affine slope is `y / x`.
+Thus the local model incidence mass is exactly `1 / |k|`. -/
+theorem pgl2_cusp_affine_matches_singleton {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {x y : k} (hx : x ≠ 0) :
+    pgl2CuspAffineMatches x y = {y / x} := by
+  ext t
+  simp only [pgl2CuspAffineMatches, Finset.mem_filter, Finset.mem_univ, true_and,
+    Finset.mem_singleton]
+  constructor
+  · intro h
+    apply (eq_div_iff hx).2
+    simpa only [mul_comm] using h.symm
+  · intro h
+    subst t
+    field_simp [hx]
+
+theorem pgl2_cusp_affine_match_mass_eq {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {x y : k} (hx : x ≠ 0) :
+    ((pgl2CuspAffineMatches x y).card : ℝ) / (Fintype.card k : ℝ) =
+      1 / (Fintype.card k : ℝ) := by
+  rw [pgl2_cusp_affine_matches_singleton hx]
+  simp
+
+/-- The zero residue lies on every affine slope, so it has model mass one. -/
+theorem pgl2_cusp_affine_zero_mass {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] :
+    ((pgl2CuspAffineMatches (0 : k) 0).card : ℝ) /
+      (Fintype.card k : ℝ) = 1 := by
+  have h : pgl2CuspAffineMatches (0 : k) 0 = Finset.univ := by
+    ext t
+    simp [pgl2CuspAffineMatches]
+  rw [h, Finset.card_univ]
+  exact div_self (by exact_mod_cast (Fintype.card_pos_iff.mpr ⟨(0 : k)⟩).ne')
+
+/-- The exact product-law reduction for the surviving prime factors.
+The hypothesis `hcontact` is where the actual CRT/Haar independence must enter;
+the local bounds alone do not prove that independence. -/
+theorem pgl2_cusp_contact_product_bound {ι : Type*} (s : Finset ι)
+    (q : ι → ℕ) (w : ι → ℝ) (a₁ e : ℕ) (contact : ℝ)
+    (hq : ∀ i ∈ s, 0 < q i) (he : 0 < e)
+    (ha : a₁ = e * ∏ i ∈ s, q i)
+    (hw0 : ∀ i ∈ s, 0 ≤ w i)
+    (hw : ∀ i ∈ s, w i ≤ 1 / (q i : ℝ))
+    (hcontact : contact ≤ ∏ i ∈ s, w i) :
+    contact ≤ (e : ℝ) / a₁ := by
+  have hprod : (∏ i ∈ s, w i) ≤ ∏ i ∈ s, (1 : ℝ) / q i :=
+    Finset.prod_le_prod hw0 hw
+  have hqprod : (0 : ℝ) < ∏ i ∈ s, (q i : ℝ) := by
+    apply Finset.prod_pos
+    intro i hi
+    exact_mod_cast hq i hi
+  have he' : (0 : ℝ) < e := by exact_mod_cast he
+  have ha' : (a₁ : ℝ) = (e : ℝ) * ∏ i ∈ s, (q i : ℝ) := by
+    exact_mod_cast ha
+  calc
+    contact ≤ ∏ i ∈ s, w i := hcontact
+    _ ≤ ∏ i ∈ s, (1 : ℝ) / q i := hprod
+    _ = 1 / ∏ i ∈ s, (q i : ℝ) := by rw [Finset.prod_div_distrib]; simp
+    _ = (e : ℝ) / a₁ := by
+      rw [ha']
+      field_simp [ne_of_gt hqprod, ne_of_gt he']
+
 /-- Integer coefficient pairs for nonzero horizontal and arbitrary vertical short vectors. -/
 def pgl2CuspQuotientPairs (q r : ℕ) : Finset (ℤ × ℤ) :=
   ((Finset.Icc (-(q : ℤ)) q).erase 0).product (Finset.Icc (-(r : ℤ)) r)
