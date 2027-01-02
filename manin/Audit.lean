@@ -2217,3 +2217,43 @@ run_cmd do
 #print axioms Manin.unitary_h2_inflation_eq_zero_iff
 #check Manin.unitary_h2_local_restriction_eq_zero_iff
 #print axioms Manin.unitary_h2_local_restriction_eq_zero_iff
+#check Manin.unitary_cocycle_local_coboundary_iff
+#print axioms Manin.unitary_cocycle_local_coboundary_iff
+#check Manin.unitary_finite_cocycle_quotient
+#print axioms Manin.unitary_finite_cocycle_quotient
+#check Manin.unitary_finite_local_coboundary_iff
+#print axioms Manin.unitary_finite_local_coboundary_iff
+#check Manin.unitary_continuous_local_coboundary_iff
+#print axioms Manin.unitary_continuous_local_coboundary_iff
+#check Manin.unitary_boundary_lift_cocycle
+#print axioms Manin.unitary_boundary_lift_cocycle
+#check Manin.unitary_boundary_connecting_apply
+#print axioms Manin.unitary_boundary_connecting_apply
+#check Manin.unitary_boundary_connecting
+#print axioms Manin.unitary_boundary_connecting
+#check Manin.unitaryBoundaryH2Map
+#print axioms Manin.unitaryBoundaryH2Map
+#check Manin.unitary_boundary_kernel_equiv
+#print axioms Manin.unitary_boundary_kernel_equiv
+#check Manin.unitary_boundary_kernel_order
+#print axioms Manin.unitary_boundary_kernel_order
+#check Manin.unitaryContinuousTwoCocycles
+#print axioms Manin.unitaryContinuousTwoCocycles
+#check Manin.unitaryContinuousTwoCoboundaries
+#print axioms Manin.unitaryContinuousTwoCoboundaries
+#check Manin.unitaryContinuousH2
+#print axioms Manin.unitaryContinuousH2
+#check Manin.unitary_continuous_h2_inflation
+#print axioms Manin.unitary_continuous_h2_inflation
+#check Manin.unitaryContinuousH2Map
+#print axioms Manin.unitaryContinuousH2Map
+#check Manin.unitary_continuous_boundary_connecting
+#print axioms Manin.unitary_continuous_boundary_connecting
+#check Manin.unitary_continuous_boundary_kernel_order
+#print axioms Manin.unitary_continuous_boundary_kernel_order
+#check Manin.unitary_residue_character_trivial
+#print axioms Manin.unitary_residue_character_trivial
+#check Manin.unitary_residue_localization_ker_le
+#print axioms Manin.unitary_residue_localization_ker_le
+#check Manin.unitary_sha_le_compactification
+#print axioms Manin.unitary_sha_le_compactification
