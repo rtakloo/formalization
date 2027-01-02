@@ -589,6 +589,50 @@ theorem pgl2_cusp_nonzero_span_in_chart_lines (p : ℕ) [Fact p.Prime]
     unfold pgl2CuspAffineChartLines
     exact Finset.mem_image.mpr ⟨s, Finset.mem_univ _, rfl⟩
 
+/-- Entrywise reduction of an arbitrary integral two-by-two matrix. -/
+def pgl2CuspReduceMatrix (p : ℕ)
+    (g : Matrix (Fin 2) (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) (ZMod p) :=
+  fun i j => (g i j : ZMod p)
+
+theorem pgl2_cusp_reduce_det (p : ℕ)
+    (g : Matrix (Fin 2) (Fin 2) ℤ) :
+    (pgl2CuspReduceMatrix p g).det = (g.det : ZMod p) := by
+  simp [pgl2CuspReduceMatrix, Matrix.det_fin_two, Int.cast_sub, Int.cast_mul]
+
+/-- An integral matrix of determinant `p` has singular but nonzero reduction
+at the prime `p`. Identifying its image line is a separate step. -/
+theorem pgl2_cusp_reduce_det_prime (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ)) :
+    (pgl2CuspReduceMatrix p g).det = 0 ∧
+      pgl2CuspReduceMatrix p g ≠ 0 := by
+  constructor
+  · rw [pgl2_cusp_reduce_det, hdet]
+    simp
+  · intro hz
+    have hentry : ∀ i j : Fin 2, (p : ℤ) ∣ g i j := by
+      intro i j
+      have hh := congrFun (congrFun hz i) j
+      have hc : (g i j : ZMod p) = 0 := by
+        simpa [pgl2CuspReduceMatrix] using hh
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd (g i j) p).mp hc
+    obtain ⟨a, ha⟩ := hentry 0 0
+    obtain ⟨b, hb⟩ := hentry 0 1
+    obtain ⟨c, hc⟩ := hentry 1 0
+    obtain ⟨d, hd⟩ := hentry 1 1
+    have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
+    have hprod : (p : ℤ) = (p : ℤ) * ((p : ℤ) * (a * d - b * c)) := by
+      calc
+        (p : ℤ) = g.det := hdet.symm
+        _ = (p : ℤ) * ((p : ℤ) * (a * d - b * c)) := by
+          rw [Matrix.det_fin_two, ha, hb, hc, hd]
+          ring
+    have hone : (1 : ℤ) = (p : ℤ) * (a * d - b * c) := by
+      apply mul_left_cancel₀ hp0
+      simpa only [mul_one] using hprod
+    have hdiv : (p : ℤ) ∣ 1 := ⟨_, hone⟩
+    have hdivNat : p ∣ 1 := by exact_mod_cast hdiv
+    exact (Fact.out : p.Prime).ne_one (Nat.dvd_one.mp hdivNat)
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
