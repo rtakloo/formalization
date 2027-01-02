@@ -300,6 +300,10 @@ import Manin.UnitaryDyadicRootWeightIndependence
 import Manin.UnitaryDyadicRootDetection
 import Manin.UnitaryGowersTriple
 import Manin.UnitarySpectralMultiplicity
+import Manin.UnitaryFiniteAbelianEigenbasis
+import Manin.UnitaryComplexRegular
+import Manin.UnitaryAdaptedGramBasis
+import Manin.UnitaryRootIrrepDimension
 import Manin.UnitaryWholePole
 import Manin.UnitaryWholeTranslate
 import Manin.UnitaryHeckeTypes
