@@ -2881,3 +2881,61 @@ run_cmd do
 #print axioms Manin.unitary_orbit_word_bound
 #check Manin.unitary_orbit_lift_word_bound
 #print axioms Manin.unitary_orbit_lift_word_bound
+#check Manin.unitary_perfect_bracket_width
+#print axioms Manin.unitary_perfect_bracket_width
+#check Manin.unitary_layer_word_inv
+#print axioms Manin.unitary_layer_word_inv
+#check Manin.unitary_layer_commutator_word
+#print axioms Manin.unitary_layer_commutator_word
+#check Manin.unitary_layer_step
+#print axioms Manin.unitary_layer_step
+#check Manin.unitaryLayerBudget_eq_sum_range
+#print axioms Manin.unitaryLayerBudget_eq_sum_range
+#check Manin.unitary_all_layer_representatives
+#print axioms Manin.unitary_all_layer_representatives
+#check Manin.unitary_layer_correction
+#print axioms Manin.unitary_layer_correction
+#check Manin.unitary_all_layer_word_bound
+#print axioms Manin.unitary_all_layer_word_bound
+#check Manin.unitary_all_layer_word_bound_of_perfect
+#print axioms Manin.unitary_all_layer_word_bound_of_perfect
+#check Manin.unitary_four_way_nonneg
+#print axioms Manin.unitary_four_way_nonneg
+#check Manin.unitary_four_way_symmetric
+#print axioms Manin.unitary_four_way_symmetric
+#check Manin.unitary_four_way_mass
+#print axioms Manin.unitary_four_way_mass
+#check Manin.unitary_reflect_residue_push
+#print axioms Manin.unitary_reflect_residue_push
+#check Manin.unitary_four_way_residue_cap
+#print axioms Manin.unitary_four_way_residue_cap
+#check Manin.UnitaryDyadicLaw.fourWay
+#print axioms Manin.UnitaryDyadicLaw.fourWay
+#check Manin.unitary_counting_young_right
+#print axioms Manin.unitary_counting_young_right
+#check Manin.unitary_four_way_quarter_left
+#print axioms Manin.unitary_four_way_quarter_left
+#check Manin.unitary_four_way_l2_lower
+#print axioms Manin.unitary_four_way_l2_lower
+#check Manin.unitary_four_way_square_pointwise
+#print axioms Manin.unitary_four_way_square_pointwise
+#check Manin.unitary_four_way_square_l2_lower
+#print axioms Manin.unitary_four_way_square_l2_lower
+#check Manin.unitary_four_way_l2_le_max
+#print axioms Manin.unitary_four_way_l2_le_max
+#check Manin.unitary_four_way_bad_pair_trigger
+#print axioms Manin.unitary_four_way_bad_pair_trigger
+#check Manin.unitary_reduction_mass_le_card
+#print axioms Manin.unitary_reduction_mass_le_card
+#check Manin.unitary_reduction_translate_mass
+#print axioms Manin.unitary_reduction_translate_mass
+#check Manin.unitary_bg_reduction_large
+#print axioms Manin.unitary_bg_reduction_large
+#check Manin.unitary_bg_bad_inverse_square
+#print axioms Manin.unitary_bg_bad_inverse_square
+#check Manin.unitary_bg_numeric_impossible
+#print axioms Manin.unitary_bg_numeric_impossible
+#check Manin.unitary_bg_contradiction
+#print axioms Manin.unitary_bg_contradiction
+#check Manin.unitary_dyadic_pair_of_bg
+#print axioms Manin.unitary_dyadic_pair_of_bg

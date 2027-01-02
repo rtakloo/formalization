@@ -291,6 +291,10 @@ import Manin.UnitaryDyadicRootLift
 import Manin.UnitaryDyadicOrbitSpan
 import Manin.UnitaryDyadicOrbitConjugation
 import Manin.UnitaryDyadicOrbitWords
+import Manin.UnitaryDyadicBracketWidth
+import Manin.UnitaryDyadicLayerPropagation
+import Manin.UnitaryDyadicFlattenSymmetrize
+import Manin.UnitaryDyadicFlattenContradiction
 import Manin.UnitaryWholePole
 import Manin.UnitaryWholeTranslate
 import Manin.UnitaryHeckeTypes

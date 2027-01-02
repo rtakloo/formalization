@@ -2188,3 +2188,32 @@ unitary-orbit-basis-finset	lemma	checked	§29	Manin.unitary_orbit_basis_finset	-
 unitary-orbit-sparse-expansion	lemma	checked	§29	Manin.unitary_orbit_sparse_expansion	-	Express any vector using at most its dimension many scalar orbit vectors
 unitary-orbit-word-bound	reduction	checked	§29	Manin.unitary_orbit_word_bound	unitary-orbit-sparse-expansion,unitary-bounded-mul-word-mul	Turn a uniform scalar-orbit word bound into a dimension-scaled whole-layer bound
 unitary-orbit-lift-word-bound	reduction	checked	§29	Manin.unitary_orbit_lift_word_bound	unitary-orbit-word-bound,unitary-orbit-conjugation-word	Combine bounded conjugating lifts and sparse orbit expansion into a first-layer word bound
+unitary-perfect-bracket-width	lemma	checked	§29	Manin.unitary_perfect_bracket_width	-	Bound bracket decomposition by Lie algebra dimension under perfectness
+unitary-layer-word-inv	lemma	checked	§29	Manin.unitary_layer_word_inv	-	Invert a bounded word over a symmetric source set
+unitary-layer-commutator-word	lemma	checked	§29	Manin.unitary_layer_commutator_word	unitary-layer-word-inv,unitary-bounded-mul-word-mul	Bound a commutator word by twice the sum of input lengths
+unitary-layer-step	reduction	checked	§29	Manin.unitary_layer_step	unitary-layer-commutator-word,unitary-bounded-mul-word-mul	Lift a bounded bracket decomposition through one commutator layer
+unitary-layer-budget-eq-sum-range	lemma	checked	§29	Manin.unitaryLayerBudget_eq_sum_range	-	Identify the recursive correction budget with a finite sum
+unitary-all-layer-representatives	reduction	checked	§29	Manin.unitary_all_layer_representatives	unitary-layer-step	Propagate bounded quotient representatives through all finite layers
+unitary-layer-correction	reduction	checked	§29	Manin.unitary_layer_correction	unitary-bounded-mul-word-mul	Correct a kernel element through a finite quotient filtration
+unitary-all-layer-word-bound	reduction	checked	§29	Manin.unitary_all_layer_word_bound	unitary-all-layer-representatives,unitary-layer-correction,unitary-layer-budget-eq-sum-range	Combine layer representatives and terminal correction
+unitary-all-layer-word-bound-of-perfect	reduction	checked	§29	Manin.unitary_all_layer_word_bound_of_perfect	unitary-all-layer-word-bound,unitary-perfect-bracket-width	Use finite-dimensional perfectness to bound every kernel word
+unitary-four-way-nonneg	lemma	checked	§29	Manin.unitary_four_way_nonneg	-	Show nonnegativity of the four-way symmetrized law
+unitary-four-way-symmetric	lemma	checked	§29	Manin.unitary_four_way_symmetric	-	Show inversion symmetry of the four-way law
+unitary-four-way-mass	lemma	checked	§29	Manin.unitary_four_way_mass	-	Normalize the four-way probability mass
+unitary-reflect-residue-push	lemma	checked	§29	Manin.unitary_reflect_residue_push	-	Relate inverse reflection to inverse reduced residues
+unitary-four-way-residue-cap	lemma	checked	§29	Manin.unitary_four_way_residue_cap	unitary-reflect-residue-push	Transfer the reduction cap through four-way symmetrization
+unitary-dyadic-law-four-way	lemma	checked	§29	Manin.UnitaryDyadicLaw.fourWay	unitary-four-way-nonneg,unitary-four-way-mass,unitary-four-way-residue-cap	Construct the dyadic law for the four-way average
+unitary-counting-young-right	lemma	checked	§29	Manin.unitary_counting_young_right	-	Prove the finite-group right Young inequality
+unitary-four-way-quarter-left	lemma	checked	§29	Manin.unitary_four_way_quarter_left	-	Retain one-quarter of the original first law pointwise in the symmetric average
+unitary-four-way-l2-lower	lemma	checked	§29	Manin.unitary_four_way_l2_lower	unitary-counting-young-right,unitary-four-way-quarter-left	Derive the one-quarter L2 convolution lower bound
+unitary-four-way-square-pointwise	lemma	checked	§29	Manin.unitary_four_way_square_pointwise	unitary-four-way-nonneg,unitary-four-way-quarter-left	Square the nonnegative four-way convolution lower bound
+unitary-four-way-square-l2-lower	lemma	checked	§29	Manin.unitary_four_way_square_l2_lower	unitary-four-way-square-pointwise	Derive the one-sixteenth two-step L2 lower bound
+unitary-four-way-l2-le-max	lemma	checked	§29	Manin.unitary_four_way_l2_le_max	-	Bound four-way L2 by the larger original L2 norm
+unitary-four-way-bad-pair-trigger	reduction	checked	§29	Manin.unitary_four_way_bad_pair_trigger	unitary-four-way-l2-le-max,unitary-four-way-square-l2-lower	Convert pair contraction failure into the BG symmetric-square trigger
+unitary-reduction-mass-le-card	lemma	checked	§29	Manin.unitary_reduction_mass_le_card	-	Bound reduced mass by support cardinality and the residue cap
+unitary-reduction-translate-mass	lemma	checked	§29	Manin.unitary_reduction_translate_mass	unitary-reduction-mass-le-card	Bound a source translate mass using its reduced support
+unitary-bg-reduction-large	reduction	checked	§29	Manin.unitary_bg_reduction_large	unitary-reduction-translate-mass	Derive the large reduction image from BG translate mass
+unitary-bg-bad-inverse-square	lemma	checked	§29	Manin.unitary_bg_bad_inverse_square	-	Bound inverse squared L2 from failed pair contraction
+unitary-bg-numeric-impossible	lemma	checked	§29	Manin.unitary_bg_numeric_impossible	-	Prove the numerical BG growth and index bounds contradict
+unitary-bg-contradiction	reduction	checked	§29	Manin.unitary_bg_contradiction	unitary-bg-reduction-large,unitary-bg-bad-inverse-square,unitary-bg-numeric-impossible	Combine reduction size, sixfold support and full lift against BG growth
+unitary-dyadic-pair-of-bg	reduction	checked	§29	Manin.unitary_dyadic_pair_of_bg	unitary-dyadic-law-four-way,unitary-four-way-bad-pair-trigger,unitary-four-way-l2-lower,unitary-bg-contradiction	Derive the conditional two-factor dyadic estimate from independent BG and lift inputs
