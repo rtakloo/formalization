@@ -126,6 +126,25 @@ theorem pgl2_cusp_no_short_vertical_real {a₁ a₂ : ℕ} {R : ℝ} {t y : ℤ}
     simpa only [Int.cast_natAbs, Int.cast_abs] using hsize
   linarith
 
+/-- Once a box supplies `a₂ < a₁`, every radius `u√(a₁a₂)` with
+`u ≤ 1` lies below the first vertical multiple. -/
+theorem pgl2_cusp_radius_below_a₁ {a₁ a₂ : ℕ} {u : ℝ}
+    (ha₁ : 0 < a₁) (horder : a₂ < a₁) (hu₁ : u ≤ 1) :
+    u * Real.sqrt ((a₁ : ℝ) * a₂) < a₁ := by
+  have ha₁' : (0 : ℝ) < a₁ := by exact_mod_cast ha₁
+  have horder' : (a₂ : ℝ) < a₁ := by exact_mod_cast horder
+  have hprod : (a₁ : ℝ) * a₂ < a₁ * a₁ :=
+    mul_lt_mul_of_pos_left horder' ha₁'
+  have hnonneg : (0 : ℝ) ≤ (a₁ : ℝ) * a₂ := by positivity
+  have hsqrt : 0 ≤ Real.sqrt ((a₁ : ℝ) * a₂) := Real.sqrt_nonneg _
+  have hsqrt_lt : Real.sqrt ((a₁ : ℝ) * a₂) < a₁ := by
+    nlinarith [Real.sq_sqrt hnonneg]
+  calc
+    u * Real.sqrt ((a₁ : ℝ) * a₂) ≤ 1 * Real.sqrt ((a₁ : ℝ) * a₂) :=
+      mul_le_mul_of_nonneg_right hu₁ hsqrt
+    _ = Real.sqrt ((a₁ : ℝ) * a₂) := one_mul _
+    _ < a₁ := hsqrt_lt
+
 /-- The affine-line law is normalized when the contact law really is uniform
 on the `p` available nonvertical lines. The identification of these labels
 with geometric contact cosets is not part of this statement. -/
