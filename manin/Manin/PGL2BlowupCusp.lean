@@ -271,6 +271,65 @@ theorem pgl2_cusp_column_range_converse {R : Type*} [CommRing R]
       simp [E]
     exact congrArg Subtype.val he
 
+/-- In the nonvertical determinant-`a₁` chart, changing the slope by a
+multiple of `a₁` is an integral right change of basis. -/
+theorem pgl2_cusp_chart_slope_right (a₁ : ℕ) (t u : ℤ)
+    (h : (a₁ : ℤ) ∣ u - t) :
+    ∃ k : Matrix (Fin 2) (Fin 2) ℤ, IsUnit k ∧
+      pgl2CuspBasis a₁ 1 t * k = pgl2CuspBasis a₁ 1 u := by
+  obtain ⟨q, hq⟩ := h
+  have hu : u = t + (a₁ : ℤ) * q := by omega
+  refine ⟨!![1, 0; q, 1], ?_, ?_⟩
+  · apply isUnit_iff_exists.mpr
+    refine ⟨!![1, 0; -q, 1], ?_, ?_⟩ <;>
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_fin_two, Matrix.one_fin_two]
+  · rw [pgl2CuspBasis, pgl2CuspBasis]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_fin_two, hu]
+
+/-- The explicit nonvertical chart's full integral column lattice is
+classified exactly by its slope modulo `a₁`. -/
+theorem pgl2_cusp_chart_range_iff (a₁ : ℕ) (t u : ℤ) :
+    LinearMap.range (pgl2CuspBasisMap a₁ 1 t) =
+      LinearMap.range (pgl2CuspBasisMap a₁ 1 u) ↔
+        (a₁ : ℤ) ∣ u - t := by
+  constructor
+  · intro hr
+    have hmU : (fun i : Fin 2 => if i = 0 then (1 : ℤ) else u) ∈
+        LinearMap.range (pgl2CuspBasisMap a₁ 1 u) :=
+      (pgl2_cusp_basis_range a₁ 1 u 1 u).mp (by simp [pgl2CuspColumnLattice])
+    have hmT : (fun i : Fin 2 => if i = 0 then (1 : ℤ) else u) ∈
+        LinearMap.range (pgl2CuspBasisMap a₁ 1 t) := by
+      rw [hr]
+      exact hmU
+    have hmem := (pgl2_cusp_basis_range a₁ 1 t 1 u).mpr hmT
+    simpa [pgl2CuspColumnLattice] using hmem.2
+  · intro hd
+    obtain ⟨k, hk, hmul⟩ := pgl2_cusp_chart_slope_right a₁ t u hd
+    letI : Invertible k := hk.nonempty_invertible.some
+    change LinearMap.range (Matrix.toLin' (pgl2CuspBasis a₁ 1 t)) =
+      LinearMap.range (Matrix.toLin' (pgl2CuspBasis a₁ 1 u))
+    rw [← hmul]
+    exact (pgl2_cusp_column_range_right (pgl2CuspBasis a₁ 1 t) k).symm
+
+/-- Two explicit nonvertical chart representatives give the same right
+`GL₂(ℤ)` coset exactly when their slopes agree modulo `a₁`. -/
+theorem pgl2_cusp_chart_right_iff (a₁ : ℕ) (t u : ℤ) :
+    (∃ k : Matrix (Fin 2) (Fin 2) ℤ, IsUnit k ∧
+      pgl2CuspBasis a₁ 1 t * k = pgl2CuspBasis a₁ 1 u) ↔
+        (a₁ : ℤ) ∣ u - t := by
+  constructor
+  · rintro ⟨k, hk, hmul⟩
+    letI : Invertible k := hk.nonempty_invertible.some
+    apply (pgl2_cusp_chart_range_iff a₁ t u).mp
+    change LinearMap.range (Matrix.toLin' (pgl2CuspBasis a₁ 1 t)) =
+      LinearMap.range (Matrix.toLin' (pgl2CuspBasis a₁ 1 u))
+    rw [← hmul]
+    exact (pgl2_cusp_column_range_right (pgl2CuspBasis a₁ 1 t) k).symm
+  · exact pgl2_cusp_chart_slope_right a₁ t u
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
