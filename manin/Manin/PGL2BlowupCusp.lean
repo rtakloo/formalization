@@ -4,6 +4,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Data.Nat.Squarefree
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -277,6 +279,57 @@ theorem pgl2_cusp_contact_primefactor_bound (a₁ e : ℕ) (contact : ℝ)
   · exact hw0
   · exact hw
   · exact hcontact
+
+/-- A prime in the surviving squarefree support cannot divide both coordinates.
+This is the precise nonzero-residue input for the finite-field line lemma. -/
+theorem pgl2_cusp_surviving_prime_nonzero {a₁ p : ℕ} {x y : ℤ}
+    (hsq : Squarefree a₁)
+    (hp : p ∈ (a₁ / Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁).primeFactors) :
+    ¬ (p ∣ x.natAbs ∧ p ∣ y.natAbs) := by
+  let e := Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁
+  have hed : e ∣ a₁ := Nat.gcd_dvd_right _ _
+  have hcop : (a₁ / e).Coprime e :=
+    Nat.coprime_of_squarefree_mul (by simpa only [Nat.div_mul_cancel hed] using hsq)
+  have hpd : p ∣ a₁ / e := Nat.dvd_of_mem_primeFactors hp
+  intro hxy
+  have hpa : p ∣ a₁ := hpd.trans (Nat.div_dvd_of_dvd hed)
+  have hpe : p ∣ e := Nat.dvd_gcd (Nat.dvd_gcd hxy.1 hxy.2) hpa
+  exact (Nat.prime_of_mem_primeFactors hp).ne_one
+    (Nat.eq_one_of_dvd_coprimes hcop hpd hpe)
+
+/-- The integer gcd condition gives an actually nonzero vector in `ZMod p`.
+The map from this residue vector to a geometric contact line is separate. -/
+theorem pgl2_cusp_surviving_residue_nonzero {a₁ p : ℕ} {x y : ℤ}
+    (hsq : Squarefree a₁)
+    (hp : p ∈ (a₁ / Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁).primeFactors) :
+    (x : ZMod p) ≠ 0 ∨ (y : ZMod p) ≠ 0 := by
+  by_contra h
+  push_neg at h
+  have hdx : p ∣ x.natAbs := by
+    simpa using (Int.natAbs_dvd_natAbs.mpr
+      ((ZMod.intCast_zmod_eq_zero_iff_dvd x p).mp h.1))
+  have hdy : p ∣ y.natAbs := by
+    simpa using (Int.natAbs_dvd_natAbs.mpr
+      ((ZMod.intCast_zmod_eq_zero_iff_dvd y p).mp h.2))
+  exact pgl2_cusp_surviving_prime_nonzero hsq hp ⟨hdx, hdy⟩
+
+/-- A surviving prime has affine-line model mass at most `1/p` for the
+given integer vector. The conclusion uses the uniform slope model only. -/
+theorem pgl2_cusp_surviving_affine_mass_le {a₁ p : ℕ} [Fact p.Prime] {x y : ℤ}
+    (hsq : Squarefree a₁)
+    (hp : p ∈ (a₁ / Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁).primeFactors) :
+    ((pgl2CuspAffineMatches (x : ZMod p) (y : ZMod p)).card : ℝ) / p ≤
+      1 / (p : ℝ) := by
+  classical
+  by_cases hx : (x : ZMod p) = 0
+  · have hy : (y : ZMod p) ≠ 0 :=
+      (pgl2_cusp_surviving_residue_nonzero hsq hp).resolve_left (by simp [hx])
+    rw [hx, pgl2_cusp_affine_matches_empty hy]
+    simp [Nat.pos_of_mem_primeFactors hp]
+  · have hx' : (x : ZMod p) ≠ 0 := hx
+    simpa only [ZMod.card] using
+      (pgl2_cusp_affine_match_mass_le (k := ZMod p) (x := (x : ZMod p))
+        (y := (y : ZMod p)) hx')
 
 /-- Integer coefficient pairs for nonzero horizontal and arbitrary vertical short vectors. -/
 def pgl2CuspQuotientPairs (q r : ℕ) : Finset (ℤ × ℤ) :=
