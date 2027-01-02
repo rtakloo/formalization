@@ -14,7 +14,10 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   exactly of vectors satisfying `y=t x` in `ZMod p` at every `p∣a₁`
   and `x=0` in `ZMod p` at every `p∣a₂`. A new finite CRT theorem now
   constructs `t` and the same lattice equivalence from **supplied
-  arithmetic slope residues** at the primes of `a₁`. Identifying those
+  arithmetic slope residues** at the primes of `a₁`. The bounded CRT
+  representative is now unique: two natural numbers below `a₁` with
+  identical residues at every prime factor are equal, including `a₁=1`.
+  Identifying those
   residues with the actual geometric contact lines remains open.
 * A nonzero vertical vector in the model has `a₁ ∣ y`, hence cannot have
   integer absolute value below any radius `R<a₁`. The new
@@ -130,3 +133,7 @@ For any squarefree `n`, `pgl2_cusp_squarefree_dvd_of_prime_dvd` proves that divi
 ## Finite CRT slope checkpoint
 
 For squarefree `a₁` and **any supplied arithmetic slope assignment** `slope(p):ℕ` at its prime factors, `pgl2_cusp_squarefree_crt_slopes` produces an integer `0≤t<a₁` with the prescribed residue in every `ZMod p`. `pgl2_cusp_crt_lines_lattice` combines this with the squarefree `a₂` vertical conditions, uniformly for **all integer vectors** `(x,y)`. The modulus-one case has empty prime support and yields `t=0`. The theorem neither constructs the geometric blowup contact cosets nor proves that their actual normalized lines have these residues or independent Haar weights. It does not assume `a₁.Coprime a₂`, which the manuscript's disjoint labels require separately. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned import overlay and temporary `.olean` passed without diagnostics after replacing an unavailable `on` notation with an explicit pairwise function; the first attempt stopped at that notation. Import-based `#print axioms` on both new theorems found only `propext`, `Classical.choice`, and `Quot.sound`. The first forbidden-token scan matched an ordinary word in a source comment; that word was removed, and the final scan and `git diff --check` passed. Two independent read-only reviews checked the CRT construction, quantifier order, line orientation and modulus-one/common-prime edges; neither edited files nor ran Lean. No full project build or central audit ran for this worker-only module.
+
+## Bounded CRT uniqueness checkpoint
+
+`pgl2_cusp_squarefree_slopes_injective` proves that the residues at every prime factor of squarefree `a₁` determine **at most one** natural representative in `[0,a₁)`. Combined with the preceding CRT existence theorem, the arithmetic slope representative is unique, even for `a₁=1`. The statement does not identify the actual geometric cosets with these slopes, or establish their normalized Haar law and independence. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1`, pinned import overlay and temporary `.olean` passed with no diagnostics. An import-based `#print axioms` on the new theorem reported only `propext`, `Classical.choice`, and `Quot.sound`; the exact forbidden-token scan and `git diff --check` passed. Two independent read-only reviewers checked the proof, modulus-one edge and exact premise scope; neither edited files nor ran Lean. Full Lake build and central `Audit.lean` were not run for this worker-only module.
