@@ -1051,3 +1051,17 @@ import Manin.HomQuadricSchemeCharts
 import Manin.HomQuadricProjCharts
 import Manin.HomQuadricProductSchemeIso
 import Manin.HomPeriodCoverInvariant
+import Manin.UnitaryListEntropy
+import Manin.UnitaryResidueCutoff
+import Manin.UnitaryContactConvolution
+import Manin.UnitaryResidueDomination
+import Manin.UnitaryEntropyCardinality
+import Manin.UnitaryDyadicConvolution
+import Manin.UnitaryAdmissibleContact
+import Manin.UnitaryNormHits
+import Manin.UnitaryContactCutoffRemoval
+import Manin.UnitaryBlockEscape
+import Manin.UnitaryJointDiscard
+import Manin.UnitaryInterpolationBudget
+import Manin.UnitaryLastTailComparison
+import Manin.UnitaryLastSmoothComparison

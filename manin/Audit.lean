@@ -4284,3 +4284,129 @@ run_cmd do
   unless sources == ids.size && sources > 0 do
     throwError "Found {sources} declaration sources for {ids.size} registered proofs and data"
   logInfo m!"Checked {links} direct references among {sources} registered declarations against the dependency plan"
+#check Manin.UnitaryListCopy
+#print axioms Manin.UnitaryListCopy
+#check Manin.unitaryListModulus
+#print axioms Manin.unitaryListModulus
+#check Manin.unitaryListDelta
+#print axioms Manin.unitaryListDelta
+#check Manin.UnitaryListAlphabet
+#print axioms Manin.UnitaryListAlphabet
+#check Manin.unitary_list_last
+#print axioms Manin.unitary_list_last
+#check Manin.unitary_list_product
+#print axioms Manin.unitary_list_product
+#check Manin.unitary_list_alphabet
+#print axioms Manin.unitary_list_alphabet
+#check Manin.unitary_list_entropy
+#print axioms Manin.unitary_list_entropy
+#check Manin.unitaryResiduePush
+#print axioms Manin.unitaryResiduePush
+#check Manin.unitaryResidueOmega
+#print axioms Manin.unitaryResidueOmega
+#check Manin.unitaryResidueMass
+#print axioms Manin.unitaryResidueMass
+#check Manin.unitaryResidueNu
+#print axioms Manin.unitaryResidueNu
+#check Manin.UnitaryResidueCutoff
+#print axioms Manin.UnitaryResidueCutoff
+#check Manin.unitary_residue_cutoff
+#print axioms Manin.unitary_residue_cutoff
+#check Manin.unitary_residue_density
+#print axioms Manin.unitary_residue_density
+#check Manin.unitary_residue_last_density
+#print axioms Manin.unitary_residue_last_density
+#check Manin.unitaryContactProduct
+#print axioms Manin.unitaryContactProduct
+#check Manin.unitaryContactConvolution
+#print axioms Manin.unitaryContactConvolution
+#check Manin.unitaryContactProjection
+#print axioms Manin.unitaryContactProjection
+#check Manin.unitary_contact_coset_average
+#print axioms Manin.unitary_contact_coset_average
+#check Manin.unitary_contact_convolution_bound
+#print axioms Manin.unitary_contact_convolution_bound
+#check Manin.unitary_contact_record_bound
+#print axioms Manin.unitary_contact_record_bound
+#check Manin.unitaryResidueMu
+#print axioms Manin.unitaryResidueMu
+#check Manin.unitaryResidueSuffixWeight
+#print axioms Manin.unitaryResidueSuffixWeight
+#check Manin.unitaryResidueMuPlus
+#print axioms Manin.unitaryResidueMuPlus
+#check Manin.unitary_residue_reverse_chain
+#print axioms Manin.unitary_residue_reverse_chain
+#check Manin.unitary_residue_zero_fiber
+#print axioms Manin.unitary_residue_zero_fiber
+#check Manin.unitaryResidueGood
+#print axioms Manin.unitaryResidueGood
+#check Manin.unitary_residue_domination
+#print axioms Manin.unitary_residue_domination
+#check Manin.unitary_entropy_card
+#print axioms Manin.unitary_entropy_card
+#check Manin.unitary_entropy_log_card
+#print axioms Manin.unitary_entropy_log_card
+#check Manin.unitaryFiniteConvolution
+#print axioms Manin.unitaryFiniteConvolution
+#check Manin.unitaryCountingL2
+#print axioms Manin.unitaryCountingL2
+#check Manin.UnitaryDyadicLaw
+#print axioms Manin.UnitaryDyadicLaw
+#check Manin.UnitaryDyadicPair
+#print axioms Manin.UnitaryDyadicPair
+#check Manin.UnitaryDyadicTriple
+#print axioms Manin.UnitaryDyadicTriple
+#check Manin.UnitaryDyadicLaw.convolution
+#print axioms Manin.UnitaryDyadicLaw.convolution
+#check Manin.unitaryDyadicConvolution
+#print axioms Manin.unitaryDyadicConvolution
+#check Manin.unitary_contact_convolution_eq_dyadic
+#print axioms Manin.unitary_contact_convolution_eq_dyadic
+#check Manin.unitary_dyadic_prefix
+#print axioms Manin.unitary_dyadic_prefix
+#check Manin.unitary_dyadic_remainder
+#print axioms Manin.unitary_dyadic_remainder
+#check Manin.unitary_dyadic_convolution_at_depth
+#print axioms Manin.unitary_dyadic_convolution_at_depth
+#check Manin.unitary_dyadic_convolution
+#print axioms Manin.unitary_dyadic_convolution
+#check Manin.unitary_admissible_contact
+#print axioms Manin.unitary_admissible_contact
+#check Manin.unitary_coefficient_collision
+#print axioms Manin.unitary_coefficient_collision
+#check Manin.unitary_coefficient_gap
+#print axioms Manin.unitary_coefficient_gap
+#check Manin.unitary_norm_hit_card
+#print axioms Manin.unitary_norm_hit_card
+#check Manin.unitary_norm_hit_zero
+#print axioms Manin.unitary_norm_hit_zero
+#check Manin.unitary_norm_hit_section
+#print axioms Manin.unitary_norm_hit_section
+#check Manin.unitary_contact_cutoff_removal
+#print axioms Manin.unitary_contact_cutoff_removal
+#check Manin.unitary_block_sup_zero
+#print axioms Manin.unitary_block_sup_zero
+#check Manin.unitary_block_hit_bound
+#print axioms Manin.unitary_block_hit_bound
+#check Manin.unitary_block_prime_compare
+#print axioms Manin.unitary_block_prime_compare
+#check Manin.unitary_block_contact_escape
+#print axioms Manin.unitary_block_contact_escape
+#check Manin.unitary_block_escape
+#print axioms Manin.unitary_block_escape
+#check Manin.unitary_residue_small_mass
+#print axioms Manin.unitary_residue_small_mass
+#check Manin.unitary_joint_discard
+#print axioms Manin.unitary_joint_discard
+#check Manin.unitary_interpolation_monomials
+#print axioms Manin.unitary_interpolation_monomials
+#check Manin.unitary_interpolation_box
+#print axioms Manin.unitary_interpolation_box
+#check Manin.unitary_interpolation_lists
+#print axioms Manin.unitary_interpolation_lists
+#check Manin.unitary_interpolation_degree
+#print axioms Manin.unitary_interpolation_degree
+#check Manin.unitary_last_tail_comparison
+#print axioms Manin.unitary_last_tail_comparison
+#check Manin.unitary_last_smooth_comparison
+#print axioms Manin.unitary_last_smooth_comparison

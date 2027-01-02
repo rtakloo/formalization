@@ -108,6 +108,10 @@ The later arithmetic [contact marginals](../Manin/UnitaryMarkMarginals.lean), [r
 
 These eleven modules were imported from arithmetic branch `ae1c372` after independent source review. Their targeted builds and bootstrap `python3 check.py` passed; the latter audited 7,634 direct references among 4,759 registered declarations. This verification checks the conditional reductions and dependency graph, not the open manuscript applications.
 
+The arithmetic branch's A134–A147 modules add the finite list entropy, residue cutoff and reverse-chain laws, dyadic convolution, admissible contact, norm-hit section, block escape, joint discard, interpolation budget and final tail/smooth numerical comparisons for §§28–32. They keep the actual geometric record and norm evaluations, finite-group flattening estimates, Hecke and cusp bounds, and whole-block application explicit. Independent mathematical review found these to be conditional reductions; the direct module builds passed. Their register has open rows for the unreached application inputs, so no Proposition 28.1, 30.2 or 32.1 is marked proved by this integration.
+
+All fourteen direct module builds and the aggregate `Manin` build passed. The dependency plan covers 5,665 rows and all 103 inventory entries; the kernel audit checked 9,282 direct references among 5,374 registered declarations using only Lean's standard axioms. No forbidden proof tokens occur in the new source files.
+
 ## Coordination between Macs
 
 At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md). Read the arithmetic branch tip and its progress file, compare the latest unintegrated commits, and replenish the queue as needed. Keep the published queue and the arithmetic branch's completion records separate. The queue is available on GitHub. Confirm worker activation from a run or a published receipt before reporting that the second Mac is polling.
