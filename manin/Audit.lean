@@ -2447,3 +2447,21 @@ run_cmd do
 #print axioms Manin.unitary_mark_final_smooth
 #check Manin.unitary_mark_final_smooth_uniform
 #print axioms Manin.unitary_mark_final_smooth_uniform
+#check Manin.UnitaryRestrictedFactorComparison
+#print axioms Manin.UnitaryRestrictedFactorComparison
+#check Manin.UnitaryRestrictedRoundComparisons
+#print axioms Manin.UnitaryRestrictedRoundComparisons
+#check Manin.unitary_block_collision
+#print axioms Manin.unitary_block_collision
+#check Manin.unitary_excluded_card
+#print axioms Manin.unitary_excluded_card
+#check Manin.unitary_block_weight_cap
+#print axioms Manin.unitary_block_weight_cap
+#check Manin.unitary_block_collision_rate
+#print axioms Manin.unitary_block_collision_rate
+#check Manin.unitary_factor_comparison_of_restricted
+#print axioms Manin.unitary_factor_comparison_of_restricted
+#check Manin.unitary_factor_comparison_round
+#print axioms Manin.unitary_factor_comparison_round
+#check Manin.unitary_mark_terminal_strong
+#print axioms Manin.unitary_mark_terminal_strong
