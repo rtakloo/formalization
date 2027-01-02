@@ -2635,3 +2635,85 @@ run_cmd do
 #print axioms Manin.unitary_last_tail_comparison
 #check Manin.unitary_last_smooth_comparison
 #print axioms Manin.unitary_last_smooth_comparison
+#check Manin.unitary_whole_pole_strict
+#print axioms Manin.unitary_whole_pole_strict
+#check Manin.unitary_whole_pole_slot
+#print axioms Manin.unitary_whole_pole_slot
+#check Manin.unitary_whole_pole_classes
+#print axioms Manin.unitary_whole_pole_classes
+#check Manin.unitary_whole_translate_ratio
+#print axioms Manin.unitary_whole_translate_ratio
+#check Manin.unitary_whole_translate_pair
+#print axioms Manin.unitary_whole_translate_pair
+#check Manin.unitary_whole_translate_cost
+#print axioms Manin.unitary_whole_translate_cost
+#check Manin.unitary_whole_translate_off_exception
+#print axioms Manin.unitary_whole_translate_off_exception
+#check Manin.unitary_whole_translate_exception
+#print axioms Manin.unitary_whole_translate_exception
+#check Manin.unitary_hecke_type_sum
+#print axioms Manin.unitary_hecke_type_sum
+#check Manin.unitary_hecke_orbit_norm
+#print axioms Manin.unitary_hecke_orbit_norm
+#check Manin.unitary_hecke_mixture_norm
+#print axioms Manin.unitary_hecke_mixture_norm
+#check Manin.unitary_recorded_frame_perturbation
+#print axioms Manin.unitary_recorded_frame_perturbation
+#check Manin.unitary_recorded_frame_test
+#print axioms Manin.unitary_recorded_frame_test
+#check Manin.unitary_recorded_frame_error
+#print axioms Manin.unitary_recorded_frame_error
+#check Manin.unitary_whole_span_unit
+#print axioms Manin.unitary_whole_span_unit
+#check Manin.unitary_whole_stable_span
+#print axioms Manin.unitary_whole_stable_span
+#check Manin.unitary_hecke_right_average
+#print axioms Manin.unitary_hecke_right_average
+#check Manin.unitary_hecke_compression
+#print axioms Manin.unitary_hecke_compression
+#check Manin.unitary_hecke_exceptional_mass
+#print axioms Manin.unitary_hecke_exceptional_mass
+#check Manin.unitary_hecke_compression_bound
+#print axioms Manin.unitary_hecke_compression_bound
+#check Manin.unitary_first_congruence_eq_one
+#print axioms Manin.unitary_first_congruence_eq_one
+#check Manin.unitary_finite_lattice_action_eq_one
+#print axioms Manin.unitary_finite_lattice_action_eq_one
+#check Manin.unitary_residue_refinement_ratios
+#print axioms Manin.unitary_residue_refinement_ratios
+#check Manin.unitary_residue_refinement_failure_iff
+#print axioms Manin.unitary_residue_refinement_failure_iff
+#check Manin.unitary_residue_refinement_mass
+#print axioms Manin.unitary_residue_refinement_mass
+#check Manin.unitary_residue_refinement_bound
+#print axioms Manin.unitary_residue_refinement_bound
+#check Manin.unitary_hecke_type_cauchy
+#print axioms Manin.unitary_hecke_type_cauchy
+#check Manin.unitary_hecke_slice_bound
+#print axioms Manin.unitary_hecke_slice_bound
+#check Manin.unitary_hecke_slice_mixture
+#print axioms Manin.unitary_hecke_slice_mixture
+#check Manin.unitary_whole_adjoint_span_omission
+#print axioms Manin.unitary_whole_adjoint_span_omission
+#check Manin.unitary_whole_stable_proper_span
+#print axioms Manin.unitary_whole_stable_proper_span
+#check Manin.unitary_whole_block_irreducible
+#print axioms Manin.unitary_whole_block_irreducible
+#check Manin.unitary_whole_block_of_steps
+#print axioms Manin.unitary_whole_block_of_steps
+#check Manin.unitary_hecke_chart_l2
+#print axioms Manin.unitary_hecke_chart_l2
+#check Manin.unitary_hecke_centered_l2
+#print axioms Manin.unitary_hecke_centered_l2
+#check Manin.unitary_hecke_evaluation
+#print axioms Manin.unitary_hecke_evaluation
+#check Manin.unitary_hecke_constant_main_term
+#print axioms Manin.unitary_hecke_constant_main_term
+#check Manin.unitary_hecke_bump_majorant
+#print axioms Manin.unitary_hecke_bump_majorant
+#check Manin.unitary_hecke_bump_mass
+#print axioms Manin.unitary_hecke_bump_mass
+#check Manin.unitary_hecke_enlarged_cusp
+#print axioms Manin.unitary_hecke_enlarged_cusp
+#check Manin.unitary_hecke_cusp_tail
+#print axioms Manin.unitary_hecke_cusp_tail

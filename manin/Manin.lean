@@ -279,3 +279,15 @@ import Manin.UnitaryJointDiscard
 import Manin.UnitaryInterpolationBudget
 import Manin.UnitaryLastTailComparison
 import Manin.UnitaryLastSmoothComparison
+import Manin.UnitaryWholePole
+import Manin.UnitaryWholeTranslate
+import Manin.UnitaryHeckeTypes
+import Manin.UnitaryRecordedFrame
+import Manin.UnitaryWholeStableSpan
+import Manin.UnitaryHeckeCompression
+import Manin.UnitaryCongruenceTorsion
+import Manin.UnitaryResidueRefinement
+import Manin.UnitaryHeckeSlices
+import Manin.UnitaryWholeSpanProper
+import Manin.UnitaryWholeBlockInduction
+import Manin.UnitaryHeckeEvaluation
