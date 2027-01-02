@@ -742,6 +742,86 @@ theorem pgl2_cusp_range_iff_reduced_range (p : ℕ)
     rw [Matrix.mulVec_add, Matrix.mulVec_cramer, hdet]
     exact hz.symm
 
+/-- Exact determinant `+p` makes the integral column map injective. -/
+theorem pgl2_cusp_det_prime_injective (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ)) :
+    Function.Injective (Matrix.toLin' g) := by
+  intro x y h
+  have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
+  have hh := congrArg (Matrix.mulVec g.adjugate) h
+  change Matrix.mulVec g.adjugate (Matrix.mulVec g x) =
+    Matrix.mulVec g.adjugate (Matrix.mulVec g y) at hh
+  simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, hdet,
+    Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at hh
+  funext i
+  have hi := congrFun hh i
+  exact mul_left_cancel₀ hp0 (by simpa [Pi.smul_apply] using hi)
+
+/-- Equality of full integral column ranges implies equality of their
+reduced column ranges, using surjectivity of integer reduction. -/
+theorem pgl2_cusp_reduced_range_of_range_eq (p : ℕ)
+    (g h : Matrix (Fin 2) (Fin 2) ℤ)
+    (hr : LinearMap.range (Matrix.toLin' g) =
+      LinearMap.range (Matrix.toLin' h)) :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p g)) =
+      LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p h)) := by
+  have transfer (a b : Matrix (Fin 2) (Fin 2) ℤ)
+      (hab : LinearMap.range (Matrix.toLin' a) =
+        LinearMap.range (Matrix.toLin' b)) :
+      LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p a)) ≤
+        LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p b)) := by
+    intro z hz
+    obtain ⟨wbar, hwbar⟩ := hz
+    classical
+    choose w hw using fun i : Fin 2 => ZMod.intCast_surjective (wbar i)
+    have hred : pgl2CuspReduceVector p w = wbar := by
+      funext i
+      exact hw i
+    have hz' : z = pgl2CuspReduceVector p (Matrix.mulVec a w) := by
+      calc
+        z = Matrix.toLin' (pgl2CuspReduceMatrix p a) wbar := hwbar.symm
+        _ = Matrix.mulVec (pgl2CuspReduceMatrix p a)
+            (pgl2CuspReduceVector p w) := by rw [hred]; rfl
+        _ = pgl2CuspReduceVector p (Matrix.mulVec a w) :=
+          (pgl2_cusp_reduce_mulVec p a w).symm
+    have hamem : Matrix.mulVec a w ∈ LinearMap.range (Matrix.toLin' b) := by
+      rw [← hab]
+      exact ⟨w, rfl⟩
+    obtain ⟨u, hu⟩ := hamem
+    refine ⟨pgl2CuspReduceVector p u, ?_⟩
+    change Matrix.mulVec (pgl2CuspReduceMatrix p b)
+      (pgl2CuspReduceVector p u) = z
+    rw [← pgl2_cusp_reduce_mulVec]
+    have hu' : Matrix.mulVec b u = Matrix.mulVec a w := hu
+    rw [hu']
+    exact hz'.symm
+  exact le_antisymm (transfer g h hr) (transfer h g hr.symm)
+
+/-- For exact determinant-`p` integral matrices, equal reduced lines are
+equivalent to an integral invertible right change of basis. -/
+theorem pgl2_cusp_det_prime_right_iff_reduced_range (p : ℕ) [Fact p.Prime]
+    (g h : Matrix (Fin 2) (Fin 2) ℤ)
+    (hg : g.det = (p : ℤ)) (hh : h.det = (p : ℤ)) :
+    (∃ k : Matrix (Fin 2) (Fin 2) ℤ, IsUnit k ∧ g * k = h) ↔
+      LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p g)) =
+        LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p h)) := by
+  constructor
+  · rintro ⟨k, hk, hmul⟩
+    letI : Invertible k := hk.nonempty_invertible.some
+    have hr := pgl2_cusp_column_range_right g k
+    rw [hmul] at hr
+    exact pgl2_cusp_reduced_range_of_range_eq p g h hr.symm
+  · intro hred
+    have hr : LinearMap.range (Matrix.toLin' g) =
+        LinearMap.range (Matrix.toLin' h) := by
+      apply Submodule.ext
+      intro v
+      rw [pgl2_cusp_range_iff_reduced_range p g hg v,
+        pgl2_cusp_range_iff_reduced_range p h hh v, hred]
+    exact pgl2_cusp_column_range_converse g h
+      (pgl2_cusp_det_prime_injective p g hg)
+      (pgl2_cusp_det_prime_injective p h hh) hr
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
