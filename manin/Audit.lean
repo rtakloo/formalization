@@ -3218,3 +3218,9 @@ run_cmd do
 #print axioms Manin.unitary_whole_product_slot_law
 #check Manin.unitary_whole_product_slot_geometry
 #print axioms Manin.unitary_whole_product_slot_geometry
+#check Manin.unitary_whole_wedge_pole_class_data
+#print axioms Manin.unitary_whole_wedge_pole_class_data
+#check Manin.unitary_whole_block_wedge_pole_history_line
+#print axioms Manin.unitary_whole_block_wedge_pole_history_line
+#check Manin.unitary_whole_block_wedge_pole_application
+#print axioms Manin.unitary_whole_block_wedge_pole_application

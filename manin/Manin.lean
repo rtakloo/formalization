@@ -336,3 +336,5 @@ import Manin.UnitaryHeckeLastContact
 import Manin.UnitaryWholeBlockUniform
 import Manin.UnitaryContactHeckeGrouping
 import Manin.UnitaryWholeBlockLabels
+import Manin.UnitaryWholeBlockWedgePole
+import Manin.UnitaryWholeBlockWedgePoleApplication
