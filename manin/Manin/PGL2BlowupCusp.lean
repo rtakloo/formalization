@@ -214,6 +214,27 @@ theorem pgl2_cusp_basis_range (a₁ a₂ : ℕ) (t x y : ℤ) :
       rw [← h0, ← h1]
       ring
 
+/-- Right multiplication by an invertible integral or residue matrix does
+not change the column module. This is the algebraic invariant behind the
+local right-coset-to-line map; the double-coset classification is separate. -/
+theorem pgl2_cusp_column_range_right {R : Type*} [CommRing R]
+    (g h : Matrix (Fin 2) (Fin 2) R) [Invertible h] :
+    LinearMap.range (Matrix.toLin' (g * h)) =
+      LinearMap.range (Matrix.toLin' g) := by
+  have hh : Function.Surjective (Matrix.toLin' h) := by
+    intro x
+    refine ⟨Matrix.toLin' h⁻¹ x, ?_⟩
+    calc
+      _ = Matrix.toLin' (h * h⁻¹) x := (Matrix.toLin'_mul_apply h h⁻¹ x).symm
+      _ = x := by rw [Matrix.mul_inv_of_invertible, Matrix.toLin'_one]; rfl
+  ext x
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact ⟨Matrix.toLin' h y, (Matrix.toLin'_mul_apply g h y).symm⟩
+  · rintro ⟨z, rfl⟩
+    obtain ⟨y, rfl⟩ := hh z
+    exact ⟨y, Matrix.toLin'_mul_apply g h y⟩
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
