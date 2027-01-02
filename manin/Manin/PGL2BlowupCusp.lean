@@ -157,6 +157,43 @@ theorem pgl2_cusp_affine_line_singleton (p : ℕ) (t : Fin p) :
     (∑ _s ∈ ({t} : Finset (Fin p)), (1 / (p : ℝ))) = 1 / p := by
   simp
 
+/-- The affine lines through a residue vector are indexed by their slope.
+This is the finite-field model before identifying geometric contact cosets. -/
+def pgl2CuspAffineMatches {k : Type*} [Field k] [Fintype k] [DecidableEq k]
+    (x y : k) : Finset k :=
+  Finset.univ.filter (fun t => y = t * x)
+
+/-- A nonzero horizontal residue determines at most one affine line. -/
+theorem pgl2_cusp_affine_matches_card_le_one {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {x y : k} (hx : x ≠ 0) :
+    (pgl2CuspAffineMatches x y).card ≤ 1 := by
+  apply Finset.card_le_one.mpr
+  intro a ha b hb
+  have ha' : y = a * x := (Finset.mem_filter.mp ha).2
+  have hb' : y = b * x := (Finset.mem_filter.mp hb).2
+  exact mul_right_cancel₀ hx (ha'.symm.trans hb')
+
+/-- A nonzero vertical residue lies on no affine
+line unless its vertical coordinate also vanishes. -/
+theorem pgl2_cusp_affine_matches_empty {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {y : k} (hy : y ≠ 0) :
+    pgl2CuspAffineMatches (0 : k) y = ∅ := by
+  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  intro t ht
+  have h : y = t * (0 : k) := (Finset.mem_filter.mp ht).2
+  exact hy (by simpa using h)
+
+/-- Under the uniform law on affine line slopes, a nonzero horizontal
+residue's incidence event has mass at most `1/q`, where `q = |k|`. -/
+theorem pgl2_cusp_affine_match_mass_le {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {x y : k} (hx : x ≠ 0) :
+    ((pgl2CuspAffineMatches x y).card : ℝ) / (Fintype.card k : ℝ) ≤
+      1 / (Fintype.card k : ℝ) := by
+  have hcard : ((pgl2CuspAffineMatches x y).card : ℝ) ≤ 1 := by
+    exact_mod_cast pgl2_cusp_affine_matches_card_le_one hx
+  have hq : (0 : ℝ) ≤ Fintype.card k := by positivity
+  exact div_le_div_of_nonneg_right hcard hq
+
 /-- Integer coefficient pairs for nonzero horizontal and arbitrary vertical short vectors. -/
 def pgl2CuspQuotientPairs (q r : ℕ) : Finset (ℤ × ℤ) :=
   ((Finset.Icc (-(q : ℤ)) q).erase 0).product (Finset.Icc (-(r : ℤ)) r)

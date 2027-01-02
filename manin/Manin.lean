@@ -1077,6 +1077,10 @@ import Manin.UnitaryHeckeSlices
 import Manin.UnitaryWholeSpanProper
 import Manin.UnitaryWholeBlockInduction
 import Manin.UnitaryHeckeEvaluation
+import Manin.HomQhnNumberFieldResidue
+import Manin.HomQuadricGlobalCanonical
+import Manin.HomQuadricGlobalPicard
+import Manin.LayerUnitriangularGeneral
 import Manin.HomQhnResidueFromVoight
 import Manin.HomQuadricCanonicalSheaf
 import Manin.LayerTateAnnihilator
