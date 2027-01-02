@@ -842,6 +842,29 @@ theorem pgl2_cusp_log_loss_uniform (C N η : ℝ) (hC : 0 < C)
   rw [Real.log_mul hC.ne' hBpow.ne', Real.log_rpow hBpos N] at hlogbox
   nlinarith
 
+/-- The counted nonvertical square superset has a uniform subpower loss
+across every norm pair in a polynomially bounded box. The normalized
+contact law and the box bound remain explicit inputs. -/
+theorem pgl2_cusp_counted_divisor_uniform (C N η : ℝ)
+    (hC : 0 < C) (hN : 0 ≤ N) (hη : 0 < η) :
+    ∀ᶠ B : ℝ in Filter.atTop, ∀ (a₁ a₂ : ℕ) (R u : ℝ) (contact : ℕ → ℝ),
+      0 < a₁ → 0 < a₂ → 0 ≤ R →
+      R ^ 2 = u ^ 2 * ((a₁ : ℝ) * a₂) →
+      (a₁ : ℝ) ≤ C * B ^ N →
+      (∀ e ∈ a₁.divisors, contact e ≤ (e : ℝ) / a₁) →
+      (∀ e ∈ a₁.divisors, 0 ≤ contact e) →
+      ∑ e ∈ a₁.divisors,
+        ((pgl2CuspDivisiblePairs (Nat.floor R) e a₂).card : ℝ) * contact e ≤
+          6 * u ^ 2 * B ^ η := by
+  filter_upwards [pgl2_cusp_log_loss_uniform C N η hC hN hη] with B hB
+  intro a₁ a₂ R u contact ha₁ ha₂ hRpos hR hbox hcontact hcontact_nonneg
+  calc
+    _ ≤ 6 * u ^ 2 * (1 + Real.log a₁) :=
+      pgl2_cusp_counted_divisor_sum_log_bound a₁ a₂ R u contact
+        ha₁ ha₂ hRpos hR hcontact hcontact_nonneg
+    _ ≤ 6 * u ^ 2 * B ^ η :=
+      mul_le_mul_of_nonneg_left (hB a₁ ha₁ hbox) (by positivity)
+
 /-- On any fixed contact fiber, a uniform adjoint-minimum comparison makes
 the deep-cusp event a subset of the short-column-vector event. The frame
 comparison itself is a geometric premise `hframe`; it is not obtained from
