@@ -30,6 +30,10 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   assumes `contact≤∏w_i`. These are finite-field and product-law
   reductions, not a proof that geometric contact cosets have the
   uniform distribution or that their events multiply over primes.
+  `pgl2_cusp_contact_primefactor_bound` now proves the integer product
+  factorization from squarefree `a₁` and `e∣a₁`, with the index set
+  fixed to the prime factors of `a₁/e`; local weights and their product
+  bound remain explicit premises.
 * `pgl2_cusp_model_candidate_count` bounds the number of **actual integer
   columns in the explicit model** with `x≠0`, `gcd(x,y,a₁)=e`, and both
   coordinates in `[-R,R]` by `6R²/(e²a₂)`. The proof combines `e∣x,y`
@@ -101,3 +105,7 @@ The three results in this earlier checkpoint formalized the local calculation af
 ## Exact local mass and conditional contact product checkpoint
 
 The new singleton theorem records the exact slope `t=y/x` when `x≠0`, hence exact model mass `1/|k|`. The zero vector lies on every affine line and has mass one; `x=0,y≠0` still has mass zero. For a finite index set, `pgl2_cusp_contact_product_bound` turns nonnegative local weights `w_i≤1/q_i`, the factorization `a₁=e∏q_i`, and the explicit **product-law premise** `contact≤∏w_i` into `contact≤e/a₁`. The empty index set gives `a₁=e` and `contact≤1`. The type does not require `q_i` to be distinct primes or identify the index set with the surviving prime support; those identifications and actual local uniformity, CRT and Haar independence remain open. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, the unchanged-import overlay, and a temporary `.olean` passed with no diagnostics. The first attempt without the overlay failed at import resolution before checking the source; rerunning with the pinned import overlay passed. Import-based `#print axioms` on all four new declarations found only `propext`, `Classical.choice`, and `Quot.sound`. A forbidden-token scan and `git diff --check` passed. Two independent read-only reviewers checked the slope orientation, zero-residue and empty-product edges, and the explicit product-law premise; neither edited files nor ran Lean. No full Lake build or central `Audit.lean` ran for this worker-only module.
+
+## Squarefree surviving-prime checkpoint
+
+`pgl2_cusp_contact_primefactor_bound` removes the abstract factorization hypothesis from the preceding product theorem: if `a₁` is squarefree and `0<e∣a₁`, then the product over `primeFactors(a₁/e)` is exactly `a₁/e`. This includes `a₁=e=1`, where the prime set is empty and the bound is `contact≤1`. To apply the result to a vector, one still must identify `e=gcd(x,y,a₁)`, prove its residues are nonzero at the surviving primes, identify the actual geometric contact cosets with the uniform affine slopes, and establish the local `0≤w(p)≤1/p` and CRT/Haar product bound `contact≤∏w(p)`. Direct serial Lean 4.19.0 with the pinned import overlay, `LEAN_NUM_THREADS=1`, and temporary `.olean` passed without diagnostics after a one-line simplification of `id`; an earlier attempt stopped at that rewrite and was corrected. Import-based `#print axioms` on the new theorem reported only `propext`, `Classical.choice`, and `Quot.sound`. Forbidden-token and `git diff --check` scans passed. Two independent read-only reviews verified the factorization, empty-product edge and exact remaining premises; neither edited files nor ran Lean. No full project build or central audit ran for this worker-only module.
