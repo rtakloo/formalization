@@ -2,6 +2,8 @@
 
 This document records independent verification of published `manin/2612-37749-bootstrap` checkpoints. The comparison source is the local copy of arXiv:2612.37749v1 (`reference/Manin-tori.tex` and PDF), with the manuscript statement locations pinned in `Inventory.tsv`. A `checked` register entry means its Lean declaration proves its elaborated type; it does not assert the corresponding manuscript application.
 
+Source-integrity check at published bootstrap tip `2872ed47892783b7774089ff5b2b6d8394235507`: `reference/Manin-tori.tex` is byte-identical to the `Manin-tori.tex` member of the local `reference/2612.37749v1.tar.gz` archive (435,690 bytes; SHA-256 `40d7d4a1e57359762532806fe6b1cf32b20e38446965fe6b3e9da9a8bb09afc3` for both). This pins the line-number comparison source to the archived local v1 source; it does not establish any Lean application premise.
+
 ## Bootstrap `4e5da2b055cd271662abd5b4be1e45ff8866ef47`
 
 The last Lean change in this checkpoint is at its ancestor `58aa9b34cee9bad887432085fcd56e324014f976`. Relative to `3d35cbf720c9e8357c397b879adb71ed3bbb3617`, the changed Lean declaration file is `Manin/SchubertAffineChart.lean`; `Audit.lean` adds the two names to the project collector. The checkpoint commit `4e5da2b` itself changes only review documentation. I inspected the entire changed Lean file and the corresponding register diff, then asked Lean for the two elaborated declarations and their axioms.
