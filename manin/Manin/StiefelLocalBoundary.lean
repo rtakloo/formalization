@@ -176,6 +176,21 @@ private theorem stiefel_middle_ne_last (m : ℕ) :
   have hh := congrArg Fin.val h
   simp at hh
 
+/-- The two end weights have no integral relation after quotienting by the
+diagonal character. Evaluating at a middle coordinate first removes the
+diagonal term, then the two end coordinates remove the color coefficients. -/
+theorem stiefel_end_weights_independent_mod_diagonal (m : ℕ) (a b c : ℤ)
+    (h : ∀ i : Fin (m + 3),
+      a * stiefelFirstWeight m i + b * stiefelLastWeight m i + c = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  have hc := h 1
+  have ha := h 0
+  have hb := h (Fin.last (m + 2))
+  simp [stiefelFirstWeight, stiefelLastWeight,
+    stiefel_middle_ne_last] at hc
+  simp [stiefelFirstWeight, stiefelLastWeight] at ha hb
+  omega
+
 /-- The end-weight span plus the diagonal character is saturated in the
 integral coordinate lattice: if a nonzero multiple belongs, so does the
 weight itself. This is the integral calculation behind saturation of the
