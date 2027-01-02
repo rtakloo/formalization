@@ -64,7 +64,7 @@ do not rely on its theorem numbering.
    a left inverse, so `hom_qap_plane` gives bijectivity of the actual
    constant map. `hom_qap_constant` then recovers every class on the
    affine orbit from the origin via #83's patching proof.
-4. `hom_qap_split` uses #83's actual quotient and normalized evaluation
+4. `hom_qap_split_brauer` uses #83's actual quotient and normalized evaluation
    together with #82's kernel measure on a fundamental domain. For the
    specified residue, torus Haar measure, measurable homomorphic section
    of Log and fundamental domain, #82 proves mass one. It also supplies

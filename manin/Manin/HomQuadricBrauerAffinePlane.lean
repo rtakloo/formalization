@@ -116,7 +116,7 @@ set_option synthInstance.maxHeartbeats 160000 in
 set_option maxHeartbeats 1500000 in
 /-- Use the actual measure of the fundamental domain from #82 in #83.
 No choice of canonical local invariant characters is asserted here. -/
-theorem hom_qap_split (F : Type u) [Field F] [NumberField F]
+theorem hom_qap_split_brauer (F : Type u) [Field F] [NumberField F]
     [∀ v, MeasurableSpace (HomOhcCompletion F v)] [∀ v, BorelSpace (HomOhcCompletion F v)]
     (h8 : HomQapDeMeyerEight.{u}) (h6 : HomQapDeMeyerSix.{u})
     (χ : ∀ v, AddChar (HomQabBr (HomOhcCompletion F v)) ℂ)
