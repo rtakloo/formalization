@@ -1,6 +1,6 @@
 import Manin.UnitaryContinuousH1
 
-/-! §8 (v1 lines 3107–3110). Reflection of degree-two coboundaries under inflation
+/-! Example 9.3 (v1 lines 3107–3110). Reflection of degree-two coboundaries under inflation
 for a discrete torsion-free lattice. The global and local Galois applications require
 the corresponding quotient maps and the cohomological identifications. -/
 

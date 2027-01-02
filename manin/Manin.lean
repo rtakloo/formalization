@@ -1002,6 +1002,13 @@ import Manin.UnitaryContinuousH1Quot
 import Manin.UnitaryInvariantCokernel
 import Manin.UnitarySignLatticeH1
 import Manin.UnitaryH2Inflation
+import Manin.UnitaryFiniteCocycle
+import Manin.UnitaryLocalTriviality
+import Manin.UnitaryBoundaryConnecting
+import Manin.UnitaryContinuousH2Boundary
+import Manin.UnitaryResidueDetection
+import Manin.UnitaryActualCuspSelect
+import Manin.UnitaryMarkDiagonal
 import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold
