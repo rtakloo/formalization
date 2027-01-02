@@ -330,6 +330,73 @@ theorem pgl2_cusp_chart_right_iff (a₁ : ℕ) (t u : ℤ) :
     exact (pgl2_cusp_column_range_right (pgl2CuspBasis a₁ 1 t) k).symm
   · exact pgl2_cusp_chart_slope_right a₁ t u
 
+/-- Entrywise reduction of the integral nonvertical chart modulo its
+determinant. At a prime modulus this has rank-one image. -/
+def pgl2CuspReducedChart (p : ℕ) (t : ℤ) :
+    Matrix (Fin 2) (Fin 2) (ZMod p) :=
+  fun i j => (pgl2CuspBasis p 1 t i j : ZMod p)
+
+theorem pgl2_cusp_reduced_chart_matrix (p : ℕ) (t : ℤ) :
+    pgl2CuspReducedChart p t = !![1, 0; (t : ZMod p), 0] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspReducedChart, pgl2CuspBasis]
+
+/-- The reduced chart's column module is exactly the affine line `[1:t]`. -/
+theorem pgl2_cusp_reduced_chart_mem (p : ℕ) (t : ℤ)
+    (v : Fin 2 → ZMod p) :
+    v ∈ LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) ↔
+      v 1 = (t : ZMod p) * v 0 := by
+  rw [pgl2_cusp_reduced_chart_matrix]
+  constructor
+  · rintro ⟨w, rfl⟩
+    simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  · intro hv
+    refine ⟨![v 0, 0], ?_⟩
+    funext i
+    fin_cases i <;>
+      simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_two, hv]
+
+/-- The reduced column lines distinguish the chart slopes modulo `p`. -/
+theorem pgl2_cusp_reduced_chart_range_iff (p : ℕ) (t u : ℤ) :
+    LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) =
+      LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p u)) ↔
+        (t : ZMod p) = (u : ZMod p) := by
+  constructor
+  · intro hr
+    have ht : (![1, (t : ZMod p)] : Fin 2 → ZMod p) ∈
+        LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) :=
+      (pgl2_cusp_reduced_chart_mem p t _).mpr (by simp)
+    have hu : (![1, (t : ZMod p)] : Fin 2 → ZMod p) ∈
+        LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p u)) := by
+      rw [← hr]
+      exact ht
+    have h := (pgl2_cusp_reduced_chart_mem p u _).mp hu
+    simpa using h
+  · intro h
+    apply Submodule.ext
+    intro v
+    simp only [pgl2_cusp_reduced_chart_mem, h]
+
+/-- Within this explicit chart, equality of reduced column lines is
+equivalent to right `GL₂(ℤ)` equivalence of the integral lifts. -/
+theorem pgl2_cusp_reduced_line_right_iff (p : ℕ) (t u : ℤ) :
+    (LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p t)) =
+      LinearMap.range (Matrix.toLin' (pgl2CuspReducedChart p u))) ↔
+      ∃ k : Matrix (Fin 2) (Fin 2) ℤ, IsUnit k ∧
+        pgl2CuspBasis p 1 t * k = pgl2CuspBasis p 1 u := by
+  rw [pgl2_cusp_reduced_chart_range_iff, pgl2_cusp_chart_right_iff]
+  constructor
+  · intro h
+    apply (ZMod.intCast_zmod_eq_zero_iff_dvd (u - t) p).mp
+    simpa [sub_eq_zero] using h.symm
+  · intro h
+    have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd (u - t) p).mpr h
+    have hz' : (u : ZMod p) - (t : ZMod p) = 0 := by
+      simpa only [Int.cast_sub] using hz
+    exact (sub_eq_zero.mp hz').symm
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
