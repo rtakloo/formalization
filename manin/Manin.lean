@@ -1065,3 +1065,7 @@ import Manin.UnitaryJointDiscard
 import Manin.UnitaryInterpolationBudget
 import Manin.UnitaryLastTailComparison
 import Manin.UnitaryLastSmoothComparison
+import Manin.HomQhnResidueFromVoight
+import Manin.HomQuadricCanonicalSheaf
+import Manin.LayerTateAnnihilator
+import Manin.HomQuadricBrauerOrbit
