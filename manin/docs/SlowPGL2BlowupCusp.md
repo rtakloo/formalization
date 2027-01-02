@@ -11,7 +11,9 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   after the actual local line choices have been identified with a residue
   `t mod a₁`.
 * A nonzero vertical vector in the model has `a₁ ∣ y`, hence cannot have
-  integer absolute value below any radius `R<a₁`. The argument includes
+  integer absolute value below any radius `R<a₁`. The new
+  `pgl2_cusp_no_short_vertical_real` proves the same exclusion directly for
+  the manuscript's real radius and `|(y:ℝ)|≤R`; the argument includes
   `a₂=1`; it does not substitute the separate `ℙ³` line law.
 * The uniform `p`-line model has total mass one and one selected line has
   mass `1/p`. This is a finite probability calculation, not a proof that
@@ -71,3 +73,7 @@ Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL
 ## Real-radius and counted-superset checkpoint
 
 Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL2BlowupCusp.olean Manin/PGL2BlowupCusp.lean` passed serially with `LEAN_NUM_THREADS=1` after the five real-radius and counted-superset theorems were added, with no diagnostics. Import-based `#print axioms` on all five reported only `propext`, `Classical.choice`, and `Quot.sound`. The forbidden-token scan and `git diff --check` passed. Separate read-only mathematical and Lean statement reviews checked the floor-radius inclusion, constant 6, and the exact remaining contact-probability premises. They confirmed that the summed expression is a weighted divisibility-superset count, not an identified geometric event mass. Full Lake build and central `Audit.lean` were not run because this worker module is not in the root import or dependency register.
+
+## Real-radius vertical exclusion checkpoint
+
+`pgl2_cusp_no_short_vertical_real` removes the integer-radius restriction from the model's vertical exclusion. It assumes only `R<a₁`, a nonzero vertical coordinate, its real absolute-value bound and membership in the explicit column lattice. The model still needs identification with the actual contact-coset lattice, and the box inequality `u√(a₁a₂)<a₁` is an external geometric/box input. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1` and a temporary `.olean` passed without diagnostics. The axiom, forbidden-token, diff and independent review results for this checkpoint are recorded with its publication.
