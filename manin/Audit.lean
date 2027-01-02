@@ -3154,3 +3154,11 @@ run_cmd do
 #print axioms Manin.unitary_simple_kernel_dimension_of_split_roots
 #check Manin.unitary_kernel_simple_min_dimension_of_split_roots
 #print axioms Manin.unitary_kernel_simple_min_dimension_of_split_roots
+#check Manin.unitary_hecke_chart_sobolev
+#print axioms Manin.unitary_hecke_chart_sobolev
+#check Manin.unitary_hecke_chart_application
+#print axioms Manin.unitary_hecke_chart_application
+#check Manin.unitary_whole_pole_local_model
+#print axioms Manin.unitary_whole_pole_local_model
+#check Manin.unitary_whole_pole_class_data
+#print axioms Manin.unitary_whole_pole_class_data

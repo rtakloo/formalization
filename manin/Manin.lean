@@ -328,3 +328,5 @@ import Manin.UnitaryHeckeHaarUniform
 import Manin.UnitaryWholeWedgeLocal
 import Manin.UnitaryHeckeChart
 import Manin.UnitaryWholePoleExceptional
+import Manin.UnitaryHeckeChartApplication
+import Manin.UnitaryWholePoleClass
