@@ -22,20 +22,25 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   with `a₂∣x` using coprimality of `a₁,a₂`, injects the resulting pairs
   into a quotient rectangle, and proves its exact cardinality. It includes
   `y=0`, `a₂=1`, and `R<ea₂`, where the candidate set is empty. A Euclidean
-  disk is contained in this square. Identification of the model with
-  actual contact cosets remains open.
+  disk is contained in this square. `pgl2_cusp_disk_mem_candidates` proves
+  this inclusion at the integer floor of any nonnegative real disk radius;
+  `pgl2_cusp_model_candidate_count_real` retains the same constant 6.
+  Identification of the model with actual contact cosets remains open.
 * `pgl2_cusp_divisor_union_bound` proves the exact algebraic aggregation
   from the two per-divisor hypotheses
   `count(e) ≤ 6R²/(e²a₂)` and `contact(e) ≤ e/a₁`, with
   `R²=u²a₁a₂`, to `6u²∑_{e∣a₁}1/e`. Its finite divisor set is abstract;
   the positive-divisor specialization is proved below. The two per-divisor
-  bounds still require the link from integer radii in the model to the
-  real-radius geometric count, and the actual contact law.
+  bounds still require the actual contact law.
 * `pgl2_cusp_divisor_reciprocal_le` proves the explicit finite bound
   `∑_{e∣a₁}1/e ≤ 1+log a₁`, including `a₁=1`. The specialized
   `pgl2_cusp_divisor_sum_log_bound` applies this to the positive-divisor
   union and gives `6u²(1+log a₁)` from the same two per-divisor premises.
-  It does not prove those premises, nor the uniform polynomial bound on
+  `pgl2_cusp_counted_divisor_sum_log_bound` now discharges the count premise
+  using the explicit divisibility superset and real-radius floor. It still
+  assumes the normalized contact-probability bound `contact(e)≤e/a₁` and
+  bounds a weighted superset count, not the actual short-vector event mass. It
+  does not prove the uniform polynomial bound on
   `a₁` needed to express the loss as `B^{o(1)}` over admissible boxes.
 * `pgl2_cusp_depth_tail_of_short_tail` transfers a short-vector mass bound
   to the depth event on a finite contact fiber when a uniform frame
@@ -49,7 +54,7 @@ The source contains no `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe` p
 
 1. **Box and norm data.** For every fixed admissible datum of Definition 21.1 (margin `ζ>0`, interval shapes, ray classes, exceptional places, level and fixed cosets), and every sufficiently large `B`, produce the actual pairs of coprime squarefree norms `a₁,a₂` in the prescribed intervals. Prove `a₁/a₂ ≥ c B^ζ` and `a₁a₂ ≤ C B^{2/ζ}` with fixed positive `c,C`, uniformly over the box. Derive `u√(a₁a₂)<a₁` for all `0<u≤1` once `B` is large.
 2. **Contact cosets.** At each moving `p∣a₁`, identify the normalized label-1 coset law with the `p` nonvertical lines `[1:t]`, each of mass `1/p`. At each `p∣a₂`, identify label 2 with the vertical line `[0:1]` of mass one. Prove independence over distinct primes and the exact CRT identification of the resulting column lattice with `pgl2CuspColumnLattice`. For any fixed-open restriction, prove one event-wide domination by `∏_{p∣a₁a₂}(1+C/p)`, with `∀η>0, ∃B₀, ∀B≥B₀` and all admissible pairs, this factor at most `B^η`. The local chart and normalized measure, rather than only the abstract `Fin p` calculation, must supply this law.
-3. **Short-vector event.** The explicit model now proves the nonvertical candidate count, divisibilities, and absent-candidate case for every integer square radius, including `y=0`. Identify the actual local coset lattice with this model; pass from the real disk radius `R=u√(a₁a₂)` to an integer enclosing square without increasing the `6R²/(e²a₂)` bound; and prove the event probability `e/a₁` using the normalized, independent local contact law. Combine these with vertical exclusion and the positive-divisor logarithmic union bound. Deduce `1+log a₁ = B^{o(1)}` **uniformly** from the admissible box bound on `a₁`. The whole short event must then have mass `O(u²B^{o(1)})`, uniformly in the allowed norms, including `a₂=1`.
+3. **Short-vector event.** The explicit model now proves the nonvertical candidate count, divisibilities, absent-candidate case, and real-disk-to-integer-square bridge, including `y=0`. Identify the actual local coset lattice with this model and prove the event probability `e/a₁` using the normalized, independent local contact law. Combine these with vertical exclusion and the now-counted positive-divisor logarithmic union bound. Deduce `1+log a₁ = B^{o(1)}` **uniformly** from the admissible box bound on `a₁`. The whole short event must then have mass `O(u²B^{o(1)})`, uniformly in the allowed norms, including `a₂=1`.
 4. **Adjoint frame.** For every chosen column lattice of index `A`, construct a reduced integral basis with `∥L∥≪A/m`, `∥L⁻¹∥≪1/m`, and first minimum of `L sl₂(ℤ)L⁻¹` at least `c m²/A`. Identify it with the actual `Ad(Y₀)Λ_s` in (21.1) at moving primes. At fixed places prove bounded-denominator comparison in both directions, uniform in `a₁,a₂` and all line choices. This yields the explicit `D≤2log(1/u)+C` premise used by the Lean tail transfer.
 5. **Uniform box tail and manuscript application.** For each fixed `ε>0`, choose `u=B^(−ε/4)` and prove the previous estimates on **every** admissible box: the exceptional mass is `O(B^(−ε/2+o(1)))` and the complement has `D≤ε log B` for sufficiently large `B`. Average using the manuscript's equal tuple weights and normalized contact product, then prove (21.2) in the exact form of Definition 21.1. Only then invoke the conditional Theorem 21.3 for frame convergence, counting, joint equidistribution, and the metric-specific constant. The constant `1/ζ(3)` requires the separate actual height and adelic volume comparison.
 
@@ -62,3 +67,7 @@ Direct Lean 4.19.0 `lake env lean Manin/PGL2BlowupCusp.lean` and `lake env lean 
 ## Integer candidate-count checkpoint
 
 Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL2BlowupCusp.olean Manin/PGL2BlowupCusp.lean` passed serially with `LEAN_NUM_THREADS=1` after the new count lemmas were added, with no diagnostics. An import-based `#print axioms` probe on all eight new named theorems passed; each uses only `propext`, `Classical.choice`, and `Quot.sound`. A forbidden-token scan and `git diff --check` passed. Separate read-only mathematical and Lean statement reviews checked the constant 6, coprimality, the `y=0` and `R<ea₂` endpoints, and confirmed that the result counts finite model vectors without assuming the desired bound. They identified the same remaining real-radius, local-coset and contact-weight bridges above. Full Lake build and central `Audit.lean` were not run because this worker module is not in the root import or dependency register.
+
+## Real-radius and counted-superset checkpoint
+
+Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL2BlowupCusp.olean Manin/PGL2BlowupCusp.lean` passed serially with `LEAN_NUM_THREADS=1` after the five real-radius and counted-superset theorems were added, with no diagnostics. Import-based `#print axioms` on all five reported only `propext`, `Classical.choice`, and `Quot.sound`. The forbidden-token scan and `git diff --check` passed. Separate read-only mathematical and Lean statement reviews checked the floor-radius inclusion, constant 6, and the exact remaining contact-probability premises. They confirmed that the summed expression is a weighted divisibility-superset count, not an identified geometric event mass. Full Lake build and central `Audit.lean` were not run because this worker module is not in the root import or dependency register.
