@@ -1613,6 +1613,45 @@ theorem pgl2_cusp_padic_valuation_one_line_count (p : ℕ) [Fact p.Prime] :
   rw [pgl2_cusp_padic_valuation_one_line_image,
     Set.ncard_coe_Finset, pgl2_cusp_all_chart_line_count]
 
+/-- An invariant, normalized weight on the actual finite family of p-adic
+matrix line labels is uniform. Left transitivity proves equal weights; the
+`p+1` count fixes their value. Identifying `weight` with a quotient Haar
+law remains a separate geometric and measure obligation. -/
+theorem pgl2_cusp_padic_invariant_line_mass (p : ℕ) [Fact p.Prime]
+    (weight : Submodule (ZMod p) (Fin 2 → ZMod p) → ℝ)
+    (hinvariant : ∀ l : Matrix (Fin 2) (Fin 2) ℤ_[p], IsUnit l →
+      weight (LinearMap.range (Matrix.toLin'
+        ((l * pgl2CuspPadicVerticalChart p).map PadicInt.toZMod))) =
+      weight (LinearMap.range (Matrix.toLin'
+        ((pgl2CuspPadicVerticalChart p).map PadicInt.toZMod))))
+    (htotal : ∑ L ∈ pgl2CuspAllChartLines p, weight L = 1) :
+    ∀ L ∈ pgl2CuspAllChartLines p, weight L = 1 / ((p : ℝ) + 1) := by
+  classical
+  let base : Submodule (ZMod p) (Fin 2 → ZMod p) :=
+    LinearMap.range (Matrix.toLin'
+      ((pgl2CuspPadicVerticalChart p).map PadicInt.toZMod))
+  have hall : ∀ L ∈ pgl2CuspAllChartLines p, weight L = weight base := by
+    intro L hL
+    obtain ⟨l, hl, heq⟩ := pgl2_cusp_padic_left_reaches_chart_line p L hL
+    rw [heq]
+    exact hinvariant l hl
+  have hsum : (p + 1 : ℝ) * weight base = 1 := by
+    have hs : ∑ L ∈ pgl2CuspAllChartLines p, weight L =
+        ((pgl2CuspAllChartLines p).card : ℝ) * weight base := by
+      calc
+        _ = ∑ _L ∈ pgl2CuspAllChartLines p, weight base :=
+          Finset.sum_congr rfl (fun L hL => hall L hL)
+        _ = _ := by simp
+    rw [pgl2_cusp_all_chart_line_count] at hs
+    simpa only [Nat.cast_add, Nat.cast_one] using hs.symm.trans htotal
+  intro L hL
+  rw [hall L hL]
+  have hp : (p : ℝ) + 1 ≠ 0 := by positivity
+  apply (eq_div_iff hp).mpr
+  calc
+    weight base * ((p : ℝ) + 1) = ((p : ℝ) + 1) * weight base := mul_comm _ _
+    _ = 1 := hsum
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
