@@ -35,8 +35,10 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   when `p` is prime. The resulting displayed family has exactly `p`
   affine reduced lines and one vertical reduced line, hence `p+1` in all.
   Every nonzero vector over the prime residue field spans one of these
-  displayed lines. Completeness for the actual local double coset is
-  still open.
+  displayed lines. For an arbitrary integral `2×2` matrix of determinant
+  exactly `p`, its entrywise reduction has determinant zero but is nonzero.
+  Identifying the resulting image line and extending from integral lifts
+  to the actual local PGL₂ double coset remain open.
 * A nonzero vertical vector in the model has `a₁ ∣ y`, hence cannot have
   integer absolute value below any radius `R<a₁`. The new
   `pgl2_cusp_no_short_vertical_real` proves the same exclusion directly for
@@ -203,3 +205,8 @@ At a prime `p`, `pgl2CuspAffineChartLines p` is the set of reduced column module
 ## Projective residue-line exhaustion checkpoint
 
 `pgl2_cusp_reduced_chart_range_span` and `pgl2_cusp_reduced_vertical_range_span` identify the displayed reduced column modules with spans of `(1,t)` and `(0,1)`. For prime `p`, `pgl2_cusp_nonzero_span_in_chart_lines` proves that **every nonzero vector** in `(ZMod p)^2` spans a member of the `p+1` displayed-line family: if its first coordinate vanishes it is vertical; otherwise its normalized slope is `v₁/v₀`. This completes the elementary projective-line classification over the residue field. It does not show that arbitrary determinant-valuation-one local matrices reduce to a nonzero rank-one image, identify their full `ℤ_p` lattices or PGL₂ right cosets, or prove Haar/contact measures. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned unchanged-import overlay and a temporary `.olean` passed without diagnostics. Import-based `#print axioms` on all three new theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. Two independent read-only reviews checked the affine and vertical normalization, prime and `p=2` scope, and remaining local geometry; neither edited files nor ran Lean. The first full-file Lean attempts on a draft stalled in `ext`; they were interrupted, the proof was narrowed to `Submodule.ext`, and the final direct check passed. The forbidden-token scan and `git diff --check` passed. No full Lake build or central `Audit.lean` ran for this worker-only module.
+
+
+## Determinant-prime reduction checkpoint
+
+`pgl2CuspReduceMatrix p g` reduces an arbitrary integral `2×2` matrix entrywise to `ZMod p`. `pgl2_cusp_reduce_det` checks that determinant commutes with this reduction. For prime `p` and the exact integral equality `det g=p`, `pgl2_cusp_reduce_det_prime` proves that the reduction has determinant zero **and is not the zero matrix**. If every entry reduced to zero, each entry would be divisible by `p`, forcing `p²∣det g=p` and then `p∣1`, a contradiction. The statement does not itself prove that the image is rank one, identify which displayed line it is, or handle arbitrary `ℤ_p` representatives and PGL₂ scalar choices. It carries no Haar or blowup-contact conclusion. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned unchanged-import overlay and a temporary `.olean` passed without diagnostics after correcting a draft rewrite and divisibility witness. Import-based `#print axioms` on both new theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. Two independent read-only reviews checked the exact `+p` determinant hypothesis, `p=2`, and the remaining valuation-one gap; neither edited files nor ran Lean. The forbidden-token scan and `git diff --check` passed. No full Lake build or central `Audit.lean` ran for this worker-only module.
