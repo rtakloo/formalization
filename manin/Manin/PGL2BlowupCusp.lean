@@ -6,6 +6,7 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.RingTheory.Coprime.Lemmas
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -18,6 +19,66 @@ one residue `t` modulo squarefree `a₁`. The primes of `a₂` select the vertic
 line. This is the resulting integral column lattice. -/
 def pgl2CuspColumnLattice (a₁ a₂ : ℕ) (t : ℤ) (v : ℤ × ℤ) : Prop :=
   (a₂ : ℤ) ∣ v.1 ∧ (a₁ : ℤ) ∣ v.2 - t * v.1
+
+/-- For a squarefree modulus, divisibility is detected at every prime factor. -/
+theorem pgl2_cusp_squarefree_dvd_of_prime_dvd {n : ℕ} {z : ℤ}
+    (hsq : Squarefree n) (h : ∀ p ∈ n.primeFactors, (p : ℤ) ∣ z) :
+    (n : ℤ) ∣ z := by
+  have hpair : ((n.primeFactors : Finset ℕ) : Set ℕ).Pairwise
+      (fun p q => IsRelPrime p q) := by
+    intro p hp q hq hpq
+    exact Nat.coprime_iff_isRelPrime.mp
+      ((Nat.coprime_primes (Nat.prime_of_mem_primeFactors hp)
+        (Nat.prime_of_mem_primeFactors hq)).mpr hpq)
+  have hdiv : (∏ p ∈ n.primeFactors, p) ∣ z.natAbs := by
+    apply Finset.prod_dvd_of_isRelPrime hpair
+    intro p hp
+    simpa using (Int.natAbs_dvd_natAbs.mpr (h p hp))
+  rw [Nat.prod_primeFactors_of_squarefree hsq] at hdiv
+  exact Int.natAbs_dvd_natAbs.mp (by simpa using hdiv)
+
+/-- Local divisibility conditions recover the explicit column lattice for
+squarefree norm factors and one global slope `t`. Choosing `t` from the
+geometric lines by CRT is a separate input. -/
+theorem pgl2_cusp_local_lines_iff_lattice (a₁ a₂ : ℕ) (t x y : ℤ)
+    (h₁ : Squarefree a₁) (h₂ : Squarefree a₂) :
+    pgl2CuspColumnLattice a₁ a₂ t (x, y) ↔
+      (∀ p ∈ a₁.primeFactors, (p : ℤ) ∣ y - t * x) ∧
+      (∀ p ∈ a₂.primeFactors, (p : ℤ) ∣ x) := by
+  constructor
+  · rintro ⟨hx, hy⟩
+    exact ⟨fun p hp =>
+        (show (p : ℤ) ∣ a₁ from by exact_mod_cast Nat.dvd_of_mem_primeFactors hp).trans hy,
+      fun p hp =>
+        (show (p : ℤ) ∣ a₂ from by exact_mod_cast Nat.dvd_of_mem_primeFactors hp).trans hx⟩
+  · rintro ⟨hy, hx⟩
+    exact ⟨pgl2_cusp_squarefree_dvd_of_prime_dvd h₂ hx,
+      pgl2_cusp_squarefree_dvd_of_prime_dvd h₁ hy⟩
+
+/-- The primewise column-line conditions in `ZMod p` are exactly the model
+lattice conditions for a fixed global slope and squarefree norm factors. -/
+theorem pgl2_cusp_zmod_lines_iff_lattice (a₁ a₂ : ℕ) (t x y : ℤ)
+    (h₁ : Squarefree a₁) (h₂ : Squarefree a₂) :
+    pgl2CuspColumnLattice a₁ a₂ t (x, y) ↔
+      (∀ p ∈ a₁.primeFactors,
+        (y : ZMod p) = (t : ZMod p) * (x : ZMod p)) ∧
+      (∀ p ∈ a₂.primeFactors, (x : ZMod p) = 0) := by
+  rw [pgl2_cusp_local_lines_iff_lattice a₁ a₂ t x y h₁ h₂]
+  constructor
+  · rintro ⟨hy, hx⟩
+    refine ⟨?_, ?_⟩
+    · intro p hp
+      have h := (ZMod.intCast_zmod_eq_zero_iff_dvd (y - t * x) p).mpr (hy p hp)
+      simpa only [Int.cast_sub, Int.cast_mul, sub_eq_zero] using h
+    · intro p hp
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd x p).mpr (hx p hp)
+  · rintro ⟨hy, hx⟩
+    refine ⟨?_, ?_⟩
+    · intro p hp
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd (y - t * x) p).mp
+      simpa only [Int.cast_sub, Int.cast_mul, sub_eq_zero] using hy p hp
+    · intro p hp
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd x p).mp (hx p hp)
 
 theorem pgl2_cusp_vertical (a₁ a₂ : ℕ) (t y : ℤ)
     (h : pgl2CuspColumnLattice a₁ a₂ t (0, y)) : (a₁ : ℤ) ∣ y := by
