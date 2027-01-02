@@ -914,6 +914,33 @@ theorem pgl2_cusp_det_prime_right_chart (p : ℕ) [Fact p.Prime]
     obtain ⟨k, hk, heq⟩ := hright
     exact ⟨k, hk, Or.inr ⟨(s.val : ℤ), heq⟩⟩
 
+/-- Every exact determinant-`+p` integral matrix lies in the double orbit of
+`diag(p,1)` under left and right `GL₂(ℤ)`. -/
+theorem pgl2_cusp_det_prime_integral_double_orbit (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ)) :
+    ∃ l r : Matrix (Fin 2) (Fin 2) ℤ,
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspVerticalChart p * r = g := by
+  obtain ⟨k, hk, hchart⟩ := pgl2_cusp_det_prime_right_chart p g hdet
+  letI : Invertible k := hk.nonempty_invertible.some
+  have hki : IsUnit k⁻¹ := by
+    apply isUnit_iff_exists.mpr
+    exact ⟨k, Matrix.inv_mul_of_invertible k, Matrix.mul_inv_of_invertible k⟩
+  rcases hchart with hv | ⟨t, ht⟩
+  · refine ⟨1, k⁻¹, by simp, hki, ?_⟩
+    calc
+      1 * pgl2CuspVerticalChart p * k⁻¹ =
+        (g * k) * k⁻¹ := by rw [hv]; simp
+      _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+  · obtain ⟨l, r, hl, hr, hvr⟩ := pgl2_cusp_vertical_to_chart p t
+    refine ⟨l, r * k⁻¹, hl, hr.mul hki, ?_⟩
+    calc
+      l * pgl2CuspVerticalChart p * (r * k⁻¹) =
+        (l * pgl2CuspVerticalChart p * r) * k⁻¹ := by
+          simp only [mul_assoc]
+      _ = (g * k) * k⁻¹ := by rw [hvr, ht]
+      _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
