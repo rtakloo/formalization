@@ -822,6 +822,66 @@ theorem pgl2_cusp_det_prime_right_iff_reduced_range (p : ℕ) [Fact p.Prime]
       (pgl2_cusp_det_prime_injective p g hg)
       (pgl2_cusp_det_prime_injective p h hh) hr
 
+/-- Integral lower shear and Weyl swap used for left transitivity among the
+displayed determinant-`p` charts. -/
+def pgl2CuspShear (q : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
+  !![1, 0; q, 1]
+
+def pgl2CuspSwap : Matrix (Fin 2) (Fin 2) ℤ :=
+  !![0, 1; 1, 0]
+
+theorem pgl2_cusp_shear_unit (q : ℤ) : IsUnit (pgl2CuspShear q) := by
+  apply isUnit_iff_exists.mpr
+  refine ⟨pgl2CuspShear (-q), ?_, ?_⟩ <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [pgl2CuspShear, Matrix.mul_fin_two, Matrix.one_fin_two]
+
+theorem pgl2_cusp_swap_unit : IsUnit pgl2CuspSwap := by
+  apply isUnit_iff_exists.mpr
+  refine ⟨pgl2CuspSwap, ?_, ?_⟩ <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [pgl2CuspSwap, Matrix.mul_fin_two, Matrix.one_fin_two]
+
+/-- A left integral shear carries any nonvertical chart representative to
+any other such representative, with no right correction. -/
+theorem pgl2_cusp_chart_left_shear (p : ℕ) (t u : ℤ) :
+    pgl2CuspShear (u - t) * pgl2CuspBasis p 1 t =
+      pgl2CuspBasis p 1 u := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspShear, pgl2CuspBasis, Matrix.mul_fin_two]
+
+/-- The Weyl swap carries the vertical chart to the zero-slope affine chart,
+up to an invertible right swap. -/
+theorem pgl2_cusp_vertical_left_swap (p : ℕ) :
+    pgl2CuspSwap * pgl2CuspVerticalChart p * pgl2CuspSwap =
+      pgl2CuspBasis p 1 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspSwap, pgl2CuspVerticalChart,
+      pgl2CuspBasis, Matrix.mul_fin_two]
+
+/-- Left and right integral units carry the vertical chart to every
+nonvertical chart. This is transitivity of the displayed integral chart
+classes, before identifying the full local double coset. -/
+theorem pgl2_cusp_vertical_to_chart (p : ℕ) (t : ℤ) :
+    ∃ l r : Matrix (Fin 2) (Fin 2) ℤ,
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspVerticalChart p * r = pgl2CuspBasis p 1 t := by
+  refine ⟨pgl2CuspShear t * pgl2CuspSwap, pgl2CuspSwap,
+    (pgl2_cusp_shear_unit t).mul pgl2_cusp_swap_unit,
+    pgl2_cusp_swap_unit, ?_⟩
+  calc
+    (pgl2CuspShear t * pgl2CuspSwap) * pgl2CuspVerticalChart p *
+        pgl2CuspSwap =
+      pgl2CuspShear t *
+        (pgl2CuspSwap * pgl2CuspVerticalChart p * pgl2CuspSwap) := by
+          simp only [mul_assoc]
+    _ = pgl2CuspShear t * pgl2CuspBasis p 1 0 := by
+      rw [pgl2_cusp_vertical_left_swap]
+    _ = pgl2CuspBasis p 1 t := by
+      simpa using pgl2_cusp_chart_left_shear p 0 t
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
