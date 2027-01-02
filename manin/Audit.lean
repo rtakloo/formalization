@@ -3203,7 +3203,13 @@ run_cmd do
     `Manin.unitary_continuous_cocycle_pullback,
     `Manin.unitary_continuous_cocycle_coboundary_iff,
     `Manin.unitaryContinuousOnePullback_bijective,
-    `Manin.unitaryContinuousH1Equiv_pullback]
+    `Manin.unitaryContinuousH1Equiv_pullback,
+    `Manin.unitary_invariant_cokernel_equiv_apply,
+    `Manin.unitary_invariant_cokernel_equiv,
+    `Manin.unitary_sign_lattice_h1,
+    `Manin.unitary_h2_inflation_eq_zero,
+    `Manin.unitary_h2_inflation_eq_zero_iff,
+    `Manin.unitary_h2_local_restriction_eq_zero_iff]
   -- Lean 4.19.0, Lean/Util/CollectAxioms.lean. Follow the checked kernel
   -- environment, not the elaborator or the source-level dependency graph.
   let deps (c : Name) : Array Name :=
