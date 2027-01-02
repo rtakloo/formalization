@@ -34,9 +34,11 @@ def declared_names(code):
         instance = re.match(r"^\s*(?:(?:noncomputable\s+)?instance|local\s+instance)\s+([A-Za-z][A-Za-z0-9_']*)\b", line)
         structure = re.match(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", line)
         if theorem:
-            names.add(f"{prefix}.{theorem[1]}")
+            names.add(theorem[1].removeprefix("_root_.") if theorem[1].startswith("_root_.")
+                      else f"{prefix}.{theorem[1]}")
         if definition:
-            definitions.add(f"{prefix}.{definition[1]}")
+            definitions.add(definition[1].removeprefix("_root_.") if definition[1].startswith("_root_.")
+                            else f"{prefix}.{definition[1]}")
         if instance:
             names.add(f"{prefix}.{instance[1]}")
         if structure:
@@ -93,6 +95,8 @@ def validate():
     data_instances = {
         "Manin.homQimAdd", "Manin.homQimAlg", "Manin.homQimAlgSub",
         "Manin.homQimMonoid", "Manin.homQimMul", "Manin.homQimRing",
+        "Manin.homQdiSmul", "Manin.homQdiModule", "Manin.homQicAlg",
+        "Manin.homQicSmul", "Manin.homQicModule",
     }
     names.difference_update(data_instances)
     definitions.update(data_instances)

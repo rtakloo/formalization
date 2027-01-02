@@ -3,6 +3,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.NumberTheory.Harmonic.Bounds
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.Data.Nat.ChineseRemainder
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -15,6 +21,122 @@ one residue `t` modulo squarefree `a₁`. The primes of `a₂` select the vertic
 line. This is the resulting integral column lattice. -/
 def pgl2CuspColumnLattice (a₁ a₂ : ℕ) (t : ℤ) (v : ℤ × ℤ) : Prop :=
   (a₂ : ℤ) ∣ v.1 ∧ (a₁ : ℤ) ∣ v.2 - t * v.1
+
+/-- For a squarefree modulus, divisibility is detected at every prime factor. -/
+theorem pgl2_cusp_squarefree_dvd_of_prime_dvd {n : ℕ} {z : ℤ}
+    (hsq : Squarefree n) (h : ∀ p ∈ n.primeFactors, (p : ℤ) ∣ z) :
+    (n : ℤ) ∣ z := by
+  have hpair : ((n.primeFactors : Finset ℕ) : Set ℕ).Pairwise
+      (fun p q => IsRelPrime p q) := by
+    intro p hp q hq hpq
+    exact Nat.coprime_iff_isRelPrime.mp
+      ((Nat.coprime_primes (Nat.prime_of_mem_primeFactors hp)
+        (Nat.prime_of_mem_primeFactors hq)).mpr hpq)
+  have hdiv : (∏ p ∈ n.primeFactors, p) ∣ z.natAbs := by
+    apply Finset.prod_dvd_of_isRelPrime hpair
+    intro p hp
+    simpa using (Int.natAbs_dvd_natAbs.mpr (h p hp))
+  rw [Nat.prod_primeFactors_of_squarefree hsq] at hdiv
+  exact Int.natAbs_dvd_natAbs.mp (by simpa using hdiv)
+
+/-- Local divisibility conditions recover the explicit column lattice for
+squarefree norm factors and one global slope `t`. Choosing `t` from the
+geometric lines by CRT is a separate input. -/
+theorem pgl2_cusp_local_lines_iff_lattice (a₁ a₂ : ℕ) (t x y : ℤ)
+    (h₁ : Squarefree a₁) (h₂ : Squarefree a₂) :
+    pgl2CuspColumnLattice a₁ a₂ t (x, y) ↔
+      (∀ p ∈ a₁.primeFactors, (p : ℤ) ∣ y - t * x) ∧
+      (∀ p ∈ a₂.primeFactors, (p : ℤ) ∣ x) := by
+  constructor
+  · rintro ⟨hx, hy⟩
+    exact ⟨fun p hp =>
+        (show (p : ℤ) ∣ a₁ from by exact_mod_cast Nat.dvd_of_mem_primeFactors hp).trans hy,
+      fun p hp =>
+        (show (p : ℤ) ∣ a₂ from by exact_mod_cast Nat.dvd_of_mem_primeFactors hp).trans hx⟩
+  · rintro ⟨hy, hx⟩
+    exact ⟨pgl2_cusp_squarefree_dvd_of_prime_dvd h₂ hx,
+      pgl2_cusp_squarefree_dvd_of_prime_dvd h₁ hy⟩
+
+/-- The primewise column-line conditions in `ZMod p` are exactly the model
+lattice conditions for a fixed global slope and squarefree norm factors. -/
+theorem pgl2_cusp_zmod_lines_iff_lattice (a₁ a₂ : ℕ) (t x y : ℤ)
+    (h₁ : Squarefree a₁) (h₂ : Squarefree a₂) :
+    pgl2CuspColumnLattice a₁ a₂ t (x, y) ↔
+      (∀ p ∈ a₁.primeFactors,
+        (y : ZMod p) = (t : ZMod p) * (x : ZMod p)) ∧
+      (∀ p ∈ a₂.primeFactors, (x : ZMod p) = 0) := by
+  rw [pgl2_cusp_local_lines_iff_lattice a₁ a₂ t x y h₁ h₂]
+  constructor
+  · rintro ⟨hy, hx⟩
+    refine ⟨?_, ?_⟩
+    · intro p hp
+      have h := (ZMod.intCast_zmod_eq_zero_iff_dvd (y - t * x) p).mpr (hy p hp)
+      simpa only [Int.cast_sub, Int.cast_mul, sub_eq_zero] using h
+    · intro p hp
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd x p).mpr (hx p hp)
+  · rintro ⟨hy, hx⟩
+    refine ⟨?_, ?_⟩
+    · intro p hp
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd (y - t * x) p).mp
+      simpa only [Int.cast_sub, Int.cast_mul, sub_eq_zero] using hy p hp
+    · intro p hp
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd x p).mp (hx p hp)
+
+/-- Chinese remainder selection of one slope for arbitrary residues at the
+distinct prime factors of a squarefree norm. Geometric line labels and
+their Haar law are not inputs to this arithmetic statement. -/
+theorem pgl2_cusp_squarefree_crt_slopes (a₁ : ℕ) (hsq : Squarefree a₁)
+    (slope : ℕ → ℕ) :
+    ∃ t : ℤ, 0 ≤ t ∧ t < a₁ ∧
+      ∀ p ∈ a₁.primeFactors, (t : ZMod p) = (slope p : ZMod p) := by
+  have hs : ∀ p ∈ a₁.primeFactors, (id p : ℕ) ≠ 0 := by
+    intro p hp
+    exact (Nat.pos_of_mem_primeFactors hp).ne'
+  have hpair : Set.Pairwise (a₁.primeFactors : Set ℕ)
+      (fun p q => (id p).Coprime (id q)) := by
+    intro p hp q hq hpq
+    exact (Nat.coprime_primes (Nat.prime_of_mem_primeFactors hp)
+      (Nat.prime_of_mem_primeFactors hq)).mpr hpq
+  let c := Nat.chineseRemainderOfFinset slope id a₁.primeFactors hs hpair
+  have hlt : c.1 < a₁ := by
+    simpa only [id_eq, Nat.prod_primeFactors_of_squarefree hsq] using
+      (Nat.chineseRemainderOfFinset_lt_prod slope id hs hpair)
+  refine ⟨(c.1 : ℤ), by positivity, by exact_mod_cast hlt, ?_⟩
+  intro p hp
+  simpa only [Int.cast_natCast] using
+    (ZMod.natCast_eq_natCast_iff c.1 (slope p) p).mpr (c.2 p hp)
+
+/-- The prime-factor residues determine a unique slope representative below
+the squarefree norm. This also covers the empty prime support `a₁ = 1`. -/
+theorem pgl2_cusp_squarefree_slopes_injective (a₁ : ℕ) (hsq : Squarefree a₁)
+    {t u : ℕ} (ht : t < a₁) (hu : u < a₁)
+    (he : ∀ p ∈ a₁.primeFactors, (t : ZMod p) = (u : ZMod p)) : t = u := by
+  have hd : (a₁ : ℤ) ∣ (u : ℤ) - (t : ℤ) :=
+    pgl2_cusp_squarefree_dvd_of_prime_dvd hsq (by
+      intro p hp
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd ((u : ℤ) - (t : ℤ)) p).mp
+      simpa only [Int.cast_sub, Int.cast_natCast, sub_eq_zero] using (he p hp).symm)
+  exact (Nat.modEq_iff_dvd.mpr hd).eq_of_lt_of_lt ht hu
+
+/-- Arbitrary finite-field slope labels at the squarefree `a₁` primes have
+one integer CRT representative whose column lattice has exactly those local
+line conditions, together with the vertical `a₂` conditions. -/
+theorem pgl2_cusp_crt_lines_lattice (a₁ a₂ : ℕ)
+    (h₁ : Squarefree a₁) (h₂ : Squarefree a₂) (slope : ℕ → ℕ) :
+    ∃ t : ℤ, 0 ≤ t ∧ t < a₁ ∧ ∀ x y : ℤ,
+      pgl2CuspColumnLattice a₁ a₂ t (x, y) ↔
+        (∀ p ∈ a₁.primeFactors,
+          (y : ZMod p) = (slope p : ZMod p) * (x : ZMod p)) ∧
+        (∀ p ∈ a₂.primeFactors, (x : ZMod p) = 0) := by
+  obtain ⟨t, ht0, hlt, ht⟩ := pgl2_cusp_squarefree_crt_slopes a₁ h₁ slope
+  refine ⟨t, ht0, hlt, ?_⟩
+  intro x y
+  rw [pgl2_cusp_zmod_lines_iff_lattice a₁ a₂ t x y h₁ h₂]
+  constructor
+  · rintro ⟨hy, hx⟩
+    exact ⟨fun p hp => by simpa only [ht p hp] using hy p hp, hx⟩
+  · rintro ⟨hy, hx⟩
+    exact ⟨fun p hp => by simpa only [ht p hp] using hy p hp, hx⟩
 
 theorem pgl2_cusp_vertical (a₁ a₂ : ℕ) (t y : ℤ)
     (h : pgl2CuspColumnLattice a₁ a₂ t (0, y)) : (a₁ : ℤ) ∣ y := by
@@ -193,6 +315,140 @@ theorem pgl2_cusp_affine_match_mass_le {k : Type*} [Field k] [Fintype k]
     exact_mod_cast pgl2_cusp_affine_matches_card_le_one hx
   have hq : (0 : ℝ) ≤ Fintype.card k := by positivity
   exact div_le_div_of_nonneg_right hcard hq
+
+/-- For a nonzero horizontal residue the unique affine slope is `y / x`.
+Thus the local model incidence mass is exactly `1 / |k|`. -/
+theorem pgl2_cusp_affine_matches_singleton {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {x y : k} (hx : x ≠ 0) :
+    pgl2CuspAffineMatches x y = {y / x} := by
+  ext t
+  simp only [pgl2CuspAffineMatches, Finset.mem_filter, Finset.mem_univ, true_and,
+    Finset.mem_singleton]
+  constructor
+  · intro h
+    apply (eq_div_iff hx).2
+    simpa only [mul_comm] using h.symm
+  · intro h
+    subst t
+    field_simp [hx]
+
+theorem pgl2_cusp_affine_match_mass_eq {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] {x y : k} (hx : x ≠ 0) :
+    ((pgl2CuspAffineMatches x y).card : ℝ) / (Fintype.card k : ℝ) =
+      1 / (Fintype.card k : ℝ) := by
+  rw [pgl2_cusp_affine_matches_singleton hx]
+  simp
+
+/-- The zero residue lies on every affine slope, so it has model mass one. -/
+theorem pgl2_cusp_affine_zero_mass {k : Type*} [Field k] [Fintype k]
+    [DecidableEq k] :
+    ((pgl2CuspAffineMatches (0 : k) 0).card : ℝ) /
+      (Fintype.card k : ℝ) = 1 := by
+  have h : pgl2CuspAffineMatches (0 : k) 0 = Finset.univ := by
+    ext t
+    simp [pgl2CuspAffineMatches]
+  rw [h, Finset.card_univ]
+  exact div_self (by exact_mod_cast (Fintype.card_pos_iff.mpr ⟨(0 : k)⟩).ne')
+
+/-- The exact product-law reduction for the surviving prime factors.
+The hypothesis `hcontact` is where the actual CRT/Haar independence must enter;
+the local bounds alone do not prove that independence. -/
+theorem pgl2_cusp_contact_product_bound {ι : Type*} (s : Finset ι)
+    (q : ι → ℕ) (w : ι → ℝ) (a₁ e : ℕ) (contact : ℝ)
+    (hq : ∀ i ∈ s, 0 < q i) (he : 0 < e)
+    (ha : a₁ = e * ∏ i ∈ s, q i)
+    (hw0 : ∀ i ∈ s, 0 ≤ w i)
+    (hw : ∀ i ∈ s, w i ≤ 1 / (q i : ℝ))
+    (hcontact : contact ≤ ∏ i ∈ s, w i) :
+    contact ≤ (e : ℝ) / a₁ := by
+  have hprod : (∏ i ∈ s, w i) ≤ ∏ i ∈ s, (1 : ℝ) / q i :=
+    Finset.prod_le_prod hw0 hw
+  have hqprod : (0 : ℝ) < ∏ i ∈ s, (q i : ℝ) := by
+    apply Finset.prod_pos
+    intro i hi
+    exact_mod_cast hq i hi
+  have he' : (0 : ℝ) < e := by exact_mod_cast he
+  have ha' : (a₁ : ℝ) = (e : ℝ) * ∏ i ∈ s, (q i : ℝ) := by
+    exact_mod_cast ha
+  calc
+    contact ≤ ∏ i ∈ s, w i := hcontact
+    _ ≤ ∏ i ∈ s, (1 : ℝ) / q i := hprod
+    _ = 1 / ∏ i ∈ s, (q i : ℝ) := by rw [Finset.prod_div_distrib]; simp
+    _ = (e : ℝ) / a₁ := by
+      rw [ha']
+      field_simp [ne_of_gt hqprod, ne_of_gt he']
+
+/-- For squarefree `a₁`, the surviving prime support has product `a₁/e`.
+The local weight bounds and product-law bound for the actual contact event
+remain inputs. -/
+theorem pgl2_cusp_contact_primefactor_bound (a₁ e : ℕ) (contact : ℝ)
+    (w : ℕ → ℝ) (hsq : Squarefree a₁) (he : 0 < e) (hed : e ∣ a₁)
+    (hw0 : ∀ p ∈ (a₁ / e).primeFactors, 0 ≤ w p)
+    (hw : ∀ p ∈ (a₁ / e).primeFactors, w p ≤ 1 / (p : ℝ))
+    (hcontact : contact ≤ ∏ p ∈ (a₁ / e).primeFactors, w p) :
+    contact ≤ (e : ℝ) / a₁ := by
+  apply pgl2_cusp_contact_product_bound (a₁ / e).primeFactors id w a₁ e contact
+  · intro p hp
+    exact Nat.pos_of_mem_primeFactors hp
+  · exact he
+  · simp only [id_eq]
+    rw [Nat.prod_primeFactors_of_squarefree
+      (hsq.squarefree_of_dvd (Nat.div_dvd_of_dvd hed))]
+    simpa only [mul_comm] using (Nat.div_mul_cancel hed).symm
+  · exact hw0
+  · exact hw
+  · exact hcontact
+
+/-- A prime in the surviving squarefree support cannot divide both coordinates.
+This is the precise nonzero-residue input for the finite-field line lemma. -/
+theorem pgl2_cusp_surviving_prime_nonzero {a₁ p : ℕ} {x y : ℤ}
+    (hsq : Squarefree a₁)
+    (hp : p ∈ (a₁ / Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁).primeFactors) :
+    ¬ (p ∣ x.natAbs ∧ p ∣ y.natAbs) := by
+  let e := Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁
+  have hed : e ∣ a₁ := Nat.gcd_dvd_right _ _
+  have hcop : (a₁ / e).Coprime e :=
+    Nat.coprime_of_squarefree_mul (by simpa only [Nat.div_mul_cancel hed] using hsq)
+  have hpd : p ∣ a₁ / e := Nat.dvd_of_mem_primeFactors hp
+  intro hxy
+  have hpa : p ∣ a₁ := hpd.trans (Nat.div_dvd_of_dvd hed)
+  have hpe : p ∣ e := Nat.dvd_gcd (Nat.dvd_gcd hxy.1 hxy.2) hpa
+  exact (Nat.prime_of_mem_primeFactors hp).ne_one
+    (Nat.eq_one_of_dvd_coprimes hcop hpd hpe)
+
+/-- The integer gcd condition gives an actually nonzero vector in `ZMod p`.
+The map from this residue vector to a geometric contact line is separate. -/
+theorem pgl2_cusp_surviving_residue_nonzero {a₁ p : ℕ} {x y : ℤ}
+    (hsq : Squarefree a₁)
+    (hp : p ∈ (a₁ / Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁).primeFactors) :
+    (x : ZMod p) ≠ 0 ∨ (y : ZMod p) ≠ 0 := by
+  by_contra h
+  push_neg at h
+  have hdx : p ∣ x.natAbs := by
+    simpa using (Int.natAbs_dvd_natAbs.mpr
+      ((ZMod.intCast_zmod_eq_zero_iff_dvd x p).mp h.1))
+  have hdy : p ∣ y.natAbs := by
+    simpa using (Int.natAbs_dvd_natAbs.mpr
+      ((ZMod.intCast_zmod_eq_zero_iff_dvd y p).mp h.2))
+  exact pgl2_cusp_surviving_prime_nonzero hsq hp ⟨hdx, hdy⟩
+
+/-- A surviving prime has affine-line model mass at most `1/p` for the
+given integer vector. The conclusion uses the uniform slope model only. -/
+theorem pgl2_cusp_surviving_affine_mass_le {a₁ p : ℕ} [Fact p.Prime] {x y : ℤ}
+    (hsq : Squarefree a₁)
+    (hp : p ∈ (a₁ / Nat.gcd (Nat.gcd x.natAbs y.natAbs) a₁).primeFactors) :
+    ((pgl2CuspAffineMatches (x : ZMod p) (y : ZMod p)).card : ℝ) / p ≤
+      1 / (p : ℝ) := by
+  classical
+  by_cases hx : (x : ZMod p) = 0
+  · have hy : (y : ZMod p) ≠ 0 :=
+      (pgl2_cusp_surviving_residue_nonzero hsq hp).resolve_left (by simp [hx])
+    rw [hx, pgl2_cusp_affine_matches_empty hy]
+    simp [Nat.pos_of_mem_primeFactors hp]
+  · have hx' : (x : ZMod p) ≠ 0 := hx
+    simpa only [ZMod.card] using
+      (pgl2_cusp_affine_match_mass_le (k := ZMod p) (x := (x : ZMod p))
+        (y := (y : ZMod p)) hx')
 
 /-- Integer coefficient pairs for nonzero horizontal and arbitrary vertical short vectors. -/
 def pgl2CuspQuotientPairs (q r : ℕ) : Finset (ℤ × ℤ) :=
@@ -557,6 +813,34 @@ theorem pgl2_cusp_counted_divisor_sum_log_bound
       (Nat.pos_of_mem_divisors he) ha₂
   · exact hcontact
   · exact hcontact_nonneg
+
+/-- A polynomial box bound on the first norm makes the logarithmic divisor
+loss uniformly smaller than any prescribed power of the box scale. The
+geometric admissible-box argument must still supply that polynomial bound. -/
+theorem pgl2_cusp_log_loss_uniform (C N η : ℝ) (hC : 0 < C)
+    (hN : 0 ≤ N) (hη : 0 < η) :
+    ∀ᶠ B : ℝ in Filter.atTop, ∀ a₁ : ℕ, 0 < a₁ →
+      (a₁ : ℝ) ≤ C * B ^ N → 1 + Real.log (a₁ : ℝ) ≤ B ^ η := by
+  let δ : ℝ := 1 / (2 * (N + 1))
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  filter_upwards [(isLittleO_log_rpow_atTop hη).bound hδ,
+    (tendsto_rpow_atTop hη).eventually (Filter.eventually_ge_atTop (2 * (1 + Real.log C))),
+    Filter.eventually_gt_atTop (1 : ℝ)] with B hlog hconst hB
+  intro a₁ ha₁ hbox
+  have hBpos : 0 < B := zero_lt_one.trans hB
+  have hBlog : 0 ≤ Real.log B := (Real.log_pos hB).le
+  rw [Real.norm_of_nonneg hBlog, Real.norm_of_nonneg (Real.rpow_nonneg hBpos.le _)] at hlog
+  have hδeq : 2 * (N + 1) * δ = 1 := by
+    dsimp [δ]
+    field_simp
+  have hsmall : 2 * (N + 1) * Real.log B ≤ B ^ η := by
+    have h := mul_le_mul_of_nonneg_left hlog (show 0 ≤ 2 * (N + 1) by positivity)
+    nlinarith [hδeq]
+  have ha₁pos : (0 : ℝ) < a₁ := by exact_mod_cast ha₁
+  have hBpow : 0 < B ^ N := Real.rpow_pos_of_pos hBpos _
+  have hlogbox := Real.log_le_log ha₁pos hbox
+  rw [Real.log_mul hC.ne' hBpow.ne', Real.log_rpow hBpos N] at hlogbox
+  nlinarith
 
 /-- On any fixed contact fiber, a uniform adjoint-minimum comparison makes
 the deep-cusp event a subset of the short-column-vector event. The frame

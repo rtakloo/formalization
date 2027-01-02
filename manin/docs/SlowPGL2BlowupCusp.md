@@ -9,7 +9,16 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   `a₁a₂`; the basis range is exactly this model, and its quotient has
   cardinality `a₁a₂` for positive norms. This realizes the CRT lattice
   after the actual local line choices have been identified with a residue
-  `t mod a₁`.
+  `t mod a₁`. For squarefree `a₁,a₂` and a **fixed global** `t`, the
+  checked primewise-to-global equivalence says this lattice consists
+  exactly of vectors satisfying `y=t x` in `ZMod p` at every `p∣a₁`
+  and `x=0` in `ZMod p` at every `p∣a₂`. A new finite CRT theorem now
+  constructs `t` and the same lattice equivalence from **supplied
+  arithmetic slope residues** at the primes of `a₁`. The bounded CRT
+  representative is now unique: two natural numbers below `a₁` with
+  identical residues at every prime factor are equal, including `a₁=1`.
+  Identifying those
+  residues with the actual geometric contact lines remains open.
 * A nonzero vertical vector in the model has `a₁ ∣ y`, hence cannot have
   integer absolute value below any radius `R<a₁`. The new
   `pgl2_cusp_no_short_vertical_real` proves the same exclusion directly for
@@ -23,9 +32,20 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   `pgl2CuspAffineMatches x y` proves that a residue vector with `x≠0`
   lies on at most one affine line `[1:t]`, so its uniform slope mass is
   at most `1/q` for a field of size `q`; a vector with `x=0,y≠0` lies
-  on none. These are finite-field probability calculations, not a proof
-  that geometric contact cosets have that distribution or that the
-  local events multiply over primes.
+  on none. The exact trichotomy is now checked: for `x≠0`, the unique
+  slope is `y/x` and the mass is exactly `1/q`; the zero vector has
+  mass one. `pgl2_cusp_contact_product_bound` combines per-prime
+  `w_i≤1/q_i` with `a₁=e∏q_i` to get `contact≤e/a₁`, but explicitly
+  assumes `contact≤∏w_i`. These are finite-field and product-law
+  reductions, not a proof that geometric contact cosets have the
+  uniform distribution or that their events multiply over primes.
+  `pgl2_cusp_contact_primefactor_bound` now proves the integer product
+  factorization from squarefree `a₁` and `e∣a₁`, with the index set
+  fixed to the prime factors of `a₁/e`; local weights and their product
+  bound remain explicit premises. The surviving-prime lemmas further
+  show, for `e=gcd(x,y,a₁)`, that a prime of `a₁/e` cannot divide
+  both coordinates, so the reduction in `ZMod p` is nonzero and its
+  **uniform affine-slope model** mass is at most `1/p`.
 * `pgl2_cusp_model_candidate_count` bounds the number of **actual integer
   columns in the explicit model** with `x≠0`, `gcd(x,y,a₁)=e`, and both
   coordinates in `[-R,R]` by `6R²/(e²a₂)`. The proof combines `e∣x,y`
@@ -50,8 +70,10 @@ Source: [arXiv:2612.37749v1, Proposition 36.2, pp. 136–139](https://arxiv.org/
   using the explicit divisibility superset and real-radius floor. It still
   assumes the normalized contact-probability bound `contact(e)≤e/a₁` and
   bounds a weighted superset count, not the actual short-vector event mass. It
-  does not prove the uniform polynomial bound on
-  `a₁` needed to express the loss as `B^{o(1)}` over admissible boxes.
+  does not prove the uniform polynomial bound on `a₁` needed over admissible
+  boxes. Once that bound has the form `a₁≤C B^N` with fixed `C>0,N≥0`, the new
+  `pgl2_cusp_log_loss_uniform` proves `1+log a₁≤B^η` for every fixed `η>0`
+  after one threshold independent of `a₁`.
 * `pgl2_cusp_depth_tail_of_short_tail` transfers a short-vector mass bound
   to the depth event on a finite contact fiber when a uniform frame
   comparison gives `D≤2log(1/u)+C` off the short event.
@@ -63,8 +85,8 @@ The source contains no `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe` p
 ## Exact outstanding proof obligations
 
 1. **Box and norm data.** For every fixed admissible datum of Definition 21.1 (margin `ζ>0`, interval shapes, ray classes, exceptional places, level and fixed cosets), and every sufficiently large `B`, produce the actual pairs of coprime squarefree norms `a₁,a₂` in the prescribed intervals. Prove `a₁/a₂ ≥ c B^ζ` and `a₁a₂ ≤ C B^{2/ζ}` with fixed positive `c,C`, uniformly over the box. Derive `a₂<a₁` for large `B`; the checked radius lemma then gives `u√(a₁a₂)<a₁` for all `0<u≤1`.
-2. **Contact cosets.** At each moving `p∣a₁`, identify the normalized label-1 coset law with the `p` nonvertical lines `[1:t]`, each of mass `1/p`. The finite-field incidence lemmas handle one line once this identification is made. At each `p∣a₂`, identify label 2 with the vertical line `[0:1]` of mass one. Prove independence over distinct primes and the exact CRT identification of the resulting column lattice with `pgl2CuspColumnLattice`. For any fixed-open restriction, prove one event-wide domination by `∏_{p∣a₁a₂}(1+C/p)`, with `∀η>0, ∃B₀, ∀B≥B₀` and all admissible pairs, this factor at most `B^η`. The local chart and normalized measure, rather than only the abstract finite-field calculation, must supply this law.
-3. **Short-vector event.** The explicit model now proves the nonvertical candidate count, divisibilities, absent-candidate case, and real-disk-to-integer-square bridge, including `y=0`. Identify the actual local coset lattice with this model and prove the event probability `e/a₁` using the normalized, independent local contact law. Combine these with vertical exclusion and the now-counted positive-divisor logarithmic union bound. Deduce `1+log a₁ = B^{o(1)}` **uniformly** from the admissible box bound on `a₁`. The whole short event must then have mass `O(u²B^{o(1)})`, uniformly in the allowed norms, including `a₂=1`.
+2. **Contact cosets.** At each moving `p∣a₁`, identify the normalized label-1 coset law with the `p` nonvertical lines `[1:t]`, each of mass `1/p`. The finite-field incidence lemmas handle one line once this identification is made. At each `p∣a₂`, identify label 2 with the vertical line `[0:1]` of mass one. Prove independence over distinct primes and identify the actual local slopes with a finite arithmetic residue assignment; the checked CRT theorem then selects one global `t mod a₁` and identifies the resulting congruence lattice with `pgl2CuspColumnLattice`. Supply the manuscript's coprimality of `a₁,a₂` when matching the disjoint label supports. For any fixed-open restriction, prove one event-wide domination by `∏_{p∣a₁a₂}(1+C/p)`, with `∀η>0, ∃B₀, ∀B≥B₀` and all admissible pairs, this factor at most `B^η`. The local chart and normalized measure, rather than only the abstract finite-field calculation, must supply this law.
+3. **Short-vector event.** The explicit model now proves the nonvertical candidate count, divisibilities, absent-candidate case, real-disk-to-integer-square bridge, and surviving-prime nonzero residue, including `y=0`. Identify the actual local coset lattice with this model and prove the event probability `e/a₁` using the normalized, independent local contact law. Combine these with vertical exclusion and the now-counted positive-divisor logarithmic union bound. Prove the admissible-box polynomial norm bound and apply `pgl2_cusp_log_loss_uniform` to get the `B^{o(1)}` factor **uniformly**. The whole short event must then have mass `O(u²B^{o(1)})`, uniformly in the allowed norms, including `a₂=1`.
 4. **Adjoint frame.** For every chosen column lattice of index `A`, construct a reduced integral basis with `∥L∥≪A/m`, `∥L⁻¹∥≪1/m`, and first minimum of `L sl₂(ℤ)L⁻¹` at least `c m²/A`. Identify it with the actual `Ad(Y₀)Λ_s` in (21.1) at moving primes. At fixed places prove bounded-denominator comparison in both directions, uniform in `a₁,a₂` and all line choices. This yields the explicit `D≤2log(1/u)+C` premise used by the Lean tail transfer.
 5. **Uniform box tail and manuscript application.** For each fixed `ε>0`, choose `u=B^(−ε/4)` and prove the previous estimates on **every** admissible box: the exceptional mass is `O(B^(−ε/2+o(1)))` and the complement has `D≤ε log B` for sufficiently large `B`. Average using the manuscript's equal tuple weights and normalized contact product, then prove (21.2) in the exact form of Definition 21.1. Only then invoke the conditional Theorem 21.3 for frame convergence, counting, joint equidistribution, and the metric-specific constant. The constant `1/ζ(3)` requires the separate actual height and adelic volume comparison.
 
@@ -92,4 +114,32 @@ Direct Lean 4.19.0 `lake env lean -o /private/tmp/manin-geometry-olean/Manin/PGL
 
 ## Finite-field line incidence checkpoint
 
-The three new finite-field results formalize the local calculation after replacing a geometric label-1 contact coset by a uniformly selected slope: at most one slope when the horizontal coordinate is nonzero, no slope for a nonzero vertical residue, and a mass bound `1/|k|`. They do not identify the actual local Haar law or assemble the primewise events into the bound `e/a₁`. Direct serial Lean on the owned module with `LEAN_NUM_THREADS=1` and temporary output passed without diagnostics. Axiom, token, diff and independent review results are recorded with publication.
+The three results in this earlier checkpoint formalized the local calculation after replacing a geometric label-1 contact coset by a uniformly selected slope: at most one slope when the horizontal coordinate is nonzero, no slope for a nonzero vertical residue, and a mass bound `1/|k|`. They did not identify the actual local Haar law or assemble the primewise events into the bound `e/a₁`; the later conditional product reduction is recorded below. Direct serial Lean on the owned module with `LEAN_NUM_THREADS=1` and temporary output passed without diagnostics. Axiom, token, diff and independent review results are recorded with publication.
+
+## Exact local mass and conditional contact product checkpoint
+
+The new singleton theorem records the exact slope `t=y/x` when `x≠0`, hence exact model mass `1/|k|`. The zero vector lies on every affine line and has mass one; `x=0,y≠0` still has mass zero. For a finite index set, `pgl2_cusp_contact_product_bound` turns nonnegative local weights `w_i≤1/q_i`, the factorization `a₁=e∏q_i`, and the explicit **product-law premise** `contact≤∏w_i` into `contact≤e/a₁`. The empty index set gives `a₁=e` and `contact≤1`. The type does not require `q_i` to be distinct primes or identify the index set with the surviving prime support; those identifications and actual local uniformity, CRT and Haar independence remain open. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, the unchanged-import overlay, and a temporary `.olean` passed with no diagnostics. The first attempt without the overlay failed at import resolution before checking the source; rerunning with the pinned import overlay passed. Import-based `#print axioms` on all four new declarations found only `propext`, `Classical.choice`, and `Quot.sound`. A forbidden-token scan and `git diff --check` passed. Two independent read-only reviewers checked the slope orientation, zero-residue and empty-product edges, and the explicit product-law premise; neither edited files nor ran Lean. No full Lake build or central `Audit.lean` ran for this worker-only module.
+
+## Squarefree surviving-prime checkpoint
+
+`pgl2_cusp_contact_primefactor_bound` removes the abstract factorization hypothesis from the preceding product theorem: if `a₁` is squarefree and `0<e∣a₁`, then the product over `primeFactors(a₁/e)` is exactly `a₁/e`. This includes `a₁=e=1`, where the prime set is empty and the bound is `contact≤1`. To apply the result to a vector, the next checkpoint identifies `e=gcd(x,y,a₁)` and proves the surviving residues are nonzero. Identifying the actual geometric contact cosets with the uniform affine slopes and establishing local Haar weights and CRT/Haar product law remain open. Direct serial Lean 4.19.0 with the pinned import overlay, `LEAN_NUM_THREADS=1`, and temporary `.olean` passed without diagnostics after a one-line simplification of `id`; an earlier attempt stopped at that rewrite and was corrected. Import-based `#print axioms` on the new theorem reported only `propext`, `Classical.choice`, and `Quot.sound`. Forbidden-token and `git diff --check` scans passed. Two independent read-only reviews verified the factorization, empty-product edge and exact remaining premises; neither edited files nor ran Lean. No full project build or central audit ran for this worker-only module.
+
+## Surviving-prime residue checkpoint
+
+For the **actual integer gcd** `e=gcd(x,y,a₁)` and squarefree `a₁`, `pgl2_cusp_surviving_prime_nonzero` proves that any `p∈primeFactors(a₁/e)` cannot divide both coordinates. `pgl2_cusp_surviving_residue_nonzero` translates this into a nonzero vector in `ZMod p`. With the prime-field instance, `pgl2_cusp_surviving_affine_mass_le` bounds the uniform affine-slope incidence mass by `1/p`: the nonzero horizontal case has one slope and the nonzero vertical case has none. The latter theorem carries `[Fact p.Prime]`, which follows from its prime-factor membership hypothesis at application sites. These results connect the gcd classification to the finite-field model; they do not identify that model with the actual blowup contact cosets or prove the CRT/Haar product law. Direct serial Lean 4.19.0 with the pinned import overlay, `LEAN_NUM_THREADS=1`, and temporary `.olean` passed with no diagnostics after adding the explicit `Mathlib.Algebra.Field.ZMod` import; an earlier attempt without that import failed to synthesize the prime-field instance. Import-based `#print axioms` on all three new theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. Forbidden-token scan and `git diff --check` passed. Two independent read-only reviews verified the gcd, residue and line-orientation arguments and the exact application gap; neither edited files nor ran Lean. No full project build or central audit ran for this worker-only module.
+
+## Squarefree primewise lattice checkpoint
+
+For any squarefree `n`, `pgl2_cusp_squarefree_dvd_of_prime_dvd` proves that divisibility of an integer by every prime factor of `n` implies divisibility by `n`. Applying it separately to `a₁` and `a₂`, `pgl2_cusp_local_lines_iff_lattice` identifies the explicit column lattice with the full set of primewise divisibility conditions. `pgl2_cusp_zmod_lines_iff_lattice` expresses these conditions as `y=t*x` in `ZMod p` for each `p∣a₁` and `x=0` for each `p∣a₂`, with one **already chosen global** slope `t`. Modulus one gives a vacuous local condition. The types do not assume `a₁.Coprime a₂`; the manuscript's disjoint label supports must be supplied at application time. This is the CRT target lattice, not the selection of `t` from geometric line labels or a proof of the contact-coset law. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, the pinned import overlay and temporary `.olean` passed without diagnostics after a tactic annotation fix; the first attempt stopped at two ambiguous `by` terms and was corrected. Import-based `#print axioms` on all three new theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. Forbidden-token scan and `git diff --check` passed. Two independent read-only reviews checked the orientations, modulus-one and common-prime cases, and exact remaining CRT/geometry premises; neither edited files nor ran Lean. No full project build or central audit ran for this worker-only module.
+
+## Finite CRT slope checkpoint
+
+For squarefree `a₁` and **any supplied arithmetic slope assignment** `slope(p):ℕ` at its prime factors, `pgl2_cusp_squarefree_crt_slopes` produces an integer `0≤t<a₁` with the prescribed residue in every `ZMod p`. `pgl2_cusp_crt_lines_lattice` combines this with the squarefree `a₂` vertical conditions, uniformly for **all integer vectors** `(x,y)`. The modulus-one case has empty prime support and yields `t=0`. The theorem neither constructs the geometric blowup contact cosets nor proves that their actual normalized lines have these residues or independent Haar weights. It does not assume `a₁.Coprime a₂`, which the manuscript's disjoint labels require separately. Direct serial Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned import overlay and temporary `.olean` passed without diagnostics after replacing an unavailable `on` notation with an explicit pairwise function; the first attempt stopped at that notation. Import-based `#print axioms` on both new theorems found only `propext`, `Classical.choice`, and `Quot.sound`. The first forbidden-token scan matched an ordinary word in a source comment; that word was removed, and the final scan and `git diff --check` passed. Two independent read-only reviews checked the CRT construction, quantifier order, line orientation and modulus-one/common-prime edges; neither edited files nor ran Lean. No full project build or central audit ran for this worker-only module.
+
+## Bounded CRT uniqueness checkpoint
+
+`pgl2_cusp_squarefree_slopes_injective` proves that the residues at every prime factor of squarefree `a₁` determine **at most one** natural representative in `[0,a₁)`. Combined with the preceding CRT existence theorem, the arithmetic slope representative is unique, even for `a₁=1`. The statement does not identify the actual geometric cosets with these slopes, or establish their normalized Haar law and independence. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1`, pinned import overlay and temporary `.olean` passed with no diagnostics. An import-based `#print axioms` on the new theorem reported only `propext`, `Classical.choice`, and `Quot.sound`; the exact forbidden-token scan and `git diff --check` passed. Two independent read-only reviewers checked the proof, modulus-one edge and exact premise scope; neither edited files nor ran Lean. Full Lake build and central `Audit.lean` were not run for this worker-only module.
+
+## Uniform logarithmic loss checkpoint
+
+`pgl2_cusp_log_loss_uniform` takes fixed real constants `C>0`, `N≥0`, `η>0` and produces one sufficiently-large-`B` threshold such that **every** positive integer `a₁≤C B^N` satisfies `1+log a₁≤B^η`. This converts the explicit divisor-sum logarithm into the manuscript's subpower loss once the actual admissible-box geometry proves its polynomial norm bound. The theorem does not prove that box bound, identify the geometric contact law or establish the short-event/cusp tail. Direct serial Lean 4.19.0 on the owned module with `LEAN_NUM_THREADS=1`, pinned import overlay and temporary `.olean` passed without diagnostics. The first attempt used incorrect namespaces for two Mathlib asymptotic lemmas; the second had a redundant tactic after `field_simp`; both were corrected before the passing check. An import-based `#print axioms` reported only `propext`, `Classical.choice`, and `Quot.sound`. The forbidden-token scan and `git diff --check` passed. Two independent read-only reviews verified the uniform quantifiers, endpoint and premise scope; neither edited files nor ran Lean. Full Lake build and central `Audit.lean` were not run for this worker-only module.
