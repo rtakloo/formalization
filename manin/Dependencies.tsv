@@ -4301,6 +4301,69 @@ entropy-depth-fitted-of-frames	lemma	checked	§30	Manin.Replay.Canonical.fitted_
 entropy-depth-remaining-seek	lemma	checked	§30	Manin.Replay.Canonical.remaining_seek	entropy-depth-remaining-step,entropy-nested-finite	§30 remaining seek for the canonical finite record model
 entropy-depth-remaining-actual	lemma	checked	§30	Manin.Replay.Canonical.remaining_actual	entropy-depth-remaining-seek,entropy-depth-remaining-one	§30 remaining actual for the canonical finite record model
 entropy-depth-record-full-depth	lemma	checked	§30	Manin.Replay.Canonical.record_full_depth	entropy-depth-selected-eq-rational,entropy-depth-remaining-actual,entropy-depth-fitted-of-frames	Identify selected record decorations with full-depth rational reductions
+pgl2-slice-pgl2BlowupCenter-right	lemma	checked	Example 36.1	Manin.pgl2BlowupCenter_right	-	Example 36.1 explicit model: pgl2BlowupCenter right
+pgl2-slice-pgl2BlowupDet-right	lemma	checked	Example 36.1	Manin.pgl2BlowupDet_right	-	Example 36.1 explicit model: pgl2BlowupDet right
+pgl2-slice-pgl2BlowupQuadric-right	lemma	checked	Example 36.1	Manin.pgl2BlowupQuadric_right	-	Example 36.1 explicit model: pgl2BlowupQuadric right
+pgl2-slice-pgl2BlowupCenter-quadric	lemma	checked	Example 36.1	Manin.pgl2BlowupCenter_quadric	-	Example 36.1 explicit model: pgl2BlowupCenter quadric
+pgl2-slice-pgl2BlowupChart-det	lemma	checked	Example 36.1	Manin.pgl2BlowupChart_det	-	Example 36.1 explicit model: pgl2BlowupChart det
+pgl2-slice-pgl2BlowupChart-color	lemma	checked	Example 36.1	Manin.pgl2BlowupChart_color	-	Example 36.1 explicit model: pgl2BlowupChart color
+pgl2-slice-pgl2BlowupAdjugate-second	lemma	checked	Example 36.1	Manin.pgl2BlowupAdjugate_second	-	Example 36.1 explicit model: pgl2BlowupAdjugate second
+pgl2-slice-pgl2BlowupChart-adjugate	lemma	checked	Example 36.1	Manin.pgl2BlowupChart_adjugate	-	Example 36.1 explicit model: pgl2BlowupChart adjugate
+pgl2-slice-pgl2-divisor-relations	lemma	checked	Example 36.1	Manin.pgl2_divisor_relations	-	Example 36.1 explicit model: pgl2 divisor relations
+pgl2-slice-pgl2-color-class	lemma	checked	Example 36.1	Manin.pgl2_color_class	-	Example 36.1 explicit model: pgl2 color class
+pgl2-slice-pgl2-boundary-det	lemma	checked	Example 36.1	Manin.pgl2_boundary_det	-	Example 36.1 explicit model: pgl2 boundary det
+pgl2-slice-pgl2-boundary-columns	lemma	checked	Example 36.1	Manin.pgl2_boundary_columns	-	Example 36.1 explicit model: pgl2 boundary columns
+pgl2-slice-pgl2-boundary-injective	lemma	checked	Example 36.1	Manin.pgl2_boundary_injective	-	Example 36.1 explicit model: pgl2 boundary injective
+pgl2-slice-pgl2-boundary-index	lemma	checked	Example 36.1	Manin.pgl2_boundary_index	tor-index-nat,pgl2-slice-pgl2-boundary-injective	Example 36.1 explicit model: pgl2 boundary index
+pgl2-slice-pgl2-picard-model-measure	lemma	checked	Example 36.1	Manin.pgl2_picard_model_measure	big-picard-measure,pgl2-slice-pgl2-boundary-injective,pgl2-slice-pgl2-boundary-index	Example 36.1 explicit model: pgl2 picard model measure
+pgl2-slice-pgl2-effective-columns	lemma	checked	Example 36.1	Manin.pgl2_effective_columns	-	Example 36.1 explicit model: pgl2 effective columns
+pgl2-slice-pgl2-effective-det	lemma	checked	Example 36.1	Manin.pgl2_effective_det	-	Example 36.1 explicit model: pgl2 effective det
+pgl2-slice-pgl2-effective-injective	lemma	checked	Example 36.1	Manin.pgl2_effective_injective	-	Example 36.1 explicit model: pgl2 effective injective
+pgl2-slice-pgl2-effective-index	lemma	checked	Example 36.1	Manin.pgl2_effective_index	tor-index-nat,pgl2-slice-pgl2-effective-injective	Example 36.1 explicit model: pgl2 effective index
+pgl2-slice-pgl2-boundary-coordinates	lemma	checked	Example 36.1	Manin.pgl2_boundary_coordinates	-	Example 36.1 explicit model: pgl2 boundary coordinates
+pgl2-slice-pgl2-color-coordinates	lemma	checked	Example 36.1	Manin.pgl2_color_coordinates	-	Example 36.1 explicit model: pgl2 color coordinates
+pgl2-slice-pgl2-F-coordinates	lemma	checked	Example 36.1	Manin.pgl2_F_coordinates	pgl2-slice-pgl2-boundary-coordinates	Example 36.1 explicit model: pgl2 F coordinates
+pgl2-slice-pgl2-effective-dual	lemma	checked	Example 36.1	Manin.pgl2_effective_dual	pgl2-slice-pgl2-boundary-coordinates	Example 36.1 explicit model: pgl2 effective dual
+pgl2-slice-pgl2-anticanonical-coordinates	lemma	checked	Example 36.1	Manin.pgl2_anticanonical_coordinates	pgl2-slice-pgl2-boundary-coordinates	Example 36.1 explicit model: pgl2 anticanonical coordinates
+pgl2-slice-pgl2-chart-preserving	lemma	checked	Example 36.1	Manin.pgl2_chart_preserving	-	Example 36.1 explicit model: pgl2 chart preserving
+pgl2-slice-pgl2-effective-section	lemma	checked	Example 36.1	Manin.pgl2_effective_section	-	Example 36.1 explicit model: pgl2 effective section
+pgl2-slice-pgl2-boundary-section	lemma	checked	Example 36.1	Manin.pgl2_boundary_section	-	Example 36.1 explicit model: pgl2 boundary section
+pgl2-slice-pgl2-effective-mass	lemma	checked	Example 36.1	Manin.pgl2_effective_mass	pgl2-slice-pgl2-effective-section	Example 36.1 explicit model: pgl2 effective mass
+pgl2-slice-pgl2-unrestricted-mass	lemma	checked	Example 36.1	Manin.pgl2_unrestricted_mass	pgl2-slice-pgl2-boundary-section	Example 36.1 explicit model: pgl2 unrestricted mass
+pgl2-slice-pgl2-geometric-cone-dual	lemma	checked	Example 36.1	Manin.pgl2_geometric_cone_dual	-	Example 36.1 explicit model: pgl2 geometric cone dual
+pgl2-slice-pgl2-geometric-slice	reduction	checked	Example 36.1	Manin.pgl2_geometric_slice	quotient,pgl2-slice-pgl2-effective-mass	Example 36.1 explicit model: pgl2 geometric slice
+pgl2-slice-pgl2-geometric-slice-of-cone	reduction	checked	Example 36.1	Manin.pgl2_geometric_slice_of_cone	pgl2-slice-pgl2-geometric-slice,pgl2-slice-pgl2-geometric-cone-dual	Example 36.1 explicit model: pgl2 geometric slice of cone
+pgl2-slice-pgl2-geometric-unrestricted	lemma	checked	Example 36.1	Manin.pgl2_geometric_unrestricted	quotient,pgl2-slice-pgl2-unrestricted-mass	Example 36.1 explicit model: pgl2 geometric unrestricted
+pgl2-slice-pgl2-big-picard-unrestricted	reduction	checked	Example 36.1	Manin.pgl2_big_picard_unrestricted	big-picard-slice,pgl2-slice-pgl2-boundary-injective,pgl2-slice-pgl2-boundary-index	Example 36.1 explicit model: pgl2 big picard unrestricted
+pgl2-slice-pgl2-big-picard-effective	reduction	checked	Example 36.1	Manin.pgl2_big_picard_effective	big-picard-slice,pgl2-slice-pgl2-effective-injective,pgl2-slice-pgl2-effective-index	Example 36.1 explicit model: pgl2 big picard effective
+pgl2-cusp-pgl2-cusp-vertical	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_vertical	-	Proposition 36.2 explicit model: pgl2 cusp vertical
+pgl2-cusp-pgl2-cusp-basis-det	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_basis_det	-	Proposition 36.2 explicit model: pgl2 cusp basis det
+pgl2-cusp-pgl2-cusp-basis-injective	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_basis_injective	-	Proposition 36.2 explicit model: pgl2 cusp basis injective
+pgl2-cusp-pgl2-cusp-basis-index	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_basis_index	tor-index-nat,pgl2-cusp-pgl2-cusp-basis-injective	Proposition 36.2 explicit model: pgl2 cusp basis index
+pgl2-cusp-pgl2-cusp-basis-range	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_basis_range	-	Proposition 36.2 explicit model: pgl2 cusp basis range
+pgl2-cusp-pgl2-cusp-basis-first-mem	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_basis_first_mem	-	Proposition 36.2 explicit model: pgl2 cusp basis first mem
+pgl2-cusp-pgl2-cusp-basis-second-mem	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_basis_second_mem	-	Proposition 36.2 explicit model: pgl2 cusp basis second mem
+pgl2-cusp-pgl2-cusp-no-short-vertical	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_no_short_vertical	pgl2-cusp-pgl2-cusp-vertical	Proposition 36.2 explicit model: pgl2 cusp no short vertical
+pgl2-cusp-pgl2-cusp-affine-line-mass	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_affine_line_mass	-	Proposition 36.2 explicit model: pgl2 cusp affine line mass
+pgl2-cusp-pgl2-cusp-affine-line-singleton	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_affine_line_singleton	-	Proposition 36.2 explicit model: pgl2 cusp affine line singleton
+pgl2-cusp-pgl2-cusp-divisor-union-bound	reduction	checked	Proposition 36.2	Manin.pgl2_cusp_divisor_union_bound	-	Proposition 36.2 explicit model: pgl2 cusp divisor union bound
+pgl2-cusp-pgl2-cusp-depth-tail-of-short-tail	reduction	checked	Proposition 36.2	Manin.pgl2_cusp_depth_tail_of_short_tail	-	Proposition 36.2 explicit model: pgl2 cusp depth tail of short tail
+pgl2-cusp-pgl2-cusp-threshold	lemma	checked	Proposition 36.2	Manin.pgl2_cusp_threshold	-	Proposition 36.2 explicit model: pgl2 cusp threshold
+stiefel-local-stiefel-pairing-action	lemma	checked	Corollary 37.1	Manin.stiefel_pairing_action	-	Corollary 37.1 explicit model: stiefel pairing action
+stiefel-local-stiefel-open-action	lemma	checked	Corollary 37.1	Manin.stiefel_open_action	stiefel-local-stiefel-pairing-action	Corollary 37.1 explicit model: stiefel open action
+stiefel-local-stiefel-diagonal-end-weights	lemma	checked	Corollary 37.1	Manin.stiefel_diagonal_end_weights	stiefel-local-stiefel-pairing-action	Corollary 37.1 explicit model: stiefel diagonal end weights
+stiefel-local-stiefel-end-weight-span-saturated	lemma	checked	Corollary 37.1	Manin.stiefel_end_weight_span_saturated	-	Corollary 37.1 explicit model: stiefel end weight span saturated
+stiefel-local-stiefel-primitive-residue-count	lemma	checked	Corollary 37.1	Manin.stiefel_primitive_residue_count	-	Corollary 37.1 explicit model: stiefel primitive residue count
+stiefel-local-stiefel-primitive-residue-density	lemma	checked	Corollary 37.1	Manin.stiefel_primitive_residue_density	stiefel-local-stiefel-primitive-residue-count	Corollary 37.1 explicit model: stiefel primitive residue density
+stiefel-local-stiefel-remaining-row-count	lemma	checked	Corollary 37.1	Manin.stiefel_remaining_row_count	stiefel-local-stiefel-primitive-residue-count	Corollary 37.1 explicit model: stiefel remaining row count
+stiefel-local-stiefel-residue-density	lemma	checked	Corollary 37.1	Manin.stiefel_residue_density	stiefel-local-stiefel-primitive-residue-density	Corollary 37.1 explicit model: stiefel residue density
+stiefel-local-stiefel-residue-factor-from-counts	reduction	checked	Corollary 37.1	Manin.stiefel_residue_factor_from_counts	stiefel-local-stiefel-residue-density	Corollary 37.1 explicit model: stiefel residue factor from counts
+stiefel-local-stiefel-local-factor-zero	lemma	checked	Corollary 37.1	Manin.stiefel_local_factor_zero	-	Corollary 37.1 explicit model: stiefel local factor zero
+stiefel-local-stiefel-local-factor-positive	lemma	checked	Corollary 37.1	Manin.stiefel_local_factor_positive	-	Corollary 37.1 explicit model: stiefel local factor positive
+stiefel-local-stiefel-orders-sum-nonnegative	lemma	checked	Corollary 37.1	Manin.stiefel_orders_sum_nonnegative	-	Corollary 37.1 explicit model: stiefel orders sum nonnegative
+pgl2-blowup-actual-geometry	data	open	Example 36.1	-	pgl2-slice-pgl2-geometric-slice-of-cone,pgl2-slice-pgl2-big-picard-effective	Identify the actual blowup Picard group divisor orders effective cone and normalized measure with the explicit slice model
+pgl2-blowup-cusp-application	paper	open	Proposition 36.2	-	pgl2-blowup-actual-geometry,pgl2-cusp-pgl2-cusp-depth-tail-of-short-tail,pgl2-cusp-pgl2-cusp-divisor-union-bound	Prove the actual uniform cusp tail from contact laws reduced bases and adelic frame comparison
+stiefel-boundary-application	paper	open	Corollary 37.1	-	stiefel-local-stiefel-residue-factor-from-counts,stiefel-local-stiefel-orders-sum-nonnegative	Identify the actual DVR boundary strata Jacobian anticanonical class and counting application
 hom-rmj-adelic-measurable	data	checked	§13	Manin.homRmjAdelicMeasurable	hom-rmj-quadric-measurable	Measurable-space instance on restricted adelic quadric points
 hom-rmj-completion-field	data	checked	§13	Manin.homRmjCompletionField	hom-ohc-completion-field	Normed field instance for each number-field completion
 hom-rmj-completion-proper	lemma	checked	§13	Manin.homRmjCompletionProper	hom-ohc-completion-field,hom-rmj-completion-field,hom-rmj-finite-proper	Proper-space instance for each number-field completion

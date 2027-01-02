@@ -1026,3 +1026,6 @@ import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold
 import Manin.UnitaryMarkFinalSupport
 import Manin.DeepFilterCountable
+import Manin.PGL2BlowupSlice
+import Manin.PGL2BlowupCusp
+import Manin.StiefelLocalBoundary
