@@ -264,6 +264,26 @@ theorem pgl2_cusp_padic_reduced_column_range_right (p : ℕ) [Fact p.Prime]
       LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) :=
   pgl2_cusp_reduced_column_range_right PadicInt.toZMod g k hk
 
+/-- Residue reduction intertwines left matrix multiplication with the
+linear image of the reduced column module. This supplies the exact map
+needed to compare left compact translation with the finite line action. -/
+theorem pgl2_cusp_reduced_column_range_left {R S : Type*}
+    [CommRing R] [CommRing S] (f : R →+* S)
+    (l g : Matrix (Fin 2) (Fin 2) R) :
+    LinearMap.range (Matrix.toLin' ((l * g).map f)) =
+      (LinearMap.range (Matrix.toLin' (g.map f))).map
+        (Matrix.toLin' (l.map f)) := by
+  rw [Matrix.map_mul, Matrix.toLin'_mul, LinearMap.range_comp]
+
+/-- The preceding compatibility for the actual reduction `ℤ_p → 𝔽_p`.
+It is a matrix-line statement, before the PGL₂ quotient or Haar law. -/
+theorem pgl2_cusp_padic_reduced_column_range_left (p : ℕ) [Fact p.Prime]
+    (l g : Matrix (Fin 2) (Fin 2) ℤ_[p]) :
+    LinearMap.range (Matrix.toLin' ((l * g).map PadicInt.toZMod)) =
+      (LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))).map
+        (Matrix.toLin' (l.map PadicInt.toZMod)) :=
+  pgl2_cusp_reduced_column_range_left PadicInt.toZMod l g
+
 /-- A determinant with exactly one displayed factor of `p` reduces to zero.
 The nonzero rank-one part of the reduced matrix is a separate obligation. -/
 theorem pgl2_cusp_padic_reduced_det_zero (p : ℕ) [Fact p.Prime]
