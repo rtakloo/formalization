@@ -3170,3 +3170,29 @@ run_cmd do
 #print axioms Manin.unitary_whole_block_history_line
 #check Manin.unitary_whole_block_application
 #print axioms Manin.unitary_whole_block_application
+#check Manin.unitary_hecke_contact_transitive
+#print axioms Manin.unitary_hecke_contact_transitive
+#check Manin.unitary_hecke_contact_average
+#print axioms Manin.unitary_hecke_contact_average
+#check Manin.unitary_hecke_last_contact
+#print axioms Manin.unitary_hecke_last_contact
+#check Manin.unitary_hecke_contact_torus_fix
+#print axioms Manin.unitary_hecke_contact_torus_fix
+#check Manin.unitary_hecke_recorded_contact
+#print axioms Manin.unitary_hecke_recorded_contact
+#check Manin.unitary_whole_end_basis_repr
+#print axioms Manin.unitary_whole_end_basis_repr
+#check Manin.unitary_whole_matrix_bound_mul
+#print axioms Manin.unitary_whole_matrix_bound_mul
+#check Manin.unitary_whole_ratio_matrix_bound
+#print axioms Manin.unitary_whole_ratio_matrix_bound
+#check Manin.unitary_whole_generator_uniform
+#print axioms Manin.unitary_whole_generator_uniform
+#check Manin.unitary_whole_stable_generator_wedge
+#print axioms Manin.unitary_whole_stable_generator_wedge
+#check Manin.unitary_whole_cleared_coordinate_mem
+#print axioms Manin.unitary_whole_cleared_coordinate_mem
+#check Manin.unitary_whole_wedge_norm_separation
+#print axioms Manin.unitary_whole_wedge_norm_separation
+#check Manin.unitary_whole_inverse_insertion_norm
+#print axioms Manin.unitary_whole_inverse_insertion_norm

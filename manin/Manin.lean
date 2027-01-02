@@ -332,3 +332,5 @@ import Manin.UnitaryHeckeChartApplication
 import Manin.UnitaryWholePoleClass
 import Manin.UnitaryHeckeCuspApplication
 import Manin.UnitaryWholeBlockApplication
+import Manin.UnitaryHeckeLastContact
+import Manin.UnitaryWholeBlockUniform
