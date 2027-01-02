@@ -1432,6 +1432,49 @@ theorem pgl2_cusp_padic_double_orbit_iff_det_valuation_one
   rw [pgl2_cusp_padic_double_orbit_iff_det_unit,
     pgl2_cusp_padic_det_valuation_one_iff_unit_factor p g hzero]
 
+/-- The reduced lines realized by actual exact determinant-`p` p-adic
+matrices are precisely the displayed `p+1` chart lines. Together with the
+right-coset iff, these lines label all right `GL₂(ℤ_p)` cosets in that
+normalized matrix stratum. This is not yet a Haar measure statement. -/
+theorem pgl2_cusp_padic_exact_prime_line_image (p : ℕ) [Fact p.Prime] :
+    {L : Submodule (ZMod p) (Fin 2 → ZMod p) |
+      ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+        g.det = (p : ℤ_[p]) ∧
+          L = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} =
+      (pgl2CuspAllChartLines p : Set
+        (Submodule (ZMod p) (Fin 2 → ZMod p))) := by
+  classical
+  ext L
+  constructor
+  · rintro ⟨g, hdet, rfl⟩
+    exact pgl2_cusp_padic_reduced_range_in_chart_lines p g hdet
+  · intro hL
+    change L ∈ pgl2CuspAllChartLines p at hL
+    unfold pgl2CuspAllChartLines at hL
+    rcases Finset.mem_insert.mp hL with hv | ha
+    · refine ⟨pgl2CuspPadicVerticalChart p,
+        pgl2_cusp_padic_vertical_chart_det p, ?_⟩
+      rw [pgl2_cusp_padic_vertical_chart_reduction]
+      exact hv
+    · obtain ⟨s, _, hs⟩ := Finset.mem_image.mp ha
+      refine ⟨pgl2CuspPadicAffineChart p (s.val : ℤ),
+        pgl2_cusp_padic_affine_chart_det p (s.val : ℤ), ?_⟩
+      rw [pgl2_cusp_padic_affine_chart_reduction]
+      exact hs.symm
+
+/-- There are exactly `p+1` reduced-line labels realized by exact
+determinant-`p` p-adic matrices. The preceding right-coset iff identifies
+their induced right-equivalence classes; no quotient type or Haar measure
+is asserted here. -/
+theorem pgl2_cusp_padic_exact_prime_line_count (p : ℕ) [Fact p.Prime] :
+    Set.ncard {L : Submodule (ZMod p) (Fin 2 → ZMod p) |
+      ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+        g.det = (p : ℤ_[p]) ∧
+          L = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} =
+      p + 1 := by
+  rw [pgl2_cusp_padic_exact_prime_line_image,
+    Set.ncard_coe_Finset, pgl2_cusp_all_chart_line_count]
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
