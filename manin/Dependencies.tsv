@@ -3603,7 +3603,15 @@ cusp-minor-classes	paper	open	Theorem 18.1 Step 1	-	geometry	Identify effective 
 cusp-unitary-weight	paper	open	Lemma 19.1 application	-	unitary-scalar,unitary-div-weights,unitary-strip-relative,unitary-ratio-bound	Apply squarefree and prescribed-divisibility weights with their residual and O(1/p) costs to the actual admissible boxes
 cusp-initial	paper	open	Proposition 27.1	-	cusp-avg,cusp-fixed-planes,cusp-frame-lattice,cusp-minor-classes,cusp-unitary-weight	Prove power saving for large cusp depth on admissible boxes
 theorem2-S	paper	open	Theorem 2 case (S)	-	geometry,nil-main,nil-local-tests,toric-application,rel-solvable	Cover the unipotent, toric and mixed solvable applications, including the moving-direction range and actual measures
-h-period-equi	paper	open	Theorem 14.4	-	hom-unfold-application	Apply the stabilizer period equidistribution to the actual homogeneous quotient and test functions
+h-period-positive-bundles	paper	open	Lemma 14.1	-	geometry	Identify the actual representation line and prove its associated bundles are effective and nonzero
+h-period-go-nondivergence	data	open	Lemma 14.3	-	geometry,place-uniform	Verify the fixed-place polynomial-map hypotheses of Gorodnik–Oh Theorem 7.2 for the actual stabilizers
+h-period-strong-approx	data	open	Lemma 14.3	-	geometry	Apply strong approximation away from one fixed place to the actual simply connected group
+h-period-unipotent-generation	data	open	Lemma 14.3	-	geometry	Construct the required one-parameter unipotents and prove their normal-generation property for the actual group
+h-period-northcott-lines	data	open	Lemma 14.3	-	geometry	Apply Northcott and the product formula to the rational line heights used in the nondivergence argument
+h-period-nondivergence	paper	open	Lemma 14.3	-	h-period-go-nondivergence,h-period-strong-approx,h-period-unipotent-generation,h-period-northcott-lines	Prove fixed-level tightness and nondivergence before invoking the homogeneous limit theorem
+h-period-go-limit	data	open	Theorem 14.4	-	h-period-nondivergence,geometry	Verify the hypotheses of Gorodnik–Oh Theorem 1.7(2) and apply its weak-limit conclusion at each finite level
+h-period-averaging	paper	open	Theorem 14.4	-	h-period-go-limit,h-period-positive-bundles	Pass from the limiting subgroup measure to the full stabilizer period with the required uniform quantifiers
+h-period-equi	paper	open	Theorem 14.4	-	hom-period-model,h-period-positive-bundles,h-period-nondivergence,h-period-go-limit,h-period-averaging	Apply stabilizer period equidistribution to the actual quotient and test functions
 h-openperiod-application	paper	open	Proposition 15.1	-	h-period-equi,hom-unfold-application,volume-ramified,levels,group-height,hom-brauer-bump-error,hom-period-compare,hom-cheight-compare,hom-climit-h	Realize the conditional complex-test open-period comparison with the actual homogeneous orbit, heights, local factors and measures
 theorem2-H	paper	open	Theorem 2 case (H)	-	geometry,h-openperiod-application,adelic-comparison,adelic-moving	Apply Proposition 4.3 to Proposition 15.1, including the moving-direction range and angular limit
 frame-mixing-application	paper	open	§§28–35	-	geometry,unitary-actual-mix-limit,unitary-mix-points-parents,unitary-final-excluded-support,unitary-contact-replacement,unitary-contact-box-partition,reference-finite-lower,unitary-contact-box-of-splitting,unitary-contact-replacement-of-exhaustion,unitary-contact-replacement-uniform	Apply the conditional mixing limit and contact replacement to actual rational points and quotient measures; identify the joint splitting, finite frame sums, conditional tests and infinite evaluation limits
@@ -3938,7 +3946,7 @@ entropy-trace-determined-by-base-reductions	lemma	checked	Proposition 30.2	Manin
 entropy-auxiliary-copy-record-trace	reduction	checked	Proposition 30.2	Manin.entropy_auxiliary_copy_record_trace	entropy-recorded-trace-eq-actual,entropy-aux-swap-earlier,entropy-aux-swap-original	After fixed auxiliary-tail exchange, copied local reductions reconstruct the swapped tail trace
 hom-brauer-data	data	open	Lemma 13.3	-	brauer-eval	Realize finite Br(U)/Br(F), measurable open-orbit evaluations and the compatible injection from Br(X)/Br(F)
 hom-brauer-orbits	paper	open	Lemma 13.3	-	geometry,hom-brauer-data,hom-orbit-fourier,hom-orbit-identification	Instantiate conditional Fourier identity (13.6) with actual Brauer evaluations, stabilizer Tamagawa weights and the adelic orbit partition
-hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-unfold-application,hom-brauer-orbits,volume-bound,hom-period-bump,hom-complex-model-mean,hom-complex-model-sum	Instantiate the conditional fixed-bump period replacement with actual quotient periods, measures and test functions
+hom-period-replace	paper	open	Corollary 14.6	-	h-period-equi,hom-period-model,hom-brauer-orbits,volume-bound,hom-complex-model-mean	Instantiate the conditional fixed-bump period estimate with actual quotient periods, measures and complex test functions
 hom-index-one	data	open	Proposition 15.1	-	adelic-data,hom-ci-groups,hom-picard-sequence,hom-lattice-measure,hom-picard-coordinates,hom-character-measure	Show i_U=1 and compare actual character lattice, dt, dw and da with the Section 13 Haar conventions
 hom-brauer-sum-split	lemma	checked	Proposition 15.1	Manin.hom_brauer_sum_split	-	A sum over Br_U is the sum over Br_X plus the sum over the other classes, with coefficient one on each class
 hom-brauer-card	lemma	checked	Proposition 15.1	Manin.hom_brauer_card	-	The two group orders differ by the index of Br_X in Br_U
@@ -4599,3 +4607,66 @@ unitary-h2-local-restriction-eq-zero-iff	reduction	checked	§8	Manin.unitary_h2_
 unitary-invariant-cokernel-application	paper	open	§§1,7	-	unitary-galois-lattice-data,unitary-permutation-h1,unitary-invariant-cokernel-equiv-apply	Identify the actual divisor/Picard exact sequence and its invariant cokernel with the manuscript's geometric index
 unitary-sign-lattice-application	paper	open	Remark 39.2	-	unitary-galois-lattice-data,unitary-sign-lattice-h1,unitary-continuous-h1-equiv-pullback	Identify the actual quadratic Galois quotient and sign lattice before applying the mod-two H¹ computation
 unitary-h2-local-application	paper	open	§8	-	unitary-galois-lattice-data,unitary-h2-local-restriction-eq-zero-iff	Construct local decomposition quotients and continuous H²/Brauer comparison for the actual Galois action
+hom-lmj-lintegral	lemma	checked	§13 local metric law	Manin.hom_lmj_lintegral	-	Local metric-Jacobian support: lintegral
+hom-lmj-ratio-pos	lemma	checked	§13 local metric law	Manin.hom_lmj_ratio_pos	-	Local metric-Jacobian support: ratio pos
+hom-lmj-map	lemma	checked	§13 local metric law	Manin.hom_lmj_map	hom-lmj-lintegral,hom-lmj-ratio-pos	Local metric-Jacobian support: map
+hom-lmj-log	lemma	checked	§13 local metric law	Manin.hom_lmj_log	hom-lmj-ratio-pos	Local metric-Jacobian support: log
+hom-lmj-metric	reduction	checked	§13 local metric law	Manin.hom_lmj_metric	hom-lmj-ratio-pos,hom-lmj-map,hom-lmj-log	Derive the metric-measure transformation law from tangent frames and coordinate change of variables
+hom-lmj-det-mul	lemma	checked	§13 local metric law	Manin.hom_lmj_det_mul	-	Local metric-Jacobian support: det mul
+hom-lmj-det-one	lemma	checked	§13 local metric law	Manin.hom_lmj_det_one	-	Local metric-Jacobian support: det one
+hom-lmj-det-ne	lemma	checked	§13 local metric law	Manin.hom_lmj_det_ne	hom-lmj-det-mul,hom-lmj-det-one	Local metric-Jacobian support: det ne
+hom-lmj-smooth	reduction	checked	§13 local metric law	Manin.hom_lmj_smooth	hom-lmj-metric	Derive the transformation law from a differentiable action with a supplied change-of-variables law
+hom-lmj-real	reduction	checked	§13 local metric law	Manin.hom_lmj_real	hom-lmj-smooth	Derive the local transformation law for a differentiable real action on a measurable orbit
+hom-lmj-abs-unit	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_unit	-	Local metric-Jacobian support: abs unit
+hom-lmj-abs-nonneg	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_nonneg	hom-lmj-abs-unit	Local metric-Jacobian support: abs nonneg
+hom-lmj-abs-pos	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_pos	hom-lmj-abs-nonneg	Local metric-Jacobian support: abs pos
+hom-lmj-abs-smul	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_smul	hom-lmj-abs-unit	Local metric-Jacobian support: abs smul
+hom-lmj-abs-ball	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_ball	hom-lmj-abs-smul	Local metric-Jacobian support: abs ball
+hom-lmj-abs-mono	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_mono	hom-lmj-abs-nonneg,hom-lmj-abs-ball	Local metric-Jacobian support: abs mono
+hom-lmj-abs-one-lt	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_one_lt	hom-lmj-abs-nonneg,hom-lmj-abs-ball	Local metric-Jacobian support: abs one lt
+hom-lmj-abs-le-one	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_le_one	hom-lmj-abs-mono,hom-lmj-abs-one-lt	Local metric-Jacobian support: abs le one
+hom-lmj-abs-measurable	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_measurable	hom-lmj-abs-nonneg,hom-lmj-abs-ball	Local metric-Jacobian support: abs measurable
+hom-lmj-abs-real	lemma	checked	§13 local metric law	Manin.hom_lmj_abs_real	hom-lmj-abs-nonneg,hom-lmj-abs-ball	Local metric-Jacobian support: abs real
+hom-lmj-affine	lemma	checked	§13 local metric law	Manin.hom_lmj_affine	hom-lmj-abs-smul	Local metric-Jacobian support: affine
+hom-lmj-plane	lemma	checked	§13 local metric law	Manin.hom_lmj_plane	hom-lmj-abs-nonneg,hom-lmj-abs-mono,hom-lmj-affine	Local metric-Jacobian support: plane
+hom-lmj-moebius	reduction	checked	§13 local metric law	Manin.hom_lmj_moebius	hom-lmj-abs-nonneg,hom-lmj-abs-pos,hom-lmj-abs-le-one,hom-lmj-abs-measurable,hom-lmj-affine,hom-lmj-plane	Prove local-field change of variables for a determinant-one Möbius transformation
+hom-lmj-moebius-deriv	lemma	checked	§13 local metric law	Manin.hom_lmj_moebius_deriv	-	Local metric-Jacobian support: moebius deriv
+hom-lmj-det	lemma	checked	§13 local metric law	Manin.hom_lmj_det	-	Local metric-Jacobian support: det
+hom-lmj-row-one	lemma	checked	§13 local metric law	Manin.hom_lmj_row_one	-	Local metric-Jacobian support: row one
+hom-lmj-row-mul	lemma	checked	§13 local metric law	Manin.hom_lmj_row_mul	-	Local metric-Jacobian support: row mul
+hom-lmj-row-smul	lemma	checked	§13 local metric law	Manin.hom_lmj_row_smul	-	Local metric-Jacobian support: row smul
+hom-lmj-row-ne	lemma	checked	§13 local metric law	Manin.hom_lmj_row_ne	hom-lmj-row-one,hom-lmj-row-mul	Local metric-Jacobian support: row ne
+hom-lmj-base-ne	lemma	checked	§13 local metric law	Manin.hom_lmj_base_ne	-	Local metric-Jacobian support: base ne
+hom-lmj-chart-ne	lemma	checked	§13 local metric law	Manin.hom_lmj_chart_ne	-	Local metric-Jacobian support: chart ne
+hom-lmj-fiber	lemma	checked	§13 local metric law	Manin.hom_lmj_fiber	-	Local metric-Jacobian support: fiber
+hom-lmj-orbit-mul	lemma	checked	§13 local metric law	Manin.hom_lmj_orbit_mul	hom-lmj-row-mul	Local metric-Jacobian support: orbit mul
+hom-lmj-section	lemma	checked	§13 local metric law	Manin.hom_lmj_section	-	Local metric-Jacobian support: section
+hom-lmj-orbit-surjective	lemma	checked	§13 local metric law	Manin.hom_lmj_orbit_surjective	hom-lmj-section	Local metric-Jacobian support: orbit surjective
+hom-lmj-entry	lemma	checked	§13 local metric law	Manin.hom_lmj_entry	-	Local metric-Jacobian support: entry
+hom-lmj-measurable-group	lemma	checked	§13 local metric law	Manin.hom_lmj_measurable_group	-	Local metric-Jacobian support: measurable group
+hom-lmj-measurable-line	lemma	checked	§13 local metric law	Manin.hom_lmj_measurable_line	-	Local metric-Jacobian support: measurable line
+hom-lmj-measurable-mk	lemma	checked	§13 local metric law	Manin.hom_lmj_measurable_mk	-	Local metric-Jacobian support: measurable mk
+hom-lmj-row-measurable	lemma	checked	§13 local metric law	Manin.hom_lmj_row_measurable	-	Local metric-Jacobian support: row measurable
+hom-lmj-move-measurable	lemma	checked	§13 local metric law	Manin.hom_lmj_move_measurable	hom-lmj-row-ne,hom-lmj-measurable-line,hom-lmj-measurable-mk,hom-lmj-row-measurable	Local metric-Jacobian support: move measurable
+hom-lmj-orbit-measurable	lemma	checked	§13 local metric law	Manin.hom_lmj_orbit_measurable	hom-lmj-entry,hom-lmj-measurable-mk	Local metric-Jacobian support: orbit measurable
+hom-lmj-section-measurable	lemma	checked	§13 local metric law	Manin.hom_lmj_section_measurable	hom-lmj-measurable-group,hom-lmj-measurable-line	Local metric-Jacobian support: section measurable
+hom-lmj-borel-measurable	lemma	checked	§13 local metric law	Manin.hom_lmj_borel_measurable	hom-lmj-entry	Local metric-Jacobian support: borel measurable
+hom-lmj-line-measure	lemma	checked	§13 local metric law	Manin.hom_lmj_line_measure	hom-lmj-chart-ne	Local metric-Jacobian support: line measure
+hom-lmj-line-height	lemma	checked	§13 local metric law	Manin.hom_lmj_line_height	-	Local metric-Jacobian support: line height
+hom-lmj-height-deriv	lemma	checked	§13 local metric law	Manin.hom_lmj_height_deriv	hom-lmj-moebius-deriv,hom-lmj-det,hom-lmj-line-height	Local metric-Jacobian support: height deriv
+hom-lmj-line-metric	reduction	checked	§13 local metric law	Manin.hom_lmj_line_metric	hom-lmj-metric,hom-lmj-chart-ne,hom-lmj-orbit-surjective,hom-lmj-line-measure,hom-lmj-line-height	Prove the local metric-measure law for the projective-line SL2 model
+hom-lmj-line-shift	lemma	checked	§13 local metric law	Manin.hom_lmj_line_shift	hom-lmj-abs-pos,hom-lmj-det,hom-lmj-row-ne,hom-lmj-base-ne	Local metric-Jacobian support: line shift
+hom-lmj-line-invariant	reduction	checked	§13 local metric law	Manin.hom_lmj_line_invariant	hom-lmj-chart-ne,hom-lmj-fiber,hom-lmj-section,hom-lmj-orbit-surjective,hom-lmj-entry,hom-lmj-orbit-measurable,hom-lmj-section-measurable,hom-lmj-borel-measurable,hom-lmj-line-metric,hom-lmj-measurable-mul-instance,hom-lmj-measurable-inv-instance,hom-rhd-right-invariant,hom-rhd-subgroup-mul,hom-rhd-metric-shift	Prove right invariance of exp(+height) times local orbit and stabilizer measures
+hom-lmj-density-nonconstant	lemma	checked	§13 local metric law	Manin.hom_lmj_density_nonconstant	hom-lmj-abs-one-lt	Local metric-Jacobian support: density nonconstant
+hom-lmj-character-nontrivial	lemma	checked	§13 local metric law	Manin.hom_lmj_character_nontrivial	hom-lmj-abs-one-lt	Local metric-Jacobian support: character nontrivial
+hom-lmj-max-norm	lemma	checked	§13 local metric law	Manin.hom_lmj_max_norm	hom-lmj-abs-nonneg,hom-lmj-abs-pos,hom-lmj-abs-measurable	Local metric-Jacobian support: max norm
+hom-lmj-max-metric	lemma	checked	§13 local metric law	Manin.hom_lmj_max_metric	hom-lmj-line-metric,hom-lmj-max-norm	Local metric-Jacobian support: max metric
+hom-lmj-test-set	lemma	checked	§13 local metric law	Manin.hom_lmj_test_set	hom-lmj-abs-mono,hom-lmj-abs-one-lt,hom-lmj-abs-le-one,hom-lmj-max-norm	Local metric-Jacobian support: test set
+hom-lmj-density-eq	lemma	checked	§13 local metric law	Manin.hom_lmj_density_eq	-	Local metric-Jacobian support: density eq
+hom-lmj-test	lemma	checked	§13 local metric law	Manin.hom_lmj_test	hom-lmj-map,hom-lmj-abs-one-lt,hom-lmj-orbit-mul,hom-lmj-orbit-surjective,hom-lmj-line-measure,hom-lmj-max-norm,hom-lmj-test-set,hom-lmj-density-eq	Local metric-Jacobian support: test
+hom-lmj-reversed-sign	reduction	checked	§13 local metric law	Manin.hom_lmj_reversed_sign	hom-lmj-log,hom-lmj-orbit-surjective,hom-lmj-line-height,hom-lmj-max-norm,hom-lmj-test	Refute the wrong-sign metric law in a positive-measure local model
+hom-lmj-reversed-inverse	reduction	checked	§13 local metric law	Manin.hom_lmj_reversed_inverse	hom-lmj-log,hom-lmj-orbit-surjective,hom-lmj-line-height,hom-lmj-max-norm,hom-lmj-test	Refute the wrong-inverse metric law in a positive-measure local model
+deep-filter-eq-generators	lemma	checked	Theorem 14.4 application	Manin.deepFilter_eq_generators	deep-generators	Identify deepFilter for a finite cone with the finite infimum of generator evaluation filters
+deep-filter-countably-generated	reduction	checked	Theorem 14.4 application	Manin.deepFilter_isCountablyGenerated	deep-filter-eq-generators	Prove countable generation of the deep escape filter under explicit finite nonzero cone generators
+hom-lmj-measurable-mul-instance	lemma	checked	§13 local metric law	Manin.instMeasurableMul₂SpecialLinearGroupFinOfNatNat_manin	hom-lmj-measurable-group,hom-lmj-entry	Entrywise measurability of multiplication on the SL2 local model
+hom-lmj-measurable-inv-instance	lemma	checked	§13 local metric law	Manin.instMeasurableInvSpecialLinearGroupFinOfNatNatOfMeasurableNeg_manin	hom-lmj-measurable-group,hom-lmj-entry	Entrywise measurability of inversion on the SL2 local model

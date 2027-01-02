@@ -58,7 +58,7 @@ def validate():
             r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", code, re.M))
         for n in re.findall(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", code, re.M):
             names.update({f"Manin.{n}.ext", f"Manin.{n}.ext_iff"})
-    # Anonymous typeclass instances in the explicit Haar model acquire compiler names.
+    # Anonymous typeclass instances in the explicit Haar and local Jacobian models acquire compiler names.
     # Keep their checked proof names here so plan validation agrees with the kernel audit.
     names.update({
         "Manin.instT2SpaceHomRhdSol",
@@ -78,6 +78,8 @@ def validate():
         "Manin.instMeasurableInvSubtypeHomRhdSolMemSubgroupHomRhdSolStab",
         "Manin.instIsFiniteMeasureOnCompactsHomRhdSolHomRhdSolHaar",
         "Manin.instSigmaFiniteHomRhdSolHomRhdSolHaar",
+        "Manin.instMeasurableMul₂SpecialLinearGroupFinOfNatNat_manin",
+        "Manin.instMeasurableInvSpecialLinearGroupFinOfNatNatOfMeasurableNeg_manin",
     })
     todo = ["Manin"]
     while todo:

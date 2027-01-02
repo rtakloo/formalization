@@ -990,6 +990,7 @@ import Manin.HomStabilizerCharacterMeasure
 import Manin.HomRationalOrbitBridge
 import Manin.HomOrbitHeightCompatibility
 import Manin.HomRightHaarDisintegration
+import Manin.HomLocalMetricJacobian
 import Manin.UnitaryResidueCharacters
 import Manin.UnitarySelectedArithmetic
 import Manin.UnitaryContactParam
@@ -1004,3 +1005,4 @@ import Manin.UnitaryMixReindex
 import Manin.UnitaryMarkFinalCollision
 import Manin.UnitaryMixCosetUnfold
 import Manin.UnitaryMarkFinalSupport
+import Manin.DeepFilterCountable
