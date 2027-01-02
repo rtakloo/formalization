@@ -4249,7 +4249,17 @@ entropy-arith-step-correct	lemma	checked	§30	Manin.Replay.Arithmetic.step_corre
 entropy-arith-passive	lemma	checked	§30	Manin.Replay.Arithmetic.passive	-	Passive tagged leaves read the stored local reductions without insertion
 entropy-arith-replay	reduction	checked	§30	Manin.Replay.Arithmetic.arithmetic_replay	entropy-replay-finite,entropy-replay-stage-replay	Replay theorem for the constructed total local insertion rule
 entropy-arith-union	reduction	checked	Proposition 30.2	Manin.Replay.Arithmetic.arithmetic_union	entropy-replay-union,entropy-arith-replay	Finite stage bound for the constructed total local insertion rule and normalized input law
-entropy-record-actual-application	data	open	Proposition 30.2	-	entropy-arith-union,entropy-arith-step-correct,entropy-replay-next-prob	Identify actual rational frame insertion, exact coarse and fine record labels, block laws and stage views with the constructed rule and sample
+entropy-record-actual-application	data	open	Proposition 30.2	-	entropy-arith-union,entropy-arith-step-correct,entropy-replay-next-prob,entropy-canonical-family-law,entropy-canonical-family-obs	Identify actual rational frame insertion, exact coarse and fine record labels, block laws and stage views with the constructed rule and sample
+entropy-canonical-indices	lemma	checked	§30	Manin.Replay.Canonical.indices	-	Every direct split preserves the sum of current and later indices
+entropy-canonical-family-indices	lemma	checked	§30	Manin.Replay.Canonical.family_indices	entropy-canonical-indices	The b-th zero-based stage has current index b plus one and B minus b minus one later indices
+entropy-canonical-ordinal	lemma	checked	§30	Manin.Replay.Canonical.ordinal	entropy-canonical-family-indices	Recover the manuscript stage number from the canonical current index
+entropy-canonical-obstruction	lemma	checked	§30	Manin.Replay.Canonical.obstruction	entropy-canonical-indices	Show the alternative requested zero-based current index conflicts with the split invariant
+entropy-canonical-observed	lemma	checked	§30	Manin.Replay.Canonical.observed	entropy-nested-finite	Read the observed value along only the direct continuation and prior direct transitions
+entropy-canonical-family-obs	lemma	checked	§30	Manin.Replay.Canonical.family_obs	entropy-canonical-observed	Every canonical stage observation comes from the original direct blocks
+entropy-canonical-family-weight	lemma	checked	§30	Manin.Replay.Canonical.family_weight	entropy-replay-cut-weight	Pointwise equality of common-sample mass and each canonical stage mass
+entropy-canonical-family-law	lemma	checked	§30	Manin.Replay.Canonical.family_law	entropy-canonical-family-weight,entropy-replay-cut-push,entropy-replay-stage-law	All canonical stage views are pushforwards of one initial finite sample
+entropy-canonical-pool-nn	lemma	checked	§30	Manin.Replay.Canonical.pool_nn	entropy-replay-next-nonneg,entropy-law-product,entropy-sample-nonneg	Nonnegative initial and block weights give a nonnegative common sample
+entropy-canonical-pool-one	lemma	checked	§30	Manin.Replay.Canonical.pool_one	entropy-replay-next-prob,entropy-law-product,entropy-sample-normalized	Normalized initial and block weights give unit common-sample mass
 hom-rmj-adelic-measurable	data	checked	§13	Manin.homRmjAdelicMeasurable	hom-rmj-quadric-measurable	Measurable-space instance on restricted adelic quadric points
 hom-rmj-completion-field	data	checked	§13	Manin.homRmjCompletionField	hom-ohc-completion-field	Normed field instance for each number-field completion
 hom-rmj-completion-proper	lemma	checked	§13	Manin.homRmjCompletionProper	hom-ohc-completion-field,hom-rmj-completion-field,hom-rmj-finite-proper	Proper-space instance for each number-field completion
