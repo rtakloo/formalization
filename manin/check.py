@@ -31,7 +31,7 @@ def declared_names(code):
             continue
         theorem = re.match(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", line)
         definition = re.match(r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", line)
-        instance = re.match(r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", line)
+        instance = re.match(r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\b", line)
         structure = re.match(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", line)
         if theorem:
             names.add(f"{prefix}.{theorem[1]}")

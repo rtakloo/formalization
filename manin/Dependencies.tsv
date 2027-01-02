@@ -2454,15 +2454,15 @@ biquad-embedding-continuous	lemma	checked	Example 9.3	Manin.biquad_embedding_con
 biquad-embedding-restrict	lemma	checked	Example 9.3	Manin.biquad_embedding_restrict	biquad-embedding-continuous	Restrict local automorphisms along an embedding of algebraic closures
 biquad-embedding-sign	lemma	checked	Example 9.3	Manin.biquad_embedding_sign	biquad-radical-sq	The rational and local radical signs agree under restriction
 biquad-local-restriction	lemma	checked	Example 9.3	Manin.biquad_local_restriction	biquad-radical-sq,biquad-embedding-restrict,biquad-embedding-sign,biquad-sign-add	Choose one continuous restriction compatible with every pair of rational radicals
-biquadCompletionCharZero	lemma	checked	Example 9.3	Manin.biquadCompletionCharZero	-	Prove characteristic zero for every rational completion
-biquad-place-continuous	lemma	checked	Example 9.3	Manin.biquad_place_continuous	biquad-local-restriction,biquadCompletionCharZero	The restriction at each rational place is continuous
-biquad-place-embedding	lemma	checked	Example 9.3	Manin.biquad_place_embedding	biquad-local-restriction,biquadCompletionCharZero	The chosen local restriction intertwines the actions on the whole algebraic closure
-biquad-place-image	lemma	checked	Example 9.3	Manin.biquad_place_image	biquad-radical-sq,biquad-image-mem,biquad-local-restriction,biquadCompletionCharZero	The local sign image equals the image through the rational absolute Galois group
+biquadCompletionCharZero	lemma	checked	Example 9.3	Manin.biquadCompletionCharZero	biquad-completion-field	Prove characteristic zero for every rational completion
+biquad-place-continuous	lemma	checked	Example 9.3	Manin.biquad_place_continuous	biquad-local-restriction,biquadCompletionCharZero,biquad-completion-field	The restriction at each rational place is continuous
+biquad-place-embedding	lemma	checked	Example 9.3	Manin.biquad_place_embedding	biquad-local-restriction,biquadCompletionCharZero,biquad-completion-field	The chosen local restriction intertwines the actions on the whole algebraic closure
+biquad-place-image	lemma	checked	Example 9.3	Manin.biquad_place_image	biquad-radical-sq,biquad-image-mem,biquad-local-restriction,biquadCompletionCharZero,biquad-completion-field	The local sign image equals the image through the rational absolute Galois group
 biquad-rational-surjective	reduction	checked	Example 9.3	Manin.biquad_rational_surjective	biquad-radical-sq,biquad-image-card,biquad-image-top-iff,biquad-distinct-primes-degree,biquad-image-mem	The global Galois group realizes all sign changes for distinct rational primes
-biquad-rational-rows	reduction	checked	Example 9.3	Manin.biquad_rational_rows	biquad-place-continuous,biquad-rational-surjective,biquad-picard-two,biquad-global-kernel-two,biquad-vanishing-card,biquad-place-image,biquad-pull-bijective	Compute the continuous Picard order and the boundary and localization kernels
-biquad-global-rows	reduction	checked	Example 9.3	Manin.biquad_global_rows	biquad-place-continuous,biquad-rational-rows,biquad-places-first,biquad-places-second	The two localization kernels have orders one and two in the continuous boundary model
-biquad-evaluation-order	lemma	checked	Example 9.3	Manin.biquad_evaluation_order	biquad-place-continuous	Compare the evaluation kernel with local vanishing using the restriction diagram
-biquad-detection	reduction	checked	Example 9.3	Manin.biquad_detection	biquad-rational-rows,tor-eval-surj,tor-eval-order,biquad-evaluation-order	Count the Brauer classes and detected characters from the cochain and evaluation comparisons
+biquad-rational-rows	reduction	checked	Example 9.3	Manin.biquad_rational_rows	biquad-place-continuous,biquad-rational-surjective,biquad-picard-two,biquad-global-kernel-two,biquad-vanishing-card,biquad-place-image,biquad-pull-bijective,biquad-completion-field	Compute the continuous Picard order and the boundary and localization kernels
+biquad-global-rows	reduction	checked	Example 9.3	Manin.biquad_global_rows	biquad-place-continuous,biquad-rational-rows,biquad-places-first,biquad-places-second,biquad-completion-field	The two localization kernels have orders one and two in the continuous boundary model
+biquad-evaluation-order	lemma	checked	Example 9.3	Manin.biquad_evaluation_order	biquad-place-continuous,biquad-completion-field	Compare the evaluation kernel with local vanishing using the restriction diagram
+biquad-detection	reduction	checked	Example 9.3	Manin.biquad_detection	biquad-rational-rows,tor-eval-surj,tor-eval-order,biquad-evaluation-order,biquad-completion-field	Count the Brauer classes and detected characters from the cochain and evaluation comparisons
 biquad-table	lemma	checked	Example 9.3	Manin.biquad_table	biquad-classes-two,biquad-kernel-of-full,biquad-kernel-of-proper	Derive the numerical table from the shifted kernel comparisons
 biquad-brauer-all	lemma	checked	Example 9.3	Manin.biquad_brauer_all	tor-dense	Trivial detected character group gives the whole Brauer set
 biquad-brauer-proper	lemma	checked	Example 9.3	Manin.biquad_brauer_proper	tor-dense	Two detected characters give a single nontrivial equation and a proper Brauer set
@@ -2501,7 +2501,7 @@ biquad-toric-parameter	lemma	checked	Example 9.3	Manin.biquad_toric_parameter	bi
 biquad-pairing-order	lemma	checked	Example 9.3	Manin.biquad_pairing_order	-	A finite group has the same order as a group identified with its character dual
 biquad-group-two	lemma	checked	Example 9.3	Manin.biquad_group_two	-	Identify any abelian group of order two with the integers modulo two
 biquad-not-dense	lemma	checked	Example 9.3	Manin.biquad_not_dense	-	Reciprocity and properness of the Brauer set obstruct density of rational points
-biquad-conclusion	reduction	checked	Example 9.3	Manin.biquad_conclusion	biquad-detection,biquad-pairing-order,biquad-evaluation-order,biquad-rational-rows,biquad-brauer-proper,biquad-not-dense,biquad-group-two,biquad-brauer-all	Use the continuous localization calculation to derive both rows and the conclusions on adelic points under the stated comparisons
+biquad-conclusion	reduction	checked	Example 9.3	Manin.biquad_conclusion	biquad-detection,biquad-pairing-order,biquad-evaluation-order,biquad-rational-rows,biquad-brauer-proper,biquad-not-dense,biquad-group-two,biquad-brauer-all,biquad-completion-field	Use the continuous localization calculation to derive both rows and the conclusions on adelic points under the stated comparisons
 unitary-exceptional-decay	lemma	checked	§19	Manin.unitary_exceptional_decay	-	Bound a fixed exceptional power by x divided by log squared
 unitary-cheb-decay	lemma	checked	§19	Manin.unitary_cheb_decay	-	Bound the exponential error for a fixed positive degree
 unitary-scale-top	lemma	checked	§19	Manin.unitary_scale_top	-	Growth of x divided by log squared
@@ -4160,7 +4160,7 @@ hom-cheight-bounded	reduction	checked	Proposition 15.1	Manin.hom_height_smoothed
 hom-cheight-model	reduction	checked	Proposition 15.1	Manin.hom_model_height_mean	hom-height-model,hom-cheight-orbit-mean,hom-real-equidistribution,hom-measurable-lift,hom-period-inputs,hom-period-model,hom-brauer-data,hom-brauer-orbits,volume-ramified,adelic-data	The unfolded sum with quotient periods against the comparison mean
 entropy-attained-projection	lemma	checked	§30	Manin.entropy_attained_projection_eq	-	A fine label constant on every attained coarse fiber agrees with its representative-selected projection
 entropy-attained-factorization	lemma	checked	§30	Manin.entropy_attained_fiber_factorization	entropy-attained-projection	Factor the fine label through the attained coarse labels under explicit fiber invariance
-entropy-attained-excess	lemma	checked	§30	Manin.entropy_attained_fiber_excess_mono	entropy-attained-factorization,entropy-refinement	Finite excess monotonicity for strictly positive weights after constructing the attained projection
+entropy-attained-excess	lemma	checked	§30	Manin.entropy_attained_fiber_excess_mono	entropy-attained-factorization,entropy-refinement,entropy-attained-label-fintype	Finite excess monotonicity for strictly positive weights after constructing the attained projection
 entropy-attained-positive-support	reduction	checked	§30	Manin.entropy_attained_positive_support_excess_mono	entropy-attained-excess,entropy-excess-positive-support	Restrict a nonnegative finite law to positive support and compare excess using only attained coarse labels
 unitary-actual-mix-frames-uniform	reduction	checked	§35	Manin.unitary_actual_mix_frames_uniform	unitary-actual-mix-mass,unitary-actual-mix-mesh,unitary-actual-mix-cell,unitary-volume-pos	Choose the common frame-sum mass constant before any mesh
 unitary-actual-mix-cutoff	reduction	checked	§35	Manin.unitary_actual_mix_cutoff	unitary-actual-mix-frames-uniform,unitary-actual-mix-mesh-decay,unitary-mark-mesh-exists	Conditional fixed-cutoff centered mixing limit from exact actual finite sums and uniform cell estimates
@@ -4200,18 +4200,18 @@ unitary-mark-final-support-collision	reduction	checked	§§32,34	Manin.unitary_m
 unitary-final-support-collision-norm	lemma	checked	§34	Manin.unitary_final_support_collision_norm	-	Specialize excluded-support collision to the residual norm product
 unitary-final-excluded-support	data	open	§§32,34	-	geometry,unitary-mark-final-support-collision	Construct a positive support integer fixed across each final-cell fiber, covering excluded primes and frame denominators with a uniform exp(D L) bound; also prove the geometric support and depth applications
 entropy-tail-read	lemma	checked	§30	Manin.entropy_tail_read	entropy-auxiliary-leaf-once,entropy-auxiliary-pack-flatten,entropy-auxiliary-flatten-pack	Read the indexed tail at the path occupying a given leaf position
-entropy-tail-product	lemma	checked	§30	Manin.entropy_tail_product	entropy-tail-read,entropy-auxiliary-flatten-factors	Preserve the ordered recursive auxiliary-list product under indexed-tail transport
-entropy-tail-sum	lemma	checked	§30	Manin.entropy_tail_sum	entropy-tail-product	Reindex an arbitrary finite weighted observable from nested lists to indexed tails
+entropy-tail-product	lemma	checked	§30	Manin.entropy_tail_product	entropy-tail-read,entropy-auxiliary-flatten-factors,entropy-leaf-finite	Preserve the ordered recursive auxiliary-list product under indexed-tail transport
+entropy-tail-sum	lemma	checked	§30	Manin.entropy_tail_sum	entropy-tail-product,entropy-nested-finite	Reindex an arbitrary finite weighted observable from nested lists to indexed tails
 entropy-law-integers	lemma	checked	§30	Manin.entropy_law_integers	entropy-tail-read	The auxiliary-law equivalence leaves the later integer vector unchanged
 entropy-law-product	lemma	checked	§30	Manin.entropy_law_product	entropy-tail-product,entropy-law-integers	Preserve all copied-list factors and the separate later-integer factor
-entropy-law-sum	lemma	checked	§30	Manin.entropy_law_sum	entropy-law-product	Reindex a finite weighted observable over the full auxiliary-law coordinates
+entropy-law-sum	lemma	checked	§30	Manin.entropy_law_sum	entropy-law-product,entropy-nested-finite	Reindex a finite weighted observable over the full auxiliary-law coordinates
 entropy-sample-bridge	data	checked	§30	Manin.entropySampleBridge	-	Equivalence between indexed auxiliary law and named auxiliary sample with separate later integers
 entropy-sample-coordinates	lemma	checked	§30	Manin.entropy_sample_coordinates	entropy-sample-bridge	Read every named coordinate and the separate later integers after repacking
 entropy-sample-inverse	lemma	checked	§30	Manin.entropy_sample_inverse	entropy-sample-bridge	Explicit inverse of the named auxiliary-sample repacking
 entropy-sample-mass	lemma	checked	§30	Manin.entropy_sample_mass	entropy-sample-bridge	Match indexed law mass to the named auxiliary weight and n later integer factors
 entropy-sample-nonneg	lemma	checked	§30	Manin.entropy_sample_nonneg	entropy-sample-mass	Nonnegativity of indexed sample mass from nonnegative coordinate weights
 entropy-sample-sum	lemma	checked	§30	Manin.entropy_sample_sum	entropy-sample-bridge,entropy-sample-mass	Reindex any finite real observable over the named sample and separate integers
-entropy-nested-sample-sum	lemma	checked	§30	Manin.entropy_nested_sample_sum	entropy-law-sum,entropy-sample-sum	Reindex a nested-tail observable into the named auxiliary sample
+entropy-nested-sample-sum	lemma	checked	§30	Manin.entropy_nested_sample_sum	entropy-law-sum,entropy-sample-sum,entropy-nested-finite	Reindex a nested-tail observable into the named auxiliary sample
 entropy-sample-normalized	lemma	checked	§30	Manin.entropy_sample_normalized	entropy-sample-sum,entropy-auxiliary-weight-sum	Unit mass of the indexed sample under positive stage count and normalized finite coordinate weights
 entropy-sample-collision	lemma	checked	§30	Manin.entropy_sample_collision	entropy-sample-mass,entropy-law-product	Distinct tagged paths with equal final values retain their separate weight factors
 entropy-law-sample-application	data	open	§30	-	entropy-sample-bridge,entropy-sample-mass,entropy-nested-sample-sum	Instantiate the named auxiliary sample as the manuscript's actual arithmetic record law and prove replay and comparison on attained inputs
@@ -4237,7 +4237,7 @@ entropy-replay-cut-push	lemma	checked	§30	Manin.Replay.Cut.push	entropy-replay-
 entropy-replay-stage-law	lemma	checked	§30	Manin.Replay.stage_law	entropy-replay-cut-push	Stage read map has the exact common-sample pushforward law
 entropy-replay-stage-replay	lemma	checked	§30	Manin.Replay.stage_replay	entropy-replay-finite	Finite-image replay discharges the stage replay premise
 entropy-replay-union	reduction	checked	Proposition 30.2	Manin.Replay.replay_union	entropy-replay-stage-law,entropy-replay-stage-replay,entropy-gain-union	Finite common-sample stage union for constructed replay records
-entropy-replay-next-prob	lemma	checked	§30	Manin.Replay.next_probability	entropy-replay-split-mass,entropy-tail-sum	Normalized weights remain normalized after one direct-tail cut
+entropy-replay-next-prob	lemma	checked	§30	Manin.Replay.next_probability	entropy-replay-split-mass,entropy-tail-sum,entropy-nested-finite	Normalized weights remain normalized after one direct-tail cut
 entropy-replay-next-nonneg	lemma	checked	§30	Manin.Replay.next_nonneg	entropy-replay-move-mass,entropy-tail-product	Nonnegative raw weights remain nonnegative after one cut
 entropy-arith-live-mul	lemma	checked	§30	Manin.Replay.Arithmetic.live_mul	-	Accurate live local coordinates remain accurate under padded multiplication
 entropy-arith-target-eq	lemma	checked	§30	Manin.Replay.Arithmetic.target_eq	-	Kernel-fixed local residues determine the target coset at good blocks
@@ -4250,6 +4250,73 @@ entropy-arith-passive	lemma	checked	§30	Manin.Replay.Arithmetic.passive	-	Passi
 entropy-arith-replay	reduction	checked	§30	Manin.Replay.Arithmetic.arithmetic_replay	entropy-replay-finite,entropy-replay-stage-replay	Replay theorem for the constructed total local insertion rule
 entropy-arith-union	reduction	checked	Proposition 30.2	Manin.Replay.Arithmetic.arithmetic_union	entropy-replay-union,entropy-arith-replay	Finite stage bound for the constructed total local insertion rule and normalized input law
 entropy-record-actual-application	data	open	Proposition 30.2	-	entropy-arith-union,entropy-arith-step-correct,entropy-replay-next-prob	Identify actual rational frame insertion, exact coarse and fine record labels, block laws and stage views with the constructed rule and sample
+hom-rmj-adelic-measurable	data	checked	§13	Manin.homRmjAdelicMeasurable	hom-rmj-quadric-measurable	Measurable-space instance on restricted adelic quadric points
+hom-rmj-completion-field	data	checked	§13	Manin.homRmjCompletionField	hom-ohc-completion-field	Normed field instance for each number-field completion
+hom-rmj-completion-proper	lemma	checked	§13	Manin.homRmjCompletionProper	hom-ohc-completion-field,hom-rmj-completion-field,hom-rmj-finite-proper	Proper-space instance for each number-field completion
+hom-rmj-finite-proper	lemma	checked	§13	Manin.homRmjFiniteProper	vchart-ball,vchart-place-compact	Proper-space instance at a finite place
+hom-rmj-places-countable	lemma	checked	§13	Manin.homRmjPlacesCountable	places-countable	Countability of the number-field place index
+hom-rmj-quadric-finite	lemma	checked	§13	Manin.homRmjQuadricFinite	hom-rmj-line-finite,hom-rmj-line-measurable,hom-rmj-quadric-measurable	Finite-measure instance for the local quadric metric measure
+hom-rmj-quadric-measurable	data	checked	§13	Manin.homRmjQuadricMeasurable	-	Measurable-space instance on local quadric points
+hom-rmj-abs-digits	lemma	checked	§13	Manin.hom_rmj_abs_digits	hom-lmj-abs-ball,hom-lmj-abs-mono,hom-lmj-abs-nonneg	Checked hom rmj abs digits step in the §13 restricted product metric model
+hom-rmj-abs-finite	lemma	checked	§13	Manin.hom_rmj_abs_finite	hom-rmj-abs-digits,hom-rmj-finite-proper,vchart-generator,vchart-norm,vchart-residue	Checked hom rmj abs finite step in the §13 restricted product metric model
+hom-rmj-abs-isometry	lemma	checked	§13	Manin.hom_rmj_abs_isometry	hom-lmj-abs-ball,hom-lmj-abs-nonneg	Checked hom rmj abs isometry step in the §13 restricted product metric model
+hom-rmj-abs-lt-one	lemma	checked	§13	Manin.hom_rmj_abs_lt_one	hom-lmj-abs-one-lt,hom-lmj-abs-pos	Checked hom rmj abs lt one step in the §13 restricted product metric model
+hom-rmj-abs-number-field	lemma	checked	§13	Manin.hom_rmj_abs_number_field	hom-ohc-completion-field,hom-rmj-abs-finite,hom-rmj-abs-isometry,hom-rmj-completion-field,hom-rmj-completion-proper,hom-rmj-finite-proper	Checked hom rmj abs number field step in the §13 restricted product metric model
+hom-rmj-act-entry	lemma	checked	§13	Manin.hom_rmj_act_entry	hom-ohc-quadric-act,hom-ohc-quadric-action	Checked hom rmj act entry step in the §13 restricted product metric model
+hom-rmj-act-measurable	lemma	checked	§13	Manin.hom_rmj_act_measurable	hom-ohc-quadric-action,hom-rmj-act-entry,hom-rmj-entry,hom-rmj-measurable-quadric,hom-rmj-quadric-measurable	Checked hom rmj act measurable step in the §13 restricted product metric model
+hom-rmj-act-surjective	lemma	checked	§13	Manin.hom_rmj_act_surjective	-	Checked hom rmj act surjective step in the §13 restricted product metric model
+hom-rmj-adelic-exists	reduction	checked	§13	Manin.hom_rmj_adelic_exists	hom-rmj-adelic-measurable,hom-rmj-exists,hom-rmj-integral-measurable,hom-rmj-integral-ne-zero,hom-rmj-integral-set,hom-rmj-quadric-finite,hom-rmj-quadric-measurable	Construct nonzero adelic quadric measure with chosen local integral normalizers
+hom-rmj-adelic-metric	reduction	checked	§13	Manin.hom_rmj_adelic_metric	hom-ohc-adelic-action,hom-ohc-base-map,hom-ohc-quadric-action,hom-ohc-quadric-boundary-finite,hom-rmj-adelic-measurable,hom-rmj-base-surjective,hom-rmj-integral-measurable,hom-rmj-integral-set,hom-rmj-quadric-finite,hom-rmj-quadric-measurable,hom-rmj-quadric-metric,hom-rmj-quadric-units,hom-rmj-restricted,hom-rmj-smul	Adelic quadric metric transformation law under explicit local normalization
+hom-rmj-adelic-ne-zero	lemma	checked	§13	Manin.hom_rmj_adelic_ne_zero	hom-ohc-quadric-action,hom-rmj-adelic-measurable,hom-rmj-quadric-finite,hom-rmj-quadric-measurable,hom-rmj-test-set	Checked hom rmj adelic ne zero step in the §13 restricted product metric model
+hom-rmj-base-surjective	lemma	checked	§13	Manin.hom_rmj_base_surjective	hom-ohc-quadric-action,hom-qoh-transitive	Checked hom rmj base surjective step in the §13 restricted product metric model
+hom-rmj-chart-measurable	lemma	checked	§13	Manin.hom_rmj_chart_measurable	hom-rmj-chart-val,hom-rmj-measurable-quadric,hom-rmj-quadric-measurable	Checked hom rmj chart measurable step in the §13 restricted product metric model
+hom-rmj-chart-move	lemma	checked	§13	Manin.hom_rmj_chart_move	hom-ohc-quadric-action,hom-rmj-act-entry,hom-rmj-chart-val,hom-rmj-move-ne,hom-rmj-move-sub	Checked hom rmj chart move step in the §13 restricted product metric model
+hom-rmj-chart-val	lemma	checked	§13	Manin.hom_rmj_chart_val	-	Checked hom rmj chart val step in the §13 restricted product metric model
+hom-rmj-density-product	lemma	checked	§13	Manin.hom_rmj_density_product	hom-rmj-height-finite	Checked hom rmj density product step in the §13 restricted product metric model
+hom-rmj-diagonal-null	lemma	checked	§13	Manin.hom_rmj_diagonal_null	-	Checked hom rmj diagonal null step in the §13 restricted product metric model
+hom-rmj-entry	lemma	checked	§13	Manin.hom_rmj_entry	hom-rmj-quadric-measurable	Checked hom rmj entry step in the §13 restricted product metric model
+hom-rmj-exists	reduction	checked	§13	Manin.hom_rmj_exists	hom-rmj-piece-box,hom-rmj-proj-measurable,hom-rmj-stage-cover,hom-rmj-stage-measurable	Construct restricted product measure from normalized finite local measures
+hom-rmj-exponent	lemma	checked	§13	Manin.hom_rmj_exponent	hom-ohc-adelic-action,hom-ohc-split-symm	Identify the model exponent with twice its first height coordinate
+hom-rmj-ext	lemma	checked	§13	Manin.hom_rmj_ext	hom-rmj-proj-measurable,hom-rmj-stage-cover	Checked hom rmj ext step in the §13 restricted product metric model
+hom-rmj-frame-norm	lemma	checked	§13	Manin.hom_rmj_frame_norm	hom-lmj-abs-pos,hom-lmj-chart-ne,hom-lmj-max-norm,hom-ohc-quadric-action,hom-rmj-max-chart,hom-rmj-quadric-measurable,hom-rmj-scale	Checked hom rmj frame norm step in the §13 restricted product metric model
+hom-rmj-height-finite	lemma	checked	§13	Manin.hom_rmj_height_finite	-	Checked hom rmj height finite step in the §13 restricted product metric model
+hom-rmj-integral-measurable	lemma	checked	§13	Manin.hom_rmj_integral_measurable	hom-lmj-abs-measurable,hom-rmj-entry,hom-rmj-quadric-measurable	Checked hom rmj integral measurable step in the §13 restricted product metric model
+hom-rmj-integral-ne-zero	lemma	checked	§13	Manin.hom_rmj_integral_ne_zero	hom-lmj-abs-nonneg,hom-ohc-abs-neg,hom-rmj-abs-lt-one,hom-rmj-chart-val,hom-rmj-integral-measurable,hom-rmj-quadric-measurable,hom-rmj-quadric-ne-zero	Checked hom rmj integral ne zero step in the §13 restricted product metric model
+hom-rmj-integral-set	lemma	checked	§13	Manin.hom_rmj_integral_set	-	Checked hom rmj integral set step in the §13 restricted product metric model
+hom-rmj-line-finite	lemma	checked	§13	Manin.hom_rmj_line_finite	hom-lmj-abs-nonneg,hom-lmj-abs-pos,hom-lmj-moebius	Checked hom rmj line finite step in the §13 restricted product metric model
+hom-rmj-line-measurable	lemma	checked	§13	Manin.hom_rmj_line_measurable	hom-lmj-max-norm	Checked hom rmj line measurable step in the §13 restricted product metric model
+hom-rmj-max-chart	lemma	checked	§13	Manin.hom_rmj_max_chart	hom-lmj-abs-nonneg,hom-ohc-abs-neg,hom-rmj-chart-val	Checked hom rmj max chart step in the §13 restricted product metric model
+hom-rmj-max-measurable	lemma	checked	§13	Manin.hom_rmj_max_measurable	hom-lmj-abs-measurable,hom-rmj-entry,hom-rmj-quadric-measurable	Checked hom rmj max measurable step in the §13 restricted product metric model
+hom-rmj-max-pos	lemma	checked	§13	Manin.hom_rmj_max_pos	hom-lmj-abs-nonneg,hom-ohc-mat-max-pos	Checked hom rmj max pos step in the §13 restricted product metric model
+hom-rmj-measurable-quadric	lemma	checked	§13	Manin.hom_rmj_measurable_quadric	hom-rmj-quadric-measurable	Checked hom rmj measurable quadric step in the §13 restricted product metric model
+hom-rmj-move-ne	lemma	checked	§13	Manin.hom_rmj_move_ne	hom-rmj-move-sub	Checked hom rmj move ne step in the §13 restricted product metric model
+hom-rmj-move-sub	lemma	checked	§13	Manin.hom_rmj_move_sub	hom-lmj-det	Checked hom rmj move sub step in the §13 restricted product metric model
+hom-rmj-number-field	reduction	checked	§13	Manin.hom_rmj_number_field	hom-ohc-adelic-action,hom-ohc-completion-field,hom-ohc-places,hom-rmj-abs-number-field,hom-rmj-adelic-exists,hom-rmj-adelic-measurable,hom-rmj-adelic-metric,hom-rmj-adelic-ne-zero,hom-rmj-completion-field,hom-rmj-completion-proper,hom-rmj-exponent,hom-rmj-places-countable	Specific number-field quadric metric law with O(2,2) height coordinates
+hom-rmj-part-measurable	lemma	checked	§13	Manin.hom_rmj_part_measurable	-	Checked hom rmj part measurable step in the §13 restricted product metric model
+hom-rmj-pi	reduction	checked	§13	Manin.hom_rmj_pi	hom-rmj-pi-map	Finite product metric transformation law from the local density laws
+hom-rmj-pi-map	lemma	checked	§13	Manin.hom_rmj_pi_map	big-pi-density	Checked hom rmj pi map step in the §13 restricted product metric model
+hom-rmj-piece-box	lemma	checked	§13	Manin.hom_rmj_piece_box	hom-rmj-part-measurable	Checked hom rmj piece box step in the §13 restricted product metric model
+hom-rmj-proj-measurable	lemma	checked	§13	Manin.hom_rmj_proj_measurable	-	Checked hom rmj proj measurable step in the §13 restricted product metric model
+hom-rmj-quadric-frames	lemma	checked	§13	Manin.hom_rmj_quadric_frames	hom-ohc-quadric-action,hom-rmj-diagonal-null,hom-rmj-frame-norm,hom-rmj-quadric-measurable	Checked hom rmj quadric frames step in the §13 restricted product metric model
+hom-rmj-quadric-metric	reduction	checked	§13	Manin.hom_rmj_quadric_metric	hom-lmj-metric,hom-ohc-quadric-action,hom-rmj-base-surjective,hom-rmj-quadric-frames,hom-rmj-quadric-measurable	Local metric transformation law for the split quadric over a locally compact field
+hom-rmj-quadric-ne-zero	lemma	checked	§13	Manin.hom_rmj_quadric_ne_zero	hom-lmj-chart-ne,hom-lmj-max-norm,hom-rmj-chart-measurable,hom-rmj-diagonal-null,hom-rmj-quadric-measurable	Checked hom rmj quadric ne zero step in the §13 restricted product metric model
+hom-rmj-quadric-units	lemma	checked	§13	Manin.hom_rmj_quadric_units	hom-ohc-abs-neg,hom-ohc-base-act,hom-ohc-integral-inv,hom-ohc-integral-mul,hom-ohc-mat-max-one,hom-ohc-quadric-action	Integral-place orbit lift and unit-height conditions for the quadric
+hom-rmj-restricted	reduction	checked	§13	Manin.hom_rmj_restricted	hom-rhd-map-density,hom-rmj-act-surjective,hom-rmj-ext,hom-rmj-height-finite,hom-rmj-pi-map,hom-rmj-proj-measurable,hom-rmj-stage-cover,hom-rmj-stage-measurable	Derive restricted product metric law from local laws and integral-place conditions
+hom-rmj-scale	lemma	checked	§13	Manin.hom_rmj_scale	-	Checked hom rmj scale step in the §13 restricted product metric model
+hom-rmj-smul	lemma	checked	§13	Manin.hom_rmj_smul	-	Checked hom rmj smul step in the §13 restricted product metric model
+hom-rmj-stage-cover	lemma	checked	§13	Manin.hom_rmj_stage_cover	-	Checked hom rmj stage cover step in the §13 restricted product metric model
+hom-rmj-stage-measurable	lemma	checked	§13	Manin.hom_rmj_stage_measurable	-	Checked hom rmj stage measurable step in the §13 restricted product metric model
+hom-rmj-test-set	lemma	checked	§13	Manin.hom_rmj_test_set	hom-lmj-abs-le-one,hom-lmj-abs-one-lt,hom-lmj-abs-pos,hom-ohc-entry-le,hom-ohc-quadric-action,hom-rmj-act-entry,hom-rmj-act-measurable,hom-rmj-chart-val,hom-rmj-max-chart,hom-rmj-max-measurable,hom-rmj-quadric-measurable,hom-rmj-quadric-ne-zero	Checked hom rmj test set step in the §13 restricted product metric model
+hom-rmj-two-places	lemma	checked	§13	Manin.hom_rmj_two_places	hom-ohc-quadric-action,hom-rmj-quadric-measurable,hom-rmj-weights	Two-place regression detecting missing repeated and inverted densities
+hom-rmj-unique	reduction	checked	§13	Manin.hom_rmj_unique	hom-rmj-ext,hom-rmj-proj-measurable	Uniqueness of the restricted product measure from its finite stage restrictions
+hom-rmj-weights	lemma	checked	§13	Manin.hom_rmj_weights	hom-ohc-quadric-action,hom-rmj-base-surjective,hom-rmj-max-pos,hom-rmj-pi,hom-rmj-quadric-finite,hom-rmj-quadric-measurable,hom-rmj-quadric-metric,hom-rmj-test-set	Finite-place sign and multiplicity regression for metric density
+entropy-attained-label-fintype	data	checked	§30	Manin.entropyAttainedLabelFintype	-	Finite type instance for labels attained by the positive-support auxiliary sample
+biquad-completion-field	data	checked	Example 9.3	Manin.biquadCompletionField	-	Field instance for the real or p-adic completion used by the biquadratic example
+entropy-leaf-finite	data	checked	§30	Manin.entropyLeafFinite	-	Finite type instance for tagged leaves of the auxiliary tree
+entropy-nested-finite	data	checked	§30	Manin.entropyNestedFinite	-	Finite type instance for nested auxiliary trees with finite block types
+hom-rob-cocycles	data	checked	§13	Manin.homRobCocycles	-	Cocycle action instance in the rational-orbit bridge
+hom-ohc-total-scalar	data	checked	§13	Manin.homOhcTotalScalar	hom-ohc-diagonal-scalar,hom-ohc-line-scalar	Scalar action instance on the homogeneous total space
+hom-ohc-total-action	data	checked	§13	Manin.homOhcTotalAction	hom-ohc-diagonal-action,hom-ohc-line-action	Group action instance on the homogeneous total space
 hom-rational-orbits	data	open	§13	Manin.HomRationalOrbits	hom-rob-points,hom-rob-rational-orbits	Instantiate the rational orbit and stabilizer indexing for the manuscript's number-field spaces
 hom-height-match	data	open	(13.1)	Manin.HomHeightMatch	geometry,hom-linearized-bundles,hom-adelic-points,hom-ohc-height-match	Identify the manuscript's actual height coordinates with transported rational-orbit heights
 hom-unfolding-data	data	open	(13.5)	Manin.HomUnfoldingData	hom-right-haar-data,hom-period-model	Sections, fundamental domains and right Haar disintegration for each orbit
@@ -4450,9 +4517,9 @@ hom-rob-stab-stable	lemma	checked	§13	Manin.hom_rob_stab_stable	hom-rob-full-me
 hom-rob-move	lemma	checked	§13	Manin.hom_rob_move	-	Rational orbit and stabilizer bridge: hom_rob_move
 hom-rob-mem-stab	lemma	checked	§13	Manin.hom_rob_mem_stab	-	Rational orbit and stabilizer bridge: hom_rob_mem_stab
 hom-rob-smul-move	lemma	checked	§13	Manin.hom_rob_smul_move	-	Rational orbit and stabilizer bridge: hom_rob_smul_move
-hom-rob-class-eq	lemma	checked	§13	Manin.hom_rob_class_eq	hom-rob-full-mem,hom-rob-mem-stab,hom-rob-move	Rational orbit and stabilizer bridge: hom_rob_class_eq
-hom-rob-class-range	lemma	checked	§13	Manin.hom_rob_class_range	hom-rob-mem-stab,hom-rob-move,hom-rob-smul-move	Rational orbit and stabilizer bridge: hom_rob_class_range
-hom-rob-class-base	lemma	checked	§13	Manin.hom_rob_class_base	hom-rob-move	Rational orbit and stabilizer bridge: hom_rob_class_base
+hom-rob-class-eq	lemma	checked	§13	Manin.hom_rob_class_eq	hom-rob-full-mem,hom-rob-mem-stab,hom-rob-move,hom-rob-cocycles	Rational orbit and stabilizer bridge: hom_rob_class_eq
+hom-rob-class-range	lemma	checked	§13	Manin.hom_rob_class_range	hom-rob-mem-stab,hom-rob-move,hom-rob-smul-move,hom-rob-cocycles	Rational orbit and stabilizer bridge: hom_rob_class_range
+hom-rob-class-base	lemma	checked	§13	Manin.hom_rob_class_base	hom-rob-move,hom-rob-cocycles	Rational orbit and stabilizer bridge: hom_rob_class_base
 hom-rob-class-bij	reduction	checked	§13	Manin.hom_rob_class_bij	hom-rob-class-eq,hom-rob-class-range	Identify rational orbits with a cohomology kernel under supplied Galois descent data
 hom-rob-rep-class	lemma	checked	§13	Manin.hom_rob_rep_class	hom-rob-class-range	Rational orbit and stabilizer bridge: hom_rob_rep_class
 hom-rob-galois-orbits	lemma	checked	§13	Manin.hom_rob_galois_orbits	hom-rob-class-eq,hom-rob-class-range,hom-rob-rep-class,hom-rob-reps-iff	Rational orbit and stabilizer bridge: hom_rob_galois_orbits
@@ -4512,7 +4579,7 @@ hom-ohc-rational-injective	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_rational_
 hom-ohc-mat-max-almost	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_matMax_almost	hom-ohc-integral-act,hom-ohc-integral-rational,hom-ohc-mat-max-one,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_matMax_almost
 hom-ohc-max-almost	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_max_almost	hom-ohc-integral-rational,hom-ohc-le-max,hom-ohc-max-act	Orbit-height compatibility bridge: hom_ohc_max_almost
 hom-ohc-quadric-boundary-finite	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_boundary_finite	hom-ohc-log-finite,hom-ohc-mat-max-one	Orbit-height compatibility bridge: hom_ohc_quadric_boundary_finite
-hom-ohc-quadric-match	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_match	hom-ohc-adelic-action,hom-ohc-height-match,hom-ohc-quadric-action,hom-ohc-rational-injective	Prove the height identity in a constructed matrix and metric model with supplied coordinates
+hom-ohc-quadric-match	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_quadric_match	hom-ohc-adelic-action,hom-ohc-height-match,hom-ohc-quadric-action,hom-ohc-rational-injective,hom-ohc-total-action,hom-ohc-total-scalar	Prove the height identity in a constructed matrix and metric model with supplied coordinates
 hom-ohc-base-act	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_base_act	hom-ohc-quadric-act,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_base_act
 hom-ohc-base-map	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_base_map	-	Orbit-height compatibility bridge: hom_ohc_base_map
 hom-ohc-base-norm	lemma	checked	(13.1)–(13.2)	Manin.hom_ohc_base_norm	hom-ohc-abs-neg,hom-ohc-base-act,hom-ohc-le-max,hom-ohc-max-smul,hom-ohc-quadric-action	Orbit-height compatibility bridge: hom_ohc_base_norm
