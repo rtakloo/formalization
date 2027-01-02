@@ -8,6 +8,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Data.Nat.ChineseRemainder
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -812,6 +813,34 @@ theorem pgl2_cusp_counted_divisor_sum_log_bound
       (Nat.pos_of_mem_divisors he) ha₂
   · exact hcontact
   · exact hcontact_nonneg
+
+/-- A polynomial box bound on the first norm makes the logarithmic divisor
+loss uniformly smaller than any prescribed power of the box scale. The
+geometric admissible-box argument must still supply that polynomial bound. -/
+theorem pgl2_cusp_log_loss_uniform (C N η : ℝ) (hC : 0 < C)
+    (hN : 0 ≤ N) (hη : 0 < η) :
+    ∀ᶠ B : ℝ in Filter.atTop, ∀ a₁ : ℕ, 0 < a₁ →
+      (a₁ : ℝ) ≤ C * B ^ N → 1 + Real.log (a₁ : ℝ) ≤ B ^ η := by
+  let δ : ℝ := 1 / (2 * (N + 1))
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  filter_upwards [(isLittleO_log_rpow_atTop hη).bound hδ,
+    (tendsto_rpow_atTop hη).eventually (Filter.eventually_ge_atTop (2 * (1 + Real.log C))),
+    Filter.eventually_gt_atTop (1 : ℝ)] with B hlog hconst hB
+  intro a₁ ha₁ hbox
+  have hBpos : 0 < B := zero_lt_one.trans hB
+  have hBlog : 0 ≤ Real.log B := (Real.log_pos hB).le
+  rw [Real.norm_of_nonneg hBlog, Real.norm_of_nonneg (Real.rpow_nonneg hBpos.le _)] at hlog
+  have hδeq : 2 * (N + 1) * δ = 1 := by
+    dsimp [δ]
+    field_simp
+  have hsmall : 2 * (N + 1) * Real.log B ≤ B ^ η := by
+    have h := mul_le_mul_of_nonneg_left hlog (show 0 ≤ 2 * (N + 1) by positivity)
+    nlinarith [hδeq]
+  have ha₁pos : (0 : ℝ) < a₁ := by exact_mod_cast ha₁
+  have hBpow : 0 < B ^ N := Real.rpow_pos_of_pos hBpos _
+  have hlogbox := Real.log_le_log ha₁pos hbox
+  rw [Real.log_mul hC.ne' hBpow.ne', Real.log_rpow hBpos N] at hlogbox
+  nlinarith
 
 /-- On any fixed contact fiber, a uniform adjoint-minimum comparison makes
 the deep-cusp event a subset of the short-column-vector event. The frame
