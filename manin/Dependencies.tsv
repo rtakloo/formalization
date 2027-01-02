@@ -1924,3 +1924,9 @@ unitary-continuous-cocycle-pullback	lemma	checked	§8	Manin.unitary_continuous_c
 unitary-continuous-cocycle-coboundary-iff	lemma	checked	§8	Manin.unitary_continuous_cocycle_coboundary_iff	-	Reflect the same principal cocycle witness through a surjective quotient
 unitary-continuous-one-pullback-bijective	lemma	checked	§8	Manin.unitaryContinuousOnePullback_bijective	unitary-continuous-cocycle-descend	Identify finite cocycles with continuous pulled-back cocycles
 unitary-continuous-h1-equiv-pullback	reduction	checked	§8	Manin.unitaryContinuousH1Equiv_pullback	unitary-continuous-one-pullback-bijective,unitary-continuous-cocycle-coboundary-iff	Evaluate the continuous H1 quotient equivalence on finite cocycle classes
+unitary-invariant-cokernel-equiv-apply	reduction	checked	§§1,7	Manin.unitary_invariant_cokernel_equiv_apply	unitary-permutation-h1	Identify the invariant cokernel with H1 and evaluate its connecting map on every lift
+unitary-invariant-cokernel-equiv	lemma	checked	§§1,7	Manin.unitary_invariant_cokernel_equiv	unitary-invariant-cokernel-equiv-apply	Extract the invariant-cokernel linear equivalence from the lift formula
+unitary-sign-lattice-h1	reduction	checked	§39	Manin.unitary_sign_lattice_h1	-	Compute H1 of a two-element sign lattice by evaluation modulo two
+unitary-h2-inflation-eq-zero	lemma	checked	§8	Manin.unitary_h2_inflation_eq_zero	unitary-continuous-cocycle-kernel	Reflect an inflated degree-two coboundary through a compact quotient with torsion-free discrete coefficients
+unitary-h2-inflation-eq-zero-iff	reduction	checked	§8	Manin.unitary_h2_inflation_eq_zero_iff	unitary-h2-inflation-eq-zero	Characterize finite degree-two class vanishing by a continuous primitive of its inflation
+unitary-h2-local-restriction-eq-zero-iff	reduction	checked	§8	Manin.unitary_h2_local_restriction_eq_zero_iff	unitary-h2-inflation-eq-zero-iff	Apply the vanishing criterion to a specified local restricted representative

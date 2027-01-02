@@ -244,3 +244,6 @@ import Manin.UnitaryCoarseFourier
 import Manin.UnitaryLatticeCohomology
 import Manin.UnitaryContinuousH1
 import Manin.UnitaryContinuousH1Quot
+import Manin.UnitaryInvariantCokernel
+import Manin.UnitarySignLatticeH1
+import Manin.UnitaryH2Inflation

@@ -2203,3 +2203,17 @@ run_cmd do
 #print axioms Manin.unitaryContinuousH1Equiv
 #check Manin.unitaryContinuousH1Equiv_pullback
 #print axioms Manin.unitaryContinuousH1Equiv_pullback
+#check Manin.unitary_invariants_map
+#print axioms Manin.unitary_invariants_map
+#check Manin.unitary_invariant_cokernel_equiv_apply
+#print axioms Manin.unitary_invariant_cokernel_equiv_apply
+#check Manin.unitary_invariant_cokernel_equiv
+#print axioms Manin.unitary_invariant_cokernel_equiv
+#check Manin.unitary_sign_lattice_h1
+#print axioms Manin.unitary_sign_lattice_h1
+#check Manin.unitary_h2_inflation_eq_zero
+#print axioms Manin.unitary_h2_inflation_eq_zero
+#check Manin.unitary_h2_inflation_eq_zero_iff
+#print axioms Manin.unitary_h2_inflation_eq_zero_iff
+#check Manin.unitary_h2_local_restriction_eq_zero_iff
+#print axioms Manin.unitary_h2_local_restriction_eq_zero_iff
