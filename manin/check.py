@@ -29,7 +29,7 @@ def declared_names(code):
         prefix = ".".join(value for kind, value in frames if kind == "namespace")
         if not prefix.startswith("Manin"):
             continue
-        theorem = re.match(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", line)
+        theorem = re.match(r"^\s*(?:@\[[^\]]+\]\s*)*(?:lemma|theorem)\s+([\w'.]+)", line)
         definition = re.match(r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", line)
         instance = re.match(r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\b", line)
         structure = re.match(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", line)

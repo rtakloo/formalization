@@ -114,6 +114,12 @@ At each checkpoint or recovery, follow the [arithmetic queue](ArithmeticQueue.md
 
 ## Section 13
 
+The [quadric Picard cover model](../Manin/HomQuadricPicardGeometry.lean) computes the bidegree lattice of a four-chart cover of ℙ¹ × ℙ¹, its diagonal-open restriction and stabilizer fiber characters. Its [scope report](ClaudeHomQuadricPicardGeometry.md) and independent review leave the comparison to scheme Picard groups, the scheme isomorphism with T\\SL₂ and the anticanonical identity open in `hom-qpg-scheme-application`. This is substantial example geometry, not a general proof of Proposition 1.1.
+
+The [period-cover invariant averaging model](../Manin/HomPeriodCoverInvariant.lean) proves an abstract normalized cover-to-full measure identity, including an integral form that does not require finite index. Its [scope report](ClaudeHomPeriodCoverInvariant.md) and independent review leave actual adelic quotient charts and normalized measures, normality of the cover image and the translated simply connected period limits open in `h-period-cover-invariant-application`. Theorem 14.4 is not yet established for the manuscript groups.
+
+Both modules compile in the aggregate `Manin` build. The dependency plan covers 5,216 rows and all 103 manuscript inventory entries; the kernel audit checked 7,999 direct references among 4,942 registered declarations. These checks establish the stated conditional models, not their open applications.
+
 See [the orbit and period calculations](Orbits.md) for measure conventions and open geometric inputs.
 
 ## Section 30

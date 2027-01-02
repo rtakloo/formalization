@@ -1041,3 +1041,5 @@ import Manin.UnitaryMarkSmoothRealization
 import Manin.UnitaryFrobeniusCoverage
 import Manin.UnitaryExcludedSupportRealization
 import Manin.UnitaryTerminalScaleData
+import Manin.HomQuadricPicardGeometry
+import Manin.HomPeriodCoverInvariant
