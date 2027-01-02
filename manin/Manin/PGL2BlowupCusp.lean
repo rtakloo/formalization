@@ -9,6 +9,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.NumberTheory.Padics.RingHoms
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -234,6 +235,34 @@ theorem pgl2_cusp_column_range_right {R : Type*} [CommRing R]
   · rintro ⟨z, rfl⟩
     obtain ⟨y, rfl⟩ := hh z
     exact ⟨y, Matrix.toLin'_mul_apply g h y⟩
+
+/-- Right-unit invariance of the column range persists after any ring
+homomorphism, including residue reduction from a local ring. -/
+theorem pgl2_cusp_reduced_column_range_right {R S : Type*}
+    [CommRing R] [CommRing S] (f : R →+* S)
+    (g k : Matrix (Fin 2) (Fin 2) R) (hk : IsUnit k) :
+    LinearMap.range (Matrix.toLin' ((g * k).map f)) =
+      LinearMap.range (Matrix.toLin' (g.map f)) := by
+  letI : Invertible k := hk.nonempty_invertible.some
+  have hmap : IsUnit (k.map f) := by
+    apply isUnit_iff_exists.mpr
+    refine ⟨(k⁻¹).map f, ?_, ?_⟩
+    · rw [← Matrix.map_mul, Matrix.mul_inv_of_invertible]
+      simp
+    · rw [← Matrix.map_mul, Matrix.inv_mul_of_invertible]
+      simp
+  letI : Invertible (k.map f) := hmap.nonempty_invertible.some
+  rw [Matrix.map_mul]
+  exact pgl2_cusp_column_range_right (g.map f) (k.map f)
+
+/-- The reduced column range of a `ℤ_p` matrix is invariant under right
+`GL₂(ℤ_p)`. This is the well-definedness step for the actual local line map;
+classification and Haar weights still require separate proofs. -/
+theorem pgl2_cusp_padic_reduced_column_range_right (p : ℕ) [Fact p.Prime]
+    (g k : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hk : IsUnit k) :
+    LinearMap.range (Matrix.toLin' ((g * k).map PadicInt.toZMod)) =
+      LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) :=
+  pgl2_cusp_reduced_column_range_right PadicInt.toZMod g k hk
 
 /-- Two injective column maps with the same full column module differ by
 an invertible right change of basis. -/
@@ -997,6 +1026,25 @@ theorem pgl2_cusp_integral_double_orbit_iff_det_signed (p : ℕ) [Fact p.Prime]
   · rintro (hpos | hneg)
     · exact pgl2_cusp_det_prime_integral_double_orbit p g hpos
     · exact pgl2_cusp_det_neg_prime_integral_double_orbit p g hneg
+
+/-- A right integral-unit change of basis removes the unit factor from a
+determinant `π·u`. This applies in particular to matrices over `ℤ_p` whose
+determinant has valuation one once such a factorization is supplied. -/
+theorem pgl2_cusp_det_unit_factor_normalize {R : Type*} [CommRing R]
+    (π : R) (u : Rˣ) (g : Matrix (Fin 2) (Fin 2) R)
+    (hdet : g.det = π * (u : R)) :
+    ∃ k : Matrix (Fin 2) (Fin 2) R,
+      IsUnit k ∧ (g * k).det = π := by
+  let k : Matrix (Fin 2) (Fin 2) R := !![((u⁻¹ : Rˣ) : R), 0; 0, 1]
+  have hkdet : k.det = ((u⁻¹ : Rˣ) : R) := by
+    simp [k, Matrix.det_fin_two]
+  have hk : IsUnit k := by
+    apply (Matrix.isUnit_iff_isUnit_det k).mpr
+    rw [hkdet]
+    exact Units.isUnit u⁻¹
+  refine ⟨k, hk, ?_⟩
+  rw [Matrix.det_mul, hdet, hkdet]
+  simp [mul_assoc]
 
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
