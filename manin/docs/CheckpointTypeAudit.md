@@ -586,6 +586,7 @@ This checkpoint adds `UnitaryInvariantCokernel.lean`, `UnitarySignLatticeH1.lean
 - Serial targeted `lake build` and direct `lake env lean` on all three new modules, with one Lean thread — **passed**.
 - Direct `#print axioms` import for all six new registered declarations — **passed**. Each reports only `propext`, `Classical.choice` and `Quot.sound`; no unexpected axiom appeared.
 - Full `/usr/bin/python3 check.py` with one Lean thread — source and inventory validation passed. Lake replayed through `[7830/7880] Manin.EntropyAuxiliaryLawTransport`, then made no further visible progress for approximately two minutes. I interrupted it (exit 130). `Audit.lean` was **not reached**, so no project-wide axiom or dependency-collector pass is claimed for this SHA.
+- Separate direct `lake env lean Audit.lean` with one Lean thread (attempted while the root and three new module `.olean` files were present) — produced no output for approximately two minutes; I interrupted it (exit 130). This did **not** establish the project-wide collector or axiom check. It does not change the targeted declaration results above.
 
 ### Open §§1–3 application obligations at `0a7897e`
 
