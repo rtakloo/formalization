@@ -2793,3 +2793,15 @@ run_cmd do
 #print axioms Manin.unitary_whole_local_coordinate_mem
 #check Manin.unitary_whole_wedge_local_integral
 #print axioms Manin.unitary_whole_wedge_local_integral
+#check Manin.unitary_hecke_counting_chart
+#print axioms Manin.unitary_hecke_counting_chart
+#check Manin.unitary_hecke_chart_rescale
+#print axioms Manin.unitary_hecke_chart_rescale
+#check Manin.unitary_hecke_house_chart
+#print axioms Manin.unitary_hecke_house_chart
+#check Manin.unitary_whole_leading_coefficient
+#print axioms Manin.unitary_whole_leading_coefficient
+#check Manin.unitary_whole_exceptional_integer
+#print axioms Manin.unitary_whole_exceptional_integer
+#check Manin.unitary_whole_class_exceptional
+#print axioms Manin.unitary_whole_class_exceptional

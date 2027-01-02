@@ -301,3 +301,5 @@ import Manin.UnitaryHeckeHaarPush
 import Manin.UnitaryWholeWedgeHouse
 import Manin.UnitaryHeckeHaarUniform
 import Manin.UnitaryWholeWedgeLocal
+import Manin.UnitaryHeckeChart
+import Manin.UnitaryWholePoleExceptional
