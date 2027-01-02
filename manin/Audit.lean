@@ -2571,3 +2571,27 @@ run_cmd do
 #print axioms Manin.unitary_entropy_card
 #check Manin.unitary_entropy_log_card
 #print axioms Manin.unitary_entropy_log_card
+#check Manin.unitaryFiniteConvolution
+#print axioms Manin.unitaryFiniteConvolution
+#check Manin.unitaryCountingL2
+#print axioms Manin.unitaryCountingL2
+#check Manin.UnitaryDyadicLaw
+#print axioms Manin.UnitaryDyadicLaw
+#check Manin.UnitaryDyadicPair
+#print axioms Manin.UnitaryDyadicPair
+#check Manin.UnitaryDyadicTriple
+#print axioms Manin.UnitaryDyadicTriple
+#check Manin.UnitaryDyadicLaw.convolution
+#print axioms Manin.UnitaryDyadicLaw.convolution
+#check Manin.unitaryDyadicConvolution
+#print axioms Manin.unitaryDyadicConvolution
+#check Manin.unitary_contact_convolution_eq_dyadic
+#print axioms Manin.unitary_contact_convolution_eq_dyadic
+#check Manin.unitary_dyadic_prefix
+#print axioms Manin.unitary_dyadic_prefix
+#check Manin.unitary_dyadic_remainder
+#print axioms Manin.unitary_dyadic_remainder
+#check Manin.unitary_dyadic_convolution_at_depth
+#print axioms Manin.unitary_dyadic_convolution_at_depth
+#check Manin.unitary_dyadic_convolution
+#print axioms Manin.unitary_dyadic_convolution

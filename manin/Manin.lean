@@ -270,3 +270,4 @@ import Manin.UnitaryResidueCutoff
 import Manin.UnitaryContactConvolution
 import Manin.UnitaryResidueDomination
 import Manin.UnitaryEntropyCardinality
+import Manin.UnitaryDyadicConvolution

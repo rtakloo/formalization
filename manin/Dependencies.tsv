@@ -2030,3 +2030,12 @@ unitary-residue-domination	reduction	checked	§30	Manin.unitary_residue_dominati
 unitary-entropy-matrix-realization	data	open	§§19,28,29	-	-	Identify the actual finite residue group as an injective matrix group over the selected prime-power residue ring
 unitary-entropy-card	lemma	checked	§§29,30	Manin.unitary_entropy_card	unitary-entropy-matrix-realization	Bound finite residue-group order by the cardinality of prime-power matrices under an explicit injection
 unitary-entropy-log-card	reduction	checked	§30	Manin.unitary_entropy_log_card	unitary-entropy-card	Supply the log-cardinality input for bootstrap entropy gain uniformly over a full dyadic prime interval
+unitary-dyadic-pair	data	open	§29, (29.4) genflatpair	Manin.UnitaryDyadicPair	-	Supply the two-factor counting L2 saving for probabilities with bounded reduced marginals
+unitary-dyadic-triple	data	open	§29, (29.2) genflatmix	Manin.UnitaryDyadicTriple	-	Supply the triple pointwise flattening estimate against the normal-subgroup projection
+unitary-dyadic-order	data	open	§29	-	-	Bound the actual finite residue group order uniformly by C times q to the dimension-depth power
+unitary-dyadic-law-convolution	lemma	checked	§29	Manin.UnitaryDyadicLaw.convolution	unitary-residue-cutoff	Preserve probability mass and reduced marginal bounds under ordered finite convolution
+unitary-contact-convolution-eq-dyadic	lemma	checked	§29	Manin.unitary_contact_convolution_eq_dyadic	-	Identify the ordered tuple product distribution with the finite list convolution for normalized factors
+unitary-dyadic-prefix	reduction	checked	§29	Manin.unitary_dyadic_prefix	unitary-dyadic-pair,unitary-dyadic-law-convolution	Iterate the pair L2 estimate over a consecutive dyadic prefix while preserving the remaining factor order
+unitary-dyadic-remainder	lemma	checked	§29	Manin.unitary_dyadic_remainder	-	Preserve a pointwise normal-subgroup projection error under right convolution by any probability
+unitary-dyadic-convolution-at-depth	reduction	checked	§29	Manin.unitary_dyadic_convolution_at_depth	unitary-dyadic-prefix,unitary-dyadic-remainder,unitary-dyadic-triple,unitary-contact-convolution-eq-dyadic	Apply the triple estimate to three dyadic blocks and retain arbitrary later factors
+unitary-dyadic-convolution	reduction	checked	§29	Manin.unitary_dyadic_convolution	unitary-dyadic-convolution-at-depth,unitary-dyadic-order	Choose a uniform dyadic length from the group-order exponent and pair saving
