@@ -1564,6 +1564,55 @@ theorem pgl2_cusp_padic_left_reaches_chart_line (p : ℕ) [Fact p.Prime]
   rw [hrep] at hright
   exact hrange.trans hright
 
+/-- The full nonzero determinant-valuation-one matrix stratum realizes
+exactly the same finite family of reduced lines as the exact-`p` stratum.
+The forward direction removes the determinant unit by a right unit; the
+reverse direction uses the explicit exact-`p` chart matrices. This remains
+before quotienting by PGL₂ scalars or assigning Haar mass. -/
+theorem pgl2_cusp_padic_valuation_one_line_image (p : ℕ) [Fact p.Prime] :
+    {L : Submodule (ZMod p) (Fin 2 → ZMod p) |
+      ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+        g.det ≠ 0 ∧ g.det.valuation = 1 ∧
+          L = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} =
+      (pgl2CuspAllChartLines p : Set
+        (Submodule (ZMod p) (Fin 2 → ZMod p))) := by
+  classical
+  ext L
+  constructor
+  · rintro ⟨g, hzero, hval, rfl⟩
+    obtain ⟨u, hu⟩ :=
+      (pgl2_cusp_padic_det_valuation_one_iff_unit_factor p g hzero).mp hval
+    obtain ⟨k, hk, hdet⟩ :=
+      pgl2_cusp_det_unit_factor_normalize (p : ℤ_[p]) u g hu
+    have hr := pgl2_cusp_padic_reduced_column_range_right p g k hk
+    rw [← hr]
+    exact pgl2_cusp_padic_reduced_range_in_chart_lines p (g * k) hdet
+  · intro hL
+    have hs : L ∈ {M : Submodule (ZMod p) (Fin 2 → ZMod p) |
+        ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+          g.det = (p : ℤ_[p]) ∧
+            M = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} := by
+      rw [pgl2_cusp_padic_exact_prime_line_image]
+      exact hL
+    obtain ⟨g, hdet, hrange⟩ := hs
+    refine ⟨g, ?_, ?_, hrange⟩
+    · rw [hdet]
+      exact PadicInt.irreducible_p.ne_zero
+    · rw [hdet]
+      exact PadicInt.valuation_p
+
+/-- The valuation-one matrix stratum has exactly `p+1` realized reduced
+line labels; right-equivalence classes are identified by the preceding
+valuation-one right-coset theorem. -/
+theorem pgl2_cusp_padic_valuation_one_line_count (p : ℕ) [Fact p.Prime] :
+    Set.ncard {L : Submodule (ZMod p) (Fin 2 → ZMod p) |
+      ∃ g : Matrix (Fin 2) (Fin 2) ℤ_[p],
+        g.det ≠ 0 ∧ g.det.valuation = 1 ∧
+          L = LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))} =
+      p + 1 := by
+  rw [pgl2_cusp_padic_valuation_one_line_image,
+    Set.ncard_coe_Finset, pgl2_cusp_all_chart_line_count]
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
