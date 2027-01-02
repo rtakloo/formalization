@@ -692,6 +692,56 @@ theorem pgl2_cusp_reduce_prime_range_in_chart_lines (p : ℕ) [Fact p.Prime]
   rw [← heq]
   exact pgl2_cusp_nonzero_span_in_chart_lines p v hv0
 
+def pgl2CuspReduceVector (p : ℕ) (v : Fin 2 → ℤ) : Fin 2 → ZMod p :=
+  fun i => (v i : ZMod p)
+
+theorem pgl2_cusp_reduce_mulVec (p : ℕ)
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (v : Fin 2 → ℤ) :
+    pgl2CuspReduceVector p (Matrix.mulVec g v) =
+      Matrix.mulVec (pgl2CuspReduceMatrix p g) (pgl2CuspReduceVector p v) := by
+  funext i
+  fin_cases i <;>
+    simp [pgl2CuspReduceVector, pgl2CuspReduceMatrix,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- For an integral determinant-`p` matrix, the full column lattice is the
+inverse image of its reduced column line. -/
+theorem pgl2_cusp_range_iff_reduced_range (p : ℕ)
+    (g : Matrix (Fin 2) (Fin 2) ℤ) (hdet : g.det = (p : ℤ))
+    (v : Fin 2 → ℤ) :
+    v ∈ LinearMap.range (Matrix.toLin' g) ↔
+      pgl2CuspReduceVector p v ∈
+        LinearMap.range (Matrix.toLin' (pgl2CuspReduceMatrix p g)) := by
+  constructor
+  · rintro ⟨w, rfl⟩
+    refine ⟨pgl2CuspReduceVector p w, ?_⟩
+    exact (pgl2_cusp_reduce_mulVec p g w).symm
+  · rintro ⟨wbar, hwbar⟩
+    classical
+    choose w hw using fun i : Fin 2 => ZMod.intCast_surjective (wbar i)
+    have hred : pgl2CuspReduceVector p w = wbar := by
+      funext i
+      exact hw i
+    have hdiff : ∀ i : Fin 2, (p : ℤ) ∣ v i - (Matrix.mulVec g w) i := by
+      intro i
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp
+      have hi := congrFun hwbar i
+      rw [← hred] at hi
+      have hm := congrFun (pgl2_cusp_reduce_mulVec p g w) i
+      have hi' := hm.trans hi
+      simpa [pgl2CuspReduceVector, sub_eq_zero] using hi'.symm
+    let z : Fin 2 → ℤ := fun i => Classical.choose (hdiff i)
+    have hz : v = Matrix.mulVec g w + (p : ℤ) • z := by
+      funext i
+      have hi := Classical.choose_spec (hdiff i)
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      dsimp [z]
+      omega
+    refine ⟨w + Matrix.cramer g z, ?_⟩
+    change Matrix.mulVec g (w + Matrix.cramer g z) = v
+    rw [Matrix.mulVec_add, Matrix.mulVec_cramer, hdet]
+    exact hz.symm
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
