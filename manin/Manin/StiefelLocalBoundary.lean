@@ -127,6 +127,33 @@ theorem stiefel_upper_inverse_last {m : ℕ} {F : Type*} [Field F]
     simp [hz]
   · simp
 
+/-- Every diagonal character of an invertible upper-triangular matrix is
+nonzero. This is needed to pass from weight formulas to stable color loci. -/
+theorem stiefel_upper_diagonal_ne_zero {m : ℕ} {F : Type*} [Field F]
+    (g : Matrix (Fin (m + 3)) (Fin (m + 3)) F) [Invertible g]
+    (hg : g.BlockTriangular id) (i : Fin (m + 3)) : g i i ≠ 0 := by
+  have hdet : g.det ≠ 0 := (Matrix.isUnit_det_of_invertible g).ne_zero
+  rw [Matrix.det_of_upperTriangular hg] at hdet
+  exact (Finset.prod_ne_zero_iff.mp hdet) i (Finset.mem_univ i)
+
+/-- The two end-coordinate zero loci are stable under the concrete
+upper-triangular action on the Stiefel matrix model. Their identification
+with geometric colors on a compactification is still separate. -/
+theorem stiefel_upper_color_zero_loci {m : ℕ} {F : Type*} [Field F]
+    (x y : Fin (m + 3) → F)
+    (g : Matrix (Fin (m + 3)) (Fin (m + 3)) F) [Invertible g]
+    (hg : g.BlockTriangular id) :
+    ((Matrix.mulVec g⁻¹ x) (Fin.last (m + 2)) = 0 ↔ x (Fin.last (m + 2)) = 0) ∧
+      ((Matrix.vecMul y g) 0 = 0 ↔ y 0 = 0) := by
+  have he := stiefel_upper_action_end_weights x y g hg
+  have hn := stiefel_upper_diagonal_ne_zero g hg (Fin.last (m + 2))
+  have h0 := stiefel_upper_diagonal_ne_zero g hg 0
+  constructor
+  · rw [he.1, stiefel_upper_inverse_last g hg]
+    simp [hn]
+  · rw [he.2.1]
+    simp [h0]
+
 end MatrixModel
 
 section WeightLattice
