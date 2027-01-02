@@ -264,6 +264,48 @@ theorem pgl2_cusp_padic_reduced_column_range_right (p : ℕ) [Fact p.Prime]
       LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod)) :=
   pgl2_cusp_reduced_column_range_right PadicInt.toZMod g k hk
 
+/-- A determinant with exactly one displayed factor of `p` reduces to zero.
+The nonzero rank-one part of the reduced matrix is a separate obligation. -/
+theorem pgl2_cusp_padic_reduced_det_zero (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (u : ℤ_[p]ˣ)
+    (hdet : g.det = (p : ℤ_[p]) * (u : ℤ_[p])) :
+    (g.map PadicInt.toZMod).det = 0 := by
+  have hmap : (g.map PadicInt.toZMod).det = PadicInt.toZMod g.det := by
+    simp [Matrix.det_fin_two]
+  rw [hmap, hdet, map_mul]
+  simp
+
+/-- The reduced matrix is not zero: otherwise every entry is divisible by
+`p`, forcing a second `p` factor in the determinant and making `p` a unit. -/
+theorem pgl2_cusp_padic_reduced_ne_zero (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (u : ℤ_[p]ˣ)
+    (hdet : g.det = (p : ℤ_[p]) * (u : ℤ_[p])) :
+    g.map PadicInt.toZMod ≠ 0 := by
+  intro hz
+  have hentry (i j : Fin 2) : (p : ℤ_[p]) ∣ g i j := by
+    have hzero : PadicInt.toZMod (g i j) = 0 := by
+      have hh := congrArg
+        (fun M : Matrix (Fin 2) (Fin 2) (ZMod p) => M i j) hz
+      simpa using hh
+    have hm : g i j ∈ RingHom.ker PadicInt.toZMod := hzero
+    rw [PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p,
+      Ideal.mem_span_singleton] at hm
+    exact hm
+  obtain ⟨a, ha⟩ := hentry 0 0
+  obtain ⟨b, hb⟩ := hentry 0 1
+  obtain ⟨c, hc⟩ := hentry 1 0
+  obtain ⟨d, hd⟩ := hentry 1 1
+  have hprod : (p : ℤ_[p]) * (u : ℤ_[p]) =
+      (p : ℤ_[p]) * ((p : ℤ_[p]) * (a * d - b * c)) := by
+    rw [← hdet, Matrix.det_fin_two, ha, hb, hc, hd]
+    ring
+  have hp0 : (p : ℤ_[p]) ≠ 0 := PadicInt.irreducible_p.ne_zero
+  have hdiv : (p : ℤ_[p]) ∣ (u : ℤ_[p]) := by
+    refine ⟨a * d - b * c, ?_⟩
+    exact mul_left_cancel₀ hp0 hprod
+  exact PadicInt.irreducible_p.not_isUnit
+    (isUnit_of_dvd_unit hdiv (Units.isUnit u))
+
 /-- Two injective column maps with the same full column module differ by
 an invertible right change of basis. -/
 theorem pgl2_cusp_column_range_converse {R : Type*} [CommRing R]
@@ -687,6 +729,18 @@ theorem pgl2_cusp_singular_range_finrank (p : ℕ) [Fact p.Prime]
     exact hrne (Submodule.finrank_eq_zero.mp hzero)
   change Module.finrank (ZMod p) (LinearMap.range f) = 1
   omega
+
+/-- An actual `ℤ_p` matrix with explicitly factored determinant `p·u` has
+a one-dimensional reduced column image. This supplies a line-valued
+invariant before proving the converse or the local double-coset law. -/
+theorem pgl2_cusp_padic_reduced_range_finrank (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (u : ℤ_[p]ˣ)
+    (hdet : g.det = (p : ℤ_[p]) * (u : ℤ_[p])) :
+    Module.finrank (ZMod p)
+      (LinearMap.range (Matrix.toLin' (g.map PadicInt.toZMod))) = 1 := by
+  exact pgl2_cusp_singular_range_finrank p _
+    (pgl2_cusp_padic_reduced_det_zero p g u hdet)
+    (pgl2_cusp_padic_reduced_ne_zero p g u hdet)
 
 /-- Determinant exactly `p` gives a one-dimensional reduced column image
 for an arbitrary integral matrix, before identifying its particular line. -/
