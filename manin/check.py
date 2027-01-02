@@ -11,6 +11,39 @@ import inventory
 ROOT = Path(__file__).resolve().parent
 
 
+def declared_names(code):
+    """Read declared names with their Lean namespace; sections do not add a prefix."""
+    frames = []
+    names = set()
+    definitions = set()
+    for line in code.splitlines():
+        opened = re.match(r"^\s*(?:noncomputable\s+)?(namespace|section)(?:\s+([\w'.]+))?\s*$", line)
+        if opened:
+            frames.append((opened[1], opened[2] or ""))
+            continue
+        if re.match(r"^\s*end(?:\s+[\w'.]+)?\s*$", line):
+            if not frames:
+                raise ValueError("unmatched Lean namespace or section end")
+            frames.pop()
+            continue
+        prefix = ".".join(value for kind, value in frames if kind == "namespace")
+        if not prefix.startswith("Manin"):
+            continue
+        theorem = re.match(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", line)
+        definition = re.match(r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", line)
+        instance = re.match(r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", line)
+        structure = re.match(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", line)
+        if theorem:
+            names.add(f"{prefix}.{theorem[1]}")
+        if definition:
+            definitions.add(f"{prefix}.{definition[1]}")
+        if instance:
+            names.add(f"{prefix}.{instance[1]}")
+        if structure:
+            names.update({f"{prefix}.{structure[1]}.ext", f"{prefix}.{structure[1]}.ext_iff"})
+    return names, definitions
+
+
 def validate():
     rows = {}
     graph = {}
@@ -51,13 +84,9 @@ def validate():
     for path, code in sources.items():
         if re.search(r"\b(sorry|admit|axiom|native_decide)\b", code):
             raise ValueError(f"review forbidden proof token in {path}")
-        names.update("Manin." + n for n in re.findall(r"^\s*(?:lemma|theorem)\s+([\w'.]+)", code, re.M))
-        definitions.update("Manin." + n for n in re.findall(
-            r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+([\w'.]+)", code, re.M))
-        names.update("Manin." + n for n in re.findall(
-            r"^\s*(?:noncomputable\s+)?instance\s+([A-Za-z][A-Za-z0-9_']*)\s*:", code, re.M))
-        for n in re.findall(r"^@\[ext\]\s+structure\s+([A-Za-z][A-Za-z0-9_']*)\b[^\n]*\bwhere", code, re.M):
-            names.update({f"Manin.{n}.ext", f"Manin.{n}.ext_iff"})
+        file_names, file_definitions = declared_names(code)
+        names.update(file_names)
+        definitions.update(file_definitions)
     # Anonymous typeclass instances in the explicit Haar and local Jacobian models acquire compiler names.
     # Keep their checked proof names here so plan validation agrees with the kernel audit.
     names.update({

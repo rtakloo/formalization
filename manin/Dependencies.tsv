@@ -4215,6 +4215,41 @@ entropy-nested-sample-sum	lemma	checked	§30	Manin.entropy_nested_sample_sum	ent
 entropy-sample-normalized	lemma	checked	§30	Manin.entropy_sample_normalized	entropy-sample-sum,entropy-auxiliary-weight-sum	Unit mass of the indexed sample under positive stage count and normalized finite coordinate weights
 entropy-sample-collision	lemma	checked	§30	Manin.entropy_sample_collision	entropy-sample-mass,entropy-law-product	Distinct tagged paths with equal final values retain their separate weight factors
 entropy-law-sample-application	data	open	§30	-	entropy-sample-bridge,entropy-sample-mass,entropy-nested-sample-sum	Instantiate the named auxiliary sample as the manuscript's actual arithmetic record law and prove replay and comparison on attained inputs
+entropy-replay-run	lemma	checked	§30	Manin.Replay.run_eq	entropy-trace-determined-by-base-reductions	Equal decorated local reductions determine the recursive insertion history
+entropy-replay-decode	lemma	checked	§30	Manin.Replay.decode	entropy-replay-run	Equal decorated trees determine the same later history
+entropy-replay-fiber	lemma	checked	§30	Manin.Replay.replay	entropy-replay-decode,entropy-sample-bridge	The selected copied prefix and later integers determine the exchanged fine record
+entropy-replay-attained	lemma	checked	§30	Manin.Replay.attained	entropy-replay-fiber,entropy-attained-factorization	Factor the fine record through attained positive-mass coarse fibers
+entropy-replay-finite	lemma	checked	§30	Manin.Replay.finite_replay	entropy-replay-fiber	Replay for finite image label spaces even with infinite ambient frame types
+entropy-replay-images	lemma	checked	§30	Manin.Replay.finite_images	-	Finite prefix and later-record image types under finite raw coordinates
+entropy-replay-collision	lemma	checked	§30	Manin.Replay.Test.collision	-	Toy collision and passive-copy visibility check with repeated prime slots
+entropy-gain-conditional	lemma	checked	§30	Manin.entropy_gain_conditional	-	Conditioning on an independent positive later-integer atom leaves the observed relative law unchanged
+entropy-gain-slice	lemma	checked	§30	Manin.entropy_gain_slice	entropy-auxiliary-stage-slice	Fixed-stage auxiliary weighted sum equals one over T times the point sum
+entropy-gain-average	reduction	checked	Proposition 30.2	Manin.entropy_gain_average	entropy-gain-slice,entropy-gain-conditional	Average the fine-minus-coarse excess over stage slices under a replay implication
+entropy-gain-increment	lemma	checked	Proposition 30.2	Manin.entropy_gain_increment	entropy-gain-average,entropy-excess-positive-support,entropy-excess-bounds,entropy-positive-support-mass-one,entropy-excess-increment	Telescoped shifted excess gains have a uniform one-over-T bound
+entropy-gain-grid	lemma	checked	Proposition 30.2	Manin.entropy_gain_grid	entropy-step-pos	Bound the exponential grid sum with explicit logarithmic factor
+entropy-gain-stage	reduction	checked	Proposition 30.2	Manin.entropy_gain_stage	entropy-gain-increment,entropy-gain-grid,entropy-refinement-nonneg,entropy-auxiliary-weight-sum	Strict stage event bound under normalized finite weights and replay
+entropy-gain-union	reduction	checked	Proposition 30.2	Manin.entropy_gain_union	entropy-gain-stage	Union bound on a common finite domain with explicit stage pushforward laws
+entropy-replay-split-mass	lemma	checked	§30	Manin.Replay.splitStage_mass	-	Opening one direct tail preserves the recursive product mass
+entropy-replay-move-mass	lemma	checked	§30	Manin.Replay.move_mass	entropy-replay-split-mass	Archiving the old copies preserves the sample mass at the next cut
+entropy-replay-cut-mass	lemma	checked	§30	Manin.Replay.Cut.mass	entropy-replay-move-mass	Iterated cut retains the common-domain mass identity
+entropy-replay-cut-weight	lemma	checked	§30	Manin.Replay.Cut.weight	entropy-replay-cut-mass,entropy-sample-mass,entropy-law-product	Cut mass equals the named auxiliary sample and later-integer weight
+entropy-replay-cut-push	lemma	checked	§30	Manin.Replay.Cut.push	entropy-replay-cut-weight,entropy-nested-sample-sum	Push any finite observable from the common sample to a cut stage
+entropy-replay-stage-law	lemma	checked	§30	Manin.Replay.stage_law	entropy-replay-cut-push	Stage read map has the exact common-sample pushforward law
+entropy-replay-stage-replay	lemma	checked	§30	Manin.Replay.stage_replay	entropy-replay-finite	Finite-image replay discharges the stage replay premise
+entropy-replay-union	reduction	checked	Proposition 30.2	Manin.Replay.replay_union	entropy-replay-stage-law,entropy-replay-stage-replay,entropy-gain-union	Finite common-sample stage union for constructed replay records
+entropy-replay-next-prob	lemma	checked	§30	Manin.Replay.next_probability	entropy-replay-split-mass,entropy-tail-sum	Normalized weights remain normalized after one direct-tail cut
+entropy-replay-next-nonneg	lemma	checked	§30	Manin.Replay.next_nonneg	entropy-replay-move-mass,entropy-tail-product	Nonnegative raw weights remain nonnegative after one cut
+entropy-arith-live-mul	lemma	checked	§30	Manin.Replay.Arithmetic.live_mul	-	Accurate live local coordinates remain accurate under padded multiplication
+entropy-arith-target-eq	lemma	checked	§30	Manin.Replay.Arithmetic.target_eq	-	Kernel-fixed local residues determine the target coset at good blocks
+entropy-arith-insert-best	lemma	checked	§30	Manin.Replay.Arithmetic.insert_best	entropy-arith-target-eq	Selected frame agrees with a best fitting frame under reachable local data
+entropy-arith-collision	lemma	checked	§30	Manin.Replay.Arithmetic.collision	-	Excluded or repeated-prime blocks use identity insertion
+entropy-arith-best-unique	lemma	checked	§30	Manin.Replay.Arithmetic.best_unique	-	Minimum frame is unique under state uniqueness and injective rank
+entropy-arith-later-integral	lemma	checked	§30	Manin.Replay.Arithmetic.later_integral	-	Outside-contact condition forces integral later local increments
+entropy-arith-step-correct	lemma	checked	§30	Manin.Replay.Arithmetic.step_correct	entropy-arith-insert-best,entropy-arith-best-unique,entropy-arith-later-integral,entropy-arith-live-mul	Reachable best frame reproduces the prescribed state cell and test value
+entropy-arith-passive	lemma	checked	§30	Manin.Replay.Arithmetic.passive	-	Passive tagged leaves read the stored local reductions without insertion
+entropy-arith-replay	reduction	checked	§30	Manin.Replay.Arithmetic.arithmetic_replay	entropy-replay-finite,entropy-replay-stage-replay	Replay theorem for the constructed total local insertion rule
+entropy-arith-union	reduction	checked	Proposition 30.2	Manin.Replay.Arithmetic.arithmetic_union	entropy-replay-union,entropy-arith-replay	Finite stage bound for the constructed total local insertion rule and normalized input law
+entropy-record-actual-application	data	open	Proposition 30.2	-	entropy-arith-union,entropy-arith-step-correct,entropy-replay-next-prob	Identify actual rational frame insertion, exact coarse and fine record labels, block laws and stage views with the constructed rule and sample
 hom-rational-orbits	data	open	§13	Manin.HomRationalOrbits	hom-rob-points,hom-rob-rational-orbits	Instantiate the rational orbit and stabilizer indexing for the manuscript's number-field spaces
 hom-height-match	data	open	(13.1)	Manin.HomHeightMatch	geometry,hom-linearized-bundles,hom-adelic-points,hom-ohc-height-match	Identify the manuscript's actual height coordinates with transported rational-orbit heights
 hom-unfolding-data	data	open	(13.5)	Manin.HomUnfoldingData	hom-right-haar-data,hom-period-model	Sections, fundamental domains and right Haar disintegration for each orbit
