@@ -108,6 +108,25 @@ theorem stiefel_upper_action_end_weights {m : ℕ}
     stiefel_upper_row_first y g hg,
     stiefel_pairing_action x y g g⁻¹ (Matrix.mul_inv_of_invertible g)⟩
 
+/-- Over a field, the last diagonal entry of the inverse has the expected
+inverse character. -/
+theorem stiefel_upper_inverse_last {m : ℕ} {F : Type*} [Field F]
+    (g : Matrix (Fin (m + 3)) (Fin (m + 3)) F) [Invertible g]
+    (hg : g.BlockTriangular id) :
+    g⁻¹ (Fin.last (m + 2)) (Fin.last (m + 2)) =
+      (g (Fin.last (m + 2)) (Fin.last (m + 2)))⁻¹ := by
+  let j : Fin (m + 3) := Fin.last (m + 2)
+  have h := congrArg (fun M : Matrix (Fin (m + 3)) (Fin (m + 3)) F => M j j)
+    (Matrix.mul_inv_of_invertible g)
+  simp only [Matrix.mul_apply, Matrix.one_apply_eq] at h
+  rw [Finset.sum_eq_single j] at h
+  · exact (inv_eq_of_mul_eq_one_right h).symm
+  · intro i _ hne
+    have hi : i < j := Fin.lt_last_iff_ne_last.mpr hne
+    have hz : g j i = 0 := hg hi
+    simp [hz]
+  · simp
+
 end MatrixModel
 
 section WeightLattice
