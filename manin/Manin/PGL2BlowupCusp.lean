@@ -235,6 +235,42 @@ theorem pgl2_cusp_column_range_right {R : Type*} [CommRing R]
     obtain ⟨y, rfl⟩ := hh z
     exact ⟨y, Matrix.toLin'_mul_apply g h y⟩
 
+/-- Two injective column maps with the same full column module differ by
+an invertible right change of basis. -/
+theorem pgl2_cusp_column_range_converse {R : Type*} [CommRing R]
+    (g h : Matrix (Fin 2) (Fin 2) R)
+    (hg : Function.Injective (Matrix.toLin' g))
+    (hh : Function.Injective (Matrix.toLin' h))
+    (hr : LinearMap.range (Matrix.toLin' g) =
+      LinearMap.range (Matrix.toLin' h)) :
+    ∃ k : Matrix (Fin 2) (Fin 2) R, IsUnit k ∧ g * k = h := by
+  let G : (Fin 2 → R) ≃ₗ[R] LinearMap.range (Matrix.toLin' g) :=
+    LinearEquiv.ofBijective (Matrix.toLin' g).rangeRestrict
+      ⟨(LinearMap.injective_rangeRestrict_iff (Matrix.toLin' g)).mpr hg,
+        (Matrix.toLin' g).surjective_rangeRestrict⟩
+  let H : (Fin 2 → R) ≃ₗ[R] LinearMap.range (Matrix.toLin' h) :=
+    LinearEquiv.ofBijective (Matrix.toLin' h).rangeRestrict
+      ⟨(LinearMap.injective_rangeRestrict_iff (Matrix.toLin' h)).mpr hh,
+        (Matrix.toLin' h).surjective_rangeRestrict⟩
+  let E : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R) :=
+    (H.trans (LinearEquiv.ofEq _ _ hr.symm)).trans G.symm
+  let k := LinearMap.toMatrix' E.toLinearMap
+  refine ⟨k, ?_, ?_⟩
+  · apply isUnit_iff_exists.mpr
+    refine ⟨LinearMap.toMatrix' E.symm.toLinearMap, ?_, ?_⟩
+    · apply Matrix.toLin'.injective
+      simp [Matrix.toLin'_mul, k]
+    · apply Matrix.toLin'.injective
+      simp [Matrix.toLin'_mul, k]
+  · apply Matrix.toLin'.injective
+    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+    apply LinearMap.ext
+    intro x
+    change Matrix.toLin' g (E x) = Matrix.toLin' h x
+    have he : G (E x) = (LinearEquiv.ofEq _ _ hr).symm (H x) := by
+      simp [E]
+    exact congrArg Subtype.val he
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
