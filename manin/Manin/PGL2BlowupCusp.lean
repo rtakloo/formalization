@@ -326,6 +326,74 @@ theorem pgl2_cusp_model_candidate_count (a₁ a₂ R e : ℕ) (t : ℤ)
   exact (Nat.cast_le.mpr (Finset.card_le_card hsubset)).trans
     (pgl2_cusp_divisible_pairs_bound_all R e a₂ he ha₂)
 
+/-- An integer coordinate inside a real radius lies inside its integer floor. -/
+theorem pgl2_cusp_int_abs_le_floor {x : ℤ} {R : ℝ} (hR : 0 ≤ R)
+    (hx : |(x : ℝ)| ≤ R) : x.natAbs ≤ Nat.floor R := by
+  apply (Nat.le_floor_iff hR).2
+  simpa only [Int.cast_natAbs, Int.cast_abs] using hx
+
+/-- Every model lattice vector in the Euclidean disk belongs to the integer-square candidate set at floor radius. -/
+theorem pgl2_cusp_disk_mem_candidates (a₁ a₂ e : ℕ) (t : ℤ)
+    {R : ℝ} (hR : 0 ≤ R) {v : ℤ × ℤ}
+    (hnorm : (v.1 : ℝ) ^ 2 + (v.2 : ℝ) ^ 2 ≤ R ^ 2)
+    (hx : v.1 ≠ 0) (he : Nat.gcd (Nat.gcd v.1.natAbs v.2.natAbs) a₁ = e)
+    (hlattice : pgl2CuspColumnLattice a₁ a₂ t v) :
+    v ∈ pgl2CuspDivisorCandidates a₁ a₂ (Nat.floor R) e t := by
+  have hx2 : (v.1 : ℝ) ^ 2 ≤ R ^ 2 := by nlinarith [sq_nonneg (v.2 : ℝ)]
+  have hy2 : (v.2 : ℝ) ^ 2 ≤ R ^ 2 := by nlinarith [sq_nonneg (v.1 : ℝ)]
+  have hxabs : |(v.1 : ℝ)| ≤ R := by nlinarith [sq_abs (v.1 : ℝ), abs_nonneg (v.1 : ℝ)]
+  have hyabs : |(v.2 : ℝ)| ≤ R := by nlinarith [sq_abs (v.2 : ℝ), abs_nonneg (v.2 : ℝ)]
+  have hxf := pgl2_cusp_int_abs_le_floor hR hxabs
+  have hyf := pgl2_cusp_int_abs_le_floor hR hyabs
+  have hxlo : -((Nat.floor R : ℕ) : ℤ) ≤ v.1 := by
+    have hz : (v.1.natAbs : ℤ) ≤ Nat.floor R := by exact_mod_cast hxf
+    have hneg := Int.le_natAbs (a := -v.1)
+    simp only [Int.natAbs_neg] at hneg
+    omega
+  have hxhi : v.1 ≤ ((Nat.floor R : ℕ) : ℤ) := by
+    have hz : (v.1.natAbs : ℤ) ≤ Nat.floor R := by exact_mod_cast hxf
+    exact (Int.le_natAbs).trans hz
+  have hylo : -((Nat.floor R : ℕ) : ℤ) ≤ v.2 := by
+    have hz : (v.2.natAbs : ℤ) ≤ Nat.floor R := by exact_mod_cast hyf
+    have hneg := Int.le_natAbs (a := -v.2)
+    simp only [Int.natAbs_neg] at hneg
+    omega
+  have hyhi : v.2 ≤ ((Nat.floor R : ℕ) : ℤ) := by
+    have hz : (v.2.natAbs : ℤ) ≤ Nat.floor R := by exact_mod_cast hyf
+    exact (Int.le_natAbs).trans hz
+  simp [pgl2CuspDivisorCandidates, hx, he, hlattice, hxlo, hxhi, hylo, hyhi]
+
+/-- The model candidate count at a nonnegative real disk radius, with the same constant 6. -/
+theorem pgl2_cusp_model_candidate_count_real (a₁ a₂ e : ℕ) (t : ℤ)
+    (R : ℝ) (hR : 0 ≤ R) (hcop : a₁.Coprime a₂)
+    (he : 0 < e) (ha₂ : 0 < a₂) :
+    ((pgl2CuspDivisorCandidates a₁ a₂ (Nat.floor R) e t).card : ℝ) ≤
+      6 * R ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+  have hfloor : ((Nat.floor R : ℕ) : ℝ) ≤ R := Nat.floor_le hR
+  have hsq : (((Nat.floor R : ℕ) : ℝ)) ^ 2 ≤ R ^ 2 := by
+    nlinarith [Nat.cast_nonneg (α := ℝ) (Nat.floor R)]
+  calc
+    _ ≤ 6 * ((Nat.floor R : ℕ) : ℝ) ^ 2 / ((e : ℝ) ^ 2 * a₂) :=
+      pgl2_cusp_model_candidate_count a₁ a₂ (Nat.floor R) e t hcop he ha₂
+    _ ≤ 6 * R ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      nlinarith
+
+/-- The divisibility superset has the same bound at every nonnegative real radius. -/
+theorem pgl2_cusp_divisible_pairs_bound_real (a₂ e : ℕ) (R : ℝ)
+    (hR : 0 ≤ R) (he : 0 < e) (ha₂ : 0 < a₂) :
+    ((pgl2CuspDivisiblePairs (Nat.floor R) e a₂).card : ℝ) ≤
+      6 * R ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+  have hfloor : ((Nat.floor R : ℕ) : ℝ) ≤ R := Nat.floor_le hR
+  have hsq : (((Nat.floor R : ℕ) : ℝ)) ^ 2 ≤ R ^ 2 := by
+    nlinarith [Nat.cast_nonneg (α := ℝ) (Nat.floor R)]
+  calc
+    _ ≤ 6 * ((Nat.floor R : ℕ) : ℝ) ^ 2 / ((e : ℝ) ^ 2 * a₂) :=
+      pgl2_cusp_divisible_pairs_bound_all (Nat.floor R) e a₂ he ha₂
+    _ ≤ 6 * R ^ 2 / ((e : ℝ) ^ 2 * a₂) := by
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      nlinarith
+
 /-- The divisor-class union bound is the uniform quantitative core of the
 short-vector argument. `count e` and `contact e` are the candidate count and
 unshrunk probability for vectors with `gcd(x,y,a₁)=e`. The hypotheses are
@@ -398,6 +466,26 @@ theorem pgl2_cusp_divisor_sum_log_bound
         (fun e he ↦ Nat.pos_of_mem_divisors he) hcount hcontact hcontact_nonneg
     _ ≤ 6 * u ^ 2 * (1 + Real.log a₁) :=
       mul_le_mul_of_nonneg_left (pgl2_cusp_divisor_reciprocal_le a₁) (by positivity)
+
+/-- The logarithmic union reduction with the integer candidate count discharged.
+`contact e ≤ e/a₁` is still a separate normalized local probability input. -/
+theorem pgl2_cusp_counted_divisor_sum_log_bound
+    (a₁ a₂ : ℕ) (R u : ℝ) (contact : ℕ → ℝ)
+    (ha₁ : 0 < a₁) (ha₂ : 0 < a₂) (hRpos : 0 ≤ R)
+    (hR : R ^ 2 = u ^ 2 * ((a₁ : ℝ) * a₂))
+    (hcontact : ∀ e ∈ a₁.divisors, contact e ≤ (e : ℝ) / a₁)
+    (hcontact_nonneg : ∀ e ∈ a₁.divisors, 0 ≤ contact e) :
+    ∑ e ∈ a₁.divisors,
+      ((pgl2CuspDivisiblePairs (Nat.floor R) e a₂).card : ℝ) * contact e ≤
+        6 * u ^ 2 * (1 + Real.log a₁) := by
+  apply pgl2_cusp_divisor_sum_log_bound a₁ a₂ R u
+    (fun e => ((pgl2CuspDivisiblePairs (Nat.floor R) e a₂).card : ℝ)) contact
+    ha₁ ha₂ hR
+  · intro e he
+    exact pgl2_cusp_divisible_pairs_bound_real a₂ e R hRpos
+      (Nat.pos_of_mem_divisors he) ha₂
+  · exact hcontact
+  · exact hcontact_nonneg
 
 /-- On any fixed contact fiber, a uniform adjoint-minimum comparison makes
 the deep-cusp event a subset of the short-column-vector event. The frame
