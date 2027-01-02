@@ -2,6 +2,7 @@ import Manin.PGL2BlowupSlice
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.NumberTheory.Harmonic.Bounds
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -154,6 +155,46 @@ theorem pgl2_cusp_divisor_union_bound
       rw [hR]
       field_simp
       ring
+
+/-- The harmonic estimate gives the explicit logarithmic divisor-sum bound
+used in the short-vector argument.
+This includes the endpoint `a₂ = 1`, since the bound depends only on `a₁`. -/
+theorem pgl2_cusp_divisor_reciprocal_le (a₁ : ℕ) :
+    (∑ e ∈ a₁.divisors, (1 : ℝ) / e) ≤ 1 + Real.log a₁ := by
+  have hsubset : a₁.divisors ⊆ Finset.Icc 1 a₁ := by
+    intro e he
+    exact Finset.mem_Icc.mpr ⟨Nat.pos_of_mem_divisors he, Nat.divisor_le he⟩
+  calc
+    (∑ e ∈ a₁.divisors, (1 : ℝ) / e) ≤
+        ∑ e ∈ Finset.Icc 1 a₁, (1 : ℝ) / e := by
+          apply Finset.sum_le_sum_of_subset_of_nonneg hsubset
+          intro e _ _
+          positivity
+    _ = (harmonic a₁ : ℝ) := by
+      simp [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast,
+        one_div]
+    _ ≤ 1 + Real.log a₁ := harmonic_le_one_add_log a₁
+
+/-- Specialize the divisor-class union bound to the actual positive divisors
+of `a₁`. The geometric candidate-count and contact-law bounds are still
+premises, but the divisor aggregation now has an explicit logarithmic loss. -/
+theorem pgl2_cusp_divisor_sum_log_bound
+    (a₁ a₂ : ℕ) (R u : ℝ) (count contact : ℕ → ℝ)
+    (ha₁ : 0 < a₁) (ha₂ : 0 < a₂)
+    (hR : R ^ 2 = u ^ 2 * ((a₁ : ℝ) * a₂))
+    (hcount : ∀ e ∈ a₁.divisors,
+      count e ≤ 6 * R ^ 2 / ((e : ℝ) ^ 2 * a₂))
+    (hcontact : ∀ e ∈ a₁.divisors, contact e ≤ (e : ℝ) / a₁)
+    (hcontact_nonneg : ∀ e ∈ a₁.divisors, 0 ≤ contact e) :
+    ∑ e ∈ a₁.divisors, count e * contact e ≤
+      6 * u ^ 2 * (1 + Real.log a₁) := by
+  calc
+    _ ≤ 6 * u ^ 2 * ∑ e ∈ a₁.divisors, (1 / (e : ℝ)) :=
+      pgl2_cusp_divisor_union_bound a₁ a₂ R u a₁.divisors count contact
+        (by exact_mod_cast ha₁) (by exact_mod_cast ha₂) hR
+        (fun e he ↦ Nat.pos_of_mem_divisors he) hcount hcontact hcontact_nonneg
+    _ ≤ 6 * u ^ 2 * (1 + Real.log a₁) :=
+      mul_le_mul_of_nonneg_left (pgl2_cusp_divisor_reciprocal_le a₁) (by positivity)
 
 /-- On any fixed contact fiber, a uniform adjoint-minimum comparison makes
 the deep-cusp event a subset of the short-column-vector event. The frame
