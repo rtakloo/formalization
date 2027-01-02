@@ -1,0 +1,24 @@
+# Independent type audit: bootstrap 09b5b518cc43ee4de2fba0964bcdb78365634898
+
+This exact published commit follows `eca77ac814b8266a9284d2ebc764dfd171db724c`. The three new Lean sources, root imports, `Audit.lean`, dependency register and `check.py` were fetched at this SHA; all seven blobs matched the published GitHub SHA-1 hashes. The register adds 273 checked lemmas and ten checked data declarations, with no new open row. It changes `hom-qgp-affine-step` from open data to a checked reduction. The application rows `hom-qps-picard-comparison`, `hom-qps-canonical-sheaf-application`, `hom-qcc-adelic-metric-application` and `unipotent-places` remain **open**.
+
+I compared the changed exported types with arXiv:2612.37749v1 §§1, 5 and 13 and the register. No new conditional theorem is counted as an unconditional manuscript application.
+
+| Family | Independent type and application review |
+|---|---|
+| Intrinsic split-quadric Picard | `hom_qap_affine : HomQgpAffineStep k` now proves the affine sections and all-subopen frame obligations for every locally free rank-one module sheaf on the actual four-chart product `homQpsX k`. `homQatDegree` is a **group** equivalence with `ℤ × ℤ`; the new universal tensor-product, inverse and unit theorems justify its transported group law. Diagonal and row classes keep bidegrees `(1,1)` and `(-1,0)`. This computes the Picard group of that product; it does not identify the manuscript's open orbit, geometric boundary sequence, or general Proposition 1.1. |
+| Glued split-quadric height and integral model | `homQihMetric` is a frame-independent fiber metric on the explicitly glued Jacobian line. The signed comparison, max norm and one common four-chart integral model are checked; `hom_qih_every_place` gives its local unit-ball lattice at every finite place. `hom_qih_number_field` gives a negative sum of local log norms equal to `2` times the modeled boundary coordinate, invariant under rational rescaling. `homQidSigned` and `hom_qid_number_field` transfer this to an independently defined sheaf **only when** local `HomQidFrame` and `HomQidMatches` data are supplied. The intrinsic relative Kähler determinant, diagonal Cartier ideal, actual linearization and scheme-adelic/Tamagawa comparison remain open. No local self-dual Haar normalization follows from the unit-ball statement. |
+| Upper unitriangular contraction | `layerUTN_all_sizes` uses one cofinite good-place set for every matrix size and layer `p+2<n`, with `(0,p+2)` as central phase and `(0,1)` as coset test. Its conclusion still assumes an integral-subgroup fixed vector, the specified central phase, a probability measure and integrability for the supplied representation. It is a local estimate for concrete `UT_n`; it does not identify an arbitrary unipotent group, adelic action or invariant Haar measure. |
+
+The `check.py` change recognizes attribute-prefixed theorem declarations and classifies six named local type-valued instances as data. It does not relax dependency or axiom checks. The dependency plan is syntactically acyclic. No new Lean source contains a `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` proof token.
+
+## Checks executed
+
+- `/usr/bin/python3 check.py --plan` — **passed**: 6,535 entries, 6,212 theorem names, 27 checked data definitions, acyclic plan and 103 inventory entries. `git diff --check` on the inspection worktree — **passed**. Exact-token forbidden-proof scan on the three new Lean sources — **passed**.
+- Serial direct Lean 4.19.0 with `LEAN_NUM_THREADS=1`, pinned prebuilt imports and temporary `.olean` outputs — **passed**, with empty diagnostic logs, in this order: `HomQuadricIntrinsicHeight`, `HomQuadricAffinePicard`, `LayerUTNContraction`, then root `Manin.lean`.
+- Import-based direct `#print axioms` on all 283 new checked register names — **passed**. Each used only a subset of `propext`, `Classical.choice` and `Quot.sound`; no unexpected axiom, error or warning appeared.
+- Serial direct `lean Audit.lean` — **passed**. Its collector matched 6,187 public theorem names and 52 checked data definitions, audited 15,297 distinct safe declarations in 15,322 module entries, excluded 4,231 generated unsafe code helpers, and checked 11,181 direct references among 6,239 registered declarations against the dependency plan. It reported only `propext`, `Classical.choice` and `Quot.sound`, with no Lean error, warning or dependency error.
+
+These checks use a materialized exact-blob source snapshot and prebuilt older imports, not a clean full-source rebuild. Full `/usr/bin/python3 check.py` and clean `lake build` were not run on the 8 GB Mac.
+
+An independent read-only reviewer checked the exact fetched theorem types, v1 and register. They found no substantive sign, normalization, quantifier or circularity error in the exported statements and confirmed the remaining geometric and measure premises above. They ran no Lean check and edited no file.
