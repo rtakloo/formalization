@@ -1108,3 +1108,10 @@ import Manin.UnitaryWholeWedgeHouse
 import Manin.UnitaryWholeWedgeTransport
 import Manin.UnitaryHouseMatrixBox
 import Manin.UnitaryWholeWedgeLocal
+import Manin.HomQuadricSchemeOrbit
+import Manin.HomQuadricTamagawaMass
+import Manin.HomQuadricActualBrauer
+import Manin.HomQuadricGlobalAction
+import Manin.HomQuadricGaloisPicard
+import Manin.LayerUTNMeasureComparison
+import Manin.HomQuadricAdelicComparison

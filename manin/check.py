@@ -97,6 +97,7 @@ def validate():
         "Manin.homQimMonoid", "Manin.homQimMul", "Manin.homQimRing",
         "Manin.homQdiSmul", "Manin.homQdiModule", "Manin.homQicAlg",
         "Manin.homQicSmul", "Manin.homQicModule",
+        "Manin.homQsoAction", "Manin.homQabGroup", "Manin.homQacMatrix",
     }
     names.difference_update(data_instances)
     definitions.update(data_instances)
