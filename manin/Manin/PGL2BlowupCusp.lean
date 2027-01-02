@@ -105,6 +105,18 @@ theorem pgl2_cusp_squarefree_crt_slopes (a₁ : ℕ) (hsq : Squarefree a₁)
   simpa only [Int.cast_natCast] using
     (ZMod.natCast_eq_natCast_iff c.1 (slope p) p).mpr (c.2 p hp)
 
+/-- The prime-factor residues determine a unique slope representative below
+the squarefree norm. This also covers the empty prime support `a₁ = 1`. -/
+theorem pgl2_cusp_squarefree_slopes_injective (a₁ : ℕ) (hsq : Squarefree a₁)
+    {t u : ℕ} (ht : t < a₁) (hu : u < a₁)
+    (he : ∀ p ∈ a₁.primeFactors, (t : ZMod p) = (u : ZMod p)) : t = u := by
+  have hd : (a₁ : ℤ) ∣ (u : ℤ) - (t : ℤ) :=
+    pgl2_cusp_squarefree_dvd_of_prime_dvd hsq (by
+      intro p hp
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd ((u : ℤ) - (t : ℤ)) p).mp
+      simpa only [Int.cast_sub, Int.cast_natCast, sub_eq_zero] using (he p hp).symm)
+  exact (Nat.modEq_iff_dvd.mpr hd).eq_of_lt_of_lt ht hu
+
 /-- Arbitrary finite-field slope labels at the squarefree `a₁` primes have
 one integer CRT representative whose column lattice has exactly those local
 line conditions, together with the vertical `a₂` conditions. -/
