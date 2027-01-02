@@ -3156,6 +3156,8 @@ run_cmd do
 #print axioms Manin.unitary_kernel_simple_min_dimension_of_split_roots
 #check Manin.unitary_hecke_chart_sobolev
 #print axioms Manin.unitary_hecke_chart_sobolev
+#check Manin.unitary_hecke_chart_application_uniform
+#print axioms Manin.unitary_hecke_chart_application_uniform
 #check Manin.unitary_hecke_chart_application
 #print axioms Manin.unitary_hecke_chart_application
 #check Manin.unitary_whole_pole_local_model
@@ -3164,6 +3166,8 @@ run_cmd do
 #print axioms Manin.unitary_whole_pole_class_data
 #check Manin.unitary_hecke_bump_derivatives
 #print axioms Manin.unitary_hecke_bump_derivatives
+#check Manin.unitary_hecke_cusp_application_uniform
+#print axioms Manin.unitary_hecke_cusp_application_uniform
 #check Manin.unitary_hecke_cusp_application
 #print axioms Manin.unitary_hecke_cusp_application
 #check Manin.unitary_whole_block_history_line
@@ -3224,3 +3228,21 @@ run_cmd do
 #print axioms Manin.unitary_whole_block_wedge_pole_history_line
 #check Manin.unitary_whole_block_wedge_pole_application
 #print axioms Manin.unitary_whole_block_wedge_pole_application
+#check Manin.unitary_grouped_representative
+#print axioms Manin.unitary_grouped_representative
+#check Manin.unitary_grouped_contact_mean
+#print axioms Manin.unitary_grouped_contact_mean
+#check Manin.unitary_grouped_hecke_sup
+#print axioms Manin.unitary_grouped_hecke_sup
+#check Manin.unitary_grouped_cutoff_denominator
+#print axioms Manin.unitary_grouped_cutoff_denominator
+#check Manin.unitary_grouped_whole_block
+#print axioms Manin.unitary_grouped_whole_block
+#check Manin.unitary_grouped_contact_cutoff
+#print axioms Manin.unitary_grouped_contact_cutoff
+#check Manin.unitary_hecke_recorded_sup_empty
+#print axioms Manin.unitary_hecke_recorded_sup_empty
+#check Manin.unitary_hecke_recorded_sup
+#print axioms Manin.unitary_hecke_recorded_sup
+#check Manin.unitary_hecke_recorded_bounds
+#print axioms Manin.unitary_hecke_recorded_bounds
