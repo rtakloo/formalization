@@ -4249,7 +4249,7 @@ entropy-arith-step-correct	lemma	checked	§30	Manin.Replay.Arithmetic.step_corre
 entropy-arith-passive	lemma	checked	§30	Manin.Replay.Arithmetic.passive	-	Passive tagged leaves read the stored local reductions without insertion
 entropy-arith-replay	reduction	checked	§30	Manin.Replay.Arithmetic.arithmetic_replay	entropy-replay-finite,entropy-replay-stage-replay	Replay theorem for the constructed total local insertion rule
 entropy-arith-union	reduction	checked	Proposition 30.2	Manin.Replay.Arithmetic.arithmetic_union	entropy-replay-union,entropy-arith-replay	Finite stage bound for the constructed total local insertion rule and normalized input law
-entropy-record-actual-application	data	open	Proposition 30.2	-	entropy-arith-union,entropy-arith-step-correct,entropy-replay-next-prob,entropy-canonical-family-law,entropy-canonical-family-obs	Identify actual rational frame insertion, exact coarse and fine record labels, block laws and stage views with the constructed rule and sample
+entropy-record-actual-application	data	open	Proposition 30.2	-	entropy-arith-union,entropy-arith-step-correct,entropy-replay-next-prob,entropy-canonical-family-law,entropy-canonical-family-obs,entropy-record-full-frame-union,entropy-global-global-bound,entropy-depth-record-full-depth	Instantiate the conditional exact record comparison and full-depth reduction with actual rational frames, test primes and unrestricted block laws
 entropy-canonical-indices	lemma	checked	§30	Manin.Replay.Canonical.indices	-	Every direct split preserves the sum of current and later indices
 entropy-canonical-family-indices	lemma	checked	§30	Manin.Replay.Canonical.family_indices	entropy-canonical-indices	The b-th zero-based stage has current index b plus one and B minus b minus one later indices
 entropy-canonical-ordinal	lemma	checked	§30	Manin.Replay.Canonical.ordinal	entropy-canonical-family-indices	Recover the manuscript stage number from the canonical current index
@@ -4260,6 +4260,47 @@ entropy-canonical-family-weight	lemma	checked	§30	Manin.Replay.Canonical.family
 entropy-canonical-family-law	lemma	checked	§30	Manin.Replay.Canonical.family_law	entropy-canonical-family-weight,entropy-replay-cut-push,entropy-replay-stage-law	All canonical stage views are pushforwards of one initial finite sample
 entropy-canonical-pool-nn	lemma	checked	§30	Manin.Replay.Canonical.pool_nn	entropy-replay-next-nonneg,entropy-law-product,entropy-sample-nonneg	Nonnegative initial and block weights give a nonnegative common sample
 entropy-canonical-pool-one	lemma	checked	§30	Manin.Replay.Canonical.pool_one	entropy-replay-next-prob,entropy-law-product,entropy-sample-normalized	Normalized initial and block weights give unit common-sample mass
+entropy-record-run-eq-iff-finish	lemma	checked	§30	Manin.Replay.Canonical.run_eq_iff_finish	-	Identify replay histories with direct terminal records
+entropy-record-relative-transport	lemma	checked	§30	Manin.Replay.Canonical.relative_transport	-	§30 relative transport for the canonical finite record model
+entropy-record-transfer-bad	lemma	checked	§30	Manin.Replay.Canonical.transfer_bad	entropy-record-relative-transport,entropy-replay-cut-weight	§30 transfer bad for the canonical finite record model
+entropy-record-close-eq	lemma	checked	§30	Manin.Replay.Canonical.close_eq	-	§30 close eq for the canonical finite record model
+entropy-record-coarse-fibers	lemma	checked	§30	Manin.Replay.Canonical.coarse_fibers	-	Identify concrete coarse record fibers
+entropy-record-fine-fibers	lemma	checked	§30	Manin.Replay.Canonical.fine_fibers	entropy-record-coarse-fibers,entropy-record-close-eq	Identify concrete fine record fibers under insertion correctness
+entropy-record-event-iff	lemma	checked	§30	Manin.Replay.Canonical.event_iff	entropy-nested-finite,entropy-record-transfer-bad,entropy-record-coarse-fibers,entropy-record-fine-fibers,entropy-canonical-family-obs	§30 event iff for the canonical finite record model
+entropy-record-record-union	reduction	checked	§30	Manin.Replay.Canonical.record_union	entropy-nested-finite,entropy-replay-union,entropy-canonical-pool-nn,entropy-record-event-iff	§30 record union for the canonical finite record model
+entropy-record-frames-correct	lemma	checked	§30	Manin.Replay.Canonical.frames_correct	entropy-arith-step-correct,entropy-arith-collision	§30 frames correct for the canonical finite record model
+entropy-record-frame-union	reduction	checked	§30	Manin.Replay.Canonical.frame_union	entropy-record-record-union,entropy-record-frames-correct,entropy-nested-finite	§30 frame union for the canonical finite record model
+entropy-record-future-frames	lemma	checked	§30	Manin.Replay.Canonical.future_frames	entropy-nested-finite	§30 future frames for the canonical finite record model
+entropy-record-full-frame-union	reduction	checked	§30	Manin.Replay.Canonical.full_frame_union	entropy-record-frame-union,entropy-record-future-frames,entropy-nested-finite	§30 full frame union for the canonical finite record model
+entropy-global-marginal58	lemma	checked	§30	Manin.Replay.Canonical.marginal58	entropy-nested-finite,entropy-tail-sum	§30 marginal58 for the canonical finite record model
+entropy-global-sums58	lemma	checked	§30	Manin.Replay.Canonical.sums58	entropy-nested-finite,entropy-global-marginal58	§30 sums58 for the canonical finite record model
+entropy-global-relative58	lemma	checked	§30	Manin.Replay.Canonical.relative58	entropy-nested-finite,entropy-global-sums58	§30 relative58 for the canonical finite record model
+entropy-global-pages-length	lemma	checked	§30	Manin.Replay.Canonical.pages_length	-	§30 pages length for the canonical finite record model
+entropy-global-pages-inj	lemma	checked	§30	Manin.Replay.Canonical.pages_inj	-	§30 pages inj for the canonical finite record model
+entropy-global-front-eq	lemma	checked	§30	Manin.Replay.Canonical.front_eq	-	§30 front eq for the canonical finite record model
+entropy-global-advance-eq	lemma	checked	§30	Manin.Replay.Canonical.advance_eq	entropy-nested-finite	§30 advance eq for the canonical finite record model
+entropy-global-balance	lemma	checked	§30	Manin.Replay.Canonical.balance	entropy-global-advance-eq	§30 balance for the canonical finite record model
+entropy-global-chronological	lemma	checked	§30	Manin.Replay.Canonical.chronological	-	§30 chronological for the canonical finite record model
+entropy-global-decompose	lemma	checked	§30	Manin.Replay.Canonical.decompose	entropy-global-balance	§30 decompose for the canonical finite record model
+entropy-global-split-at	lemma	checked	§30	Manin.Replay.Canonical.split_at	entropy-global-decompose,entropy-canonical-family-indices,entropy-global-pages-length	§30 split at for the canonical finite record model
+entropy-global-coarse-global	lemma	checked	§30	Manin.Replay.Canonical.coarse_global	entropy-global-split-at,entropy-global-front-eq	§30 coarse global for the canonical finite record model
+entropy-global-fine-global	lemma	checked	§30	Manin.Replay.Canonical.fine_global	entropy-global-decompose,entropy-global-pages-inj,entropy-global-split-at	§30 fine global for the canonical finite record model
+entropy-global-test-count	lemma	checked	§30	Manin.Replay.Canonical.test_count	-	§30 test count for the canonical finite record model
+entropy-global-both-sums	lemma	checked	§30	Manin.Replay.Canonical.both_sums	entropy-nested-finite,entropy-global-sums58,entropy-global-coarse-global,entropy-global-fine-global	§30 both sums for the canonical finite record model
+entropy-global-global-event	lemma	checked	§30	Manin.Replay.Canonical.global_event	entropy-nested-finite,entropy-global-relative58,entropy-global-coarse-global,entropy-global-fine-global	§30 global event for the canonical finite record model
+entropy-global-global-bound	reduction	checked	§30	Manin.Replay.Canonical.global_bound	entropy-nested-finite,entropy-global-marginal58,entropy-record-record-union	Bound the strict record event on the original direct sample
+entropy-depth-remaining-one	lemma	checked	§30	Manin.Replay.Canonical.remaining_one	-	§30 remaining one for the canonical finite record model
+entropy-depth-remaining-good	lemma	checked	§30	Manin.Replay.Canonical.remaining_good	entropy-arith-live-mul,entropy-arith-later-integral	§30 remaining good for the canonical finite record model
+entropy-depth-remaining-collision	lemma	checked	§30	Manin.Replay.Canonical.remaining_collision	-	§30 remaining collision for the canonical finite record model
+entropy-depth-remaining-step	lemma	checked	§30	Manin.Replay.Canonical.remaining_step	entropy-depth-remaining-collision,entropy-depth-remaining-good	§30 remaining step for the canonical finite record model
+entropy-depth-fits-from-frames	lemma	checked	§30	Manin.Replay.Canonical.fits_from_frames	-	§30 fits from frames for the canonical finite record model
+entropy-depth-full-depth	lemma	checked	§30	Manin.Replay.Canonical.full_depth	entropy-arith-passive,entropy-auxiliary-target-bounds	§30 full depth for the canonical finite record model
+entropy-depth-decor-eq-rational	lemma	checked	§30	Manin.Replay.Canonical.decor_eq_rational	entropy-depth-full-depth	§30 decor eq rational for the canonical finite record model
+entropy-depth-selected-eq-rational	lemma	checked	§30	Manin.Replay.Canonical.selected_eq_rational	entropy-depth-decor-eq-rational	§30 selected eq rational for the canonical finite record model
+entropy-depth-fitted-of-frames	lemma	checked	§30	Manin.Replay.Canonical.fitted_of_frames	entropy-depth-fits-from-frames	§30 fitted of frames for the canonical finite record model
+entropy-depth-remaining-seek	lemma	checked	§30	Manin.Replay.Canonical.remaining_seek	entropy-depth-remaining-step,entropy-nested-finite	§30 remaining seek for the canonical finite record model
+entropy-depth-remaining-actual	lemma	checked	§30	Manin.Replay.Canonical.remaining_actual	entropy-depth-remaining-seek,entropy-depth-remaining-one	§30 remaining actual for the canonical finite record model
+entropy-depth-record-full-depth	lemma	checked	§30	Manin.Replay.Canonical.record_full_depth	entropy-depth-selected-eq-rational,entropy-depth-remaining-actual,entropy-depth-fitted-of-frames	Identify selected record decorations with full-depth rational reductions
 hom-rmj-adelic-measurable	data	checked	§13	Manin.homRmjAdelicMeasurable	hom-rmj-quadric-measurable	Measurable-space instance on restricted adelic quadric points
 hom-rmj-completion-field	data	checked	§13	Manin.homRmjCompletionField	hom-ohc-completion-field	Normed field instance for each number-field completion
 hom-rmj-completion-proper	lemma	checked	§13	Manin.homRmjCompletionProper	hom-ohc-completion-field,hom-rmj-completion-field,hom-rmj-finite-proper	Proper-space instance for each number-field completion

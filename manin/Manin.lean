@@ -986,6 +986,9 @@ import Manin.EntropyActualAveragedGain
 import Manin.EntropyReplayGainApplication
 import Manin.EntropyArithmeticReplayRule
 import Manin.EntropyCanonicalStageViews
+import Manin.EntropyActualRecordComparison
+import Manin.EntropyGlobalRecordCoherence
+import Manin.EntropyPassiveDepthAccuracy
 import Manin.HomSmoothedUnfolding
 import Manin.UnitaryMarkFinalNorm
 import Manin.UnitaryActualMixMargins
