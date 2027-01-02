@@ -1652,6 +1652,41 @@ theorem pgl2_cusp_padic_invariant_line_mass (p : ℕ) [Fact p.Prime]
     weight base * ((p : ℝ) + 1) = ((p : ℝ) + 1) * weight base := mul_comm _ _
     _ = 1 := hsum
 
+/-- Restricting a uniform `p+1`-line weight to the displayed `p` affine
+lines and renormalizing gives `1/p` per affine line. The geometric blowup
+label restriction and Haar identification must supply the uniform weight
+and justify this restriction in the manuscript application. -/
+theorem pgl2_cusp_padic_affine_conditioned_mass (p : ℕ) [Fact p.Prime]
+    (weight : Submodule (ZMod p) (Fin 2 → ZMod p) → ℝ)
+    (huniform : ∀ L ∈ pgl2CuspAllChartLines p,
+      weight L = 1 / ((p : ℝ) + 1))
+    (L : Submodule (ZMod p) (Fin 2 → ZMod p))
+    (hL : L ∈ pgl2CuspAffineChartLines p) :
+    weight L / (∑ M ∈ pgl2CuspAffineChartLines p, weight M) =
+      1 / (p : ℝ) := by
+  classical
+  have hsub : ∀ M ∈ pgl2CuspAffineChartLines p,
+      M ∈ pgl2CuspAllChartLines p := by
+    intro M hM
+    unfold pgl2CuspAllChartLines
+    exact Finset.mem_insert_of_mem hM
+  have hden : ∑ M ∈ pgl2CuspAffineChartLines p, weight M =
+      (p : ℝ) / ((p : ℝ) + 1) := by
+    calc
+      _ = ∑ _M ∈ pgl2CuspAffineChartLines p,
+          (1 / ((p : ℝ) + 1)) :=
+        Finset.sum_congr rfl (fun M hM => huniform M (hsub M hM))
+      _ = ((pgl2CuspAffineChartLines p).card : ℝ) *
+          (1 / ((p : ℝ) + 1)) := by simp
+      _ = (p : ℝ) / ((p : ℝ) + 1) := by
+        rw [pgl2_cusp_affine_chart_line_count]
+        ring
+  rw [huniform L (hsub L hL), hden]
+  have hp : (p : ℝ) ≠ 0 := by
+    exact_mod_cast (Fact.out : p.Prime).ne_zero
+  have hp1 : (p : ℝ) + 1 ≠ 0 := by positivity
+  field_simp
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
