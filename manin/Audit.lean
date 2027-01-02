@@ -2595,3 +2595,15 @@ run_cmd do
 #print axioms Manin.unitary_dyadic_convolution_at_depth
 #check Manin.unitary_dyadic_convolution
 #print axioms Manin.unitary_dyadic_convolution
+#check Manin.unitary_admissible_contact
+#print axioms Manin.unitary_admissible_contact
+#check Manin.unitary_coefficient_collision
+#print axioms Manin.unitary_coefficient_collision
+#check Manin.unitary_coefficient_gap
+#print axioms Manin.unitary_coefficient_gap
+#check Manin.unitary_norm_hit_card
+#print axioms Manin.unitary_norm_hit_card
+#check Manin.unitary_norm_hit_zero
+#print axioms Manin.unitary_norm_hit_zero
+#check Manin.unitary_norm_hit_section
+#print axioms Manin.unitary_norm_hit_section

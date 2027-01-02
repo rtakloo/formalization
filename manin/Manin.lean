@@ -271,3 +271,5 @@ import Manin.UnitaryContactConvolution
 import Manin.UnitaryResidueDomination
 import Manin.UnitaryEntropyCardinality
 import Manin.UnitaryDyadicConvolution
+import Manin.UnitaryAdmissibleContact
+import Manin.UnitaryNormHits
