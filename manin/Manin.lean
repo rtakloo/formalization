@@ -980,6 +980,7 @@ import Manin.EntropyAttainedFiber
 import Manin.UnitaryActualMixLimit
 import Manin.EntropyAuxiliaryFlattening
 import Manin.EntropyAuxiliaryLawTransport
+import Manin.EntropyAuxiliarySampleBridge
 import Manin.HomSmoothedUnfolding
 import Manin.UnitaryMarkFinalNorm
 import Manin.UnitaryActualMixMargins
