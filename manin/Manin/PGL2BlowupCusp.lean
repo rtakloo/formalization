@@ -1391,6 +1391,47 @@ theorem pgl2_cusp_padic_double_orbit_iff_det_unit (p : ℕ) [Fact p.Prime]
   · rintro ⟨u, hdet⟩
     exact pgl2_cusp_padic_det_unit_double_orbit p g u hdet
 
+theorem pgl2_cusp_padic_unit_valuation_zero (p : ℕ) [Fact p.Prime]
+    (u : ℤ_[p]ˣ) : (u : ℤ_[p]).valuation = 0 := by
+  have hh := PadicInt.valuation_mul (Units.ne_zero u) (Units.ne_zero u⁻¹)
+  have hmul : (u : ℤ_[p]) * (u⁻¹ : ℤ_[p]ˣ) = 1 := by simp
+  rw [hmul, PadicInt.valuation_one] at hh
+  omega
+
+/-- For a nonzero determinant over `ℤ_p`, valuation one is exactly the
+factorization `p·u` by a p-adic unit. -/
+theorem pgl2_cusp_padic_det_valuation_one_iff_unit_factor
+    (p : ℕ) [Fact p.Prime] (g : Matrix (Fin 2) (Fin 2) ℤ_[p])
+    (hzero : g.det ≠ 0) :
+    g.det.valuation = 1 ↔
+      ∃ u : ℤ_[p]ˣ, g.det = (p : ℤ_[p]) * (u : ℤ_[p]) := by
+  constructor
+  · intro hval
+    refine ⟨PadicInt.unitCoeff hzero, ?_⟩
+    calc
+      g.det = (PadicInt.unitCoeff hzero : ℤ_[p]) *
+          (p : ℤ_[p]) ^ g.det.valuation :=
+        PadicInt.unitCoeff_spec hzero
+      _ = (p : ℤ_[p]) * (PadicInt.unitCoeff hzero : ℤ_[p]) := by
+        rw [hval, pow_one, mul_comm]
+  · rintro ⟨u, hdet⟩
+    rw [hdet, PadicInt.valuation_mul (PadicInt.irreducible_p.ne_zero)
+      (Units.ne_zero u), PadicInt.valuation_p,
+      pgl2_cusp_padic_unit_valuation_zero p u]
+
+/-- For a nonzero integral p-adic determinant, valuation one characterizes
+the actual `GL₂(ℤ_p)` double orbit of `diag(p,1)`. The PGL₂ scalar quotient
+and contact measure are not part of this matrix theorem. -/
+theorem pgl2_cusp_padic_double_orbit_iff_det_valuation_one
+    (p : ℕ) [Fact p.Prime] (g : Matrix (Fin 2) (Fin 2) ℤ_[p])
+    (hzero : g.det ≠ 0) :
+    (∃ l r : Matrix (Fin 2) (Fin 2) ℤ_[p],
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspPadicVerticalChart p * r = g) ↔
+      g.det.valuation = 1 := by
+  rw [pgl2_cusp_padic_double_orbit_iff_det_unit,
+    pgl2_cusp_padic_det_valuation_one_iff_unit_factor p g hzero]
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
