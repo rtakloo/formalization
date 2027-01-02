@@ -1278,6 +1278,119 @@ theorem pgl2_cusp_padic_det_prime_right_chart (p : ℕ) [Fact p.Prime]
     obtain ⟨k, hk, heq⟩ := hright
     exact ⟨k, hk, Or.inr ⟨(s.val : ℤ), heq⟩⟩
 
+/-- Explicit p-adic left shear and Weyl swap connecting the local charts. -/
+noncomputable def pgl2CuspPadicShear (p : ℕ) [Fact p.Prime] (t : ℤ) :
+    Matrix (Fin 2) (Fin 2) ℤ_[p] :=
+  !![1, 0; (t : ℤ_[p]), 1]
+
+noncomputable def pgl2CuspPadicSwap (p : ℕ) [Fact p.Prime] :
+    Matrix (Fin 2) (Fin 2) ℤ_[p] :=
+  !![0, 1; 1, 0]
+
+theorem pgl2_cusp_padic_shear_unit (p : ℕ) [Fact p.Prime] (t : ℤ) :
+    IsUnit (pgl2CuspPadicShear p t) := by
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
+  simp [pgl2CuspPadicShear, Matrix.det_fin_two]
+
+theorem pgl2_cusp_padic_swap_unit (p : ℕ) [Fact p.Prime] :
+    IsUnit (pgl2CuspPadicSwap p) := by
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
+  simp [pgl2CuspPadicSwap, Matrix.det_fin_two]
+
+theorem pgl2_cusp_padic_vertical_to_chart (p : ℕ) [Fact p.Prime]
+    (t : ℤ) :
+    ∃ l r : Matrix (Fin 2) (Fin 2) ℤ_[p],
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspPadicVerticalChart p * r =
+          pgl2CuspPadicAffineChart p t := by
+  refine ⟨pgl2CuspPadicShear p t * pgl2CuspPadicSwap p,
+    pgl2CuspPadicSwap p,
+    (pgl2_cusp_padic_shear_unit p t).mul (pgl2_cusp_padic_swap_unit p),
+    pgl2_cusp_padic_swap_unit p, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pgl2CuspPadicShear, pgl2CuspPadicSwap,
+      pgl2CuspPadicVerticalChart, pgl2CuspPadicAffineChart,
+      Matrix.mul_fin_two]
+
+/-- Every exact determinant-`p` p-adic matrix is in the left/right
+`GL₂(ℤ_p)` double orbit of `diag(p,1)`. -/
+theorem pgl2_cusp_padic_det_prime_double_orbit (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : g.det = (p : ℤ_[p])) :
+    ∃ l r : Matrix (Fin 2) (Fin 2) ℤ_[p],
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspPadicVerticalChart p * r = g := by
+  obtain ⟨k, hk, hchart⟩ := pgl2_cusp_padic_det_prime_right_chart p g hdet
+  letI : Invertible k := hk.nonempty_invertible.some
+  have hki : IsUnit k⁻¹ := by
+    apply isUnit_iff_exists.mpr
+    exact ⟨k, Matrix.inv_mul_of_invertible k, Matrix.mul_inv_of_invertible k⟩
+  rcases hchart with hv | ⟨t, ht⟩
+  · refine ⟨1, k⁻¹, by simp, hki, ?_⟩
+    calc
+      1 * pgl2CuspPadicVerticalChart p * k⁻¹ =
+        (g * k) * k⁻¹ := by rw [hv]; simp
+      _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+  · obtain ⟨l, r, hl, hr, hvr⟩ := pgl2_cusp_padic_vertical_to_chart p t
+    refine ⟨l, r * k⁻¹, hl, hr.mul hki, ?_⟩
+    calc
+      l * pgl2CuspPadicVerticalChart p * (r * k⁻¹) =
+        (l * pgl2CuspPadicVerticalChart p * r) * k⁻¹ := by
+          simp only [mul_assoc]
+      _ = (g * k) * k⁻¹ := by rw [hvr, ht]
+      _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+
+/-- A supplied determinant factorization `p·u` suffices for the actual
+`GL₂(ℤ_p)` double-orbit inclusion. The valuation-one characterization and
+passage to PGL₂ scalar classes remain separate. -/
+theorem pgl2_cusp_padic_det_unit_double_orbit (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) (u : ℤ_[p]ˣ)
+    (hdet : g.det = (p : ℤ_[p]) * (u : ℤ_[p])) :
+    ∃ l r : Matrix (Fin 2) (Fin 2) ℤ_[p],
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspPadicVerticalChart p * r = g := by
+  obtain ⟨k, hk, hkdet⟩ :=
+    pgl2_cusp_det_unit_factor_normalize (p : ℤ_[p]) u g hdet
+  obtain ⟨l, r, hl, hr, hrep⟩ :=
+    pgl2_cusp_padic_det_prime_double_orbit p (g * k) hkdet
+  letI : Invertible k := hk.nonempty_invertible.some
+  have hki : IsUnit k⁻¹ := by
+    apply isUnit_iff_exists.mpr
+    exact ⟨k, Matrix.inv_mul_of_invertible k, Matrix.mul_inv_of_invertible k⟩
+  refine ⟨l, r * k⁻¹, hl, hr.mul hki, ?_⟩
+  calc
+    l * pgl2CuspPadicVerticalChart p * (r * k⁻¹) =
+      (l * pgl2CuspPadicVerticalChart p * r) * k⁻¹ := by
+        simp only [mul_assoc]
+    _ = (g * k) * k⁻¹ := by rw [hrep]
+    _ = g := by rw [mul_assoc, Matrix.mul_inv_of_invertible, mul_one]
+
+/-- The `GL₂(ℤ_p)` double orbit of `diag(p,1)` is exactly the set of
+integral matrices whose determinant is `p` times a unit. This is a matrix
+double-coset statement, not yet an identification of PGL₂ scalar classes,
+geometric blowup labels or their normalized measures. -/
+theorem pgl2_cusp_padic_double_orbit_iff_det_unit (p : ℕ) [Fact p.Prime]
+    (g : Matrix (Fin 2) (Fin 2) ℤ_[p]) :
+    (∃ l r : Matrix (Fin 2) (Fin 2) ℤ_[p],
+      IsUnit l ∧ IsUnit r ∧
+        l * pgl2CuspPadicVerticalChart p * r = g) ↔
+      ∃ u : ℤ_[p]ˣ, g.det = (p : ℤ_[p]) * (u : ℤ_[p]) := by
+  constructor
+  · rintro ⟨l, r, hl, hr, heq⟩
+    have hu : IsUnit (l.det * r.det) :=
+      ((Matrix.isUnit_iff_isUnit_det l).mp hl).mul
+        ((Matrix.isUnit_iff_isUnit_det r).mp hr)
+    refine ⟨hu.unit, ?_⟩
+    have hd := congrArg Matrix.det heq
+    rw [Matrix.det_mul, Matrix.det_mul,
+      pgl2_cusp_padic_vertical_chart_det] at hd
+    rw [hu.unit_spec]
+    calc
+      g.det = l.det * (p : ℤ_[p]) * r.det := hd.symm
+      _ = (p : ℤ_[p]) * (l.det * r.det) := by ring
+  · rintro ⟨u, hdet⟩
+    exact pgl2_cusp_padic_det_unit_double_orbit p g u hdet
+
 theorem pgl2_cusp_basis_first_mem (a₁ a₂ : ℕ) (t : ℤ) :
     pgl2CuspColumnLattice a₁ a₂ t (a₂, t * a₂) := by
   simp [pgl2CuspColumnLattice]
