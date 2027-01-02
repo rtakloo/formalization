@@ -7,6 +7,7 @@ import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.Data.Nat.ChineseRemainder
 
 /-! The elementary lattice and probability reductions in the direct cusp
 argument of Proposition 36.2. The geometric contact law and comparison with
@@ -79,6 +80,50 @@ theorem pgl2_cusp_zmod_lines_iff_lattice (a₁ a₂ : ℕ) (t x y : ℤ)
       simpa only [Int.cast_sub, Int.cast_mul, sub_eq_zero] using hy p hp
     · intro p hp
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd x p).mp (hx p hp)
+
+/-- Chinese remainder selection of one slope for arbitrary residues at the
+distinct prime factors of a squarefree norm. Geometric line labels and
+their Haar law are not inputs to this arithmetic statement. -/
+theorem pgl2_cusp_squarefree_crt_slopes (a₁ : ℕ) (hsq : Squarefree a₁)
+    (slope : ℕ → ℕ) :
+    ∃ t : ℤ, 0 ≤ t ∧ t < a₁ ∧
+      ∀ p ∈ a₁.primeFactors, (t : ZMod p) = (slope p : ZMod p) := by
+  have hs : ∀ p ∈ a₁.primeFactors, (id p : ℕ) ≠ 0 := by
+    intro p hp
+    exact (Nat.pos_of_mem_primeFactors hp).ne'
+  have hpair : Set.Pairwise (a₁.primeFactors : Set ℕ)
+      (fun p q => (id p).Coprime (id q)) := by
+    intro p hp q hq hpq
+    exact (Nat.coprime_primes (Nat.prime_of_mem_primeFactors hp)
+      (Nat.prime_of_mem_primeFactors hq)).mpr hpq
+  let c := Nat.chineseRemainderOfFinset slope id a₁.primeFactors hs hpair
+  have hlt : c.1 < a₁ := by
+    simpa only [id_eq, Nat.prod_primeFactors_of_squarefree hsq] using
+      (Nat.chineseRemainderOfFinset_lt_prod slope id hs hpair)
+  refine ⟨(c.1 : ℤ), by positivity, by exact_mod_cast hlt, ?_⟩
+  intro p hp
+  simpa only [Int.cast_natCast] using
+    (ZMod.natCast_eq_natCast_iff c.1 (slope p) p).mpr (c.2 p hp)
+
+/-- Arbitrary finite-field slope labels at the squarefree `a₁` primes have
+one integer CRT representative whose column lattice has exactly those local
+line conditions, together with the vertical `a₂` conditions. -/
+theorem pgl2_cusp_crt_lines_lattice (a₁ a₂ : ℕ)
+    (h₁ : Squarefree a₁) (h₂ : Squarefree a₂) (slope : ℕ → ℕ) :
+    ∃ t : ℤ, 0 ≤ t ∧ t < a₁ ∧ ∀ x y : ℤ,
+      pgl2CuspColumnLattice a₁ a₂ t (x, y) ↔
+        (∀ p ∈ a₁.primeFactors,
+          (y : ZMod p) = (slope p : ZMod p) * (x : ZMod p)) ∧
+        (∀ p ∈ a₂.primeFactors, (x : ZMod p) = 0) := by
+  obtain ⟨t, ht0, hlt, ht⟩ := pgl2_cusp_squarefree_crt_slopes a₁ h₁ slope
+  refine ⟨t, ht0, hlt, ?_⟩
+  intro x y
+  rw [pgl2_cusp_zmod_lines_iff_lattice a₁ a₂ t x y h₁ h₂]
+  constructor
+  · rintro ⟨hy, hx⟩
+    exact ⟨fun p hp => by simpa only [ht p hp] using hy p hp, hx⟩
+  · rintro ⟨hy, hx⟩
+    exact ⟨fun p hp => by simpa only [ht p hp] using hy p hp, hx⟩
 
 theorem pgl2_cusp_vertical (a₁ a₂ : ℕ) (t y : ℤ)
     (h : pgl2CuspColumnLattice a₁ a₂ t (0, y)) : (a₁ : ℤ) ∣ y := by
